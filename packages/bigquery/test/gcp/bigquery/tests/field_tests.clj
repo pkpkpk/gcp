@@ -659,6 +659,29 @@
                [(keyword name) (eval-description description)]))
         schema))
 
+(def Legacy->Standard
+  {"BIGNUMERIC" "BIGNUMERIC",
+   "BOOLEAN" "BOOL",
+   "BYTES" "BYTES",
+   "DATE" "DATE",
+   "DATETIME" "DATETIME",
+   "FLOAT" "FLOAT64",
+   "GEOGRAPHY" "GEOGRAPHY",
+   "INTEGER" "INT64",
+   "INTERVAL" "INTERVAL",
+   "JSON" "JSON",
+   "NUMERIC" "NUMERIC",
+   "RANGE" "RANGE",
+   "RECORD" "STRUCT",
+   "STRING" "STRING",
+   "TIME" "TIME",
+   "TIMESTAMP" "TIMESTAMP"})
+
+(defn standardize-type
+  [{:keys [type subFields] :as field}]
+  (cond-> (assoc field :type (get Legacy->Standard type type))
+          (seq subFields) (assoc :subFields (mapv standardize-type subFields))))
+
 (doseq [[k {:keys [schema tableId]}] (into (sorted-map) field-test-tables)]
   (g/coerce ::bq/Schema schema)
   (let [table-info {:tableId tableId
@@ -667,7 +690,7 @@
     (testing "fixture field integrity"
       (doseq [{:keys [name type description] :as field} schema]
         (g/coerce ::bq/Field field)
-        (assert (= field (Field-to-edn (Field-from-edn field)))
+        (assert (= (standardize-type field) (standardize-type (Field-to-edn (Field-from-edn field))))
                 (do
                   (clojure.pprint/pprint field)
                   (clojure.pprint/pprint (Field-to-edn (Field-from-edn field)))

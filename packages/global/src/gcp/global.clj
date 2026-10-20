@@ -143,23 +143,29 @@
                        :registry-name registry-name})))))
 
 (defn- schemas-equivalent? [form1 form2]
-  (cond
-    (and (instance? java.util.regex.Pattern form1)
-         (instance? java.util.regex.Pattern form2))
-    (= (str form1) (str form2))
+  (loop [stack [[form1 form2]]]
+    (if-let [[a b] (peek stack)]
+      (cond
+        (and (instance? java.util.regex.Pattern a)
+             (instance? java.util.regex.Pattern b))
+        (if (= (str a) (str b))
+          (recur (pop stack))
+          false)
 
-    (and (sequential? form1) (sequential? form2))
-    (and (= (count form1) (count form2))
-         (every? true? (map schemas-equivalent? form1 form2)))
+        (and (sequential? a) (sequential? b))
+        (if (= (count a) (count b))
+          (recur (into (pop stack) (map vector a b)))
+          false)
 
-    (and (map? form1) (map? form2))
-    (and (= (count form1) (count form2))
-         (every? true? (map (fn [[k1 v1]]
-                              (schemas-equivalent? v1 (get form2 k1)))
-                            form1)))
+        (and (map? a) (map? b))
+        (if (= (count a) (count b))
+          (recur (into (pop stack)
+                       (map (fn [[k v]] [v (get b k)]) a)))
+          false)
 
-    :else
-    (= form1 form2)))
+        :else
+        (and (= a b) (recur (pop stack))))
+      true)))
 
 (defn- written-res [schema opts]
   (try
@@ -180,25 +186,31 @@
       (let [[err recovered :as res] (read-res written opts)]
         (if err
           res
-          (let [same? (schemas-equivalent? (m/form (m/schema schema opts)) 
-                                           (m/form (m/schema recovered opts)))]
-            (if same?
-              [nil true]
-              [nil false])))))))
+          (if (schemas-equivalent? (m/form (m/schema schema opts)) (m/form (m/schema recovered opts)))
+            [nil true]
+            [nil false]))))))
+
+(defn- ref-schema? [schema]
+  (or (keyword? schema)
+      (and (vector? schema)
+           (= :or (first schema))
+           (every? keyword? (rest schema)))))
 
 (defn include-registry!
   [keyable registry]
   (assert-registry-keys! registry keyable)
   (let [candidate       (clojure.core/merge (mr/schemas *registry*) registry)
-        candidate-reg (mr/simple-registry candidate)]
+        candidate-reg   (mr/simple-registry candidate)]
     (when-let [bad-pairs (not-empty
                            (reduce
                              (fn [acc [k schema]]
-                               (let [opts (mopts candidate-reg)
-                                     [err same?] (safety-check-schema schema opts)]
-                                 (if (or err (false? same?))
-                                   (assoc acc k {:schema schema :err err :same? same?})
-                                   acc)))
+                               (if (ref-schema? schema)
+                                 acc
+                                 (let [opts (mopts candidate-reg)
+                                       [err same?] (safety-check-schema schema opts)]
+                                   (if (or err (false? same?))
+                                     (assoc acc k {:schema schema :err err :same? same?})
+                                     acc))))
                              (sorted-map)
                              (into (sorted-map) registry)))]
       (throw (ex-info (str "edn-unsafe schema entries in " keyable)
@@ -336,3 +348,20 @@
           (.setAccessible m true)
           (.invoke m obj (object-array 0)))
         (recur (.getSuperclass clazz))))))
+
+(defn runtime-stats []
+  (let [runtime (Runtime/getRuntime)
+        total (.totalMemory runtime)
+        free (.freeMemory runtime)
+        used (- total free)
+        max (.maxMemory runtime)]
+    {:memory {:total-bytes total
+              :free-bytes free
+              :used-bytes used
+              :max-bytes max
+              :used-mb (quot used 1048576)
+              :total-mb (quot total 1048576)
+              :max-mb (quot max 1048576)
+              :used-percent (float (/ (* 100 used) total))}
+     :schema-count (count (get-all-schemas))
+     :class-count (count @*classes)}))

@@ -7,13 +7,10 @@
 
 (comment
   (do
-    (require :reload
-             'gcp.dwim
-             '[gcp.bigquery.core :as bqc]
-             '[gcp.bigquery :as bq]
-             'gcp.bigquery.dwim-tests)
-    (in-ns 'gcp.bigquery.dwim-tests)
-    (clojure.test/run-tests 'gcp.bigquery.dwim-tests))
+    (require :reload 'gcp.bigquery.tests.dwim-tests)
+    (in-ns 'gcp.bigquery.dwim-tests))
+
+  (clojure.test/run-tests 'gcp.bigquery.tests.dwim-tests)
   )
 
 (def client (bqc/client))
@@ -71,18 +68,18 @@
               (is (g/valid? [:sequential {:min 1} [:map [:index :int] [:value :any] [:expected [:sequential {:min 1} 'keyword?]]]] (get ex-data :mismatches)))
               (is (= #{:gcp.bigquery/BigQuery.DatasetListOption
                        :gcp.bigquery/DatasetList
-                       :gcp.bigquery/clientable}
+                       ::bqc/client}
                      (get ex-data :suggested-keys)))
               (is (= '[(clojure.repl/doc gcp.bigquery/list-datasets)
                        (gcp.global/get-schema :gcp.bigquery/BigQuery.DatasetListOption)
                        (gcp.global/get-schema :gcp.bigquery/DatasetList)
-                       (gcp.global/get-schema :gcp.bigquery/clientable)]
+                       (gcp.global/get-schema ::bqc/client)]
                      (get ex-data :suggested-forms)))
               (is (= '{0
                        [(g/explain :gcp.bigquery/DatasetList 42)
                         (g/explain :string 42)
                         (g/explain :gcp.bigquery/BigQuery.DatasetListOption 42)
-                        (g/explain :gcp.bigquery/clientable 42)]}
+                        (g/explain ::bqc/client 42)]}
                      (get ex-data :explain-forms/by-idx))))))))
     (testing "DatasetCreate"
       (and
@@ -107,21 +104,22 @@
         (is (thrown? Exception (bqc/->DatasetUpdate [])))))
     (testing "DatasetGet"
       (and
-        (is (= {:op ::bq/DatasetGet :bigquery nil :datasetId "d" :opts nil} (bqc/->DatasetGet ["d"])))
+        (is (= {:op ::bq/DatasetGet :bigquery nil :datasetId {:dataset "d"} :opts nil} (bqc/->DatasetGet ["d"])))
         (is (= {:op ::bq/DatasetGet :bigquery nil :datasetId {:dataset "d"} :opts nil} (bqc/->DatasetGet [{:dataset "d"}])))
-        (is (= {:op ::bq/DatasetGet :bigquery nil :datasetId "d" :opts {:datasetView "FULL"}} (bqc/->DatasetGet ["d" {:datasetView "FULL"}])))
-        (is (= {:op ::bq/DatasetGet :bigquery client :datasetId "d" :opts nil} (bqc/->DatasetGet [client "d"])))
-        (is (= {:op ::bq/DatasetGet :bigquery client :datasetId "d" :opts {:datasetView "FULL"}} (bqc/->DatasetGet [client "d" {:datasetView "FULL"}])))
-        (is (= {:op ::bq/DatasetGet :bigquery client :datasetId "d" :opts {:datasetView "FULL"}} (bqc/->DatasetGet [{:bigquery client :datasetId "d" :opts {:datasetView "FULL"}}])) "cmd")
+        (is (= {:op ::bq/DatasetGet :bigquery nil :datasetId {:dataset "d"} :opts {:datasetView "FULL"}} (bqc/->DatasetGet ["d" {:datasetView "FULL"}])))
+        (is (= {:op ::bq/DatasetGet :bigquery client :datasetId {:dataset "d"} :opts nil} (bqc/->DatasetGet [client "d"])))
+        (is (= {:op ::bq/DatasetGet :bigquery client :datasetId {:dataset "d"} :opts {:datasetView "FULL"}} (bqc/->DatasetGet [client "d" {:datasetView "FULL"}])))
+        (is (= {:op ::bq/DatasetGet :bigquery client :datasetId "d" :opts {:datasetView "FULL"}}
+               (bqc/->DatasetGet [{:bigquery client :datasetId "d" :opts {:datasetView "FULL"}}])) "cmd")
         (let [call (bqc/->DatasetGet [mock-dataset])]
           (is (and (= (:op call) ::bq/DatasetGet) (g/valid? ::bq/DatasetGet call)) "mock dataset resolve"))))
     (testing "DatasetDelete"
       (and
-        (is (= {:op ::bq/DatasetDelete :bigquery nil    :datasetId "d" :opts nil}                    (bqc/->DatasetDelete ["d"])))
-        (is (= {:op ::bq/DatasetDelete :bigquery nil    :datasetId {:dataset "d"} :opts nil}         (bqc/->DatasetDelete [{:dataset "d"}])))
-        (is (= {:op ::bq/DatasetDelete :bigquery nil    :datasetId "d" :opts {:deleteContents true}} (bqc/->DatasetDelete ["d" {:deleteContents true}])))
-        (is (= {:op ::bq/DatasetDelete :bigquery client :datasetId "d" :opts nil}                    (bqc/->DatasetDelete [client "d"])))
-        (is (= {:op ::bq/DatasetDelete :bigquery client :datasetId "d" :opts {:deleteContents true}} (bqc/->DatasetDelete [client "d" {:deleteContents true}])))
+        (is (= {:op ::bq/DatasetDelete :bigquery nil    :datasetId {:dataset "d"} :opts nil}                    (bqc/->DatasetDelete ["d"])))
+        (is (= {:op ::bq/DatasetDelete :bigquery nil    :datasetId {:dataset "d"} :opts nil}                    (bqc/->DatasetDelete [{:dataset "d"}])))
+        (is (= {:op ::bq/DatasetDelete :bigquery nil    :datasetId {:dataset "d"} :opts {:deleteContents true}} (bqc/->DatasetDelete ["d" {:deleteContents true}])))
+        (is (= {:op ::bq/DatasetDelete :bigquery client :datasetId {:dataset "d"} :opts nil}                    (bqc/->DatasetDelete [client "d"])))
+        (is (= {:op ::bq/DatasetDelete :bigquery client :datasetId {:dataset "d"} :opts {:deleteContents true}} (bqc/->DatasetDelete [client "d" {:deleteContents true}])))
         (is (= {:op ::bq/DatasetDelete :bigquery client :datasetId "d" :opts {:deleteContents true}} (bqc/->DatasetDelete [{:bigquery client :datasetId "d" :opts {:deleteContents true}}])) "cmd")
         (let [call (bqc/->DatasetDelete [mock-dataset])]
           (is (and (= (:op call) ::bq/DatasetDelete) (g/valid? ::bq/DatasetDelete call)) "mock dataset resolve"))))))
@@ -130,15 +128,15 @@
   (and
     (testing "list-tables (->TableList)"
       (and
-        (is (= {:op ::bq/TableList :bigquery nil :datasetId "d" :opts nil} (bqc/->TableList ["d"])))
-        (is (= {:op ::bq/TableList :bigquery nil :datasetId dataset-id :opts nil} (bqc/->TableList ["p" "d"])))
-        (is (= {:op ::bq/TableList :bigquery nil :datasetId "d" :opts {:pageSize 5}} (bqc/->TableList ["d" {:pageSize 5}])))
-        (is (= {:op ::bq/TableList :bigquery client :datasetId "d" :opts nil} (bqc/->TableList [client "d"])))
-        (is (= {:op ::bq/TableList :bigquery nil :datasetId dataset-id :opts {:pageSize 5}} (bqc/->TableList ["p" "d" {:pageSize 5}])))
-        (is (= {:op ::bq/TableList :bigquery client :datasetId dataset-id :opts nil} (bqc/->TableList [client "p" "d"])))
-        (is (= {:op ::bq/TableList :bigquery client :datasetId "d" :opts {:pageSize 5}} (bqc/->TableList [client "d" {:pageSize 5}])))
-        (is (= {:op ::bq/TableList :bigquery client :datasetId dataset-id :opts {:pageSize 5}} (bqc/->TableList [client "p" "d" {:pageSize 5}])))
-        (is (= {:op ::bq/TableList :bigquery client :datasetId dataset-id :opts {:pageSize 5}} (bqc/->TableList [{:bigquery client :datasetId dataset-id :opts {:pageSize 5}}])) "callRecord")
+        (is (= {:op ::bq/TableList :bigquery nil    :datasetId {:dataset "d"} :opts nil} (bqc/->TableList ["d"])))
+        (is (= {:op ::bq/TableList :bigquery nil    :datasetId dataset-id     :opts nil} (bqc/->TableList ["p" "d"])))
+        (is (= {:op ::bq/TableList :bigquery nil    :datasetId {:dataset "d"} :opts {:pageSize 5}} (bqc/->TableList ["d" {:pageSize 5}])))
+        (is (= {:op ::bq/TableList :bigquery client :datasetId {:dataset "d"} :opts nil} (bqc/->TableList [client "d"])))
+        (is (= {:op ::bq/TableList :bigquery nil    :datasetId dataset-id     :opts {:pageSize 5}} (bqc/->TableList ["p" "d" {:pageSize 5}])))
+        (is (= {:op ::bq/TableList :bigquery client :datasetId dataset-id     :opts nil} (bqc/->TableList [client "p" "d"])))
+        (is (= {:op ::bq/TableList :bigquery client :datasetId {:dataset "d"} :opts {:pageSize 5}} (bqc/->TableList [client "d" {:pageSize 5}])))
+        (is (= {:op ::bq/TableList :bigquery client :datasetId dataset-id     :opts {:pageSize 5}} (bqc/->TableList [client "p" "d" {:pageSize 5}])))
+        (is (= {:op ::bq/TableList :bigquery client :datasetId dataset-id     :opts {:pageSize 5}} (bqc/->TableList [{:bigquery client :datasetId dataset-id :opts {:pageSize 5}}])) "callRecord")
         (let [call (bqc/->TableList [mock-dataset])]
           (is (and (= (:op call) ::bq/TableList) (g/valid? ::bq/TableList call)) "mock dataset resolve"))))
     (testing "list-partitions (->TableListPartitions)"
@@ -293,13 +291,13 @@
   (and
     (testing "list-routines (->RoutineList)"
       (and
-        (is (= {:op ::bq/RoutineList :bigquery nil :datasetId "d" :opts nil} (bqc/->RoutineList ["d"])))
+        (is (= {:op ::bq/RoutineList :bigquery nil :datasetId {:dataset "d"} :opts nil} (bqc/->RoutineList ["d"])))
         (is (= {:op ::bq/RoutineList :bigquery nil :datasetId {:dataset "d"} :opts nil} (bqc/->RoutineList [{:dataset "d"}])))
         (is (= {:op ::bq/RoutineList :bigquery nil :datasetId dataset-id :opts nil} (bqc/->RoutineList ["p" "d"])))
-        (is (= {:op ::bq/RoutineList :bigquery client :datasetId "d" :opts nil} (bqc/->RoutineList [client "d"])))
-        (is (= {:op ::bq/RoutineList :bigquery nil :datasetId "d" :opts {:pageSize 10}} (bqc/->RoutineList ["d" {:pageSize 10}])))
+        (is (= {:op ::bq/RoutineList :bigquery client :datasetId {:dataset "d"} :opts nil} (bqc/->RoutineList [client "d"])))
+        (is (= {:op ::bq/RoutineList :bigquery nil :datasetId {:dataset "d"} :opts {:pageSize 10}} (bqc/->RoutineList ["d" {:pageSize 10}])))
         (is (= {:op ::bq/RoutineList :bigquery client :datasetId dataset-id :opts nil} (bqc/->RoutineList [client "p" "d"])))
-        (is (= {:op ::bq/RoutineList :bigquery client :datasetId "d" :opts {:pageSize 10}} (bqc/->RoutineList [client "d" {:pageSize 10}])))
+        (is (= {:op ::bq/RoutineList :bigquery client :datasetId {:dataset "d"} :opts {:pageSize 10}} (bqc/->RoutineList [client "d" {:pageSize 10}])))
         (is (= {:op ::bq/RoutineList :bigquery nil :datasetId dataset-id :opts {:pageSize 10}} (bqc/->RoutineList ["p" "d" {:pageSize 10}])))
         (is (= {:op ::bq/RoutineList :bigquery client :datasetId dataset-id :opts {:pageSize 10}} (bqc/->RoutineList [client "p" "d" {:pageSize 10}])))
         (is (= {:op ::bq/RoutineList :bigquery client :datasetId dataset-id :opts {:pageSize 10}} (bqc/->RoutineList [{:bigquery client :datasetId dataset-id :opts {:pageSize 10}}])) "callRecord")))
@@ -354,13 +352,13 @@
   (and
     (testing "list-models (->ModelList)"
       (and
-        (is (= {:op ::bq/ModelList :bigquery nil    :datasetId "d"            :opts nil}            (bqc/->ModelList ["d"])))
+        (is (= {:op ::bq/ModelList :bigquery nil    :datasetId {:dataset "d"}           :opts nil}            (bqc/->ModelList ["d"])))
         (is (= {:op ::bq/ModelList :bigquery nil    :datasetId {:dataset "d"} :opts nil}            (bqc/->ModelList [{:dataset "d"}])))
         (is (= {:op ::bq/ModelList :bigquery nil    :datasetId dataset-id     :opts nil}            (bqc/->ModelList ["p" "d"])))
-        (is (= {:op ::bq/ModelList :bigquery client :datasetId "d"            :opts nil}            (bqc/->ModelList [client "d"])))
-        (is (= {:op ::bq/ModelList :bigquery nil    :datasetId "d"            :opts {:pageSize 10}} (bqc/->ModelList ["d" {:pageSize 10}])))
+        (is (= {:op ::bq/ModelList :bigquery client :datasetId {:dataset "d"}           :opts nil}            (bqc/->ModelList [client "d"])))
+        (is (= {:op ::bq/ModelList :bigquery nil    :datasetId {:dataset "d"}           :opts {:pageSize 10}} (bqc/->ModelList ["d" {:pageSize 10}])))
         (is (= {:op ::bq/ModelList :bigquery client :datasetId dataset-id     :opts nil}            (bqc/->ModelList [client "p" "d"])))
-        (is (= {:op ::bq/ModelList :bigquery client :datasetId "d"            :opts {:pageSize 10}} (bqc/->ModelList [client "d" {:pageSize 10}])))
+        (is (= {:op ::bq/ModelList :bigquery client :datasetId {:dataset "d"}           :opts {:pageSize 10}} (bqc/->ModelList [client "d" {:pageSize 10}])))
         (is (= {:op ::bq/ModelList :bigquery nil    :datasetId dataset-id     :opts {:pageSize 10}} (bqc/->ModelList ["p" "d" {:pageSize 10}])))
         (is (= {:op ::bq/ModelList :bigquery client :datasetId dataset-id     :opts {:pageSize 10}} (bqc/->ModelList [client "p" "d" {:pageSize 10}])))
         (is (= {:op ::bq/ModelList :bigquery client :datasetId dataset-id     :opts {:pageSize 10}} (bqc/->ModelList [{:bigquery client :datasetId dataset-id :opts {:pageSize 10}}])) "callRecord")))
@@ -403,56 +401,56 @@
 
 (deftest iam-test
   (and
-    (testing "get-iam-policy (->GetIamPolicy)"
+    (testing "get-iam-policy (->IamPolicyGet)"
       (and
-        (is (= {:op ::bq/GetIamPolicy :bigquery nil :tableId table-id :opts nil} (bqc/->GetIamPolicy [table-id])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery client :tableId table-id :opts nil} (bqc/->GetIamPolicy [client table-id])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery nil :tableId table-id :opts nil} (bqc/->GetIamPolicy ["d" "t"])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery nil :tableId table-id :opts {:requestedPolicyVersion 1}} (bqc/->GetIamPolicy [table-id {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery client :tableId table-id :opts nil} (bqc/->GetIamPolicy [client "d" "t"])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery client :tableId table-id :opts {:requestedPolicyVersion 1}} (bqc/->GetIamPolicy [client table-id {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery nil :tableId {:project "p" :dataset "d" :table "t"} :opts nil} (bqc/->GetIamPolicy ["p" "d" "t"])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery nil :tableId table-id :opts {:requestedPolicyVersion 1}} (bqc/->GetIamPolicy ["d" "t" {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :opts nil} (bqc/->GetIamPolicy [client "p" "d" "t"])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery client :tableId table-id :opts {:requestedPolicyVersion 1}} (bqc/->GetIamPolicy [client "d" "t" {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :opts {:requestedPolicyVersion 1}} (bqc/->GetIamPolicy [client "p" "d" "t" {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/GetIamPolicy :bigquery client :tableId table-id :opts {:requestedPolicyVersion 1}} (bqc/->GetIamPolicy [{:bigquery client :tableId table-id :opts {:requestedPolicyVersion 1}}])) "callRecord")
-        (let [call (bqc/->GetIamPolicy [mock-table])]
-          (is (and (= (:op call) ::bq/GetIamPolicy) (g/valid? ::bq/GetIamPolicy call)) "mock table resolve"))))
-    (testing "set-iam-policy (->SetIamPolicy)"
+        (is (= {:op ::bq/IamPolicyGet :bigquery nil :tableId table-id :opts nil} (bqc/->IamPolicyGet [table-id])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery client :tableId table-id :opts nil} (bqc/->IamPolicyGet [client table-id])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery nil :tableId table-id :opts nil} (bqc/->IamPolicyGet ["d" "t"])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery nil :tableId table-id :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicyGet [table-id {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery client :tableId table-id :opts nil} (bqc/->IamPolicyGet [client "d" "t"])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery client :tableId table-id :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicyGet [client table-id {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery nil :tableId {:project "p" :dataset "d" :table "t"} :opts nil} (bqc/->IamPolicyGet ["p" "d" "t"])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery nil :tableId table-id :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicyGet ["d" "t" {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :opts nil} (bqc/->IamPolicyGet [client "p" "d" "t"])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery client :tableId table-id :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicyGet [client "d" "t" {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicyGet [client "p" "d" "t" {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPolicyGet :bigquery client :tableId table-id :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicyGet [{:bigquery client :tableId table-id :opts {:requestedPolicyVersion 1}}])) "callRecord")
+        (let [call (bqc/->IamPolicyGet [mock-table])]
+          (is (and (= (:op call) ::bq/IamPolicyGet) (g/valid? ::bq/IamPolicyGet call)) "mock table resolve"))))
+    (testing "set-iam-policy (->IamPolicySet)"
       (and
-        (is (= {:op ::bq/SetIamPolicy :bigquery nil :tableId table-id :policy {:bindings [] :version 0} :opts nil} (bqc/->SetIamPolicy [table-id {:bindings [] :version 0}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts nil} (bqc/->SetIamPolicy [client table-id {:bindings [] :version 0}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery nil :tableId table-id :policy {:bindings [] :version 0} :opts nil} (bqc/->SetIamPolicy ["d" "t" {:bindings [] :version 0}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery nil :tableId table-id :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->SetIamPolicy [table-id {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts nil} (bqc/->SetIamPolicy [client "d" "t" {:bindings [] :version 0}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery nil :tableId {:project "p" :dataset "d" :table "t"} :policy {:bindings [] :version 0} :opts nil} (bqc/->SetIamPolicy ["p" "d" "t" {:bindings [] :version 0}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->SetIamPolicy [client table-id {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
-        (is (thrown? Exception (bqc/->SetIamPolicy ["d" "t" {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :policy {:bindings [] :version 0} :opts nil} (bqc/->SetIamPolicy [client "p" "d" "t" {:bindings [] :version 0}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->SetIamPolicy [client "d" "t" {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery nil :tableId {:project "p" :dataset "d" :table "t"} :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->SetIamPolicy ["p" "d" "t" {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->SetIamPolicy [client "p" "d" "t" {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/SetIamPolicy :bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->SetIamPolicy [{:bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}}])) "callRecord")
-        (let [call (bqc/->SetIamPolicy [mock-table {:bindings [] :version 0}])]
-          (is (and (= (:op call) ::bq/SetIamPolicy) (g/valid? ::bq/SetIamPolicy call)) "mock table resolve"))))
-    (testing "test-iam-permissions (->TestIamPermissions)"
+        (is (= {:op ::bq/IamPolicySet :bigquery nil :tableId table-id :policy {:bindings [] :version 0} :opts nil} (bqc/->IamPolicySet [table-id {:bindings [] :version 0}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts nil} (bqc/->IamPolicySet [client table-id {:bindings [] :version 0}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery nil :tableId table-id :policy {:bindings [] :version 0} :opts nil} (bqc/->IamPolicySet ["d" "t" {:bindings [] :version 0}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery nil :tableId table-id :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicySet [table-id {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts nil} (bqc/->IamPolicySet [client "d" "t" {:bindings [] :version 0}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery nil :tableId {:project "p" :dataset "d" :table "t"} :policy {:bindings [] :version 0} :opts nil} (bqc/->IamPolicySet ["p" "d" "t" {:bindings [] :version 0}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicySet [client table-id {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
+        (is (thrown? Exception (bqc/->IamPolicySet ["d" "t" {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :policy {:bindings [] :version 0} :opts nil} (bqc/->IamPolicySet [client "p" "d" "t" {:bindings [] :version 0}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicySet [client "d" "t" {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery nil :tableId {:project "p" :dataset "d" :table "t"} :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicySet ["p" "d" "t" {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicySet [client "p" "d" "t" {:bindings [] :version 0} {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPolicySet :bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}} (bqc/->IamPolicySet [{:bigquery client :tableId table-id :policy {:bindings [] :version 0} :opts {:requestedPolicyVersion 1}}])) "callRecord")
+        (let [call (bqc/->IamPolicySet [mock-table {:bindings [] :version 0}])]
+          (is (and (= (:op call) ::bq/IamPolicySet) (g/valid? ::bq/IamPolicySet call)) "mock table resolve"))))
+    (testing "test-iam-permissions (->IamPermissionsTest)"
       (and
-        (is (= {:op ::bq/TestIamPermissions :bigquery nil   :tableId table-id :permissions ["p1"] :opts nil} (bqc/->TestIamPermissions [table-id ["p1"]])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery client :tableId table-id :permissions ["p1"] :opts nil} (bqc/->TestIamPermissions [client table-id ["p1"]])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery nil    :tableId table-id :permissions ["p1"] :opts nil} (bqc/->TestIamPermissions ["d" "t" ["p1"]])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery nil :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->TestIamPermissions [table-id ["p1"] {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery client :tableId table-id :permissions ["p1"] :opts nil} (bqc/->TestIamPermissions [client "d" "t" ["p1"]])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery nil :tableId {:project "p" :dataset "d" :table "t"} :permissions ["p1"] :opts nil} (bqc/->TestIamPermissions ["p" "d" "t" ["p1"]])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery client :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->TestIamPermissions [client table-id ["p1"] {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery nil :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->TestIamPermissions ["d" "t" ["p1"] {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :permissions ["p1"] :opts nil} (bqc/->TestIamPermissions [client "p" "d" "t" ["p1"]])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery client :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->TestIamPermissions [client "d" "t" ["p1"] {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery nil :tableId {:project "p" :dataset "d" :table "t"} :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->TestIamPermissions ["p" "d" "t" ["p1"] {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->TestIamPermissions [client "p" "d" "t" ["p1"] {:requestedPolicyVersion 1}])))
-        (is (= {:op ::bq/TestIamPermissions :bigquery client :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->TestIamPermissions [{:bigquery client :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}}])) "callRecord")
-        (let [call (bqc/->TestIamPermissions [mock-table ["p1"]])]
-          (is (and (= (:op call) ::bq/TestIamPermissions) (g/valid? ::bq/TestIamPermissions call)) "mock table resolve"))))))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery nil   :tableId table-id :permissions ["p1"] :opts nil} (bqc/->IamPermissionsTest [table-id ["p1"]])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery client :tableId table-id :permissions ["p1"] :opts nil} (bqc/->IamPermissionsTest [client table-id ["p1"]])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery nil    :tableId table-id :permissions ["p1"] :opts nil} (bqc/->IamPermissionsTest ["d" "t" ["p1"]])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery nil :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->IamPermissionsTest [table-id ["p1"] {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery client :tableId table-id :permissions ["p1"] :opts nil} (bqc/->IamPermissionsTest [client "d" "t" ["p1"]])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery nil :tableId {:project "p" :dataset "d" :table "t"} :permissions ["p1"] :opts nil} (bqc/->IamPermissionsTest ["p" "d" "t" ["p1"]])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery client :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->IamPermissionsTest [client table-id ["p1"] {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery nil :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->IamPermissionsTest ["d" "t" ["p1"] {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :permissions ["p1"] :opts nil} (bqc/->IamPermissionsTest [client "p" "d" "t" ["p1"]])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery client :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->IamPermissionsTest [client "d" "t" ["p1"] {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery nil :tableId {:project "p" :dataset "d" :table "t"} :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->IamPermissionsTest ["p" "d" "t" ["p1"] {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery client :tableId {:project "p" :dataset "d" :table "t"} :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->IamPermissionsTest [client "p" "d" "t" ["p1"] {:requestedPolicyVersion 1}])))
+        (is (= {:op ::bq/IamPermissionsTest :bigquery client :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}} (bqc/->IamPermissionsTest [{:bigquery client :tableId table-id :permissions ["p1"] :opts {:requestedPolicyVersion 1}}])) "callRecord")
+        (let [call (bqc/->IamPermissionsTest [mock-table ["p1"]])]
+          (is (and (= (:op call) ::bq/IamPermissionsTest) (g/valid? ::bq/IamPermissionsTest call)) "mock table resolve"))))))
 
 (deftest query-test
   (and

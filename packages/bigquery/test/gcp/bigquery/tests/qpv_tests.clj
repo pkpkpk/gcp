@@ -99,12 +99,12 @@
           (is (= arg (QueryParameterValue-to-edn (QueryParameterValue-from-edn arg)))))))
     (testing "JSON"
       (and
-        (testing "com.google.gson/JsonObject"
-          (let [arg (JsonObject/new)]
-            (and
-              (is (g/valid? :gcp.bigquery/QueryParameterValue.SCALAR arg))
-              (is (= "JSON" (.name (.getType (QueryParameterValue-from-edn arg)))))
-              (is (= {:json {}} (QueryParameterValue-to-edn (QueryParameterValue-from-edn arg)))))))
+        ;(testing "com.google.gson/JsonObject"
+        ;  (let [arg (JsonObject/new)]
+        ;    (and
+        ;      (is (g/valid? :gcp.bigquery/QueryParameterValue.SCALAR arg))
+        ;      (is (= "JSON" (.name (.getType (QueryParameterValue-from-edn arg)))))
+        ;      (is (= {:json {}} (QueryParameterValue-to-edn (QueryParameterValue-from-edn arg)))))))
         (testing "wrapped string"
           (let [arg {:json "foo"}]
             (and

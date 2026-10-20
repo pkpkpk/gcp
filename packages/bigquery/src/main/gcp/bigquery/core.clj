@@ -45,178 +45,201 @@
                client))))))
 
 (def registry
-  {:gcp.bigquery/clientable
+  {::string-name [:string {:min 1 :gen/max 1}]
+
+   ::client
    [:or
+    {:gcp/key       ::client
+     :error/message "a BigQuery client, options map, or nil for default"
+     :error/example "{:project \"my-project\"}"}
     (g/instance-schema com.google.cloud.bigquery.BigQuery)
     :gcp.bigquery/BigQueryOptions
-    [:map [:bigquery [:or :gcp.bigquery/BigQueryOptions
-                      (g/instance-schema com.google.cloud.bigquery.BigQuery)]]]]
+    [:map [:bigquery [:or :gcp.bigquery/BigQueryOptions (g/instance-schema com.google.cloud.bigquery.BigQuery)]]]]
 
-   ::PositionalParameters
-   [:sequential :gcp.bigquery/QueryParameterValue]
+   ::dataset     [:or :gcp.bigquery/DatasetId [:map [:datasetId :gcp.bigquery/DatasetId]]]
+   ::table       [:or :gcp.bigquery/TableId [:map [:tableId :gcp.bigquery/TableId]]]
+   ::job         [:or [:ref ::string-name] :gcp.bigquery/JobId [:map [:jobId :gcp.bigquery/JobId]]]
+   ::routine     [:or :gcp.bigquery/RoutineId [:map [:routineId :gcp.bigquery/RoutineId]]]
+   ::model       [:or :gcp.bigquery/ModelId [:map [:modelId :gcp.bigquery/ModelId]]]
+
+   ::insert-rows [:sequential {:min 1 :gen/max 1} :gcp.bigquery/InsertAllRequest$RowToInsert]
+
+   ::query       [:string {:min 1 :gen/max 1}]
 
    ::NamedParameters
-   [:map-of [:or 'simple-keyword? [:string {:min 1}]] [:maybe :gcp.bigquery/QueryParameterValue]]
+   [:map-of {:gcp/key       ::NamedParameters
+             :gen/max       3
+             :error/message "map of parameter name to value, e.g. {:foo \"bar\"}"
+             :error/example "{:foo \"bar\"}"}
+    [:or 'simple-keyword? [:string {:min 1}]]
+    :gcp.bigquery/QueryParameterValue]
+
+   ::PositionalParameters
+   [:sequential {:gcp/key       ::PositionalParameters
+                 :gen/max       3
+                 :error/message "vector of parameter values in order, e.g. [\"val1\" \"val2\"]"
+                 :error/example "[\"val1\" \"val2\"]"}
+    :gcp.bigquery/QueryParameterValue]
 
    :gcp.bigquery/DatasetList
    [:map {:doc "cmd definition for bq.listDatasets()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:projectId {:optional true} [:maybe :string]]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.DatasetListOption]]]
 
    :gcp.bigquery/DatasetGet
    [:map {:doc "cmd definition for bq.getDataset()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:datasetId :gcp.bigquery/DatasetId]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.DatasetOption]]]
 
    :gcp.bigquery/DatasetCreate
    [:map {:doc "cmd definition for bq.create(datasetInfo)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:datasetInfo :gcp.bigquery/DatasetInfo]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.DatasetOption]]]
 
    :gcp.bigquery/DatasetUpdate
    [:map {:doc "cmd definition for bq.update(datasetInfo)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:datasetInfo :gcp.bigquery/DatasetInfo]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.DatasetOption]]]
 
    :gcp.bigquery/DatasetDelete
    [:map {:doc "cmd definition for bq.delete(datasetId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:datasetId :gcp.bigquery/DatasetId]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.DatasetDeleteOption]]]
 
    :gcp.bigquery/TableList
    [:map {:doc "cmd definition for bq.listTables(datasetId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:datasetId :gcp.bigquery/DatasetId]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.TableListOption]]]
 
    :gcp.bigquery/TableListPartitions
    [:map {:doc "cmd definition for bq.listPartitions(tableId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:tableId :gcp.bigquery/TableId]]
 
    :gcp.bigquery/TableGet
    [:map {:doc "cmd definition for bq.getTable()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:tableId :gcp.bigquery/TableId]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.TableOption]]]
 
    :gcp.bigquery/TableCreate
    [:map {:doc "cmd definition for bq.create(tableInfo)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:tableInfo :gcp.bigquery/TableInfo]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.TableOption]]]
 
    :gcp.bigquery/TableUpdate
    [:map {:doc "cmd definition for bq.update(tableInfo)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:tableInfo :gcp.bigquery/TableInfo]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.TableOption]]]
 
    :gcp.bigquery/TableDelete
    [:map {:doc "cmd definition for bq.delete(tableId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:tableId :gcp.bigquery/TableId]]
 
    :gcp.bigquery/TableListData
    [:map {:doc "cmd definition for bq.listTableData()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:tableId :gcp.bigquery/TableId]
     [:schema {:optional true} [:maybe :gcp.bigquery/Schema]]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.TableDataListOption]]]
 
    :gcp.bigquery/RoutineList
    [:map {:doc "cmd definition for bq.listRoutines(datasetId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:datasetId :gcp.bigquery/DatasetId]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.RoutineListOption]]]
 
    :gcp.bigquery/RoutineGet
    [:map {:doc "cmd definition for bq.getRoutine()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:routineId :gcp.bigquery/RoutineId]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.RoutineOption]]]
 
    :gcp.bigquery/RoutineCreate
    [:map {:doc "cmd definition for bq.create(routineInfo)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:routineInfo :gcp.bigquery/RoutineInfo]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.RoutineOption]]]
 
    :gcp.bigquery/RoutineUpdate
    [:map {:doc "cmd definition for bq.update(routineInfo)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:routineInfo :gcp.bigquery/RoutineInfo]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.RoutineOption]]]
 
    :gcp.bigquery/RoutineDelete
    [:map {:doc "cmd definition for bq.delete(routineId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:routineId :gcp.bigquery/RoutineId]]
 
    :gcp.bigquery/ModelList
    [:map {:doc "cmd definition for bq.listModels(datasetId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:datasetId :gcp.bigquery/DatasetId]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.ModelListOption]]]
 
    :gcp.bigquery/ModelGet
    [:map {:doc "cmd definition for bq.getModel()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:modelId :gcp.bigquery/ModelId]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.ModelOption]]]
 
    :gcp.bigquery/ModelUpdate
    [:map {:doc "cmd definition for bq.update(modelInfo)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:modelInfo :gcp.bigquery/ModelInfo]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.ModelOption]]]
 
    :gcp.bigquery/ModelDelete
    [:map {:doc "cmd definition for bq.delete(modelId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:modelId :gcp.bigquery/ModelId]]
 
    :gcp.bigquery/JobList
    [:map {:doc "cmd definition for bq.listJobs()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.JobListOption]]]
 
    :gcp.bigquery/JobCancel
    [:map {:doc "cmd definition for bq.cancel(jobId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:jobId :gcp.bigquery/JobId]]
 
    :gcp.bigquery/JobCreate
    [:map {:doc "cmd definition for bq.create(jobInfo)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:jobInfo :gcp.bigquery/JobInfo]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.JobOption]]]
 
    :gcp.bigquery/JobGet
    [:map {:doc "cmd definition for bq.getJob(jobId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:jobId :gcp.bigquery/JobId]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.JobOption]]]
 
    :gcp.bigquery/JobUpdate
    [:map {:doc "cmd definition for bq.update(jobInfo)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:jobInfo :gcp.bigquery/JobInfo]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.JobOption]]]
 
    :gcp.bigquery/JobDelete
    [:map {:doc "cmd definition for bq.delete(jobId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:jobId :gcp.bigquery/JobId]]
 
    :gcp.bigquery/JobWaitFor
    [:map {:doc "cmd definition for job.waitFor()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:jobId :gcp.bigquery/JobId]
     [:retryOptions {:optional true}
      [:maybe [:sequential :gcp.foreign.com.google.cloud/RetryOption]]]
@@ -224,44 +247,44 @@
 
    :gcp.bigquery/JobIsDone
    [:map {:doc "cmd definition for job.isDone()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:jobId :gcp.bigquery/JobId]]
 
-   :gcp.bigquery/GetIamPolicy
-   [:map {:doc "cmd definition for bq.getIamPolicy(tableId)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+   :gcp.bigquery/IamPolicyGet
+   [:map {:doc "cmd definition for bq.IamPolicyGet(tableId)"}
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:tableId :gcp.bigquery/TableId]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.IAMOption]]]
 
-   :gcp.bigquery/SetIamPolicy
-   [:map {:doc "cmd definition for bq.setIamPolicy(tableId, policy)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+   :gcp.bigquery/IamPolicySet
+   [:map {:doc "cmd definition for bq.IamPolicySet(tableId, policy)"}
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:tableId :gcp.bigquery/TableId]
     [:policy ::cloud/Policy]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.IAMOption]]]
 
-   :gcp.bigquery/TestIamPermissions
-   [:map {:doc "cmd definition for bq.testIamPermissions(tableId, permissions)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+   :gcp.bigquery/IamPermissionsTest
+   [:map {:doc "cmd definition for bq.IamPermissionsTest(tableId, permissions)"}
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:tableId :gcp.bigquery/TableId]
     [:permissions [:sequential :string]]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.IAMOption]]]
 
    :gcp.bigquery/InsertAll
    [:map {:doc "cmd definition for bq.insertAll(insertAllRequest)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:insertAllRequest :gcp.bigquery/InsertAllRequest]]
 
    :gcp.bigquery/Query
    [:map {:doc "cmd definition for bq.query(configuration)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:configuration :gcp.bigquery/QueryJobConfiguration]
     [:jobId {:optional true} [:maybe :gcp.bigquery/JobId]]
     [:opts {:optional true} [:maybe :gcp.bigquery/BigQuery.JobOption]]]
 
    :gcp.bigquery/QueryWithTimeout
    [:map {:doc "cmd definition for bq.queryWithTimeout(configuration, timeoutMs)"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:configuration :gcp.bigquery/QueryJobConfiguration]
     [:timeoutMs :int]
     [:jobId {:optional true} [:maybe :gcp.bigquery/JobId]]
@@ -269,47 +292,93 @@
 
    :gcp.bigquery/ConnectionCreate
    [:map {:doc "cmd definition for bq.createConnection()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:connectionSettings {:optional true} [:maybe :gcp.bigquery/ConnectionSettings]]]
 
    :gcp.bigquery/Writer
    [:map {:doc "cmd definition for bq.writer()"}
-    [:bigquery {:optional true} [:maybe [:ref :gcp.bigquery/clientable]]]
+    [:bigquery {:optional true} [:maybe [:ref ::client]]]
     [:writeChannelConfiguration :gcp.bigquery/WriteChannelConfiguration]
-    [:jobId {:optional true} [:maybe :gcp.bigquery/JobId]]]})
+    [:jobId {:optional true} [:maybe :gcp.bigquery/JobId]]]
+   })
 
 (g/include-registry! "gcp.bigquery.core" registry)
 
 (defmulti execute! :op)
 
-#!----------------------------------------------------------------------------------------------------------------------
-;; must be in [<name> [:catn [<name> <schema>]]] pattern to get recovered by key
+;; TODO job needs location?
 
-(def ^:private list-datasets-args
+(defn- id-value
+  [m id-key value-key]
+  (if (map? m)
+    (if-let [id (get m id-key)]
+      (id-value id id-key value-key)
+      (get m value-key))
+    m))
+
+;(defn- resolve-id
+;  "Resolve map-or-string IDs to canonical map form."
+;  [m {:keys [project dataset table model routine job]}]
+;  (if (map? m)
+;    m
+;    (cond-> {}
+;            project (assoc :project (id-value project :projectId :project))
+;            dataset (assoc :dataset (id-value dataset :datasetId :dataset))
+;            table (assoc :table (id-value table :tableId :table))
+;            model (assoc :model (id-value model :modelId :model))
+;            routine (assoc :routine (id-value routine :routineId :routine))
+;            job (assoc :job (id-value job :jobId :job)))))
+
+(defn- resolve-id
+  "Resolve map-or-string IDs to canonical map form."
+  [m {:keys [project dataset table model routine] :as parsed}]
+  (assert (nil? (:job parsed)))
+  (if (map? m)
+    m
+    (cond-> {}
+            project  (assoc :project (id-value project :projectId :project))
+            dataset  (assoc :dataset (id-value dataset :datasetId :dataset))
+            table    (assoc :table (id-value table :tableId :table))
+            model    (assoc :model (id-value model :modelId :model))
+            routine  (assoc :routine (id-value routine :routineId :routine)))))
+
+(defn- resolve-job-id
+  "Resolve a ::job value to canonical JobId map form."
+  [job]
+  (cond
+    (string? job) {:job job}
+    (and (map? job) (contains? job :jobId)) (:jobId job)
+    :else job))
+
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! DatasetList
+
+(def DatasetList-arities
   {0 [:catn]
    1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/DatasetList]]]
       [:project [:catn [:projectId :string]]]
       [:opts [:catn [:opts :gcp.bigquery/BigQuery.DatasetListOption]]]
-      [:client [:catn [:clientable :gcp.bigquery/clientable]]]]
+      [:client [:catn [:client ::client]]]]
    2 [:altn
       [:project-opts [:catn [:projectId :string] [:opts :gcp.bigquery/BigQuery.DatasetListOption]]]
-      [:client-project [:catn [:clientable :gcp.bigquery/clientable] [:projectId :string]]]
-      [:client-opts [:catn [:clientable :gcp.bigquery/clientable] [:opts :gcp.bigquery/BigQuery.DatasetListOption]]]]
+      [:client-project [:catn [:client ::client] [:projectId :string]]]
+      [:client-opts [:catn [:client ::client] [:opts :gcp.bigquery/BigQuery.DatasetListOption]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
+      [:client ::client]
       [:projectId :string]
       [:opts :gcp.bigquery/BigQuery.DatasetListOption]]})
 
 (dwim/defdwim ->DatasetList
               {:facade    gcp.bigquery/list-datasets
                :cmd       :gcp.bigquery/DatasetList
-               :arities   list-datasets-args
-               :normalize (fn [{:keys [clientable projectId opts cmd] :as parsed}]
+               :arities   DatasetList-arities
+               :normalize (fn [{:keys [client projectId opts cmd] :as _parsed}]
                             (if cmd
                               (assoc cmd :op :gcp.bigquery/DatasetList)
                               {:op        :gcp.bigquery/DatasetList
-                               :bigquery  clientable
+                               :bigquery  client
                                :projectId projectId
                                :opts      opts}))})
 
@@ -323,28 +392,29 @@
 
 #!----------------------------------------------------------------------------------------------------------------------
 
-(def ^:private create-datasets-args
+(def DatasetCreate-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/DatasetCreate]]]
-      [:datasetId [:catn [:datasetId :gcp.bigquery/DatasetId]]]
-      [:datasetInfo [:catn [:datasetInfo :gcp.bigquery/DatasetInfo]]]]
+      [:dataset [:catn [:dataset ::dataset]]]]
    2 [:altn
-      [:datasetId-opts [:catn [:datasetId :gcp.bigquery/DatasetId] [:opts :gcp.bigquery/BigQuery.DatasetOption]]]
-      [:datasetInfo-opts [:catn [:datasetInfo :gcp.bigquery/DatasetInfo] [:opts :gcp.bigquery/BigQuery.DatasetOption]]]
-      [:client-dataset [:catn [:clientable :gcp.bigquery/clientable] [:datasetInfo :gcp.bigquery/DatasetInfo]]]]
-   3 [:altn
-      [:client-id-opts [:catn [:clientable :gcp.bigquery/clientable] [:datasetId :gcp.bigquery/DatasetId] [:opts :gcp.bigquery/BigQuery.DatasetOption]]]
-      [:client-info-opts [:catn [:clientable :gcp.bigquery/clientable] [:datasetInfo :gcp.bigquery/DatasetInfo] [:opts :gcp.bigquery/BigQuery.DatasetOption]]]]})
+      [:dataset-opts   [:catn [:dataset ::dataset]  [:opts :gcp.bigquery/BigQuery.DatasetOption]]]
+      [:client-dataset [:catn [:client ::client]  [:dataset ::dataset]]]]
+   3 [:catn
+      [:client ::client]
+      [:dataset ::dataset]
+      [:opts :gcp.bigquery/BigQuery.DatasetOption]]})
 
 (dwim/defdwim ->DatasetCreate
               {:facade    gcp.bigquery/create-dataset
                :cmd       :gcp.bigquery/DatasetCreate
-               :arities   create-datasets-args
-               :normalize (fn [{:keys [cmd datasetId datasetInfo clientable opts] :as cr}]
+               :arities   DatasetCreate-arities
+               :normalize (fn [{:keys [cmd client dataset opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/DatasetCreate))
                                 {:op          :gcp.bigquery/DatasetCreate
-                                 :bigquery    clientable
-                                 :datasetInfo (or datasetInfo {:datasetId datasetId})
+                                 :bigquery    client
+                                 :datasetInfo (if (:datasetId dataset)
+                                                dataset
+                                                {:datasetId dataset})
                                  :opts        opts}))})
 
 (defmethod execute! :gcp.bigquery/DatasetCreate [{:keys [bigquery datasetInfo opts]}]
@@ -356,26 +426,26 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; DatasetUpdate
 
-(def ^:private update-dataset-args
+(def DatasetUpdate-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/DatasetUpdate]]]
       [:datasetInfo [:catn [:datasetInfo :gcp.bigquery/DatasetInfo]]]]
    2 [:altn
       [:datasetInfo-opts [:catn [:datasetInfo :gcp.bigquery/DatasetInfo] [:opts :gcp.bigquery/BigQuery.DatasetOption]]]
-      [:client-datasetInfo [:catn [:clientable :gcp.bigquery/clientable] [:datasetInfo :gcp.bigquery/DatasetInfo]]]]
+      [:client-datasetInfo [:catn [:client ::client] [:datasetInfo :gcp.bigquery/DatasetInfo]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
+      [:client ::client]
       [:datasetInfo :gcp.bigquery/DatasetInfo]
       [:opts :gcp.bigquery/BigQuery.DatasetOption]]})
 
 (dwim/defdwim ->DatasetUpdate
               {:facade    gcp.bigquery/update-dataset
                :cmd       :gcp.bigquery/DatasetUpdate
-               :arities   update-dataset-args
-               :normalize (fn [{:keys [cmd clientable datasetInfo opts]}]
+               :arities   DatasetUpdate-arities
+               :normalize (fn [{:keys [cmd client datasetInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/DatasetUpdate))
                                 {:op          :gcp.bigquery/DatasetUpdate
-                                 :bigquery    clientable
+                                 :bigquery    client
                                  :datasetInfo datasetInfo
                                  :opts        opts}))})
 
@@ -388,34 +458,28 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; DatasetGet
 
-(def ^:private get-dataset-args
+(def DatasetGet-arities
   {1 [:altn
-      [:cmd [:catn [:cmd :gcp.bigquery/DatasetGet]]]
-      [:datasetId [:catn [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]]]]]
+      [:cmd       [:catn [:cmd :gcp.bigquery/DatasetGet]]]
+      [:dataset   [:catn [:dataset ::dataset]]]]
    2 [:altn
-      [:datasetId-opts [:catn
-                        [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]]
-                        [:opts :gcp.bigquery/BigQuery.DatasetOption]]]
-      [:client-datasetId [:catn
-                          [:clientable :gcp.bigquery/clientable]
-                          [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]]]]]
+      [:dataset-opts   [:catn [:dataset ::dataset] [:opts :gcp.bigquery/BigQuery.DatasetOption]]]
+      [:client-dataset [:catn [:client ::client] [:dataset ::dataset]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]]
+      [:client ::client]
+      [:dataset ::dataset]
       [:opts :gcp.bigquery/BigQuery.DatasetOption]]})
 
 (dwim/defdwim ->DatasetGet
               {:facade    gcp.bigquery/get-dataset
                :cmd       :gcp.bigquery/DatasetGet
-               :arities   get-dataset-args
-               :normalize (fn [{:keys [cmd clientable datasetId opts]}]
+               :arities   DatasetGet-arities
+               :normalize (fn [{:keys [cmd client dataset opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/DatasetGet))
-                                (let [resolved-dataset-id (if (:datasetId datasetId)
-                                                            (:datasetId datasetId)
-                                                            datasetId)]
+                                (let [resolved-id (get dataset :datasetId (resolve-id dataset parsed))]
                                   {:op        :gcp.bigquery/DatasetGet
-                                   :bigquery  clientable
-                                   :datasetId resolved-dataset-id
+                                   :bigquery  client
+                                   :datasetId resolved-id
                                    :opts      opts})))})
 
 (defmethod execute! :gcp.bigquery/DatasetGet [{:keys [bigquery datasetId opts]}]
@@ -427,34 +491,28 @@
 #!----------------------------------------------------------------------------------------------------------------------
 #! DatasetDelete
 
-(def ^:private delete-dataset-args
+(def DatasetDelete-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/DatasetDelete]]]
-      [:datasetId [:catn [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]]]]]
+      [:dataset [:catn [:dataset ::dataset]]]]
    2 [:altn
-      [:datasetId-opts [:catn
-                        [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]]
-                        [:opts :gcp.bigquery/BigQuery.DatasetDeleteOption]]]
-      [:client-datasetId [:catn
-                          [:clientable :gcp.bigquery/clientable]
-                          [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]]]]]
+      [:dataset-opts [:catn [:dataset ::dataset] [:opts :gcp.bigquery/BigQuery.DatasetDeleteOption]]]
+      [:client-dataset [:catn [:client ::client] [:dataset ::dataset]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]]
+      [:client ::client]
+      [:dataset ::dataset]
       [:opts :gcp.bigquery/BigQuery.DatasetDeleteOption]]})
 
 (dwim/defdwim ->DatasetDelete
               {:facade    gcp.bigquery/delete-dataset
                :cmd       :gcp.bigquery/DatasetDelete
-               :arities   delete-dataset-args
-               :normalize (fn [{:keys [cmd clientable datasetId opts]}]
+               :arities   DatasetDelete-arities
+               :normalize (fn [{:keys [cmd client dataset opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/DatasetDelete))
-                                (let [resolved-dataset-id (if (:datasetId datasetId)
-                                                            (:datasetId datasetId)
-                                                            datasetId)]
+                                (let [resolved-id (get dataset :datasetId (resolve-id dataset parsed))]
                                   {:op        :gcp.bigquery/DatasetDelete
-                                   :bigquery  clientable
-                                   :datasetId resolved-dataset-id
+                                   :bigquery  client
+                                   :datasetId resolved-id
                                    :opts      opts})))})
 
 (defmethod execute! :gcp.bigquery/DatasetDelete [{:keys [bigquery datasetId opts]}]
@@ -466,22 +524,28 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; TableList
 
-(def ^:private list-tables-args
+(def ^:private TableList-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/TableList]]]
-      [:datasetId [:catn [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]]]]]
+      [:dataset [:catn [:dataset ::dataset]]]]
    2 [:altn
-      [:project-dataset [:catn [:project :string] [:dataset :string]]]
-      [:datasetId-opts [:catn [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]] [:opts :gcp.bigquery/BigQuery.TableListOption]]]
-      [:client-datasetId [:catn [:clientable :gcp.bigquery/clientable] [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]]]]]
+      [:project-dataset [:catn [:project ::string-name] [:dataset ::string-name]]]
+      [:dataset-opts [:catn [:dataset ::dataset] [:opts :gcp.bigquery/BigQuery.TableListOption]]]
+      [:client-dataset [:catn [:client ::client] [:dataset ::dataset]]]]
    3 [:altn
-      [:project-dataset-opts [:catn [:project :string] [:dataset :string] [:opts :gcp.bigquery/BigQuery.TableListOption]]]
-      [:client-project-dataset [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string]]]
-      [:client-datasetId-opts [:catn [:clientable :gcp.bigquery/clientable] [:datasetId [:or :gcp.bigquery/DatasetId :gcp.bigquery/DatasetInfo]] [:opts :gcp.bigquery/BigQuery.TableListOption]]]]
+      [:project-dataset-opts [:catn
+                              [:project ::string-name]
+                              [:dataset ::string-name]
+                              [:opts :gcp.bigquery/BigQuery.TableListOption]]]
+      [:client-project-dataset [:catn
+                                [:client ::client]
+                                [:project ::string-name]
+                                [:dataset ::string-name]]]
+      [:client-dataset-opts [:catn [:client ::client] [:dataset ::dataset] [:opts :gcp.bigquery/BigQuery.TableListOption]]]]
    4 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
       [:opts :gcp.bigquery/BigQuery.TableListOption]]})
 
 (defn keywordize-map [m]
@@ -504,15 +568,13 @@
 (dwim/defdwim ->TableList
               {:facade    gcp.bigquery/list-tables
                :cmd       :gcp.bigquery/TableList
-               :arities   list-tables-args
-               :normalize (fn [{:keys [cmd clientable project dataset datasetId opts]}]
+               :arities   TableList-arities
+               :normalize (fn [{:keys [cmd client dataset opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableList))
-                                (let [resolved-dataset-id (or (if (:datasetId datasetId) (:datasetId datasetId) datasetId)
-                                                              (cond-> {:dataset dataset}
-                                                                      project (assoc :project project)))]
+                                (let [resolved-id (get dataset :datasetId (resolve-id dataset parsed))]
                                   {:op        :gcp.bigquery/TableList
-                                   :bigquery  clientable
-                                   :datasetId resolved-dataset-id
+                                   :bigquery  client
+                                   :datasetId resolved-id
                                    :opts      opts})))})
 
 (defmethod execute! :gcp.bigquery/TableList [{:keys [bigquery datasetId opts]}]
@@ -525,34 +587,32 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; TableListPartitions
 
-(def ^:private list-partitions-args
+(def ^:private TableListPartitions-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/TableListPartitions]]]
-      [:tableId [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]]]]
+      [:table [:catn [:table ::table]]]]
    2 [:altn
-      [:client-tableId [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]]]
-      [:dataset-table [:catn [:dataset :string] [:table :string]]]]
+      [:client-table [:catn [:client ::client] [:table ::table]]]
+      [:dataset-table [:catn [:dataset ::string-name] [:table ::string-name]]]]
    3 [:altn
-      [:client-dataset-table [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string]]]
-      [:project-dataset-table [:catn [:project :string] [:dataset :string] [:table :string]]]]
+      [:client-dataset-table [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name]]]
+      [:project-dataset-table [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name]]]]
    4 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:table :string]]})
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:table ::string-name]]})
 
 (dwim/defdwim ->TableListPartitions
               {:facade    gcp.bigquery/list-partitions
                :cmd       :gcp.bigquery/TableListPartitions
-               :arities   list-partitions-args
-               :normalize (fn [{:keys [cmd clientable project dataset table tableId]}]
+               :arities   TableListPartitions-arities
+               :normalize (fn [{:keys [cmd client table] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableListPartitions))
-                                (let [resolved-table-id (or (if (:tableId tableId) (:tableId tableId) tableId)
-                                                            (cond-> {:dataset dataset :table table}
-                                                                    project (assoc :project project)))]
+                                (let [resolved-id (get table :tableId (resolve-id table parsed))]
                                   {:op       :gcp.bigquery/TableListPartitions
-                                   :bigquery clientable
-                                   :tableId  resolved-table-id})))})
+                                   :bigquery client
+                                   :tableId  resolved-id})))})
 
 (defmethod execute! :gcp.bigquery/TableListPartitions [{:keys [bigquery tableId]}]
   (let [client (client bigquery)
@@ -562,26 +622,26 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; TableCreate
 
-(def ^:private create-table-args
+(def ^:private TableCreate-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/TableCreate]]]
       [:tableInfo [:catn [:tableInfo :gcp.bigquery/TableInfo]]]]
    2 [:altn
-      [:client-tableInfo [:catn [:clientable :gcp.bigquery/clientable] [:tableInfo :gcp.bigquery/TableInfo]]]
+      [:client-tableInfo [:catn [:client ::client] [:tableInfo :gcp.bigquery/TableInfo]]]
       [:tableInfo-opts [:catn [:tableInfo :gcp.bigquery/TableInfo] [:opts :gcp.bigquery/BigQuery.TableOption]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
+      [:client ::client]
       [:tableInfo :gcp.bigquery/TableInfo]
       [:opts :gcp.bigquery/BigQuery.TableOption]]})
 
 (dwim/defdwim ->TableCreate
               {:facade    gcp.bigquery/create-table
                :cmd       :gcp.bigquery/TableCreate
-               :arities   create-table-args
-               :normalize (fn [{:keys [cmd clientable tableInfo opts]}]
+               :arities   TableCreate-arities
+               :normalize (fn [{:keys [cmd client tableInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableCreate))
                                 {:op        :gcp.bigquery/TableCreate
-                                 :bigquery  clientable
+                                 :bigquery  client
                                  :tableInfo tableInfo
                                  :opts      opts}))})
 
@@ -594,26 +654,26 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; TableUpdate
 
-(def ^:private update-table-args
+(def ^:private TableUpdate-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/TableUpdate]]]
       [:tableInfo [:catn [:tableInfo :gcp.bigquery/TableInfo]]]]
    2 [:altn
-      [:client-tableInfo [:catn [:clientable :gcp.bigquery/clientable] [:tableInfo :gcp.bigquery/TableInfo]]]
+      [:client-tableInfo [:catn [:client ::client] [:tableInfo :gcp.bigquery/TableInfo]]]
       [:tableInfo-opts [:catn [:tableInfo :gcp.bigquery/TableInfo] [:opts :gcp.bigquery/BigQuery.TableOption]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
+      [:client ::client]
       [:tableInfo :gcp.bigquery/TableInfo]
       [:opts :gcp.bigquery/BigQuery.TableOption]]})
 
 (dwim/defdwim ->TableUpdate
               {:facade    gcp.bigquery/update-table
                :cmd       :gcp.bigquery/TableUpdate
-               :arities   update-table-args
-               :normalize (fn [{:keys [cmd clientable tableInfo opts]}]
+               :arities   TableUpdate-arities
+               :normalize (fn [{:keys [cmd client tableInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableUpdate))
                                 {:op        :gcp.bigquery/TableUpdate
-                                 :bigquery  clientable
+                                 :bigquery  client
                                  :tableInfo tableInfo
                                  :opts      opts}))})
 
@@ -626,47 +686,40 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; TableGet
 
-(def ^:private get-table-args
+(def ^:private TableGet-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/TableGet]]]
-      [:tableId [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]]]]
+      [:table [:catn [:table ::table]]]]
    2 [:altn
-      [:dataset-table [:catn [:dataset :string] [:table :string]]]
-      [:datasetId-table [:catn [:dataset :gcp.bigquery/DatasetId] [:table :string]]]
-      [:tableId-opts [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:opts :gcp.bigquery/BigQuery.TableOption]]]
-      [:client-tableId [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]]]]
+      [:dataset-table-name [:catn [:dataset ::dataset] [:table ::string-name]]]
+      [:table-opts [:catn [:table ::table] [:opts :gcp.bigquery/BigQuery.TableOption]]]
+      [:client-tableId [:catn [:client ::client] [:table ::table]]]]
    3 [:altn
-      [:project-dataset-table [:catn [:project :string] [:dataset :string] [:table :string]]]
-      [:dataset-table-opts [:catn [:dataset :string] [:table :string] [:opts :gcp.bigquery/BigQuery.TableOption]]]
-      [:client-dataset-table [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string]]]
-      [:client-tableId-opts [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:opts :gcp.bigquery/BigQuery.TableOption]]]]
+      [:project-dataset-table [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name]]]
+      [:dataset-table-opts [:catn [:dataset ::string-name] [:table ::string-name] [:opts :gcp.bigquery/BigQuery.TableOption]]]
+      [:client-dataset-table [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name]]]
+      [:client-tableId-opts [:catn [:client ::client] [:table ::table] [:opts :gcp.bigquery/BigQuery.TableOption]]]]
    4 [:altn
-      [:project-dataset-table-opts [:catn [:project :string] [:dataset :string] [:table :string] [:opts :gcp.bigquery/BigQuery.TableOption]]]
-      [:client-project-dataset-table [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string] [:table :string]]]
-      [:client-dataset-table-opts [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string] [:opts :gcp.bigquery/BigQuery.TableOption]]]]
+      [:project-dataset-table-opts [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:opts :gcp.bigquery/BigQuery.TableOption]]]
+      [:client-project-dataset-table [:catn [:client ::client] [:project ::string-name] [:dataset ::string-name] [:table ::string-name]]]
+      [:client-dataset-table-opts [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name] [:opts :gcp.bigquery/BigQuery.TableOption]]]]
    5 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:table :string]
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:table ::string-name]
       [:opts :gcp.bigquery/BigQuery.TableOption]]})
 
 (dwim/defdwim ->TableGet
               {:facade    gcp.bigquery/get-table
                :cmd       :gcp.bigquery/TableGet
-               :arities   get-table-args
-               :normalize (fn [{:keys [cmd clientable project dataset table tableId opts]}]
+               :arities   TableGet-arities
+               :normalize (fn [{:keys [cmd client table opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableGet))
-                                (let [resolved-table-id
-                                      (or (if (:tableId tableId) (:tableId tableId) tableId)
-                                          (cond-> (assoc (if (map? dataset)
-                                                           dataset
-                                                           {:dataset dataset})
-                                                    :table table)
-                                                  project (assoc :project project)))]
+                                (let [resolved-id (get table :tableId (resolve-id table parsed))]
                                   {:op       :gcp.bigquery/TableGet
-                                   :bigquery clientable
-                                   :tableId  resolved-table-id
+                                   :bigquery client
+                                   :tableId  resolved-id
                                    :opts     opts})))})
 
 (defmethod execute! :gcp.bigquery/TableGet [{:keys [bigquery tableId opts]}]
@@ -678,34 +731,32 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; TableDelete
 
-(def ^:private delete-table-args
+(def ^:private TableDelete-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/TableDelete]]]
-      [:tableId [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]]]]
+      [:table [:catn [:table ::table]]]]
    2 [:altn
-      [:client-tableId [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]]]
-      [:dataset-table [:catn [:dataset :string] [:table :string]]]]
+      [:client-table [:catn [:client ::client] [:table ::table]]]
+      [:dataset-table [:catn [:dataset ::string-name] [:table ::string-name]]]]
    3 [:altn
-      [:client-dataset-table [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string]]]
-      [:project-dataset-table [:catn [:project :string] [:dataset :string] [:table :string]]]]
+      [:client-dataset-table [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name]]]
+      [:project-dataset-table [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name]]]]
    4 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:table :string]]})
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:table ::string-name]]})
 
 (dwim/defdwim ->TableDelete
               {:facade    gcp.bigquery/delete-table
                :cmd       :gcp.bigquery/TableDelete
-               :arities   delete-table-args
-               :normalize (fn [{:keys [cmd clientable project dataset table tableId]}]
+               :arities   TableDelete-arities
+               :normalize (fn [{:keys [cmd client table] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableDelete))
-                                (let [resolved-table-id (or (if (:tableId tableId) (:tableId tableId) tableId)
-                                                            (cond-> {:dataset dataset :table table}
-                                                                    project (assoc :project project)))]
+                                (let [resolved-id (get table :tableId (resolve-id table parsed))]
                                   {:op       :gcp.bigquery/TableDelete
-                                   :bigquery clientable
-                                   :tableId  resolved-table-id})))})
+                                   :bigquery client
+                                   :tableId  resolved-id})))})
 
 (defmethod execute! :gcp.bigquery/TableDelete [{:keys [bigquery tableId]}]
   (let [client (client bigquery)
@@ -715,56 +766,54 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; TableListData
 
-(def ^:private list-table-data-args
+(def ^:private TableListData-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/TableListData]]]
-      [:tableId [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]]]]
+      [:tableId [:catn [:table ::table]]]]
    2 [:altn
-      [:client-tableId [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]]]
-      [:dataset-table [:catn [:dataset :string] [:table :string]]]
-      [:tableId-schema [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:schema :gcp.bigquery/Schema]]]
-      [:tableId-opts [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]]
+      [:client-tableId [:catn [:client ::client] [:table ::table]]]
+      [:dataset-table [:catn [:dataset ::string-name] [:table ::string-name]]]
+      [:tableId-schema [:catn [:table ::table] [:schema :gcp.bigquery/Schema]]]
+      [:tableId-opts [:catn [:table ::table] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]]
    3 [:altn
-      [:client-dataset-table [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string]]]
-      [:client-tableId-schema [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:schema :gcp.bigquery/Schema]]]
-      [:client-tableId-opts [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
-      [:project-dataset-table [:catn [:project :string] [:dataset :string] [:table :string]]]
-      [:dataset-table-schema [:catn [:dataset :string] [:table :string] [:schema :gcp.bigquery/Schema]]]
-      [:dataset-table-opts [:catn [:dataset :string] [:table :string] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
-      [:tableId-schema-opts [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:schema :gcp.bigquery/Schema] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]]
+      [:client-dataset-table [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name]]]
+      [:client-tableId-schema [:catn [:client ::client] [:table ::table] [:schema :gcp.bigquery/Schema]]]
+      [:client-tableId-opts [:catn [:client ::client] [:table ::table] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+      [:project-dataset-table [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name]]]
+      [:dataset-table-schema [:catn [:dataset ::string-name] [:table ::string-name] [:schema :gcp.bigquery/Schema]]]
+      [:dataset-table-opts [:catn [:dataset ::string-name] [:table ::string-name] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+      [:tableId-schema-opts [:catn [:table ::table] [:schema :gcp.bigquery/Schema] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]]
    4 [:altn
-      [:client-project-dataset-table [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string] [:table :string]]]
-      [:client-dataset-table-schema [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string] [:schema :gcp.bigquery/Schema]]]
-      [:client-dataset-table-opts [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
-      [:client-tableId-schema-opts [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:schema :gcp.bigquery/Schema] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
-      [:project-dataset-table-schema [:catn [:project :string] [:dataset :string] [:table :string] [:schema :gcp.bigquery/Schema]]]
-      [:project-dataset-table-opts [:catn [:project :string] [:dataset :string] [:table :string] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
-      [:dataset-table-schema-opts [:catn [:dataset :string] [:table :string] [:schema :gcp.bigquery/Schema] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]]
+      [:client-project-dataset-table [:catn [:client ::client] [:project ::string-name] [:dataset ::string-name] [:table ::string-name]]]
+      [:client-dataset-table-schema [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name] [:schema :gcp.bigquery/Schema]]]
+      [:client-dataset-table-opts [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+      [:client-tableId-schema-opts [:catn [:client ::client] [:table ::table] [:schema :gcp.bigquery/Schema] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+      [:project-dataset-table-schema [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:schema :gcp.bigquery/Schema]]]
+      [:project-dataset-table-opts [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+      [:dataset-table-schema-opts [:catn [:dataset ::string-name] [:table ::string-name] [:schema :gcp.bigquery/Schema] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]]
    5 [:altn
-      [:client-project-dataset-table-schema [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string] [:table :string] [:schema :gcp.bigquery/Schema]]]
-      [:client-project-dataset-table-opts [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string] [:table :string] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
-      [:client-dataset-table-schema-opts [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string] [:schema :gcp.bigquery/Schema] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
-      [:project-dataset-table-schema-opts [:catn [:project :string] [:dataset :string] [:table :string] [:schema :gcp.bigquery/Schema] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]]
+      [:client-project-dataset-table-schema [:catn [:client ::client] [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:schema :gcp.bigquery/Schema]]]
+      [:client-project-dataset-table-opts [:catn [:client ::client] [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+      [:client-dataset-table-schema-opts [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name] [:schema :gcp.bigquery/Schema] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+      [:project-dataset-table-schema-opts [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:schema :gcp.bigquery/Schema] [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]]
    6 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:table :string]
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:table ::string-name]
       [:schema :gcp.bigquery/Schema]
       [:opts :gcp.bigquery/BigQuery.TableDataListOption]]})
 
 (dwim/defdwim ->TableListData
               {:facade    gcp.bigquery/list-table-data
                :cmd       :gcp.bigquery/TableListData
-               :arities   list-table-data-args
-               :normalize (fn [{:keys [cmd clientable project dataset table tableId schema opts]}]
+               :arities   TableListData-arities
+               :normalize (fn [{:keys [cmd client table schema opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableListData))
-                                (let [resolved-table-id (or (if (:tableId tableId) (:tableId tableId) tableId)
-                                                            (cond-> {:dataset dataset :table table}
-                                                                    project (assoc :project project)))]
+                                (let [resolved-id (get table :tableId (resolve-id table parsed))]
                                   {:op       :gcp.bigquery/TableListData
-                                   :bigquery clientable
-                                   :tableId  resolved-table-id
+                                   :bigquery client
+                                   :tableId  resolved-id
                                    :schema   schema
                                    :opts     opts})))})
 
@@ -777,73 +826,28 @@
               (.listTableData client tableId opts))]
     (custom/TableResult-to-edn res)))
 
-#!----------------------------------------------------------------------------------------------------------------------
-;; InsertAll
-
-(def ^:private insert-all-args
-  {1 [:altn
-      [:cmd [:catn [:cmd :gcp.bigquery/InsertAll]]]
-      [:insertAllRequest [:catn [:insertAllRequest :gcp.bigquery/InsertAllRequest]]]]
-   2 [:altn
-      [:client-request [:catn [:clientable :gcp.bigquery/clientable] [:insertAllRequest :gcp.bigquery/InsertAllRequest]]]
-      [:tableId-rows
-       [:catn
-        [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]
-        [:rows [:sequential {:min 1} :gcp.bigquery/InsertAllRequest$RowToInsert]]]]]
-   3 [:altn
-      [:client-tableId-rows [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:rows [:sequential {:min 1} :gcp.bigquery/InsertAllRequest$RowToInsert]]]]
-      [:dataset-table-rows [:catn [:dataset :string] [:table :string] [:rows [:sequential {:min 1} :gcp.bigquery/InsertAllRequest$RowToInsert]]]]]
-   4 [:altn
-      [:client-dataset-table-rows [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string] [:rows [:sequential {:min 1} :gcp.bigquery/InsertAllRequest$RowToInsert]]]]
-      [:project-dataset-table-rows [:catn [:project :string] [:dataset :string] [:table :string] [:rows [:sequential {:min 1} :gcp.bigquery/InsertAllRequest$RowToInsert]]]]]
-   5 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:table :string]
-      [:rows [:sequential {:min 1} :gcp.bigquery/InsertAllRequest$RowToInsert]]]})
-
-(dwim/defdwim ->InsertAll
-              {:facade    gcp.bigquery/insert-all
-               :cmd       :gcp.bigquery/InsertAll
-               :arities   insert-all-args
-               :normalize (fn [{:keys [cmd clientable project dataset table tableId rows insertAllRequest]}]
-                            (or (some-> cmd (assoc :op :gcp.bigquery/InsertAll))
-                                (let [resolved-table-id (or (if (:tableId tableId) (:tableId tableId) tableId)
-                                                            (cond-> {:dataset dataset :table table}
-                                                                    project (assoc :project project)))
-                                      request           (or insertAllRequest {:table resolved-table-id :rows rows})]
-                                  {:op               :gcp.bigquery/InsertAll
-                                   :bigquery         clientable
-                                   :insertAllRequest request})))})
-
-(defmethod execute! :gcp.bigquery/InsertAll [{:keys [insertAllRequest bigquery]}]
-  (let [client (client bigquery)
-        request (custom/InsertAllRequest-from-edn insertAllRequest)]
-    (InsertAllResponse/to-edn (.insertAll client request))))
-
-#!----------------------------------------------------------------------------------------------------------------------
+;;----------------------------------------------------------------------------------------------------------------------
 ;; JobList
 
-(def ^:private list-jobs-args
+(def ^:private JobList-arities
   {0 [:catn]
    1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/JobList]]]
-      [:client [:catn [:clientable :gcp.bigquery/clientable]]]
+      [:client [:catn [:client ::client]]]
       [:opts [:catn [:opts :gcp.bigquery/BigQuery.JobListOption]]]]
    2 [:catn
-      [:clientable :gcp.bigquery/clientable]
+      [:client ::client]
       [:opts :gcp.bigquery/BigQuery.JobListOption]]})
 
 (dwim/defdwim ->JobList
-              {:facade    gcp.bigquery/list-jobs
-               :cmd       :gcp.bigquery/JobList
-               :arities   list-jobs-args
-               :normalize (fn [{:keys [cmd clientable opts]}]
+              {:facade gcp.bigquery/list-jobs
+               :cmd :gcp.bigquery/JobList
+               :arities JobList-arities
+               :normalize (fn [{:keys [cmd client opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/JobList))
-                                {:op       :gcp.bigquery/JobList
-                                 :bigquery clientable
-                                 :opts     opts}))})
+                                {:op :gcp.bigquery/JobList
+                                 :bigquery client
+                                 :opts opts}))})
 
 (defmethod execute! :gcp.bigquery/JobList [{:keys [bigquery opts]}]
   (let [client (client bigquery)
@@ -852,66 +856,38 @@
     (binding [g/*strict-mode* false]
       (map (bound-fn [j] (JobInfo/to-edn j)) (seq (.iterateAll res))))))
 
-#!----------------------------------------------------------------------------------------------------------------------
-;; JobCancel
-
-(def ^:private cancel-job-args
-  {1 [:altn
-      [:cmd [:catn [:cmd :gcp.bigquery/JobCancel]]]
-      [:jobId [:catn [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]]
-   2 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]})
-
-(dwim/defdwim ->JobCancel
-              {:facade    gcp.bigquery/cancel-job
-               :cmd       :gcp.bigquery/JobCancel
-               :arities   cancel-job-args
-               :normalize (fn [{:keys [cmd clientable jobId]}]
-                            (or (some-> cmd (assoc :op :gcp.bigquery/JobCancel))
-                                (let [resolved-job-id (cond
-                                                        (string? jobId) {:job jobId}
-                                                        (:jobId jobId) (:jobId jobId)
-                                                        :else jobId)]
-                                  {:op       :gcp.bigquery/JobCancel
-                                   :bigquery clientable
-                                   :jobId    resolved-job-id})))})
-
-(defmethod execute! :gcp.bigquery/JobList [{:keys [bigquery opts]}]
-  (let [client (client bigquery)
-        opts (BQ/JobListOption-Array-from-edn opts)
-        res (.listJobs client opts)]
-    (binding [g/*strict-mode* false]
-      (map (bound-fn [j] (JobInfo/to-edn j)) (seq (.iterateAll res))))))
-
-#!----------------------------------------------------------------------------------------------------------------------
+;;----------------------------------------------------------------------------------------------------------------------
 ;; JobCreate
 
-(def ^:private create-job-args
+(def ^:private JobCreate-arities
   {1 [:altn
-      [:cmd [:catn [:cmd (mu/dissoc :gcp.bigquery/JobCreate :op (g/mopts))]]]
-      [:jobInfo [:catn [:jobInfo [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]]]]]
+      [:cmd [:catn [:cmd :gcp.bigquery/JobCreate]]]
+      [:jobInfo [:catn
+                 [:jobInfo [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]]]]]
    2 [:altn
-      [:client-jobInfo [:catn [:clientable :gcp.bigquery/clientable] [:jobInfo [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]]]]
-      [:jobInfo-opts [:catn [:jobInfo [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]] [:opts :gcp.bigquery/BigQuery.JobOption]]]]
+      [:client-jobInfo [:catn
+                        [:client ::client]
+                        [:jobInfo [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]]]]
+      [:jobInfo-opts [:catn
+                      [:jobInfo [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]]
+                      [:opts :gcp.bigquery/BigQuery.JobOption]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
+      [:client ::client]
       [:jobInfo [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]]
       [:opts :gcp.bigquery/BigQuery.JobOption]]})
 
 (dwim/defdwim ->JobCreate
-  {:facade    gcp.bigquery/create-job
-   :cmd       :gcp.bigquery/JobCreate
-   :arities   create-job-args
-   :normalize (fn [{:keys [cmd clientable jobInfo opts]}]
-                 (or (some-> cmd (assoc :op :gcp.bigquery/JobCreate))
-                     (let [jobInfo (if (:configuration jobInfo)
-                                     jobInfo
-                                     {:configuration jobInfo})]
-                       {:op       :gcp.bigquery/JobCreate
-                        :bigquery clientable
-                        :jobInfo  jobInfo
-                        :opts     opts})))})
+              {:facade    gcp.bigquery/create-job
+               :cmd       :gcp.bigquery/JobCreate
+               :arities   JobCreate-arities
+               :normalize (fn [{:keys [cmd client jobInfo opts]}]
+                            (or (some-> cmd (assoc :op :gcp.bigquery/JobCreate))
+                                {:op       :gcp.bigquery/JobCreate
+                                 :bigquery client
+                                 :jobInfo  (if (:configuration jobInfo)
+                                             jobInfo
+                                             {:configuration jobInfo})
+                                 :opts     opts}))})
 
 (defmethod execute! :gcp.bigquery/JobCreate
   [{:keys [bigquery jobInfo opts]}]
@@ -920,109 +896,138 @@
         opts (BQ/JobOption-Array-from-edn opts)]
     (JobInfo/to-edn (.create client jobInfo opts))))
 
+
+;;----------------------------------------------------------------------------------------------------------------------
+;; JobCancel
+
+(def ^:private JobCancel-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.bigquery/JobCancel]]]
+      [:job [:catn [:job ::job]]]]
+   2 [:catn
+      [:client ::client]
+      [:job ::job]]})
+
+(dwim/defdwim ->JobCancel
+              {:facade    gcp.bigquery/cancel-job
+               :cmd       :gcp.bigquery/JobCancel
+               :arities   JobCancel-arities
+               :normalize (fn [{:keys [cmd client job] :as parsed}]
+                            (or (some-> cmd (assoc :op :gcp.bigquery/JobCancel))
+                                {:op       :gcp.bigquery/JobCancel
+                                 :bigquery client
+                                 :jobId    (resolve-job-id job)}))})
+
 (defmethod execute! :gcp.bigquery/JobCancel [{:keys [bigquery jobId]}]
   (let [client (client bigquery)
         jobId (JobId/from-edn jobId)]
     (.cancel client jobId)))
 
-#!----------------------------------------------------------------------------------------------------------------------
+;;----------------------------------------------------------------------------------------------------------------------
 ;; JobGet
 
-(def ^:private get-job-args
+(def ^:private JobGet-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/JobGet]]]
-      [:jobId [:catn [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]]
+      [:job [:catn [:job ::job]]]]
    2 [:altn
-      [:jobId-opts [:catn [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]] [:opts :gcp.bigquery/BigQuery.JobOption]]]
-      [:client-jobId [:catn [:clientable :gcp.bigquery/clientable] [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]]
+      [:job-opts [:catn [:job ::job] [:opts :gcp.bigquery/BigQuery.JobOption]]]
+      [:client-job [:catn [:client ::client] [:job ::job]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]
+      [:client ::client]
+      [:job ::job]
       [:opts :gcp.bigquery/BigQuery.JobOption]]})
 
 (dwim/defdwim ->JobGet
               {:facade    gcp.bigquery/get-job
                :cmd       :gcp.bigquery/JobGet
-               :arities   get-job-args
-               :normalize (fn [{:keys [cmd clientable jobId opts]}]
+               :arities   JobGet-arities
+               :normalize (fn [{:keys [cmd client job opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/JobGet))
-                                (let [resolved-job-id (cond
-                                                        (string? jobId) {:job jobId}
-                                                        (:jobId jobId) (:jobId jobId)
-                                                        :else jobId)]
-                                  {:op       :gcp.bigquery/JobGet
-                                   :bigquery clientable
-                                   :jobId    resolved-job-id
-                                   :opts     opts})))})
+                                {:op      :gcp.bigquery/JobGet
+                                 :bigquery client
+                                 :jobId   (resolve-job-id job)
+                                 :opts    opts}))})
 
 (defmethod execute! :gcp.bigquery/JobGet [{:keys [bigquery jobId opts]}]
   (let [client (client bigquery)
-        jobId (JobId/from-edn jobId)
-        opts (BQ/JobOption-Array-from-edn opts)]
+        jobId  (JobId/from-edn jobId)
+        opts   (BQ/JobOption-Array-from-edn opts)]
     (some-> (.getJob client jobId opts) JobInfo/to-edn)))
 
-#!----------------------------------------------------------------------------------------------------------------------
+;;----------------------------------------------------------------------------------------------------------------------
 ;; JobDelete
 
-(def ^:private delete-job-args
+(def ^:private JobDelete-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/JobDelete]]]
-      [:jobId [:catn [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]]
-   2 [:altn
-      [:jobId [:catn [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]
-      [:client-jobId [:catn [:clientable :gcp.bigquery/clientable] [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]]})
+      [:job [:catn [:job ::job]]]]
+   2 [:catn
+      [:client ::client]
+      [:job ::job]]})
 
 (dwim/defdwim ->JobDelete
               {:facade    gcp.bigquery/delete-job
                :cmd       :gcp.bigquery/JobDelete
-               :arities   delete-job-args
-               :normalize (fn [{:keys [cmd clientable jobId]}]
+               :arities   JobDelete-arities
+               :normalize (fn [{:keys [cmd client job] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/JobDelete))
-                                (let [resolved-job-id (cond
-                                                        (string? jobId) {:job jobId}
-                                                        (:jobId jobId) (:jobId jobId)
-                                                        :else jobId)]
-                                  {:op       :gcp.bigquery/JobDelete
-                                   :bigquery clientable
-                                   :jobId    resolved-job-id})))})
+                                {:op      :gcp.bigquery/JobDelete
+                                 :bigquery client
+                                 :jobId   (resolve-job-id job)}))})
 
 (defmethod execute! :gcp.bigquery/JobDelete [{:keys [bigquery jobId]}]
   (let [client (client bigquery)
-        jobId (JobId/from-edn jobId)]
+        jobId  (JobId/from-edn jobId)]
     (.delete client jobId)))
 
-#!----------------------------------------------------------------------------------------------------------------------
+;;----------------------------------------------------------------------------------------------------------------------
 ;; JobWaitFor
 
-(def ^:private wait-for-job-args
+(def ^:private JobWaitFor-arities
   {1 [:altn
-      [:cmd [:catn [:cmd :gcp.bigquery/JobWaitFor]]]
-      [:jobId [:catn [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]]
+      [:cmd [:catn
+             [:cmd :gcp.bigquery/JobWaitFor]]]
+      [:job [:catn
+             [:job ::job]]]]
    2 [:altn
-      [:jobId-opts [:catn [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]] [:opts [:map {:closed true} [:retryOptions {:optional true} [:sequential :gcp.foreign.com.google.cloud/RetryOption]] [:bigQueryRetryConfig {:optional true} :gcp.bigquery/BigQueryRetryConfig]]]]]
-      [:client-jobId [:catn [:clientable :gcp.bigquery/clientable] [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]]
-   3 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]
-      [:opts [:map {:closed true} [:retryOptions {:optional true} [:sequential :gcp.foreign.com.google.cloud/RetryOption]] [:bigQueryRetryConfig {:optional true} :gcp.bigquery/BigQueryRetryConfig]]]]})
+      [:job-opts [:catn
+                  [:job ::job]
+                  [:opts [:map {:closed true}
+                          [:retryOptions {:optional true}
+                           [:sequential :gcp.foreign.com.google.cloud/RetryOption]]
+                          [:bigQueryRetryConfig {:optional true}
+                           :gcp.bigquery/BigQueryRetryConfig]]]]]
+       [:client-job [:catn
+                     [:client ::client]
+                     [:job ::job]]]]
+      3 [:catn
+         [:client ::client]
+         [:job ::job]
+         [:opts [:map {:closed true}
+                 [:retryOptions {:optional true}
+                  [:sequential :gcp.foreign.com.google.cloud/RetryOption]]
+                 [:bigQueryRetryConfig {:optional true}
+                  :gcp.bigquery/BigQueryRetryConfig]]]]
+   })
 
 (dwim/defdwim ->JobWaitFor
-              {:facade    gcp.bigquery/wait-for
-               :cmd       :gcp.bigquery/JobWaitFor
-               :arities   wait-for-job-args
-               :normalize (fn [{:keys [cmd clientable jobId opts]}]
-                            (or (some-> cmd (assoc :op :gcp.bigquery/JobWaitFor))
-                                (let [resolved-job-id (cond
-                                                        (string? jobId) {:job jobId}
-                                                        (:jobId jobId) (:jobId jobId)
-                                                        :else jobId)]
-                                  (cond-> {:op       :gcp.bigquery/JobWaitFor
-                                           :bigquery clientable
-                                           :jobId    resolved-job-id}
-                                          (:retryOptions opts) (assoc :retryOptions (:retryOptions opts))
-                                          (:bigQueryRetryConfig opts) (assoc :bigQueryRetryConfig (:bigQueryRetryConfig opts))))))})
+              {:facade  gcp.bigquery/wait-for
+               :cmd     :gcp.bigquery/JobWaitFor
+               :arities JobWaitFor-arities
+               :normalize
+               (fn [{:keys [cmd client job opts]}]
+                 (or (some-> cmd (assoc :op :gcp.bigquery/JobWaitFor))
+                     (cond-> {:op      :gcp.bigquery/JobWaitFor
+                              :bigquery client
+                              :jobId    (resolve-job-id job)}
+                             (:retryOptions opts)
+                             (assoc :retryOptions (:retryOptions opts))
+                             (:bigQueryRetryConfig opts)
+                             (assoc :bigQueryRetryConfig (:bigQueryRetryConfig opts)))))})
 
-(defmethod execute! :gcp.bigquery/JobWaitFor [{:keys [bigquery jobId retryOptions bigQueryRetryConfig]}]
+(defmethod execute! :gcp.bigquery/JobWaitFor
+  [{:keys [bigquery jobId retryOptions bigQueryRetryConfig]}]
   (let [client (client bigquery)
         jobId (JobId/from-edn jobId)
         job (.getJob client jobId (make-array BigQuery$JobOption 0))]
@@ -1045,87 +1050,92 @@
 
                       :else
                       (.waitFor job (make-array RetryOption 0)))]
-            (binding [g/*strict-mode* false] (JobInfo/to-edn job)))
+            (binding [g/*strict-mode* false]
+              (JobInfo/to-edn job)))
           (catch com.google.cloud.bigquery.BigQueryException e
             (throw (BigQueryException/to-edn e))))))))
 
-#!----------------------------------------------------------------------------------------------------------------------
+;;----------------------------------------------------------------------------------------------------------------------
 ;; JobIsDone
 
 (def ^:private is-done-job-args
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/JobIsDone]]]
-      [:jobId [:catn [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]]
+      [:job [:catn [:job ::job]]]]
    2 [:altn
-      [:client-jobId [:catn [:clientable :gcp.bigquery/clientable] [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]
-      [:jobId-opts [:catn [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]] [:opts [:map {:closed true} [:bigQueryRetryConfig {:optional true} :gcp.bigquery/BigQueryRetryConfig]]]]]]
+      [:client-job [:catn [:client ::client] [:job ::job]]]
+      [:job-opts [:catn
+                  [:job ::job]
+                  [:opts [:map {:closed true}
+                          [:bigQueryRetryConfig {:optional true}
+                           :gcp.bigquery/BigQueryRetryConfig]]]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]
-      [:opts [:map {:closed true} [:bigQueryRetryConfig {:optional true} :gcp.bigquery/BigQueryRetryConfig]]]]})
+      [:client ::client]
+      [:job ::job]
+      [:opts [:map {:closed true}
+              [:bigQueryRetryConfig {:optional true}
+               :gcp.bigquery/BigQueryRetryConfig]]]]})
 
 (dwim/defdwim ->JobIsDone
-              {:facade    gcp.bigquery/done?
-               :cmd       :gcp.bigquery/JobIsDone
-               :arities   is-done-job-args
-               :normalize (fn [{:keys [cmd clientable jobId opts]}]
+              {:facade gcp.bigquery/done?
+               :cmd :gcp.bigquery/JobIsDone
+               :arities is-done-job-args
+               :normalize (fn [{:keys [cmd client job opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/JobIsDone))
-                                (let [resolved-job-id (cond
-                                                        (string? jobId) {:job jobId}
-                                                        (:jobId jobId) (:jobId jobId)
-                                                        :else jobId)]
-                                  (cond-> {:op       :gcp.bigquery/JobIsDone
-                                           :bigquery clientable
-                                           :jobId    resolved-job-id}
-                                          (:bigQueryRetryConfig opts) (assoc :bigQueryRetryConfig (:bigQueryRetryConfig opts))))))})
+                                (cond-> {:op :gcp.bigquery/JobIsDone
+                                         :bigquery client
+                                         :jobId (resolve-job-id job)}
+                                        (:bigQueryRetryConfig opts)
+                                        (assoc :bigQueryRetryConfig (:bigQueryRetryConfig opts)))))})
 
-(defmethod execute! :gcp.bigquery/JobIsDone [{:keys [bigquery jobId]}]
+(defmethod execute! :gcp.bigquery/JobIsDone
+  [{:keys [bigquery jobId]}]
   (let [client (client bigquery)
         jobId (JobId/from-edn jobId)
-        job (.getJob client jobId (into-array BigQuery$JobOption
-                                              [(BigQuery$JobOption/fields
-                                                 (into-array BigQuery$JobField
-                                                             [BigQuery$JobField/STATUS]))]))]
+        job (.getJob client jobId
+                     (into-array BigQuery$JobOption
+                                 [(BigQuery$JobOption/fields
+                                    (into-array BigQuery$JobField
+                                                [BigQuery$JobField/STATUS]))]))]
     (if job
       (if-let [status (.getStatus job)]
         (= JobStatus$State/DONE (.getState status))
         false)
       true)))
 
-#!----------------------------------------------------------------------------------------------------------------------
+;;----------------------------------------------------------------------------------------------------------------------
 ;; RoutineList
 
-(def ^:private list-routines-args
+(def ^:private RoutineList-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/RoutineList]]]
-      [:datasetId [:catn [:datasetId :gcp.bigquery/DatasetId]]]]
+      [:dataset [:catn [:dataset ::dataset]]]]
    2 [:altn
-      [:project-dataset [:catn [:project :string] [:dataset :string]]]
-      [:client-datasetId [:catn [:clientable :gcp.bigquery/clientable] [:datasetId :gcp.bigquery/DatasetId]]]
-      [:datasetId-opts [:catn [:datasetId :gcp.bigquery/DatasetId] [:opts :gcp.bigquery/BigQuery.RoutineListOption]]]]
+      [:project-dataset [:catn [:project ::string-name] [:dataset ::string-name]]]
+      [:dataset-opts [:catn [:dataset ::dataset] [:opts :gcp.bigquery/BigQuery.RoutineListOption]]]
+      [:client-dataset [:catn [:client ::client] [:dataset ::dataset]]]]
    3 [:altn
-      [:client-project-dataset [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string]]]
-      [:client-datasetId-opts [:catn [:clientable :gcp.bigquery/clientable] [:datasetId :gcp.bigquery/DatasetId] [:opts :gcp.bigquery/BigQuery.RoutineListOption]]]
-      [:project-dataset-opts [:catn [:project :string] [:dataset :string] [:opts :gcp.bigquery/BigQuery.RoutineListOption]]]]
+      [:client-project-dataset [:catn [:client ::client] [:project ::string-name] [:dataset ::string-name]]]
+      [:client-dataset-opts [:catn [:client ::client] [:dataset ::dataset] [:opts :gcp.bigquery/BigQuery.RoutineListOption]]]
+      [:project-dataset-opts [:catn [:project ::string-name] [:dataset ::string-name] [:opts :gcp.bigquery/BigQuery.RoutineListOption]]]]
    4 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
       [:opts :gcp.bigquery/BigQuery.RoutineListOption]]})
 
 (dwim/defdwim ->RoutineList
-              {:facade    gcp.bigquery/list-routines
-               :cmd       :gcp.bigquery/RoutineList
-               :arities   list-routines-args
-               :normalize (fn [{:keys [cmd clientable project dataset datasetId opts]}]
+              {:facade gcp.bigquery/list-routines
+               :cmd :gcp.bigquery/RoutineList
+               :arities RoutineList-arities
+               :normalize (fn [{:keys [cmd client project dataset opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/RoutineList))
-                                (let [resolved-dataset-id (or datasetId
-                                                              (cond-> {:dataset dataset}
-                                                                      project (assoc :project project)))]
-                                  {:op        :gcp.bigquery/RoutineList
-                                   :bigquery  clientable
-                                   :datasetId resolved-dataset-id
-                                   :opts      opts})))})
+                                {:op :gcp.bigquery/RoutineList
+                                 :bigquery client
+                                 :datasetId (if (string? dataset)
+                                              (resolve-id dataset parsed)
+                                              (get dataset :datasetId (resolve-id dataset parsed)))
+                                 :opts opts}))})
 
 (defmethod execute! :gcp.bigquery/RoutineList [{:keys [bigquery datasetId opts]}]
   (let [client (client bigquery)
@@ -1134,31 +1144,31 @@
         res (.listRoutines client datasetId opts)]
     (map RoutineInfo/to-edn (seq (.iterateAll res)))))
 
-#!----------------------------------------------------------------------------------------------------------------------
-;; RoutineCreate / RoutineUpdate (shared schema)
+;;----------------------------------------------------------------------------------------------------------------------
+;; RoutineCreate
 
-(def ^:private routine-create-args
+(def ^:private RoutineCreate-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/RoutineCreate]]]
       [:routineInfo [:catn [:routineInfo :gcp.bigquery/RoutineInfo]]]]
    2 [:altn
-      [:client-routineInfo [:catn [:clientable :gcp.bigquery/clientable] [:routineInfo :gcp.bigquery/RoutineInfo]]]
+      [:client-routineInfo [:catn [:client ::client] [:routineInfo :gcp.bigquery/RoutineInfo]]]
       [:routineInfo-opts [:catn [:routineInfo :gcp.bigquery/RoutineInfo] [:opts :gcp.bigquery/BigQuery.RoutineOption]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
+      [:client ::client]
       [:routineInfo :gcp.bigquery/RoutineInfo]
       [:opts :gcp.bigquery/BigQuery.RoutineOption]]})
 
 (dwim/defdwim ->RoutineCreate
-              {:facade  gcp.bigquery/create-routine
+              {:facade gcp.bigquery/create-routine
                :cmd :gcp.bigquery/RoutineCreate
-               :arities routine-create-args
-               :normalize (fn [{:keys [cmd clientable routineInfo opts]}]
+               :arities RoutineCreate-arities
+               :normalize (fn [{:keys [cmd client routineInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/RoutineCreate))
-                                {:op          :gcp.bigquery/RoutineCreate
-                                 :bigquery    clientable
+                                {:op :gcp.bigquery/RoutineCreate
+                                 :bigquery client
                                  :routineInfo routineInfo
-                                 :opts        opts}))})
+                                 :opts opts}))})
 
 (defmethod execute! :gcp.bigquery/RoutineCreate [{:keys [bigquery routineInfo opts]}]
   (let [client (client bigquery)
@@ -1166,31 +1176,31 @@
         opts (BQ/RoutineOption-Array-from-edn opts)]
     (RoutineInfo/to-edn (.create client routineInfo opts))))
 
-#!----------------------------------------------------------------------------------------------------------------------
+;;----------------------------------------------------------------------------------------------------------------------
 ;; RoutineUpdate
 
-(def ^:private routine-update-args
+(def ^:private RoutineUpdate-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/RoutineUpdate]]]
       [:routineInfo [:catn [:routineInfo :gcp.bigquery/RoutineInfo]]]]
    2 [:altn
-      [:client-routineInfo [:catn [:clientable :gcp.bigquery/clientable] [:routineInfo :gcp.bigquery/RoutineInfo]]]
+      [:client-routineInfo [:catn [:client ::client] [:routineInfo :gcp.bigquery/RoutineInfo]]]
       [:routineInfo-opts [:catn [:routineInfo :gcp.bigquery/RoutineInfo] [:opts :gcp.bigquery/BigQuery.RoutineOption]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
+      [:client ::client]
       [:routineInfo :gcp.bigquery/RoutineInfo]
       [:opts :gcp.bigquery/BigQuery.RoutineOption]]})
 
 (dwim/defdwim ->RoutineUpdate
-              {:facade  gcp.bigquery/update-routine
+              {:facade gcp.bigquery/update-routine
                :cmd :gcp.bigquery/RoutineUpdate
-               :arities routine-update-args
-               :normalize (fn [{:keys [cmd clientable routineInfo opts]}]
+               :arities RoutineUpdate-arities
+               :normalize (fn [{:keys [cmd client routineInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/RoutineUpdate))
-                                {:op          :gcp.bigquery/RoutineUpdate
-                                 :bigquery    clientable
+                                {:op :gcp.bigquery/RoutineUpdate
+                                 :bigquery client
                                  :routineInfo routineInfo
-                                 :opts        opts}))})
+                                 :opts opts}))})
 
 (defmethod execute! :gcp.bigquery/RoutineUpdate [{:keys [bigquery routineInfo opts]}]
   (let [client (client bigquery)
@@ -1198,45 +1208,44 @@
         opts (BQ/RoutineOption-Array-from-edn opts)]
     (RoutineInfo/to-edn (.update client routineInfo opts))))
 
-#!----------------------------------------------------------------------------------------------------------------------
+;;----------------------------------------------------------------------------------------------------------------------
 ;; RoutineGet
 
-(def ^:private get-routine-args
+(def ^:private RoutineGet-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/RoutineGet]]]
-      [:routineId [:catn [:routineId [:or :gcp.bigquery/RoutineId :gcp.bigquery/RoutineInfo]]]]]
+      [:routine [:catn [:routine ::routine]]]]
    2 [:altn
-      [:client-routineId [:catn [:clientable :gcp.bigquery/clientable] [:routineId [:or :gcp.bigquery/RoutineId :gcp.bigquery/RoutineInfo]]]]
-      [:dataset-routine [:catn [:dataset :string] [:routine :string]]]
-      [:routineId-opts [:catn [:routineId [:or :gcp.bigquery/RoutineId :gcp.bigquery/RoutineInfo]] [:opts :gcp.bigquery/BigQuery.RoutineOption]]]]
+      [:client-routine [:catn [:client ::client] [:routine ::routine]]]
+      [:dataset-routine [:catn [:dataset ::string-name] [:routine ::string-name]]]
+      [:routine-opts [:catn [:routine ::routine] [:opts :gcp.bigquery/BigQuery.RoutineOption]]]]
    3 [:altn
-      [:client-dataset-routine [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:routine :string]]]
-      [:client-routineId-opts [:catn [:clientable :gcp.bigquery/clientable] [:routineId [:or :gcp.bigquery/RoutineId :gcp.bigquery/RoutineInfo]] [:opts :gcp.bigquery/BigQuery.RoutineOption]]]
-      [:project-dataset-routine [:catn [:project :string] [:dataset :string] [:routine :string]]]
-      [:dataset-routine-opts [:catn [:dataset :string] [:routine :string] [:opts :gcp.bigquery/BigQuery.RoutineOption]]]]
+      [:client-dataset-routine [:catn [:client ::client] [:dataset ::string-name] [:routine ::string-name]]]
+      [:client-routine-opts [:catn [:client ::client] [:routine ::routine] [:opts :gcp.bigquery/BigQuery.RoutineOption]]]
+      [:project-dataset-routine [:catn [:project ::string-name] [:dataset ::string-name] [:routine ::string-name]]]
+      [:dataset-routine-opts [:catn [:dataset ::string-name] [:routine ::string-name] [:opts :gcp.bigquery/BigQuery.RoutineOption]]]]
    4 [:altn
-      [:client-project-dataset-routine [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string] [:routine :string]]]
-      [:client-dataset-routine-opts [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:routine :string] [:opts :gcp.bigquery/BigQuery.RoutineOption]]]]
+      [:client-project-dataset-routine [:catn [:client ::client] [:project ::string-name] [:dataset ::string-name] [:routine ::string-name]]]
+      [:client-dataset-routine-opts [:catn [:client ::client] [:dataset ::string-name] [:routine ::string-name] [:opts :gcp.bigquery/BigQuery.RoutineOption]]]]
    5 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:routine :string]
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:routine ::string-name]
       [:opts :gcp.bigquery/BigQuery.RoutineOption]]})
 
 (dwim/defdwim ->RoutineGet
-              {:facade  gcp.bigquery/get-routine
+              {:facade gcp.bigquery/get-routine
                :cmd :gcp.bigquery/RoutineGet
-               :arities get-routine-args
-               :normalize (fn [{:keys [cmd clientable project dataset routine routineId opts]}]
+               :arities RoutineGet-arities
+               :normalize (fn [{:keys [cmd client project dataset routine opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/RoutineGet))
-                                (let [resolved-routine-id (or (if (:routineId routineId) (:routineId routineId) routineId)
-                                                              (cond-> {:dataset dataset :routine routine}
-                                                                      project (assoc :project project)))]
-                                  {:op        :gcp.bigquery/RoutineGet
-                                   :bigquery  clientable
-                                   :routineId resolved-routine-id
-                                   :opts      opts})))})
+                                {:op :gcp.bigquery/RoutineGet
+                                 :bigquery client
+                                 :routineId (if (string? routine)
+                                              (resolve-id routine parsed)
+                                              (get routine :routineId (resolve-id routine parsed)))
+                                 :opts opts}))})
 
 (defmethod execute! :gcp.bigquery/RoutineGet [{:keys [bigquery routineId opts]}]
   (let [client (client bigquery)
@@ -1244,77 +1253,73 @@
         opts (BQ/RoutineOption-Array-from-edn opts)]
     (RoutineInfo/to-edn (.getRoutine client routineId opts))))
 
-#!----------------------------------------------------------------------------------------------------------------------
+;;----------------------------------------------------------------------------------------------------------------------
 ;; RoutineDelete
 
-(def ^:private delete-routine-args
+(def ^:private RoutineDelete-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/RoutineDelete]]]
-      [:routineId [:catn [:routineId [:or :gcp.bigquery/RoutineId :gcp.bigquery/RoutineInfo]]]]]
+      [:routine [:catn [:routine ::routine]]]]
    2 [:altn
-      [:client-routineId [:catn [:clientable :gcp.bigquery/clientable] [:routineId [:or :gcp.bigquery/RoutineId :gcp.bigquery/RoutineInfo]]]]
-      [:dataset-routine [:catn [:dataset :string] [:routine :string]]]]
+      [:client-routine [:catn [:client ::client] [:routine ::routine]]]
+      [:dataset-routine [:catn [:dataset ::string-name] [:routine ::string-name]]]]
    3 [:altn
-      [:client-dataset-routine [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:routine :string]]]
-      [:project-dataset-routine [:catn [:project :string] [:dataset :string] [:routine :string]]]]
+      [:client-dataset-routine [:catn [:client ::client] [:dataset ::string-name] [:routine ::string-name]]]
+      [:project-dataset-routine [:catn [:project ::string-name] [:dataset ::string-name] [:routine ::string-name]]]]
    4 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:routine :string]]})
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:routine ::string-name]]})
 
 (dwim/defdwim ->RoutineDelete
-              {:facade  gcp.bigquery/delete-routine
+              {:facade gcp.bigquery/delete-routine
                :cmd :gcp.bigquery/RoutineDelete
-               :arities delete-routine-args
-               :normalize (fn [{:keys [cmd clientable project dataset routine routineId]}]
+               :arities RoutineDelete-arities
+               :normalize (fn [{:keys [cmd client project dataset routine] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/RoutineDelete))
-                                (let [resolved-routine-id (or (if (:routineId routineId) (:routineId routineId) routineId)
-                                                              (cond-> {:dataset dataset :routine routine}
-                                                                      project (assoc :project project)))]
-                                  {:op        :gcp.bigquery/RoutineDelete
-                                   :bigquery  clientable
-                                   :routineId resolved-routine-id})))})
+                                {:op :gcp.bigquery/RoutineDelete
+                                 :bigquery client
+                                 :routineId (if (string? routine)
+                                              (resolve-id routine parsed)
+                                              (get routine :routineId (resolve-id routine parsed)))}))})
 
 (defmethod execute! :gcp.bigquery/RoutineDelete [{:keys [bigquery routineId]}]
   (let [client (client bigquery)
         routineId (RoutineId/from-edn routineId)]
     (.delete client routineId)))
 
-#!----------------------------------------------------------------------------------------------------------------------
+;;;----------------------------------------------------------------------------------------------------------------------
 ;; ModelList
 
-(def ^:private list-models-args
+(def ModelList-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/ModelList]]]
-      [:datasetId [:catn [:datasetId :gcp.bigquery/DatasetId]]]]
+      [:dataset [:catn [:dataset ::dataset]]]]
    2 [:altn
-      [:project-dataset [:catn [:project :string] [:dataset :string]]]
-      [:client-datasetId [:catn [:clientable :gcp.bigquery/clientable] [:datasetId :gcp.bigquery/DatasetId]]]
-      [:datasetId-opts [:catn [:datasetId :gcp.bigquery/DatasetId] [:opts :gcp.bigquery/BigQuery.ModelListOption]]]]
+      [:project-dataset [:catn [:project ::string-name] [:dataset ::dataset]]]
+      [:client-dataset [:catn [:client ::client] [:dataset ::dataset]]]
+      [:dataset-opts [:catn [:dataset ::dataset] [:opts :gcp.bigquery/BigQuery.ModelListOption]]]]
    3 [:altn
-      [:client-project-dataset [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string]]]
-      [:client-datasetId-opts [:catn [:clientable :gcp.bigquery/clientable] [:datasetId :gcp.bigquery/DatasetId] [:opts :gcp.bigquery/BigQuery.ModelListOption]]]
-      [:project-dataset-opts [:catn [:project :string] [:dataset :string] [:opts :gcp.bigquery/BigQuery.ModelListOption]]]]
+      [:client-project-dataset [:catn [:client ::client] [:project ::string-name] [:dataset ::dataset]]]
+      [:client-dataset-opts [:catn [:client ::client] [:dataset ::dataset] [:opts :gcp.bigquery/BigQuery.ModelListOption]]]
+      [:project-dataset-opts [:catn [:project ::string-name] [:dataset ::dataset] [:opts :gcp.bigquery/BigQuery.ModelListOption]]]]
    4 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
       [:opts :gcp.bigquery/BigQuery.ModelListOption]]})
 
 (dwim/defdwim ->ModelList
               {:facade    gcp.bigquery/list-models
                :cmd       :gcp.bigquery/ModelList
-               :arities   list-models-args
-               :normalize (fn [{:keys [cmd clientable project dataset datasetId opts]}]
+               :arities   ModelList-arities
+               :normalize (fn [{:keys [cmd client dataset opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/ModelList))
-                                (let [resolved-dataset-id (or datasetId
-                                                              (cond-> {:dataset dataset}
-                                                                      project (assoc :project project)))]
-                                  {:op        :gcp.bigquery/ModelList
-                                   :bigquery  clientable
-                                   :datasetId resolved-dataset-id
-                                   :opts      opts})))})
+                                {:op        :gcp.bigquery/ModelList
+                                 :bigquery  client
+                                 :datasetId (get dataset :datasetId (resolve-id dataset parsed))
+                                 :opts      opts}))})
 
 (defmethod execute! :gcp.bigquery/ModelList [{:keys [bigquery datasetId opts]}]
   (let [client (client bigquery)
@@ -1323,29 +1328,29 @@
         res (.listModels client datasetId opts)]
     (map ModelInfo/to-edn (seq (.iterateAll res)))))
 
-;#!----------------------------------------------------------------------------------------------------------------------
-;;; ModelUpdate
 
-(def ^:private update-model-args
+;; ModelUpdate
+
+(def ModelUpdate-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/ModelUpdate]]]
       [:modelInfo [:catn [:modelInfo :gcp.bigquery/ModelInfo]]]]
    2 [:altn
-      [:client-modelInfo [:catn [:clientable :gcp.bigquery/clientable] [:modelInfo :gcp.bigquery/ModelInfo]]]
+      [:client-modelInfo [:catn [:client ::client] [:modelInfo :gcp.bigquery/ModelInfo]]]
       [:modelInfo-opts [:catn [:modelInfo :gcp.bigquery/ModelInfo] [:opts :gcp.bigquery/BigQuery.ModelOption]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
+      [:client ::client]
       [:modelInfo :gcp.bigquery/ModelInfo]
       [:opts :gcp.bigquery/BigQuery.ModelOption]]})
 
 (dwim/defdwim ->ModelUpdate
               {:facade    gcp.bigquery/update-model
                :cmd       :gcp.bigquery/ModelUpdate
-               :arities   update-model-args
-               :normalize (fn [{:keys [cmd clientable modelInfo opts]}]
+               :arities   ModelUpdate-arities
+               :normalize (fn [{:keys [cmd client modelInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/ModelUpdate))
                                 {:op        :gcp.bigquery/ModelUpdate
-                                 :bigquery  clientable
+                                 :bigquery  client
                                  :modelInfo modelInfo
                                  :opts      opts}))})
 
@@ -1355,45 +1360,42 @@
         opts (BQ/ModelOption-Array-from-edn opts)]
     (ModelInfo/to-edn (.update client modelInfo opts))))
 
-;#!----------------------------------------------------------------------------------------------------------------------
-;;; ModelGet
 
-(def ^:private get-model-args
+;; ModelGet
+
+(def ModelGet-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/ModelGet]]]
-      [:modelId [:catn [:modelId [:or :gcp.bigquery/ModelId :gcp.bigquery/ModelInfo]]]]]
+      [:model [:catn [:model ::model]]]]
    2 [:altn
-      [:client-modelId [:catn [:clientable :gcp.bigquery/clientable] [:modelId [:or :gcp.bigquery/ModelId :gcp.bigquery/ModelInfo]]]]
-      [:dataset-model [:catn [:dataset :string] [:model :string]]]
-      [:modelId-opts [:catn [:modelId [:or :gcp.bigquery/ModelId :gcp.bigquery/ModelInfo]] [:opts :gcp.bigquery/BigQuery.ModelOption]]]]
+      [:client-model [:catn [:client ::client] [:model ::model]]]
+      [:dataset-model [:catn [:dataset ::string-name] [:model ::string-name]]]
+      [:model-opts [:catn [:model ::model] [:opts :gcp.bigquery/BigQuery.ModelOption]]]]
    3 [:altn
-      [:client-dataset-model [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:model :string]]]
-      [:client-modelId-opts [:catn [:clientable :gcp.bigquery/clientable] [:modelId [:or :gcp.bigquery/ModelId :gcp.bigquery/ModelInfo]] [:opts :gcp.bigquery/BigQuery.ModelOption]]]
-      [:project-dataset-model [:catn [:project :string] [:dataset :string] [:model :string]]]
-      [:dataset-model-opts [:catn [:dataset :string] [:model :string] [:opts :gcp.bigquery/BigQuery.ModelOption]]]]
+      [:client-dataset-model [:catn [:client ::client] [:dataset ::string-name] [:model ::string-name]]]
+      [:client-model-opts [:catn [:client ::client] [:model ::model] [:opts :gcp.bigquery/BigQuery.ModelOption]]]
+      [:project-dataset-model [:catn [:project ::string-name] [:dataset ::string-name] [:model ::string-name]]]
+      [:dataset-model-opts [:catn [:dataset ::string-name] [:model ::string-name] [:opts :gcp.bigquery/BigQuery.ModelOption]]]]
    4 [:altn
-      [:client-project-dataset-model [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string] [:model :string]]]
-      [:client-dataset-model-opts [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:model :string] [:opts :gcp.bigquery/BigQuery.ModelOption]]]]
+      [:client-project-dataset-model [:catn [:client ::client] [:project ::string-name] [:dataset ::string-name] [:model ::string-name]]]
+      [:client-dataset-model-opts [:catn [:client ::client] [:dataset ::string-name] [:model ::string-name] [:opts :gcp.bigquery/BigQuery.ModelOption]]]]
    5 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:model :string]
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:model ::string-name]
       [:opts :gcp.bigquery/BigQuery.ModelOption]]})
 
 (dwim/defdwim ->ModelGet
               {:facade    gcp.bigquery/get-model
                :cmd       :gcp.bigquery/ModelGet
-               :arities   get-model-args
-               :normalize (fn [{:keys [cmd clientable project dataset model modelId opts]}]
+               :arities   ModelGet-arities
+               :normalize (fn [{:keys [cmd client model opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/ModelGet))
-                                (let [resolved-model-id (or (if (:modelId modelId) (:modelId modelId) modelId)
-                                                            (cond-> {:dataset dataset :model model}
-                                                                    project (assoc :project project)))]
-                                  {:op       :gcp.bigquery/ModelGet
-                                   :bigquery clientable
-                                   :modelId  resolved-model-id
-                                   :opts     opts})))})
+                                {:op       :gcp.bigquery/ModelGet
+                                 :bigquery client
+                                 :modelId  (get model :modelId (resolve-id model parsed))
+                                 :opts     opts}))})
 
 (defmethod execute! :gcp.bigquery/ModelGet [{:keys [bigquery modelId opts]}]
   (let [client (client bigquery)
@@ -1401,37 +1403,34 @@
         opts (BQ/ModelOption-Array-from-edn opts)]
     (ModelInfo/to-edn (.getModel client modelId opts))))
 
-#!----------------------------------------------------------------------------------------------------------------------
+
 ;; ModelDelete
 
-(def ^:private delete-model-args
+(def ModelDelete-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/ModelDelete]]]
-      [:modelId [:catn [:modelId [:or :gcp.bigquery/ModelId :gcp.bigquery/ModelInfo]]]]]
+      [:model [:catn [:model ::model]]]]
    2 [:altn
-      [:client-modelId [:catn [:clientable :gcp.bigquery/clientable] [:modelId [:or :gcp.bigquery/ModelId :gcp.bigquery/ModelInfo]]]]
-      [:dataset-model [:catn [:dataset :string] [:model :string]]]]
+      [:client-model [:catn [:client ::client] [:model ::model]]]
+      [:dataset-model [:catn [:dataset ::string-name] [:model ::string-name]]]]
    3 [:altn
-      [:client-dataset-model [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:model :string]]]
-      [:project-dataset-model [:catn [:project :string] [:dataset :string] [:model :string]]]]
+      [:client-dataset-model [:catn [:client ::client] [:dataset ::string-name] [:model ::string-name]]]
+      [:project-dataset-model [:catn [:project ::string-name] [:dataset ::string-name] [:model ::string-name]]]]
    4 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:model :string]]})
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:model ::string-name]]})
 
 (dwim/defdwim ->ModelDelete
               {:facade    gcp.bigquery/delete-model
                :cmd       :gcp.bigquery/ModelDelete
-               :arities   delete-model-args
-               :normalize (fn [{:keys [cmd clientable project dataset model modelId]}]
+               :arities   ModelDelete-arities
+               :normalize (fn [{:keys [cmd client model] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/ModelDelete))
-                                (let [resolved-model-id (or (if (:modelId modelId) (:modelId modelId) modelId)
-                                                            (cond-> {:dataset dataset :model model}
-                                                                    project (assoc :project project)))]
-                                  {:op       :gcp.bigquery/ModelDelete
-                                   :bigquery clientable
-                                   :modelId  resolved-model-id})))})
+                                {:op       :gcp.bigquery/ModelDelete
+                                 :bigquery client
+                                 :modelId (get model :modelId (resolve-id model parsed))}))})
 
 (defmethod execute! :gcp.bigquery/ModelDelete [{:keys [bigquery modelId]}]
   (let [client (client bigquery)
@@ -1439,103 +1438,89 @@
     (.delete client modelId)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-;; GetIamPolicy
+;; IamPolicyGet
 
-(def ^:private get-iam-policy-args
+(def IamPolicyGet-arities
   {1 [:altn
-      [:cmd [:catn [:cmd :gcp.bigquery/GetIamPolicy]]]
-      [:tableId [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]]]]
+      [:cmd [:catn [:cmd :gcp.bigquery/IamPolicyGet]]]
+      [:table [:catn [:table ::table]]]]
    2 [:altn
-      [:client-tableId [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]]]
-      [:dataset-table [:catn [:dataset :string] [:table :string]]]
-      [:tableId-opts [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
+      [:client-table [:catn [:client ::client] [:table ::table]]]
+      [:dataset-table [:catn [:dataset ::string-name] [:table ::string-name]]]
+      [:table-opts [:catn [:table ::table] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
    3 [:altn
-      [:client-dataset-table [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string]]]
-      [:client-tableId-opts [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]
-      [:project-dataset-table [:catn [:project :string] [:dataset :string] [:table :string]]]
-      [:dataset-table-opts [:catn [:dataset :string] [:table :string] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
+      [:client-dataset-table [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name]]]
+      [:client-table-opts [:catn [:client ::client] [:table ::table] [:opts :gcp.bigquery/BigQuery.IAMOption]]]
+      [:project-dataset-table [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name]]]
+      [:dataset-table-opts [:catn [:dataset ::string-name] [:table ::string-name] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
    4 [:altn
-      [:client-project-dataset-table [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string] [:table :string]]]
-      [:client-dataset-table-opts [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
+      [:client-project-dataset-table [:catn [:client ::client] [:project ::string-name] [:dataset ::string-name] [:table ::string-name]]]
+      [:client-dataset-table-opts [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
    5 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:table :string]
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:table ::string-name]
       [:opts :gcp.bigquery/BigQuery.IAMOption]]})
 
-(dwim/defdwim ->GetIamPolicy
+(dwim/defdwim ->IamPolicyGet
               {:facade    gcp.bigquery/get-iam-policy
-               :cmd       :gcp.bigquery/GetIamPolicy
-               :arities   get-iam-policy-args
-               :normalize (fn [{:keys [cmd clientable project dataset table tableId opts]}]
-                            (or (some-> cmd (assoc :op :gcp.bigquery/GetIamPolicy))
-                                (let [resolved-table-id (or (if (:tableId tableId) (:tableId tableId) tableId)
-                                                            (cond-> {:dataset dataset :table table}
-                                                                    project (assoc :project project)))]
-                                  {:op       :gcp.bigquery/GetIamPolicy
-                                   :bigquery clientable
-                                   :tableId  resolved-table-id
-                                   :opts     opts})))})
+               :cmd       :gcp.bigquery/IamPolicyGet
+               :arities   IamPolicyGet-arities
+               :normalize (fn [{:keys [cmd client table opts] :as parsed}]
+                            (or (some-> cmd (assoc :op :gcp.bigquery/IamPolicyGet))
+                                {:op       :gcp.bigquery/IamPolicyGet
+                                 :bigquery client
+                                 :tableId  (get table :tableId (resolve-id table parsed))
+                                 :opts     opts}))})
 
-(defmethod execute! :gcp.bigquery/GetIamPolicy [{:keys [bigquery tableId opts]}]
+(defmethod execute! :gcp.bigquery/IamPolicyGet [{:keys [bigquery tableId opts]}]
   (let [client (client bigquery)
         tableId (TableId/from-edn tableId)
         opts (BQ/IAMOption-Array-from-edn opts)]
     (cloud/Policy-to-edn (.getIamPolicy client tableId opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-;; SetIamPolicy
+;; IamPolicySet
 
-(def ^:private set-iam-policy-args
-  {1 [:catn [:cmd :gcp.bigquery/SetIamPolicy]]
+(def IamPolicySet-arities
+  {1 [:catn [:cmd :gcp.bigquery/IamPolicySet]]
    2 [:catn
-      [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]
+      [:table ::table]
       [:policy ::cloud/Policy]]
    3 [:altn
-      [:client-tableId-policy [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:policy ::cloud/Policy]]]
-      [:dataset-table-policy [:catn [:dataset :string] [:table :string] [:policy ::cloud/Policy]]]
-      [:dataset-table-policy-opts [:catn [:dataset :string] [:table :string] [:policy ::cloud/Policy] [:opts :gcp.bigquery/BigQuery.IAMOption]]]
-      [:tableId-policy-opts [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:policy ::cloud/Policy] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
+      [:client-tableId-policy [:catn [:client ::client] [:table ::table] [:policy ::cloud/Policy]]]
+      [:dataset-table-policy [:catn [:dataset ::string-name] [:table ::string-name] [:policy ::cloud/Policy]]]
+      [:tableId-policy-opts [:catn [:table ::table] [:policy ::cloud/Policy] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
    4 [:altn
-      [:client-dataset-table-policy [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string] [:policy ::cloud/Policy]]]
-      [:project-dataset-table-policy
-       [:catn
-        [:project :string]
-        [:dataset :string]
-        [:table :string]
-        [:policy ::cloud/Policy]]]
-      [:client-tableId-policy-opts
-       [:catn
-        [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:policy ::cloud/Policy] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
+      [:client-dataset-table-policy [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name] [:policy ::cloud/Policy]]]
+      [:project-dataset-table-policy [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:policy ::cloud/Policy]]]
+      [:client-table-policy-opts [:catn [:client ::client] [:table ::table] [:policy ::cloud/Policy] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
    5 [:altn
-      [:client-project-dataset-table-policy [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string] [:table :string] [:policy ::cloud/Policy]]]
-      [:client-dataset-table-policy-opts [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string] [:policy ::cloud/Policy] [:opts :gcp.bigquery/BigQuery.IAMOption]]]
-      [:project-dataset-table-policy-opts [:catn [:project :string] [:dataset :string] [:table :string] [:policy ::cloud/Policy] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
+      [:client-project-dataset-table-policy [:catn [:client ::client] [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:policy ::cloud/Policy]]]
+      [:client-dataset-table-policy-opts [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name] [:policy ::cloud/Policy] [:opts :gcp.bigquery/BigQuery.IAMOption]]]
+      [:project-dataset-table-policy-opts [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:policy ::cloud/Policy] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
    6 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:table :string]
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:table ::string-name]
       [:policy ::cloud/Policy]
       [:opts :gcp.bigquery/BigQuery.IAMOption]]})
 
-(dwim/defdwim ->SetIamPolicy
+(dwim/defdwim ->IamPolicySet
               {:facade    gcp.bigquery/set-iam-policy
-               :cmd       :gcp.bigquery/SetIamPolicy
-               :arities   set-iam-policy-args
-               :normalize (fn [{:keys [cmd clientable project dataset table tableId policy opts]}]
-                            (or (some-> cmd (assoc :op :gcp.bigquery/SetIamPolicy))
-                                (let [resolved-table-id (or (if (:tableId tableId) (:tableId tableId) tableId)
-                                                            (cond-> {:dataset dataset :table table}
-                                                                    project (assoc :project project)))]
-                                  {:op       :gcp.bigquery/SetIamPolicy
-                                   :bigquery clientable
-                                   :tableId  resolved-table-id
-                                   :policy   policy
-                                   :opts     opts})))})
+               :cmd       :gcp.bigquery/IamPolicySet
+               :arities   IamPolicySet-arities
+               :normalize (fn [{:keys [cmd client table policy opts] :as parsed}]
+                            (or (some-> cmd (assoc :op :gcp.bigquery/IamPolicySet))
+                                {:op       :gcp.bigquery/IamPolicySet
+                                 :bigquery client
+                                 :tableId  (get table :tableId (resolve-id table parsed))
+                                 :policy   policy
+                                 :opts     opts}))})
 
-(defmethod execute! :gcp.bigquery/SetIamPolicy [{:keys [bigquery tableId policy opts]}]
+(defmethod execute! :gcp.bigquery/IamPolicySet [{:keys [bigquery tableId policy opts]}]
   (let [client (client bigquery)
         tableId (TableId/from-edn tableId)
         policy (cloud/Policy-from-edn policy)
@@ -1543,171 +1528,218 @@
     (cloud/Policy-to-edn (.setIamPolicy client tableId policy opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-;; TestIamPermissions
+;; IamPermissionsTest
 
-(def ^:private test-iam-permissions-args
-  {1 [:catn [:cmd :gcp.bigquery/TestIamPermissions]]
+(def IamPermissionsTest-arities
+  {1 [:catn [:cmd :gcp.bigquery/IamPermissionsTest]]
    2 [:catn
-      [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]
+      [:table ::table]
       [:permissions [:sequential :string]]]
    3 [:altn
-      [:client-tableId-perms [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:permissions [:sequential :string]]]]
-      [:dataset-table-perms [:catn [:dataset :string] [:table :string] [:permissions [:sequential :string]]]]
-      [:tableId-perms-opts [:catn [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:permissions [:sequential :string]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
+      [:client-table-perms [:catn [:client ::client] [:table ::table] [:permissions [:sequential :string]]]]
+      [:dataset-table-perms [:catn [:dataset ::string-name] [:table ::string-name] [:permissions [:sequential :string]]]]
+      [:table-perms-opts [:catn [:table ::table] [:permissions [:sequential :string]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
    4 [:altn
-      [:client-dataset-table-perms [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string] [:permissions [:sequential :string]]]]
-      [:project-dataset-table-perms [:catn [:project :string] [:dataset :string] [:table :string] [:permissions [:sequential :string]]]]
-      [:client-tableId-perms-opts [:catn [:clientable :gcp.bigquery/clientable] [:tableId [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]] [:permissions [:sequential :string]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]
-      [:dataset-table-perms-opts [:catn [:dataset :string] [:table :string] [:permissions [:sequential :string]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
+      [:client-dataset-table-perms [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name] [:permissions [:sequential :string]]]]
+      [:project-dataset-table-perms [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:permissions [:sequential :string]]]]
+      [:client-table-perms-opts [:catn [:client ::client] [:table ::table] [:permissions [:sequential :string]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]
+      [:dataset-table-perms-opts [:catn [:dataset ::string-name] [:table ::string-name] [:permissions [:sequential :string]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
    5 [:altn
-      [:client-project-dataset-table-perms [:catn [:clientable :gcp.bigquery/clientable] [:project :string] [:dataset :string] [:table :string] [:permissions [:sequential :string]]]]
-      [:client-dataset-table-perms-opts [:catn [:clientable :gcp.bigquery/clientable] [:dataset :string] [:table :string] [:permissions [:sequential :string]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]
-      [:project-dataset-table-perms-opts [:catn [:project :string] [:dataset :string] [:table :string] [:permissions [:sequential :string]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
+      [:client-project-dataset-table-perms [:catn [:client ::client] [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:permissions [:sequential :string]]]]
+      [:client-dataset-table-perms-opts [:catn [:client ::client] [:dataset ::string-name] [:table ::string-name] [:permissions [:sequential :string]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]
+      [:project-dataset-table-perms-opts [:catn [:project ::string-name] [:dataset ::string-name] [:table ::string-name] [:permissions [:sequential :string]] [:opts :gcp.bigquery/BigQuery.IAMOption]]]]
    6 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:project :string]
-      [:dataset :string]
-      [:table :string]
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:table ::string-name]
       [:permissions [:sequential :string]]
       [:opts :gcp.bigquery/BigQuery.IAMOption]]})
 
-(dwim/defdwim ->TestIamPermissions
+(dwim/defdwim ->IamPermissionsTest
               {:facade    gcp.bigquery/test-iam-permissions
-               :cmd       :gcp.bigquery/TestIamPermissions
-               :arities   test-iam-permissions-args
-               :normalize (fn [{:keys [cmd clientable project dataset table tableId permissions opts]}]
-                            (or (some-> cmd (assoc :op :gcp.bigquery/TestIamPermissions))
-                                (let [resolved-table-id (or (if (:tableId tableId) (:tableId tableId) tableId)
-                                                            (cond-> {:dataset dataset :table table}
-                                                                    project (assoc :project project)))]
-                                  {:op          :gcp.bigquery/TestIamPermissions
-                                   :bigquery    clientable
-                                   :tableId     resolved-table-id
-                                   :permissions permissions
-                                   :opts        opts})))})
+               :cmd       :gcp.bigquery/IamPermissionsTest
+               :arities   IamPermissionsTest-arities
+               :normalize (fn [{:keys [cmd client table permissions opts] :as parsed}]
+                            (or (some-> cmd (assoc :op :gcp.bigquery/IamPermissionsTest))
+                                {:op          :gcp.bigquery/IamPermissionsTest
+                                 :bigquery    client
+                                 :tableId     (get table :tableId (resolve-id table parsed))
+                                 :permissions permissions
+                                 :opts        opts}))})
 
-(defmethod execute! :gcp.bigquery/TestIamPermissions [{:keys [bigquery tableId permissions opts]}]
+(defmethod execute! :gcp.bigquery/IamPermissionsTest [{:keys [bigquery tableId permissions opts]}]
   (let [client (client bigquery)
         tableId (TableId/from-edn tableId)
         permissions (vec permissions)
         opts (BQ/IAMOption-Array-from-edn opts)]
     (vec (.testIamPermissions client tableId permissions opts))))
 
+;;----------------------------------------------------------------------------------------------------------------------
+;; InsertAll
+
+(def ^:private InsertAll-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.bigquery/InsertAll]]]
+      [:insertAllRequest [:catn [:insertAllRequest :gcp.bigquery/InsertAllRequest]]]]
+   2 [:altn
+      [:client-request [:catn [:client ::client] [:insertAllRequest :gcp.bigquery/InsertAllRequest]]]
+      [:table-rows [:catn
+                    [:table ::table]
+                    [:rows ::insert-rows]]]]
+   3 [:altn
+      [:client-table-rows [:catn
+                           [:client ::client]
+                           [:table ::table]
+                           [:rows ::insert-rows]]]
+      [:dataset-table-rows [:catn
+                            [:dataset ::string-name]
+                            [:table ::string-name]
+                            [:rows ::insert-rows]]]]
+   4 [:altn
+      [:client-dataset-table-rows [:catn
+                                   [:client ::client]
+                                   [:dataset ::string-name]
+                                   [:table ::string-name]
+                                   [:rows ::insert-rows]]]
+      [:project-dataset-table-rows [:catn
+                                    [:project ::string-name]
+                                    [:dataset ::string-name]
+                                    [:table ::string-name]
+                                    [:rows ::insert-rows]]]]
+   5 [:catn
+      [:client ::client]
+      [:project ::string-name]
+      [:dataset ::string-name]
+      [:table ::string-name]
+      [:rows ::insert-rows]]})
+
+(dwim/defdwim ->InsertAll
+              {:facade gcp.bigquery/insert-all
+               :cmd :gcp.bigquery/InsertAll
+               :arities InsertAll-arities
+               :normalize (fn [{:keys [cmd client table rows insertAllRequest] :as parsed}]
+                            (or (some-> cmd (assoc :op :gcp.bigquery/InsertAll))
+                                (let [resolved-table-id (get table :tableId (resolve-id table parsed))
+                                      request (or insertAllRequest
+                                                  {:table resolved-table-id
+                                                   :rows rows})]
+                                  {:op :gcp.bigquery/InsertAll
+                                   :bigquery client
+                                   :insertAllRequest request})))})
+
+(defmethod execute! :gcp.bigquery/InsertAll [{:keys [insertAllRequest bigquery]}]
+  (let [client (client bigquery)
+        request (custom/InsertAllRequest-from-edn insertAllRequest)]
+    (InsertAllResponse/to-edn (.insertAll client request))))
+
 #!----------------------------------------------------------------------------------------------------------------------
 #! Query
 
-(def ^:private PositionalParameters
-  [:sequential {:gcp/key ::PositionalParameters} :gcp.bigquery/QueryParameterValue])
-
-(def ^:private NamedParameters
-  [:map-of {:gcp/key ::NamedParameters}
-   [:or 'simple-keyword? [:string {:min 1}]]
-   [:maybe :gcp.bigquery/QueryParameterValue]])
-
-(def ^:private query-args
+(def ^:private Query-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/Query]]]
-      [:query [:catn [:query :string]]]
+      [:query [:catn [:query ::query]]]
       [:configuration [:catn [:configuration :gcp.bigquery/QueryJobConfiguration]]]]
    2 [:altn
       [:configuration-jobId
        [:catn
         [:configuration :gcp.bigquery/QueryJobConfiguration]
-        [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]
+        [:job ::job]]]
       [:configuration-opts
        [:catn
         [:configuration :gcp.bigquery/QueryJobConfiguration]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
       [:client-configuration
        [:catn
-        [:clientable :gcp.bigquery/clientable]
+        [:client ::client]
         [:configuration :gcp.bigquery/QueryJobConfiguration]]]
       [:client-query
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]]]
+        [:client ::client]
+        [:query ::query]]]
       [:query-positionalParams
        [:catn
-        [:query :string]
-        [:positionalParameters PositionalParameters]]]
+        [:query ::query]
+        [:positionalParameters ::PositionalParameters]]]
       [:query-namedParams
        [:catn
-        [:query :string]
-        [:namedParameters NamedParameters]]]
+        [:query ::query]
+        [:namedParameters ::NamedParameters]]]
       [:query-opts
        [:catn
-        [:query :string]
+        [:query ::query]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]]
    3 [:altn
-      [:configuration-jobId-opts
+      [:configuration-job-opts
        [:catn
         [:configuration :gcp.bigquery/QueryJobConfiguration]
-        [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]
+        [:job ::job]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
-      [:client-configuration-jobId
+      [:client-configuration-job
        [:catn
-        [:clientable :gcp.bigquery/clientable]
+        [:client ::client]
         [:configuration :gcp.bigquery/QueryJobConfiguration]
-        [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]]]
+        [:job ::job]]]
       [:client-configuration-opts
        [:catn
-        [:clientable :gcp.bigquery/clientable]
+        [:client ::client]
         [:configuration :gcp.bigquery/QueryJobConfiguration]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
       [:client-query-positionalParams
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]
-        [:positionalParameters PositionalParameters]]]
+        [:client ::client]
+        [:query ::query]
+        [:positionalParameters ::PositionalParameters]]]
       [:client-query-namedParams
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]
-        [:namedParameters NamedParameters]]]
+        [:client ::client]
+        [:query ::query]
+        [:namedParameters ::NamedParameters]]]
       [:client-query-opts
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]
+        [:client ::client]
+        [:query ::query]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
       [:query-positionalParams-opts
        [:catn
-        [:query :string]
-        [:positionalParameters PositionalParameters]
+        [:query ::query]
+        [:positionalParameters ::PositionalParameters]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
       [:query-namedParams-opts
        [:catn
-        [:query :string]
-        [:namedParameters NamedParameters]
+        [:query ::query]
+        [:namedParameters ::NamedParameters]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]]
    4 [:altn
       [:client-configuration-jobId-opts
        [:catn
-        [:clientable :gcp.bigquery/clientable]
+        [:client ::client]
         [:configuration :gcp.bigquery/QueryJobConfiguration]
-        [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]
+        [:job ::job]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
       [:client-query-positionalParams-opts
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]
-        [:positionalParameters PositionalParameters]
+        [:client ::client]
+        [:query ::query]
+        [:positionalParameters ::PositionalParameters]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
       [:client-query-namedParams-opts
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]
-        [:namedParameters NamedParameters]
+        [:client ::client]
+        [:query ::query]
+        [:namedParameters ::NamedParameters]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]]})
 
 (dwim/defdwim ->Query
               {:facade    gcp.bigquery/query
                :cmd       :gcp.bigquery/Query
-               :arities   query-args
-               :normalize (fn [{:keys [cmd clientable configuration query positionalParameters namedParameters jobId opts]}]
+               :arities   Query-arities
+               :normalize (fn [{:keys [cmd client configuration query positionalParameters namedParameters job opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/Query))
                                 (if query
                                   {:op            :gcp.bigquery/Query
-                                   :bigquery      clientable
+                                   :bigquery      client
                                    :configuration (cond-> {:type "QUERY"
                                                            :query query}
                                                           positionalParameters
@@ -1716,12 +1748,9 @@
                                                           namedParameters
                                                           (assoc :namedParameters namedParameters))
                                    :opts          opts}
-                                  (let [resolved-job-id (cond
-                                                          (string? jobId) {:job jobId}
-                                                          (:jobId jobId) (:jobId jobId)
-                                                          :else jobId)]
+                                  (let [resolved-job-id (resolve-job-id job)]
                                     {:op            :gcp.bigquery/Query
-                                     :bigquery      clientable
+                                     :bigquery      client
                                      :configuration configuration
                                      :jobId         resolved-job-id
                                      :opts          opts}))))})
@@ -1739,119 +1768,111 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; QueryWithTimeout
 
-(def ^:private query-with-timeout-args
+(def ^:private QueryWithTimeout-arities
   {1 [:catn [:cmd :gcp.bigquery/QueryWithTimeout]]
    2 [:altn
       [:query-timeout
        [:catn
-        [:query :string]
+        [:query ::query]
         [:timeoutMs :int]]]]
    3 [:altn
-      [:configuration-jobId-timeout
+      [:configuration-job-timeout
        [:catn
         [:configuration :gcp.bigquery/QueryJobConfiguration]
-        [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]
+        [:job ::job]
         [:timeoutMs :int]]]
-      [:query-positionalParams-timeout
+      [:query-positionalParameters-timeout
        [:catn
-        [:query :string]
-        [:positionalParameters [:sequential :gcp.bigquery/QueryParameterValue]]
+        [:query ::query]
+        [:positionalParameters ::PositionalParameters]
         [:timeoutMs :int]]]
-      [:query-namedParams-timeout
+      [:query-namedParameters-timeout
        [:catn
-        [:query :string]
-        [:namedParameters [:map-of
-                           [:or 'simple-keyword? [:string {:min 1}]]
-                           :gcp.bigquery/QueryParameterValue]]
+        [:query ::query]
+        [:namedParameters ::NamedParameters]
         [:timeoutMs :int]]]
       [:client-query-timeout
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]
+        [:client ::client]
+        [:query ::query]
         [:timeoutMs :int]]]]
    4 [:altn
-      [:client-configuration-jobId-timeout
+      [:client-configuration-job-timeout
        [:catn
-        [:clientable :gcp.bigquery/clientable]
+        [:client ::client]
         [:configuration :gcp.bigquery/QueryJobConfiguration]
-        [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]
+        [:job ::job]
         [:timeoutMs :int]]]
-      [:configuration-jobId-timeout-opts
+      [:configuration-job-timeout-opts
        [:catn
         [:configuration :gcp.bigquery/QueryJobConfiguration]
-        [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]
+        [:job ::job]
         [:timeoutMs :int]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
-      [:query-positionalParams-timeout-opts
+      [:query-positionalParameters-timeout-opts
        [:catn
-        [:query :string]
-        [:positionalParameters [:sequential :gcp.bigquery/QueryParameterValue]]
+        [:query ::query]
+        [:positionalParameters ::PositionalParameters]
         [:timeoutMs :int]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
-      [:query-namedParams-timeout-opts
+      [:query-namedParameters-timeout-opts
        [:catn
-        [:query :string]
-        [:namedParameters [:map-of
-                           [:or 'simple-keyword? [:string {:min 1}]]
-                           :gcp.bigquery/QueryParameterValue]]
+        [:query ::query]
+        [:namedParameters ::NamedParameters]
         [:timeoutMs :int]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
-      [:client-query-positionalParams-timeout
+      [:client-query-positionalParameters-timeout
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]
-        [:positionalParameters [:sequential :gcp.bigquery/QueryParameterValue]]
+        [:client ::client]
+        [:query ::query]
+        [:positionalParameters ::PositionalParameters]
         [:timeoutMs :int]]]
-      [:client-query-namedParams-timeout
+      [:client-query-namedParameters-timeout
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]
-        [:namedParameters [:map-of
-                           [:or 'simple-keyword? [:string {:min 1}]]
-                           :gcp.bigquery/QueryParameterValue]]
+        [:client ::client]
+        [:query ::query]
+        [:namedParameters ::NamedParameters]
         [:timeoutMs :int]]]
       [:client-configuration-timeout-opts
        [:catn
-        [:clientable :gcp.bigquery/clientable]
+        [:client ::client]
         [:configuration :gcp.bigquery/QueryJobConfiguration]
         [:timeoutMs :int]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]]
    5 [:altn
-      [:client-configuration-jobId-timeout-opts
+      [:client-configuration-job-timeout-opts
        [:catn
-        [:clientable :gcp.bigquery/clientable]
+        [:client ::client]
         [:configuration :gcp.bigquery/QueryJobConfiguration]
-        [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]
+        [:job ::job]
         [:timeoutMs :int]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
-      [:client-query-positionalParams-timeout-opts
+      [:client-query-positionalParameters-timeout-opts
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]
-        [:positionalParameters [:sequential :gcp.bigquery/QueryParameterValue]]
+        [:client ::client]
+        [:query ::query]
+        [:positionalParameters ::PositionalParameters]
         [:timeoutMs :int]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]
-      [:client-query-namedParams-timeout-opts
+      [:client-query-namedParameters-timeout-opts
        [:catn
-        [:clientable :gcp.bigquery/clientable]
-        [:query :string]
-        [:namedParameters [:map-of
-                           [:or 'simple-keyword? [:string {:min 1}]]
-                           :gcp.bigquery/QueryParameterValue]]
+        [:client ::client]
+        [:query ::query]
+        [:namedParameters ::NamedParameters]
         [:timeoutMs :int]
         [:opts :gcp.bigquery/BigQuery.JobOption]]]]})
 
 (dwim/defdwim ->QueryWithTimeout
               {:facade    gcp.bigquery/query-with-timeout
                :cmd       :gcp.bigquery/QueryWithTimeout
-               :arities   query-with-timeout-args
-               :normalize (fn [{:keys [cmd clientable configuration query
+               :arities   QueryWithTimeout-arities
+               :normalize (fn [{:keys [cmd client configuration query
                                        positionalParameters namedParameters
-                                       jobId timeoutMs opts]}]
+                                       job timeoutMs opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/QueryWithTimeout))
                                 (if query
                                   {:op            :gcp.bigquery/QueryWithTimeout
-                                   :bigquery      clientable
+                                   :bigquery      client
                                    :configuration (cond-> {:type "QUERY"
                                                            :query query}
                                                           positionalParameters
@@ -1860,16 +1881,12 @@
                                                           (assoc :namedParameters namedParameters))
                                    :timeoutMs     timeoutMs
                                    :opts          opts}
-                                  (let [resolved-job-id (cond
-                                                          (string? jobId) {:job jobId}
-                                                          (:jobId jobId) (:jobId jobId)
-                                                          :else jobId)]
-                                    {:op            :gcp.bigquery/QueryWithTimeout
-                                     :bigquery      clientable
-                                     :configuration configuration
-                                     :timeoutMs     timeoutMs
-                                     :jobId         resolved-job-id
-                                     :opts          opts}))))})
+                                  {:op            :gcp.bigquery/QueryWithTimeout
+                                   :bigquery      client
+                                   :configuration configuration
+                                   :jobId         (resolve-job-id job)
+                                   :timeoutMs     timeoutMs
+                                   :opts          opts})))})
 
 (defmethod execute! :gcp.bigquery/QueryWithTimeout
   [{:keys [bigquery configuration jobId timeoutMs opts]}]
@@ -1880,28 +1897,30 @@
         opts (BQ/JobOption-Array-from-edn opts)]
     (.queryWithTimeout client configuration jobId timeoutMs opts)))
 
+
 #!----------------------------------------------------------------------------------------------------------------------
 ;; ConnectionCreate
 
-(def ^:private create-connection-args
+(def ^:private ConnectionCreate-arities
   {0 [:catn]
    1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/ConnectionCreate]]]
-      [:client [:catn [:clientable :gcp.bigquery/clientable]]]
+      [:client [:catn [:client ::client]]]
       [:connectionSettings [:catn [:connectionSettings :gcp.bigquery/ConnectionSettings]]]]
    2 [:catn
-      [:clientable :gcp.bigquery/clientable]
+      [:client ::client]
       [:connectionSettings :gcp.bigquery/ConnectionSettings]]})
 
 (dwim/defdwim ->ConnectionCreate
               {:facade    gcp.bigquery/create-connection
                :cmd       :gcp.bigquery/ConnectionCreate
-               :arities   create-connection-args
-               :normalize (fn [{:keys [cmd clientable connectionSettings]}]
+               :arities   ConnectionCreate-arities
+               :normalize (fn [{:keys [cmd client connectionSettings]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/ConnectionCreate))
                                 (cond-> {:op       :gcp.bigquery/ConnectionCreate
-                                         :bigquery clientable}
-                                        connectionSettings (assoc :connectionSettings connectionSettings))))})
+                                         :bigquery client}
+                                        connectionSettings
+                                        (assoc :connectionSettings connectionSettings))))})
 
 (defmethod execute! :gcp.bigquery/ConnectionCreate [{:keys [bigquery connectionSettings]}]
   (let [client (client bigquery)]
@@ -1912,32 +1931,33 @@
 #!----------------------------------------------------------------------------------------------------------------------
 ;; Writer
 
-(def ^:private writer-args
+(def ^:private Writer-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.bigquery/Writer]]]
-      [:writeChannelConfiguration [:catn [:writeChannelConfiguration :gcp.bigquery/WriteChannelConfiguration]]]]
+      [:writeChannelConfiguration
+       [:catn [:writeChannelConfiguration :gcp.bigquery/WriteChannelConfiguration]]]]
    2 [:altn
-      [:jobId-configuration [:catn [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]] [:writeChannelConfiguration :gcp.bigquery/WriteChannelConfiguration]]]
-      [:client-configuration [:catn [:clientable :gcp.bigquery/clientable] [:writeChannelConfiguration :gcp.bigquery/WriteChannelConfiguration]]]]
+      [:job-configuration
+       [:catn [:job ::job]
+        [:writeChannelConfiguration :gcp.bigquery/WriteChannelConfiguration]]]
+      [:client-configuration
+       [:catn [:client ::client]
+        [:writeChannelConfiguration :gcp.bigquery/WriteChannelConfiguration]]]]
    3 [:catn
-      [:clientable :gcp.bigquery/clientable]
-      [:jobId [:or :string :gcp.bigquery/JobId :gcp.bigquery/JobInfo]]
+      [:client ::client]
+      [:job ::job]
       [:writeChannelConfiguration :gcp.bigquery/WriteChannelConfiguration]]})
 
 (dwim/defdwim ->Writer
               {:facade    gcp.bigquery/writer
                :cmd       :gcp.bigquery/Writer
-               :arities   writer-args
-               :normalize (fn [{:keys [cmd clientable jobId writeChannelConfiguration]}]
+               :arities   Writer-arities
+               :normalize (fn [{:keys [cmd client job writeChannelConfiguration]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/Writer))
-                                (let [resolved-job-id (cond
-                                                        (string? jobId) {:job jobId}
-                                                        (:jobId jobId) (:jobId jobId)
-                                                        :else jobId)]
-                                  {:op                        :gcp.bigquery/Writer
-                                   :bigquery                  clientable
-                                   :writeChannelConfiguration writeChannelConfiguration
-                                   :jobId                     resolved-job-id})))})
+                                {:op                        :gcp.bigquery/Writer
+                                 :bigquery                  client
+                                 :writeChannelConfiguration writeChannelConfiguration
+                                 :jobId                     (when job (resolve-job-id job))}))})
 
 (defmethod execute! :gcp.bigquery/Writer [{:keys [bigquery jobId writeChannelConfiguration]}]
   (let [client (client bigquery)

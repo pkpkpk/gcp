@@ -320,7 +320,7 @@
      :getter-doc "Return the range element type the field."
      :setter-doc
      "Optional. Field range element type can be set only when the type of field is RANGE."}
-    [:ref :gcp.bigquery/FieldElementType]]
+    [:enum "TIMESTAMP" "DATE" "DATETIME"]]
 
    [:scale
     {:optional true
@@ -441,8 +441,7 @@
     {:error/message "RANGE fields must have rangeElementType."}
     '(fn [field]
        (or (not= "RANGE" (:type field))
-           (some? (:rangeElementType field))))]
-   ])
+           (some? (:rangeElementType field))))]])
 
 (defn ^Field Field-from-edn
   [{type :type
@@ -487,18 +486,18 @@
   [^Field arg]
   {:post [(g/strict! :gcp.bigquery/Field %)]}
   (cond-> {:name (.getName arg)
-           :type (.name (.getType arg))}
-          (seq (.getSubFields arg))        (assoc :subFields (map Field-to-edn (.getSubFields arg)))
-          (.getCollation arg)              (assoc :collation (.getCollation arg))
+           :type (.name (.getStandardType (.getType arg)))}
+          (seq (.getSubFields arg)) (assoc :subFields (map Field-to-edn (.getSubFields arg)))
+          (.getCollation arg) (assoc :collation (.getCollation arg))
           (.getDefaultValueExpression arg) (assoc :defaultValueExpression (.getDefaultValueExpression arg))
-          (.getDescription arg)            (assoc :description (.getDescription arg))
-          (.getMaxLength arg)              (assoc :maxLength (.getMaxLength arg))
-          (.getMode arg)                   (assoc :mode (.name (.getMode arg)))
-          (.getPolicyTags arg)             (assoc :policyTags (PolicyTags/to-edn (.getPolicyTags arg)))
-          (.getPrecision arg)              (assoc :precision (.getPrecision arg))
-          (.getRangeElementType arg)       (assoc :rangeElementType (.getType (.getRangeElementType arg)))
-          (.getScale arg)                  (assoc :scale (.getScale arg))
-          (.getTimestampPrecision arg)     (assoc :timestampPrecision (.getTimestampPrecision arg))))
+          (.getDescription arg) (assoc :description (.getDescription arg))
+          (.getMaxLength arg) (assoc :maxLength (.getMaxLength arg))
+          (.getMode arg) (assoc :mode (.name (.getMode arg)))
+          (.getPolicyTags arg) (assoc :policyTags (PolicyTags/to-edn (.getPolicyTags arg)))
+          (.getPrecision arg) (assoc :precision (.getPrecision arg))
+          (.getRangeElementType arg) (assoc :rangeElementType (.getType (.getRangeElementType arg)))
+          (.getScale arg) (assoc :scale (.getScale arg))
+          (.getTimestampPrecision arg) (assoc :timestampPrecision (.getTimestampPrecision arg))))
 
 #!------------------------------------------------
 #! FieldValue
@@ -511,7 +510,7 @@
     :as field} ^FieldValue field-value]
   (when-not (.isNull field-value)
     (case (.name (.getAttribute field-value))
-      "RECORD"
+      ("RECORD" "STRUCT")
       (let [fvl (.getRecordValue field-value)]
         (into {}
               (map (fn [[sf fv]]
@@ -522,10 +521,10 @@
       "REPEATED" (mapv (partial FieldValue-to-edn field) (.getRepeatedValue field-value))
       "PRIMITIVE"
       (case field-type
-        "BOOLEAN"    (.getBooleanValue field-value)
-        "STRING"     (.getStringValue field-value)
-        "INTEGER"    (.getLongValue field-value)
-        "FLOAT"      (.getDoubleValue field-value)
+        ("BOOLEAN" "BOOL")    (.getBooleanValue field-value)
+        "STRING"              (.getStringValue field-value)
+        ("INTEGER" "INT64")   (.getLongValue field-value)
+        ("FLOAT" "FLOAT64")   (.getDoubleValue field-value)
         "NUMERIC"    (.getNumericValue field-value)
         "BIGNUMERIC" (.getNumericValue field-value)
         "TIME"       (String->Time (.getValue field-value))
@@ -674,7 +673,8 @@
 (def json-schema
   [:or
    [:map {:closed true} [:json :any]]
-   (g/instance-schema com.google.gson.JsonObject)])
+   ;(g/instance-schema com.google.gson.JsonObject)
+   ])
 
 (def bignumeric-schema
   [:and
@@ -778,17 +778,12 @@
    json-schema
    bignumeric-schema])
 
-(def range-sequence-schema
-  [:and
-   [:sequential {:min 1} [:ref :gcp.bigquery/Range]]
-   [:fn
-    {:error/message "Range sequences must all have the same :type"}
-    '(fn [ranges] (= 1 (count (into #{} (map :type) ranges))))]])
+
 
 ;; array<JSON> not allowed
 (def ^:private homogenous-sequence-schemas
   [:sequential
-   {:min 1}
+   {:min 1 :gen/max 1}
    [:or
     :string
     :boolean
@@ -809,7 +804,7 @@
    'bytes?
    [:ref :gcp.bigquery/QueryParameterValue.SCALAR]
    [:sequential {:min 1} json-schema]
-   range-sequence-schema
+   [:ref ::RangeSequence]
    homogenous-sequence-schemas
    [:ref ::Struct]
    [:sequential {:min 1} [:ref ::Struct]]])
@@ -984,9 +979,9 @@
 (def InsertAllRequest$RowValue-schema
   [:or
    scalar-schema
-   'bytes?
+   ['bytes? {:gen/max 1}]
    homogenous-sequence-schemas
-   [:sequential {:min 1} [:ref :gcp.bigquery/InsertAllRequest$RowToInsert]]
+   [:sequential {:min 1 :gen/max 1} [:ref :gcp.bigquery/InsertAllRequest$RowToInsert]]
    [:ref :gcp.bigquery/InsertAllRequest$RowToInsert]])
 
 (def InsertAllRequest$RowToInsert-schema
@@ -1050,7 +1045,7 @@
 (def InsertAllRequest-schema
   [:map
    [:table :gcp.bigquery/TableId]
-   [:rows [:sequential {:min 1} [:ref :gcp.bigquery/InsertAllRequest$RowToInsert]]]
+   [:rows [:sequential {:min 1 :gen/max 3} [:ref :gcp.bigquery/InsertAllRequest$RowToInsert]]]
    [:ignoreUnknownValues {:optional true} :boolean]
    [:skipInvalidRows {:optional true} :boolean]
    [:templateSuffix {:optional true} :string]])
@@ -1086,6 +1081,11 @@
                       :gcp.bigquery/Field                        Field-schema
                       :gcp.bigquery/FieldElementType             FieldElementType-schema
                       :gcp.bigquery/Range                        Range-schema
+                      ::RangeSequence [:and {:gen/max 3}
+                                       [:sequential {:min 1} [:ref :gcp.bigquery/Range]]
+                                       [:fn
+                                        {:error/message "Range sequences must all have the same :type"}
+                                        '(fn [ranges] (= 1 (count (into #{} (map :type) ranges))))]]
                       :gcp.bigquery/QueryParameterValue.SCALAR   scalar-schema
                       :gcp.bigquery/QueryParameterValue          QueryParameterValue-schema
                       :gcp.bigquery/InsertAllRequest$RowValue    InsertAllRequest$RowValue-schema

@@ -157,24 +157,49 @@
 
     :else parsed))
 
-
 (defn compile-arity-schemas [edn-map]
   (into {} (map (fn [[arity edn]] [arity (g/schema edn)])) edn-map))
 
-(defn- extract-branch-params [edn]
+(defn- extract-branch-params
+  "Extract named argument branches from a Malli schema expressed as EDN.
+
+   Walks `:altn` alternatives and extracts each branch's `:catn` parameters,
+   preserving the alternative's name in namespaced keys.
+
+   Returns a sequence of maps with the shape:
+     [{:branch/name :branch-name
+       :branch/params [[:arg-name arg-schema] ...]}
+      ...]
+
+   For example:
+     [:altn
+      [:query-namedParams
+       [:catn [:query :string]
+        [:namedParameters NamedParameters]]]]
+
+   Returns:
+     [{:branch/name :query-namedParams
+       :branch/params [[:query :string]
+                       [:namedParameters NamedParameters]]}]"
+  [edn]
   (letfn [(walk [x]
             (cond
               (and (vector? x) (= :altn (first x)))
               (mapcat (fn [child]
-                        (if (and (vector? child) (keyword? (first child)) (= 2 (count child)))
-                          (walk (second child))
+                        (if (and (vector? child)
+                                 (keyword? (first child))
+                                 (= 2 (count child)))
+                          (let [name (first child)
+                                branches (walk (second child))]
+                            (map #(assoc % :branch/name name) branches))
                           (walk child)))
                       (rest x))
 
               (and (vector? x) (= :catn (first x)))
-              [(vec (rest x))]
+              [{:branch/params (vec (rest x))}]
 
-              :else []))]
+              :else
+              []))]
     (walk edn)))
 
 (defn- flatten-or-schema
@@ -207,60 +232,42 @@
       (first schemas)
       (into [:or] schemas))))
 
-(defn branch-position-schemas [branches]
-  (->> branches
-       (mapcat (fn [params]
-                 (map-indexed (fn [idx [_ schema]]
-                                [idx schema])
-                              params)))
-       (group-by first)
-       (reduce-kv (fn [result idx entries]
-                    (assoc result idx
-                                  (normalize-position-schema
-                                    (map second entries))))
-                  {})))
-
 (defn branch-error
-  [{:keys [arities compiled-schemas argv facade] :as call}]
+  [{:keys [arities compiled-arities argv facade] :as call}]
   (let [arity             (count argv)
-        schema            (get compiled-schemas arity)
+        schema            (get compiled-arities arity)
         {:keys [errors] :as explanation} (g/explain schema argv)
         arity-schema      (get arities arity)
         branches          (extract-branch-params arity-schema)
         branch-mismatches (mapv
                             (fn [branch]
-                              (let [branch-schema
-                                    (into [:catn] branch)
-                                    branch-errors
-                                    (:errors (g/explain branch-schema argv))]
-                                {:branch branch
-                                 :valid? (g/valid? branch-schema argv)
-                                 :errors branch-errors
-                                 :mismatches
-                                 (->> (range arity)
-                                      (keep
-                                        (fn [index]
-                                          (let [value  (nth argv index)
-                                                schema (second (nth branch index))]
-                                            (when-not (g/valid? schema value)
-                                              {:index    index
-                                               :value    (safe-str value)
-                                               :expected schema}))))
-                                      vec)}))
+                              (let [branch-schema (into [:catn] (:branch/params branch))
+                                    errors        (:errors (g/explain branch-schema argv))
+                                    mismatches    (->> (range arity)
+                                                       (keep (fn [i]
+                                                               (let [schema (second (nth (:branch/params branch) i))
+                                                                     value  (nth argv i)]
+                                                                 (when-not (g/valid? schema value)
+                                                                   {:index    i
+                                                                    :value    (safe-str value)
+                                                                    :expected schema}))))
+                                                       vec)
+                                    valid?        (g/valid? branch-schema argv)]
+                                {:branch/name (:branch/name branch)
+                                 :branch/valid? valid?
+                                 :branch/errors errors
+                                 :branch/mismatches mismatches}))
                             branches)
-        closest           (->> branch-mismatches
-                               (remove :valid?)
-                               (sort-by #(count (:mismatches %)))
-                               (take-while
-                                 #(= (count (:mismatches %))
-                                     (count (:mismatches
-                                              (first
-                                                (sort-by
-                                                  (fn [branch]
-                                                    (count (:mismatches branch)))
-                                                  (remove :valid? branch-mismatches))))))))
+        closest           (let [invalid-branches (remove :branch/valid? branch-mismatches)
+                                min-mismatches   (some->> invalid-branches
+                                                          (map #(count (:branch/mismatches %)))
+                                                          seq
+                                                          (apply min))]
+                            (filter #(= min-mismatches
+                                        (count (:branch/mismatches %)))
+                                    invalid-branches))
         mismatches        (->> closest
-                               (mapcat :mismatches)
+                               (mapcat :branch/mismatches)
                                (group-by :index)
                                (sort-by key)
                                (mapv
@@ -274,55 +281,42 @@
                                                            (= :or (first expected)))
                                                     expected
                                                     [:or expected]))}))))
-        _ (when-not (seq mismatches)
-            (throw (ex-info "Failed to derive argument mismatches from invalid DWIM arguments"
-                            {:arity             arity
-                             :argv              (safe-str argv)
-                             :arity-schema      arity-schema
-                             :branches          branches
-                             :branch-mismatches branch-mismatches
-                             :explanation       explanation
-                             :compiled-schema   schema})))
-        suggested-keys    (into (sorted-set)
-                                (comp (map :expected)
-                                      (mapcat flatten)
-                                      (filter gcp-schema-ref?))
-                                mismatches)
-        explain-forms     (into {}
-                                (map (fn [{:keys [index expected]}]
-                                       [index
-                                        (mapv #(list 'g/explain % (nth argv index))
-                                              (distinct (rest expected)))])
-                                     mismatches))
-        suggested-forms   (into [(list 'clojure.repl/doc facade)]
-                                (map (fn [k] (list 'gcp.global/get-schema k)))
-                                suggested-keys)]
+        _                 (when-not (seq mismatches)
+                            (throw (ex-info "Failed to derive argument mismatches from invalid DWIM arguments"
+                                            {:arity             arity
+                                             :argv              (safe-str argv)
+                                             :arity-schema      arity-schema
+                                             :branches          branches
+                                             :branch-mismatches branch-mismatches
+                                             :explanation       explanation
+                                             :compiled-schema   schema})))]
     (assoc call
-      ::type                 ::parse-error
-      :arity                 arity
-      :argv                  (safe-str (:value explanation))
-      :mismatches            mismatches
-      :branch-errors         (mapv #(select-keys % [:branch :valid? :errors])
-                                   branch-mismatches)
-      :explain-forms/by-idx  explain-forms
-      :suggested-keys        suggested-keys
-      :suggested-forms       suggested-forms)))
+      ::type ::branch-error
+      :arity arity
+      :argv (:value explanation)
+      :mismatches mismatches
+      :branch-errors (mapv #(select-keys % [:branch/name
+                                            :branch/valid?
+                                            :branch/errors
+                                            :branch/mismatches])
+                                   branch-mismatches))))
 
 (defn- format-mismatch
   [{:keys [index value expected]}]
-  (str "  arg " index "\n"
-       "    expected: "
-       (if (= 1 (count expected))
-         (pr-str (first expected))
-         (if (and (= 2 (count expected))
-                  (#{:and :or} (first expected)))
-           (pr-str (second expected))
-           (pr-str expected)))
-       \newline
-       "    actual: " value))
+  (let [expected (if (sequential? expected) expected [expected])]
+    (str "  arg " index "\n"
+         "    expected: "
+         (if (= 1 (count expected))
+           (pr-str (first expected))
+           (if (and (= 2 (count expected))
+                    (#{:and :or} (first expected)))
+             (pr-str (second expected))
+             (pr-str expected)))
+         \newline
+         "    actual: " value)))
 
-(defn format-parse-error-string
-  [{:keys [facade arity mismatches]}]
+(defn format-branch-error-message
+  [{:keys [facade arity mismatches branch-errors]}]
   (let [args       (mapv #(str "<arg" % ">") (range arity))
         invocation (str "(" facade
                         (when (seq args)
@@ -343,7 +337,20 @@
                                    (apply str
                                           (repeat (- position column) " "))
                                    (if (bad-args index) "✗" "✓")))
-                       out))]
+                       out))
+        branches (when (seq branch-errors)
+                   (string/join
+                     "\n\n"
+                     (map (fn [{:branch/keys [name valid? mismatches]}]
+                            (str "  " name
+                                 (when valid? " (valid)")
+                                 (when (seq mismatches)
+                                   (str "\n"
+                                        (string/join
+                                          "\n"
+                                          (map #(str "    " (format-mismatch %))
+                                               mismatches))))))
+                          branch-errors)))]
     (str "Invalid arguments to " facade " for arity " arity "."
          "\n\n"
          invocation "\n"
@@ -351,10 +358,12 @@
          (when (seq mismatches)
            (str "\n\n"
                 (string/join "\n" (map format-mismatch mismatches))))
+         (when branches
+           (str "\n\nCandidate branches:\n" branches))
          "\n\nMore Info:\n"
          "  (clojure.repl/doc " facade ")")))
 
-(defn- format-arity-error-string
+(defn- format-arity-error-message
   "the user called with an unsupported argument count"
   [call]
   (str (:facade call) " accepts arities "
@@ -363,28 +372,66 @@
        "More Info:" \newline
        "  (clojure.repl/doc " (:facade call) ")"))
 
+(defn build-arity-exception
+  [{:keys [argv] :as arity-error}]
+  (ex-info (format-arity-error-message arity-error)
+           (-> (select-keys arity-error [::type :arity :mismatches])
+               (assoc :argv (safe-str argv)))))
+
+(defn build-branch-exception
+  [{:keys [facade argv mismatches] :as branch-error}]
+  (assert (seq mismatches))
+  (let [suggested-keys    (into (sorted-set)
+                                (comp (map :expected)
+                                      (mapcat flatten)
+                                      (filter gcp-schema-ref?))
+                                mismatches)
+        explain-forms (into {}
+                            (map (fn [{:keys [index expected]}]
+                                   (let [schemas (if (and (vector? expected)
+                                                          (#{:or :and} (first expected)))
+                                                   (rest expected)
+                                                   [expected])]
+                                     [index
+                                      (mapv #(list 'g/explain % (nth argv index))
+                                            (distinct schemas))])))
+                                 mismatches)
+        suggested-forms   (into [(list 'clojure.repl/doc facade)]
+                                (map (fn [k] (list 'gcp.global/get-schema k)))
+                                suggested-keys)
+        message (format-branch-error-message branch-error)
+        data (-> branch-error
+                 (select-keys [::type :arity :mismatches])
+                 (assoc :argv (safe-str argv)
+                        :suggested-keys suggested-keys
+                        :suggested-forms suggested-forms
+                        :explain-forms/by-idx explain-forms))]
+    (ex-info message data)))
+
+(defmulti build-ex-info ::type)
+(defmethod build-ex-info ::arity-error  [err] (build-arity-exception err))
+(defmethod build-ex-info ::branch-error [err] (build-branch-exception err))
+
 (defn _match-arity
   "Tests user's passed argv against the op's arity schema.
    When matched, argv will be given names and result map given to normalize
    Normalize is expected to return the canonical cmd map representation
    {:ok <cmd-map>}  OR  {:error <error-call-map>}"
-  [{:keys [facade arity-schemas compiled-schemas cmd argv normalize] :as call}]
+  [{:keys [_facade compiled-arities cmd argv normalize] :as call}]
   (let [arity  (count argv)
-        schema (get compiled-schemas arity)
+        schema (get compiled-arities arity)
         normalize (or normalize identity)]
     (assert (fn? normalize))
     (if-not schema
-      {:error (assoc call ::type             ::arity-error
-                          :arity             (count argv)
-                          :argv              (safe-str argv)
-                          :supported-arities (vec (sort (keys compiled-schemas))))}
+      {:error (assoc call ::type ::arity-error
+                          :arity (count argv)
+                          :argv (safe-str argv)
+                          :supported-arities (vec (sort (keys compiled-arities))))}
       (let [parsed (m/parse schema argv)]
         (if (= ::m/invalid parsed)
           {:error (branch-error call)}
           (let [parse-values (extract-parse-values parsed)
                 normalized (normalize parse-values)]
-            (assert (map? normalized))
-            (assert (contains? normalized :op))
             (when-some [explanation (g/explain cmd normalized)]
               (throw (ex-info (str "normalize function for cmd " cmd " did not return correct shape")
                               {:cmd        cmd
@@ -392,33 +439,47 @@
                                :errors     (get explanation :errors)})))
             {:ok normalized}))))))
 
-(defmulti  format-error ::type)
-(defmethod format-error ::arity-error [err] (format-arity-error-string err))
-(defmethod format-error ::parse-error [err] (format-parse-error-string err))
+(defn resolve-command-arities
+  [{:keys [cmd arities]}]
+  (let [arities (if (symbol? arities)
+                  (deref (resolve (symbol (str *ns*) (name arities))))
+                  arities)]
+    (g/coerce [:map-of :int vector?] arities)
+    (doseq [[n [head & body]] arities]
+      (if (= :catn head)
+        (assert (= n (count body)))
+        (if (= :altn head)
+          (doseq [[_ [_ & branch]] body]
+            (assert (= n (count branch)) (str cmd " arity " n " has branch with " (count branch) " args " (pr-str branch)))))))
+    arities))
 
 (defmacro defdwim
   [fn-name {:keys [facade cmd arities] :as command}]
-  (let [arities#    (if (symbol? arities)
-                      (deref (resolve arities))
-                      arities)
+  (let [arities# (resolve-command-arities command)
         command-sym (symbol (str (name cmd) "-command"))
         command#    (assoc command
+                      :arities arities ;; This is testing concern... must expose raw schemas so can be compiled with test-registry
                       :facade `(quote ~facade)
-                      :compiled-schemas (compile-arity-schemas arities#))]
+                      :impl `(quote ~(symbol (str *ns*) (name fn-name)))
+                      :compiled-arities (compile-arity-schemas arities#))]
     `(do
        (def ~(with-meta command-sym {:gcp.dwim/command true}) ~command#)
-       (defn ~fn-name
-         [argv#]
+       (defn ~fn-name [argv#]
          (let [call# (assoc ~command-sym :argv argv#)
                res#  (_match-arity call#)]
            (if-let [err# (:error res#)]
-             (throw (ex-info (format-error err#)
-                             (select-keys err#
-                                          [::type
-                                           :arity
-                                           :argv
-                                           :mismatches
-                                           :explain-forms/by-idx
-                                           :suggested-keys
-                                           :suggested-forms])))
+             (throw (build-ex-info err#))
              (:ok res#)))))))
+
+(defn discover-commands
+  "Find all defdwim commands in a namespace, sorted by op."
+  [ns-sym]
+  (into (sorted-map)
+        (comp
+          (filter (fn [[_ var]]
+                    (-> var meta :gcp.dwim/command)))
+          (map (fn [[_ var]]
+                 (let [command @var
+                       op      (:cmd command)]
+                   [op command]))))
+        (ns-interns ns-sym)))

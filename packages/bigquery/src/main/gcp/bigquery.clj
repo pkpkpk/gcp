@@ -162,13 +162,13 @@
 #!-----------------------------------------------------------------------------
 
 (defn get-iam-policy [& args]
-  (bqc/execute! (bqc/->GetIamPolicy (vec args))))
+  (bqc/execute! (bqc/->IamPolicyGet (vec args))))
 
 (defn set-iam-policy [& args]
-  (bqc/execute! (bqc/->SetIamPolicy (vec args))))
+  (bqc/execute! (bqc/->IamPolicySet (vec args))))
 
 (defn test-iam-permissions [& args]
-  (bqc/execute! (bqc/->TestIamPermissions (vec args))))
+  (bqc/execute! (bqc/->IamPermissionsTest (vec args))))
 
 #!-----------------------------------------------------------------------------
 
