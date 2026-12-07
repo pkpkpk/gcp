@@ -1,5 +1,5 @@
 (ns gcp.global
-  (:refer-clojure :exclude [merge])
+  (:refer-clojure :exclude [merge type])
   (:require
     clojure.string
     [malli.core :as m]
@@ -40,7 +40,8 @@
                             class
                             (recur (dec i) (.arrayType class)))))
          props (clojure.core/merge
-                 {:error/message (str "not an instance of " class-symbol)}
+                 {:error/message (str "not an instance of " class-symbol)
+                  :gcp/outer-type :scalar}
                  properties)]
      `(do
         (swap! *classes assoc '~scalar-sym ~scalar-sym)
@@ -196,10 +197,30 @@
            (= :or (first schema))
            (every? keyword? (rest schema)))))
 
+(defn properties [schema-or-key]
+  (if (keyword? schema-or-key)
+    (some-> (get-schema schema-or-key) (m/properties (mopts)))
+    (m/properties schema-or-key (mopts))))
+
+(defn ensure-gcp-key [[key schema :as entry]]
+  (if (or (keyword? schema)
+          (and (vector? schema)
+               (= :ref (first schema))))
+    entry
+    (let [props (when-let [p (second schema)]
+                  (when (map? p)
+                    p))]
+      (if (contains? props :gcp/key)
+        entry
+        (let [props' (assoc props :gcp/key key)]
+          (if (nil? props)
+            [key (into [(first schema) props'] (rest schema))]
+            [key (assoc-in schema [1] props')]))))))
+
 (defn include-registry!
   [keyable registry]
   (assert-registry-keys! registry keyable)
-  (let [candidate       (clojure.core/merge (mr/schemas *registry*) registry)
+  (let [candidate       (into (mr/schemas *registry*) (map ensure-gcp-key) registry)
         candidate-reg   (mr/simple-registry candidate)]
     (when-let [bad-pairs (not-empty
                            (reduce
@@ -241,11 +262,6 @@
                (nil? (get-schema ?schema)))
         (throw (ex-info (str "missing schema for " ?schema " in registry") {:schema ?schema :value value}))
         (throw ei)))))
-
-(defn properties [schema-or-key]
-  (if (keyword? schema-or-key)
-    (some-> (get-schema schema-or-key) (m/properties (mopts)))
-    (m/properties schema-or-key (mopts))))
 
 (defn explain [?schema value]
   (try
@@ -294,7 +310,12 @@
      (throw (human-ex-info schema explanation value))
      value))
   ([?schema value xf]
-   (m/coerce ?schema value xf (mopts))))
+   (m/coerce ?schema value xf (mopts)))
+  ;;TODO we are missing arities
+  ;([?schema value transformer options] (coerce ?schema value transformer nil nil options))
+  ;([?schema value transformer respond raise] (coerce ?schema value transformer respond raise nil))
+  ;([?schema value transformer respond raise options] ((coercer ?schema transformer respond raise options) value))
+  )
 
 (defmacro strict! [schema-or-spec value]
   `(if-not *strict-mode* ~value (coerce ~schema-or-spec ~value)))
@@ -304,15 +325,159 @@
    (schema ?schema nil))
   ([?schema opts]
    (if-let [?schema (and (keyword? ?schema) (get-schema ?schema))]
-     (m/schema (get *registry* ?schema) (mopts))
+     (m/schema ?schema (mopts))
      (m/schema ?schema (clojure.core/merge (mopts) opts)))))
 
 (defn form [schema]
-  (m/form schema mopts))
+  (m/form schema (mopts)))
+
+(defn type [schema]
+  (m/type schema (mopts)))
 
 (defn merge
   [schema1 schema2]
   (mu/merge schema1 schema2 (mopts)))
+
+(defn children [schema]
+  (m/children schema (mopts)))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! adaptation of malli.error/with-error-messages (because it does not accept custom registry internally)
+
+(defn type-properties
+  ([schema]
+   (type-properties schema nil))
+  ([schema opts]
+   (m/type-properties schema (clojure.core/merge (mopts) opts))))
+
+(defn eval-form
+  ([form]
+   (eval-form form nil))
+  ([form opts]
+   (m/eval form (clojure.core/merge (mopts) opts))))
+
+(defn- maybe-localized [x locale]
+  (if (map? x) (get x locale) x))
+
+(defn- pred-min-max-error-fn [pred message]
+  (fn [{:keys [schema value negated]} _]
+    (let [{:keys [min max]} (properties schema)]
+      (cond
+        (not (pred value)) message
+        (and min (= min max)) (str "should be " min)
+        (and min ((if negated >= <) value min)) (str "should be at least " min)
+        max (str "should be at most " max)
+        negated message))))
+
+(def ^:private default-error-definitions
+  (clojure.core/merge
+    ;; Retain Malli's static messages, but not its callbacks: those callbacks
+    ;; use m/properties, m/type, and other operations outside our wrappers.
+    (into {}
+          (remove (fn [[_ definition]]
+                    (contains? definition :error/fn)))
+          me/default-errors)
+
+    {:malli.core/limits
+     {:error/fn
+      {:en (fn [{:keys [schema value]} _]
+             (let [{:keys [min max]} (properties schema)
+                   size (count value)]
+               (cond
+                 (and min (= min max)) (str "should have " min " elements")
+                 (and min (< size min)) (str "should have at least " min " elements")
+                 max (str "should have at most " max " elements"))))}}
+
+     :malli.core/tuple-size
+     {:error/fn
+      {:en (fn [{:keys [schema value]} _]
+             (str "invalid tuple size " (count value)
+                  ", expected " (count (children schema))))}}
+
+     :string
+     {:error/fn
+      {:en (fn [{:keys [schema value negated]} _]
+             (let [{:keys [min max]} (properties schema)]
+               (cond
+                 (not (string? value)) "should be a string"
+                 (and min (= min max))
+                 (str "should be " min " character" (when (not= 1 min) "s"))
+                 (and min ((if negated >= <) (count value) min))
+                 (str "should be at least " min " character" (when (not= 1 min) "s"))
+                 max
+                 (str "should be at most " max " character" (when (not= 1 max) "s"))
+                 negated "should be a string")))}}
+
+     :int
+     {:error/fn {:en (pred-min-max-error-fn int? "should be an integer")}}
+
+     :double
+     {:error/fn {:en (pred-min-max-error-fn double? "should be a double")}}
+
+     :float
+     {:error/fn {:en (pred-min-max-error-fn float? "should be a float")}}
+
+     :enum
+     {:error/fn
+      {:en (fn [{:keys [schema]} _]
+             (let [values (children schema)]
+               (str "should be "
+                    (if (= 1 (clojure.core/count values))
+                      (pr-str (first values))
+                      (str "either "
+                           (->> values butlast (map pr-str) (clojure.string/join ", "))
+                           " or "
+                           (pr-str (last values)))))))}}}))
+
+(defn- message-from-properties [error props locale options]
+  (when props
+    (or
+      (when-let [error-fn (maybe-localized (:error/fn props) locale)]
+        ((eval-form error-fn options) error options))
+      (maybe-localized (:error/message props) locale))))
+
+(defn error-message
+  ([error]
+   (error-message error nil))
+  ([{:keys [schema] :as error}
+    {:keys [errors unknown locale default-locale]
+     :or {errors default-error-definitions
+          unknown true
+          default-locale :en}
+     :as options}]
+   (let [options     (clojure.core/merge (mopts) options)
+         props       (properties schema)
+         type-props  (type-properties schema)
+         error-type  (:type error)
+         schema-type (type schema)]
+     (or
+       (message-from-properties error props locale options)
+       (message-from-properties error type-props locale options)
+       (message-from-properties error (errors error-type) locale options)
+       (message-from-properties error (errors schema-type) locale options)
+       (message-from-properties error props default-locale options)
+       (message-from-properties error type-props default-locale options)
+       (message-from-properties error (errors error-type) default-locale options)
+       (message-from-properties error (errors schema-type) default-locale options)
+       (and unknown
+            (message-from-properties error (errors :malli.error/unknown) locale options))
+       (and unknown
+            (message-from-properties error (errors :malli.error/unknown) default-locale options))))))
+
+(defn with-error-message
+  ([error]
+   (with-error-message error nil))
+  ([error options]
+   (assoc error :message (error-message error options))))
+
+(defn with-error-messages
+  ([explanation]
+   (with-error-messages explanation nil))
+  ([explanation {wrap-error :wrap :or {wrap-error identity} :as options}]
+   (when explanation
+     (update explanation :errors
+             (fn [errors]
+               (doall (map #(wrap-error (with-error-message % options)) errors)))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 

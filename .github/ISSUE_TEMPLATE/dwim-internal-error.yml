@@ -1,0 +1,83 @@
+name: Internal Library Error
+description: Report an unexpected internal error in the GCP Clojure library.
+title: "[Internal Error] "
+labels:
+  - bug
+  - internal-error
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an internal library error!
+
+        This form is intended for unexpected exceptions originating inside the library, rather than invalid user arguments.
+
+        Please review the diagnostic information before submitting. Remove any sensitive information.
+
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: The GCP operation that triggered the error.
+      placeholder: DatasetList
+    validations:
+      required: true
+
+  - type: input
+    id: library_version
+    attributes:
+      label: Library version
+      description: Version of the GCP Clojure library.
+    validations:
+      required: true
+
+  - type: input
+    id: java_version
+    attributes:
+      label: Java version
+    validations:
+      required: true
+
+  - type: input
+    id: clojure_version
+    attributes:
+      label: Clojure version
+    validations:
+      required: true
+
+  - type: input
+    id: exception_type
+    attributes:
+      label: Exception type
+      placeholder: java.lang.IllegalArgumentException
+    validations:
+      required: true
+
+  - type: textarea
+    id: stack_trace
+    attributes:
+      label: DWIM stack trace
+      description: Stack frames originating from gcp.dwim.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: What were you doing when the error occurred?
+      placeholder: |
+        1. Called ...
+        2. Passed ...
+        3. Received the exception.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Any other information that might help reproduce or diagnose the issue.
+    validations:
+      required: false
