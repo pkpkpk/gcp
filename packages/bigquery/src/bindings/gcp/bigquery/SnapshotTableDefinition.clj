@@ -4,13 +4,13 @@
    :file-git-sha "56d69efeaa90c9fa71e0c2c95412a1ad0c95dc90"
    :fqcn "com.google.cloud.bigquery.SnapshotTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1790034086215
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746124121
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034086215 :standard 1790034086216 :stress 1790034086217}
+        {:smoke 1796746124121 :standard 1796746124122 :stress 1796746124123}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:27.376848675Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:08:46.251385976Z"}}
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.RangePartitioning :as RangePartitioning]
             [gcp.bigquery.Schema :as Schema]
@@ -24,7 +24,7 @@
 
 (defn ^SnapshotTableDefinition from-edn
   [arg]
-  (global/strict! :gcp.bigquery/SnapshotTableDefinition arg)
+  (global/strict! :gcp.bigquery/SnapshotTableDefinition arg :from-edn)
   (let [builder (SnapshotTableDefinition/newBuilder)]
     (when (some? (get arg :baseTableId))
       (.setBaseTableId builder (TableId/from-edn (get arg :baseTableId))))
@@ -44,7 +44,7 @@
 
 (defn to-edn
   [^SnapshotTableDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/SnapshotTableDefinition %)]}
+  {:post [(global/strict! :gcp.bigquery/SnapshotTableDefinition % :to-edn)]}
   (when arg
     (cond-> {:type "SNAPSHOT"}
       (.getBaseTableId arg) (assoc :baseTableId

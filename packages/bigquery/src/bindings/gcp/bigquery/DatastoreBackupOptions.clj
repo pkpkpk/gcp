@@ -4,13 +4,13 @@
    :file-git-sha "36af39e222ccf992d15ddbf82148b98e377b40f3"
    :fqcn "com.google.cloud.bigquery.DatastoreBackupOptions"
    :gcp.dev/certification
-     {:base-seed 1790034046461
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796744949652
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034046461 :standard 1790034046462 :stress 1790034046463}
+        {:smoke 1796744949652 :standard 1796744949653 :stress 1796744949654}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:40:47.860465427Z"}}
+        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
+      :timestamp "2026-12-08T15:49:11.228034290Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery DatastoreBackupOptions
             DatastoreBackupOptions$Builder]))
@@ -19,7 +19,7 @@
 
 (defn ^DatastoreBackupOptions from-edn
   [arg]
-  (global/strict! :gcp.bigquery/DatastoreBackupOptions arg)
+  (global/strict! :gcp.bigquery/DatastoreBackupOptions arg :from-edn)
   (let [builder (DatastoreBackupOptions/newBuilder)]
     (when (some? (get arg :projectionFields))
       (.setProjectionFields builder (seq (get arg :projectionFields))))
@@ -27,7 +27,7 @@
 
 (defn to-edn
   [^DatastoreBackupOptions arg]
-  {:post [(global/strict! :gcp.bigquery/DatastoreBackupOptions %)]}
+  {:post [(global/strict! :gcp.bigquery/DatastoreBackupOptions % :to-edn)]}
   (when arg
     (cond-> {:type "DATASTORE_BACKUP"}
       (seq (.getProjectionFields arg)) (assoc :projectionFields

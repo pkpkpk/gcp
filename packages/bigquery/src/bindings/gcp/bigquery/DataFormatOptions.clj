@@ -5,13 +5,13 @@
    :file-git-sha "b54cd633d7898dd3cf5e11f2ba3892f7b9a86553"
    :fqcn "com.google.cloud.bigquery.DataFormatOptions"
    :gcp.dev/certification
-     {:base-seed 1790034168607
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747428161
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034168607 :standard 1790034168608 :stress 1790034168609}
+        {:smoke 1796747428161 :standard 1796747428162 :stress 1796747428163}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:42:49.664153156Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:30:29.735584464Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery DataFormatOptions
             DataFormatOptions$Builder
@@ -32,7 +32,7 @@
 
 (defn ^DataFormatOptions from-edn
   [arg]
-  (global/strict! :gcp.bigquery/DataFormatOptions arg)
+  (global/strict! :gcp.bigquery/DataFormatOptions arg :from-edn)
   (let [builder (DataFormatOptions/newBuilder)]
     (when (some? (get arg :timestampFormatOptions))
       (.timestampFormatOptions builder
@@ -44,7 +44,7 @@
 
 (defn to-edn
   [^DataFormatOptions arg]
-  {:post [(global/strict! :gcp.bigquery/DataFormatOptions %)]}
+  {:post [(global/strict! :gcp.bigquery/DataFormatOptions % :to-edn)]}
   (when arg
     (cond-> {:timestampFormatOptions (.name (.timestampFormatOptions arg)),
              :useInt64Timestamp (.useInt64Timestamp arg)})))

@@ -4,13 +4,13 @@
    :file-git-sha "486338fc73e62e318d13d1f2f476a3cc6a1b407a"
    :fqcn "com.google.cloud.bigquery.SearchStats"
    :gcp.dev/certification
-     {:base-seed 1790034138928
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747401911
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034138928 :standard 1790034138929 :stress 1790034138930}
+        {:smoke 1796747401911 :standard 1796747401912 :stress 1796747401913}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:42:19.991172866Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:30:03.469856301Z"}}
   (:require [gcp.bigquery.IndexUnusedReason :as IndexUnusedReason]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery SearchStats SearchStats$Builder]))
@@ -19,7 +19,7 @@
 
 (defn ^SearchStats from-edn
   [arg]
-  (global/strict! :gcp.bigquery/SearchStats arg)
+  (global/strict! :gcp.bigquery/SearchStats arg :from-edn)
   (let [builder (SearchStats/newBuilder)]
     (when (seq (get arg :indexUnusedReasons))
       (.setIndexUnusedReasons builder
@@ -31,7 +31,7 @@
 
 (defn to-edn
   [^SearchStats arg]
-  {:post [(global/strict! :gcp.bigquery/SearchStats %)]}
+  {:post [(global/strict! :gcp.bigquery/SearchStats % :to-edn)]}
   (when arg
     (cond-> {}
       (seq (.getIndexUnusedReasons arg)) (assoc :indexUnusedReasons

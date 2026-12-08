@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.Acl
   {:doc
-     "Access Control for a BigQuery Dataset. BigQuery uses ACLs to manage permissions on datasets. ACLs\nare not directly supported on tables. A table inherits its ACL from the dataset that contains it.\nProject roles affect your ability to run jobs or manage the project, while dataset roles affect\nhow you can access or modify the data inside a project.\n\n@see <a href=\"https://cloud.google.com/bigquery/access-control\">Access Control</a>"
-   :file-git-sha "7a51614ff8754158b545420f0864ec4b1c27c82b"
+     "Access Control for a BigQuery Dataset. BigQuery uses ACLs to manage permissions on datasets. ACLs\nare not directly supported on tables. A table inherits its ACL from the dataset that contains it.\nProject roles affect your ability to run jobs or manage the project, while dataset roles affect\nhow you can access or modify the data inside a project.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/access-control\">Access Control</a>"
+   :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.Acl"
    :gcp.dev/certification
-     {:base-seed 1790034196158
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747499289
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034196158 :standard 1790034196159 :stress 1790034196160}
+        {:smoke 1796747499289 :standard 1796747499290 :stress 1796747499291}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:43:17.232495215Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:31:40.930432248Z"}}
   (:require [gcp.bigquery.DatasetId :as DatasetId]
             [gcp.bigquery.RoutineId :as RoutineId]
             [gcp.bigquery.TableId :as TableId]
@@ -49,7 +49,7 @@
   [:enum
    {:closed true,
     :doc
-      "Dataset roles supported by BigQuery.\n\n@see <a href=\"https://cloud.google.com/bigquery/access-control#datasetroles\">Dataset Roles</a>",
+      "Dataset roles supported by BigQuery.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/access-control-basic-roles#dataset-basic-roles\">Dataset\n    Roles</a>",
     :gcp/category :nested/string-enum,
     :gcp/key :gcp.bigquery/Acl.Role} "READER" "WRITER" "OWNER"])
 
@@ -174,7 +174,7 @@
     :gcp/key :gcp.bigquery/Acl.Group} [:type [:= "GROUP"]]
    [:identifier
     {:doc
-       "@return Returns group's identifier, can be either a <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/datasets#access.specialGroup\">\n    special group identifier</a> or a group email."}
+       "@return Returns group's identifier, can be either a <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets#Dataset.FIELDS.access\">\n    special group identifier</a> or a group email."}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn ^Acl$User User-from-edn
@@ -314,7 +314,7 @@
 
 (defn ^Acl from-edn
   [arg]
-  (global/strict! :gcp.bigquery/Acl arg)
+  (global/strict! :gcp.bigquery/Acl arg :from-edn)
   (cond (gcp.global/valid? :gcp.bigquery/Acl.DatasetAclEntity arg)
           (Acl/of (DatasetAclEntity-from-edn arg))
         (get arg :datasetAclEntity) (Acl/of (DatasetAclEntity-from-edn
@@ -337,7 +337,7 @@
 
 (defn to-edn
   [^Acl arg]
-  {:post [(global/strict! :gcp.bigquery/Acl %)]}
+  {:post [(global/strict! :gcp.bigquery/Acl % :to-edn)]}
   (when arg
     (cond (and (.getEntity arg) (.getRole arg) (.getCondition arg))
             {:entity (Entity-to-edn (.getEntity arg)),
@@ -361,7 +361,7 @@
   [:or
    {:closed true,
     :doc
-      "Access Control for a BigQuery Dataset. BigQuery uses ACLs to manage permissions on datasets. ACLs\nare not directly supported on tables. A table inherits its ACL from the dataset that contains it.\nProject roles affect your ability to run jobs or manage the project, while dataset roles affect\nhow you can access or modify the data inside a project.\n\n@see <a href=\"https://cloud.google.com/bigquery/access-control\">Access Control</a>",
+      "Access Control for a BigQuery Dataset. BigQuery uses ACLs to manage permissions on datasets. ACLs\nare not directly supported on tables. A table inherits its ACL from the dataset that contains it.\nProject roles affect your ability to run jobs or manage the project, while dataset roles affect\nhow you can access or modify the data inside a project.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/access-control\">Access Control</a>",
     :gcp/category :static-factory,
     :gcp/key :gcp.bigquery/Acl} [:ref :gcp.bigquery/Acl.DatasetAclEntity]
    [:map

@@ -5,13 +5,13 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.Cluster"
    :gcp.dev/certification
-     {:base-seed 1790034162367
-      :manifest "2096f8e8-3cdd-50e2-9b64-67d099f5c3be"
+     {:base-seed 1796747420520
+      :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1790034162367 :standard 1790034162368 :stress 1790034162369}
+        {:smoke 1796747420520 :standard 1796747420521 :stress 1796747420522}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:42:43.452065955Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:30:22.113006788Z"}}
   (:require [gcp.api.services.bigquery.model.FeatureValue :as FeatureValue]
             [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model Cluster]))
@@ -20,7 +20,7 @@
 
 (defn ^Cluster from-edn
   [arg]
-  (global/strict! :gcp.api.services.bigquery.model/Cluster arg)
+  (global/strict! :gcp.api.services.bigquery.model/Cluster arg :from-edn)
   (let [o (new Cluster)]
     (when (some? (get arg :centroidId))
       (.setCentroidId o (long (get arg :centroidId))))
@@ -32,7 +32,7 @@
 
 (defn to-edn
   [^Cluster arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/Cluster %)]}
+  {:post [(global/strict! :gcp.api.services.bigquery.model/Cluster % :to-edn)]}
   (when arg
     (cond-> {}
       (.getCentroidId arg) (assoc :centroidId (.getCentroidId arg))

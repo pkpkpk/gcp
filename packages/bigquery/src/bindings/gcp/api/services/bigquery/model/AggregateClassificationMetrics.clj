@@ -5,13 +5,13 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.AggregateClassificationMetrics"
    :gcp.dev/certification
-     {:base-seed 1790034173440
-      :manifest "2096f8e8-3cdd-50e2-9b64-67d099f5c3be"
+     {:base-seed 1796747433958
+      :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1790034173440 :standard 1790034173441 :stress 1790034173442}
+        {:smoke 1796747433958 :standard 1796747433959 :stress 1796747433960}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:42:54.497797437Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:30:35.548059958Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model
             AggregateClassificationMetrics]))
@@ -22,7 +22,8 @@
   [arg]
   (global/strict!
     :gcp.api.services.bigquery.model/AggregateClassificationMetrics
-    arg)
+    arg
+    :from-edn)
   (let [o (new AggregateClassificationMetrics)]
     (when (some? (get arg :accuracy))
       (.setAccuracy o (double (get arg :accuracy))))
@@ -42,7 +43,8 @@
   [^AggregateClassificationMetrics arg]
   {:post [(global/strict!
             :gcp.api.services.bigquery.model/AggregateClassificationMetrics
-            %)]}
+            %
+            :to-edn)]}
   (when arg
     (cond-> {}
       (.getAccuracy arg) (assoc :accuracy (.getAccuracy arg))

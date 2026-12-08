@@ -2,16 +2,16 @@
 (ns gcp.bigquery.ExtractJobConfiguration
   {:doc
      "Google BigQuery extract job configuration. An extract job exports a BigQuery table to Google\nCloud Storage. The extract destination provided as URIs that point to objects in Google Cloud\nStorage. Extract job configurations have {@link JobConfiguration.Type#EXTRACT} type."
-   :file-git-sha "42f5768e8d9b1bfda6d2e7b8a4730f2ba9546c4c"
+   :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.ExtractJobConfiguration"
    :gcp.dev/certification
-     {:base-seed 1790034110618
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746191790
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034110618 :standard 1790034110619 :stress 1790034110620}
+        {:smoke 1796746191790 :standard 1796746191791 :stress 1796746191792}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:51.661432946Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:09:53.357149964Z"}}
   (:require [gcp.bigquery.ModelId :as ModelId]
             [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
@@ -22,7 +22,7 @@
 
 (defn ^ExtractJobConfiguration from-edn
   [arg]
-  (global/strict! :gcp.bigquery/ExtractJobConfiguration arg)
+  (global/strict! :gcp.bigquery/ExtractJobConfiguration arg :from-edn)
   (let [builder (ExtractJobConfiguration/newBuilder
                   (TableId/from-edn (get arg :sourceTable))
                   (seq (get arg :destinationUris)))]
@@ -48,7 +48,7 @@
 
 (defn to-edn
   [^ExtractJobConfiguration arg]
-  {:post [(global/strict! :gcp.bigquery/ExtractJobConfiguration %)]}
+  {:post [(global/strict! :gcp.bigquery/ExtractJobConfiguration % :to-edn)]}
   (when arg
     (cond-> {:destinationUris (seq (.getDestinationUris arg)),
              :sourceTable (TableId/to-edn (.getSourceTable arg)),
@@ -86,11 +86,11 @@
     {:optional true,
      :getter-doc "Returns the compression value of exported files.",
      :setter-doc
-       "Sets the compression value to use for exported files. If not set exported files are not\ncompressed.\n\n<p><a\nhref=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs#configuration.extract.compression\">\nCompression</a>"}
+       "Sets the compression value to use for exported files. If not set exported files are not\ncompressed.\n\n<p><a\nhref=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationExtract.FIELDS.compression\">\nCompression</a>"}
     [:string {:min 1, :gen/max 1}]]
    [:destinationUris
     {:getter-doc
-       "Returns the list of fully-qualified Google Cloud Storage URIs where the extracted table should\nbe written.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/exporting-data-from-bigquery#exportingmultiple\">\n    Exporting Data Into One or More Files</a>"}
+       "Returns the list of fully-qualified Google Cloud Storage URIs where the extracted table should\nbe written.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/exporting-data#exporting_data_into_one_or_more_files\">\n    Exporting Data Into One or More Files</a>"}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:fieldDelimiter
     {:optional true,
@@ -103,7 +103,7 @@
     {:optional true,
      :getter-doc "Returns the exported files format.",
      :setter-doc
-       "Sets the exported file format. If not set table is exported in CSV format.\n\n<p><a\nhref=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs#configuration.extract.destinationFormat\">\nDestination Format</a>"}
+       "Sets the exported file format. If not set table is exported in CSV format.\n\n<p><a\nhref=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationExtract.FIELDS.destination_format\">\nDestination Format</a>"}
     [:string {:min 1, :gen/max 1}]]
    [:jobTimeoutMs
     {:optional true,

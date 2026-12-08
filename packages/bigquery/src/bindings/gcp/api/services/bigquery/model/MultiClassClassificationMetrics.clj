@@ -5,13 +5,13 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.MultiClassClassificationMetrics"
    :gcp.dev/certification
-     {:base-seed 1790034179866
-      :manifest "2096f8e8-3cdd-50e2-9b64-67d099f5c3be"
+     {:base-seed 1796747479383
+      :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1790034179866 :standard 1790034179867 :stress 1790034179868}
+        {:smoke 1796747479383 :standard 1796747479384 :stress 1796747479385}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:43:00.951254398Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:31:20.912552083Z"}}
   (:require [gcp.api.services.bigquery.model.AggregateClassificationMetrics :as
              AggregateClassificationMetrics]
             [gcp.api.services.bigquery.model.ConfusionMatrix :as
@@ -26,7 +26,8 @@
   [arg]
   (global/strict!
     :gcp.api.services.bigquery.model/MultiClassClassificationMetrics
-    arg)
+    arg
+    :from-edn)
   (let [o (new MultiClassClassificationMetrics)]
     (when (some? (get arg :aggregateClassificationMetrics))
       (.setAggregateClassificationMetrics
@@ -43,7 +44,8 @@
   [^MultiClassClassificationMetrics arg]
   {:post [(global/strict!
             :gcp.api.services.bigquery.model/MultiClassClassificationMetrics
-            %)]}
+            %
+            :to-edn)]}
   (when arg
     (cond-> {}
       (.getAggregateClassificationMetrics arg)

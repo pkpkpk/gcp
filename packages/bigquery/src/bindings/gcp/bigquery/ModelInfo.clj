@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.ModelInfo
   {:doc
-     "Google BigQuery ML model information. Models are not created directly via the API, but by issuing\na CREATE MODEL query.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create\">CREATE\n    MODEL statement</a>"
-   :file-git-sha "9b6aa80452ca4b123ad92df10545db8bfca2e622"
+     "Google BigQuery ML model information. Models are not created directly via the API, but by issuing\na CREATE MODEL query.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create\">CREATE\n    MODEL statement</a>"
+   :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ModelInfo"
    :gcp.dev/certification
-     {:base-seed 1790034194504
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747497083
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034194504 :standard 1790034194505 :stress 1790034194506}
+        {:smoke 1796747497083 :standard 1796747497084 :stress 1796747497085}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:43:15.764034328Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:31:38.859663344Z"}}
   (:require [gcp.api.services.bigquery.model.TrainingRun :as TrainingRun]
             [gcp.bigquery.EncryptionConfiguration :as EncryptionConfiguration]
             [gcp.bigquery.ModelId :as ModelId]
@@ -23,7 +23,7 @@
 
 (defn ^ModelInfo from-edn
   [arg]
-  (global/strict! :gcp.bigquery/ModelInfo arg)
+  (global/strict! :gcp.bigquery/ModelInfo arg :from-edn)
   (let [builder (ModelInfo/newBuilder (ModelId/from-edn (get arg :modelId)))]
     (when (some? (get arg :description))
       (.setDescription builder (get arg :description)))
@@ -42,7 +42,7 @@
 
 (defn to-edn
   [^ModelInfo arg]
-  {:post [(global/strict! :gcp.bigquery/ModelInfo %)]}
+  {:post [(global/strict! :gcp.bigquery/ModelInfo % :to-edn)]}
   (when arg
     (cond-> {:modelId (ModelId/to-edn (.getModelId arg))}
       (.getCreationTime arg) (assoc :creationTime (.getCreationTime arg))
@@ -84,7 +84,7 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery ML model information. Models are not created directly via the API, but by issuing\na CREATE MODEL query.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create\">CREATE\n    MODEL statement</a>",
+      "Google BigQuery ML model information. Models are not created directly via the API, but by issuing\na CREATE MODEL query.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create\">CREATE\n    MODEL statement</a>",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.bigquery/ModelInfo}
    [:creationTime
@@ -132,7 +132,7 @@
     {:optional true,
      :getter-doc "Returns a map for labels applied to the model.",
      :setter-doc
-       "Set the labels applied to this model.\n\n<p>When used with {@link BigQuery#update(ModelInfo, ModelOption...)}, setting {@code labels}\nto {@code null} removes all labels; otherwise all keys that are mapped to {@code null} values\nare removed and other keys are updated to their respective values."}
+       "Set the labels applied to this model.\n\n<p>When used with {@link BigQuery#update(ModelInfo, BigQuery.ModelOption[])}, setting {@code\nlabels} to {@code null} removes all labels; otherwise all keys that are mapped to {@code\nnull} values are removed and other keys are updated to their respective values."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:lastModifiedTime

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.ViewDefinition
   {:doc
-     "Google BigQuery view table definition. BigQuery's views are logical views, not materialized\nviews, which means that the query that defines the view is re-executed every time the view is\nqueried.\n\n@see <a href=\"https://cloud.google.com/bigquery/querying-data#views\">Views</a>"
-   :file-git-sha "36af39e222ccf992d15ddbf82148b98e377b40f3"
+     "Google BigQuery view table definition. BigQuery's views are logical views, not materialized\nviews, which means that the query that defines the view is re-executed every time the view is\nqueried.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/views-intro\">Views</a>"
+   :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ViewDefinition"
    :gcp.dev/certification
-     {:base-seed 1790034099684
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746174860
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034099684 :standard 1790034099685 :stress 1790034099686}
+        {:smoke 1796746174860 :standard 1796746174861 :stress 1796746174862}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:41.063965536Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:09:37.133300052Z"}}
   (:require [gcp.bigquery.Schema :as Schema]
             [gcp.bigquery.UserDefinedFunction :as UserDefinedFunction]
             [gcp.global :as global])
@@ -21,7 +21,7 @@
 
 (defn ^ViewDefinition from-edn
   [arg]
-  (global/strict! :gcp.bigquery/ViewDefinition arg)
+  (global/strict! :gcp.bigquery/ViewDefinition arg :from-edn)
   (let [builder (ViewDefinition/newBuilder (get arg :query))]
     (when (some? (get arg :schema))
       (.setSchema builder (Schema/from-edn (get arg :schema))))
@@ -35,7 +35,7 @@
 
 (defn to-edn
   [^ViewDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/ViewDefinition %)]}
+  {:post [(global/strict! :gcp.bigquery/ViewDefinition % :to-edn)]}
   (when arg
     (cond-> {:query (.getQuery arg), :type "VIEW"}
       (.getSchema arg) (assoc :schema (Schema/to-edn (.getSchema arg)))
@@ -48,7 +48,7 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery view table definition. BigQuery's views are logical views, not materialized\nviews, which means that the query that defines the view is re-executed every time the view is\nqueried.\n\n@see <a href=\"https://cloud.google.com/bigquery/querying-data#views\">Views</a>",
+      "Google BigQuery view table definition. BigQuery's views are logical views, not materialized\nviews, which means that the query that defines the view is re-executed every time the view is\nqueried.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/views-intro\">Views</a>",
     :gcp/category :variant-accessor,
     :gcp/key :gcp.bigquery/ViewDefinition} [:type [:= "VIEW"]]
    [:query {:getter-doc "Returns the query used to create the view."}
@@ -60,16 +60,16 @@
    [:useLegacySql
     {:optional true,
      :getter-doc
-       "Returns whether to use BigQuery's legacy SQL dialect for this query. By default this property\nis set to {@code false}. If set to {@code false}, the query will use BigQuery's <a\nhref=\"https://cloud.google.com/bigquery/sql-reference/\">Standard SQL</a>. If set to {@code\nnull} or {@code true}, legacy SQL dialect is used. This property is experimental and might be\nsubject to change.",
+       "Returns whether to use BigQuery's legacy SQL dialect for this query. By default this property\nis set to {@code false}. If set to {@code false}, the query will use BigQuery's <a\nhref=\"https://docs.cloud.google.com/bigquery/docs/introduction-sql\">Standard SQL</a>. If set to\n{@code null} or {@code true}, legacy SQL dialect is used. This property is experimental and\nmight be subject to change.",
      :setter-doc
-       "Sets whether to use BigQuery's legacy SQL dialect for this query. By default this property is\nset to {@code false}. If set to {@code false}, the query will use BigQuery's <a\nhref=\"https://cloud.google.com/bigquery/sql-reference/\">Standard SQL</a>.\n\n<p>If set to {@code null} or {@code true}, legacy SQL dialect is used. This property is\nexperimental and might be subject to change."}
+       "Sets whether to use BigQuery's legacy SQL dialect for this query. By default this property is\nset to {@code false}. If set to {@code false}, the query will use BigQuery's <a\nhref=\"https://docs.cloud.google.com/bigquery/docs/introduction-sql\">Standard SQL</a>.\n\n<p>If set to {@code null} or {@code true}, legacy SQL dialect is used. This property is\nexperimental and might be subject to change."}
     :boolean]
    [:userDefinedFunctions
     {:optional true,
      :getter-doc
-       "Returns user defined functions that can be used by {@link #getQuery()}. Returns {@code null} if\nnot set.\n\n@see <a href=\"https://cloud.google.com/bigquery/user-defined-functions\">User-Defined Functions\n    </a>",
+       "Returns user defined functions that can be used by {@link #getQuery()}. Returns {@code null} if\nnot set.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/user-defined-functions\">User-Defined\n    Functions </a>",
      :setter-doc
-       "Sets user defined functions that can be used by {@link #getQuery()}.\n\n@see <a href=\"https://cloud.google.com/bigquery/user-defined-functions\">User-Defined\n    Functions</a>"}
+       "Sets user defined functions that can be used by {@link ViewDefinition#getQuery()}.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/user-defined-functions\">User-Defined\n    Functions</a>"}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/UserDefinedFunction]]])
 
 (global/include-registry! "gcp.bigquery.ViewDefinition"

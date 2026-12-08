@@ -4,13 +4,13 @@
    :file-git-sha "8ef4330789702c93ec5ef8843f2202ccea1e9e36"
    :fqcn "com.google.cloud.bigquery.BigtableOptions"
    :gcp.dev/certification
-     {:base-seed 1790034043330
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796744946018
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034043330 :standard 1790034043331 :stress 1790034043332}
+        {:smoke 1796744946018 :standard 1796744946019 :stress 1796744946020}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:40:44.541843999Z"}}
+        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
+      :timestamp "2026-12-08T15:49:07.589276153Z"}}
   (:require [gcp.bigquery.BigtableColumnFamily :as BigtableColumnFamily]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery BigtableOptions BigtableOptions$Builder]))
@@ -19,7 +19,7 @@
 
 (defn ^BigtableOptions from-edn
   [arg]
-  (global/strict! :gcp.bigquery/BigtableOptions arg)
+  (global/strict! :gcp.bigquery/BigtableOptions arg :from-edn)
   (let [builder (BigtableOptions/newBuilder)]
     (when (some? (get arg :columnFamilies))
       (.setColumnFamilies builder
@@ -35,7 +35,7 @@
 
 (defn to-edn
   [^BigtableOptions arg]
-  {:post [(global/strict! :gcp.bigquery/BigtableOptions %)]}
+  {:post [(global/strict! :gcp.bigquery/BigtableOptions % :to-edn)]}
   (when arg
     (cond-> {:type "BIGTABLE"}
       (seq (.getColumnFamilies arg)) (assoc :columnFamilies

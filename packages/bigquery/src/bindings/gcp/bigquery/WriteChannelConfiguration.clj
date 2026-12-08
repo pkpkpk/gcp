@@ -5,13 +5,13 @@
    :file-git-sha "de961473b1d4c361814b939126c8aabea7cb1d5e"
    :fqcn "com.google.cloud.bigquery.WriteChannelConfiguration"
    :gcp.dev/certification
-     {:base-seed 1790034198302
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747502145
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034198302 :standard 1790034198303 :stress 1790034198304}
+        {:smoke 1796747502145 :standard 1796747502146 :stress 1796747502147}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:43:19.814120501Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:31:44.729735969Z"}}
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.ConnectionProperty :as ConnectionProperty]
             [gcp.bigquery.CsvOptions :as CsvOptions]
@@ -29,7 +29,7 @@
 
 (defn ^WriteChannelConfiguration from-edn
   [arg]
-  (global/strict! :gcp.bigquery/WriteChannelConfiguration arg)
+  (global/strict! :gcp.bigquery/WriteChannelConfiguration arg :from-edn)
   (let [builder (WriteChannelConfiguration/newBuilder
                   (TableId/from-edn (get arg :destinationTable)))]
     (when (some? (get arg :autodetect))
@@ -85,7 +85,7 @@
 
 (defn to-edn
   [^WriteChannelConfiguration arg]
-  {:post [(global/strict! :gcp.bigquery/WriteChannelConfiguration %)]}
+  {:post [(global/strict! :gcp.bigquery/WriteChannelConfiguration % :to-edn)]}
   (when arg
     (cond-> {:destinationTable (TableId/to-edn (.getDestinationTable arg))}
       (.getAutodetect arg) (assoc :autodetect (.getAutodetect arg))

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.BigQuery
   {:doc
-     "An interface for Google Cloud BigQuery.\n\n@see <a href=\"https://cloud.google.com/bigquery/what-is-bigquery\">Google Cloud BigQuery</a>"
-   :file-git-sha "1b8f9e3953257e1019c11010e003f9855992dee7"
+     "An interface for Google Cloud BigQuery.\n\n<p>Provides synchronous operations to manage BigQuery resources ({@link Dataset}, {@link Table},\n{@link Model}, {@link Routine}), run SQL queries ({@link #query}), submit and monitor\nasynchronous {@link Job}s, and ingest data ({@link #writer}, {@link #insertAll}).\n\n<p>Typically, create one {@code BigQuery} instance per application via {@link\nBigQueryOptions#getService()} and reuse it across threads. Call {@link #close()} on application\nshutdown to release cached background resources (such as Storage Read API clients used for query\nstreaming). Operations on {@code BigQuery} are thread-safe, except for stateful helpers returned\nby this client such as {@link Connection} and {@link TableDataWriteChannel}.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/introduction\">Google Cloud BigQuery</a>"
+   :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.BigQuery"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
       :reason :client
       :skipped true
-      :timestamp "2026-09-21T23:43:18.000393892Z"}}
+      :timestamp "2026-12-08T16:31:41.747354732Z"}}
   (:require [gcp.bigquery.custom.BigQueryRetryConfig :as BigQueryRetryConfig]
             [gcp.foreign.com.google.cloud :as cloud]
             [gcp.global :as global])
@@ -31,7 +31,7 @@
   [:enum
    {:closed true,
     :doc
-      "Fields of a BigQuery Dataset resource.\n\n@see <a href= \"https://cloud.google.com/bigquery/docs/reference/v2/datasets#resource\">Dataset\n    Resource</a>",
+      "Fields of a BigQuery Dataset resource.\n\n@see <a href=\n    \"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets#resource:-dataset\">Dataset\n    Resource</a>",
     :gcp/category :nested/enum,
     :gcp/key :gcp.bigquery/BigQuery.DatasetField} "ACCESS" "CREATION_TIME"
    "DATASET_REFERENCE" "DEFAULT_TABLE_EXPIRATION_MS" "DESCRIPTION" "ETAG"
@@ -57,7 +57,7 @@
   [:enum
    {:closed true,
     :doc
-      "Fields of a BigQuery Table resource.\n\n@see <a href= \"https://cloud.google.com/bigquery/docs/reference/v2/tables#resource\">Table\n    Resource</a>",
+      "Fields of a BigQuery Table resource.\n\n@see <a href=\n    \"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#resource:-table\">Table\n    Resource</a>",
     :gcp/category :nested/enum,
     :gcp/key :gcp.bigquery/BigQuery.TableField} "CREATION_TIME" "DESCRIPTION"
    "ETAG" "EXPIRATION_TIME" "EXTERNAL_DATA_CONFIGURATION" "FRIENDLY_NAME" "ID"
@@ -69,7 +69,7 @@
   [:enum
    {:closed true,
     :doc
-      "Metadata of a BigQuery Table.\n\n@see <a href=\n    \"https://cloud.google.com/bigquery/docs/reference/rest/v2/tables/get#tablemetadataview\">Table\n    Resource</a>",
+      "Metadata of a BigQuery Table.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get#tablemetadataview\">TableMetadataView</a>",
     :gcp/category :nested/enum,
     :gcp/key :gcp.bigquery/BigQuery.TableMetadataView} "BASIC" "FULL"
    "STORAGE_STATS" "TABLE_METADATA_VIEW_UNSPECIFIED"])
@@ -78,7 +78,7 @@
   [:enum
    {:closed true,
     :doc
-      "Fields of a BigQuery Model resource.\n\n@see <a href= \"https://cloud.google.com/bigquery/docs/reference/v2/models#resource\">Model\n    Resource</a>",
+      "Fields of a BigQuery Model resource.\n\n@see <a href=\n    \"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models#Model\">Model\n    Resource</a>",
     :gcp/category :nested/enum,
     :gcp/key :gcp.bigquery/BigQuery.ModelField} "CREATION_TIME" "DESCRIPTION"
    "ETAG" "EXPIRATION_TIME" "FRIENDLY_NAME" "LABELS" "LAST_MODIFIED_TIME"
@@ -89,7 +89,7 @@
   [:enum
    {:closed true,
     :doc
-      "Fields of a BigQuery Routine resource.\n\n@see <a href= \"https://cloud.google.com/bigquery/docs/reference/v2/routines#resource\">Routine\n    Resource</a>",
+      "Fields of a BigQuery Routine resource.\n\n@see <a href=\n    \"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#resource:-routine\">Routine\n    Resource</a>",
     :gcp/category :nested/enum,
     :gcp/key :gcp.bigquery/BigQuery.RoutineField} "ARGUMENTS" "CREATION_TIME"
    "DEFINITION_BODY" "ETAG" "IMPORTED_LIBRARIES" "LANGUAGE" "LAST_MODIFIED_TIME"
@@ -99,14 +99,14 @@
   [:enum
    {:closed true,
     :doc
-      "Fields of a BigQuery Job resource.\n\n@see <a href= \"https://cloud.google.com/bigquery/docs/reference/v2/jobs#resource\">Job Resource\n    </a>",
+      "Fields of a BigQuery Job resource.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job\">Job\n    Resource</a>",
     :gcp/category :nested/enum,
     :gcp/key :gcp.bigquery/BigQuery.JobField} "CONFIGURATION" "ETAG" "ID"
    "JOB_REFERENCE" "SELF_LINK" "STATISTICS" "STATUS" "USER_EMAIL"])
 
 (do (defn ^BigQuery$DatasetListOption/1 DatasetListOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.DatasetListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.DatasetListOption arg :from-edn)
       (into-array
         BigQuery$DatasetListOption
         (reduce-kv
@@ -124,7 +124,7 @@
           arg)))
     (defn ^BigQuery$DatasetListOption DatasetListOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.DatasetListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.DatasetListOption arg :from-edn)
       (reduce-kv
         (fn [acc k v]
           (case k
@@ -146,7 +146,7 @@
     [:labelFilter
      {:optional true,
       :doc
-        "Returns an option to specify a label filter. @see <a href=\n\"https://cloud.google.com/bigquery/docs/adding-using-labels#filtering_datasets_using_labels\">Filtering\nusing labels</a>\n\n@param labelFilter In the form \"labels.key:value\""}
+        "Returns an option to specify a label filter. @see <a href=\n\"https://docs.cloud.google.com/bigquery/docs/filtering-labels#filtering_datasets_using_labels\">Filtering\nusing labels</a>\n\n@param labelFilter In the form \"labels.key:value\""}
      [:string {:min 1, :gen/max 1}]]
     [:pageSize
      {:optional true,
@@ -165,7 +165,7 @@
 
 (do (defn ^BigQuery$ProjectListOption/1 ProjectListOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.ProjectListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.ProjectListOption arg :from-edn)
       (into-array
         BigQuery$ProjectListOption
         (reduce-kv
@@ -179,7 +179,7 @@
           arg)))
     (defn ^BigQuery$ProjectListOption ProjectListOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.ProjectListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.ProjectListOption arg :from-edn)
       (reduce-kv
         (fn [acc k v]
           (case k
@@ -201,7 +201,7 @@
 (do
   (defn ^BigQuery$DatasetOption/1 DatasetOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.bigquery/BigQuery.DatasetOption arg)
+    (global/strict! :gcp.bigquery/BigQuery.DatasetOption arg :from-edn)
     (into-array
       BigQuery$DatasetOption
       (reduce-kv
@@ -225,7 +225,7 @@
         arg)))
   (defn ^BigQuery$DatasetOption DatasetOption-from-edn
     [arg]
-    (global/strict! :gcp.bigquery/BigQuery.DatasetOption arg)
+    (global/strict! :gcp.bigquery/BigQuery.DatasetOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -253,7 +253,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the dataset's fields to be returned by the RPC call. If this\noption is not provided all dataset's fields are returned. {@code DatasetOption.fields} can be\nused to specify only the fields of interest. {@link Dataset#getDatasetId()} is always\nreturned, even if not specified."}
+        "Returns an option to specify the dataset's fields to be returned by the RPC call. If this\noption is not provided all dataset's fields are returned. {@code DatasetOption.fields} can be\nused to specify only the fields of interest. {@link DatasetInfo#getDatasetId()} is always\nreturned, even if not specified."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ACCESS" "CREATION_TIME" "DATASET_REFERENCE"
        "DEFAULT_TABLE_EXPIRATION_MS" "DESCRIPTION" "ETAG" "FRIENDLY_NAME" "ID"
@@ -261,7 +261,7 @@
     [:accessPolicyVersion
      {:optional true,
       :doc
-        "Returns an option to specify the dataset's access policy version for conditional access. If\nthis option is not provided the field remains unset and conditional access cannot be used.\nValid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests\nfor conditional access policy binding in datasets must specify version 3. Datasets with no\nconditional role bindings in access policy may specify any valid value or leave the field\nunset. This field will be mapped to <a\nhref=\"https://cloud.google.com/iam/docs/policies#versions\">IAM Policy version</a> and will be\nused to fetch the policy from IAM. If unset or if 0 or 1 the value is used for a dataset with\nconditional bindings, access entry with condition will have role string appended by\n'withcond' string followed by a hash value. Please refer to <a\nhref=\"https://cloud.google.com/iam/docs/troubleshooting-withcond\">Troubleshooting\nwithcond</a> for more details."}
+        "Returns an option to specify the dataset's access policy version for conditional access. If\nthis option is not provided the field remains unset and conditional access cannot be used.\nValid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests\nfor conditional access policy binding in datasets must specify version 3. Datasets with no\nconditional role bindings in access policy may specify any valid value or leave the field\nunset. This field will be mapped to <a\nhref=\"https://docs.cloud.google.com/iam/docs/allow-policies#versions\">IAM Policy version</a>\nand will be used to fetch the policy from IAM. If unset or if 0 or 1 the value is used for a\ndataset with conditional bindings, access entry with condition will have role string appended\nby 'withcond' string followed by a hash value. Please refer to <a\nhref=\"https://docs.cloud.google.com/iam/docs/troubleshooting-withcond\">Troubleshooting\nwithcond</a> for more details."}
      :i32]
     [:datasetView
      {:optional true,
@@ -278,7 +278,7 @@
 (do (defn
       ^BigQuery$DatasetDeleteOption/1 DatasetDeleteOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.DatasetDeleteOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.DatasetDeleteOption arg :from-edn)
       (into-array BigQuery$DatasetDeleteOption
                   (reduce-kv
                     (fn [acc k v]
@@ -294,7 +294,7 @@
                     arg)))
     (defn ^BigQuery$DatasetDeleteOption DatasetDeleteOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.DatasetDeleteOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.DatasetDeleteOption arg :from-edn)
       (reduce-kv
         (fn [acc k v]
           (case k
@@ -319,7 +319,7 @@
 
 (do (defn ^BigQuery$ModelListOption/1 ModelListOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.ModelListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.ModelListOption arg :from-edn)
       (into-array
         BigQuery$ModelListOption
         (reduce-kv
@@ -332,7 +332,7 @@
           arg)))
     (defn ^BigQuery$ModelListOption ModelListOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.ModelListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.ModelListOption arg :from-edn)
       (reduce-kv (fn [acc k v]
                    (case k
                      :pageSize (reduced (BigQuery$ModelListOption/pageSize
@@ -345,7 +345,7 @@
 (def ModelListOption-schema
   [:maybe
    {:closed true,
-    :doc "Class for specifying table list options.",
+    :doc "Class for specifying model list options.",
     :gcp/category :nested/client-options,
     :gcp/key :gcp.bigquery/BigQuery.ModelListOption}
    [:map {:closed true}
@@ -362,7 +362,7 @@
 
 (do (defn ^BigQuery$RoutineListOption/1 RoutineListOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.RoutineListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.RoutineListOption arg :from-edn)
       (into-array
         BigQuery$RoutineListOption
         (reduce-kv
@@ -376,7 +376,7 @@
           arg)))
     (defn ^BigQuery$RoutineListOption RoutineListOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.RoutineListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.RoutineListOption arg :from-edn)
       (reduce-kv
         (fn [acc k v]
           (case k
@@ -406,7 +406,7 @@
 
 (do (defn ^BigQuery$TableListOption/1 TableListOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.TableListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.TableListOption arg :from-edn)
       (into-array
         BigQuery$TableListOption
         (reduce-kv
@@ -419,7 +419,7 @@
           arg)))
     (defn ^BigQuery$TableListOption TableListOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.TableListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.TableListOption arg :from-edn)
       (reduce-kv (fn [acc k v]
                    (case k
                      :pageSize (reduced (BigQuery$TableListOption/pageSize
@@ -450,7 +450,7 @@
 (do
   (defn ^BigQuery$TableOption/1 TableOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.bigquery/BigQuery.TableOption arg)
+    (global/strict! :gcp.bigquery/BigQuery.TableOption arg :from-edn)
     (into-array
       BigQuery$TableOption
       (reduce-kv
@@ -470,7 +470,7 @@
         arg)))
   (defn ^BigQuery$TableOption TableOption-from-edn
     [arg]
-    (global/strict! :gcp.bigquery/BigQuery.TableOption arg)
+    (global/strict! :gcp.bigquery/BigQuery.TableOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -494,7 +494,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the table's fields to be returned by the RPC call. If this\noption is not provided all table's fields are returned. {@code TableOption.fields} can be\nused to specify only the fields of interest. {@link Table#getTableId()} and type (which is\npart of {@link Table#getDefinition()}) are always returned, even if not specified."}
+        "Returns an option to specify the table's fields to be returned by the RPC call. If this\noption is not provided all table's fields are returned. {@code TableOption.fields} can be\nused to specify only the fields of interest. {@link TableInfo#getTableId()} and type (which\nis part of {@link com.google.cloud.bigquery.TableInfo#getDefinition()\nTableInfo#getDefinition()}) are always returned, even if not specified."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "CREATION_TIME" "DESCRIPTION" "ETAG"
        "EXPIRATION_TIME" "EXTERNAL_DATA_CONFIGURATION" "FRIENDLY_NAME" "ID"
@@ -515,7 +515,7 @@
 
 (do (defn ^BigQuery$IAMOption/1 IAMOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.IAMOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.IAMOption arg :from-edn)
       (into-array
         BigQuery$IAMOption
         (reduce-kv
@@ -528,7 +528,7 @@
           arg)))
     (defn ^BigQuery$IAMOption IAMOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.IAMOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.IAMOption arg :from-edn)
       (reduce-kv (fn [acc k v]
                    (case k
                      :requestedPolicyVersion
@@ -548,7 +548,7 @@
 
 (do (defn ^BigQuery$ModelOption/1 ModelOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.ModelOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.ModelOption arg :from-edn)
       (into-array
         BigQuery$ModelOption
         (reduce-kv (fn [acc k v]
@@ -563,7 +563,7 @@
                    arg)))
     (defn ^BigQuery$ModelOption ModelOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.ModelOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.ModelOption arg :from-edn)
       (reduce-kv (fn [acc k v]
                    (case k
                      :fields (reduced (BigQuery$ModelOption/fields
@@ -594,7 +594,7 @@
 
 (do (defn ^BigQuery$RoutineOption/1 RoutineOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.RoutineOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.RoutineOption arg :from-edn)
       (into-array BigQuery$RoutineOption
                   (reduce-kv (fn [acc k v]
                                (case k
@@ -610,7 +610,7 @@
                              arg)))
     (defn ^BigQuery$RoutineOption RoutineOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.RoutineOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.RoutineOption arg :from-edn)
       (reduce-kv (fn [acc k v]
                    (case k
                      :fields (reduced (BigQuery$RoutineOption/fields
@@ -625,14 +625,14 @@
 (def RoutineOption-schema
   [:maybe
    {:closed true,
-    :doc "Class for specifying table get, create and update options.",
+    :doc "Class for specifying routine get, create and update options.",
     :gcp/category :nested/client-options,
     :gcp/key :gcp.bigquery/BigQuery.RoutineOption}
    [:map {:closed true}
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the routines's fields to be returned by the RPC call. If this\noption is not provided all model's fields are returned. {@code RoutineOption.fields} can be\nused to specify only the fields of interest."}
+        "Returns an option to specify the routine's fields to be returned by the RPC call. If this\noption is not provided all routine's fields are returned. {@code RoutineOption.fields} can be\nused to specify only the fields of interest."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ARGUMENTS" "CREATION_TIME" "DEFINITION_BODY" "ETAG"
        "IMPORTED_LIBRARIES" "LANGUAGE" "LAST_MODIFIED_TIME" "RETURN_TYPE"
@@ -641,7 +641,7 @@
 (do (defn
       ^BigQuery$TableDataListOption/1 TableDataListOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.TableDataListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.TableDataListOption arg :from-edn)
       (into-array
         BigQuery$TableDataListOption
         (reduce-kv
@@ -657,7 +657,7 @@
           arg)))
     (defn ^BigQuery$TableDataListOption TableDataListOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.TableDataListOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.TableDataListOption arg :from-edn)
       (reduce-kv
         (fn [acc k v]
           (case k
@@ -695,7 +695,7 @@
 (do
   (defn ^BigQuery$JobListOption/1 JobListOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.bigquery/BigQuery.JobListOption arg)
+    (global/strict! :gcp.bigquery/BigQuery.JobListOption arg :from-edn)
     (into-array
       BigQuery$JobListOption
       (reduce-kv
@@ -725,7 +725,7 @@
         arg)))
   (defn ^BigQuery$JobListOption JobListOption-from-edn
     [arg]
-    (global/strict! :gcp.bigquery/BigQuery.JobListOption arg)
+    (global/strict! :gcp.bigquery/BigQuery.JobListOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -794,7 +794,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the job's fields to be returned by the RPC call. If this option\nis not provided all job's fields are returned. {@code JobOption.fields()} can be used to\nspecify only the fields of interest. {@link Job#getJobId()}, {@link JobStatus#getState()},\n{@link JobStatus#getError()} as well as type-specific configuration (e.g. {@link\nQueryJobConfiguration#getQuery()} for Query Jobs) are always returned, even if not specified.\n{@link JobField#SELF_LINK} and {@link JobField#ETAG} can not be selected when listing jobs."}
+        "Returns an option to specify the job's fields to be returned by the RPC call. If this option\nis not provided all job's fields are returned. {@code JobListOption.fields()} can be used to\nspecify only the fields of interest. {@link JobInfo#getJobId()}, {@link\nJobStatus#getState()}, {@link JobStatus#getError()} as well as type-specific configuration\n(e.g. {@link QueryJobConfiguration#getQuery()} for Query Jobs) are always returned, even if\nnot specified. {@link JobField#SELF_LINK} and {@link JobField#ETAG} can not be selected when\nlisting jobs."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "CONFIGURATION" "ETAG" "ID" "JOB_REFERENCE"
        "SELF_LINK" "STATISTICS" "STATUS" "USER_EMAIL"]]]]])
@@ -802,7 +802,7 @@
 (do
   (defn ^BigQuery$JobOption/1 JobOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.bigquery/BigQuery.JobOption arg)
+    (global/strict! :gcp.bigquery/BigQuery.JobOption arg :from-edn)
     (into-array
       BigQuery$JobOption
       (reduce-kv
@@ -825,7 +825,7 @@
         arg)))
   (defn ^BigQuery$JobOption JobOption-from-edn
     [arg]
-    (global/strict! :gcp.bigquery/BigQuery.JobOption arg)
+    (global/strict! :gcp.bigquery/BigQuery.JobOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -845,14 +845,14 @@
 (def JobOption-schema
   [:maybe
    {:closed true,
-    :doc "Class for specifying table get and create options.",
+    :doc "Class for specifying job get, create, and query options.",
     :gcp/category :nested/client-options,
     :gcp/key :gcp.bigquery/BigQuery.JobOption}
    [:map {:closed true}
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the job's fields to be returned by the RPC call. If this option\nis not provided all job's fields are returned. {@code JobOption.fields()} can be used to\nspecify only the fields of interest. {@link Job#getJobId()} as well as type-specific\nconfiguration (e.g. {@link QueryJobConfiguration#getQuery()} for Query Jobs) are always\nreturned, even if not specified."}
+        "Returns an option to specify the job's fields to be returned by the RPC call. If this option\nis not provided all job's fields are returned. {@code JobOption.fields()} can be used to\nspecify only the fields of interest. {@link JobInfo#getJobId()} as well as type-specific\nconfiguration (e.g. {@link QueryJobConfiguration#getQuery()} for Query Jobs) are always\nreturned, even if not specified."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "CONFIGURATION" "ETAG" "ID" "JOB_REFERENCE"
        "SELF_LINK" "STATISTICS" "STATUS" "USER_EMAIL"]]]
@@ -870,7 +870,7 @@
 (do
   (defn ^BigQuery$QueryResultsOption/1 QueryResultsOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.bigquery/BigQuery.QueryResultsOption arg)
+    (global/strict! :gcp.bigquery/BigQuery.QueryResultsOption arg :from-edn)
     (into-array
       BigQuery$QueryResultsOption
       (reduce-kv
@@ -887,7 +887,7 @@
         arg)))
   (defn ^BigQuery$QueryResultsOption QueryResultsOption-from-edn
     [arg]
-    (global/strict! :gcp.bigquery/BigQuery.QueryResultsOption arg)
+    (global/strict! :gcp.bigquery/BigQuery.QueryResultsOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -931,7 +931,7 @@
 
 (do (defn ^BigQuery$QueryOption/1 QueryOption-Array-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.QueryOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.QueryOption arg :from-edn)
       (into-array BigQuery$QueryOption
                   (reduce-kv
                     (fn [acc k v]
@@ -947,7 +947,7 @@
                     arg)))
     (defn ^BigQuery$QueryOption QueryOption-from-edn
       [arg]
-      (global/strict! :gcp.bigquery/BigQuery.QueryOption arg)
+      (global/strict! :gcp.bigquery/BigQuery.QueryOption arg :from-edn)
       (reduce-kv (fn [acc k v]
                    (case k
                      :resultsOption (reduced (BigQuery$QueryOption/of

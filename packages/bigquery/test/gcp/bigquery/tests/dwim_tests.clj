@@ -51,7 +51,7 @@
             (is (= {:op ::bq/DatasetList :bigquery client :projectId "p" :opts {:pageSize 10}} (bqc/->DatasetList [{:bigquery client :projectId "p" :opts {:pageSize 10}}])) "cmd")))
         (testing "bad args"
           (and
-            (is (thrown-with-msg? Exception #"✓      ✗      ✓" (bqc/->DatasetList [nil nil nil])) "project cannot be null if provided")
+            (is (thrown-with-msg? Exception #"(gcp.bigquery/list-datasets ✅ ❌ ✅)" (bqc/->DatasetList [nil nil nil])) "project cannot be null if provided")
             (is (thrown? Exception (bqc/->DatasetList [client nil {:pageSize 10}])) "project cannot be null if provided")
             (is (thrown? Exception (bqc/->DatasetList [nil "foo" (take 10000000 (iterate inc 0))]) "big lazy seqs are not realized during parse"))
             (is (thrown? Exception (bqc/->DatasetList [1 2 3 4 5])) "arity miss — too many args")

@@ -5,13 +5,13 @@
    :file-git-sha "e8841639b4b2fac7b3b2ce601ec4b50cb354a9e1"
    :fqcn "com.google.cloud.bigquery.FormatOptions"
    :gcp.dev/certification
-     {:base-seed 1790034052014
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796744955027
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034052014 :standard 1790034052015 :stress 1790034052016}
+        {:smoke 1796744955027 :standard 1796744955028 :stress 1796744955029}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:40:53.338381439Z"}}
+        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
+      :timestamp "2026-12-08T15:49:16.602792549Z"}}
   (:require [gcp.bigquery.AvroOptions :as AvroOptions]
             [gcp.bigquery.BigtableOptions :as BigtableOptions]
             [gcp.bigquery.CsvOptions :as CsvOptions]
@@ -25,7 +25,7 @@
 
 (defn ^FormatOptions from-edn
   [arg]
-  (global/strict! :gcp.bigquery/FormatOptions arg)
+  (global/strict! :gcp.bigquery/FormatOptions arg :from-edn)
   (case (get arg :type)
     "ORC" (FormatOptions/orc)
     "ICEBERG" (FormatOptions/iceberg)
@@ -39,7 +39,7 @@
 
 (defn to-edn
   [^FormatOptions arg]
-  {:post [(global/strict! :gcp.bigquery/FormatOptions %)]}
+  {:post [(global/strict! :gcp.bigquery/FormatOptions % :to-edn)]}
   (when arg
     (case (.getType arg)
       "ORC" {:type "ORC"}

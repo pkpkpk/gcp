@@ -142,11 +142,14 @@
       (.toFormatter)))
 
 (defn- ^String Instant->String
-  [^Instant inst]
-  (-> (OffsetDateTime/ofInstant
-        (.truncatedTo inst ChronoUnit/MICROS)
-        ZoneOffset/UTC)
-      (.format timestamp-formatter)))
+  [inst]
+  (let [^Instant inst (if (instance? java.util.Date inst)
+                        (.toInstant ^java.util.Date inst)
+                        inst)]
+    (-> (OffsetDateTime/ofInstant
+          (.truncatedTo inst ChronoUnit/MICROS)
+          ZoneOffset/UTC)
+        (.format timestamp-formatter))))
 
 (defn- ^Instant String->Instant
   [^String s]
@@ -166,8 +169,11 @@
         (.toInstant (OffsetDateTime/parse s timestamp-formatter))))))
 
 (defn- ^Long Instant->Long
-  [^Instant inst]
-  (let [inst (.truncatedTo inst ChronoUnit/MICROS)]
+  [inst]
+  (let [^Instant inst (if (instance? java.util.Date inst)
+                        (.toInstant ^java.util.Date inst)
+                        inst)
+        inst (.truncatedTo inst ChronoUnit/MICROS)]
     (Math/addExact
       (Math/multiplyExact (.getEpochSecond inst) 1000000)
       (quot (.getNano inst) 1000))))
@@ -357,10 +363,9 @@
     {:getter-doc "Returns the field name."}
     [:and
      [:string {:min 1 :max 300}]
-     [:fn
+     [:re
       {:error/message "Field name must start with a letter or underscore and contain only letters, digits, and underscores."}
-      '(fn [value]
-         (re-matches #"[A-Za-z_][A-Za-z0-9_]*" value))]]]])
+      #"^[A-Za-z_][A-Za-z0-9_]*$"]]]])
 
 (def Field-schema
   [:and
@@ -809,19 +814,20 @@
    [:ref ::Struct]
    [:sequential {:min 1} [:ref ::Struct]]])
 
+(defn- ^StandardSQLTypeName ->standard-sql-type
+  [type-name]
+  (if (contains? (set (map #(.name %) (StandardSQLTypeName/values))) type-name)
+    (StandardSQLTypeName/valueOf type-name)
+    (.getStandardType (LegacySQLTypeName/valueOf type-name))))
+
 (defn ^QueryParameterValue QueryParameterValue-from-edn [arg]
   (g/strict! :gcp.bigquery/QueryParameterValue arg)
   (cond
     (nil? arg) (throw (ex-info "nil value not directly supported in QPV without type hint" {:arg arg}))
     (g/valid? typed-null-schema arg)
-    (if (contains? (set (map #(.name %) (StandardSQLTypeName/values))) (name arg))
-      (QueryParameterValue/of nil (StandardSQLTypeName/valueOf (name arg)))
-      (QueryParameterValue/of nil (.getStandardType (LegacySQLTypeName/valueOf (name arg)))))
+    (QueryParameterValue/of nil (->standard-sql-type (name arg)))
     (g/valid? empty-array-schema arg)
-    (let [type-name (name arg)
-          enum (if (contains? (set (StandardSQLTypeName/values)) type-name)
-                 (StandardSQLTypeName/valueOf type-name)
-                 (.getStandardType (LegacySQLTypeName/valueOf type-name)))
+    (let [enum (->standard-sql-type (name arg))
           ^Class clz (empty-array-types arg)
           _ (assert (class? clz))
           array (java.lang.reflect.Array/newInstance clz 0)]
@@ -949,30 +955,41 @@
   {:post [(g/valid? :gcp.bigquery/QueryParameterValue %)]}
   (cond
     (some? (.getArrayValues arg)) ;; List<QueryParameterValue>
-    (mapv QueryParameterValue-to-edn (.getArrayValues arg)) ;; TODO homogenous collections can return use arrays here
+    (let [xs (.getArrayValues arg)]
+      (if (empty? xs)
+        (keyword "empty" (.name (.getArrayType arg)))
+        (mapv QueryParameterValue-to-edn xs))) ;; TODO homogenous collections can return use arrays here
     (some? (.getStructValues arg))
     (into {}                                                ; Map<String, QueryParameterValue>
           (map (fn [[field-name field-val]]
                  [(keyword field-name) (QueryParameterValue-to-edn field-val)]))
           (.getStructValues arg))
     :else
-    (case (.name (.getType arg))
-      "BOOL"       (Boolean/parseBoolean (.getValue arg))
-      "STRING"     (.getValue arg)
-      "INT64"      (Long/parseLong (.getValue arg))
-      "FLOAT64"    (Double/parseDouble (.getValue arg))
-      "BYTES"      (.getValue arg)
-      "DATE"       (String->Date (.getValue arg))
-      "DATETIME"   (String->DateTime (.getValue arg))
-      "TIME"       (String->Time (.getValue arg))
-      "TIMESTAMP"  (String->Instant (.getValue arg))
-      "NUMERIC"    (bigdec ^String (.getValue arg))
-      "INTERVAL"   (some-> (.getValue arg) parse-interval)
-      "RANGE"      (or (some-> (.getRangeValues arg) Range-to-edn) :null/RANGE)
-      "BIGNUMERIC" {:bignumeric (bigdec ^String (.getValue arg))}
-      "GEOGRAPHY"  {:geography (.getValue arg)}
-      "JSON"       {:json (j/read-value (.getValue arg) j/keyword-keys-object-mapper)}
-      (throw (ex-info "UNKNOWN TYPE" {:arg arg})))))
+    (let [tname (.name (.getType arg))]
+      (cond
+        (= "RANGE" tname)
+        (or (some-> (.getRangeValues arg) Range-to-edn) :null/RANGE)
+
+        (nil? (.getValue arg))
+        (keyword "null" tname)
+
+        :else
+        (case tname
+          "BOOL"       (Boolean/parseBoolean (.getValue arg))
+          "STRING"     (.getValue arg)
+          "INT64"      (Long/parseLong (.getValue arg))
+          "FLOAT64"    (Double/parseDouble (.getValue arg))
+          "BYTES"      (.getValue arg)
+          "DATE"       (String->Date (.getValue arg))
+          "DATETIME"   (String->DateTime (.getValue arg))
+          "TIME"       (String->Time (.getValue arg))
+          "TIMESTAMP"  (String->Instant (.getValue arg))
+          "NUMERIC"    (bigdec ^String (.getValue arg))
+          "INTERVAL"   (some-> (.getValue arg) parse-interval)
+          "BIGNUMERIC" {:bignumeric (bigdec ^String (.getValue arg))}
+          "GEOGRAPHY"  {:geography (.getValue arg)}
+          "JSON"       {:json (j/read-value (.getValue arg) j/keyword-keys-object-mapper)}
+          (throw (ex-info "UNKNOWN TYPE" {:arg arg})))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 
@@ -1074,10 +1091,9 @@
                      {::Struct                                   [:map-of
                                                                   {:gcp/key ::Struct}
                                                                   [:or 'simple-keyword? :string]
-                                                                  [:maybe
-                                                                   [:or
-                                                                    [:ref :gcp.bigquery/QueryParameterValue.SCALAR]
-                                                                    [:ref ::Struct]]]]
+                                                                  [:or
+                                                                   [:ref :gcp.bigquery/QueryParameterValue.SCALAR]
+                                                                   [:ref ::Struct]]]
                       :gcp.bigquery/Field                        Field-schema
                       :gcp.bigquery/FieldElementType             FieldElementType-schema
                       :gcp.bigquery/Range                        Range-schema

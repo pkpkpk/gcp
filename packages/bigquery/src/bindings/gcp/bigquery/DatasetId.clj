@@ -4,13 +4,13 @@
    :file-git-sha "5410f6bbd78031621045db8ac9f56dc8ab6bb837"
    :fqcn "com.google.cloud.bigquery.DatasetId"
    :gcp.dev/certification
-     {:base-seed 1790034035162
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796744936963
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034035162 :standard 1790034035163 :stress 1790034035164}
+        {:smoke 1796744936963 :standard 1796744936964 :stress 1796744936965}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:40:36.408249907Z"}}
+        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
+      :timestamp "2026-12-08T15:48:58.482354564Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery DatasetId]))
 
@@ -18,7 +18,7 @@
 
 (defn ^DatasetId from-edn
   [arg]
-  (global/strict! :gcp.bigquery/DatasetId arg)
+  (global/strict! :gcp.bigquery/DatasetId arg :from-edn)
   (if (string? arg)
     (DatasetId/of arg)
     (if (get arg :project)
@@ -27,7 +27,7 @@
 
 (defn to-edn
   [^DatasetId arg]
-  {:post [(global/strict! :gcp.bigquery/DatasetId %)]}
+  {:post [(global/strict! :gcp.bigquery/DatasetId % :to-edn)]}
   (when arg
     (cond-> {:dataset (.getDataset arg)}
       (.getProject arg) (assoc :project (.getProject arg)))))

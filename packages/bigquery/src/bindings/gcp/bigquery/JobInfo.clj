@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.JobInfo
   {:doc
-     "Google BigQuery Job information. Jobs are objects that manage asynchronous tasks such as running\nqueries, loading data, and exporting data. Use {@link CopyJobConfiguration} for a job that copies\nan existing table. Use {@link ExtractJobConfiguration} for a job that exports a table to Google\nCloud Storage. Use {@link LoadJobConfiguration} for a job that loads data from Google Cloud\nStorage into a table. Use {@link QueryJobConfiguration} for a job that runs a query.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs\">Jobs</a>"
-   :file-git-sha "5924c3b950691084ee117331bbbea8701050c974"
+     "Google BigQuery Job information. Jobs are objects that manage asynchronous tasks such as running\nqueries, loading data, and exporting data. Use {@link CopyJobConfiguration} for a job that copies\nan existing table. Use {@link ExtractJobConfiguration} for a job that exports a table to Google\nCloud Storage. Use {@link LoadJobConfiguration} for a job that loads data from Google Cloud\nStorage into a table. Use {@link QueryJobConfiguration} for a job that runs a query.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job\">Job</a>"
+   :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.JobInfo"
    :gcp.dev/certification
-     {:base-seed 1790034142307
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747406110
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034142307 :standard 1790034142308 :stress 1790034142309}
+        {:smoke 1796747406110 :standard 1796747406111 :stress 1796747406112}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:42:35.579649051Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:30:12.509259621Z"}}
   (:require [gcp.bigquery.JobConfiguration :as JobConfiguration]
             [gcp.bigquery.JobId :as JobId]
             [gcp.bigquery.JobStatus :as JobStatus]
@@ -58,7 +58,7 @@
 
 (defn ^JobInfo from-edn
   [arg]
-  (global/strict! :gcp.bigquery/JobInfo arg)
+  (global/strict! :gcp.bigquery/JobInfo arg :from-edn)
   (let [builder (JobInfo/newBuilder (JobConfiguration/from-edn
                                       (get arg :configuration)))]
     (when (some? (get arg :jobId))
@@ -67,7 +67,7 @@
 
 (defn to-edn
   [^JobInfo arg]
-  {:post [(global/strict! :gcp.bigquery/JobInfo %)]}
+  {:post [(global/strict! :gcp.bigquery/JobInfo % :to-edn)]}
   (when arg
     (cond-> {:configuration (JobConfiguration/to-edn (.getConfiguration arg))}
       (some->> (.getEtag arg)
@@ -91,7 +91,7 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery Job information. Jobs are objects that manage asynchronous tasks such as running\nqueries, loading data, and exporting data. Use {@link CopyJobConfiguration} for a job that copies\nan existing table. Use {@link ExtractJobConfiguration} for a job that exports a table to Google\nCloud Storage. Use {@link LoadJobConfiguration} for a job that loads data from Google Cloud\nStorage into a table. Use {@link QueryJobConfiguration} for a job that runs a query.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs\">Jobs</a>",
+      "Google BigQuery Job information. Jobs are objects that manage asynchronous tasks such as running\nqueries, loading data, and exporting data. Use {@link CopyJobConfiguration} for a job that copies\nan existing table. Use {@link ExtractJobConfiguration} for a job that exports a table to Google\nCloud Storage. Use {@link LoadJobConfiguration} for a job that loads data from Google Cloud\nStorage into a table. Use {@link QueryJobConfiguration} for a job that runs a query.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job\">Job</a>",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.bigquery/JobInfo}
    [:configuration {:getter-doc "Returns the job's configuration."}

@@ -4,13 +4,13 @@
    :file-git-sha "f9171e5e8fc559f5900cb7ce007945230911d8c4"
    :fqcn "com.google.cloud.bigquery.MaterializedViewDefinition"
    :gcp.dev/certification
-     {:base-seed 1790034089311
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746128468
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034089311 :standard 1790034089312 :stress 1790034089313}
+        {:smoke 1796746128468 :standard 1796746128469 :stress 1796746128470}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:30.667530969Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:08:50.771604477Z"}}
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.RangePartitioning :as RangePartitioning]
             [gcp.bigquery.Schema :as Schema]
@@ -23,7 +23,7 @@
 
 (defn ^MaterializedViewDefinition from-edn
   [arg]
-  (global/strict! :gcp.bigquery/MaterializedViewDefinition arg)
+  (global/strict! :gcp.bigquery/MaterializedViewDefinition arg :from-edn)
   (let [builder (MaterializedViewDefinition/newBuilder (get arg :query))]
     (when (some? (get arg :clustering))
       (.setClustering builder (Clustering/from-edn (get arg :clustering))))
@@ -45,7 +45,7 @@
 
 (defn to-edn
   [^MaterializedViewDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/MaterializedViewDefinition %)]}
+  {:post [(global/strict! :gcp.bigquery/MaterializedViewDefinition % :to-edn)]}
   (when arg
     (cond-> {:query (.getQuery arg), :type "MATERIALIZED_VIEW"}
       (.getClustering arg) (assoc :clustering

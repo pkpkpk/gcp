@@ -5,13 +5,13 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.GlobalExplanation"
    :gcp.dev/certification
-     {:base-seed 1790034189527
-      :manifest "2096f8e8-3cdd-50e2-9b64-67d099f5c3be"
+     {:base-seed 1796747491040
+      :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1790034189527 :standard 1790034189528 :stress 1790034189529}
+        {:smoke 1796747491040 :standard 1796747491041 :stress 1796747491042}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:43:10.610342826Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:31:32.594884367Z"}}
   (:require [gcp.api.services.bigquery.model.Explanation :as Explanation]
             [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model GlobalExplanation]))
@@ -20,7 +20,9 @@
 
 (defn ^GlobalExplanation from-edn
   [arg]
-  (global/strict! :gcp.api.services.bigquery.model/GlobalExplanation arg)
+  (global/strict! :gcp.api.services.bigquery.model/GlobalExplanation
+                  arg
+                  :from-edn)
   (let [o (new GlobalExplanation)]
     (when (some? (get arg :classLabel))
       (.setClassLabel o (get arg :classLabel)))
@@ -31,7 +33,8 @@
 (defn to-edn
   [^GlobalExplanation arg]
   {:post [(global/strict! :gcp.api.services.bigquery.model/GlobalExplanation
-                          %)]}
+                          %
+                          :to-edn)]}
   (when arg
     (cond-> {}
       (some->> (.getClassLabel arg)

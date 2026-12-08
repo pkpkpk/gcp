@@ -5,13 +5,13 @@
    :file-git-sha "8ef4330789702c93ec5ef8843f2202ccea1e9e36"
    :fqcn "com.google.cloud.bigquery.BigtableColumnFamily"
    :gcp.dev/certification
-     {:base-seed 1790034041722
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796744944198
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034041722 :standard 1790034041723 :stress 1790034041724}
+        {:smoke 1796744944198 :standard 1796744944199 :stress 1796744944200}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:40:42.838194508Z"}}
+        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
+      :timestamp "2026-12-08T15:49:05.775897203Z"}}
   (:require [gcp.bigquery.BigtableColumn :as BigtableColumn]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery BigtableColumnFamily
@@ -21,7 +21,7 @@
 
 (defn ^BigtableColumnFamily from-edn
   [arg]
-  (global/strict! :gcp.bigquery/BigtableColumnFamily arg)
+  (global/strict! :gcp.bigquery/BigtableColumnFamily arg :from-edn)
   (let [builder (BigtableColumnFamily/newBuilder)]
     (when (seq (get arg :columns))
       (.setColumns builder (mapv BigtableColumn/from-edn (get arg :columns))))
@@ -36,7 +36,7 @@
 
 (defn to-edn
   [^BigtableColumnFamily arg]
-  {:post [(global/strict! :gcp.bigquery/BigtableColumnFamily %)]}
+  {:post [(global/strict! :gcp.bigquery/BigtableColumnFamily % :to-edn)]}
   (when arg
     (cond-> {:columns (mapv BigtableColumn/to-edn (.getColumns arg)),
              :encoding (.getEncoding arg),

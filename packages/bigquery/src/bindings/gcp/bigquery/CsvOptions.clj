@@ -5,13 +5,13 @@
    :file-git-sha "84ff08a441cffff0f25289c969a72239b1c806d7"
    :fqcn "com.google.cloud.bigquery.CsvOptions"
    :gcp.dev/certification
-     {:base-seed 1790034044914
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796744947846
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034044914 :standard 1790034044915 :stress 1790034044916}
+        {:smoke 1796744947846 :standard 1796744947847 :stress 1796744947848}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:40:46.105955232Z"}}
+        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
+      :timestamp "2026-12-08T15:49:09.412251028Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery CsvOptions CsvOptions$Builder]))
 
@@ -19,7 +19,7 @@
 
 (defn ^CsvOptions from-edn
   [arg]
-  (global/strict! :gcp.bigquery/CsvOptions arg)
+  (global/strict! :gcp.bigquery/CsvOptions arg :from-edn)
   (let [builder (CsvOptions/newBuilder)]
     (when (some? (get arg :allowJaggedRows))
       (.setAllowJaggedRows builder (get arg :allowJaggedRows)))
@@ -42,7 +42,7 @@
 
 (defn to-edn
   [^CsvOptions arg]
-  {:post [(global/strict! :gcp.bigquery/CsvOptions %)]}
+  {:post [(global/strict! :gcp.bigquery/CsvOptions % :to-edn)]}
   (when arg
     (cond-> {:type "CSV"}
       (.allowJaggedRows arg) (assoc :allowJaggedRows (.allowJaggedRows arg))

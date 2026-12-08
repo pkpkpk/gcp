@@ -4,13 +4,13 @@
    :file-git-sha "e0fe2fa71024889dfc47b91f8c9bbacf5540d7d8"
    :fqcn "com.google.cloud.bigquery.GoogleSheetsOptions"
    :gcp.dev/certification
-     {:base-seed 1790034048366
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796744951456
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034048366 :standard 1790034048367 :stress 1790034048368}
+        {:smoke 1796744951456 :standard 1796744951457 :stress 1796744951458}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:40:49.678922286Z"}}
+        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
+      :timestamp "2026-12-08T15:49:13.007639945Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery GoogleSheetsOptions
             GoogleSheetsOptions$Builder]))
@@ -19,7 +19,7 @@
 
 (defn ^GoogleSheetsOptions from-edn
   [arg]
-  (global/strict! :gcp.bigquery/GoogleSheetsOptions arg)
+  (global/strict! :gcp.bigquery/GoogleSheetsOptions arg :from-edn)
   (let [builder (GoogleSheetsOptions/newBuilder)]
     (when (some? (get arg :range)) (.setRange builder (get arg :range)))
     (when (some? (get arg :skipLeadingRows))
@@ -28,7 +28,7 @@
 
 (defn to-edn
   [^GoogleSheetsOptions arg]
-  {:post [(global/strict! :gcp.bigquery/GoogleSheetsOptions %)]}
+  {:post [(global/strict! :gcp.bigquery/GoogleSheetsOptions % :to-edn)]}
   (when arg
     (cond-> {:type "GOOGLE_SHEETS"}
       (some->> (.getRange arg)

@@ -6,13 +6,13 @@
    :fqcn
      "com.google.api.services.bigquery.model.ArimaSingleModelForecastingMetrics"
    :gcp.dev/certification
-     {:base-seed 1790034165632
-      :manifest "2096f8e8-3cdd-50e2-9b64-67d099f5c3be"
+     {:base-seed 1796747424413
+      :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1790034165632 :standard 1790034165633 :stress 1790034165634}
+        {:smoke 1796747424413 :standard 1796747424414 :stress 1796747424415}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:42:46.723133624Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:30:26.017340232Z"}}
   (:require [gcp.api.services.bigquery.model.ArimaFittingMetrics :as
              ArimaFittingMetrics]
             [gcp.api.services.bigquery.model.ArimaOrder :as ArimaOrder]
@@ -26,7 +26,8 @@
   [arg]
   (global/strict!
     :gcp.api.services.bigquery.model/ArimaSingleModelForecastingMetrics
-    arg)
+    arg
+    :from-edn)
   (let [o (new ArimaSingleModelForecastingMetrics)]
     (when (some? (get arg :arimaFittingMetrics))
       (.setArimaFittingMetrics o
@@ -54,7 +55,8 @@
   [^ArimaSingleModelForecastingMetrics arg]
   {:post [(global/strict!
             :gcp.api.services.bigquery.model/ArimaSingleModelForecastingMetrics
-            %)]}
+            %
+            :to-edn)]}
   (when arg
     (cond-> {}
       (.getArimaFittingMetrics arg) (assoc :arimaFittingMetrics

@@ -5,13 +5,13 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.ArimaOrder"
    :gcp.dev/certification
-     {:base-seed 1790034075260
-      :manifest "2096f8e8-3cdd-50e2-9b64-67d099f5c3be"
+     {:base-seed 1796746110928
+      :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1790034075260 :standard 1790034075261 :stress 1790034075262}
+        {:smoke 1796746110928 :standard 1796746110929 :stress 1796746110930}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:16.353548356Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:08:32.470233749Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model ArimaOrder]))
 
@@ -19,7 +19,7 @@
 
 (defn ^ArimaOrder from-edn
   [arg]
-  (global/strict! :gcp.api.services.bigquery.model/ArimaOrder arg)
+  (global/strict! :gcp.api.services.bigquery.model/ArimaOrder arg :from-edn)
   (let [o (new ArimaOrder)]
     (when (some? (get arg :d)) (.setD o (long (get arg :d))))
     (when (some? (get arg :p)) (.setP o (long (get arg :p))))
@@ -28,7 +28,8 @@
 
 (defn to-edn
   [^ArimaOrder arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/ArimaOrder %)]}
+  {:post
+     [(global/strict! :gcp.api.services.bigquery.model/ArimaOrder % :to-edn)]}
   (when arg
     (cond-> {}
       (.getD arg) (assoc :d (.getD arg))

@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.ConnectionSettings
   {:doc "ConnectionSettings for setting up a BigQuery query connection."
-   :file-git-sha "bed2e0ea0969d9bb1bb3be75c9b7afc6cc1e8f1a"
+   :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ConnectionSettings"
    :gcp.dev/certification
-     {:base-seed 1790034069175
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746104136
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034069175 :standard 1790034069176 :stress 1790034069177}
+        {:smoke 1796746104136 :standard 1796746104137 :stress 1796746104138}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:11.354231811Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:08:26.787767308Z"}}
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.ConnectionProperty :as ConnectionProperty]
             [gcp.bigquery.DatasetId :as DatasetId]
@@ -31,7 +31,7 @@
 
 (defn ^ConnectionSettings from-edn
   [arg]
-  (global/strict! :gcp.bigquery/ConnectionSettings arg)
+  (global/strict! :gcp.bigquery/ConnectionSettings arg :from-edn)
   (let [builder (ConnectionSettings/newBuilder)]
     (when (some? (get arg :allowLargeResults))
       (.setAllowLargeResults builder (get arg :allowLargeResults)))
@@ -117,7 +117,7 @@
 
 (defn to-edn
   [^ConnectionSettings arg]
-  {:post [(global/strict! :gcp.bigquery/ConnectionSettings %)]}
+  {:post [(global/strict! :gcp.bigquery/ConnectionSettings % :to-edn)]}
   (when arg
     (cond-> {}
       (.getAllowLargeResults arg) (assoc :allowLargeResults
@@ -188,9 +188,9 @@
    [:allowLargeResults
     {:optional true,
      :getter-doc
-       "Returns whether the job is enabled to create arbitrarily large results. If {@code true} the\nquery is allowed to create large results at a slight cost in performance. the query is allowed\nto create large results at a slight cost in performance.\n\n@see <a href=\"https://cloud.google.com/bigquery/querying-data#largequeryresults\">Returning\n    Large Query Results</a>",
+       "Returns whether the job is enabled to create arbitrarily large results. If {@code true} the\nquery is allowed to create large results at a slight cost in performance. the query is allowed\nto create large results at a slight cost in performance.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/writing-results#large-results\">Returning\n    Large Query Results</a>",
      :setter-doc
-       "Sets whether the job is enabled to create arbitrarily large results. If {@code true} the\nquery is allowed to create large results at a slight cost in performance. If {@code true}\n{@link ConnectionSettings.Builder#setDestinationTable(TableId)} must be provided.\n\n@see <a href=\"https://cloud.google.com/bigquery/querying-data#largequeryresults\">Returning\n    Large Query Results</a>"}
+       "Sets whether the job is enabled to create arbitrarily large results. If {@code true} the\nquery is allowed to create large results at a slight cost in performance. If {@code true}\n{@link ConnectionSettings.Builder#setDestinationTable(TableId)} must be provided.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/writing-results#large-results\">Returning\n    Large Query Results</a>"}
     :boolean]
    [:clustering
     {:optional true,
@@ -208,14 +208,14 @@
    [:createDisposition
     {:optional true,
      :getter-doc
-       "Returns whether the job is allowed to create new tables.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs#configuration.query.createDisposition\">\n    Create Disposition</a>",
+       "Returns whether the job is allowed to create new tables.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery.FIELDS.create_disposition\">\n    Create Disposition</a>",
      :setter-doc
-       "Sets whether the job is allowed to create tables.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs#configuration.query.createDisposition\">\n    Create Disposition</a>"}
+       "Sets whether the job is allowed to create tables.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery.FIELDS.create_disposition\">\n    Create Disposition</a>"}
     [:enum {:closed true} "CREATE_IF_NEEDED" "CREATE_NEVER"]]
    [:createSession
     {:optional true,
      :getter-doc
-       "Returns whether to create a new session.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/sessions-create\">Create Sessions</a>",
+       "Returns whether to create a new session.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/sessions#create-session\">Create\n    Sessions</a>",
      :setter-doc
        "Sets whether to create a new session. If {@code true} a random session id will be generated\nby BigQuery. If false, runs query with an existing session_id passed in ConnectionProperty,\notherwise runs query in non-session mode.\""}
     :boolean]
@@ -242,9 +242,9 @@
    [:flattenResults
     {:optional true,
      :getter-doc
-       "Returns whether nested and repeated fields should be flattened. If set to {@code false} {@link\nConnectionSettings.Builder#setAllowLargeResults(Boolean)} must be {@code true}.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/data#flatten\">Flatten</a>",
+       "Returns whether nested and repeated fields should be flattened. If set to {@code false} {@link\nConnectionSettings.Builder#setAllowLargeResults(Boolean)} must be {@code true}.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/legacy-nested-repeated#flatten\">Flatten</a>",
      :setter-doc
-       "Sets whether nested and repeated fields should be flattened. If set to {@code false} {@link\nConnectionSettings.Builder#setAllowLargeResults(Boolean)} must be {@code true}. By default\nresults are flattened.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/data#flatten\">Flatten</a>"}
+       "Sets whether nested and repeated fields should be flattened. If set to {@code false} {@link\nConnectionSettings.Builder#setAllowLargeResults(Boolean)} must be {@code true}. By default\nresults are flattened.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/legacy-nested-repeated#flatten\">Flatten</a>"}
     :boolean]
    [:jobTimeoutMs
     {:optional true,
@@ -290,7 +290,7 @@
     {:optional true,
      :getter-doc "Returns the query priority.",
      :setter-doc
-       "Sets a priority for the query. If not specified the priority is assumed to be {@link\nPriority#INTERACTIVE}."}
+       "Sets a priority for the query. If not specified the priority is assumed to be {@link\nQueryJobConfiguration.Priority#INTERACTIVE}."}
     :gcp.bigquery/QueryJobConfiguration.Priority]
    [:rangePartitioning
     {:optional true,
@@ -337,7 +337,7 @@
     {:optional true,
      :getter-doc "Returns whether to look for the result in the query cache",
      :setter-doc
-       "Sets whether to look for the result in the query cache. The query cache is a best-effort\ncache that will be flushed whenever tables in the query are modified. Moreover, the query\ncache is only available when {@link ConnectionSettings.Builder#setDestinationTable(TableId)}\nis not set.\n\n@see <a href=\"https://cloud.google.com/bigquery/querying-data#querycaching\">Query Caching</a>"}
+       "Sets whether to look for the result in the query cache. The query cache is a best-effort\ncache that will be flushed whenever tables in the query are modified. Moreover, the query\ncache is only available when {@link ConnectionSettings.Builder#setDestinationTable(TableId)}\nis not set.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/cached-results\">Query Caching</a>"}
     :boolean]
    [:useReadAPI
     {:optional true,
@@ -356,9 +356,9 @@
    [:writeDisposition
     {:optional true,
      :getter-doc
-       "Returns the action that should occur if the destination table already exists.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs#configuration.query.writeDisposition\">\n    Write Disposition</a>",
+       "Returns the action that should occur if the destination table already exists.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery.FIELDS.write_disposition\">\n    Write Disposition</a>",
      :setter-doc
-       "Sets the action that should occur if the destination table already exists.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs#configuration.query.writeDisposition\">\n    Write Disposition</a>"}
+       "Sets the action that should occur if the destination table already exists.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery.FIELDS.write_disposition\">\n    Write Disposition</a>"}
     [:enum {:closed true} "WRITE_TRUNCATE" "WRITE_TRUNCATE_DATA" "WRITE_APPEND"
      "WRITE_EMPTY"]]])
 

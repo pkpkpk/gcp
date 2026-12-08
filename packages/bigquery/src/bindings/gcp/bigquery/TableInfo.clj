@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.TableInfo
   {:doc
-     "Google BigQuery table information. Use {@link StandardTableDefinition} to create simple BigQuery\ntable. Use {@link ViewDefinition} to create a BigQuery view. Use {@link ExternalTableDefinition}\nto create a BigQuery a table backed by external data.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/tables\">Managing Tables</a>"
-   :file-git-sha "9b6aa80452ca4b123ad92df10545db8bfca2e622"
+     "Google BigQuery table information. Use {@link StandardTableDefinition} to create simple BigQuery\ntable. Use {@link ViewDefinition} to create a BigQuery view. Use {@link ExternalTableDefinition}\nto create a BigQuery a table backed by external data.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/tables\">Managing Tables</a>"
+   :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.TableInfo"
    :gcp.dev/certification
-     {:base-seed 1790034207518
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747514662
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034207518 :standard 1790034207519 :stress 1790034207520}
+        {:smoke 1796747514662 :standard 1796747514663 :stress 1796747514664}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:43:29.788746050Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:31:59.525320294Z"}}
   (:require [gcp.bigquery.CloneDefinition :as CloneDefinition]
             [gcp.bigquery.EncryptionConfiguration :as EncryptionConfiguration]
             [gcp.bigquery.TableConstraints :as TableConstraints]
@@ -24,7 +24,7 @@
 
 (defn ^TableInfo from-edn
   [arg]
-  (global/strict! :gcp.bigquery/TableInfo arg)
+  (global/strict! :gcp.bigquery/TableInfo arg :from-edn)
   (let [builder (TableInfo/newBuilder (TableId/from-edn (get arg :tableId))
                                       (TableDefinition/from-edn
                                         (get arg :definition)))]
@@ -61,7 +61,7 @@
 
 (defn to-edn
   [^TableInfo arg]
-  {:post [(global/strict! :gcp.bigquery/TableInfo %)]}
+  {:post [(global/strict! :gcp.bigquery/TableInfo % :to-edn)]}
   (when arg
     (cond-> {:definition (TableDefinition/to-edn (.getDefinition arg)),
              :tableId (TableId/to-edn (.getTableId arg))}
@@ -127,7 +127,7 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery table information. Use {@link StandardTableDefinition} to create simple BigQuery\ntable. Use {@link ViewDefinition} to create a BigQuery view. Use {@link ExternalTableDefinition}\nto create a BigQuery a table backed by external data.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/tables\">Managing Tables</a>",
+      "Google BigQuery table information. Use {@link StandardTableDefinition} to create simple BigQuery\ntable. Use {@link ViewDefinition} to create a BigQuery view. Use {@link ExternalTableDefinition}\nto create a BigQuery a table backed by external data.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/tables\">Managing Tables</a>",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.bigquery/TableInfo}
    [:cloneDefinition {:optional true, :setter-doc nil}
@@ -174,9 +174,9 @@
    [:labels
     {:optional true,
      :getter-doc
-       "Return a map for labels applied to the table.\n\n<p>Unstable, because labels are <a\nhref=\"https://cloud.google.com/bigquery/docs/reference/rest/v2/tables\">experimental</a>.",
+       "Return a map for labels applied to the table.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/labels-intro\">Introduction to\n    labels</a>",
      :setter-doc
-       "Sets the labels applied to this table.\n\n<p>Unstable, because labels are <a\nhref=\"https://cloud.google.com/bigquery/docs/reference/rest/v2/tables\">experimental</a>.\n\n<p>When used with {@link BigQuery#update(TableInfo, TableOption...)}, setting {@code labels}\nto {@code null} removes all labels; otherwise all keys that are mapped to {@code null} values\nare removed and other keys are updated to their respective values."}
+       "Sets the labels applied to this table.\n\n<p>When used with {@link BigQuery#update(TableInfo, BigQuery.TableOption[])}, setting {@code\nlabels} to {@code null} removes all labels; otherwise all keys that are mapped to {@code\nnull} values are removed and other keys are updated to their respective values.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/labels-intro\">Introduction to\n    labels</a>"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:lastModifiedTime
@@ -189,13 +189,13 @@
     {:optional true,
      :read-only? true,
      :getter-doc
-       "Returns the number of active logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of active logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numActivePhysicalBytes
     {:optional true,
      :read-only? true,
      :getter-doc
-       "Returns the number of active physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of active physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numBytes
     {:optional true,
@@ -205,19 +205,19 @@
     {:optional true,
      :read-only? true,
      :getter-doc
-       "Returns the number of bytes considered \"long-term storage\" for reduced billing purposes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#long-term-storage\">Long Term Storage\n    Pricing</a>"}
+       "Returns the number of bytes considered \"long-term storage\" for reduced billing purposes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Long Term Storage\n    Pricing</a>"}
     :i64]
    [:numLongTermLogicalBytes
     {:optional true,
      :read-only? true,
      :getter-doc
-       "Returns the number of long term logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of long term logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numLongTermPhysicalBytes
     {:optional true,
      :read-only? true,
      :getter-doc
-       "Returns the number of long term physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of long term physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numRows
     {:optional true,
@@ -227,19 +227,19 @@
     {:optional true,
      :read-only? true,
      :getter-doc
-       "Returns the number of time travel physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of time travel physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numTotalLogicalBytes
     {:optional true,
      :read-only? true,
      :getter-doc
-       "Returns the number of total logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of total logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numTotalPhysicalBytes
     {:optional true,
      :read-only? true,
      :getter-doc
-       "Returns the number of total physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of total physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:requirePartitionFilter
     {:optional true,

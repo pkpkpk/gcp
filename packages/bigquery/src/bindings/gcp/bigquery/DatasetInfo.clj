@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.DatasetInfo
   {:doc
-     "Google BigQuery Dataset information. A dataset is a grouping mechanism that holds zero or more\ntables. Datasets are the lowest level unit of access control; you cannot control access at the\ntable level.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/managing_jobs_datasets_projects#datasets\">\n    Managing Jobs, Datasets, and Projects</a>"
-   :file-git-sha "9b6aa80452ca4b123ad92df10545db8bfca2e622"
+     "Google BigQuery Dataset information. A dataset is a grouping mechanism that holds zero or more\ntables. Access controls can be configured at the dataset level as well as on individual resources\nsuch as tables and views.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam\">\n    Control access to resources with IAM</a>\n@see <a href=\"https://cloud.google.com/bigquery/docs/managing_jobs_datasets_projects#datasets\">\n    Managing Jobs, Datasets, and Projects</a>"
+   :file-git-sha "fa9f34de808626ae010d41189fc384584089f6ca"
    :fqcn "com.google.cloud.bigquery.DatasetInfo"
    :gcp.dev/certification
-     {:base-seed 1790034204424
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747510447
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034204424 :standard 1790034204425 :stress 1790034204426}
+        {:smoke 1796747510447 :standard 1796747510448 :stress 1796747510449}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:43:25.543750009Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:31:52.071528587Z"}}
   (:require [gcp.bigquery.Acl :as Acl]
             [gcp.bigquery.DatasetId :as DatasetId]
             [gcp.bigquery.EncryptionConfiguration :as EncryptionConfiguration]
@@ -23,7 +23,7 @@
 
 (defn ^DatasetInfo from-edn
   [arg]
-  (global/strict! :gcp.bigquery/DatasetInfo arg)
+  (global/strict! :gcp.bigquery/DatasetInfo arg :from-edn)
   (let [builder (DatasetInfo/newBuilder (DatasetId/from-edn (get arg
                                                                  :datasetId)))]
     (when (seq (get arg :acl))
@@ -66,7 +66,7 @@
 
 (defn to-edn
   [^DatasetInfo arg]
-  {:post [(global/strict! :gcp.bigquery/DatasetInfo %)]}
+  {:post [(global/strict! :gcp.bigquery/DatasetInfo % :to-edn)]}
   (when arg
     (cond-> {:datasetId (DatasetId/to-edn (.getDatasetId arg))}
       (seq (.getAcl arg)) (assoc :acl (mapv Acl/to-edn (.getAcl arg)))
@@ -121,15 +121,15 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery Dataset information. A dataset is a grouping mechanism that holds zero or more\ntables. Datasets are the lowest level unit of access control; you cannot control access at the\ntable level.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/managing_jobs_datasets_projects#datasets\">\n    Managing Jobs, Datasets, and Projects</a>",
+      "Google BigQuery Dataset information. A dataset is a grouping mechanism that holds zero or more\ntables. Access controls can be configured at the dataset level as well as on individual resources\nsuch as tables and views.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam\">\n    Control access to resources with IAM</a>\n@see <a href=\"https://cloud.google.com/bigquery/docs/managing_jobs_datasets_projects#datasets\">\n    Managing Jobs, Datasets, and Projects</a>",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.bigquery/DatasetInfo}
    [:acl
     {:optional true,
      :getter-doc
-       "Returns the dataset's access control configuration.\n\n<p>Update the ACLs for a dataset.\n\n<pre>{@code\nDataset dataset = bigquery.getDataset(DatasetId.of(\"my_dataset\"));\nList<Acl> beforeAcls = dataset.getAcl();\n\n// Make a copy of the ACLs so that they can be modified.\nArrayList<Acl> acls = new ArrayList<>(beforeAcls);\nacls.add(Acl.of(new Acl.User(\"sample.bigquery.dev@gmail.com\"), Acl.Role.READER));\nDataset.Builder builder = dataset.toBuilder();\nbuilder.setAcl(acls);\n\nbigquery.update(builder.build());  // API request.\n}</pre>\n\n@see <a href=\"https://cloud.google.com/bigquery/access-control\">Access Control</a>",
+       "Returns the dataset's access control configuration.\n\n<p>Each {@link Acl} entry is immutable. Calling {@code acls.add(...)} appends a new entry to\nthe dataset's access list; to modify an existing {@link Acl} (for example, to change its {@link\nAcl.Role} or {@link Acl.Expr} condition), remove the existing entry from the copied list and\nadd a new {@link Acl}.\n\n<p>Apply the updated list via {@link BigQuery#update(DatasetInfo, BigQuery.DatasetOption[])}.\nWhen reading or updating conditional ACLs ({@link Acl.Expr}), pass {@link\nBigQuery.DatasetOption#accessPolicyVersion(Integer)} to {@code getDataset} and {@code update}.\n\n<p>Append a new ACL entry to a dataset:\n\n<pre>{@code\nDataset dataset = bigquery.getDataset(DatasetId.of(\"my_dataset\"));\nList<Acl> beforeAcls = dataset.getAcl();\n\n// Make a copy of the ACLs so that they can be modified.\nArrayList<Acl> acls = new ArrayList<>(beforeAcls);\nacls.add(Acl.of(new Acl.User(\"sample.bigquery.dev@gmail.com\"), Acl.Role.READER));\nDataset.Builder builder = dataset.toBuilder();\nbuilder.setAcl(acls);\n\nbigquery.update(builder.build());  // API request.\n}</pre>\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/access-control\">Access Control</a>\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/conditions\">Control access with IAM\n    Conditions</a>",
      :setter-doc
-       "Sets the dataset's access control configuration.\n\n@see <a href=\"https://cloud.google.com/bigquery/access-control\">Access Control</a>"}
+       "Sets the dataset's access control configuration.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/access-control\">Access Control</a>"}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/Acl]]
    [:creationTime
     {:optional true,
@@ -142,7 +142,7 @@
    [:defaultCollation
     {:optional true,
      :setter-doc
-       "Optional. Defines the default collation specification of future tables created in the\ndataset. If a table is created in this dataset without table-level default collation, then\nthe table inherits the dataset default collation, which is applied to the string fields that\ndo not have explicit collation specified. A change to this field affects only tables created\nafterwards, and does not alter the existing tables. The following values are supported:\n\n<p>* 'und:ci': undetermined locale, case insensitive. * '': empty string. Default to\ncase-sensitive behavior. (-- A wrapper is used here because it is possible to set the value\nto the empty string. --) (-- api-linter: standard-fields=disabled --)"}
+       "Optional. Defines the default collation specification of future tables created in the\ndataset. If a table is created in this dataset without table-level default collation, then\nthe table inherits the dataset default collation, which is applied to the string fields that\ndo not have explicit collation specified. A change to this field affects only tables created\nafterwards, and does not alter the existing tables. The following values are supported:\n\n<ul>\n  <li>{@code 'und:ci'}: undetermined locale, case insensitive.\n  <li>{@code ''}: empty string. Default to case-sensitive behavior.\n</ul>"}
     [:string {:min 1, :gen/max 1}]]
    [:defaultEncryptionConfiguration
     {:optional true,
@@ -191,7 +191,7 @@
    [:labels
     {:optional true,
      :getter-doc
-       "Return a map for labels applied to the dataset.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/labeling-datasets\">Labeling Datasets</a>",
+       "Return a map for labels applied to the dataset.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/adding-labels#adding_dataset_labels\">\n    Labeling Datasets</a>",
      :setter-doc nil}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
@@ -204,9 +204,9 @@
    [:location
     {:optional true,
      :getter-doc
-       "Returns the geographic location where the dataset should reside.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/managing_jobs_datasets_projects#dataset-location\">\n    Dataset Location</a>",
+       "Returns the geographic location where the dataset should reside.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/locations\">Dataset Location</a>",
      :setter-doc
-       "Sets the geographic location where the dataset should reside. This property is experimental\nand might be subject to change or removed.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/reference/v2/datasets#location\">Dataset\n    Location</a>"}
+       "Sets the geographic location where the dataset should reside. This property is experimental\nand might be subject to change or removed.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets#Dataset.FIELDS.location\">Dataset\n    Location</a>"}
     [:string {:min 1, :gen/max 1}]]
    [:maxTimeTravelHours
     {:optional true,
@@ -218,9 +218,9 @@
    [:resourceTags
     {:optional true,
      :getter-doc
-       "Optional. The <a href=\"https://cloud.google.com/bigquery/docs/tags\">tags</a> attached to this\ndataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for\nexample \"123456789012/environment\" where 123456789012 is the ID of the parent organization or\nproject resource for this tag key. Tag value is expected to be the short name, for example\n\"Production\".\n\n@see <a href=\"https://cloud.google.com/iam/docs/tags-access-control#definitions\">Tag\n    definitions</a> for more details.\n@return value or {@code null} for none",
+       "Optional. The <a href=\"https://docs.cloud.google.com/bigquery/docs/tags\">tags</a> attached to\nthis dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format,\nfor example \"123456789012/environment\" where 123456789012 is the ID of the parent organization\nor project resource for this tag key. Tag value is expected to be the short name, for example\n\"Production\".\n\n@see <a href=\"https://docs.cloud.google.com/iam/docs/tags-access-control#definitions\">Tag\n    definitions</a> for more details.\n@return value or {@code null} for none",
      :setter-doc
-       "Optional. The <a href=\"https://cloud.google.com/bigquery/docs/tags\">tags</a> attached to this\ndataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format,\nfor example \"123456789012/environment\" where 123456789012 is the ID of the parent\norganization or project resource for this tag key. Tag value is expected to be the short\nname, for example \"Production\".\n\n@see <a href=\"https://cloud.google.com/iam/docs/tags-access-control#definitions\">Tag\n    definitions</a> for more details.\n@param resourceTags resourceTags or {@code null} for none"}
+       "Optional. The <a href=\"https://docs.cloud.google.com/bigquery/docs/tags\">tags</a> attached to\nthis dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced\nformat, for example \"123456789012/environment\" where 123456789012 is the ID of the parent\norganization or project resource for this tag key. Tag value is expected to be the short\nname, for example \"Production\".\n\n@see <a href=\"https://docs.cloud.google.com/iam/docs/tags-access-control#definitions\">Tag\n    definitions</a> for more details.\n@param resourceTags resourceTags or {@code null} for none"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:selfLink

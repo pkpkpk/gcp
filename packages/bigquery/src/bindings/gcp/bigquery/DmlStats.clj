@@ -4,13 +4,13 @@
    :file-git-sha "19b3f01f6e68bb1a5f53ccb18989e9db8c28a475"
    :fqcn "com.google.cloud.bigquery.DmlStats"
    :gcp.dev/certification
-     {:base-seed 1790034135868
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747398125
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034135868 :standard 1790034135869 :stress 1790034135870}
+        {:smoke 1796747398125 :standard 1796747398126 :stress 1796747398127}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:42:16.937273460Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:29:59.668331334Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery DmlStats DmlStats$Builder]))
 
@@ -18,7 +18,7 @@
 
 (defn ^DmlStats from-edn
   [arg]
-  (global/strict! :gcp.bigquery/DmlStats arg)
+  (global/strict! :gcp.bigquery/DmlStats arg :from-edn)
   (let [builder (DmlStats/newBuilder)]
     (when (some? (get arg :deletedRowCount))
       (.setDeletedRowCount builder (long (get arg :deletedRowCount))))
@@ -30,7 +30,7 @@
 
 (defn to-edn
   [^DmlStats arg]
-  {:post [(global/strict! :gcp.bigquery/DmlStats %)]}
+  {:post [(global/strict! :gcp.bigquery/DmlStats % :to-edn)]}
   (when arg
     (cond-> {}
       (.getDeletedRowCount arg) (assoc :deletedRowCount

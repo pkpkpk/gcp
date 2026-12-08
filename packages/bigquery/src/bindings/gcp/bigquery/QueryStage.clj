@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.QueryStage
   {:doc
-     "BigQuery provides diagnostic information about a completed query's execution plan (or query plan\nfor short). The query plan describes a query as a series of stages, with each stage comprising a\nnumber of steps that read from data sources, perform a series of transformations on the input,\nand emit an output to a future stage (or the final result). This class contains information on a\nquery stage.\n\n@see <a href=\"https://cloud.google.com/bigquery/query-plan-explanation\">Query Plan</a>"
-   :file-git-sha "c20d48d53e5a76a6f9007d31ccba1fb3aa679d13"
+     "BigQuery provides diagnostic information about a completed query's execution plan (or query plan\nfor short). The query plan describes a query as a series of stages, with each stage comprising a\nnumber of steps that read from data sources, perform a series of transformations on the input,\nand emit an output to a future stage (or the final result). This class contains information on a\nquery stage.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/query-plan-explanation\">Query Plan</a>"
+   :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.QueryStage"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
       :reason :read-only
       :skipped true
-      :timestamp "2026-09-21T23:42:18.636601590Z"}}
+      :timestamp "2026-12-08T16:30:01.703844766Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery QueryStage QueryStage$Builder
             QueryStage$QueryStep]))
@@ -37,14 +37,14 @@
   [:map
    {:closed true,
     :doc
-      "Each query stage is made of a number of steps. This class contains information on a query step.\n\n@see <a href=\"https://cloud.google.com/bigquery/query-plan-explanation#steps_metadata\">Steps\n    Metadata</a>",
+      "Each query stage is made of a number of steps. This class contains information on a query step.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/query-plan-explanation#step_details\">Steps\n    Metadata</a>",
     :gcp/category :nested/read-only,
     :gcp/key :gcp.bigquery/QueryStage.QueryStep}
    [:name
     {:read-only? true,
      :optional true,
      :doc
-       "Returns a machine-readable name for the operation.\n\n@see <a href=\"https://cloud.google.com/bigquery/query-plan-explanation#steps_metadata\">Steps\n    Metadata</a>"}
+       "Returns a machine-readable name for the operation.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/query-plan-explanation#step_details\">Steps\n    Metadata</a>"}
     [:string {:min 1, :gen/max 1}]]
    [:substeps
     {:read-only? true,
@@ -59,7 +59,7 @@
 
 (defn to-edn
   [^QueryStage arg]
-  {:post [(global/strict! :gcp.bigquery/QueryStage %)]}
+  {:post [(global/strict! :gcp.bigquery/QueryStage % :to-edn)]}
   (when arg
     (cond-> {}
       (.getCompletedParallelInputs arg) (assoc :completedParallelInputs
@@ -108,7 +108,7 @@
   [:map
    {:closed true,
     :doc
-      "BigQuery provides diagnostic information about a completed query's execution plan (or query plan\nfor short). The query plan describes a query as a series of stages, with each stage comprising a\nnumber of steps that read from data sources, perform a series of transformations on the input,\nand emit an output to a future stage (or the final result). This class contains information on a\nquery stage.\n\n@see <a href=\"https://cloud.google.com/bigquery/query-plan-explanation\">Query Plan</a>",
+      "BigQuery provides diagnostic information about a completed query's execution plan (or query plan\nfor short). The query plan describes a query as a series of stages, with each stage comprising a\nnumber of steps that read from data sources, perform a series of transformations on the input,\nand emit an output to a future stage (or the final result). This class contains information on a\nquery stage.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/query-plan-explanation\">Query Plan</a>",
     :gcp/category :read-only,
     :gcp/key :gcp.bigquery/QueryStage}
    [:completedParallelInputs

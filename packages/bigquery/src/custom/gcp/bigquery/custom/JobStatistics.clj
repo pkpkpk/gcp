@@ -49,7 +49,7 @@
           (some? (.getNumChildJobs arg)) (assoc :numChildJobs (.getNumChildJobs arg))
           (some? (.getParentJobId arg)) (assoc :parentJobId (.getParentJobId arg))
           (some? (.getTotalSlotMs arg)) (assoc :totalSlotMs (.getTotalSlotMs arg))
-          (some? (.getReservationUsage arg)) (assoc :reservationUsage (map ReservationUsage-to-edn (.getReservationUsage arg)))
+          (some? (.getReservationUsage arg)) (assoc :reservationUsage (mapv ReservationUsage-to-edn (.getReservationUsage arg)))
           (some? (.getSessionInfo arg)) (assoc :sessionInfo (SessionInfo-to-edn (.getSessionInfo arg)))
           (some? (.getScriptStatistics arg)) (assoc :scriptStatistics (ScriptStatistics-to-edn (.getScriptStatistics arg)))
           (some? (.getTransactionInfo arg)) (assoc :transactionInfo {:transactionId (.getTransactionId (.getTransactionInfo arg))})))
@@ -63,9 +63,10 @@
    [:reservationUsage
     {:optional true
      :doc      "ReservationUsage contains information about a job's usage of a single reservation."}
-    [:map
-     [:name :string]
-     [:slotMs :int]]]
+    [:sequential
+     [:map
+      [:name :string]
+      [:slotMs :int]]]]
    [:scriptStatistics {:optional true}
     [:map {:closed true}
      [:evaluationKind {:doc "child job was statement or expression"} :string]

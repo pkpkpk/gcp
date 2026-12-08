@@ -2,16 +2,16 @@
 (ns gcp.bigquery.CopyJobConfiguration
   {:doc
      "Google BigQuery copy job configuration. A copy job copies an existing table to another new or\nexisting table. Copy job configurations have {@link JobConfiguration.Type#COPY} type."
-   :file-git-sha "42f5768e8d9b1bfda6d2e7b8a4730f2ba9546c4c"
+   :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.CopyJobConfiguration"
    :gcp.dev/certification
-     {:base-seed 1790034107864
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746188240
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034107864 :standard 1790034107865 :stress 1790034107866}
+        {:smoke 1796746188240 :standard 1796746188241 :stress 1796746188242}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:48.938386896Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:09:49.819286952Z"}}
   (:require [gcp.bigquery.EncryptionConfiguration :as EncryptionConfiguration]
             [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
@@ -23,7 +23,7 @@
 
 (defn ^CopyJobConfiguration from-edn
   [arg]
-  (global/strict! :gcp.bigquery/CopyJobConfiguration arg)
+  (global/strict! :gcp.bigquery/CopyJobConfiguration arg :from-edn)
   (let [builder (CopyJobConfiguration/newBuilder
                   (TableId/from-edn (get arg :destinationTable))
                   (mapv TableId/from-edn (get arg :sourceTables)))]
@@ -56,7 +56,7 @@
 
 (defn to-edn
   [^CopyJobConfiguration arg]
-  {:post [(global/strict! :gcp.bigquery/CopyJobConfiguration %)]}
+  {:post [(global/strict! :gcp.bigquery/CopyJobConfiguration % :to-edn)]}
   (when arg
     (cond-> {:destinationTable (TableId/to-edn (.getDestinationTable arg)),
              :sourceTables (mapv TableId/to-edn (.getSourceTables arg)),
@@ -93,9 +93,9 @@
    [:createDisposition
     {:optional true,
      :getter-doc
-       "Returns whether the job is allowed to create new tables.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs#configuration.copy.createDisposition\">\n    Create Disposition</a>",
+       "Returns whether the job is allowed to create new tables.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationTableCopy.FIELDS.create_disposition\">\n    Create Disposition</a>",
      :setter-doc
-       "Sets whether the job is allowed to create new tables.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs#configuration.copy.createDisposition\">\n    Create Disposition</a>"}
+       "Sets whether the job is allowed to create new tables.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationTableCopy.FIELDS.create_disposition\">\n    Create Disposition</a>"}
     [:enum {:closed true} "CREATE_IF_NEEDED" "CREATE_NEVER"]]
    [:destinationEncryptionConfiguration {:optional true}
     :gcp.bigquery/EncryptionConfiguration]
@@ -103,7 +103,7 @@
     {:optional true,
      :getter-doc "Returns the time when the destination table expires",
      :setter-doc
-       "Sets the time when the destination table expires. Expired tables will be deleted and their\nstorage reclaimed. More info:\nhttps://cloud.google.com/bigquery/docs/reference/rest/v2/Job#jobconfigurationtablecopy"}
+       "Sets the time when the destination table expires. Expired tables will be deleted and their\nstorage reclaimed. More info:\nhttps://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationTableCopy.FIELDS.destination_expiration_time"}
     [:string {:min 1, :gen/max 1}]]
    [:destinationTable
     {:getter-doc "Returns the destination table to load the data into."}
@@ -125,7 +125,7 @@
     {:optional true,
      :getter-doc "Returns the table copy job type",
      :setter-doc
-       "Sets the supported operation types (COPY, CLONE, SNAPSHOT or RESTORE) in table copy job. More\ninfo: https://cloud.google.com/bigquery/docs/reference/rest/v2/Job#operationtype"}
+       "Sets the supported operation types (COPY, CLONE, SNAPSHOT or RESTORE) in table copy job. More\ninfo: https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#operationtype"}
     [:string {:min 1, :gen/max 1}]]
    [:reservation
     {:optional true,
@@ -138,9 +138,9 @@
    [:writeDisposition
     {:optional true,
      :getter-doc
-       "Returns the action that should occur if the destination table already exists.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs#configuration.copy.writeDisposition\">\n    Write Disposition</a>",
+       "Returns the action that should occur if the destination table already exists.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationTableCopy.FIELDS.write_disposition\">\n    Write Disposition</a>",
      :setter-doc
-       "Sets the action that should occur if the destination table already exists.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/jobs#configuration.copy.writeDisposition\">\n    Write Disposition</a>"}
+       "Sets the action that should occur if the destination table already exists.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationTableCopy.FIELDS.write_disposition\">\n    Write Disposition</a>"}
     [:enum {:closed true} "WRITE_TRUNCATE" "WRITE_TRUNCATE_DATA" "WRITE_APPEND"
      "WRITE_EMPTY"]]])
 

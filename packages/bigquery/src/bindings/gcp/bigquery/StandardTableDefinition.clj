@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.StandardTableDefinition
   {:doc
-     "A Google BigQuery default table definition. This definition is used for standard, two-dimensional\ntables with individual records organized in rows, and a data type assigned to each column (also\ncalled a field). Individual fields within a record may contain nested and repeated children\nfields. Every table is described by a schema that describes field names, types, and other\ninformation.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/tables\">Managing Tables</a>"
-   :file-git-sha "afcd413f0e8c1f8e27f0a4ee1f54ca32d02e510f"
+     "A Google BigQuery default table definition. This definition is used for standard, two-dimensional\ntables with individual records organized in rows, and a data type assigned to each column (also\ncalled a field). Individual fields within a record may contain nested and repeated children\nfields. Every table is described by a schema that describes field names, types, and other\ninformation.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/tables\">Managing Tables</a>"
+   :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.StandardTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1790034097967
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746140487
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034097967 :standard 1790034097968 :stress 1790034097969}
+        {:smoke 1796746140487 :standard 1796746140488 :stress 1796746140489}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:39.372613192Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:09:02.822275138Z"}}
   (:require [gcp.bigquery.BigLakeConfiguration :as BigLakeConfiguration]
             [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.RangePartitioning :as RangePartitioning]
@@ -68,7 +68,7 @@
 
 (defn ^StandardTableDefinition from-edn
   [arg]
-  (global/strict! :gcp.bigquery/StandardTableDefinition arg)
+  (global/strict! :gcp.bigquery/StandardTableDefinition arg :from-edn)
   (let [builder (StandardTableDefinition/newBuilder)]
     (when (some? (get arg :bigLakeConfiguration))
       (.setBigLakeConfiguration builder
@@ -127,7 +127,7 @@
 
 (defn to-edn
   [^StandardTableDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/StandardTableDefinition %)]}
+  {:post [(global/strict! :gcp.bigquery/StandardTableDefinition % :to-edn)]}
   (when arg
     (cond-> {:type "TABLE"}
       (.getBigLakeConfiguration arg) (assoc :bigLakeConfiguration
@@ -174,7 +174,7 @@
   [:map
    {:closed true,
     :doc
-      "A Google BigQuery default table definition. This definition is used for standard, two-dimensional\ntables with individual records organized in rows, and a data type assigned to each column (also\ncalled a field). Individual fields within a record may contain nested and repeated children\nfields. Every table is described by a schema that describes field names, types, and other\ninformation.\n\n@see <a href=\"https://cloud.google.com/bigquery/docs/tables\">Managing Tables</a>",
+      "A Google BigQuery default table definition. This definition is used for standard, two-dimensional\ntables with individual records organized in rows, and a data type assigned to each column (also\ncalled a field). Individual fields within a record may contain nested and repeated children\nfields. Every table is described by a schema that describes field names, types, and other\ninformation.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/tables\">Managing Tables</a>",
     :gcp/category :variant-accessor,
     :gcp/key :gcp.bigquery/StandardTableDefinition} [:type [:= "TABLE"]]
    [:bigLakeConfiguration
@@ -194,17 +194,17 @@
    [:location
     {:optional true,
      :getter-doc
-       "Returns the geographic location where the table should reside. This value is inherited from the\ndataset.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/managing_jobs_datasets_projects#dataset-location\">\n    Dataset Location</a>"}
+       "Returns the geographic location where the table should reside. This value is inherited from the\ndataset.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/locations\">Dataset Location</a>"}
     [:string {:min 1, :gen/max 1}]]
    [:numActiveLogicalBytes
     {:optional true,
      :getter-doc
-       "Returns the number of active logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of active logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numActivePhysicalBytes
     {:optional true,
      :getter-doc
-       "Returns the number of active physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of active physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numBytes
     {:optional true,
@@ -214,17 +214,17 @@
    [:numLongTermBytes
     {:optional true,
      :getter-doc
-       "Returns the number of bytes considered \"long-term storage\" for reduced billing purposes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#long-term-storage\">Long Term Storage\n    Pricing</a>"}
+       "Returns the number of bytes considered \"long-term storage\" for reduced billing purposes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Long Term Storage\n    Pricing</a>"}
     :i64]
    [:numLongTermLogicalBytes
     {:optional true,
      :getter-doc
-       "Returns the number of long term logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of long term logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numLongTermPhysicalBytes
     {:optional true,
      :getter-doc
-       "Returns the number of long term physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of long term physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numRows
     {:optional true,
@@ -234,17 +234,17 @@
    [:numTimeTravelPhysicalBytes
     {:optional true,
      :getter-doc
-       "Returns the number of time travel physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of time travel physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numTotalLogicalBytes
     {:optional true,
      :getter-doc
-       "Returns the number of total logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of total logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:numTotalPhysicalBytes
     {:optional true,
      :getter-doc
-       "Returns the number of total physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage\">Storage Pricing</a>"}
+       "Returns the number of total physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
     :i64]
    [:rangePartitioning
     {:optional true,

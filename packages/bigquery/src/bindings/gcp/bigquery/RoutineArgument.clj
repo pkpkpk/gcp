@@ -4,13 +4,13 @@
    :file-git-sha "ddf5a80a285f1b09da596e2544888ad4e161268f"
    :fqcn "com.google.cloud.bigquery.RoutineArgument"
    :gcp.dev/certification
-     {:base-seed 1790034155944
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747412726
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034155944 :standard 1790034155945 :stress 1790034155946}
+        {:smoke 1796747412726 :standard 1796747412727 :stress 1796747412728}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:42:37.050700324Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:30:14.334381199Z"}}
   (:require [gcp.bigquery.custom.StandardSQL :as StandardSQL]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery RoutineArgument RoutineArgument$Builder]))
@@ -19,7 +19,7 @@
 
 (defn ^RoutineArgument from-edn
   [arg]
-  (global/strict! :gcp.bigquery/RoutineArgument arg)
+  (global/strict! :gcp.bigquery/RoutineArgument arg :from-edn)
   (let [builder (RoutineArgument/newBuilder)]
     (when (some? (get arg :dataType))
       (.setDataType builder
@@ -32,7 +32,7 @@
 
 (defn to-edn
   [^RoutineArgument arg]
-  {:post [(global/strict! :gcp.bigquery/RoutineArgument %)]}
+  {:post [(global/strict! :gcp.bigquery/RoutineArgument % :to-edn)]}
   (when arg
     (cond-> {}
       (.getDataType arg) (assoc :dataType

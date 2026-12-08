@@ -4,13 +4,13 @@
    :file-git-sha "038c3454011ecff892bd44471e16f184b9f05ce8"
    :fqcn "com.google.cloud.bigquery.RangePartitioning"
    :gcp.dev/certification
-     {:base-seed 1790034064832
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746098769
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034064832 :standard 1790034064833 :stress 1790034064834}
+        {:smoke 1796746098769 :standard 1796746098770 :stress 1796746098771}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:05.962547145Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:08:20.292124333Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery RangePartitioning
             RangePartitioning$Builder RangePartitioning$Range
@@ -62,7 +62,7 @@
 
 (defn ^RangePartitioning from-edn
   [arg]
-  (global/strict! :gcp.bigquery/RangePartitioning arg)
+  (global/strict! :gcp.bigquery/RangePartitioning arg :from-edn)
   (let [builder (RangePartitioning/newBuilder)]
     (when (some? (get arg :range))
       (.setRange builder (Range-from-edn (get arg :range))))
@@ -70,7 +70,7 @@
 
 (defn to-edn
   [^RangePartitioning arg]
-  {:post [(global/strict! :gcp.bigquery/RangePartitioning %)]}
+  {:post [(global/strict! :gcp.bigquery/RangePartitioning % :to-edn)]}
   (when arg
     (cond-> {}
       (some->> (.getField arg)

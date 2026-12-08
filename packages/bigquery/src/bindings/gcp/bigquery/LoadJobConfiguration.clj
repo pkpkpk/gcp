@@ -2,16 +2,16 @@
 (ns gcp.bigquery.LoadJobConfiguration
   {:doc
      "Google BigQuery load job configuration. A load job loads data from one of several formats into a\ntable. Data is provided as URIs that point to objects in Google Cloud Storage. Load job\nconfigurations have {@link JobConfiguration.Type#LOAD} type."
-   :file-git-sha "01c975c9df8ef30a0c1462bd446a33579d1fcef8"
+   :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.LoadJobConfiguration"
    :gcp.dev/certification
-     {:base-seed 1790034112007
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746193662
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034112007 :standard 1790034112008 :stress 1790034112009}
+        {:smoke 1796746193662 :standard 1796746193663 :stress 1796746193664}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:53.521983269Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:09:55.993695694Z"}}
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.ConnectionProperty :as ConnectionProperty]
             [gcp.bigquery.CsvOptions :as CsvOptions]
@@ -40,7 +40,7 @@
 
 (defn ^LoadJobConfiguration from-edn
   [arg]
-  (global/strict! :gcp.bigquery/LoadJobConfiguration arg)
+  (global/strict! :gcp.bigquery/LoadJobConfiguration arg :from-edn)
   (let [builder (LoadJobConfiguration/newBuilder (TableId/from-edn
                                                    (get arg :destinationTable))
                                                  (seq (get arg :sourceUris)))]
@@ -131,7 +131,7 @@
 
 (defn to-edn
   [^LoadJobConfiguration arg]
-  {:post [(global/strict! :gcp.bigquery/LoadJobConfiguration %)]}
+  {:post [(global/strict! :gcp.bigquery/LoadJobConfiguration % :to-edn)]}
   (when arg
     (cond-> {:destinationTable (TableId/to-edn (.getDestinationTable arg)),
              :sourceUris (seq (.getSourceUris arg)),
@@ -224,9 +224,9 @@
    [:columnNameCharacterMap
     {:optional true,
      :getter-doc
-       "Returns the column name character map used in CSV/Parquet loads.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/rest/v2/Job#columnnamecharactermap\">\n    ColumnNameCharacterMap</a>",
+       "Returns the column name character map used in CSV/Parquet loads.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#columnnamecharactermap\">\n    ColumnNameCharacterMap</a>",
      :setter-doc
-       "[Optional] Character map supported for column names in CSV/Parquet loads. Defaults to STRICT\nand can be overridden by Project Config Service. Using this option with unsupporting load\nformats will result in an error.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/rest/v2/Job#columnnamecharactermap\">\n    ColumnNameCharacterMap</a>"}
+       "[Optional] Character map supported for column names in CSV/Parquet loads. Defaults to STRICT\nand can be overridden by Project Config Service. Using this option with unsupporting load\nformats will result in an error.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#columnnamecharactermap\">\n    ColumnNameCharacterMap</a>"}
     [:string {:min 1, :gen/max 1}]]
    [:connectionProperties {:optional true}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/ConnectionProperty]]

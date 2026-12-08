@@ -4,13 +4,13 @@
    :file-git-sha "5410f6bbd78031621045db8ac9f56dc8ab6bb837"
    :fqcn "com.google.cloud.bigquery.RoutineId"
    :gcp.dev/certification
-     {:base-seed 1790034103417
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746182715
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034103417 :standard 1790034103418 :stress 1790034103419}
+        {:smoke 1796746182715 :standard 1796746182716 :stress 1796746182717}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:44.451128104Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:09:44.252973927Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery RoutineId]))
 
@@ -18,14 +18,14 @@
 
 (defn ^RoutineId from-edn
   [arg]
-  (global/strict! :gcp.bigquery/RoutineId arg)
+  (global/strict! :gcp.bigquery/RoutineId arg :from-edn)
   (if (get arg :project)
     (RoutineId/of (get arg :project) (get arg :dataset) (get arg :routine))
     (RoutineId/of (get arg :dataset) (get arg :routine))))
 
 (defn to-edn
   [^RoutineId arg]
-  {:post [(global/strict! :gcp.bigquery/RoutineId %)]}
+  {:post [(global/strict! :gcp.bigquery/RoutineId % :to-edn)]}
   (when arg
     (cond-> {:dataset (.getDataset arg), :routine (.getRoutine arg)}
       (.getProject arg) (assoc :project (.getProject arg)))))

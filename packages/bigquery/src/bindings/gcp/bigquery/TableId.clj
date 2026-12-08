@@ -4,13 +4,13 @@
    :file-git-sha "5410f6bbd78031621045db8ac9f56dc8ab6bb837"
    :fqcn "com.google.cloud.bigquery.TableId"
    :gcp.dev/certification
-     {:base-seed 1790034057502
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796744960553
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034057502 :standard 1790034057503 :stress 1790034057504}
+        {:smoke 1796744960553 :standard 1796744960554 :stress 1796744960555}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:40:58.577312866Z"}}
+        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
+      :timestamp "2026-12-08T15:49:22.291178701Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery TableId]))
 
@@ -18,14 +18,14 @@
 
 (defn ^TableId from-edn
   [arg]
-  (global/strict! :gcp.bigquery/TableId arg)
+  (global/strict! :gcp.bigquery/TableId arg :from-edn)
   (if (get arg :project)
     (TableId/of (get arg :project) (get arg :dataset) (get arg :table))
     (TableId/of (get arg :dataset) (get arg :table))))
 
 (defn to-edn
   [^TableId arg]
-  {:post [(global/strict! :gcp.bigquery/TableId %)]}
+  {:post [(global/strict! :gcp.bigquery/TableId % :to-edn)]}
   (when arg
     (cond-> {:dataset (.getDataset arg), :table (.getTable arg)}
       (.getIAMResourceName arg) (assoc :iAMResourceName

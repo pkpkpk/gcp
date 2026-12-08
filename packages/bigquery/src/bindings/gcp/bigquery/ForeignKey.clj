@@ -4,13 +4,13 @@
    :file-git-sha "90b1e1a8b33e2f0ceedc9cdba1410c0f0053f7e8"
    :fqcn "com.google.cloud.bigquery.ForeignKey"
    :gcp.dev/certification
-     {:base-seed 1790034095176
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746136856
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034095176 :standard 1790034095177 :stress 1790034095178}
+        {:smoke 1796746136856 :standard 1796746136857 :stress 1796746136858}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:36.235375604Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:08:58.431707822Z"}}
   (:require [gcp.bigquery.ColumnReference :as ColumnReference]
             [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
@@ -20,7 +20,7 @@
 
 (defn ^ForeignKey from-edn
   [arg]
-  (global/strict! :gcp.bigquery/ForeignKey arg)
+  (global/strict! :gcp.bigquery/ForeignKey arg :from-edn)
   (let [builder (ForeignKey/newBuilder)]
     (when (seq (get arg :columnReferences))
       (.setColumnReferences builder
@@ -34,7 +34,7 @@
 
 (defn to-edn
   [^ForeignKey arg]
-  {:post [(global/strict! :gcp.bigquery/ForeignKey %)]}
+  {:post [(global/strict! :gcp.bigquery/ForeignKey % :to-edn)]}
   (when arg
     (cond-> {}
       (seq (.getColumnReferences arg)) (assoc :columnReferences

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.ExternalTableDefinition
   {:doc
-     "Google BigQuery external table definition. BigQuery's external tables are tables whose data\nreside outside of BigQuery but can be queried as normal BigQuery tables. External tables are\nexperimental and might be subject to change or removed.\n\n@see <a href=\"https://cloud.google.com/bigquery/federated-data-sources\">Federated Data Sources\n    </a>"
-   :file-git-sha "caeac7226f86a03170f4e95027f6e4c75427a4af"
+     "Google BigQuery external table definition. BigQuery's external tables are tables whose data\nreside outside of BigQuery but can be queried as normal BigQuery tables. External tables are\nexperimental and might be subject to change or removed.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/external-data-sources\">Federated Data\n    Sources </a>"
+   :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ExternalTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1790034062873
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746095991
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034062873 :standard 1790034062874 :stress 1790034062875}
+        {:smoke 1796746095991 :standard 1796746095992 :stress 1796746095993}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:04.457644905Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:08:18.517013177Z"}}
   (:require [gcp.bigquery.FormatOptions :as FormatOptions]
             [gcp.bigquery.HivePartitioningOptions :as HivePartitioningOptions]
             [gcp.bigquery.Schema :as Schema]
@@ -32,7 +32,7 @@
 
 (defn ^ExternalTableDefinition from-edn
   [arg]
-  (global/strict! :gcp.bigquery/ExternalTableDefinition arg)
+  (global/strict! :gcp.bigquery/ExternalTableDefinition arg :from-edn)
   (let [builder (ExternalTableDefinition/newBuilder
                   (seq (get arg :sourceUris))
                   (Schema/from-edn (get arg :schema))
@@ -83,7 +83,7 @@
 
 (defn to-edn
   [^ExternalTableDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/ExternalTableDefinition %)]}
+  {:post [(global/strict! :gcp.bigquery/ExternalTableDefinition % :to-edn)]}
   (when arg
     (cond-> {:formatOptions (FormatOptions/to-edn (.getFormatOptions arg)),
              :schema (Schema/to-edn (.getSchema arg)),
@@ -145,7 +145,7 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery external table definition. BigQuery's external tables are tables whose data\nreside outside of BigQuery but can be queried as normal BigQuery tables. External tables are\nexperimental and might be subject to change or removed.\n\n@see <a href=\"https://cloud.google.com/bigquery/federated-data-sources\">Federated Data Sources\n    </a>",
+      "Google BigQuery external table definition. BigQuery's external tables are tables whose data\nreside outside of BigQuery but can be queried as normal BigQuery tables. External tables are\nexperimental and might be subject to change or removed.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/external-data-sources\">Federated Data\n    Sources </a>",
     :gcp/category :variant-accessor,
     :gcp/key :gcp.bigquery/ExternalTableDefinition} [:type [:= "EXTERNAL"]]
    [:autodetect
@@ -158,14 +158,14 @@
    [:compression
     {:optional true,
      :getter-doc
-       "Returns the compression type of the data source.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/tables#externalDataConfiguration.compression\">\n    Compression</a>",
+       "Returns the compression type of the data source.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.compression\">\n    Compression</a>",
      :setter-doc
-       "Sets compression type of the data source. By default no compression is assumed.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/tables#externalDataConfiguration.compression\">\n    Compression</a>"}
+       "Sets compression type of the data source. By default no compression is assumed.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.compression\">\n    Compression</a>"}
     [:string {:min 1, :gen/max 1}]]
    [:connectionId
     {:optional true,
      :getter-doc
-       "Returns the connection ID used to connect to external data source.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/tables#externalDataConfiguration\">\n    ConnectionId</a>",
+       "Returns the connection ID used to connect to external data source.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.connection_id\">\n    ConnectionId</a>",
      :setter-doc
        "[Optional, Trusted Tester] connectionId for external data source. The value may be {@code\nnull}."}
     [:string {:min 1, :gen/max 1}]]
@@ -204,9 +204,9 @@
    [:ignoreUnknownValues
     {:optional true,
      :getter-doc
-       "Returns whether BigQuery should allow extra values that are not represented in the table\nschema. If true, the extra values are ignored. If false, records with extra columns are treated\nas bad records, and if there are too many bad records, an invalid error is returned in the job\nresult. The default value is false. The value of {@link #getFormatOptions()} determines what\nBigQuery treats as an extra value.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/tables#externalDataConfiguration.ignoreUnknownValues\">\n    Ignore Unknown Values</a>",
+       "Returns whether BigQuery should allow extra values that are not represented in the table\nschema. If true, the extra values are ignored. If false, records with extra columns are treated\nas bad records, and if there are too many bad records, an invalid error is returned in the job\nresult. The default value is false. The value of {@link #getFormatOptions getFormatOptions()}\ndetermines what BigQuery treats as an extra value.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.ignore_unknown_values\">\n    Ignore Unknown Values</a>",
      :setter-doc
-       "Sets whether BigQuery should allow extra values that are not represented in the table schema.\nIf true, the extra values are ignored. If false, records with extra columns are treated as\nbad records, and if there are too many bad records, an invalid error is returned in the job\nresult. The default value is false. The value set with {@link\n#setFormatOptions(FormatOptions)} property determines what BigQuery treats as an extra value.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/tables#externalDataConfiguration.ignoreUnknownValues\">\n    Ignore Unknown Values</a>"}
+       "Sets whether BigQuery should allow extra values that are not represented in the table schema.\nIf true, the extra values are ignored. If false, records with extra columns are treated as\nbad records, and if there are too many bad records, an invalid error is returned in the job\nresult. The default value is false. The value set with {@link\n#setFormatOptions(FormatOptions)} property determines what BigQuery treats as an extra value.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.ignore_unknown_values\">\n    Ignore Unknown Values</a>"}
     :boolean]
    [:maxBadRecords
     {:optional true,
@@ -218,16 +218,16 @@
    [:maxStaleness
     {:optional true,
      :getter-doc
-       "Returns the maximum staleness of data that could be returned when the table is queried.\nStaleness encoded as a string encoding of sql IntervalValue type.\n\n@see <a\n    href=\"hhttps://cloud.google.com/bigquery/docs/reference/rest/v2/tables#resource:-table\">\n    MaxStaleness</a>",
+       "Returns the maximum staleness of data that could be returned when the table is queried.\nStaleness encoded as a string encoding of sql IntervalValue type.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#Table.FIELDS.max_staleness\">\n    MaxStaleness</a>",
      :setter-doc
-       "[Optional] Metadata Cache Mode for the table. Set this to enable caching of metadata from\nexternal data source.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/rest/v2/tables#resource:-table\">\n    MaxStaleness</a>"}
+       "[Optional] Metadata Cache Mode for the table. Set this to enable caching of metadata from\nexternal data source.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#Table.FIELDS.max_staleness\">\n    MaxStaleness</a>"}
     [:string {:min 1, :gen/max 1}]]
    [:metadataCacheMode
     {:optional true,
      :getter-doc
-       "Returns the metadata cache mode.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/rest/v2/tables#metadatacachemode\">\n    MetadataCacheMode</a>",
+       "Returns the metadata cache mode.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#metadatacachemode\">\n    MetadataCacheMode</a>",
      :setter-doc
-       "[Optional] Metadata Cache Mode for the table. Set this to enable caching of metadata from\nexternal data source.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/rest/v2/tables#metadatacachemode\">\n    MetadataCacheMode</a>"}
+       "[Optional] Metadata Cache Mode for the table. Set this to enable caching of metadata from\nexternal data source.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#metadatacachemode\">\n    MetadataCacheMode</a>"}
     [:string {:min 1, :gen/max 1}]]
    [:nullMarkers
     {:optional true,
@@ -239,7 +239,7 @@
    [:objectMetadata
     {:optional true,
      :getter-doc
-       "Returns the object metadata.\n\n@see <a\n    href=\"https://cloud.google.com/bigquery/docs/reference/v2/tables#externalDataConfiguration\">\n    ObjectMetadata</a>"}
+       "Returns the object metadata.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.object_metadata\">\n    ObjectMetadata</a>"}
     [:string {:min 1, :gen/max 1}]]
    [:referenceFileSchemaUri
     {:optional true,
@@ -256,7 +256,7 @@
     [:enum {:closed true} "POSITION" "NAME"]]
    [:sourceUris
     {:getter-doc
-       "Returns the fully-qualified URIs that point to your data in Google Cloud Storage. Each URI can\ncontain one '*' wildcard character that must come after the bucket's name. Size limits related\nto load jobs apply to external data sources, plus an additional limit of 10 GB maximum size\nacross all URIs.\n\n@see <a href=\"https://cloud.google.com/bigquery/loading-data-into-bigquery#quota\">Quota</a>"}
+       "Returns the fully-qualified URIs that point to your data in Google Cloud Storage. Each URI can\ncontain one '*' wildcard character that must come after the bucket's name. Size limits related\nto load jobs apply to external data sources, plus an additional limit of 10 GB maximum size\nacross all URIs.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/quotas#external_tables\">Quota</a>"}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:sourceUrisImmut {:optional true, :read-only? true}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]

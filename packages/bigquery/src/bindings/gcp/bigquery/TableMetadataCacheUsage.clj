@@ -4,13 +4,13 @@
    :file-git-sha "cddead933ec9e24f8173156d6bdc3b0c4cb4cf8d"
    :fqcn "com.google.cloud.bigquery.TableMetadataCacheUsage"
    :gcp.dev/certification
-     {:base-seed 1790034087954
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746126648
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034087954 :standard 1790034087955 :stress 1790034087956}
+        {:smoke 1796746126648 :standard 1796746126649 :stress 1796746126650}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:29.002064135Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:08:48.212166153Z"}}
   (:require [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery TableMetadataCacheUsage
@@ -30,7 +30,7 @@
 
 (defn ^TableMetadataCacheUsage from-edn
   [arg]
-  (global/strict! :gcp.bigquery/TableMetadataCacheUsage arg)
+  (global/strict! :gcp.bigquery/TableMetadataCacheUsage arg :from-edn)
   (let [builder (TableMetadataCacheUsage/newBuilder)]
     (when (some? (get arg :explanation))
       (.setExplanation builder (get arg :explanation)))
@@ -46,7 +46,7 @@
 
 (defn to-edn
   [^TableMetadataCacheUsage arg]
-  {:post [(global/strict! :gcp.bigquery/TableMetadataCacheUsage %)]}
+  {:post [(global/strict! :gcp.bigquery/TableMetadataCacheUsage % :to-edn)]}
   (when arg
     (cond-> {}
       (some->> (.getExplanation arg)

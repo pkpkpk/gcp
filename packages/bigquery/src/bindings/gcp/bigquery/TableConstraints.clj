@@ -4,13 +4,13 @@
    :file-git-sha "90b1e1a8b33e2f0ceedc9cdba1410c0f0053f7e8"
    :fqcn "com.google.cloud.bigquery.TableConstraints"
    :gcp.dev/certification
-     {:base-seed 1790034096582
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746138639
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034096582 :standard 1790034096583 :stress 1790034096584}
+        {:smoke 1796746138639 :standard 1796746138640 :stress 1796746138641}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:37.637077781Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:09:00.214176950Z"}}
   (:require [gcp.bigquery.ForeignKey :as ForeignKey]
             [gcp.bigquery.PrimaryKey :as PrimaryKey]
             [gcp.global :as global])
@@ -21,7 +21,7 @@
 
 (defn ^TableConstraints from-edn
   [arg]
-  (global/strict! :gcp.bigquery/TableConstraints arg)
+  (global/strict! :gcp.bigquery/TableConstraints arg :from-edn)
   (let [builder (TableConstraints/newBuilder)]
     (when (seq (get arg :foreignKeys))
       (.setForeignKeys builder
@@ -32,7 +32,7 @@
 
 (defn to-edn
   [^TableConstraints arg]
-  {:post [(global/strict! :gcp.bigquery/TableConstraints %)]}
+  {:post [(global/strict! :gcp.bigquery/TableConstraints % :to-edn)]}
   (when arg
     (cond-> {}
       (seq (.getForeignKeys arg))

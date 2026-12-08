@@ -6,12 +6,12 @@
    :fqcn "com.google.cloud.bigquery.TimelineSample"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
       :reason :read-only
       :skipped true
-      :timestamp "2026-09-21T23:42:20.289592476Z"}}
+      :timestamp "2026-12-08T16:30:03.680704734Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery TimelineSample TimelineSample$Builder]))
 
@@ -24,7 +24,7 @@
 
 (defn to-edn
   [^TimelineSample arg]
-  {:post [(global/strict! :gcp.bigquery/TimelineSample %)]}
+  {:post [(global/strict! :gcp.bigquery/TimelineSample % :to-edn)]}
   (when arg
     (cond-> {}
       (.getActiveUnits arg) (assoc :activeUnits (.getActiveUnits arg))

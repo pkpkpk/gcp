@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.IndexUnusedReason
   {:doc "Represents Reason of why the index was not used in a SQL search."
-   :file-git-sha "78f975fa2d706bc1e115bf28cec909f03ce5abad"
+   :file-git-sha "17048eda00b935598f0454d66e5f3da8e1d0979c"
    :fqcn "com.google.cloud.bigquery.IndexUnusedReason"
    :gcp.dev/certification
-     {:base-seed 1790034084874
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796746122309
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034084874 :standard 1790034084875 :stress 1790034084876}
+        {:smoke 1796746122309 :standard 1796746122310 :stress 1796746122311}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:25.909257841Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:08:43.869597607Z"}}
   (:require [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery IndexUnusedReason
@@ -20,7 +20,7 @@
 
 (defn ^IndexUnusedReason from-edn
   [arg]
-  (global/strict! :gcp.bigquery/IndexUnusedReason arg)
+  (global/strict! :gcp.bigquery/IndexUnusedReason arg :from-edn)
   (let [builder (IndexUnusedReason/newBuilder)]
     (when (some? (get arg :baseTableId))
       (.setBaseTableId builder (TableId/from-edn (get arg :baseTableId))))
@@ -32,7 +32,7 @@
 
 (defn to-edn
   [^IndexUnusedReason arg]
-  {:post [(global/strict! :gcp.bigquery/IndexUnusedReason %)]}
+  {:post [(global/strict! :gcp.bigquery/IndexUnusedReason % :to-edn)]}
   (when arg
     (cond-> {}
       (.getBaseTableId arg) (assoc :baseTableId

@@ -5,13 +5,13 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.ArimaFittingMetrics"
    :gcp.dev/certification
-     {:base-seed 1790034073638
-      :manifest "2096f8e8-3cdd-50e2-9b64-67d099f5c3be"
+     {:base-seed 1796746109036
+      :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1790034073638 :standard 1790034073639 :stress 1790034073640}
+        {:smoke 1796746109036 :standard 1796746109037 :stress 1796746109038}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:41:14.725989528Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:08:30.581824965Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model ArimaFittingMetrics]))
 
@@ -19,7 +19,9 @@
 
 (defn ^ArimaFittingMetrics from-edn
   [arg]
-  (global/strict! :gcp.api.services.bigquery.model/ArimaFittingMetrics arg)
+  (global/strict! :gcp.api.services.bigquery.model/ArimaFittingMetrics
+                  arg
+                  :from-edn)
   (let [o (new ArimaFittingMetrics)]
     (when (some? (get arg :aic)) (.setAic o (double (get arg :aic))))
     (when (some? (get arg :logLikelihood))
@@ -31,7 +33,8 @@
 (defn to-edn
   [^ArimaFittingMetrics arg]
   {:post [(global/strict! :gcp.api.services.bigquery.model/ArimaFittingMetrics
-                          %)]}
+                          %
+                          :to-edn)]}
   (when arg
     (cond-> {}
       (.getAic arg) (assoc :aic (.getAic arg))

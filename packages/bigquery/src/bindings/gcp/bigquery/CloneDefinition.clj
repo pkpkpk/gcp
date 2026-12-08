@@ -4,13 +4,13 @@
    :file-git-sha "48ef654bca49c82c24b8bddcda0422691c03d230"
    :fqcn "com.google.cloud.bigquery.CloneDefinition"
    :gcp.dev/certification
-     {:base-seed 1790034206127
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747512497
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034206127 :standard 1790034206128 :stress 1790034206129}
+        {:smoke 1796747512497 :standard 1796747512498 :stress 1796747512499}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:43:27.182984559Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:31:54.074310602Z"}}
   (:require [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery CloneDefinition CloneDefinition$Builder]))
@@ -19,7 +19,7 @@
 
 (defn ^CloneDefinition from-edn
   [arg]
-  (global/strict! :gcp.bigquery/CloneDefinition arg)
+  (global/strict! :gcp.bigquery/CloneDefinition arg :from-edn)
   (let [builder (CloneDefinition/newBuilder)]
     (when (some? (get arg :baseTableId))
       (.setBaseTableId builder (TableId/from-edn (get arg :baseTableId))))
@@ -29,7 +29,7 @@
 
 (defn to-edn
   [^CloneDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/CloneDefinition %)]}
+  {:post [(global/strict! :gcp.bigquery/CloneDefinition % :to-edn)]}
   (when arg
     (cond-> {}
       (.getBaseTableId arg) (assoc :baseTableId

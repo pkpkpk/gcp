@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.RoutineInfo
   {:doc
-     "Google BigQuery routine information. A Routine is an API abstraction that encapsulates several\nrelated concepts inside the BigQuery service, including scalar user defined functions (UDFS) and\nstored procedures.\n\n<p>For more information about the REST representation of routines, see:\nhttps://cloud.google.com/bigquery/docs/reference/rest/v2/routines\n\n<p>For more information about working with scalar functions, see:\nhttps://cloud.google.com/bigquery/docs/reference/standard-sql/user-defined-functions"
-   :file-git-sha "9b6aa80452ca4b123ad92df10545db8bfca2e622"
+     "Google BigQuery routine information. A Routine is an API abstraction that encapsulates several\nrelated concepts inside the BigQuery service, including scalar user defined functions (UDFS) and\nstored procedures.\n\n<p>For more information about the REST representation of routines, see:\nhttps://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines\n\n<p>For more information about working with scalar functions, see:\nhttps://docs.cloud.google.com/bigquery/docs/user-defined-functions"
+   :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.RoutineInfo"
    :gcp.dev/certification
-     {:base-seed 1790034201483
-      :manifest "068dae53-75f2-5aa6-8d27-30391b1c6297"
+     {:base-seed 1796747506762
+      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
       :passed-stages
-        {:smoke 1790034201483 :standard 1790034201484 :stress 1790034201485}
+        {:smoke 1796747506762 :standard 1796747506763 :stress 1796747506764}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-09-21T23:43:22.703339014Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-08T16:31:48.442770288Z"}}
   (:require [gcp.bigquery.RemoteFunctionOptions :as RemoteFunctionOptions]
             [gcp.bigquery.RoutineArgument :as RoutineArgument]
             [gcp.bigquery.RoutineId :as RoutineId]
@@ -23,7 +23,7 @@
 
 (defn ^RoutineInfo from-edn
   [arg]
-  (global/strict! :gcp.bigquery/RoutineInfo arg)
+  (global/strict! :gcp.bigquery/RoutineInfo arg :from-edn)
   (let [builder (RoutineInfo/newBuilder (RoutineId/from-edn (get arg
                                                                  :routineId)))]
     (when (seq (get arg :arguments))
@@ -56,7 +56,7 @@
 
 (defn to-edn
   [^RoutineInfo arg]
-  {:post [(global/strict! :gcp.bigquery/RoutineInfo %)]}
+  {:post [(global/strict! :gcp.bigquery/RoutineInfo % :to-edn)]}
   (when arg
     (cond-> {:routineId (RoutineId/to-edn (.getRoutineId arg))}
       (seq (.getArguments arg))
@@ -101,7 +101,7 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery routine information. A Routine is an API abstraction that encapsulates several\nrelated concepts inside the BigQuery service, including scalar user defined functions (UDFS) and\nstored procedures.\n\n<p>For more information about the REST representation of routines, see:\nhttps://cloud.google.com/bigquery/docs/reference/rest/v2/routines\n\n<p>For more information about working with scalar functions, see:\nhttps://cloud.google.com/bigquery/docs/reference/standard-sql/user-defined-functions",
+      "Google BigQuery routine information. A Routine is an API abstraction that encapsulates several\nrelated concepts inside the BigQuery service, including scalar user defined functions (UDFS) and\nstored procedures.\n\n<p>For more information about the REST representation of routines, see:\nhttps://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines\n\n<p>For more information about working with scalar functions, see:\nhttps://docs.cloud.google.com/bigquery/docs/user-defined-functions",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.bigquery/RoutineInfo}
    [:argumentList
@@ -126,7 +126,7 @@
      :getter-doc
        "Returns the data governance type of the routine, e.g. DATA_MASKING.",
      :setter-doc
-       "Sets the data governance type for the Builder (e.g. DATA_MASKING).\n\n<p>See https://cloud.google.com/bigquery/docs/reference/rest/v2/routines"}
+       "Sets the data governance type for the Builder (e.g. DATA_MASKING).\n\n<p>See\nhttps://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#datagovernancetype"}
     [:string {:min 1, :gen/max 1}]]
    [:description
     {:optional true,
@@ -190,7 +190,7 @@
     {:optional true,
      :getter-doc "Returns the type of the routine, e.g. SCALAR_FUNCTION.",
      :setter-doc
-       "Sets the routine type for the Builder (e.g. SCALAR_FUNCTION).\n\n<p>See https://cloud.google.com/bigquery/docs/reference/rest/v2/routines"}
+       "Sets the routine type for the Builder (e.g. SCALAR_FUNCTION).\n\n<p>See https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#routinetype"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.bigquery.RoutineInfo"
