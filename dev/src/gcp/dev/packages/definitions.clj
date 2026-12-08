@@ -124,6 +124,7 @@
    :bindings-target-root      (io/file layout/packages-root "bigquery/src/bindings")
    :state-root                (io/file layout/state-root "bigquery")
    :type                      :static
+   :monorepo?                 true
    :discovery-url             "https://bigquery.googleapis.com/$discovery/rest?version=v2"
    :googleapis/mvn-org        "com.google.cloud"
    :googleapis/mvn-artifact   "google-cloud-bigquery"
@@ -132,6 +133,17 @@
    :api-roots                 ["com.google.cloud.bigquery.BigQuery"
                                "com.google.cloud.bigquery.BigQueryOptions"
                                "com.google.cloud.bigquery.JobStatistics"]
+   :certify-roots             ["com.google.cloud.bigquery.JobInfo"
+                               "com.google.cloud.bigquery.TableInfo"
+                               "com.google.cloud.bigquery.ModelInfo"
+                               "com.google.cloud.bigquery.DatasetInfo"
+                               "com.google.cloud.bigquery.RoutineInfo"
+                               "com.google.cloud.bigquery.Connection"
+                               "com.google.cloud.bigquery.ConnectionSettings"
+                               "com.google.cloud.bigquery.InsertAllResponse"
+                               "com.google.cloud.bigquery.WriteChannelConfiguration"
+                               "com.google.cloud.bigquery.DataFormatOptions"
+                               "com.google.cloud.bigquery.BigQuery"]
    :custom-namespace-mappings '{com.google.cloud.bigquery.QueryParameterValue                      gcp.bigquery.custom
                                 com.google.cloud.bigquery.TableResult                              gcp.bigquery.custom
                                 com.google.cloud.bigquery.Field                                    gcp.bigquery.custom
@@ -167,7 +179,8 @@
                                 "com.google.cloud.bigquery.BigQueryResultStatsImpl"
                                 "com.google.cloud.bigquery.BigQueryDryRunResultImpl"
                                 "com.google.cloud.bigquery.LoadConfiguration"
-                                "com.google.cloud.bigquery.LegacySQLTypeName"}
+                                "com.google.cloud.bigquery.LegacySQLTypeName"
+                                "com.google.cloud.bigquery.ArrowQueryResult"}
    :include                   ["/google-cloud-bigquery/src/main/java/com/google/cloud/bigquery"]
    :exclude                   ["/google-cloud-bigquery/src/main/java/com/google/cloud/bigquery/spi"
                                "/google-cloud-bigquery/src/main/java/com/google/cloud/bigquery/testing"
@@ -202,12 +215,22 @@
    :bindings-target-root    (io/file layout/packages-root "storage/src/bindings")
    :state-root              (io/file layout/state-root "storage")
    :type                    :static
+   :monorepo?               true
    :discovery-url           "https://storage.googleapis.com/$discovery/rest?version=v1"
    :googleapis/mvn-org      "com.google.cloud"
    :googleapis/mvn-artifact "google-cloud-storage"
-   :googleapis/git-repo     "java-storage"
+   :googleapis/git-repo     "google-cloud-java"
+   :googleapis/git-repo-root "java-storage"
    :support-packages        [:storage-services]
    :api-roots               ["com.google.cloud.storage.Storage"]
+   :certify-roots           ["com.google.cloud.storage.BlobInfo"
+                             "com.google.cloud.storage.BucketInfo"
+                             "com.google.cloud.storage.NotificationInfo"
+                             "com.google.cloud.storage.BlobWriteSessionConfigs"
+                             "com.google.cloud.storage.HmacKey"
+                             "com.google.cloud.storage.ReadProjectionConfigs"
+                             "com.google.cloud.storage.StorageRoles"
+                             "com.google.cloud.storage.Storage"]
    :include                 ["/google-cloud-storage/src/main/java/com/google/cloud/storage"
                              "/google-cloud-storage/src/main/java/com/google/cloud/storage/multipartupload/model"
                              "/google-cloud-storage/src/main/java/com/google/cloud/storage/transfermanager"]
@@ -215,6 +238,8 @@
                                 com.google.cloud.storage.Cors gcp.storage.custom.Cors
                                 com.google.cloud.storage.Blob gcp.storage.custom.Blob
                                 com.google.cloud.storage.Bucket gcp.storage.custom.Bucket
+                                com.google.cloud.storage.Notification gcp.storage.custom.Notification
+                                com.google.cloud.storage.StorageRetryStrategy gcp.storage.custom.StorageRetryStrategy
                                 com.google.cloud.storage.StorageOptions gcp.storage.custom.StorageOptions}
    :exempt-types            #{"com.google.cloud.storage.ApiFutureUtils"
                               "com.google.cloud.storage.Backoff"
@@ -439,9 +464,11 @@
    :package-root            (io/file layout/packages-root "storage-control")
    :state-root              (io/file layout/state-root "storage-control")
    :type                    :static
+   :monorepo?               true
    :googleapis/mvn-org      "com.google.cloud"
    :googleapis/mvn-artifact "google-cloud-storage-control"
-   :googleapis/git-repo     "java-storage"
+   :googleapis/git-repo     "google-cloud-java"
+   :googleapis/git-repo-root "java-storage"
    :api-roots               ["com.google.storage.control.v2.StorageControlClient"
                              "com.google.storage.control.v2.StorageControlSettings"]
    :include                 ["/google-cloud-storage-control/src/main/java/com/google/storage/control/v2"

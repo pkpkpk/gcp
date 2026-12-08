@@ -1,0 +1,88 @@
+name: Schema Mismatch / Drift
+description: Report a schema validation mismatch between GCP runtime data and library schemas.
+title: "[Schema Mismatch] "
+labels:
+  - bug
+  - schema-mismatch
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a schema mismatch!
+
+        The payload below was automatically scrubbed and schema-anonymized by `gcp.global.anonymize`.
+        Please quickly review the anonymized payload before submitting.
+
+  - type: input
+    id: schema_key
+    attributes:
+      label: Schema key
+      description: The Malli registry key or schema identifier that failed validation.
+      placeholder: ":gcp.bigquery/JobStatistics"
+    validations:
+      required: true
+
+  - type: input
+    id: direction
+    attributes:
+      label: Direction
+      description: Conversion boundary where validation ran (`to-edn`, `from-edn`, `dwim`, or `unknown`).
+      placeholder: to-edn
+    validations:
+      required: true
+
+  - type: input
+    id: library_version
+    attributes:
+      label: Library version
+      description: Version of the GCP Clojure library.
+    validations:
+      required: true
+
+  - type: input
+    id: java_version
+    attributes:
+      label: Java version
+    validations:
+      required: true
+
+  - type: input
+    id: clojure_version
+    attributes:
+      label: Clojure version
+    validations:
+      required: true
+
+  - type: input
+    id: equivalence_verified
+    attributes:
+      label: Anonymization equivalence verified
+      description: Whether the anonymized value reproduced the same Malli error structure.
+    validations:
+      required: false
+
+  - type: textarea
+    id: error_summary
+    attributes:
+      label: Anonymized error summary
+      description: Humanized Malli validation summary computed strictly from the anonymized payload.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: anonymized_value
+    attributes:
+      label: Anonymized value
+      description: Schema-anonymized EDN payload that triggered the validation mismatch.
+      render: clojure
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: GCP operation called or other context that might help diagnose the drift.
+    validations:
+      required: false

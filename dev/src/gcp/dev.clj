@@ -22,15 +22,39 @@
 
 (defn fetch-all-upstream
   "Fetches all upstream commits and tags for a package's repository without updating local coordinates.
-   Useful for ensuring the local git cache is warm before running summary or patch operations."
+   Useful for ensuring the local git cache is warm before running summary, handoff, or patch."
   [pkg-like]
   (p/fetch-all-upstream pkg-like))
 
 (defn status
-  "Returns a map representing the current synchronization status of the package, including its 
-   current release, the latest upstream release, its local manifest, and git worktree status."
+  "Returns synchronization status for pkg-like:
+   {:name :release :latest-release :manifest :runtime :worktree}."
   [pkg-like]
   (p/status pkg-like))
+
+(defn status-all
+  "Returns a sorted map of synchronization, deployment, and runtime status across all packages."
+  []
+  (p/status-all))
+
+(defn runtime-status
+  "Returns {:runtime-version ..., :expected-version ..., :status (:ok | :mismatch | :not-loaded | :no-manifest)}
+   comparing the running JVM SDK against the package's manifest.edn (or deps.edn)."
+  [pkg-like]
+  (p/runtime-status pkg-like))
+
+(defn assert-runtime-sdk!
+  "Asserts that the running JVM has the expected SDK release loaded for pkg-like.
+   Throws ex-info if a different version is loaded (REPL restart required) or if missing."
+  [pkg-like]
+  (p/assert-runtime-sdk! pkg-like))
+
+(defn gc-worktrees
+  "Audits and cleans up prunable worktree entries, stale cross-repo registrations (when
+   :clean-stale-cross-repo? is true, the default), and reports unregistered __WORKTREE__ dirs.
+   Returns {:pruned {...} :cross-repo-stale [...] :unregistered-worktrees [...]}."
+  [& opts]
+  (apply p/gc-worktrees opts))
 
 (defn needs-sync?
   "Returns true if the package's current manifest version differs from the latest stable release
@@ -39,28 +63,58 @@
   (p/needs-sync? pkg-like))
 
 (defn sync-to-release
-  "Synchronizes the local package to the latest upstream release. Updates the internal manifest,
-   adjusts coordinates in deps.edn, and fetches the necessary sources into a git worktree.
-   Does not regenerate bindings."
+  "Synchronizes the local package to the latest upstream release. Updates manifest.edn,
+   adjusts coordinates in deps.edn, updates the git worktree in-place when possible, and
+   warns if the JVM runtime already has an older SDK version loaded (requiring a REPL restart)."
   [pkg-like]
   (p/sync-to-release pkg-like))
 
+(defn releases
+  "Lists upstream SDK releases and resolved git tags/revisions for pkg-like,
+   optionally sliced to [from-ver .. to-ver] inclusive."
+  ([pkg-like] (p/releases pkg-like))
+  ([pkg-like from-ver to-ver] (p/releases pkg-like from-ver to-ver)))
+
+(defn update-tier
+  "Returns the 3-tier classification (:superficial, :regenerate, or :interpret) for pkg-like
+   or a summary/delta map."
+  ([pkg-or-summary] (p/update-tier pkg-or-summary))
+  ([pkg-like summary-or-delta] (p/update-tier pkg-like summary-or-delta)))
+
 (defn needs-interpretation?
-  "Returns true if the summary contains changes to non-superficial files (e.g. source files),
-   indicating that semantic analysis of the update is required."
-  [pkg-like delta-map]
-  (p/needs-interpretation? pkg-like delta-map))
+  "Returns true iff the update is tier :interpret (new/deleted public classes, custom override
+   changes, api-root changes, non-additive API changes, non-Java source changes, or breaking/unexplained
+   feature commits). Accepts pkg-like, a summary/delta map, or (pkg-like, summary-or-delta)."
+  ([pkg-or-summary]
+   (p/needs-interpretation? pkg-or-summary))
+  ([pkg-like summary-or-delta]
+   (p/needs-interpretation? pkg-like summary-or-delta)))
+
+(defn handoff
+  "Builds a structured handoff report mapping upstream SDK changes onto local Clojure files,
+   3-tier classification, support-package status, and concrete next steps."
+  ([pkg-or-summary] (p/handoff pkg-or-summary))
+  ([pkg-like summary-map] (p/handoff pkg-like summary-map)))
 
 (defn patch
-  "Returns a unified diff patch string for the non-superficial files (e.g. .java, .proto) 
-   found in the provided summary-map. Useful for semantic analysis by an LLM."
-  [pkg-like summary-map]
-  (p/patch pkg-like summary-map))
+  "Returns a unified diff patch string for meaningful files in a summary/delta map.
+   Defaults to excluding :internal, :exempt, and non-custom :impl-only files.
+   Supports (patch summary), (patch summary opts), (patch pkg summary), or (patch pkg summary opts).
+   Options: :fqcns, :roles, :include-internal?, :include-exempt?, :include-impl-only?."
+  ([pkg-or-summary]
+   (p/patch pkg-or-summary))
+  ([arg1 arg2]
+   (p/patch arg1 arg2))
+  ([pkg-like summary-map opts]
+   (p/patch pkg-like summary-map opts)))
 
 (defn delta
-  "Returns a map of commits and all raw file changes between two revisions.
-   If only one coordinate is provided, compares current manifest release to it.
-   If no coordinates are provided, compares current manifest release to the latest stable release."
+  "Returns SDK-scoped commits and raw file changes between two revisions (pathspec-scoped to the
+   package's :include minus :exclude, excluding Version.java and src/test/**).
+   - 1 arg: compares manifest->latest if unsynced, or deployed->manifest if synced but unreleased,
+     or returns an empty :up-to-date delta.
+   - 2 args: compares current manifest release to new-rev (accepts SDK version or git ref).
+   - 3 args: compares old-rev to new-rev (accepts SDK versions or git refs)."
   ([pkg-like]
    (p/delta pkg-like))
   ([pkg-like new-rev]
@@ -69,8 +123,10 @@
    (p/delta pkg-like old-rev new-rev)))
 
 (defn summary
-  "Returns a high-level summary of changes by computing the delta and filtering out superficial file changes.
-   Useful for identifying meaningful semantic updates."
+  "Computes an SDK-scoped delta and enriches it with conventional commit grouping (:commits),
+   JavaParser AST diff analysis (:changes, collapsing comment/format-only edits), and 3-tier
+   triage (:triage with :tier :superficial | :regenerate | :interpret).
+   Accepts 1, 2, or 3 arguments with SDK versions or git refs."
   ([pkg-like]
    (p/summary pkg-like))
   ([pkg-like new-rev]
@@ -111,11 +167,13 @@
                       [arg (target-file arg)])
         pkg-key (p/lookup-pkg-key fqcn)]
     (if (contains? (p/packages) pkg-key)
-      (let [pkg     (p/parse pkg-key)
-            custom? (contains? (:custom-namespace-mappings pkg) (symbol fqcn))]
-        (when-not custom?
-          (compile-to-file fqcn))
-        (fuzz/certify-file file))
+      (do
+        (p/assert-runtime-sdk! pkg-key)
+        (let [pkg     (p/parse pkg-key)
+              custom? (contains? (:custom-namespace-mappings pkg) (symbol fqcn))]
+          (when-not custom?
+            (compile-to-file fqcn))
+          (fuzz/certify-file file)))
       (println "Skipping certification for foreign type:" fqcn))))
 
 (defn certified? [fqcn]
@@ -161,7 +219,13 @@
 
 (defn certify-graph [& fqcns]
   ;; TODO we need to verify RT has correct sdk loaded first, or do this in clean child process
-  (let [order (p/topological-order-many fqcns)]
+  (let [order (p/topological-order-many fqcns)
+        pkg-keys (into #{}
+                       (comp (keep p/lookup-pkg-key)
+                             (filter #(contains? (p/packages) %)))
+                       (concat fqcns order))]
+    (doseq [pkg-key pkg-keys]
+      (p/assert-runtime-sdk! pkg-key))
     (doseq [node order]
       (try
         (certify node)
@@ -289,6 +353,9 @@
   (certify-graph "com.google.cloud.storage.BlobInfo"
                  "com.google.cloud.storage.BucketInfo"
                  "com.google.cloud.storage.NotificationInfo") ; <---TODO fix certification
+
+
+  (map clean-method (:methods (lookup "com.google.cloud.storage.Storage")))
 
   (require :reload 'gcp.storage.core 'gcp.storage.aux '[gcp.storage :as storage]))
 

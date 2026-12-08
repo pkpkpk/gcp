@@ -6,6 +6,7 @@
    [clojure.string :as string]
    [edamame.core :as eda]
    [gcp.dev.packages.definitions :as defs]
+   [gcp.dev.packages.git :as git]
    [gcp.dev.packages.layout :as layout]
    [gcp.dev.packages.maven :as mvn]
    [gcp.dev.packages.package :as pkg]
@@ -61,6 +62,21 @@
 (defn status [pkg-like]
   (sync/status (as-pkg pkg-like)))
 
+(defn status-all
+  "Returns a sorted map of sync, deployment, and runtime status across all registered packages."
+  []
+  (sync/status-all))
+
+(defn runtime-status [pkg-like]
+  (sync/runtime-status (as-pkg pkg-like)))
+
+(defn assert-runtime-sdk! [pkg-like]
+  (sync/assert-runtime-sdk! (as-pkg pkg-like)))
+
+(defn gc-worktrees
+  [& opts]
+  (apply sync/gc-worktrees opts))
+
 (defn fetch-all-upstream [pkg-like]
   (sync/fetch-all-upstream (as-pkg pkg-like)))
 
@@ -69,6 +85,10 @@
 
 (defn sync-to-release [pkg-like]
   (sync/sync-to-release (as-pkg pkg-like)))
+
+(defn releases
+  ([pkg-like] (sync/releases (as-pkg pkg-like)))
+  ([pkg-like from-ver to-ver] (sync/releases (as-pkg pkg-like) from-ver to-ver)))
 
 (defn delta
   ([pkg-like] (sync/delta (as-pkg pkg-like)))
@@ -84,18 +104,63 @@
   ([path] (sync/superficial-file? path))
   ([pkg-like path] (sync/superficial-file? (as-pkg pkg-like) path)))
 
-(defn needs-interpretation? [pkg-like delta-map]
-  (sync/needs-interpretation? (as-pkg pkg-like) delta-map))
+(defn- summary-map? [x]
+  (and (map? x)
+       (contains? x :package)
+       (not (contains? x :googleapis/mvn-artifact))))
+
+(defn- pkg-from-summary [m]
+  (let [pkg-name (:package m)]
+    (or (some #(when (= (:name %) pkg-name) %) (vals (packages)))
+        (throw (ex-info (str "Unknown package in summary map: " pkg-name)
+                        {:package pkg-name})))))
+
+(defn update-tier
+  ([pkg-or-summary]
+   (if (summary-map? pkg-or-summary)
+     (sync/update-tier (pkg-from-summary pkg-or-summary) pkg-or-summary)
+     (let [pkg (as-pkg pkg-or-summary)]
+       (sync/update-tier pkg (sync/summary pkg)))))
+  ([pkg-like summary-or-delta]
+   (sync/update-tier (as-pkg pkg-like) summary-or-delta)))
+
+(defn needs-interpretation?
+  ([pkg-or-summary]
+   (if (summary-map? pkg-or-summary)
+     (sync/needs-interpretation? (pkg-from-summary pkg-or-summary) pkg-or-summary)
+     (let [pkg (as-pkg pkg-or-summary)]
+       (sync/needs-interpretation? pkg (sync/summary pkg)))))
+  ([pkg-like summary-or-delta]
+   (sync/needs-interpretation? (as-pkg pkg-like) summary-or-delta)))
+
+(defn handoff
+  ([pkg-or-summary]
+   (if (summary-map? pkg-or-summary)
+     (sync/handoff (pkg-from-summary pkg-or-summary) pkg-or-summary)
+     (sync/handoff (as-pkg pkg-or-summary))))
+  ([pkg-like summary-map]
+   (sync/handoff (as-pkg pkg-like) summary-map)))
 
 (defn patch
-  "Returns a unified diff patch string for the non-superficial files in the summary-map.
+  "Returns a unified diff patch string for meaningful files in a summary/delta map.
    Wraps sync/patch."
-  [pkg-like summary-map]
-  (sync/patch (as-pkg pkg-like) summary-map))
+  ([pkg-or-summary]
+   (if (summary-map? pkg-or-summary)
+     (sync/patch (pkg-from-summary pkg-or-summary) pkg-or-summary)
+     (let [pkg (as-pkg pkg-or-summary)]
+       (sync/patch pkg (sync/summary pkg)))))
+  ([arg1 arg2]
+   (if (summary-map? arg1)
+     (sync/patch (pkg-from-summary arg1) arg1 arg2)
+     (sync/patch (as-pkg arg1) arg2)))
+  ([pkg-like summary-map opts]
+   (sync/patch (as-pkg pkg-like) summary-map opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 
-(defn clear-cache [] (parser/clear-cache))
+(defn clear-cache []
+  (parser/clear-cache)
+  (git/clear-cache!))
 
 (defn package-root [pkg-like]
   (:package-root (as-pkg pkg-like)))

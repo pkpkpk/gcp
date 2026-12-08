@@ -2129,13 +2129,16 @@
   [:map {:closed true}
    [:input/path malli-path-schema]
    [:kind [:enum :recognized-keys :predicate :nilability :cardinality]]
-   [:summary :string]])
+   [:summary :string]
+   [:keys {:optional true} [:vector {:min 1} :any]]])
 
 (def render-param-branch-schema
   [:map {:closed true}
    [:schema/path malli-path-schema]
    [:schema/key {:optional true} :keyword]
    [:expected :string]
+   [:expected/mode {:optional true} [:enum :any-of :all-of]]
+   [:expected/items {:optional true} [:vector {:min 1} :string]]
    [:matches {:optional true} [:vector {:min 1} render-match-schema]]
    [:problems [:vector {:min 1} render-problem-schema]]
    [:error/value {:optional true} :string]])
@@ -2144,15 +2147,22 @@
   [:map {:closed true}
    [:pos :int]
    [:param/name :any]
+   [:schema/key {:optional true} :keyword]
    [:status [:enum :ok :error]]
    [:expected :string]
    [:branches {:optional true} [:vector {:min 1} render-param-branch-schema]]])
+
+(def render-where-binding-schema
+  [:map {:closed true}
+   [:label :string]
+   [:schema :string]])
 
 (def render-arity-schema
   [:map {:closed true}
    [:name {:optional true} 'some?]
    [:signature :string]
    [:markers :string]
+   [:where {:optional true} [:vector {:min 1} render-where-binding-schema]]
    [:params [:vector render-param-schema]]])
 
 (def render-model-schema
@@ -2161,6 +2171,7 @@
    [:arity :int]
    [:unambiguous? :boolean]
    [:markers {:optional true} :string]
+   [:where {:optional true} [:vector {:min 1} render-where-binding-schema]]
    [:arities [:vector {:min 1} render-arity-schema]]
    [:suggested-forms {:optional true} [:vector {:min 1} :any]]])
 
@@ -2296,11 +2307,13 @@
                prefix  (if (:closed props) "closed map" "map")]
            (if (empty? entries)
              (str "empty " prefix)
-             (let [ks (map (fn [[k kprops _]]
-                             (str (safe-str k) (when (:optional kprops) "?")))
-                           (take 5 entries))]
-               (str prefix " with keys " (string/join ", " ks)
-                    (when (> (count entries) 5) ", …")))))
+             (let [sorted (sort-by (fn [[_ kprops _]] (if (:optional kprops) 1 0)) entries)
+                   ks     (map (fn [[k kprops _]]
+                                 (str (safe-str k) (when (:optional kprops) "?")))
+                               (take 5 sorted))]
+               (str prefix " (" (string/join ", " ks)
+                    (when (> (count entries) 5) ", …")
+                    ")"))))
 
          :map-of
          (let [[k-schema v-schema] (g/children compiled)]
@@ -2322,6 +2335,61 @@
 
          (if (keyword? stype) (name stype) "valid value"))))))
 
+(defn- build-expected-outline
+  "Decomposes top-level :maybe/:or/:orn/:and schemas into outline items when
+   multiple distinct expectations exist, preserving single-line `describe-schema`
+   for atomic schemas and named references."
+  [schema]
+  (let [compiled (if (m/schema? schema) schema (g/schema schema))
+        si       (schema-info compiled)
+        props    (or (:schema/props si) (g/properties compiled) {})
+        stype    (:schema/type si)
+        expected (describe-schema compiled)]
+    (cond
+      (or (:description props)
+          (:title props)
+          (contains? #{:malli.core/schema :ref} stype))
+      {:expected expected}
+
+      (= :maybe stype)
+      (let [child      (first (g/children compiled))
+            child-type (when child (g/type child))
+            base-items (cond
+                         (nil? child) []
+                         (= :or child-type) (mapv describe-schema (g/children child))
+                         (= :orn child-type) (mapv (comp describe-schema #(nth % 2)) (g/children child))
+                         :else [(describe-schema child)])
+            items      (vec (distinct (conj base-items "nil")))]
+        (if (> (count items) 1)
+          {:expected       expected
+           :expected/mode  :any-of
+           :expected/items items}
+          {:expected expected}))
+
+      (contains? #{:or :orn} stype)
+      (let [children (if (= :orn stype)
+                       (map #(nth % 2) (g/children compiled))
+                       (g/children compiled))
+            items    (vec (distinct (map describe-schema children)))]
+        (if (> (count items) 1)
+          {:expected       expected
+           :expected/mode  :any-of
+           :expected/items items}
+          {:expected expected}))
+
+      (= :and stype)
+      (let [descs    (mapv describe-schema (g/children compiled))
+            filtered (remove #{"predicate"} descs)
+            items    (vec (distinct (if (seq filtered) filtered descs)))]
+        (if (> (count items) 1)
+          {:expected       expected
+           :expected/mode  :all-of
+           :expected/items items}
+          {:expected expected}))
+
+      :else
+      {:expected expected})))
+
 ;; ---------------------------------------------------------------------------------------------------------------------
 ;; Render IR construction & text formatting
 
@@ -2329,11 +2397,13 @@
   "Collect concise positive structural matches from a ParamCandidate's evidence."
   [evidence]
   (let [map-matches  (for [obs (:map-observations evidence)
-                           :when (seq (:recognized-keys obs))]
+                           :let [sorted-keys (vec (sort-by pr-str (:recognized-keys obs)))]
+                           :when (seq sorted-keys)]
                        {:input/path (:input/path obs)
                         :kind       :recognized-keys
                         :summary    (str "recognized keys: "
-                                         (string/join ", " (map safe-str (sort-by pr-str (:recognized-keys obs)))))})
+                                         (string/join ", " (map safe-str sorted-keys)))
+                        :keys       sorted-keys})
         pred-matches (for [obs (:predicate-observations evidence)
                            :when (= :supports (:evidence/polarity obs))]
                        {:input/path (:input/path obs)
@@ -2422,6 +2492,48 @@
       (some? n) (safe-str n)
       :else (str "arg" pos))))
 
+(defn- named-schema-key
+  [schema]
+  (let [si (schema-info schema)]
+    (or (:schema/key si) (:schema/referent si))))
+
+(defn- branch-schema-keys
+  "Walks `:param-candidate/schema-path` from the parameter's root schema and returns
+   all named schema keys encountered along the path in root-to-leaf order."
+  [param-candidate]
+  (let [parent-schema (get-in param-candidate [:param-candidate/parent :param/schema-info :schema/compiled])
+        branch-path   (:param-candidate/schema-path param-candidate)
+        collect-chain (fn [schema]
+                        (loop [cur  schema
+                               seen #{}
+                               ks   []]
+                          (if (nil? cur)
+                            [nil ks]
+                            (let [k    (named-schema-key cur)
+                                  ks'  (if (and k (not= k (peek ks)))
+                                         (conj ks k)
+                                         ks)
+                                  form (g/form cur)]
+                              (if (or (contains? seen form)
+                                      (not (contains? #{:ref :malli.core/schema} (g/type cur))))
+                                [cur ks']
+                                (let [derefed (m/deref cur)]
+                                  (if (or (nil? derefed) (= derefed cur))
+                                    [cur ks']
+                                    (recur derefed (conj seen form) ks'))))))))]
+    (loop [remaining (seq branch-path)
+           current   parent-schema
+           acc       []]
+      (if-not current
+        acc
+        (let [[unwrapped found] (collect-chain current)
+              acc' (reduce (fn [v k] (if (= k (peek v)) v (conj v k))) acc found)]
+          (if-let [seg (first remaining)]
+            (recur (next remaining)
+                   (logical-child-at unwrapped seg)
+                   acc')
+            acc'))))))
+
 (defn- build-render-branch
   [param-candidate arg]
   (let [si        (:param-candidate/schema-info param-candidate)
@@ -2433,13 +2545,47 @@
                                       (comp #(mapv pr-str %) :schema/path)))
                        vec)
         err-val   (project-error-value param-candidate arg)
-        sch-key   (:schema/key si)]
-    (cond-> {:schema/path (:param-candidate/schema-path param-candidate)
-             :expected    (describe-schema (:schema/compiled si))
-             :problems    problems}
+        sch-key   (or (:schema/key si)
+                      (:schema/referent si)
+                      (last (branch-schema-keys param-candidate)))]
+    (cond-> (merge {:schema/path (:param-candidate/schema-path param-candidate)
+                    :problems    problems}
+                   (build-expected-outline (:schema/compiled si)))
             (some? sch-key) (assoc :schema/key sch-key)
             (seq matches)   (assoc :matches matches)
             (some? err-val) (assoc :error/value err-val))))
+
+(defn- describe-param-binding
+  "Concise schema identifier for a placeholder in a `where <param> is <schema>` binding.
+   Prefers registered schema keys/referents and bare keyword schemas (e.g. :gcp.bigquery/client, :string),
+   falling back to `describe-schema` for compound inline schemas."
+  [si]
+  (let [compiled (:schema/compiled si)
+        form     (:schema/form si)
+        named    (or (:schema/key si)
+                     (:schema/referent si)
+                     (when (keyword? form) form))]
+    (if named
+      (pr-str named)
+      (describe-schema compiled))))
+
+(defn- hoist-shared-where
+  "Collects placeholder->schema bindings across multiple arity candidates when every
+   shared placeholder label maps to the same schema string. Returns nil on conflict."
+  [arities]
+  (loop [entries (mapcat :where arities)
+         by-label {}
+         ordered  []]
+    (if-let [{:keys [label schema] :as entry} (first entries)]
+      (if-let [existing (get by-label label)]
+        (if (= existing schema)
+          (recur (next entries) by-label ordered)
+          nil)
+        (recur (next entries)
+               (assoc by-label label schema)
+               (conj ordered entry)))
+      (when (seq ordered)
+        ordered))))
 
 (defn- build-render-arity
   [facade argv arity-candidate]
@@ -2453,26 +2599,36 @@
                               (str " " (string/join " " labels)))
                             ")")
         markers        (invocation-with-markers facade argv pcs-by-pos)
+        where-bindings (into []
+                             (distinct)
+                             (map (fn [[pos param]]
+                                    {:label  (str "<" (param-display-name pos param) ">")
+                                     :schema (describe-param-binding (:param/schema-info param))})
+                                  ordered-params))
         params         (mapv (fn [[pos param]]
-                               (let [pcs      (get pcs-by-pos pos)
-                                     compiled (get-in param [:param/schema-info :schema/compiled])
-                                     arg      (nth argv pos)]
-                                 (if (seq pcs)
-                                   {:pos        pos
-                                    :param/name (:param/name param)
-                                    :status     :error
-                                    :expected   (describe-schema compiled)
-                                    :branches   (mapv #(build-render-branch % arg) (vals pcs))}
-                                   {:pos        pos
-                                    :param/name (:param/name param)
-                                    :status     :ok
-                                    :expected   (describe-schema compiled)})))
+                               (let [pcs       (get pcs-by-pos pos)
+                                     si        (:param/schema-info param)
+                                     compiled  (:schema/compiled si)
+                                     param-key (or (:schema/key si) (:schema/referent si))
+                                     arg       (nth argv pos)]
+                                 (cond-> (if (seq pcs)
+                                           {:pos        pos
+                                            :param/name (:param/name param)
+                                            :status     :error
+                                            :expected   (describe-schema compiled)
+                                            :branches   (mapv #(build-render-branch % arg) (vals pcs))}
+                                           {:pos        pos
+                                            :param/name (:param/name param)
+                                            :status     :ok
+                                            :expected   (describe-schema compiled)})
+                                         (some? param-key) (assoc :schema/key param-key))))
                              ordered-params)
         arity-name     (:name arity-candidate)]
     (cond-> {:signature signature
              :markers   markers
              :params    params}
-            (some? arity-name) (assoc :name arity-name))))
+            (seq where-bindings) (assoc :where where-bindings)
+            (some? arity-name)   (assoc :name arity-name))))
 
 (defn- collect-suggested-schema-keys
   [arity-candidates]
@@ -2485,6 +2641,7 @@
                               (mapcat (fn [pc]
                                         (concat
                                           (keep identity [(get-in pc [:param-candidate/schema-info :schema/key])])
+                                          (branch-schema-keys pc)
                                           (keep :schema/key (get-in pc [:param-candidate/evidence :predicate-observations]))))
                                       (vals pcs)))
                             (vals (:param-candidates arity))))))
@@ -2497,6 +2654,9 @@
    :post [(g/coerce render-model-schema %)]}
   (let [unambiguous?   (= 1 (count arity-candidates))
         arities        (mapv #(build-render-arity facade argv %) arity-candidates)
+        marker-set     (into #{} (map :markers) arities)
+        shared-markers (when (= 1 (count marker-set)) (first marker-set))
+        shared-where   (when-not unambiguous? (hoist-shared-where arities))
         schema-keys    (collect-suggested-schema-keys arity-candidates)
         suggested      (cond-> []
                                (some? facade) (conj (list 'clojure.repl/doc facade))
@@ -2504,9 +2664,10 @@
     (cond-> {:arity        (count argv)
              :unambiguous? unambiguous?
              :arities      arities}
-            (some? facade)    (assoc :facade facade)
-            unambiguous?      (assoc :markers (:markers (first arities)))
-            (seq suggested)   (assoc :suggested-forms suggested))))
+            (some? facade)         (assoc :facade facade)
+            (some? shared-markers) (assoc :markers shared-markers)
+            (seq shared-where)     (assoc :where shared-where)
+            (seq suggested)        (assoc :suggested-forms suggested))))
 
 (defn- format-path-prefix
   [input-path]
@@ -2515,79 +2676,201 @@
       (safe-str (first input-path))
       (safe-str input-path))))
 
-(defn- format-problem-line
-  [indent {:keys [input/path message expected received]}]
-  (let [loc     (format-path-prefix path)
-        details (cond-> []
+(defn- format-problem-body
+  [{:keys [message expected received]}]
+  (let [details (cond-> []
                         expected (conj (str "expected " expected))
                         received (conj (str "got " received)))
         suffix  (when (seq details)
                   (str " (" (string/join ", " details) ")"))]
-    (str indent "- " (when loc (str loc ": ")) message suffix)))
+    (str message suffix)))
+
+(defn- format-problem-line
+  [indent {:keys [input/path] :as problem}]
+  (let [loc (format-path-prefix path)]
+    (str indent "- " (when loc (str loc " — ")) (format-problem-body problem))))
+
+(defn- format-expected-lines
+  [indent {:keys [expected expected/mode expected/items]}]
+  (if (and mode (seq items))
+    (into [(str indent (case mode
+                         :any-of "expected any of:"
+                         :all-of "expected all of:"))]
+          (map #(str indent "  - " %) items))
+    [(str indent "expected: " expected)]))
+
+(defn- format-recognized-keys-match
+  [indent match indexed-problems]
+  (let [match-path (:input/path match)
+        header     (if (seq match-path)
+                     (str indent "  - recognized keys at " (format-path-prefix match-path) ":")
+                     (str indent "  - recognized keys:"))]
+    (loop [ks            (seq (:keys match))
+           valid-count   0
+           lines         [header]
+           consumed-idxs #{}]
+      (if-let [k (first ks)]
+        (let [k-path        (conj match-path k)
+              direct-probs  (filterv (fn [[_ p]]
+                                       (and (= (:input/path p) k-path)
+                                            (not (contains? #{:malli.core/missing-key
+                                                              :malli.core/extra-key}
+                                                            (:error/type p)))))
+                                     indexed-problems)
+              nested-probs? (some (fn [[_ p]]
+                                    (and (> (count (:input/path p)) (count k-path))
+                                         (path-prefix? k-path (:input/path p))))
+                                  indexed-problems)]
+          (cond
+            (seq direct-probs)
+            (recur (next ks)
+                   valid-count
+                   (into lines
+                         (map (fn [[_ p]]
+                                (str indent "      - " (safe-str k) " ❌ — " (format-problem-body p)))
+                              direct-probs))
+                   (into consumed-idxs (map first direct-probs)))
+
+            nested-probs?
+            (recur (next ks)
+                   valid-count
+                   (conj lines (str indent "      - " (safe-str k)))
+                   consumed-idxs)
+
+            :else
+            (recur (next ks)
+                   (inc valid-count)
+                   (cond
+                     (< valid-count 5) (conj lines (str indent "      - " (safe-str k) " ✅"))
+                     (= valid-count 5) (conj lines :more-valid-placeholder)
+                     :else lines)
+                   consumed-idxs)))
+        (let [extra-valid (- valid-count 5)
+              final-lines (mapv (fn [line]
+                                  (if (= :more-valid-placeholder line)
+                                    (str indent "      - … +" extra-valid " more valid keys")
+                                    line))
+                                lines)]
+          [final-lines consumed-idxs])))))
+
+(defn- format-matched-and-errors
+  [indent matches problems]
+  (let [indexed-problems (mapv vector (range) problems)
+        [match-lines consumed]
+        (reduce
+          (fn [[acc-lines acc-consumed] match]
+            (if (and (= :recognized-keys (:kind match)) (seq (:keys match)))
+              (let [[lines newly-consumed] (format-recognized-keys-match indent match indexed-problems)]
+                [(into acc-lines lines) (into acc-consumed newly-consumed)])
+              (let [loc (format-path-prefix (:input/path match))]
+                [(conj acc-lines (str indent "  - " (when loc (str loc ": ")) (:summary match)))
+                 acc-consumed])))
+          [[] #{}]
+          matches)
+        remaining-problems (keep (fn [[idx p]]
+                                   (when-not (contains? consumed idx) p))
+                                 indexed-problems)
+        matched-section    (when (seq match-lines)
+                             (into [(str indent "matched:")] match-lines))
+        errors-section     (when (seq remaining-problems)
+                             (into [(str indent "errors:")]
+                                   (map #(format-problem-line (str indent "  ") %) remaining-problems)))]
+    (concat matched-section errors-section)))
 
 (defn- format-branch-lines
-  [indent {:keys [expected matches problems error/value]}]
-  (cond-> [(str indent "expected: " expected)]
-          (seq matches)
-          (into (map (fn [{:keys [input/path summary]}]
-                       (let [loc (format-path-prefix path)]
-                         (str indent "matched" (when loc (str " [" loc "]")) ": " summary)))
-                     matches))
+  [indent show-schema-key? {:keys [schema/key expected matches problems error/value] :as branch}]
+  (cond-> (cond-> []
+                  (and show-schema-key? (some? key) (not= (pr-str key) expected))
+                  (conj (str indent "schema: " (pr-str key)))
 
+                  true
+                  (into (format-expected-lines indent branch)))
           true
-          (into (map #(format-problem-line indent %) problems))
+          (into (format-matched-and-errors indent matches problems))
 
           (some? value)
           (conj (str indent "implicated: " value))))
 
 (defn- format-param-lines
-  [{:keys [pos param/name status branches]}]
-  (let [label (str "<" (param-display-name pos {:param/name name}) ">")]
+  [{param-name :param/name param-key :schema/key :keys [pos status branches]}]
+  (let [base-name  (param-display-name pos {:param/name param-name})
+        base-label (str "<" base-name ">")]
     (if (= :ok status)
-      [(str "    ✅ " label)]
+      [(str "    ✅ " base-label)]
       (if (= 1 (count branches))
-        (into [(str "    ❌ " label)]
-              (format-branch-lines "        " (first branches)))
-        (into [(str "    ❌ " label " — could match any of:")]
+        (let [branch       (first branches)
+              branch-key   (:schema/key branch)
+              narrowed?    (and (some? branch-key) (not= branch-key param-key))
+              header-label (if (and narrowed? (not= (name branch-key) base-name))
+                             (str "<" base-name ": " (name branch-key) ">")
+                             base-label)]
+          (into [(str "    ❌ " header-label)]
+                (format-branch-lines "        " narrowed? branch)))
+        (into [(str "    ❌ " base-label " — could match any of:")]
               (mapcat (fn [[i branch]]
-                        (into [(str "        [" (inc i) "]")]
-                              (format-branch-lines "            " branch)))
+                        (let [branch-key (:schema/key branch)
+                              narrowed?  (and (some? branch-key) (not= branch-key param-key))
+                              hdr        (if narrowed?
+                                           (str "        [" (inc i) "] " (pr-str branch-key))
+                                           (str "        [" (inc i) "]"))]
+                          (into [hdr]
+                                (format-branch-lines "            " false branch))))
                       (map-indexed vector branches)))))))
 
+(defn- format-aligned-where
+  [first-prefix rest-prefix bindings]
+  (let [max-len (apply max (map (comp count :label) bindings))]
+    (map-indexed
+      (fn [i {:keys [label schema]}]
+        (let [pad (apply str (repeat (- max-len (count label)) \space))]
+          (str (if (zero? i) first-prefix rest-prefix)
+               label pad " is " schema)))
+      bindings)))
+
 (defn- format-arity-block
-  [show-markers? {:keys [signature markers params]}]
-  (let [header (if show-markers?
-                 [(str "  " markers)
-                  (str "  " signature)]
-                 [(str "  " signature)])]
+  [show-markers? show-where? {:keys [signature markers where params]}]
+  (let [header      (if show-markers?
+                      [(str "  " markers)
+                       (str "  " signature)]
+                      [(str "  " signature)])
+        where-lines (when (and show-where? (seq where))
+                      (conj (vec (format-aligned-where "    where " "          " where)) ""))]
     (string/join "\n"
-                 (concat header (mapcat format-param-lines params)))))
+                 (concat header where-lines (mapcat format-param-lines params)))))
 
 (defn format-render-model
   "Formats a structured render model into a human-readable diagnostic message."
-  [{:keys [facade arity unambiguous? markers arities suggested-forms] :as model}]
+  [{:keys [facade arity unambiguous? markers where arities suggested-forms] :as model}]
   {:pre  [(g/coerce render-model-schema model)]
    :post [(string? %)]}
-  (let [title   (if facade
-                  (str "Invalid arguments to " facade " (arity " arity "):")
-                  (str "Invalid arguments (arity " arity "):"))
-        sep     "  --------------------------------------------------------------------"
-        body    (if unambiguous?
-                  [""
-                   (str "  " markers)
-                   ""
-                   "Closest matching signature:"
-                   ""
-                   (format-arity-block false (first arities))]
-                  [""
-                   "Could not uniquely determine signature. Closest matching interpretations:"
-                   ""
-                   (string/join (str "\n" sep "\n")
-                                (map #(format-arity-block true %) arities))])
-        footer  (when (seq suggested-forms)
-                  (into ["" "More Info:"]
-                        (map #(str "  " (pr-str %)) suggested-forms)))]
-    (string/join "\n" (concat [title] body footer))))
+  (let [title         (if facade
+                        (str "Invalid arguments to " facade " (arity " arity "):")
+                        (str "Invalid arguments (arity " arity "):"))
+        sep           "  --------------------------------------------------------------------"
+        body          (if unambiguous?
+                        [""
+                         (str "  " markers)
+                         ""
+                         "Closest matching signature:"
+                         ""
+                         (format-arity-block false true (first arities))]
+                        (cond-> []
+                                (some? markers)
+                                (into ["" (str "  " markers)])
+
+                                true
+                                (into [""
+                                       "Could not uniquely determine signature. Closest matching interpretations:"
+                                       ""
+                                       (string/join (str "\n" sep "\n")
+                                                    (map #(format-arity-block (nil? markers) (nil? where) %) arities))])))
+        where-section (when (seq where)
+                        (into ["" "Where:"]
+                              (format-aligned-where "  " "  " where)))
+        footer        (when (seq suggested-forms)
+                        (into ["" "More Info:"]
+                              (map #(str "  " (pr-str %)) suggested-forms)))]
+    (string/join "\n" (concat [title] body where-section footer))))
 
 (defn render
   "Renders an evidence-annotated, filtered ParseError into a human-readable string."
@@ -2623,6 +2906,63 @@
                          (seq (:suggested-forms model))
                          (assoc :suggested-forms (:suggested-forms model)))]
     (ex-info msg data)))
+
+(defn- positional-schema-at
+  [arity-schema pos]
+  (let [branches (if (= :altn (g/type arity-schema))
+                   (map #(nth % 2) (g/children arity-schema))
+                   [arity-schema])
+        schemas  (into []
+                       (comp
+                         (keep (fn [branch]
+                                 (some-> (nth (vec (g/children branch)) pos nil)
+                                         (nth 2 nil))))
+                         (distinct))
+                       branches)]
+    (cond
+      (empty? schemas) :any
+      (= 1 (count schemas)) (first schemas)
+      :else (into [:or] schemas))))
+
+(defn- analysis-fingerprint
+  [analyzed]
+  (mapv (fn [arity-cand]
+          {:name (:name arity-cand)
+           :errors
+           (into {}
+                 (map (fn [[pos pcs]]
+                        [pos (into #{}
+                                   (map (fn [pc]
+                                          {:schema-path (:param-candidate/schema-path pc)
+                                           :errors (mapv (juxt :in :type) (:param-candidate/errors pc))}))
+                                   (vals pcs))]))
+                 (:param-candidates arity-cand))})
+        (:arity-candidates analyzed)))
+
+(defn anonymize-call
+  "Produces a shareable, schema-anonymized copy of an invalid call map along with its
+   anonymized dwim rendered diagnostic and diagnostic-equivalence verification."
+  [{:keys [facade cmd arity arity-schema argv] :as call}]
+  (let [anonymize-val (requiring-resolve 'gcp.global.anonymize/anonymize-value)
+        arity         (or arity (count argv))
+        orig-analyzed (analyze-parse-error (assoc call :arity arity))
+        mopts         (g/mopts)
+        anon-argv     (mapv (fn [pos arg]
+                              (let [pos-schema (positional-schema-at arity-schema pos)]
+                                (anonymize-val pos-schema arg {:mopts mopts})))
+                            (range arity)
+                            argv)
+        anon-call     (assoc call :arity arity :argv anon-argv)
+        anon-analyzed (analyze-parse-error anon-call)
+        rendered      (render anon-analyzed)
+        equiv?        (= (analysis-fingerprint orig-analyzed)
+                         (analysis-fingerprint anon-analyzed))]
+    (cond-> {:arity                 arity
+             :argv                  anon-argv
+             :rendered              rendered
+             :equivalence-verified? equiv?}
+            (some? facade) (assoc :facade facade)
+            (some? cmd)    (assoc :cmd cmd))))
 
 ;#!----------------------------------------------------------------------------------------------------------------------
 ;#! arity exception rendering

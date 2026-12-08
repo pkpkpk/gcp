@@ -1,0 +1,180 @@
+(ns gcp.dev.update
+  "Common 3-tier SDK update protocol shared across gcp packages:
+   1. inspect / status / handoff (read-only analysis + local file mapping)
+   2. sync! (advance manifest.edn, deps.edn, and worktree; warn on REPL restart)
+   3. regenerate! (assert runtime SDK, refuse :interpret unless :force? true, skip :superficial)
+   4. verify! (assert runtime SDK, check binding/certification freshness, reload main namespaces)"
+  (:require
+   [clojure.string :as string]
+   [gcp.dev.compiler :as compiler]
+   [gcp.dev.packages :as p]
+   [gcp.dev.packages.sync :as sync]
+   [gcp.dev.toolchain.fuzz :as fuzz]
+   [taoensso.telemere :as tel]))
+
+(defn inspect
+  "Inspects the update state of pkg-key without modifying state files or bindings.
+   Pass :fetch? true to run git fetch --all --tags first."
+  [pkg-key & {:keys [fetch?]}]
+  (when fetch?
+    (p/fetch-all-upstream pkg-key))
+  (sync/handoff (p/as-pkg pkg-key)))
+
+(defn sync!
+  "Synchronizes pkg-key to the latest upstream Maven release (updating manifest.edn,
+   deps.edn, and worktree), then returns the resulting inspect/handoff report."
+  [pkg-key]
+  (p/sync-to-release pkg-key)
+  (inspect pkg-key))
+
+(defn class-patch
+  "Returns the unified git diff for a single class (FQCN or simple class name) in pkg-key."
+  ([pkg-key fqcn-or-name]
+   (class-patch pkg-key fqcn-or-name (p/summary pkg-key)))
+  ([pkg-key fqcn-or-name summary-map]
+   (p/patch pkg-key summary-map {:fqcns [fqcn-or-name]
+                                 :include-internal? true
+                                 :include-exempt? true
+                                 :include-impl-only? true})))
+
+(defn certify-fqcn
+  "Compiles (if non-custom) and fuzz-certifies a single FQCN after asserting runtime SDK version."
+  [fqcn]
+  (let [pkg-key (p/lookup-pkg-key fqcn)]
+    (if (contains? (p/packages) pkg-key)
+      (do
+        (p/assert-runtime-sdk! pkg-key)
+        (let [pkg (p/parse pkg-key)
+              custom? (contains? (:custom-namespace-mappings pkg) (symbol (str fqcn)))
+              target (p/target-file fqcn)]
+          (when-not custom?
+            (let [node (p/analyze-class pkg-key fqcn)]
+              (compiler/compile-to-file node target)))
+          (fuzz/certify-file target)))
+      (tel/log! :info ["Skipping certification for foreign type:" fqcn]))))
+
+(defn certify-graph
+  "Compiles and fuzz-certifies the dependency graph for fqcns in topological order."
+  [& fqcns]
+  (let [order (p/topological-order-many fqcns)
+        pkg-keys (into #{}
+                       (comp (keep p/lookup-pkg-key)
+                             (filter #(contains? (p/packages) %)))
+                       (concat fqcns order))]
+    (doseq [pkg-key pkg-keys]
+      (p/assert-runtime-sdk! pkg-key))
+    (doseq [node order]
+      (try
+        (certify-fqcn node)
+        (catch Throwable t
+          (tel/log! :error ["FAILED certifying" node])
+          (throw t))))
+    order))
+
+(defn regenerate!
+  "Executes tier-gated binding regeneration and fuzz certification for pkg-key.
+   Asserts the REPL runtime matches manifest.edn before touching any bindings.
+   Options:
+   - :fqcns   explicit seq of FQCNs to regenerate/certify
+   - :full?   delete all generated bindings and rebuild from :certify-roots
+   - :force?  allow regenerating even when tier is :interpret or :superficial"
+  [pkg-key & {:keys [full? fqcns force?]}]
+  (let [pkg (p/as-pkg pkg-key)
+        _ (sync/assert-runtime-sdk! pkg)
+        _ (sync/assert-worktree-ready! pkg)
+        h (sync/handoff pkg)
+        tier (:tier h)
+        roots (or (seq (:certify-roots pkg)) (:api-roots pkg))]
+    (cond
+      (seq fqcns)
+      (let [certified (apply certify-graph fqcns)]
+        {:package (:name pkg)
+         :status :ok
+         :tier tier
+         :certified certified})
+
+      full?
+      (do
+        (when (empty? roots)
+          (throw (ex-info (str "No :certify-roots or :api-roots configured for " pkg-key)
+                          {:package pkg-key})))
+        (p/delete-bindings pkg-key)
+        (let [certified (apply certify-graph roots)]
+          {:package (:name pkg)
+           :status :ok
+           :tier tier
+           :full? true
+           :certified certified}))
+
+      (and (= tier :superficial) (not force?))
+      (do
+        (tel/log! :info ["Skipping regeneration for" (:name pkg) "- update is :superficial."])
+        {:package (:name pkg)
+         :status :skipped
+         :tier :superficial
+         :reason "Update is superficial; no binding regeneration required."})
+
+      (and (= tier :interpret) (not force?))
+      (throw (ex-info (str "Update for " (:name pkg)
+                           " is tier :interpret; review handoff actions before regenerating (or pass :force? true).")
+                      {:package (:name pkg)
+                       :status :blocked
+                       :tier :interpret
+                       :handoff h}))
+
+      :else
+      (let [targets (or (seq (get-in h [:triage :regenerate-targets]))
+                        roots)]
+        (when (empty? targets)
+          (throw (ex-info (str "No regeneration targets or :certify-roots found for " pkg-key)
+                          {:package pkg-key :handoff h})))
+        (let [certified (apply certify-graph targets)]
+          {:package (:name pkg)
+           :status :ok
+           :tier tier
+           :certified certified})))))
+
+(defn verify!
+  "Asserts runtime SDK alignment, checks all :certify-roots binding files exist and have
+   fresh certifications, and reloads main-namespaces with :reload."
+  [pkg-key main-namespaces]
+  (let [pkg (p/as-pkg pkg-key)
+        _ (sync/assert-runtime-sdk! pkg)
+        _ (sync/assert-worktree-ready! pkg)
+        roots (or (seq (:certify-roots pkg)) (:api-roots pkg))
+        order (if (seq roots) (p/topological-order-many roots) [])
+        {:keys [missing stale]}
+        (reduce (fn [acc fqcn]
+                  (let [target (p/target-file fqcn)]
+                    (cond
+                      (or (nil? target) (not (.exists target)))
+                      (update acc :missing conj {:fqcn fqcn :file (some-> target .getPath)})
+
+                      (fuzz/certification-stale? target)
+                      (update acc :stale conj {:fqcn fqcn :file (.getPath target)})
+
+                      :else acc)))
+                {:missing [] :stale []}
+                order)]
+    (doseq [ns-sym main-namespaces]
+      (require :reload ns-sym))
+    {:package (:name pkg)
+     :status (if (and (empty? missing) (empty? stale)) :ok :stale)
+     :total (count order)
+     :missing missing
+     :stale stale
+     :reloaded (vec main-namespaces)}))
+
+(defn remaining-by-category
+  "Returns uncertified API types grouped by category for pkg-key."
+  [pkg-key]
+  (into (sorted-map)
+        (keep (fn [[cat fqcns]]
+                (let [remaining (remove (fn [fqcn]
+                                          (let [target (p/target-file pkg-key fqcn)]
+                                            (and (.exists target)
+                                                 (boolean (fuzz/certified? target)))))
+                                        fqcns)]
+                  (when (seq remaining)
+                    [cat (vec remaining)]))))
+        (p/api-types-by-category pkg-key)))

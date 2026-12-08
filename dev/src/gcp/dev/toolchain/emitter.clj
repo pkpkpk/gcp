@@ -62,13 +62,13 @@
   (= "nested" (namespace (:category node))))
 
 (defn defn-from-edn [node body]
-  (let [strict-form `[(~'global/strict! ~(:gcp/key node) ~'arg)]]
+  (let [strict-form `[(~'global/strict! ~(:gcp/key node) ~'arg :from-edn)]]
     `(~'defn ~(from-edn-function-name node) [~'arg]
        ~@(when-not (nested? node) strict-form)
        ~body)))
 
 (defn defn-to-edn [node body]
-  (let [strict-form [{:post [(list 'global/strict! (:gcp/key node) '%)]}]]
+  (let [strict-form [{:post [(list 'global/strict! (:gcp/key node) '% :to-edn)]}]]
     `(~'defn ~(to-edn-function-name node) [~'arg]
        ~@(when-not (nested? node) strict-form)
        (~'when ~'arg
@@ -1215,10 +1215,10 @@
                        ~'arg)]
     `(~'do
        (~'defn ~func-name-array [~'arg]
-         (~'global/strict! ~schema-key ~'arg)
+         (~'global/strict! ~schema-key ~'arg :from-edn)
          ~body-array)
        (~'defn ~func-name-single [~'arg]
-         (~'global/strict! ~schema-key ~'arg)
+         (~'global/strict! ~schema-key ~'arg :from-edn)
          ~body-single))))
 
 (defn emit-client-options-to-edn [node] nil)

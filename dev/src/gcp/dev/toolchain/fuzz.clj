@@ -231,6 +231,7 @@
          _ (println "Certifying file..." file "for" fqcn)
          pkg-key (pkg/lookup-pkg-key fqcn)]
      (assert (some? pkg-key) (str "could not determine package-key for fqcn:" fqcn))
+     (pkg/assert-runtime-sdk! pkg-key)
      (println "pkg:" pkg-key)
      (if (and pkg-key fqcn)
        (let [original-ns *ns*]
@@ -292,7 +293,9 @@
                    sorted-results))
 
                :else
-               (binding [g/*registry* (fg/test-registry)]
+               (do
+                 (fg/ensure-package-generators! pkg-key)
+                 (binding [g/*registry* (fg/test-registry)]
                  (let [schema        (g/get-schema sk)
                        ; _             (println "pruning schema" sk)
                        pruned-schema (prune-read-only-schema schema)
@@ -327,7 +330,7 @@
                          ;; Update file metadata
                          updated-source        (u/update-ns-metadata content :gcp.dev/certification sorted-results)]
                      (spit file updated-source)
-                     sorted-results)))))
+                     sorted-results))))))
            (finally
              (in-ns (ns-name original-ns)))))
        (throw (ex-info "Could not map file to known package/FQCN" {:file file :ns ns-sym :sk sk}))))))

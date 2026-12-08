@@ -1354,15 +1354,33 @@
             rendered (dwim/format-render-model model)]
         (and
           (is (true? (:unambiguous? model)))
+          (is (not (contains? model :where)))
+          (is (= :gcp.dwim-test/ClientOpts
+                 (get-in model [:arities 0 :params 0 :branches 0 :schema/key])))
           (is (= "(gcp.dwim-test/facade ❌)" (:markers model)))
           (is (clojure.string/includes? rendered "(gcp.dwim-test/facade ❌)"))
-          (is (clojure.string/includes? rendered "recognized keys: :z"))
-          (is (clojure.string/includes? rendered ":y: missing required key (expected string)"))
-          (is (clojure.string/includes? rendered ":z: should be a string (got 42)"))
+          (is (clojure.string/includes? rendered "    where <client> is :gcp.dwim-test/client"))
+          (is (clojure.string/includes? rendered "    ❌ <client: ClientOpts>"))
+          (is (clojure.string/includes? rendered "        schema: :gcp.dwim-test/ClientOpts"))
+          (is (clojure.string/includes? rendered "        expected any of:\n          - map (:y, :z)\n          - nil"))
+          (is (clojure.string/includes? rendered "        matched:\n          - recognized keys:\n              - :z ❌ — should be a string (got 42)"))
+          (is (clojure.string/includes? rendered "        errors:\n          - :y — missing required key (expected string)"))
           (is (clojure.string/includes? rendered "implicated: {:z 42}"))
+          (is (clojure.string/includes? rendered "(gcp.global/get-schema :gcp.dwim-test/ClientOpts)"))
           (is (clojure.string/includes? rendered "(clojure.repl/doc gcp.dwim-test/facade)"))))))
 
-  (testing "multi-arg unambiguous invocation shows per-arg ✅/❌ markers on top line"
+  (testing "describe-schema sorts required map keys ahead of optional keys"
+    (is (= "closed map (:req, :opt1?, :opt2?, :opt3?, :opt4?, …)"
+           (dwim/describe-schema
+             [:map {:closed true}
+              [:opt1 {:optional true} :string]
+              [:opt2 {:optional true} :string]
+              [:opt3 {:optional true} :string]
+              [:opt4 {:optional true} :string]
+              [:opt5 {:optional true} :string]
+              [:req :int]]))))
+
+  (testing "multi-arg unambiguous invocation shows per-arg ✅/❌ markers and aligned where block"
     (let [arities  {3 [:catn [:id :int] [:name [:string {:min 5}]] [:flag :boolean]]}
           rendered (dwim/render-parse-error
                      {:facade       'gcp.dwim-test/facade
@@ -1372,12 +1390,13 @@
                       :arity-schema (get (compile-arity-schemas arities) 3)})]
       (and
         (is (clojure.string/includes? rendered "(gcp.dwim-test/facade ✅ ❌ ✅)"))
+        (is (clojure.string/includes? rendered "    where <id>   is :int\n          <name> is string (min 5 chars)\n          <flag> is :boolean"))
         (is (clojure.string/includes? rendered "✅ <id>"))
         (is (clojure.string/includes? rendered "❌ <name>"))
         (is (clojure.string/includes? rendered "✅ <flag>"))))))
 
 (deftest render-ambiguous-and-edge-cases-test
-  (testing "ambiguous arity tie omits top-level markers and renders each candidate"
+  (testing "ambiguous arity tie with identical markers hoists markers globally once"
     (let [arities  {1 [:altn
                        [:a [:catn [:cfg [:map [:a :string]]]]]
                        [:b [:catn [:cfg [:map [:b :string]]]]]]}
@@ -1391,11 +1410,82 @@
           rendered (dwim/format-render-model model)]
       (and
         (is (false? (:unambiguous? model)))
-        (is (not (contains? model :markers)))
+        (is (not (contains? model :where)))
+        (is (= "(gcp.dwim-test/facade ❌)" (:markers model)))
+        (is (= 1 (count (re-seq #"\(gcp\.dwim-test/facade ❌\)" rendered))))
+        (is (clojure.string/includes? rendered "    where <cfg> is map (:a)"))
+        (is (clojure.string/includes? rendered "    where <cfg> is map (:b)"))
         (is (= 2 (count (:arities model))))
         (is (clojure.string/includes? rendered "Could not uniquely determine signature"))
-        (is (clojure.string/includes? rendered "recognized keys: :a"))
-        (is (clojure.string/includes? rendered "recognized keys: :b")))))
+        (is (clojure.string/includes? rendered "              - :a ❌ — should be a string (got 1)"))
+        (is (clojure.string/includes? rendered "              - :b ❌ — should be a string (got 2)")))))
+
+  (testing "ambiguous arity tie with consistent placeholder bindings hoists deduplicated Where: section"
+    (with-test-registry
+      {::client [:or (g/instance-schema gcp.dwim_test.Client) [:map [:host :string]]]
+       ::opts   [:map [:pageSize :int]]}
+      (let [arities  {2 [:altn
+                         [:by-proj [:catn [:client ::client] [:projectId :string]]]
+                         [:by-opts [:catn [:client ::client] [:opts ::opts]]]]}
+            analyzed (dwim/analyze-parse-error
+                       {:facade       'gcp.dwim-test/facade
+                        :cmd          ::test
+                        :arity        2
+                        :argv         [nil 42]
+                        :arity-schema (get (compile-arity-schemas arities) 2)})
+            model    (dwim/build-render-model analyzed)
+            rendered (dwim/format-render-model model)]
+        (and
+          (is (false? (:unambiguous? model)))
+          (is (= [{:label "<client>" :schema ":gcp.dwim-test/client"}
+                  {:label "<projectId>" :schema ":string"}
+                  {:label "<opts>" :schema ":gcp.dwim-test/opts"}]
+                 (:where model)))
+          (is (clojure.string/includes? rendered "Where:\n  <client>    is :gcp.dwim-test/client\n  <projectId> is :string\n  <opts>      is :gcp.dwim-test/opts"))
+          (is (= 1 (count (re-seq #"<client>\s+is :gcp\.dwim-test/client" rendered))))
+          (is (not (clojure.string/includes? rendered "    where ")))
+          (is (not (clojure.string/includes? rendered "<opts: opts>")))
+          (is (not (clojure.string/includes? rendered "schema: :gcp.dwim-test/opts")))))))
+
+  (testing "multiple surviving named union branches label each branch with its schema key"
+    (with-test-registry
+      {::OptsA  [:map [:a :string]]
+       ::OptsB  [:map [:b :string]]
+       ::client [:or [:ref ::OptsA] [:ref ::OptsB]]}
+      (let [arities  {1 [:catn [:client ::client]]}
+            rendered (dwim/render-parse-error
+                       {:facade       'gcp.dwim-test/facade
+                        :cmd          ::test
+                        :arity        1
+                        :argv         [{:a 1 :b 2}]
+                        :arity-schema (get (compile-arity-schemas arities) 1)})]
+        (and
+          (is (clojure.string/includes? rendered "❌ <client> — could match any of:"))
+          (is (clojure.string/includes? rendered "        [1] :gcp.dwim-test/OptsA"))
+          (is (clojure.string/includes? rendered "        [2] :gcp.dwim-test/OptsB"))
+          (is (clojure.string/includes? rendered "(gcp.global/get-schema :gcp.dwim-test/OptsA)"))
+          (is (clojure.string/includes? rendered "(gcp.global/get-schema :gcp.dwim-test/OptsB)"))))))
+
+  (testing "ambiguous arity tie with diverging markers renders markers per candidate"
+    (let [arities  {2 [:altn
+                       [:string-first [:catn [:a :string] [:b :int]]]
+                       [:string-second [:catn [:a :int] [:b :string]]]]}
+          analyzed (dwim/analyze-parse-error
+                     {:facade       'gcp.dwim-test/facade
+                      :cmd          ::test
+                      :arity        2
+                      :argv         ["x" "y"]
+                      :arity-schema (get (compile-arity-schemas arities) 2)})
+          model    (dwim/build-render-model analyzed)
+          rendered (dwim/format-render-model model)]
+      (and
+        (is (false? (:unambiguous? model)))
+        (is (not (contains? model :markers)))
+        (is (not (contains? model :where)))
+        (is (clojure.string/includes? rendered "(gcp.dwim-test/facade ✅ ❌)"))
+        (is (clojure.string/includes? rendered "(gcp.dwim-test/facade ❌ ✅)"))
+        (is (clojure.string/includes? rendered "    where <a> is :string\n          <b> is :int"))
+        (is (clojure.string/includes? rendered "    where <a> is :int\n          <b> is :string")))))
 
   (testing "ambiguous union within single arity renders all surviving branches"
     (let [arities  {1 [:catn [:cfg [:or [:map [:a :string]] [:map [:b :string]]]]]}
@@ -1408,8 +1498,8 @@
       (and
         (is (clojure.string/includes? rendered "(gcp.dwim-test/facade ❌)"))
         (is (clojure.string/includes? rendered "could match any of:"))
-        (is (clojure.string/includes? rendered "recognized keys: :a"))
-        (is (clojure.string/includes? rendered "recognized keys: :b")))))
+        (is (clojure.string/includes? rendered "                  - :a ❌ — should be a string (got 1)"))
+        (is (clojure.string/includes? rendered "                  - :b ❌ — should be a string (got 2)")))))
 
   (testing "unrealized LazySeq and recursive :ref schema render without forcing or looping"
     (with-test-registry {::node [:map [:val :int] [:next {:optional true} [:ref ::node]]]}
@@ -1431,7 +1521,8 @@
           (is (not (realized? lazy-val)))
           (is (clojure.string/includes? lazy-msg "#<LazySeq (unrealized)>"))
           (is (instance? clojure.lang.ExceptionInfo rec-ex))
-          (is (clojure.string/includes? (ex-message rec-ex) "recognized keys: :next, :val"))
+          (is (clojure.string/includes? (ex-message rec-ex) "              - :next\n              - :val ✅"))
+          (is (clojure.string/includes? (ex-message rec-ex) "          - recognized keys at :next:\n              - :val ❌ — should be an integer (got \"bad\")"))
           (is (clojure.string/includes? (ex-message rec-ex) "should be an integer"))
           (is (= 1 (:arity (ex-data rec-ex)))))))))
 (defn randomize-altn-candidate-order

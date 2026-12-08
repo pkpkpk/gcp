@@ -1,7 +1,7 @@
 (ns gcp.global
   (:refer-clojure :exclude [merge type])
   (:require
-    clojure.string
+    [clojure.string :as string]
     [malli.core :as m]
     [malli.edn]
     [malli.error :as me]
@@ -10,10 +10,11 @@
     [sci.core :as sci])
   (:import
     (clojure.lang ExceptionInfo)
+    (java.net URLEncoder)
     (java.time LocalTime LocalDate LocalDateTime OffsetDateTime Duration)
     (org.threeten.extra PeriodDuration)))
 
-(def *classes (atom {}))
+(defonce *classes (atom {}))
 
 (defn- parse-class-symbol [class-symbol]
   (if (simple-symbol? class-symbol)
@@ -50,7 +51,8 @@
         [:fn ~props (quote (~'fn [~'v] (~'instance? ~class-symbol ~'v)))]))))
 
 (def built-in-schemas
-  {:bigint         (instance-schema java.math.BigInteger)
+  {:non-empty-string [:string {:min 1 :doc "Non-empty string."}]
+   :bigint           (instance-schema java.math.BigInteger)
    :bigdec         'decimal?
    :regexp         (instance-schema java.util.regex.Pattern)
    :inst           'inst?
@@ -70,7 +72,22 @@
    :Duration       (instance-schema java.time.Duration)
    :PeriodDuration (instance-schema org.threeten.extra.PeriodDuration)})
 
-(defonce ^:dynamic *strict-mode* true)
+(defn resolve-strict-mode-env
+  "Resolves the default strict mode from -Dgcp.strict.mode or GCP_STRICT_MODE.
+   Defaults to :off (no-op for users) until build-info/versioning is wired into
+   schema-mismatch issue reports; set GCP_STRICT_MODE=warn or GCP_STRICT_MODE=throw to enable."
+  []
+  (let [raw (some-> (or (System/getProperty "gcp.strict.mode")
+                        (System/getenv "GCP_STRICT_MODE"))
+                    string/trim
+                    string/lower-case)]
+    (case raw
+      ("throw" "strict" "true") :throw
+      "warn" :warn
+      ("off" "false" "none" nil "") :off
+      :off)))
+
+(defonce ^:dynamic *strict-mode* (resolve-strict-mode-env))
 (defonce ^:dynamic *dbg* false)
 (defonce ^:dynamic *registry* (mr/composite-registry
                                 built-in-schemas
@@ -317,8 +334,170 @@
   ;([?schema value transformer respond raise options] ((coercer ?schema transformer respond raise options) value))
   )
 
-(defmacro strict! [schema-or-spec value]
-  `(if-not *strict-mode* ~value (coerce ~schema-or-spec ~value)))
+(defn effective-strict-mode
+  "Normalizes *strict-mode* (keyword, legacy boolean, or per-direction map) for a conversion direction."
+  [mode direction]
+  (let [resolved (cond
+                   (map? mode) (or (when direction (get mode direction))
+                                   (get mode :default)
+                                   :warn)
+                   :else mode)]
+    (cond
+      (true? resolved) :throw
+      (or (false? resolved) (nil? resolved)) :off
+      (contains? #{:warn :throw :off} resolved) resolved
+      :else :warn)))
+
+(defonce ^:private *validator-cache
+  (atom {:registry nil :validators {}}))
+
+(defn- cached-validator
+  [schema]
+  (let [reg   *registry*
+        cache @*validator-cache]
+    (if (and (identical? (:registry cache) reg)
+             (contains? (:validators cache) schema))
+      (get-in cache [:validators schema])
+      (let [v (m/validator schema (mopts))]
+        (swap! *validator-cache
+               (fn [c]
+                 (let [base (if (identical? (:registry c) reg)
+                              (:validators c)
+                              {})]
+                   {:registry   reg
+                    :validators (if (< (count base) 4096)
+                                  (assoc base schema v)
+                                  {schema v})})))
+        v))))
+
+(def schema-mismatch-issue-url-base
+  "https://github.com/pkpkpk/gcp/issues/new?template=schema-mismatch.yml")
+
+(defonce ^:private *strict-warnings-seen (atom #{}))
+
+(defn reset-strict-warnings!
+  "Clears the deduplicated schema-mismatch warning cache."
+  []
+  (reset! *strict-warnings-seen #{}))
+
+(defn- bounded-url-param
+  [s max-len]
+  (if (<= (count s) max-len)
+    s
+    (str (subs s 0 (max 0 (- max-len 3))) "...")))
+
+(defn build-schema-mismatch-issue-url
+  "Builds a GitHub schema-mismatch issue URL containing only schema metadata and anonymized strings."
+  [{:keys [schema direction error-summary anonymized-edn equivalence-verified?]}]
+  (let [encode #(URLEncoder/encode (str %) "UTF-8")
+        dir-s  (if direction (name direction) "unknown")
+        params {"title"                (str "[Schema Mismatch] " schema " (" dir-s ")")
+                "schema_key"           (pr-str schema)
+                "direction"            dir-s
+                "library_version"      "unknown"
+                "java_version"         (System/getProperty "java.version")
+                "clojure_version"      (clojure-version)
+                "equivalence_verified" (str (boolean equivalence-verified?))
+                "error_summary"        (bounded-url-param (str error-summary) 500)
+                "anonymized_value"     (bounded-url-param (str anonymized-edn) 1200)}]
+    (str schema-mismatch-issue-url-base
+         "&"
+         (string/join
+           "&"
+           (map (fn [[k v]] (str (encode k) "=" (encode v))) params)))))
+
+(defn default-strict-warning-handler
+  "Default non-fatal strict-mode warning reporter; prints an anonymized report and issue URL to *err*."
+  [{:keys [schema direction error-summary anonymized-edn equivalence-verified? issue-url]}]
+  (binding [*out* *err*]
+    (println
+      (str "WARN gcp.global: schema validation mismatch on " (pr-str schema)
+           " (" (if direction (name direction) "unknown") ")\n"
+           "  anonymized summary: " error-summary "\n"
+           "  anonymized value:   " anonymized-edn
+           (when equivalence-verified? " [equivalence verified]")
+           "\n"
+           "  report schema drift: " issue-url))))
+
+(def ^:dynamic *strict-warning-handler* default-strict-warning-handler)
+
+(defn- valid-fast?
+  [schema-or-spec value]
+  (if (keyword? schema-or-spec)
+    (if (some? (get-schema schema-or-spec))
+      ((cached-validator schema-or-spec) value)
+      (throw (ex-info (str "missing schema for " schema-or-spec " in registry")
+                      {:schema schema-or-spec :value value})))
+    ((cached-validator schema-or-spec) value)))
+
+(defn strict-check!
+  "Runtime enforcement for gcp.global/strict!:
+   - :off / false -> returns true without validating
+   - :throw / true -> validates and throws ExceptionInfo on failure, returns true on pass
+   - :warn -> validates with cached validator, emits a deduplicated anonymized warning + issue URL on failure, returns true.
+   Note: returns true on pass/:warn/:off so :post assertions succeed even when a function legitimately returns nil/false."
+  [schema-or-spec value direction]
+  (let [mode (effective-strict-mode *strict-mode* direction)]
+    (cond
+      (= :off mode)
+      true
+
+      ;; Generated to-edn functions return nil when input arg is nil via `(when arg ...)`.
+      (and (= :to-edn direction) (nil? value))
+      true
+
+      :else
+      (if (valid-fast? schema-or-spec value)
+        true
+        (case mode
+          :throw
+          (throw (human-ex-info schema-or-spec (explain schema-or-spec value) value))
+
+          :warn
+          (do
+            (try
+              (when-let [explanation (explain schema-or-spec value)]
+                (let [fingerprint [schema-or-spec
+                                   direction
+                                   (mapv (juxt :in :type) (:errors explanation))]
+                      [old _]     (swap-vals! *strict-warnings-seen
+                                              (fn [s]
+                                                (if (or (contains? s fingerprint)
+                                                        (>= (count s) 500))
+                                                  s
+                                                  (conj s fingerprint))))]
+                  (when (and (not (contains? old fingerprint))
+                             (< (count old) 500))
+                    (let [anonymize-fn   (requiring-resolve 'gcp.global.anonymize/anonymize-for-report)
+                          anon-report    (anonymize-fn schema-or-spec value explanation {:mopts (mopts)})
+                          anon-exp       (:anon-explanation anon-report)
+                          error-summary  (if anon-exp
+                                           (pr-str (humanize anon-exp))
+                                           "schema mismatch (unable to re-explain anonymized value)")
+                          report         (cond-> {:schema                schema-or-spec
+                                                  :error-summary         error-summary
+                                                  :anonymized-value      (:anonymized-value anon-report)
+                                                  :anonymized-edn        (:anonymized-edn anon-report)
+                                                  :equivalence-verified? (:equivalence-verified? anon-report)}
+                                                 (some? direction) (assoc :direction direction)
+                                                 (seq (:java-instance-paths anon-report))
+                                                 (assoc :java-instance-paths (:java-instance-paths anon-report)))
+                          issue-url      (build-schema-mismatch-issue-url report)]
+                      (*strict-warning-handler* (assoc report :issue-url issue-url))))))
+              (catch Throwable _ nil))
+            true)
+
+          true)))))
+
+(defmacro strict!
+  ([schema-or-spec value]
+   `(if (or (false? *strict-mode*) (= :off *strict-mode*))
+      true
+      (strict-check! ~schema-or-spec ~value nil)))
+  ([schema-or-spec value direction]
+   `(if (or (false? *strict-mode*) (= :off *strict-mode*))
+      true
+      (strict-check! ~schema-or-spec ~value ~direction))))
 
 (defn schema
   ([?schema]
