@@ -1,5 +1,6 @@
 (ns gcp.storage.core
   (:require
+   [gcp.dwim :as dwim]
    [gcp.foreign.com.google.cloud :as cloud]
    [gcp.global :as g]
    [gcp.storage.Acl :as Acl]
@@ -13,8 +14,7 @@
    [gcp.storage.custom.Blob :as Blob]
    [gcp.storage.custom.Bucket :as Bucket]
    [gcp.storage.custom.Notification :as Notification]
-   [gcp.storage.custom.StorageOptions :as SO]
-   [malli.core :as m])
+   [gcp.storage.custom.StorageOptions :as SO])
   (:import
    (com.google.cloud.storage Storage)))
 
@@ -35,628 +35,710 @@
                client))))))
 
 (def registry
-  {::clientable
+  {:gcp.storage/client
    [:or
+    {:gcp/key       :gcp.storage/client
+     :doc           "A Storage client instance, StorageOptions map/instance, or nil for the default client."
+     :error/message "a Storage client, options map, or nil for default"}
     (g/instance-schema com.google.cloud.storage.Storage)
-    :gcp.storage/StorageOptions
-    [:map [:storage [:or :gcp.storage/StorageOptions (g/instance-schema com.google.cloud.storage.Storage)]]]]
+    :gcp.storage/StorageOptions]
 
-   ::BucketList
-   [:map {:closed true :doc "call record for storage.list()"}
-    [:op [:= ::BucketList]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/blob-content
+   [:or
+    {:doc "Blob content as a byte array, java.io.InputStream, or java.nio.file.Path."}
+    'bytes?
+    (g/instance-schema java.io.InputStream)
+    (g/instance-schema java.nio.file.Path)]
+
+   :gcp.storage/blob-stream-source
+   [:or
+    {:doc "Streamable blob source as a java.io.InputStream or java.nio.file.Path."}
+    (g/instance-schema java.io.InputStream)
+    (g/instance-schema java.nio.file.Path)]
+
+   :gcp.storage/blob-create-opts
+   [:or
+    {:doc "Options for creating a blob (BlobTargetOption for byte arrays/empty blobs, or BlobWriteOption for streams/paths)."}
+    :gcp.storage/Storage.BlobTargetOption
+    :gcp.storage/Storage.BlobWriteOption]
+
+   :gcp.storage/blob-destination
+   [:or
+    {:doc "Download destination as a java.nio.file.Path or java.io.OutputStream."}
+    (g/instance-schema java.nio.file.Path)
+    (g/instance-schema java.io.OutputStream)]
+
+   :gcp.storage/BucketList
+   [:map {:closed true :doc "cmd definition for storage.list()"}
+    [:op {:optional true} [:= :gcp.storage/BucketList]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:opts {:optional true} :gcp.storage/Storage.BucketListOption]]
 
-   ::BucketGet
-   [:map {:closed true :doc "call record for storage.get(bucket)"}
-    [:op [:= ::BucketGet]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
+   :gcp.storage/BucketGet
+   [:map {:closed true :doc "cmd definition for storage.get(bucket)"}
+    [:op {:optional true} [:= :gcp.storage/BucketGet]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
     [:opts {:optional true} :gcp.storage/Storage.BucketGetOption]]
 
-   ::BucketCreate
-   [:map {:closed true :doc "call record for storage.create(bucketInfo)"}
-    [:op [:= ::BucketCreate]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BucketCreate
+   [:map {:closed true :doc "cmd definition for storage.create(bucketInfo)"}
+    [:op {:optional true} [:= :gcp.storage/BucketCreate]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:bucketInfo :gcp.storage/BucketInfo]
     [:opts {:optional true} :gcp.storage/Storage.BucketTargetOption]]
 
-   ::BucketUpdate
-   [:map {:closed true :doc "call record for storage.update(bucketInfo)"}
-    [:op [:= ::BucketUpdate]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BucketUpdate
+   [:map {:closed true :doc "cmd definition for storage.update(bucketInfo)"}
+    [:op {:optional true} [:= :gcp.storage/BucketUpdate]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:bucketInfo :gcp.storage/BucketInfo]
     [:opts {:optional true} :gcp.storage/Storage.BucketTargetOption]]
 
-   ::BucketDelete
-   [:map {:closed true :doc "call record for storage.delete(bucket)"}
-    [:op [:= ::BucketDelete]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
+   :gcp.storage/BucketDelete
+   [:map {:closed true :doc "cmd definition for storage.delete(bucket)"}
+    [:op {:optional true} [:= :gcp.storage/BucketDelete]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
 
-   ::BlobList
-   [:map {:closed true :doc "call record for storage.list(bucket)"}
-    [:op [:= ::BlobList]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
+   :gcp.storage/BucketLockRetentionPolicy
+   [:map {:closed true :doc "cmd definition for storage.lockRetentionPolicy(bucketInfo)"}
+    [:op {:optional true} [:= :gcp.storage/BucketLockRetentionPolicy]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucketInfo :gcp.storage/BucketInfo]
+    [:opts {:optional true} :gcp.storage/Storage.BucketTargetOption]]
+
+   :gcp.storage/BlobList
+   [:map {:closed true :doc "cmd definition for storage.list(bucket)"}
+    [:op {:optional true} [:= :gcp.storage/BlobList]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
     [:opts {:optional true} :gcp.storage/Storage.BlobListOption]]
 
-   ::BlobGet
-   [:map {:closed true :doc "call record for storage.get(blobId)"}
-    [:op [:= ::BlobGet]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobGet
+   [:map {:closed true :doc "cmd definition for storage.get(blobId)"}
+    [:op {:optional true} [:= :gcp.storage/BlobGet]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobId :gcp.storage/BlobId]
     [:opts {:optional true} :gcp.storage/Storage.BlobGetOption]]
 
-   ::BlobGetMany
-   [:map {:closed true :doc "call record for storage.get(blobIds)"}
-    [:op [:= ::BlobGetMany]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobGetMany
+   [:map {:closed true :doc "cmd definition for storage.get(blobIds)"}
+    [:op {:optional true} [:= :gcp.storage/BlobGetMany]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobIds [:sequential :gcp.storage/BlobId]]]
 
-   ::BlobCreate
-   [:map {:closed true :doc "call record for storage.create(blobInfo, content)"}
-    [:op [:= ::BlobCreate]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobCreate
+   [:map {:closed true :doc "cmd definition for storage.create(blobInfo, content)"}
+    [:op {:optional true} [:= :gcp.storage/BlobCreate]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobInfo :gcp.storage/BlobInfo]
-    [:content {:optional true} [:or 'bytes? (g/instance-schema java.io.InputStream) (g/instance-schema java.nio.file.Path)]]
+    [:content {:optional true} [:ref :gcp.storage/blob-content]]
     [:offset {:optional true} :int]
     [:length {:optional true} :int]
     [:bufferSize {:optional true} :int]
-    [:opts {:optional true} [:or :gcp.storage/Storage.BlobTargetOption :gcp.storage/Storage.BlobWriteOption]]]
+    [:opts {:optional true} [:ref :gcp.storage/blob-create-opts]]]
 
-   ::BlobWriteSession
-   [:map {:closed true, :doc "call record for storage.blobWriteSession(blobInfo, options)"}
-    [:op [:= ::BlobWriteSession]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobWriteSession
+   [:map {:closed true :doc "cmd definition for storage.blobWriteSession(blobInfo, options)"}
+    [:op {:optional true} [:= :gcp.storage/BlobWriteSession]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobInfo :gcp.storage/BlobInfo]
     [:opts {:optional true} :gcp.storage/Storage.BlobWriteOption]]
 
-   ::BlobUpdate
-   [:map {:closed true :doc "call record for storage.update(blobInfo)"}
-    [:op [:= ::BlobUpdate]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobUpdate
+   [:map {:closed true :doc "cmd definition for storage.update(blobInfo)"}
+    [:op {:optional true} [:= :gcp.storage/BlobUpdate]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobInfo :gcp.storage/BlobInfo]
     [:opts {:optional true} :gcp.storage/Storage.BlobTargetOption]]
 
-   ::BlobUpdateMany
-   [:map {:closed true :doc "call record for storage.update(blobInfos)"}
-    [:op [:= ::BlobUpdateMany]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobUpdateMany
+   [:map {:closed true :doc "cmd definition for storage.update(blobInfos)"}
+    [:op {:optional true} [:= :gcp.storage/BlobUpdateMany]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobInfos [:sequential :gcp.storage/BlobInfo]]]
 
-   ::BlobDelete
-   [:map {:closed true :doc "call record for storage.delete(blobId)"}
-    [:op [:= ::BlobDelete]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobDelete
+   [:map {:closed true :doc "cmd definition for storage.delete(blobId)"}
+    [:op {:optional true} [:= :gcp.storage/BlobDelete]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobId :gcp.storage/BlobId]
     [:opts {:optional true} :gcp.storage/Storage.BlobSourceOption]]
 
-   ::BlobDeleteMany
-   [:map {:closed true :doc "call record for storage.delete(blobIds)"}
-    [:op [:= ::BlobDeleteMany]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobDeleteMany
+   [:map {:closed true :doc "cmd definition for storage.delete(blobIds)"}
+    [:op {:optional true} [:= :gcp.storage/BlobDeleteMany]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobIds [:sequential :gcp.storage/BlobId]]]
 
-   ::BlobRead
-   [:map {:closed true :doc "call record for storage.readAllBytes(blobId)"}
-    [:op [:= ::BlobRead]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobRead
+   [:map {:closed true :doc "cmd definition for storage.readAllBytes(blobId)"}
+    [:op {:optional true} [:= :gcp.storage/BlobRead]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobId :gcp.storage/BlobId]
     [:opts {:optional true} :gcp.storage/Storage.BlobSourceOption]]
 
-   ::BlobMove
-   [:map {:closed true :doc "call record for storage.moveBlob(request)"}
-    [:op [:= ::BlobMove]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobMove
+   [:map {:closed true :doc "cmd definition for storage.moveBlob(request)"}
+    [:op {:optional true} [:= :gcp.storage/BlobMove]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:request :gcp.storage/Storage.MoveBlobRequest]]
 
-   ::BlobDownload
-   [:map {:closed true :doc "call record for storage.downloadTo(blobId, destination)"}
-    [:op [:= ::BlobDownload]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobDownload
+   [:map {:closed true :doc "cmd definition for storage.downloadTo(blobId, destination)"}
+    [:op {:optional true} [:= :gcp.storage/BlobDownload]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobId :gcp.storage/BlobId]
-    [:destination [:or (g/instance-schema java.nio.file.Path) (g/instance-schema java.io.OutputStream)]]
+    [:destination [:ref :gcp.storage/blob-destination]]
     [:opts {:optional true} :gcp.storage/Storage.BlobSourceOption]]
 
-   ::BlobRestore
-   [:map {:closed true :doc "call record for storage.restore(blobId)"}
-    [:op [:= ::BlobRestore]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobRestore
+   [:map {:closed true :doc "cmd definition for storage.restore(blobId)"}
+    [:op {:optional true} [:= :gcp.storage/BlobRestore]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobId :gcp.storage/BlobId]
     [:opts {:optional true} :gcp.storage/Storage.BlobRestoreOption]]
 
-   ::BlobSignUrl
-   [:map {:closed true :doc "call record for storage.signUrl(blobInfo, duration, unit)"}
-    [:op [:= ::BlobSignUrl]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/BlobSignUrl
+   [:map {:closed true :doc "cmd definition for storage.signUrl(blobInfo, duration, unit)"}
+    [:op {:optional true} [:= :gcp.storage/BlobSignUrl]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:blobInfo :gcp.storage/BlobInfo]
     [:duration :int]
     [:unit (g/instance-schema java.util.concurrent.TimeUnit)]
     [:opts {:optional true} :gcp.storage/Storage.SignUrlOption]]
 
-   ::AclList
-   [:map {:closed true :doc "call record for storage.listAcls(bucket|blobId)"}
-    [:op [:= ::AclList]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket {:optional true} string?]
-    [:blobId {:optional true} :gcp.storage/BlobId]
-    [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+   :gcp.storage/AclList
+   [:or {:doc "cmd definition for storage.listAcls(bucket|blobId)"}
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/AclList]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:bucket :non-empty-string]
+     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/AclList]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:blobId :gcp.storage/BlobId]
+     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]]
 
-   ::AclCreate
-   [:map {:closed true :doc "call record for storage.createAcl(bucket|blobId, acl)"}
-    [:op [:= ::AclCreate]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket {:optional true} string?]
-    [:blobId {:optional true} :gcp.storage/BlobId]
-    [:acl :gcp.storage/Acl]
-    [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+   :gcp.storage/AclCreate
+   [:or {:doc "cmd definition for storage.createAcl(bucket|blobId, acl)"}
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/AclCreate]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:bucket :non-empty-string]
+     [:acl :gcp.storage/Acl]
+     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/AclCreate]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:blobId :gcp.storage/BlobId]
+     [:acl :gcp.storage/Acl]
+     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]]
 
-   ::AclGet
-   [:map {:closed true :doc "call record for storage.getAcl(bucket|blobId, entity)"}
-    [:op [:= ::AclGet]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket {:optional true} string?]
-    [:blobId {:optional true} :gcp.storage/BlobId]
-    [:entity :gcp.storage/Acl.Entity]
-    [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+   :gcp.storage/AclGet
+   [:or {:doc "cmd definition for storage.getAcl(bucket|blobId, entity)"}
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/AclGet]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:bucket :non-empty-string]
+     [:entity :gcp.storage/Acl.Entity]
+     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/AclGet]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:blobId :gcp.storage/BlobId]
+     [:entity :gcp.storage/Acl.Entity]
+     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]]
 
-   ::AclDelete
-   [:map {:closed true :doc "call record for storage.deleteAcl(bucket|blobId, entity)"}
-    [:op [:= ::AclDelete]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket {:optional true} string?]
-    [:blobId {:optional true} :gcp.storage/BlobId]
-    [:entity :gcp.storage/Acl.Entity]
-    [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+   :gcp.storage/AclDelete
+   [:or {:doc "cmd definition for storage.deleteAcl(bucket|blobId, entity)"}
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/AclDelete]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:bucket :non-empty-string]
+     [:entity :gcp.storage/Acl.Entity]
+     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/AclDelete]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:blobId :gcp.storage/BlobId]
+     [:entity :gcp.storage/Acl.Entity]
+     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]]
 
-   ::AclUpdate
-   [:map {:closed true :doc "call record for storage.updateAcl(bucket|blobId, acl)"}
-    [:op [:= ::AclUpdate]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket {:optional true} string?]
-    [:blobId {:optional true} :gcp.storage/BlobId]
-    [:acl :gcp.storage/Acl]
-    [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+   :gcp.storage/AclUpdate
+   [:or {:doc "cmd definition for storage.updateAcl(bucket|blobId, acl)"}
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/AclUpdate]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:bucket :non-empty-string]
+     [:acl :gcp.storage/Acl]
+     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/AclUpdate]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:blobId :gcp.storage/BlobId]
+     [:acl :gcp.storage/Acl]
+     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]]
 
-   ::DefaultAclList
-   [:map {:closed true :doc "call record for storage.listDefaultAcls(bucket)"}
-    [:op [:= ::DefaultAclList]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]]
+   :gcp.storage/DefaultAclList
+   [:map {:closed true :doc "cmd definition for storage.listDefaultAcls(bucket)"}
+    [:op {:optional true} [:= :gcp.storage/DefaultAclList]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]]
 
-   ::DefaultAclGet
-   [:map {:closed true :doc "call record for storage.getDefaultAcl(bucket, entity)"}
-    [:op [:= ::DefaultAclGet]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
+   :gcp.storage/DefaultAclGet
+   [:map {:closed true :doc "cmd definition for storage.getDefaultAcl(bucket, entity)"}
+    [:op {:optional true} [:= :gcp.storage/DefaultAclGet]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
     [:entity :gcp.storage/Acl.Entity]]
 
-   ::DefaultAclCreate
-   [:map {:closed true :doc "call record for storage.createDefaultAcl(bucket, acl)"}
-    [:op [:= ::DefaultAclCreate]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
+   :gcp.storage/DefaultAclCreate
+   [:map {:closed true :doc "cmd definition for storage.createDefaultAcl(bucket, acl)"}
+    [:op {:optional true} [:= :gcp.storage/DefaultAclCreate]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
     [:acl :gcp.storage/Acl]]
 
-   ::DefaultAclUpdate
-   [:map {:closed true :doc "call record for storage.updateDefaultAcl(bucket, acl)"}
-    [:op [:= ::DefaultAclUpdate]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
+   :gcp.storage/DefaultAclUpdate
+   [:map {:closed true :doc "cmd definition for storage.updateDefaultAcl(bucket, acl)"}
+    [:op {:optional true} [:= :gcp.storage/DefaultAclUpdate]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
     [:acl :gcp.storage/Acl]]
 
-   ::DefaultAclDelete
-   [:map {:closed true :doc "call record for storage.deleteDefaultAcl(bucket, entity)"}
-    [:op [:= ::DefaultAclDelete]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
+   :gcp.storage/DefaultAclDelete
+   [:map {:closed true :doc "cmd definition for storage.deleteDefaultAcl(bucket, entity)"}
+    [:op {:optional true} [:= :gcp.storage/DefaultAclDelete]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
     [:entity :gcp.storage/Acl.Entity]]
 
-   ::BucketLockRetentionPolicy
-   [:map {:closed true :doc "call record for storage.lockRetentionPolicy(bucketInfo)"}
-    [:op [:= ::BucketLockRetentionPolicy]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucketInfo :gcp.storage/BucketInfo]
-    [:opts {:optional true} :gcp.storage/Storage.BucketTargetOption]]
-
-   ::HmacKeysList
-   [:map {:closed true :doc "call record for storage.listHmacKeys()"}
-    [:op [:= ::HmacKeysList]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/HmacKeysList
+   [:map {:closed true :doc "cmd definition for storage.listHmacKeys()"}
+    [:op {:optional true} [:= :gcp.storage/HmacKeysList]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:opts {:optional true} :gcp.storage/Storage.ListHmacKeysOption]]
 
-   ::HmacKeyGet
-   [:map {:closed true :doc "call record for storage.getHmacKey(accessId)"}
-    [:op [:= ::HmacKeyGet]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:accessId string?]
+   :gcp.storage/HmacKeyGet
+   [:map {:closed true :doc "cmd definition for storage.getHmacKey(accessId)"}
+    [:op {:optional true} [:= :gcp.storage/HmacKeyGet]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:accessId :non-empty-string]
     [:opts {:optional true} :gcp.storage/Storage.GetHmacKeyOption]]
 
-   ::HmacKeyCreate
-   [:map {:closed true :doc "call record for storage.createHmacKey(serviceAccount)"}
-    [:op [:= ::HmacKeyCreate]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/HmacKeyCreate
+   [:map {:closed true :doc "cmd definition for storage.createHmacKey(serviceAccount)"}
+    [:op {:optional true} [:= :gcp.storage/HmacKeyCreate]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:serviceAccount :gcp.storage/ServiceAccount]
     [:opts {:optional true} :gcp.storage/Storage.CreateHmacKeyOption]]
 
-   ::HmacKeyUpdate
-   [:map {:closed true :doc "call record for storage.updateHmacKeyState(hmacKeyMetadata, state)"}
-    [:op [:= ::HmacKeyUpdate]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/HmacKeyUpdate
+   [:map {:closed true :doc "cmd definition for storage.updateHmacKeyState(hmacKeyMetadata, state)"}
+    [:op {:optional true} [:= :gcp.storage/HmacKeyUpdate]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
     [:state :gcp.storage/HmacKey.HmacKeyState]
     [:opts {:optional true} :gcp.storage/Storage.UpdateHmacKeyOption]]
 
-   ::HmacKeyDelete
-   [:map {:closed true :doc "call record for storage.deleteHmacKey(hmacKeyMetadata)"}
-    [:op [:= ::HmacKeyDelete]]
-    [:storage {:optional true} [:ref ::clientable]]
+   :gcp.storage/HmacKeyDelete
+   [:map {:closed true :doc "cmd definition for storage.deleteHmacKey(hmacKeyMetadata)"}
+    [:op {:optional true} [:= :gcp.storage/HmacKeyDelete]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
     [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
     [:opts {:optional true} :gcp.storage/Storage.DeleteHmacKeyOption]]
 
-   ::NotificationsList
-   [:map {:closed true :doc "call record for storage.listNotifications(bucket)"}
-    [:op [:= ::NotificationsList]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]]
+   :gcp.storage/NotificationsList
+   [:map {:closed true :doc "cmd definition for storage.listNotifications(bucket)"}
+    [:op {:optional true} [:= :gcp.storage/NotificationsList]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]]
 
-   ::NotificationGet
-   [:map {:closed true :doc "call record for storage.getNotification(bucket, notificationId)"}
-    [:op [:= ::NotificationGet]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
-    [:notificationId string?]]
+   :gcp.storage/NotificationGet
+   [:map {:closed true :doc "cmd definition for storage.getNotification(bucket, notificationId)"}
+    [:op {:optional true} [:= :gcp.storage/NotificationGet]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
+    [:notificationId :non-empty-string]]
 
-   ::NotificationCreate
-   [:map {:closed true :doc "call record for storage.createNotification(bucket, notificationInfo)"}
-    [:op [:= ::NotificationCreate]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
+   :gcp.storage/NotificationCreate
+   [:map {:closed true :doc "cmd definition for storage.createNotification(bucket, notificationInfo)"}
+    [:op {:optional true} [:= :gcp.storage/NotificationCreate]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
     [:notificationInfo :gcp.storage/NotificationInfo]]
 
-   ::NotificationDelete
-   [:map {:closed true :doc "call record for storage.deleteNotification(bucket, notificationId)"}
-    [:op [:= ::NotificationDelete]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
-    [:notificationId string?]]
+   :gcp.storage/NotificationDelete
+   [:map {:closed true :doc "cmd definition for storage.deleteNotification(bucket, notificationId)"}
+    [:op {:optional true} [:= :gcp.storage/NotificationDelete]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
+    [:notificationId :non-empty-string]]
 
-   ::IamPolicyGet
-   [:map {:closed true :doc "call record for storage.getIamPolicy(bucket)"}
-    [:op [:= ::IamPolicyGet]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
+   :gcp.storage/IamPolicyGet
+   [:map {:closed true :doc "cmd definition for storage.getIamPolicy(bucket)"}
+    [:op {:optional true} [:= :gcp.storage/IamPolicyGet]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
 
-   ::IamPolicySet
-   [:map {:closed true :doc "call record for storage.setIamPolicy(bucket, policy)"}
-    [:op [:= ::IamPolicySet]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
-    [:policy :gcp.foreign.com.google.cloud/Policy]
+   :gcp.storage/IamPolicySet
+   [:map {:closed true :doc "cmd definition for storage.setIamPolicy(bucket, policy)"}
+    [:op {:optional true} [:= :gcp.storage/IamPolicySet]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
+    [:policy ::cloud/Policy]
     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
 
-   ::IamPermissionsTest
-   [:map {:closed true :doc "call record for storage.testIamPermissions(bucket, permissions)"}
-    [:op [:= ::IamPermissionsTest]]
-    [:storage {:optional true} [:ref ::clientable]]
-    [:bucket string?]
-    [:permissions [:sequential string?]]
+   :gcp.storage/IamPermissionsTest
+   [:map {:closed true :doc "cmd definition for storage.testIamPermissions(bucket, permissions)"}
+    [:op {:optional true} [:= :gcp.storage/IamPermissionsTest]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:bucket :non-empty-string]
+    [:permissions [:sequential :string]]
     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]})
 
-(g/include-schema-registry! (with-meta registry {::g/name "gcp.storage.core"}))
-
-#!----------------------------------------------------------------------------------------------------------------------
-
-(defn- extract-parse-values [parsed]
-  (cond
-    (instance? malli.core.Tag parsed)
-    (extract-parse-values (:value parsed))
-
-    (instance? malli.core.Tags parsed)
-    (:values parsed)
-
-    (map? parsed)
-    parsed
-
-    :else parsed))
+(g/include-registry! "gcp.storage.core" registry)
 
 (defmulti execute! :op)
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BucketList
+#! BucketList
 
-(def ^:private list-buckets-args-schema
-  [:altn
-   [:arity-0 [:catn]]
-   [:arity-1 [:altn
-              [:opts    [:catn [:opts :gcp.storage/Storage.BucketListOption]]]
-              [:client  [:catn [:clientable ::clientable]]]]]
-   [:arity-2 [:catn [:clientable ::clientable] [:opts :gcp.storage/Storage.BucketListOption]]]])
+(def ^:private BucketList-arities
+  {0 [:catn]
+   1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BucketList]]]
+      [:opts [:catn [:opts :gcp.storage/Storage.BucketListOption]]]
+      [:client [:catn [:client :gcp.storage/client]]]]
+   2 [:catn
+      [:client :gcp.storage/client]
+      [:opts :gcp.storage/Storage.BucketListOption]]})
 
-(defn ->BucketList [args]
-  (let [schema (g/schema list-buckets-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to list-buckets" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable opts]} (extract-parse-values parsed)]
-        {:op        ::BucketList
-         :storage   clientable
-         :opts      opts}))))
+(dwim/defdwim ->BucketList
+              {:facade    gcp.storage/list-buckets
+               :cmd       :gcp.storage/BucketList
+               :arities   BucketList-arities
+               :normalize (fn [{:keys [cmd client opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BucketList))
+                                (cond-> {:op :gcp.storage/BucketList}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BucketList [{:keys [storage opts]}]
+(defmethod execute! :gcp.storage/BucketList [{:keys [storage opts]}]
   (let [client (client storage)
         opts (S/BucketListOption-Array-from-edn opts)
         res (.list client opts)]
     (map Bucket/to-edn (seq (.iterateAll res)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BucketGet
+#! BucketGet
 
-(def ^:private get-bucket-args-schema
-  [:altn
-   [:arity-1 [:catn [:bucket string?]]]
-   [:arity-2 [:altn
-              [:bucket-opts [:catn [:bucket string?] [:opts :gcp.storage/Storage.BucketGetOption]]]
-              [:client-bucket [:catn [:clientable ::clientable] [:bucket string?]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:opts :gcp.storage/Storage.BucketGetOption]]]])
+(def ^:private BucketGet-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BucketGet]]]
+      [:bucket [:catn [:bucket :non-empty-string]]]]
+   2 [:altn
+      [:bucket-opts [:catn [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BucketGetOption]]]
+      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :non-empty-string]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:opts :gcp.storage/Storage.BucketGetOption]]})
 
-(defn ->BucketGet [args]
-  (let [schema (g/schema get-bucket-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to get-bucket" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket opts]} (extract-parse-values parsed)]
-        {:op      ::BucketGet
-         :storage clientable
-         :bucket  bucket
-         :opts    opts}))))
+(dwim/defdwim ->BucketGet
+              {:facade    gcp.storage/get-bucket
+               :cmd       :gcp.storage/BucketGet
+               :arities   BucketGet-arities
+               :normalize (fn [{:keys [cmd client bucket opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BucketGet))
+                                (cond-> {:op     :gcp.storage/BucketGet
+                                         :bucket bucket}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BucketGet [{:keys [storage bucket opts]}]
+(defmethod execute! :gcp.storage/BucketGet [{:keys [storage bucket opts]}]
   (let [client (client storage)
         opts (S/BucketGetOption-Array-from-edn opts)]
     (Bucket/to-edn (.get client bucket opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BucketCreate
+#! BucketCreate
 
-(def ^:private create-bucket-args-schema
-  [:altn
-   [:arity-1 [:catn [:bucketInfo :gcp.storage/BucketInfo]]]
-   [:arity-2 [:altn
-              [:info-opts   [:catn [:bucketInfo :gcp.storage/BucketInfo] [:opts :gcp.storage/Storage.BucketTargetOption]]]
-              [:client-info [:catn [:clientable ::clientable] [:bucketInfo :gcp.storage/BucketInfo]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucketInfo :gcp.storage/BucketInfo] [:opts :gcp.storage/Storage.BucketTargetOption]]]])
+(def ^:private BucketCreate-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BucketCreate]]]
+      [:bucketInfo [:catn [:bucketInfo :gcp.storage/BucketInfo]]]]
+   2 [:altn
+      [:info-opts [:catn [:bucketInfo :gcp.storage/BucketInfo] [:opts :gcp.storage/Storage.BucketTargetOption]]]
+      [:client-info [:catn [:client :gcp.storage/client] [:bucketInfo :gcp.storage/BucketInfo]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucketInfo :gcp.storage/BucketInfo]
+      [:opts :gcp.storage/Storage.BucketTargetOption]]})
 
-(defn ->BucketCreate [args]
-  (let [schema (g/schema create-bucket-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to create-bucket" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucketInfo opts]} (extract-parse-values parsed)]
-        {:op         ::BucketCreate
-         :storage    clientable
-         :bucketInfo bucketInfo
-         :opts       opts}))))
+(dwim/defdwim ->BucketCreate
+              {:facade    gcp.storage/create-bucket
+               :cmd       :gcp.storage/BucketCreate
+               :arities   BucketCreate-arities
+               :normalize (fn [{:keys [cmd client bucketInfo opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BucketCreate))
+                                (cond-> {:op         :gcp.storage/BucketCreate
+                                         :bucketInfo bucketInfo}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BucketCreate [{:keys [storage bucketInfo opts]}]
+(defmethod execute! :gcp.storage/BucketCreate [{:keys [storage bucketInfo opts]}]
   (let [client (client storage)
         info (BucketInfo/from-edn bucketInfo)
         opts (S/BucketTargetOption-Array-from-edn opts)]
     (Bucket/to-edn (.create client info opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BucketUpdate
+#! BucketUpdate
 
-(def ^:private update-bucket-args-schema
-  [:altn
-   [:arity-1 [:catn [:bucketInfo :gcp.storage/BucketInfo]]]
-   [:arity-2 [:altn
-              [:info-opts   [:catn [:bucketInfo :gcp.storage/BucketInfo] [:opts :gcp.storage/Storage.BucketTargetOption]]]
-              [:client-info [:catn [:clientable ::clientable] [:bucketInfo :gcp.storage/BucketInfo]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucketInfo :gcp.storage/BucketInfo] [:opts :gcp.storage/Storage.BucketTargetOption]]]])
+(def ^:private BucketUpdate-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BucketUpdate]]]
+      [:bucketInfo [:catn [:bucketInfo :gcp.storage/BucketInfo]]]]
+   2 [:altn
+      [:info-opts [:catn [:bucketInfo :gcp.storage/BucketInfo] [:opts :gcp.storage/Storage.BucketTargetOption]]]
+      [:client-info [:catn [:client :gcp.storage/client] [:bucketInfo :gcp.storage/BucketInfo]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucketInfo :gcp.storage/BucketInfo]
+      [:opts :gcp.storage/Storage.BucketTargetOption]]})
 
-(defn ->BucketUpdate [args]
-  (let [schema (g/schema update-bucket-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to update-bucket" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucketInfo opts]} (extract-parse-values parsed)]
-        {:op         ::BucketUpdate
-         :storage    clientable
-         :bucketInfo bucketInfo
-         :opts       opts}))))
+(dwim/defdwim ->BucketUpdate
+              {:facade    gcp.storage/update-bucket
+               :cmd       :gcp.storage/BucketUpdate
+               :arities   BucketUpdate-arities
+               :normalize (fn [{:keys [cmd client bucketInfo opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BucketUpdate))
+                                (cond-> {:op         :gcp.storage/BucketUpdate
+                                         :bucketInfo bucketInfo}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BucketUpdate [{:keys [storage bucketInfo opts]}]
+(defmethod execute! :gcp.storage/BucketUpdate [{:keys [storage bucketInfo opts]}]
   (let [client (client storage)
         info (BucketInfo/from-edn bucketInfo)
         opts (S/BucketTargetOption-Array-from-edn opts)]
     (Bucket/to-edn (.update client info opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BucketDelete
+#! BucketDelete
 
-(def ^:private delete-bucket-args-schema
-  [:altn
-   [:arity-1 [:catn [:bucket string?]]]
-   [:arity-2 [:altn
-              [:bucket-opts [:catn [:bucket string?] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:client-bucket [:catn [:clientable ::clientable] [:bucket string?]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:opts :gcp.storage/Storage.BucketSourceOption]]]])
+(def ^:private BucketDelete-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BucketDelete]]]
+      [:bucket [:catn [:bucket :non-empty-string]]]]
+   2 [:altn
+      [:bucket-opts [:catn [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :non-empty-string]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
-(defn ->BucketDelete [args]
-  (let [schema (g/schema delete-bucket-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to delete-bucket" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket opts]} (extract-parse-values parsed)]
-        {:op      ::BucketDelete
-         :storage clientable
-         :bucket  bucket
-         :opts    opts}))))
+(dwim/defdwim ->BucketDelete
+              {:facade    gcp.storage/delete-bucket
+               :cmd       :gcp.storage/BucketDelete
+               :arities   BucketDelete-arities
+               :normalize (fn [{:keys [cmd client bucket opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BucketDelete))
+                                (cond-> {:op     :gcp.storage/BucketDelete
+                                         :bucket bucket}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BucketDelete [{:keys [storage bucket opts]}]
+(defmethod execute! :gcp.storage/BucketDelete [{:keys [storage bucket opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)]
     (.delete client bucket opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::LockRetentionPolicy
+#! BucketLockRetentionPolicy
 
-(def ^:private lock-retention-policy-args-schema
-  [:altn
-   [:arity-1 [:catn [:bucketInfo :gcp.storage/BucketInfo]]]
-   [:arity-2 [:altn
-              [:info-opts   [:catn [:bucketInfo :gcp.storage/BucketInfo] [:opts :gcp.storage/Storage.BucketTargetOption]]]
-              [:client-info [:catn [:clientable ::clientable] [:bucketInfo :gcp.storage/BucketInfo]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucketInfo :gcp.storage/BucketInfo] [:opts :gcp.storage/Storage.BucketTargetOption]]]])
+(def ^:private BucketLockRetentionPolicy-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BucketLockRetentionPolicy]]]
+      [:bucketInfo [:catn [:bucketInfo :gcp.storage/BucketInfo]]]]
+   2 [:altn
+      [:info-opts [:catn [:bucketInfo :gcp.storage/BucketInfo] [:opts :gcp.storage/Storage.BucketTargetOption]]]
+      [:client-info [:catn [:client :gcp.storage/client] [:bucketInfo :gcp.storage/BucketInfo]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucketInfo :gcp.storage/BucketInfo]
+      [:opts :gcp.storage/Storage.BucketTargetOption]]})
 
-(defn ->LockRetentionPolicy [args]
-  (let [schema (g/schema lock-retention-policy-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to lock-retention-policy" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucketInfo opts]} (extract-parse-values parsed)]
-        (cond-> {:op         ::BucketLockRetentionPolicy
-                 :bucketInfo bucketInfo}
-          clientable (assoc :storage clientable)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->LockRetentionPolicy
+              {:facade    gcp.storage/lock-retention-policy
+               :cmd       :gcp.storage/BucketLockRetentionPolicy
+               :arities   BucketLockRetentionPolicy-arities
+               :normalize (fn [{:keys [cmd client bucketInfo opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BucketLockRetentionPolicy))
+                                (cond-> {:op         :gcp.storage/BucketLockRetentionPolicy
+                                         :bucketInfo bucketInfo}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BucketLockRetentionPolicy [{:keys [storage bucketInfo opts]}]
+(defmethod execute! :gcp.storage/BucketLockRetentionPolicy [{:keys [storage bucketInfo opts]}]
   (let [client (client storage)
         info (BucketInfo/from-edn bucketInfo)
         opts (S/BucketTargetOption-Array-from-edn opts)]
     (Bucket/to-edn (.lockRetentionPolicy client info opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobList
+#! BlobList
 
-(def ^:private list-blobs-args-schema
-  [:altn
-   [:arity-1 [:catn [:bucket string?]]]
-   [:arity-2 [:altn
-              [:bucket-opts [:catn [:bucket string?] [:opts :gcp.storage/Storage.BlobListOption]]]
-              [:client-bucket [:catn [:clientable ::clientable] [:bucket string?]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:opts :gcp.storage/Storage.BlobListOption]]]])
+(def ^:private BlobList-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobList]]]
+      [:bucket [:catn [:bucket :non-empty-string]]]]
+   2 [:altn
+      [:bucket-opts [:catn [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BlobListOption]]]
+      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :non-empty-string]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobListOption]]})
 
-(defn ->BlobList [args]
-  (let [schema (g/schema list-blobs-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to list-blobs" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket opts]} (extract-parse-values parsed)]
-        {:op      ::BlobList
-         :storage clientable
-         :bucket  bucket
-         :opts    opts}))))
+(dwim/defdwim ->BlobList
+              {:facade    gcp.storage/list-blobs
+               :cmd       :gcp.storage/BlobList
+               :arities   BlobList-arities
+               :normalize (fn [{:keys [cmd client bucket opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobList))
+                                (cond-> {:op     :gcp.storage/BlobList
+                                         :bucket bucket}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BlobList [{:keys [storage bucket opts]}]
+(defmethod execute! :gcp.storage/BlobList [{:keys [storage bucket opts]}]
   (let [client (client storage)
         opts (S/BlobListOption-Array-from-edn opts)
         res (.list client bucket opts)]
     (map Blob/to-edn (seq (.iterateAll res)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobGet
+#! BlobGet
 
-(def ^:private get-blob-args-schema
-  [:altn
-   [:arity-1 [:catn [:blobId :gcp.storage/BlobId]]]
-   [:arity-2 [:altn
-              [:bucket-name [:catn [:bucket string?] [:name string?]]]
-              [:id-opts     [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobGetOption]]]
-              [:client-id   [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId]]]]]
-   [:arity-3 [:altn
-              [:client-bucket-name [:catn [:clientable ::clientable] [:bucket string?] [:name string?]]]
-              [:bucket-name-opts   [:catn [:bucket string?] [:name string?] [:opts :gcp.storage/Storage.BlobGetOption]]]
-              [:client-id-opts     [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobGetOption]]]]]
-   [:arity-4 [:catn [:clientable ::clientable] [:bucket string?] [:name string?] [:opts :gcp.storage/Storage.BlobGetOption]]]])
+(def ^:private BlobGet-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobGet]]]
+      [:blobId [:catn [:blobId :gcp.storage/BlobId]]]]
+   2 [:altn
+      [:bucket-name [:catn [:bucket :non-empty-string] [:name :non-empty-string]]]
+      [:id-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobGetOption]]]
+      [:client-id [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]]
+   3 [:altn
+      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:name :non-empty-string]]]
+      [:bucket-name-opts [:catn [:bucket :non-empty-string] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobGetOption]]]
+      [:client-id-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobGetOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:name :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobGetOption]]})
 
-(defn ->BlobGet [args]
-  (let [schema (g/schema get-blob-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to get-blob" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket name blobId opts]} (extract-parse-values parsed)
-            resolved-id (or blobId {:bucket bucket :name name})]
-        {:op      ::BlobGet
-         :storage clientable
-         :blobId  resolved-id
-         :opts    opts}))))
+(dwim/defdwim ->BlobGet
+              {:facade    gcp.storage/get-blob
+               :cmd       :gcp.storage/BlobGet
+               :arities   BlobGet-arities
+               :normalize (fn [{:keys [cmd client bucket name blobId opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobGet))
+                                (let [resolved-id (or blobId {:bucket bucket :name name})]
+                                  (cond-> {:op     :gcp.storage/BlobGet
+                                           :blobId resolved-id}
+                                    (some? client) (assoc :storage client)
+                                    (some? opts)   (assoc :opts opts)))))})
 
-(defmethod execute! ::BlobGet [{:keys [storage blobId opts]}]
+(defmethod execute! :gcp.storage/BlobGet [{:keys [storage blobId opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobGetOption-Array-from-edn opts)]
     (Blob/to-edn (.get client id opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobGetMany
+#! BlobGetMany
 
-(def ^:private get-blobs-args-schema
-  [:altn
-   [:arity-1 [:catn [:blobIds [:sequential :gcp.storage/BlobId]]]]
-   [:arity-2 [:catn [:clientable ::clientable] [:blobIds [:sequential :gcp.storage/BlobId]]]]])
+(def ^:private BlobGetMany-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobGetMany]]]
+      [:blobIds [:catn [:blobIds [:sequential :gcp.storage/BlobId]]]]]
+   2 [:catn
+      [:client :gcp.storage/client]
+      [:blobIds [:sequential :gcp.storage/BlobId]]]})
 
-(defn ->BlobGetMany [args]
-  (let [schema (g/schema get-blobs-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to get-blobs" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable blobIds]} (extract-parse-values parsed)]
-        {:op      ::BlobGetMany
-         :storage clientable
-         :blobIds blobIds}))))
+(dwim/defdwim ->BlobGetMany
+              {:facade    gcp.storage/get-many-blobs
+               :cmd       :gcp.storage/BlobGetMany
+               :arities   BlobGetMany-arities
+               :normalize (fn [{:keys [cmd client blobIds]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobGetMany))
+                                (cond-> {:op      :gcp.storage/BlobGetMany
+                                         :blobIds blobIds}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::BlobGetMany [{:keys [storage blobIds]}]
+(defmethod execute! :gcp.storage/BlobGetMany [{:keys [storage blobIds]}]
   (let [client (client storage)
         ids (into-array com.google.cloud.storage.BlobId (map BlobId/from-edn blobIds))]
     (map Blob/to-edn (.get client ids))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobCreate
+#! BlobCreate
 
-(def ^:private create-blob-args-schema
-  [:altn
-   [:arity-1 [:catn [:blobInfo :gcp.storage/BlobInfo]]]
-   [:arity-2 [:altn
-              [:info-content [:catn [:blobInfo :gcp.storage/BlobInfo] [:content [:or 'bytes? (g/instance-schema java.io.InputStream) (g/instance-schema java.nio.file.Path)]]]]
-              [:info-opts    [:catn [:blobInfo :gcp.storage/BlobInfo] [:opts [:or :gcp.storage/Storage.BlobTargetOption :gcp.storage/Storage.BlobWriteOption]]]]
-              [:client-info  [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo]]]]]
-   [:arity-3 [:altn
-              [:client-info-content [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:content [:or 'bytes? (g/instance-schema java.io.InputStream) (g/instance-schema java.nio.file.Path)]]]]
-              [:client-info-opts    [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:opts [:or :gcp.storage/Storage.BlobTargetOption :gcp.storage/Storage.BlobWriteOption]]]]
-              [:info-content-opts   [:catn [:blobInfo :gcp.storage/BlobInfo] [:content [:or 'bytes? (g/instance-schema java.io.InputStream) (g/instance-schema java.nio.file.Path)]] [:opts [:or :gcp.storage/Storage.BlobTargetOption :gcp.storage/Storage.BlobWriteOption]]]]
-              [:info-content-off-len [:catn [:blobInfo :gcp.storage/BlobInfo] [:content 'bytes?] [:offset :int] [:length :int]]]]]
-   [:arity-4 [:altn
-              [:client-info-content-opts    [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:content [:or 'bytes? (g/instance-schema java.io.InputStream) (g/instance-schema java.nio.file.Path)]] [:opts [:or :gcp.storage/Storage.BlobTargetOption :gcp.storage/Storage.BlobWriteOption]]]]
-              [:client-info-content-off-len [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:content 'bytes?] [:offset :int] [:length :int]]]
-              [:info-content-off-len-opts   [:catn [:blobInfo :gcp.storage/BlobInfo] [:content 'bytes?] [:offset :int] [:length :int] [:opts :gcp.storage/Storage.BlobTargetOption]]]
-              [:info-from-path-buf-opts     [:catn [:blobInfo :gcp.storage/BlobInfo] [:content (g/instance-schema java.nio.file.Path)] [:bufferSize :int] [:opts :gcp.storage/Storage.BlobWriteOption]]]
-              [:info-from-stream-buf-opts   [:catn [:blobInfo :gcp.storage/BlobInfo] [:content (g/instance-schema java.io.InputStream)] [:bufferSize :int] [:opts :gcp.storage/Storage.BlobWriteOption]]]]]
-   [:arity-5 [:altn
-              [:client-info-content-off-len-opts [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:content 'bytes?] [:offset :int] [:length :int] [:opts :gcp.storage/Storage.BlobTargetOption]]]
-              [:client-info-from-path-buf-opts   [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:content (g/instance-schema java.nio.file.Path)] [:bufferSize :int] [:opts :gcp.storage/Storage.BlobWriteOption]]]
-              [:client-info-from-stream-buf-opts [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:content (g/instance-schema java.io.InputStream)] [:bufferSize :int] [:opts :gcp.storage/Storage.BlobWriteOption]]]]]])
+(def ^:private BlobCreate-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobCreate]]]
+      [:blobInfo [:catn [:blobInfo :gcp.storage/BlobInfo]]]]
+   2 [:altn
+      [:info-content [:catn [:blobInfo :gcp.storage/BlobInfo] [:content :gcp.storage/blob-content]]]
+      [:info-opts [:catn [:blobInfo :gcp.storage/BlobInfo] [:opts :gcp.storage/blob-create-opts]]]
+      [:client-info [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo]]]]
+   3 [:altn
+      [:client-info-content [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo] [:content :gcp.storage/blob-content]]]
+      [:client-info-opts [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo] [:opts :gcp.storage/blob-create-opts]]]
+      [:info-content-opts [:catn [:blobInfo :gcp.storage/BlobInfo] [:content :gcp.storage/blob-content] [:opts :gcp.storage/blob-create-opts]]]
+      [:info-source-buf [:catn [:blobInfo :gcp.storage/BlobInfo] [:content :gcp.storage/blob-stream-source] [:bufferSize :int]]]]
+   4 [:altn
+      [:client-info-content-opts [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo] [:content :gcp.storage/blob-content] [:opts :gcp.storage/blob-create-opts]]]
+      [:info-content-off-len [:catn [:blobInfo :gcp.storage/BlobInfo] [:content 'bytes?] [:offset :int] [:length :int]]]
+      [:client-info-source-buf [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo] [:content :gcp.storage/blob-stream-source] [:bufferSize :int]]]
+      [:info-source-buf-opts [:catn [:blobInfo :gcp.storage/BlobInfo] [:content :gcp.storage/blob-stream-source] [:bufferSize :int] [:opts :gcp.storage/Storage.BlobWriteOption]]]]
+   5 [:altn
+      [:client-info-content-off-len [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo] [:content 'bytes?] [:offset :int] [:length :int]]]
+      [:info-content-off-len-opts [:catn [:blobInfo :gcp.storage/BlobInfo] [:content 'bytes?] [:offset :int] [:length :int] [:opts :gcp.storage/Storage.BlobTargetOption]]]
+      [:client-info-source-buf-opts [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo] [:content :gcp.storage/blob-stream-source] [:bufferSize :int] [:opts :gcp.storage/Storage.BlobWriteOption]]]]
+   6 [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content 'bytes?]
+      [:offset :int]
+      [:length :int]
+      [:opts :gcp.storage/Storage.BlobTargetOption]]})
 
-(defn ->BlobCreate [args]
-  (let [schema (g/schema create-blob-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to create-blob" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable blobInfo content opts offset length bufferSize]} (extract-parse-values parsed)]
-        (cond-> {:op       ::BlobCreate
-                 :blobInfo blobInfo}
-          clientable (assoc :storage clientable)
-          content    (assoc :content content)
-          opts       (assoc :opts opts)
-          offset     (assoc :offset offset)
-          length     (assoc :length length)
-          bufferSize (assoc :bufferSize bufferSize))))))
+(dwim/defdwim ->BlobCreate
+              {:facade    gcp.storage/create-blob
+               :cmd       :gcp.storage/BlobCreate
+               :arities   BlobCreate-arities
+               :normalize (fn [{:keys [cmd client blobInfo content opts offset length bufferSize]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobCreate))
+                                (cond-> {:op       :gcp.storage/BlobCreate
+                                         :blobInfo blobInfo}
+                                  (some? client)     (assoc :storage client)
+                                  (some? content)    (assoc :content content)
+                                  (some? opts)       (assoc :opts opts)
+                                  (some? offset)     (assoc :offset offset)
+                                  (some? length)     (assoc :length length)
+                                  (some? bufferSize) (assoc :bufferSize bufferSize))))})
 
-(defmethod execute! ::BlobCreate [{:keys [storage blobInfo content opts offset length bufferSize]}]
+(defmethod execute! :gcp.storage/BlobCreate [{:keys [storage blobInfo content opts offset length bufferSize]}]
   (let [client (client storage)
         info (BlobInfo/from-edn blobInfo)
         is-path (instance? java.nio.file.Path content)
@@ -678,315 +760,360 @@
       (Blob/to-edn (.create client info (S/BlobTargetOption-Array-from-edn opts))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobWriteSession
+#! BlobWriteSession
 
-(def ^:private blob-write-session-args-schema
-  [:altn
-   [:arity-1 [:catn [:blobInfo :gcp.storage/BlobInfo]]]
-   [:arity-2 [:altn
-              [:info-opts   [:catn [:blobInfo :gcp.storage/BlobInfo] [:opts :gcp.storage/Storage.BlobWriteOption]]]
-              [:client-info [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:opts :gcp.storage/Storage.BlobWriteOption]]]])
+(def ^:private BlobWriteSession-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobWriteSession]]]
+      [:blobInfo [:catn [:blobInfo :gcp.storage/BlobInfo]]]]
+   2 [:altn
+      [:info-opts [:catn [:blobInfo :gcp.storage/BlobInfo] [:opts :gcp.storage/Storage.BlobWriteOption]]]
+      [:client-info [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:opts :gcp.storage/Storage.BlobWriteOption]]})
 
-(defn ->BlobWriteSession [args]
-  (let [schema (g/schema blob-write-session-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to blob-write-session" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable blobInfo opts]} (extract-parse-values parsed)]
-        (cond-> {:op       ::BlobWriteSession
-                 :blobInfo blobInfo}
-          clientable (assoc :storage clientable)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->BlobWriteSession
+              {:facade    gcp.storage/blob-write-session
+               :cmd       :gcp.storage/BlobWriteSession
+               :arities   BlobWriteSession-arities
+               :normalize (fn [{:keys [cmd client blobInfo opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobWriteSession))
+                                (cond-> {:op       :gcp.storage/BlobWriteSession
+                                         :blobInfo blobInfo}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BlobWriteSession [{:keys [storage blobInfo opts]}]
+(defmethod execute! :gcp.storage/BlobWriteSession [{:keys [storage blobInfo opts]}]
   (let [client (client storage)
         info (BlobInfo/from-edn blobInfo)
         opts (S/BlobWriteOption-Array-from-edn opts)]
     (.blobWriteSession client info opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobUpdate
+#! BlobUpdate
 
-(def ^:private update-blob-args-schema
-  [:altn
-   [:arity-1 [:catn [:blobInfo :gcp.storage/BlobInfo]]]
-   [:arity-2 [:altn
-              [:info-opts   [:catn [:blobInfo :gcp.storage/BlobInfo] [:opts :gcp.storage/Storage.BlobTargetOption]]]
-              [:client-info [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:opts :gcp.storage/Storage.BlobTargetOption]]]])
+(def ^:private BlobUpdate-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobUpdate]]]
+      [:blobInfo [:catn [:blobInfo :gcp.storage/BlobInfo]]]]
+   2 [:altn
+      [:info-opts [:catn [:blobInfo :gcp.storage/BlobInfo] [:opts :gcp.storage/Storage.BlobTargetOption]]]
+      [:client-info [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:opts :gcp.storage/Storage.BlobTargetOption]]})
 
-(defn ->BlobUpdate [args]
-  (let [schema (g/schema update-blob-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to update-blob" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable blobInfo opts]} (extract-parse-values parsed)]
-        {:op       ::BlobUpdate
-         :storage  clientable
-         :blobInfo blobInfo
-         :opts     opts}))))
+(dwim/defdwim ->BlobUpdate
+              {:facade    gcp.storage/update-blob
+               :cmd       :gcp.storage/BlobUpdate
+               :arities   BlobUpdate-arities
+               :normalize (fn [{:keys [cmd client blobInfo opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobUpdate))
+                                (cond-> {:op       :gcp.storage/BlobUpdate
+                                         :blobInfo blobInfo}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BlobUpdate [{:keys [storage blobInfo opts]}]
+(defmethod execute! :gcp.storage/BlobUpdate [{:keys [storage blobInfo opts]}]
   (let [client (client storage)
         info (BlobInfo/from-edn blobInfo)
         opts (S/BlobTargetOption-Array-from-edn opts)]
     (Blob/to-edn (.update client info opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobUpdateMany
+#! BlobUpdateMany
 
-(def ^:private update-blobs-args-schema
-  [:altn
-   [:arity-1 [:catn [:blobInfos [:sequential :gcp.storage/BlobInfo]]]]
-   [:arity-2 [:catn [:clientable ::clientable] [:blobInfos [:sequential :gcp.storage/BlobInfo]]]]])
+(def ^:private BlobUpdateMany-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobUpdateMany]]]
+      [:blobInfos [:catn [:blobInfos [:sequential :gcp.storage/BlobInfo]]]]]
+   2 [:catn
+      [:client :gcp.storage/client]
+      [:blobInfos [:sequential :gcp.storage/BlobInfo]]]})
 
-(defn ->BlobUpdateMany [args]
-  (let [schema (g/schema update-blobs-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to update-blobs" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable blobInfos]} (extract-parse-values parsed)]
-        {:op        ::BlobUpdateMany
-         :storage   clientable
-         :blobInfos blobInfos}))))
+(dwim/defdwim ->BlobUpdateMany
+              {:facade    gcp.storage/update-many-blobs
+               :cmd       :gcp.storage/BlobUpdateMany
+               :arities   BlobUpdateMany-arities
+               :normalize (fn [{:keys [cmd client blobInfos]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobUpdateMany))
+                                (cond-> {:op        :gcp.storage/BlobUpdateMany
+                                         :blobInfos blobInfos}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::BlobUpdateMany [{:keys [storage blobInfos]}]
+(defmethod execute! :gcp.storage/BlobUpdateMany [{:keys [storage blobInfos]}]
   (let [client (client storage)
         infos (into-array com.google.cloud.storage.BlobInfo (map BlobInfo/from-edn blobInfos))]
     (map Blob/to-edn (.update client infos))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobDelete
+#! BlobDelete
 
-(def ^:private delete-blob-args-schema
-  [:altn
-   [:arity-1 [:catn [:blobId :gcp.storage/BlobId]]]
-   [:arity-2 [:altn
-              [:bucket-name [:catn [:bucket string?] [:name string?]]]
-              [:id-opts     [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]
-              [:client-id   [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId]]]]]
-   [:arity-3 [:altn
-              [:client-bucket-name [:catn [:clientable ::clientable] [:bucket string?] [:name string?]]]
-              [:bucket-name-opts   [:catn [:bucket string?] [:name string?] [:opts :gcp.storage/Storage.BlobSourceOption]]]
-              [:client-id-opts     [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]]]
-   [:arity-4 [:catn [:clientable ::clientable] [:bucket string?] [:name string?] [:opts :gcp.storage/Storage.BlobSourceOption]]]])
+(def ^:private BlobDelete-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobDelete]]]
+      [:blobId [:catn [:blobId :gcp.storage/BlobId]]]]
+   2 [:altn
+      [:bucket-name [:catn [:bucket :non-empty-string] [:name :non-empty-string]]]
+      [:id-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]
+      [:client-id [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]]
+   3 [:altn
+      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:name :non-empty-string]]]
+      [:bucket-name-opts [:catn [:bucket :non-empty-string] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobSourceOption]]]
+      [:client-id-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:name :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]})
 
-(defn ->BlobDelete [args]
-  (let [schema (g/schema delete-blob-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to delete-blob" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket name blobId opts]} (extract-parse-values parsed)
-            resolved-id (or blobId {:bucket bucket :name name})]
-        {:op      ::BlobDelete
-         :storage clientable
-         :blobId  resolved-id
-         :opts    opts}))))
+(dwim/defdwim ->BlobDelete
+              {:facade    gcp.storage/delete-blob
+               :cmd       :gcp.storage/BlobDelete
+               :arities   BlobDelete-arities
+               :normalize (fn [{:keys [cmd client bucket name blobId opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobDelete))
+                                (let [resolved-id (or blobId {:bucket bucket :name name})]
+                                  (cond-> {:op     :gcp.storage/BlobDelete
+                                           :blobId resolved-id}
+                                    (some? client) (assoc :storage client)
+                                    (some? opts)   (assoc :opts opts)))))})
 
-(defmethod execute! ::BlobDelete [{:keys [storage blobId opts]}]
+(defmethod execute! :gcp.storage/BlobDelete [{:keys [storage blobId opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobSourceOption-Array-from-edn opts)]
     (.delete client id opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobDeleteMany
+#! BlobDeleteMany
 
-(def ^:private delete-blobs-args-schema
-  [:altn
-   [:arity-1 [:catn [:blobIds [:sequential :gcp.storage/BlobId]]]]
-   [:arity-2 [:catn [:clientable ::clientable] [:blobIds [:sequential :gcp.storage/BlobId]]]]])
+(def ^:private BlobDeleteMany-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobDeleteMany]]]
+      [:blobIds [:catn [:blobIds [:sequential :gcp.storage/BlobId]]]]]
+   2 [:catn
+      [:client :gcp.storage/client]
+      [:blobIds [:sequential :gcp.storage/BlobId]]]})
 
-(defn ->BlobDeleteMany [args]
-  (let [schema (g/schema delete-blobs-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to delete-blobs" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable blobIds]} (extract-parse-values parsed)]
-        {:op      ::BlobDeleteMany
-         :storage clientable
-         :blobIds blobIds}))))
+(dwim/defdwim ->BlobDeleteMany
+              {:facade    gcp.storage/delete-many-blobs
+               :cmd       :gcp.storage/BlobDeleteMany
+               :arities   BlobDeleteMany-arities
+               :normalize (fn [{:keys [cmd client blobIds]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobDeleteMany))
+                                (cond-> {:op      :gcp.storage/BlobDeleteMany
+                                         :blobIds blobIds}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::BlobDeleteMany [{:keys [storage blobIds]}]
+(defmethod execute! :gcp.storage/BlobDeleteMany [{:keys [storage blobIds]}]
   (let [client (client storage)
         ids (into-array com.google.cloud.storage.BlobId (map BlobId/from-edn blobIds))]
     (.delete client ids)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobRead
+#! BlobRead
 
-(def ^:private read-blob-args-schema
-  [:altn
-   [:arity-1 [:catn [:blobId :gcp.storage/BlobId]]]
-   [:arity-2 [:altn
-              [:bucket-name [:catn [:bucket string?] [:name string?]]]
-              [:id-opts     [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]
-              [:client-id   [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId]]]]]
-   [:arity-3 [:altn
-              [:client-bucket-name [:catn [:clientable ::clientable] [:bucket string?] [:name string?]]]
-              [:bucket-name-opts   [:catn [:bucket string?] [:name string?] [:opts :gcp.storage/Storage.BlobSourceOption]]]
-              [:client-id-opts     [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]]]
-   [:arity-4 [:catn [:clientable ::clientable] [:bucket string?] [:name string?] [:opts :gcp.storage/Storage.BlobSourceOption]]]])
+(def ^:private BlobRead-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobRead]]]
+      [:blobId [:catn [:blobId :gcp.storage/BlobId]]]]
+   2 [:altn
+      [:bucket-name [:catn [:bucket :non-empty-string] [:name :non-empty-string]]]
+      [:id-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]
+      [:client-id [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]]
+   3 [:altn
+      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:name :non-empty-string]]]
+      [:bucket-name-opts [:catn [:bucket :non-empty-string] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobSourceOption]]]
+      [:client-id-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:name :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]})
 
-(defn ->BlobRead [args]
-  (let [schema (g/schema read-blob-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to read-blob" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket name blobId opts]} (extract-parse-values parsed)
-            resolved-id (or blobId {:bucket bucket :name name})]
-        {:op      ::BlobRead
-         :storage clientable
-         :blobId  resolved-id
-         :opts    opts}))))
+(dwim/defdwim ->BlobRead
+              {:facade    gcp.storage/read-blob
+               :cmd       :gcp.storage/BlobRead
+               :arities   BlobRead-arities
+               :normalize (fn [{:keys [cmd client bucket name blobId opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobRead))
+                                (let [resolved-id (or blobId {:bucket bucket :name name})]
+                                  (cond-> {:op     :gcp.storage/BlobRead
+                                           :blobId resolved-id}
+                                    (some? client) (assoc :storage client)
+                                    (some? opts)   (assoc :opts opts)))))})
 
-(defmethod execute! ::BlobRead [{:keys [storage blobId opts]}]
+(defmethod execute! :gcp.storage/BlobRead [{:keys [storage blobId opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobSourceOption-Array-from-edn opts)]
     (.readAllBytes client id opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobMove
+#! BlobMove
 
-(def ^:private move-blob-args-schema
-  [:altn
-   [:arity-1 [:catn [:request :gcp.storage/Storage.MoveBlobRequest]]]
-   [:arity-2 [:catn [:clientable ::clientable] [:request :gcp.storage/Storage.MoveBlobRequest]]]])
+(def ^:private BlobMove-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobMove]]]
+      [:request [:catn [:request :gcp.storage/Storage.MoveBlobRequest]]]]
+   2 [:catn
+      [:client :gcp.storage/client]
+      [:request :gcp.storage/Storage.MoveBlobRequest]]})
 
-(defn ->BlobMove [args]
-  (let [schema (g/schema move-blob-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to move-blob" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable request]} (extract-parse-values parsed)]
-        {:op      ::BlobMove
-         :storage clientable
-         :request request}))))
+(dwim/defdwim ->BlobMove
+              {:facade    gcp.storage/move-blob
+               :cmd       :gcp.storage/BlobMove
+               :arities   BlobMove-arities
+               :normalize (fn [{:keys [cmd client request]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobMove))
+                                (cond-> {:op      :gcp.storage/BlobMove
+                                         :request request}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::BlobMove [{:keys [storage request]}]
+(defmethod execute! :gcp.storage/BlobMove [{:keys [storage request]}]
   (let [client (client storage)
         req (S/MoveBlobRequest-from-edn request)]
     (Blob/to-edn (.move client req))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobDownload
+#! BlobDownload
 
-(def ^:private download-blob-args-schema
-  [:altn
-   [:arity-2 [:catn [:blobId :gcp.storage/BlobId] [:destination [:or (g/instance-schema java.nio.file.Path) (g/instance-schema java.io.OutputStream)]]]]
-   [:arity-3 [:altn
-              [:client-id-dest [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:destination [:or (g/instance-schema java.nio.file.Path) (g/instance-schema java.io.OutputStream)]]]]
-              [:id-dest-opts   [:catn [:blobId :gcp.storage/BlobId] [:destination [:or (g/instance-schema java.nio.file.Path) (g/instance-schema java.io.OutputStream)]] [:opts :gcp.storage/Storage.BlobSourceOption]]]]]
-   [:arity-4 [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:destination [:or (g/instance-schema java.nio.file.Path) (g/instance-schema java.io.OutputStream)]] [:opts :gcp.storage/Storage.BlobSourceOption]]]])
+(def ^:private BlobDownload-arities
+  {1 [:catn [:cmd :gcp.storage/BlobDownload]]
+   2 [:catn
+      [:blobId :gcp.storage/BlobId]
+      [:destination :gcp.storage/blob-destination]]
+   3 [:altn
+      [:client-id-dest [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:destination :gcp.storage/blob-destination]]]
+      [:id-dest-opts [:catn [:blobId :gcp.storage/BlobId] [:destination :gcp.storage/blob-destination] [:opts :gcp.storage/Storage.BlobSourceOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:destination :gcp.storage/blob-destination]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]})
 
-(defn ->BlobDownload [args]
-  (let [schema (g/schema download-blob-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to download-blob" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable blobId destination opts]} (extract-parse-values parsed)]
-        {:op          ::BlobDownload
-         :storage     clientable
-         :blobId      blobId
-         :destination destination
-         :opts        opts}))))
+(dwim/defdwim ->BlobDownload
+              {:facade    gcp.storage/download-blob
+               :cmd       :gcp.storage/BlobDownload
+               :arities   BlobDownload-arities
+               :normalize (fn [{:keys [cmd client blobId destination opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobDownload))
+                                (cond-> {:op          :gcp.storage/BlobDownload
+                                         :blobId      blobId
+                                         :destination destination}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BlobDownload [{:keys [storage blobId destination opts]}]
+(defmethod execute! :gcp.storage/BlobDownload [{:keys [storage blobId destination opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobSourceOption-Array-from-edn opts)]
     (.downloadTo client id destination opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobRestore
+#! BlobRestore
 
-(def ^:private restore-blob-args-schema
-  [:altn
-   [:arity-1 [:catn [:blobId :gcp.storage/BlobId]]]
-   [:arity-2 [:altn
-              [:id-opts   [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobRestoreOption]]]
-              [:client-id [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobRestoreOption]]]])
+(def ^:private BlobRestore-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobRestore]]]
+      [:blobId [:catn [:blobId :gcp.storage/BlobId]]]]
+   2 [:altn
+      [:id-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobRestoreOption]]]
+      [:client-id [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobRestoreOption]]})
 
-(defn ->BlobRestore [args]
-  (let [schema (g/schema restore-blob-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to restore-blob" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable blobId opts]} (extract-parse-values parsed)]
-        {:op      ::BlobRestore
-         :storage clientable
-         :blobId  blobId
-         :opts    opts}))))
+(dwim/defdwim ->BlobRestore
+              {:facade    gcp.storage/restore-blob
+               :cmd       :gcp.storage/BlobRestore
+               :arities   BlobRestore-arities
+               :normalize (fn [{:keys [cmd client blobId opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobRestore))
+                                (cond-> {:op     :gcp.storage/BlobRestore
+                                         :blobId blobId}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BlobRestore [{:keys [storage blobId opts]}]
+(defmethod execute! :gcp.storage/BlobRestore [{:keys [storage blobId opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobRestoreOption-Array-from-edn opts)]
     (Blob/to-edn (.restore client id opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::BlobSignUrl
+#! BlobSignUrl
 
-(def ^:private sign-url-args-schema
-  [:altn
-   [:arity-3 [:catn [:blobInfo :gcp.storage/BlobInfo] [:duration :int] [:unit (g/instance-schema java.util.concurrent.TimeUnit)]]]
-   [:arity-4 [:altn
-              [:client-info-dur-unit [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:duration :int] [:unit (g/instance-schema java.util.concurrent.TimeUnit)]]]
-              [:info-dur-unit-opts   [:catn [:blobInfo :gcp.storage/BlobInfo] [:duration :int] [:unit (g/instance-schema java.util.concurrent.TimeUnit)] [:opts :gcp.storage/Storage.SignUrlOption]]]]]
-   [:arity-5 [:catn [:clientable ::clientable] [:blobInfo :gcp.storage/BlobInfo] [:duration :int] [:unit (g/instance-schema java.util.concurrent.TimeUnit)] [:opts :gcp.storage/Storage.SignUrlOption]]]])
+(def ^:private BlobSignUrl-arities
+  {1 [:catn [:cmd :gcp.storage/BlobSignUrl]]
+   3 [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit (g/instance-schema java.util.concurrent.TimeUnit)]]
+   4 [:altn
+      [:client-info-dur-unit [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo] [:duration :int] [:unit (g/instance-schema java.util.concurrent.TimeUnit)]]]
+      [:info-dur-unit-opts [:catn [:blobInfo :gcp.storage/BlobInfo] [:duration :int] [:unit (g/instance-schema java.util.concurrent.TimeUnit)] [:opts :gcp.storage/Storage.SignUrlOption]]]]
+   5 [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit (g/instance-schema java.util.concurrent.TimeUnit)]
+      [:opts :gcp.storage/Storage.SignUrlOption]]})
 
-(defn ->BlobSignUrl [args]
-  (let [schema (g/schema sign-url-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to sign-url" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable blobInfo duration unit opts]} (extract-parse-values parsed)]
-        {:op       ::BlobSignUrl
-         :storage  clientable
-         :blobInfo blobInfo
-         :duration duration
-         :unit     unit
-         :opts     opts}))))
+(dwim/defdwim ->BlobSignUrl
+              {:facade    gcp.storage/sign-blob-url
+               :cmd       :gcp.storage/BlobSignUrl
+               :arities   BlobSignUrl-arities
+               :normalize (fn [{:keys [cmd client blobInfo duration unit opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobSignUrl))
+                                (cond-> {:op       :gcp.storage/BlobSignUrl
+                                         :blobInfo blobInfo
+                                         :duration duration
+                                         :unit     unit}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::BlobSignUrl [{:keys [storage blobInfo duration unit opts]}]
+(defmethod execute! :gcp.storage/BlobSignUrl [{:keys [storage blobInfo duration unit opts]}]
   (let [client (client storage)
         info (BlobInfo/from-edn blobInfo)
         opts (S/SignUrlOption-Array-from-edn opts)]
     (.signUrl client info duration unit opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::AclList
+#! AclList
 
-(def ^:private list-acls-args-schema
-  [:altn
-   [:arity-1 [:altn
-              [:bucket [:catn [:bucket string?]]]
-              [:blobId [:catn [:blobId :gcp.storage/BlobId]]]]]
-   [:arity-2 [:altn
-              [:client-bucket [:catn [:clientable ::clientable] [:bucket string?]]]
-              [:client-blobId [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId]]]
-              [:bucket-opts   [:catn [:bucket string?] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:blobId-opts   [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BucketSourceOption]]]]]
-   [:arity-3 [:altn
-              [:client-bucket-opts [:catn [:clientable ::clientable] [:bucket string?] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:client-blobId-opts [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BucketSourceOption]]]]]])
+(def ^:private AclList-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/AclList]]]
+      [:blobId [:catn [:blobId :gcp.storage/BlobId]]]
+      [:bucket [:catn [:bucket :non-empty-string]]]]
+   2 [:altn
+      [:client-blobId [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]
+      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :non-empty-string]]]
+      [:blobId-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:bucket-opts [:catn [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
+   3 [:altn
+      [:client-blobId-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket-opts [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BucketSourceOption]]]]})
 
-(defn ->AclList [args]
-  (let [schema (g/schema list-acls-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to list-acls" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket blobId opts]} (extract-parse-values parsed)]
-        (cond-> {:op ::AclList}
-          clientable (assoc :storage clientable)
-          bucket     (assoc :bucket bucket)
-          blobId     (assoc :blobId blobId)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->AclList
+              {:facade    gcp.storage/list-acls
+               :cmd       :gcp.storage/AclList
+               :arities   AclList-arities
+               :normalize (fn [{:keys [cmd client bucket blobId opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/AclList))
+                                (cond-> {:op :gcp.storage/AclList}
+                                  (some? client) (assoc :storage client)
+                                  (some? bucket) (assoc :bucket bucket)
+                                  (some? blobId) (assoc :blobId blobId)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::AclList [{:keys [storage bucket blobId opts]}]
+(defmethod execute! :gcp.storage/AclList [{:keys [storage bucket blobId opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)]
     (if bucket
@@ -995,36 +1122,36 @@
         (map Acl/to-edn (.listAcls client id opts))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::AclCreate
+#! AclCreate
 
-(def ^:private create-acl-args-schema
-  [:altn
-   [:arity-2 [:altn
-              [:bucket-acl [:catn [:bucket string?] [:acl :gcp.storage/Acl]]]
-              [:blobId-acl [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]]]
-   [:arity-3 [:altn
-              [:client-bucket-acl [:catn [:clientable ::clientable] [:bucket string?] [:acl :gcp.storage/Acl]]]
-              [:client-blobId-acl [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
-              [:bucket-acl-opts   [:catn [:bucket string?] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:blobId-acl-opts   [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]]
-   [:arity-4 [:altn
-              [:client-bucket-acl-opts [:catn [:clientable ::clientable] [:bucket string?] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:client-blobId-acl-opts [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]]])
+(def ^:private AclCreate-arities
+  {1 [:catn [:cmd :gcp.storage/AclCreate]]
+   2 [:altn
+      [:blobId-acl [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
+      [:bucket-acl [:catn [:bucket :non-empty-string] [:acl :gcp.storage/Acl]]]]
+   3 [:altn
+      [:client-blobId-acl [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
+      [:client-bucket-acl [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:acl :gcp.storage/Acl]]]
+      [:blobId-acl-opts [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:bucket-acl-opts [:catn [:bucket :non-empty-string] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
+   4 [:altn
+      [:client-blobId-acl-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket-acl-opts [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]})
 
-(defn ->AclCreate [args]
-  (let [schema (g/schema create-acl-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to create-acl" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket blobId acl opts]} (extract-parse-values parsed)]
-        (cond-> {:op  ::AclCreate
-                 :acl acl}
-          clientable (assoc :storage clientable)
-          bucket     (assoc :bucket bucket)
-          blobId     (assoc :blobId blobId)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->AclCreate
+              {:facade    gcp.storage/create-acl
+               :cmd       :gcp.storage/AclCreate
+               :arities   AclCreate-arities
+               :normalize (fn [{:keys [cmd client bucket blobId acl opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/AclCreate))
+                                (cond-> {:op  :gcp.storage/AclCreate
+                                         :acl acl}
+                                  (some? client) (assoc :storage client)
+                                  (some? bucket) (assoc :bucket bucket)
+                                  (some? blobId) (assoc :blobId blobId)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::AclCreate [{:keys [storage bucket blobId acl opts]}]
+(defmethod execute! :gcp.storage/AclCreate [{:keys [storage bucket blobId acl opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)
         acl-obj (Acl/from-edn acl)]
@@ -1034,36 +1161,36 @@
         (Acl/to-edn (.createAcl client id acl-obj opts))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::AclGet
+#! AclGet
 
-(def ^:private get-acl-args-schema
-  [:altn
-   [:arity-2 [:altn
-              [:bucket-entity [:catn [:bucket string?] [:entity :gcp.storage/Acl.Entity]]]
-              [:blobId-entity [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]]]
-   [:arity-3 [:altn
-              [:client-bucket-entity [:catn [:clientable ::clientable] [:bucket string?] [:entity :gcp.storage/Acl.Entity]]]
-              [:client-blobId-entity [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]
-              [:bucket-entity-opts   [:catn [:bucket string?] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:blobId-entity-opts   [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]]
-   [:arity-4 [:altn
-              [:client-bucket-entity-opts [:catn [:clientable ::clientable] [:bucket string?] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:client-blobId-entity-opts [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]]])
+(def ^:private AclGet-arities
+  {1 [:catn [:cmd :gcp.storage/AclGet]]
+   2 [:altn
+      [:blobId-entity [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]
+      [:bucket-entity [:catn [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity]]]]
+   3 [:altn
+      [:client-blobId-entity [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]
+      [:client-bucket-entity [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity]]]
+      [:blobId-entity-opts [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:bucket-entity-opts [:catn [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
+   4 [:altn
+      [:client-blobId-entity-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket-entity-opts [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]})
 
-(defn ->AclGet [args]
-  (let [schema (g/schema get-acl-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to get-acl" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket blobId entity opts]} (extract-parse-values parsed)]
-        (cond-> {:op     ::AclGet
-                 :entity entity}
-          clientable (assoc :storage clientable)
-          bucket     (assoc :bucket bucket)
-          blobId     (assoc :blobId blobId)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->AclGet
+              {:facade    gcp.storage/get-acl
+               :cmd       :gcp.storage/AclGet
+               :arities   AclGet-arities
+               :normalize (fn [{:keys [cmd client bucket blobId entity opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/AclGet))
+                                (cond-> {:op     :gcp.storage/AclGet
+                                         :entity entity}
+                                  (some? client) (assoc :storage client)
+                                  (some? bucket) (assoc :bucket bucket)
+                                  (some? blobId) (assoc :blobId blobId)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::AclGet [{:keys [storage bucket blobId entity opts]}]
+(defmethod execute! :gcp.storage/AclGet [{:keys [storage bucket blobId entity opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)
         ent (Acl/Entity-from-edn entity)]
@@ -1073,36 +1200,36 @@
         (Acl/to-edn (.getAcl client id ent opts))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::AclDelete
+#! AclDelete
 
-(def ^:private delete-acl-args-schema
-  [:altn
-   [:arity-2 [:altn
-              [:bucket-entity [:catn [:bucket string?] [:entity :gcp.storage/Acl.Entity]]]
-              [:blobId-entity [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]]]
-   [:arity-3 [:altn
-              [:client-bucket-entity [:catn [:clientable ::clientable] [:bucket string?] [:entity :gcp.storage/Acl.Entity]]]
-              [:client-blobId-entity [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]
-              [:bucket-entity-opts   [:catn [:bucket string?] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:blobId-entity-opts   [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]]
-   [:arity-4 [:altn
-              [:client-bucket-entity-opts [:catn [:clientable ::clientable] [:bucket string?] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:client-blobId-entity-opts [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]]])
+(def ^:private AclDelete-arities
+  {1 [:catn [:cmd :gcp.storage/AclDelete]]
+   2 [:altn
+      [:blobId-entity [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]
+      [:bucket-entity [:catn [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity]]]]
+   3 [:altn
+      [:client-blobId-entity [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]
+      [:client-bucket-entity [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity]]]
+      [:blobId-entity-opts [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:bucket-entity-opts [:catn [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
+   4 [:altn
+      [:client-blobId-entity-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket-entity-opts [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]})
 
-(defn ->AclDelete [args]
-  (let [schema (g/schema delete-acl-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to delete-acl" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket blobId entity opts]} (extract-parse-values parsed)]
-        (cond-> {:op     ::AclDelete
-                 :entity entity}
-          clientable (assoc :storage clientable)
-          bucket     (assoc :bucket bucket)
-          blobId     (assoc :blobId blobId)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->AclDelete
+              {:facade    gcp.storage/delete-acl
+               :cmd       :gcp.storage/AclDelete
+               :arities   AclDelete-arities
+               :normalize (fn [{:keys [cmd client bucket blobId entity opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/AclDelete))
+                                (cond-> {:op     :gcp.storage/AclDelete
+                                         :entity entity}
+                                  (some? client) (assoc :storage client)
+                                  (some? bucket) (assoc :bucket bucket)
+                                  (some? blobId) (assoc :blobId blobId)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::AclDelete [{:keys [storage bucket blobId entity opts]}]
+(defmethod execute! :gcp.storage/AclDelete [{:keys [storage bucket blobId entity opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)
         ent (Acl/Entity-from-edn entity)]
@@ -1112,36 +1239,36 @@
         (.deleteAcl client id ent opts)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::AclUpdate
+#! AclUpdate
 
-(def ^:private update-acl-args-schema
-  [:altn
-   [:arity-2 [:altn
-              [:bucket-acl [:catn [:bucket string?] [:acl :gcp.storage/Acl]]]
-              [:blobId-acl [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]]]
-   [:arity-3 [:altn
-              [:client-bucket-acl [:catn [:clientable ::clientable] [:bucket string?] [:acl :gcp.storage/Acl]]]
-              [:client-blobId-acl [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
-              [:bucket-acl-opts   [:catn [:bucket string?] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:blobId-acl-opts   [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]]
-   [:arity-4 [:altn
-              [:client-bucket-acl-opts [:catn [:clientable ::clientable] [:bucket string?] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:client-blobId-acl-opts [:catn [:clientable ::clientable] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]]])
+(def ^:private AclUpdate-arities
+  {1 [:catn [:cmd :gcp.storage/AclUpdate]]
+   2 [:altn
+      [:blobId-acl [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
+      [:bucket-acl [:catn [:bucket :non-empty-string] [:acl :gcp.storage/Acl]]]]
+   3 [:altn
+      [:client-blobId-acl [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
+      [:client-bucket-acl [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:acl :gcp.storage/Acl]]]
+      [:blobId-acl-opts [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:bucket-acl-opts [:catn [:bucket :non-empty-string] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
+   4 [:altn
+      [:client-blobId-acl-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket-acl-opts [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]})
 
-(defn ->AclUpdate [args]
-  (let [schema (g/schema update-acl-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to update-acl" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket blobId acl opts]} (extract-parse-values parsed)]
-        (cond-> {:op  ::AclUpdate
-                 :acl acl}
-          clientable (assoc :storage clientable)
-          bucket     (assoc :bucket bucket)
-          blobId     (assoc :blobId blobId)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->AclUpdate
+              {:facade    gcp.storage/update-acl
+               :cmd       :gcp.storage/AclUpdate
+               :arities   AclUpdate-arities
+               :normalize (fn [{:keys [cmd client bucket blobId acl opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/AclUpdate))
+                                (cond-> {:op  :gcp.storage/AclUpdate
+                                         :acl acl}
+                                  (some? client) (assoc :storage client)
+                                  (some? bucket) (assoc :bucket bucket)
+                                  (some? blobId) (assoc :blobId blobId)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::AclUpdate [{:keys [storage bucket blobId acl opts]}]
+(defmethod execute! :gcp.storage/AclUpdate [{:keys [storage bucket blobId acl opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)
         acl-obj (Acl/from-edn acl)]
@@ -1151,229 +1278,268 @@
         (Acl/to-edn (.updateAcl client id acl-obj opts))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::DefaultAclList
+#! DefaultAclList
 
-(def ^:private list-default-acls-args-schema
-  [:altn
-   [:arity-1 [:catn [:bucket string?]]]
-   [:arity-2 [:catn [:clientable ::clientable] [:bucket string?]]]])
+(def ^:private DefaultAclList-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/DefaultAclList]]]
+      [:bucket [:catn [:bucket :non-empty-string]]]]
+   2 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]]})
 
-(defn ->DefaultAclList [args]
-  (let [schema (g/schema list-default-acls-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to list-default-acls" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket]} (extract-parse-values parsed)]
-        (cond-> {:op      ::DefaultAclList
-                 :bucket  bucket}
-          clientable (assoc :storage clientable))))))
+(dwim/defdwim ->DefaultAclList
+              {:facade    gcp.storage/list-default-acls
+               :cmd       :gcp.storage/DefaultAclList
+               :arities   DefaultAclList-arities
+               :normalize (fn [{:keys [cmd client bucket]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/DefaultAclList))
+                                (cond-> {:op     :gcp.storage/DefaultAclList
+                                         :bucket bucket}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::DefaultAclList [{:keys [storage bucket]}]
+(defmethod execute! :gcp.storage/DefaultAclList [{:keys [storage bucket]}]
   (let [client (client storage)]
     (map Acl/to-edn (.listDefaultAcls client bucket))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::DefaultAclGet
+#! DefaultAclGet
 
-(def ^:private get-default-acl-args-schema
-  [:altn
-   [:arity-2 [:catn [:bucket string?] [:entity :gcp.storage/Acl.Entity]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:entity :gcp.storage/Acl.Entity]]]])
+(def ^:private DefaultAclGet-arities
+  {1 [:catn [:cmd :gcp.storage/DefaultAclGet]]
+   2 [:catn
+      [:bucket :non-empty-string]
+      [:entity :gcp.storage/Acl.Entity]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:entity :gcp.storage/Acl.Entity]]})
 
-(defn ->DefaultAclGet [args]
-  (let [schema (g/schema get-default-acl-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to get-default-acl" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket entity]} (extract-parse-values parsed)]
-        (cond-> {:op      ::DefaultAclGet
-                 :bucket  bucket
-                 :entity  entity}
-          clientable (assoc :storage clientable))))))
+(dwim/defdwim ->DefaultAclGet
+              {:facade    gcp.storage/get-default-acl
+               :cmd       :gcp.storage/DefaultAclGet
+               :arities   DefaultAclGet-arities
+               :normalize (fn [{:keys [cmd client bucket entity]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/DefaultAclGet))
+                                (cond-> {:op     :gcp.storage/DefaultAclGet
+                                         :bucket bucket
+                                         :entity entity}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::DefaultAclGet [{:keys [storage bucket entity]}]
+(defmethod execute! :gcp.storage/DefaultAclGet [{:keys [storage bucket entity]}]
   (let [client (client storage)
         ent (Acl/Entity-from-edn entity)]
     (Acl/to-edn (.getDefaultAcl client bucket ent))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::DefaultAclCreate
+#! DefaultAclCreate
 
-(def ^:private create-default-acl-args-schema
-  [:altn
-   [:arity-2 [:catn [:bucket string?] [:acl :gcp.storage/Acl]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:acl :gcp.storage/Acl]]]])
+(def ^:private DefaultAclCreate-arities
+  {1 [:catn [:cmd :gcp.storage/DefaultAclCreate]]
+   2 [:catn
+      [:bucket :non-empty-string]
+      [:acl :gcp.storage/Acl]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:acl :gcp.storage/Acl]]})
 
-(defn ->DefaultAclCreate [args]
-  (let [schema (g/schema create-default-acl-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to create-default-acl" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket acl]} (extract-parse-values parsed)]
-        (cond-> {:op      ::DefaultAclCreate
-                 :bucket  bucket
-                 :acl     acl}
-          clientable (assoc :storage clientable))))))
+(dwim/defdwim ->DefaultAclCreate
+              {:facade    gcp.storage/create-default-acl
+               :cmd       :gcp.storage/DefaultAclCreate
+               :arities   DefaultAclCreate-arities
+               :normalize (fn [{:keys [cmd client bucket acl]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/DefaultAclCreate))
+                                (cond-> {:op     :gcp.storage/DefaultAclCreate
+                                         :bucket bucket
+                                         :acl    acl}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::DefaultAclCreate [{:keys [storage bucket acl]}]
+(defmethod execute! :gcp.storage/DefaultAclCreate [{:keys [storage bucket acl]}]
   (let [client (client storage)
         acl-obj (Acl/from-edn acl)]
     (Acl/to-edn (.createDefaultAcl client bucket acl-obj))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::DefaultAclUpdate
+#! DefaultAclUpdate
 
-(def ^:private update-default-acl-args-schema
-  [:altn
-   [:arity-2 [:catn [:bucket string?] [:acl :gcp.storage/Acl]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:acl :gcp.storage/Acl]]]])
+(def ^:private DefaultAclUpdate-arities
+  {1 [:catn [:cmd :gcp.storage/DefaultAclUpdate]]
+   2 [:catn
+      [:bucket :non-empty-string]
+      [:acl :gcp.storage/Acl]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:acl :gcp.storage/Acl]]})
 
-(defn ->DefaultAclUpdate [args]
-  (let [schema (g/schema update-default-acl-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to update-default-acl" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket acl]} (extract-parse-values parsed)]
-        (cond-> {:op      ::DefaultAclUpdate
-                 :bucket  bucket
-                 :acl     acl}
-          clientable (assoc :storage clientable))))))
+(dwim/defdwim ->DefaultAclUpdate
+              {:facade    gcp.storage/update-default-acl
+               :cmd       :gcp.storage/DefaultAclUpdate
+               :arities   DefaultAclUpdate-arities
+               :normalize (fn [{:keys [cmd client bucket acl]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/DefaultAclUpdate))
+                                (cond-> {:op     :gcp.storage/DefaultAclUpdate
+                                         :bucket bucket
+                                         :acl    acl}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::DefaultAclUpdate [{:keys [storage bucket acl]}]
+(defmethod execute! :gcp.storage/DefaultAclUpdate [{:keys [storage bucket acl]}]
   (let [client (client storage)
         acl-obj (Acl/from-edn acl)]
     (Acl/to-edn (.updateDefaultAcl client bucket acl-obj))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::DefaultAclDelete
+#! DefaultAclDelete
 
-(def ^:private delete-default-acl-args-schema
-  [:altn
-   [:arity-2 [:catn [:bucket string?] [:entity :gcp.storage/Acl.Entity]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:entity :gcp.storage/Acl.Entity]]]])
+(def ^:private DefaultAclDelete-arities
+  {1 [:catn [:cmd :gcp.storage/DefaultAclDelete]]
+   2 [:catn
+      [:bucket :non-empty-string]
+      [:entity :gcp.storage/Acl.Entity]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:entity :gcp.storage/Acl.Entity]]})
 
-(defn ->DefaultAclDelete [args]
-  (let [schema (g/schema delete-default-acl-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to delete-default-acl" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket entity]} (extract-parse-values parsed)]
-        (cond-> {:op      ::DefaultAclDelete
-                 :bucket  bucket
-                 :entity  entity}
-          clientable (assoc :storage clientable))))))
+(dwim/defdwim ->DefaultAclDelete
+              {:facade    gcp.storage/delete-default-acl
+               :cmd       :gcp.storage/DefaultAclDelete
+               :arities   DefaultAclDelete-arities
+               :normalize (fn [{:keys [cmd client bucket entity]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/DefaultAclDelete))
+                                (cond-> {:op     :gcp.storage/DefaultAclDelete
+                                         :bucket bucket
+                                         :entity entity}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::DefaultAclDelete [{:keys [storage bucket entity]}]
+(defmethod execute! :gcp.storage/DefaultAclDelete [{:keys [storage bucket entity]}]
   (let [client (client storage)
         ent (Acl/Entity-from-edn entity)]
     (.deleteDefaultAcl client bucket ent)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::HmacKeysList
+#! HmacKeysList
 
-(def ^:private list-hmac-keys-args-schema
-  [:altn
-   [:arity-0 [:catn]]
-   [:arity-1 [:altn
-              [:opts   [:catn [:opts :gcp.storage/Storage.ListHmacKeysOption]]]
-              [:client [:catn [:clientable ::clientable]]]]]
-   [:arity-2 [:catn [:clientable ::clientable] [:opts :gcp.storage/Storage.ListHmacKeysOption]]]])
+(def ^:private HmacKeysList-arities
+  {0 [:catn]
+   1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/HmacKeysList]]]
+      [:opts [:catn [:opts :gcp.storage/Storage.ListHmacKeysOption]]]
+      [:client [:catn [:client :gcp.storage/client]]]]
+   2 [:catn
+      [:client :gcp.storage/client]
+      [:opts :gcp.storage/Storage.ListHmacKeysOption]]})
 
-(defn ->HmacKeysList [args]
-  (let [schema (g/schema list-hmac-keys-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to list-hmac-keys" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable opts]} (extract-parse-values parsed)]
-        (cond-> {:op ::HmacKeysList}
-          clientable (assoc :storage clientable)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->HmacKeysList
+              {:facade    gcp.storage/list-hmac-keys
+               :cmd       :gcp.storage/HmacKeysList
+               :arities   HmacKeysList-arities
+               :normalize (fn [{:keys [cmd client opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/HmacKeysList))
+                                (cond-> {:op :gcp.storage/HmacKeysList}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::HmacKeysList [{:keys [storage opts]}]
+(defmethod execute! :gcp.storage/HmacKeysList [{:keys [storage opts]}]
   (let [client (client storage)
         opts (S/ListHmacKeysOption-Array-from-edn opts)
         res (.listHmacKeys client opts)]
     (map HmacKey/HmacKeyMetadata-to-edn (seq (.iterateAll res)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::HmacKeyGet
+#! HmacKeyGet
 
-(def ^:private get-hmac-key-args-schema
-  [:altn
-   [:arity-1 [:catn [:accessId string?]]]
-   [:arity-2 [:altn
-              [:id-opts   [:catn [:accessId string?] [:opts :gcp.storage/Storage.GetHmacKeyOption]]]
-              [:client-id [:catn [:clientable ::clientable] [:accessId string?]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:accessId string?] [:opts :gcp.storage/Storage.GetHmacKeyOption]]]])
+(def ^:private HmacKeyGet-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/HmacKeyGet]]]
+      [:accessId [:catn [:accessId :non-empty-string]]]]
+   2 [:altn
+      [:id-opts [:catn [:accessId :non-empty-string] [:opts :gcp.storage/Storage.GetHmacKeyOption]]]
+      [:client-id [:catn [:client :gcp.storage/client] [:accessId :non-empty-string]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:accessId :non-empty-string]
+      [:opts :gcp.storage/Storage.GetHmacKeyOption]]})
 
-(defn ->HmacKeyGet [args]
-  (let [schema (g/schema get-hmac-key-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to get-hmac-key" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable accessId opts]} (extract-parse-values parsed)]
-        (cond-> {:op       ::HmacKeyGet
-                 :accessId accessId}
-          clientable (assoc :storage clientable)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->HmacKeyGet
+              {:facade    gcp.storage/get-hmac-key
+               :cmd       :gcp.storage/HmacKeyGet
+               :arities   HmacKeyGet-arities
+               :normalize (fn [{:keys [cmd client accessId opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/HmacKeyGet))
+                                (cond-> {:op       :gcp.storage/HmacKeyGet
+                                         :accessId accessId}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::HmacKeyGet [{:keys [storage accessId opts]}]
+(defmethod execute! :gcp.storage/HmacKeyGet [{:keys [storage accessId opts]}]
   (let [client (client storage)
         opts (S/GetHmacKeyOption-Array-from-edn opts)]
     (HmacKey/HmacKeyMetadata-to-edn (.getHmacKey client accessId opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::HmacKeyCreate
+#! HmacKeyCreate
 
-(def ^:private create-hmac-key-args-schema
-  [:altn
-   [:arity-1 [:catn [:serviceAccount :gcp.storage/ServiceAccount]]]
-   [:arity-2 [:altn
-              [:sa-opts   [:catn [:serviceAccount :gcp.storage/ServiceAccount] [:opts :gcp.storage/Storage.CreateHmacKeyOption]]]
-              [:client-sa [:catn [:clientable ::clientable] [:serviceAccount :gcp.storage/ServiceAccount]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:serviceAccount :gcp.storage/ServiceAccount] [:opts :gcp.storage/Storage.CreateHmacKeyOption]]]])
+(def ^:private HmacKeyCreate-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/HmacKeyCreate]]]
+      [:serviceAccount [:catn [:serviceAccount :gcp.storage/ServiceAccount]]]]
+   2 [:altn
+      [:sa-opts [:catn [:serviceAccount :gcp.storage/ServiceAccount] [:opts :gcp.storage/Storage.CreateHmacKeyOption]]]
+      [:client-sa [:catn [:client :gcp.storage/client] [:serviceAccount :gcp.storage/ServiceAccount]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:serviceAccount :gcp.storage/ServiceAccount]
+      [:opts :gcp.storage/Storage.CreateHmacKeyOption]]})
 
-(defn ->HmacKeyCreate [args]
-  (let [schema (g/schema create-hmac-key-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to create-hmac-key" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable serviceAccount opts]} (extract-parse-values parsed)]
-        (cond-> {:op             ::HmacKeyCreate
-                 :serviceAccount serviceAccount}
-          clientable (assoc :storage clientable)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->HmacKeyCreate
+              {:facade    gcp.storage/create-hmac-key
+               :cmd       :gcp.storage/HmacKeyCreate
+               :arities   HmacKeyCreate-arities
+               :normalize (fn [{:keys [cmd client serviceAccount opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/HmacKeyCreate))
+                                (cond-> {:op             :gcp.storage/HmacKeyCreate
+                                         :serviceAccount serviceAccount}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::HmacKeyCreate [{:keys [storage serviceAccount opts]}]
+(defmethod execute! :gcp.storage/HmacKeyCreate [{:keys [storage serviceAccount opts]}]
   (let [client (client storage)
         sa (ServiceAccount/from-edn serviceAccount)
         opts (S/CreateHmacKeyOption-Array-from-edn opts)]
     (HmacKey/to-edn (.createHmacKey client sa opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::HmacKeyUpdate
+#! HmacKeyUpdate
 
-(def ^:private update-hmac-key-args-schema
-  [:altn
-   [:arity-2 [:catn [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata] [:state :gcp.storage/HmacKey.HmacKeyState]]]
-   [:arity-3 [:altn
-              [:meta-state-opts   [:catn [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata] [:state :gcp.storage/HmacKey.HmacKeyState] [:opts :gcp.storage/Storage.UpdateHmacKeyOption]]]
-              [:client-meta-state [:catn [:clientable ::clientable] [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata] [:state :gcp.storage/HmacKey.HmacKeyState]]]]]
-   [:arity-4 [:catn [:clientable ::clientable] [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata] [:state :gcp.storage/HmacKey.HmacKeyState] [:opts :gcp.storage/Storage.UpdateHmacKeyOption]]]])
+(def ^:private HmacKeyUpdate-arities
+  {1 [:catn [:cmd :gcp.storage/HmacKeyUpdate]]
+   2 [:catn
+      [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
+      [:state :gcp.storage/HmacKey.HmacKeyState]]
+   3 [:altn
+      [:meta-state-opts [:catn [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata] [:state :gcp.storage/HmacKey.HmacKeyState] [:opts :gcp.storage/Storage.UpdateHmacKeyOption]]]
+      [:client-meta-state [:catn [:client :gcp.storage/client] [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata] [:state :gcp.storage/HmacKey.HmacKeyState]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
+      [:state :gcp.storage/HmacKey.HmacKeyState]
+      [:opts :gcp.storage/Storage.UpdateHmacKeyOption]]})
 
-(defn ->HmacKeyUpdate [args]
-  (let [schema (g/schema update-hmac-key-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to update-hmac-key" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable hmacKeyMetadata state opts]} (extract-parse-values parsed)]
-        (cond-> {:op              ::HmacKeyUpdate
-                 :hmacKeyMetadata hmacKeyMetadata
-                 :state           state}
-          clientable (assoc :storage clientable)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->HmacKeyUpdate
+              {:facade    gcp.storage/update-hmac-key
+               :cmd       :gcp.storage/HmacKeyUpdate
+               :arities   HmacKeyUpdate-arities
+               :normalize (fn [{:keys [cmd client hmacKeyMetadata state opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/HmacKeyUpdate))
+                                (cond-> {:op              :gcp.storage/HmacKeyUpdate
+                                         :hmacKeyMetadata hmacKeyMetadata
+                                         :state           state}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::HmacKeyUpdate [{:keys [storage hmacKeyMetadata state opts]}]
+(defmethod execute! :gcp.storage/HmacKeyUpdate [{:keys [storage hmacKeyMetadata state opts]}]
   (let [client (client storage)
         meta (HmacKey/HmacKeyMetadata-from-edn hmacKeyMetadata)
         st (HmacKey/HmacKeyState-from-edn state)
@@ -1381,204 +1547,242 @@
     (HmacKey/HmacKeyMetadata-to-edn (.updateHmacKeyState client meta st opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::HmacKeyDelete
+#! HmacKeyDelete
 
-(def ^:private delete-hmac-key-args-schema
-  [:altn
-   [:arity-1 [:catn [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]]]
-   [:arity-2 [:altn
-              [:meta-opts   [:catn [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata] [:opts :gcp.storage/Storage.DeleteHmacKeyOption]]]
-              [:client-meta [:catn [:clientable ::clientable] [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata] [:opts :gcp.storage/Storage.DeleteHmacKeyOption]]]])
+(def ^:private HmacKeyDelete-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/HmacKeyDelete]]]
+      [:hmacKeyMetadata [:catn [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]]]]
+   2 [:altn
+      [:meta-opts [:catn [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata] [:opts :gcp.storage/Storage.DeleteHmacKeyOption]]]
+      [:client-meta [:catn [:client :gcp.storage/client] [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
+      [:opts :gcp.storage/Storage.DeleteHmacKeyOption]]})
 
-(defn ->HmacKeyDelete [args]
-  (let [schema (g/schema delete-hmac-key-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to delete-hmac-key" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable hmacKeyMetadata opts]} (extract-parse-values parsed)]
-        (cond-> {:op              ::HmacKeyDelete
-                 :hmacKeyMetadata hmacKeyMetadata}
-          clientable (assoc :storage clientable)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->HmacKeyDelete
+              {:facade    gcp.storage/delete-hmac-key
+               :cmd       :gcp.storage/HmacKeyDelete
+               :arities   HmacKeyDelete-arities
+               :normalize (fn [{:keys [cmd client hmacKeyMetadata opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/HmacKeyDelete))
+                                (cond-> {:op              :gcp.storage/HmacKeyDelete
+                                         :hmacKeyMetadata hmacKeyMetadata}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::HmacKeyDelete [{:keys [storage hmacKeyMetadata opts]}]
+(defmethod execute! :gcp.storage/HmacKeyDelete [{:keys [storage hmacKeyMetadata opts]}]
   (let [client (client storage)
         meta (HmacKey/HmacKeyMetadata-from-edn hmacKeyMetadata)
         opts (S/DeleteHmacKeyOption-Array-from-edn opts)]
     (.deleteHmacKey client meta opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::NotificationsList
+#! NotificationsList
 
-(def ^:private list-notifications-args-schema
-  [:altn
-   [:arity-1 [:catn [:bucket string?]]]
-   [:arity-2 [:catn [:clientable ::clientable] [:bucket string?]]]])
+(def ^:private NotificationsList-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/NotificationsList]]]
+      [:bucket [:catn [:bucket :non-empty-string]]]]
+   2 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]]})
 
-(defn ->NotificationsList [args]
-  (let [schema (g/schema list-notifications-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to list-notifications" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket]} (extract-parse-values parsed)]
-        (cond-> {:op     ::NotificationsList
-                 :bucket bucket}
-          clientable (assoc :storage clientable))))))
+(dwim/defdwim ->NotificationsList
+              {:facade    gcp.storage/list-notifications
+               :cmd       :gcp.storage/NotificationsList
+               :arities   NotificationsList-arities
+               :normalize (fn [{:keys [cmd client bucket]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/NotificationsList))
+                                (cond-> {:op     :gcp.storage/NotificationsList
+                                         :bucket bucket}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::NotificationsList [{:keys [storage bucket]}]
+(defmethod execute! :gcp.storage/NotificationsList [{:keys [storage bucket]}]
   (let [client (client storage)]
     (.listNotifications client bucket)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::NotificationGet
+#! NotificationGet
 
-(def ^:private get-notification-args-schema
-  [:altn
-   [:arity-2 [:catn [:bucket string?] [:notificationId string?]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:notificationId string?]]]])
+(def ^:private NotificationGet-arities
+  {1 [:catn [:cmd :gcp.storage/NotificationGet]]
+   2 [:catn
+      [:bucket :non-empty-string]
+      [:notificationId :non-empty-string]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:notificationId :non-empty-string]]})
 
-(defn ->NotificationGet [args]
-  (let [schema (g/schema get-notification-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to get-notification" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket notificationId]} (extract-parse-values parsed)]
-        (cond-> {:op             ::NotificationGet
-                 :bucket         bucket
-                 :notificationId notificationId}
-          clientable (assoc :storage clientable))))))
+(dwim/defdwim ->NotificationGet
+              {:facade    gcp.storage/get-notification
+               :cmd       :gcp.storage/NotificationGet
+               :arities   NotificationGet-arities
+               :normalize (fn [{:keys [cmd client bucket notificationId]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/NotificationGet))
+                                (cond-> {:op             :gcp.storage/NotificationGet
+                                         :bucket         bucket
+                                         :notificationId notificationId}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::NotificationGet [{:keys [storage bucket notificationId]}]
+(defmethod execute! :gcp.storage/NotificationGet [{:keys [storage bucket notificationId]}]
   (let [client (client storage)]
     (.getNotification client bucket notificationId)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::NotificationCreate
+#! NotificationCreate
 
-(def ^:private create-notification-args-schema
-  [:altn
-   [:arity-2 [:catn [:bucket string?] [:notificationInfo :gcp.storage/NotificationInfo]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:notificationInfo :gcp.storage/NotificationInfo]]]])
+(def ^:private NotificationCreate-arities
+  {1 [:catn [:cmd :gcp.storage/NotificationCreate]]
+   2 [:catn
+      [:bucket :non-empty-string]
+      [:notificationInfo :gcp.storage/NotificationInfo]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:notificationInfo :gcp.storage/NotificationInfo]]})
 
-(defn ->NotificationCreate [args]
-  (let [schema (g/schema create-notification-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to create-notification" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket notificationInfo]} (extract-parse-values parsed)]
-        (cond-> {:op               ::NotificationCreate
-                 :bucket           bucket
-                 :notificationInfo notificationInfo}
-          clientable (assoc :storage clientable))))))
+(dwim/defdwim ->NotificationCreate
+              {:facade    gcp.storage/create-notification
+               :cmd       :gcp.storage/NotificationCreate
+               :arities   NotificationCreate-arities
+               :normalize (fn [{:keys [cmd client bucket notificationInfo]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/NotificationCreate))
+                                (cond-> {:op               :gcp.storage/NotificationCreate
+                                         :bucket           bucket
+                                         :notificationInfo notificationInfo}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::NotificationCreate [{:keys [storage bucket notificationInfo]}]
+(defmethod execute! :gcp.storage/NotificationCreate [{:keys [storage bucket notificationInfo]}]
   (let [client (client storage)
         info (NotificationInfo/from-edn notificationInfo)]
     (.createNotification client bucket info)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::NotificationDelete
+#! NotificationDelete
 
-(def ^:private delete-notification-args-schema
-  [:altn
-   [:arity-2 [:catn [:bucket string?] [:notificationId string?]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:notificationId string?]]]])
+(def ^:private NotificationDelete-arities
+  {1 [:catn [:cmd :gcp.storage/NotificationDelete]]
+   2 [:catn
+      [:bucket :non-empty-string]
+      [:notificationId :non-empty-string]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:notificationId :non-empty-string]]})
 
-(defn ->NotificationDelete [args]
-  (let [schema (g/schema delete-notification-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to delete-notification" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket notificationId]} (extract-parse-values parsed)]
-        (cond-> {:op             ::NotificationDelete
-                 :bucket         bucket
-                 :notificationId notificationId}
-          clientable (assoc :storage clientable))))))
+(dwim/defdwim ->NotificationDelete
+              {:facade    gcp.storage/delete-notification
+               :cmd       :gcp.storage/NotificationDelete
+               :arities   NotificationDelete-arities
+               :normalize (fn [{:keys [cmd client bucket notificationId]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/NotificationDelete))
+                                (cond-> {:op             :gcp.storage/NotificationDelete
+                                         :bucket         bucket
+                                         :notificationId notificationId}
+                                  (some? client) (assoc :storage client))))})
 
-(defmethod execute! ::NotificationDelete [{:keys [storage bucket notificationId]}]
+(defmethod execute! :gcp.storage/NotificationDelete [{:keys [storage bucket notificationId]}]
   (let [client (client storage)]
     (.deleteNotification client bucket notificationId)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::IamPolicyGet
+#! IamPolicyGet
 
-(def ^:private get-iam-policy-args-schema
-  [:altn
-   [:arity-1 [:catn [:bucket string?]]]
-   [:arity-2 [:altn
-              [:bucket-opts [:catn [:bucket string?] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:client-bucket [:catn [:clientable ::clientable] [:bucket string?]]]]]
-   [:arity-3 [:catn [:clientable ::clientable] [:bucket string?] [:opts :gcp.storage/Storage.BucketSourceOption]]]])
+(def ^:private IamPolicyGet-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/IamPolicyGet]]]
+      [:bucket [:catn [:bucket :non-empty-string]]]]
+   2 [:altn
+      [:bucket-opts [:catn [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :non-empty-string]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
-(defn ->IamPolicyGet [args]
-  (let [schema (g/schema get-iam-policy-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to get-iam-policy" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket opts]} (extract-parse-values parsed)]
-        (cond-> {:op     ::IamPolicyGet
-                 :bucket bucket}
-          clientable (assoc :storage clientable)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->IamPolicyGet
+              {:facade    gcp.storage/get-iam-policy
+               :cmd       :gcp.storage/IamPolicyGet
+               :arities   IamPolicyGet-arities
+               :normalize (fn [{:keys [cmd client bucket opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/IamPolicyGet))
+                                (cond-> {:op     :gcp.storage/IamPolicyGet
+                                         :bucket bucket}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::IamPolicyGet [{:keys [storage bucket opts]}]
+(defmethod execute! :gcp.storage/IamPolicyGet [{:keys [storage bucket opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)]
     (.getIamPolicy client bucket opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::IamPolicySet
+#! IamPolicySet
 
-(def ^:private set-iam-policy-args-schema
-  [:altn
-   [:arity-2 [:catn [:bucket string?] [:policy :gcp.foreign.com.google.cloud/Policy]]]
-   [:arity-3 [:altn
-              [:bucket-policy-opts   [:catn [:bucket string?] [:policy :gcp.foreign.com.google.cloud/Policy] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:client-bucket-policy [:catn [:clientable ::clientable] [:bucket string?] [:policy :gcp.foreign.com.google.cloud/Policy]]]]]
-   [:arity-4 [:catn [:clientable ::clientable] [:bucket string?] [:policy :gcp.foreign.com.google.cloud/Policy] [:opts :gcp.storage/Storage.BucketSourceOption]]]])
+(def ^:private IamPolicySet-arities
+  {1 [:catn [:cmd :gcp.storage/IamPolicySet]]
+   2 [:catn
+      [:bucket :non-empty-string]
+      [:policy ::cloud/Policy]]
+   3 [:altn
+      [:bucket-policy-opts [:catn [:bucket :non-empty-string] [:policy ::cloud/Policy] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket-policy [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:policy ::cloud/Policy]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:policy ::cloud/Policy]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
-(defn ->IamPolicySet [args]
-  (let [schema (g/schema set-iam-policy-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to set-iam-policy" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket policy opts]} (extract-parse-values parsed)]
-        (cond-> {:op     ::IamPolicySet
-                 :bucket bucket
-                 :policy policy}
-          clientable (assoc :storage clientable)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->IamPolicySet
+              {:facade    gcp.storage/set-iam-policy
+               :cmd       :gcp.storage/IamPolicySet
+               :arities   IamPolicySet-arities
+               :normalize (fn [{:keys [cmd client bucket policy opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/IamPolicySet))
+                                (cond-> {:op     :gcp.storage/IamPolicySet
+                                         :bucket bucket
+                                         :policy policy}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::IamPolicySet [{:keys [storage bucket policy opts]}]
+(defmethod execute! :gcp.storage/IamPolicySet [{:keys [storage bucket policy opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)]
     (.setIamPolicy client bucket ^com.google.cloud.Policy policy opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! ::IamPermissionsTest
+#! IamPermissionsTest
 
-(def ^:private test-iam-permissions-args-schema
-  [:altn
-   [:arity-2 [:catn [:bucket string?] [:permissions [:sequential string?]]]]
-   [:arity-3 [:altn
-              [:bucket-perms-opts   [:catn [:bucket string?] [:permissions [:sequential string?]] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-              [:client-bucket-perms [:catn [:clientable ::clientable] [:bucket string?] [:permissions [:sequential string?]]]]]]
-   [:arity-4 [:catn [:clientable ::clientable] [:bucket string?] [:permissions [:sequential string?]] [:opts :gcp.storage/Storage.BucketSourceOption]]]])
+(def ^:private IamPermissionsTest-arities
+  {1 [:catn [:cmd :gcp.storage/IamPermissionsTest]]
+   2 [:catn
+      [:bucket :non-empty-string]
+      [:permissions [:sequential :string]]]
+   3 [:altn
+      [:bucket-perms-opts [:catn [:bucket :non-empty-string] [:permissions [:sequential :string]] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket-perms [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:permissions [:sequential :string]]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :non-empty-string]
+      [:permissions [:sequential :string]]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
-(defn ->IamPermissionsTest [args]
-  (let [schema (g/schema test-iam-permissions-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to test-iam-permissions" {:args args :explain (g/explain schema args)}))
-      (let [{:keys [clientable bucket permissions opts]} (extract-parse-values parsed)]
-        (cond-> {:op          ::IamPermissionsTest
-                 :bucket      bucket
-                 :permissions permissions}
-          clientable (assoc :storage clientable)
-          opts       (assoc :opts opts))))))
+(dwim/defdwim ->IamPermissionsTest
+              {:facade    gcp.storage/test-iam-permissions
+               :cmd       :gcp.storage/IamPermissionsTest
+               :arities   IamPermissionsTest-arities
+               :normalize (fn [{:keys [cmd client bucket permissions opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/IamPermissionsTest))
+                                (cond-> {:op          :gcp.storage/IamPermissionsTest
+                                         :bucket      bucket
+                                         :permissions permissions}
+                                  (some? client) (assoc :storage client)
+                                  (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! ::IamPermissionsTest [{:keys [storage bucket permissions opts]}]
+(defmethod execute! :gcp.storage/IamPermissionsTest [{:keys [storage bucket permissions opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)]
     (into [] (.testIamPermissions client bucket permissions opts))))

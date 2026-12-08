@@ -1,5 +1,6 @@
 (ns gcp.storage.custom.StorageOptions
-  (:require [gcp.foreign.com.google.api.gax.retrying  :as gax-retrying]
+  {:fqcn "com.google.cloud.storage.StorageOptions"}
+  (:require [gcp.foreign.com.google.api.gax.retrying :as gax-retrying]
             gcp.foreign.io.opentelemetry.api
             [gcp.global :as g]
             [gcp.storage.BlobWriteSessionConfigs :as BlobWriteSessionConfigs]
@@ -7,49 +8,86 @@
   (:import (com.google.cloud.storage Storage StorageOptions)))
 
 (def schema
-  [:maybe
-   {:gcp/key :gcp.storage/StorageOptions}
-   [:map
-    {:closed true}
-    [:projectId {:optional true} :string]
-    [:host {:optional true} :string]
-    [:quotaProjectId {:optional true} :string]
-    [:retrySettings {:optional true} ::gax-retrying/RetrySettings]
-    [:version {:optional true :read-only? true} :string]
-    [:openTelemetry
-     {:optional   true
-      :getter-doc "@since 2.47.0 This new api is in preview and is subject to breaking changes.",
-      :setter-doc "Enable OpenTelemetry Tracing and provide an instance for the client to use.
+  [:or
+   {:closed       true
+    :doc          nil
+    :gcp/category :accessor-with-builder
+    :gcp/key      :gcp.storage/StorageOptions}
+   (g/instance-schema com.google.cloud.storage.StorageOptions)
+   [:maybe
+    [:map {:closed true}
+     [:projectId {:optional true} :string]
+     [:host {:optional true} :string]
+     [:quotaProjectId {:optional true} :string]
+     [:apiTracerFactory {:optional true} (g/instance-schema com.google.api.gax.tracing.ApiTracerFactory)]
+     [:clientLibToken {:optional true} :string]
+     [:clock {:optional true} (g/instance-schema com.google.api.core.ApiClock)]
+     [:credentials {:optional true} (g/instance-schema com.google.auth.Credentials)]
+     [:headerProvider {:optional true :write-only? true} (g/instance-schema com.google.api.gax.rpc.HeaderProvider)]
+     [:universeDomain {:optional true} :string]
+     [:useJwtAccessWithScope {:optional true} :boolean]
+     [:retrySettings {:optional true} ::gax-retrying/RetrySettings]
+     [:version {:optional true :read-only? true} :string]
+     [:openTelemetry
+      {:optional   true
+       :getter-doc "@since 2.47.0 This new api is in preview and is subject to breaking changes."
+       :setter-doc "Enable OpenTelemetry Tracing and provide an instance for the client to use.
 
                  @param openTelemetry User defined instance of OpenTelemetry to be used by the library
                  @since 2.47.0 This new api is in preview and is subject to breaking changes."}
-     :gcp.foreign.io.opentelemetry.api/OpenTelemetry]
-    [:blobWriteSessionConfig {:optional true :write-only? true} :gcp.storage/BlobWriteSessionConfigs]
-    [:storageRetryStrategy {:optional true :write-only? true} :gcp.storage/StorageRetryStrategy]]])
+      :gcp.foreign.io.opentelemetry.api/OpenTelemetry]
+     [:blobWriteSessionConfig {:optional true :write-only? true} :gcp.storage/BlobWriteSessionConfigs]
+     [:storageRetryStrategy {:optional true :write-only? true} :gcp.storage/StorageRetryStrategy]
+     [:transportOptions {:optional true} (g/instance-schema com.google.cloud.TransportOptions)]]]])
 
 (defn ^StorageOptions from-edn
   ([] (from-edn nil))
   ([arg]
-   (if (nil? arg)
+   (g/strict! :gcp.storage/StorageOptions arg)
+   (cond
+     (instance? StorageOptions arg)
+     arg
+
+     (nil? arg)
      (StorageOptions/getDefaultInstance)
+
+     :else
      (let [builder (StorageOptions/newBuilder)]
        (some->> (get arg :projectId) (.setProjectId builder))
        (some->> (get arg :quotaProjectId) (.setQuotaProjectId builder))
        (some->> (get arg :host) (.setHost builder))
+       (some->> (get arg :apiTracerFactory) (.setApiTracerFactory builder))
+       (some->> (get arg :clientLibToken) (.setClientLibToken builder))
+       (some->> (get arg :clock) (.setClock builder))
+       (some->> (get arg :credentials) (.setCredentials builder))
+       (some->> (get arg :headerProvider) (.setHeaderProvider builder))
+       (some->> (get arg :universeDomain) (.setUniverseDomain builder))
+       (when (some? (get arg :useJwtAccessWithScope))
+         (.setUseJwtAccessWithScope builder (boolean (get arg :useJwtAccessWithScope))))
        (when-let [retrySettings (get arg :retrySettings)]
          (.setRetrySettings builder (gax-retrying/RetrySettings-from-edn retrySettings)))
        (some->> (:openTelemetry arg) (.setOpenTelemetry builder))
        (some->> (:blobWriteSessionConfig arg) BlobWriteSessionConfigs/from-edn (.setBlobWriteSessionConfig builder))
        (some->> (:storageRetryStrategy arg) StorageRetryStrategy/from-edn (.setStorageRetryStrategy builder))
+       (when-some [transportOptions (get arg :transportOptions)]
+         (.setTransportOptions builder transportOptions))
        (.build builder)))))
 
 (defn to-edn [^StorageOptions arg]
+  {:post [(g/strict! :gcp.storage/StorageOptions %)]}
   (cond-> {:version (.getLibraryVersion arg)}
-          (.getProjectId arg)                  (assoc :projectId (.getProjectId arg))
-          (.getHost arg)                       (assoc :host (.getHost arg))
-          (.getQuotaProjectId arg)             (assoc :quoteProjectId (.getQuotaProjectId arg))
-          (.getRetrySettings arg)              (assoc :retrySettings (gax-retrying/RetrySettings-to-edn (.getRetrySettings arg)))
-          (.getOpenTelemetry arg) (assoc :openTelemetry (.getOpenTelemetry arg))))
+    (.getProjectId arg)                   (assoc :projectId (.getProjectId arg))
+    (.getHost arg)                        (assoc :host (.getHost arg))
+    (.getQuotaProjectId arg)              (assoc :quotaProjectId (.getQuotaProjectId arg))
+    (.getApiTracerFactory arg)            (assoc :apiTracerFactory (.getApiTracerFactory arg))
+    (.getClientLibToken arg)              (assoc :clientLibToken (.getClientLibToken arg))
+    (.getClock arg)                       (assoc :clock (.getClock arg))
+    (.getCredentials arg)                 (assoc :credentials (.getCredentials arg))
+    (.getUniverseDomain arg)              (assoc :universeDomain (.getUniverseDomain arg))
+    (some? (.getUseJwtAccessWithScope arg)) (assoc :useJwtAccessWithScope (.getUseJwtAccessWithScope arg))
+    (.getRetrySettings arg)               (assoc :retrySettings (gax-retrying/RetrySettings-to-edn (.getRetrySettings arg)))
+    (.getOpenTelemetry arg)               (assoc :openTelemetry (.getOpenTelemetry arg))
+    (.getTransportOptions arg)            (assoc :transportOptions (.getTransportOptions arg))))
 
 (defn ^String get-library-version
   ([]
@@ -62,5 +100,4 @@
     arg
     (.getService (from-edn arg))))
 
-(g/include-schema-registry!
-  (with-meta {:gcp.storage/StorageOptions schema} {::name "gcp.storage.StorageOptions"}))
+(g/include-registry! "gcp.storage.StorageOptions" {:gcp.storage/StorageOptions schema})

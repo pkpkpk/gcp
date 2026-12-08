@@ -1,5 +1,6 @@
 (ns gcp.storage
   (:require
+   [gcp.global.manifest :as manifest]
    [gcp.storage.core :as gsc]))
 
 (def client gsc/client)
@@ -149,3 +150,5 @@
   (gsc/execute! (gsc/->IamPermissionsTest (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
+
+(defn build-info [] (manifest/build-info 'gcp.storage))

@@ -19,6 +19,7 @@
 
 (defn ^Cors$Origin Origin-from-edn
   [arg]
+  (global/strict! :gcp.storage/Cors.Origin arg)
   (cond (empty? arg) (Cors$Origin/any)
         (string? arg) (Cors$Origin/of arg)
         (get arg :value) (Cors$Origin/of (get arg :value))
@@ -26,11 +27,12 @@
           (Cors$Origin/of (get arg :scheme)
                           (get arg :host)
                           (int (get arg :port)))
-        true (ex-info "failed to match edn for static-factory cond body"
-                      {:arg arg, :key :gcp.storage/Cors.Origin})))
+        true (throw (ex-info "failed to match edn for static-factory cond body"
+                             {:arg arg, :key :gcp.storage/Cors.Origin}))))
 
 (defn Origin-to-edn
   [^Cors$Origin arg]
+  {:post [(global/strict! :gcp.storage/Cors.Origin %)]}
   (cond (.getValue arg) {:value (.getValue arg)}
         true {}
         :else (throw (clojure.core/ex-info
@@ -121,6 +123,6 @@
        "Sets the response headers supported by this CORS configuration."}
     [:sequential {:min 1} [:string {:min 1}]]]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.storage/Cors schema, :gcp.storage/Cors.Origin Origin-schema}
-    {:gcp.global/name "gcp.storage.Cors"}))
+(global/include-registry! "gcp.storage.Cors"
+                          {:gcp.storage/Cors        schema
+                           :gcp.storage/Cors.Origin Origin-schema})
