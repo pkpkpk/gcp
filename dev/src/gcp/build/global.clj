@@ -6,7 +6,10 @@
    [gcp.build.util :as util]
    [gcp.dev.packages.definitions :as defs]
    [gcp.dev.packages.git :as git]
-   [gcp.dev.util :as dev-util]))
+   [gcp.dev.util :as dev-util])
+  (:import
+   (java.time Instant ZoneOffset)
+   (java.time.format DateTimeFormatter)))
 
 (def lib (:lib defs/global))
 (def package-root (:package-root defs/global))
@@ -18,6 +21,13 @@
     (read-string (slurp state-file))
     {}))
 
+(defn write-state!
+  "Persists gcp.global deployment state after a successful deploy."
+  [hash version]
+  (io/make-parents state-file)
+  (spit state-file (pr-str {:hash hash
+                            :version version})))
+
 (defn- current-hash []
   (util/hash-dir [src-root (io/file package-root "deps.edn")]))
 
@@ -26,9 +36,23 @@
         new-hash (current-hash)]
     (not= (:hash state) new-hash)))
 
-(defn- next-version []
-  (str (.format (java.time.LocalDateTime/now)
-                (java.time.format.DateTimeFormatter/ofPattern "yyyy.MM.dd.HHmmss"))))
+(def ^:private version-formatter
+  (-> (DateTimeFormatter/ofPattern "yyyy.MM.dd.HHmmss")
+      (.withZone ZoneOffset/UTC)))
+
+(defn next-version
+  "Returns a deterministic UTC version string derived from the latest git commit
+   touching packages/global (falling back to current UTC time if uncommitted)."
+  []
+  (let [repo-root (dev-util/get-gcp-repo-root)
+        rel-path (dev-util/relative-path repo-root package-root)
+        epoch-str (try
+                    (string/trim (or (git/run-git repo-root "log" "-1" "--format=%ct" "--" rel-path) ""))
+                    (catch Throwable _ ""))
+        instant (if (and (seq epoch-str) (re-matches #"\d+" epoch-str))
+                  (Instant/ofEpochSecond (parse-long epoch-str))
+                  (Instant/now))]
+    (.format version-formatter instant)))
 
 (defn status
   "Returns read-only deployment status and version preview for gcp.global."
@@ -66,40 +90,48 @@
                                       :url         "https://github.com/pkpkpk/gcp"
                                       :tag         (str (name (:name defs/global)) "-" clean-version)})}))
 
-(defn build
+(defn build-result
+  "Jars and locally installs gcp.global when needed without mutating deployment.edn.
+   Returns build metadata (including :pom when built) so callers can persist state
+   after remote deploy succeeds."
   ([]
-   (build false))
+   (build-result false))
   ([snapshot?]
-   (let [new-hash      (current-hash)
-         state         (current-state)
-         repo-root     (dev-util/get-gcp-repo-root)
-         rel-path      (dev-util/relative-path repo-root package-root)
-         is-dirty?     (git/dirty? repo-root rel-path)
-         needs-deploy? (or snapshot?
-                           is-dirty?
-                           (not= (:hash state) new-hash))]
-     (if needs-deploy?
-       (let [version           (if is-dirty?
-                                 (str (or (:version state) (next-version)) "-DIRTY")
-                                 (next-version))
-             published-version (cond-> version
-                                       snapshot? (str "-SNAPSHOT"))
-             p                 (pom published-version)]
+   (let [new-hash (current-hash)
+         state (current-state)
+         repo-root (dev-util/get-gcp-repo-root)
+         rel-path (dev-util/relative-path repo-root package-root)
+         is-dirty? (git/dirty? repo-root rel-path)
+         needs-deploy? (or is-dirty? (not= (:hash state) new-hash))
+         version (cond
+                   is-dirty? (str (or (:version state) (next-version)) "-DIRTY")
+                   needs-deploy? (next-version)
+                   :else (or (:version state) (next-version)))
+         published-version (cond-> version
+                             snapshot? (str "-SNAPSHOT"))
+         base {:package "gcp.global"
+               :version version
+               :published-version published-version
+               :needs-deploy? needs-deploy?
+               :dirty? is-dirty?
+               :hash new-hash}]
+     (if (or needs-deploy? snapshot?)
+       (let [p (pom published-version)]
          (if is-dirty?
            (println "Building DIRTY global package version:" published-version "(state will not be updated)")
            (println "Building global package version:" published-version))
          (util/jar p)
          (util/install-local p)
-         (when-not is-dirty?
-           (io/make-parents state-file)
-           (spit state-file (pr-str {:hash    new-hash
-                                     :version version})))
-         published-version)
-       (let [version (if snapshot?
-                       (str (:version state) "-SNAPSHOT")
-                       (:version state))]
-         (println "Global package up to date:" version)
-         version)))))
+         (assoc base :pom p))
+       (do
+         (println "Global package up to date:" published-version)
+         base)))))
+
+(defn build
+  ([]
+   (build false))
+  ([snapshot?]
+   (:published-version (build-result snapshot?))))
 
 (comment
   (current-hash)

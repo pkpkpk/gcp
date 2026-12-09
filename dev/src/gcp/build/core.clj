@@ -196,14 +196,27 @@
       current-version (assoc :current-version current-version)
       (seq stale) (assoc :stale-bindings stale))))
 
+(defn write-state!
+  "Persists deployment.edn for pkg after a successful remote deploy."
+  [pkg state-map]
+  (let [f (package-state-file pkg)]
+    (io/make-parents f)
+    (spit f (pr-str state-map))))
+
 (defn build-package-result
-  "Evaluates, jars, and locally installs pkg when needed, returning full build
-   metadata (including :pom when built) without duplicate hashing."
+  "Evaluates, jars, and locally installs pkg when needed without mutating
+   deployment.edn. Returns full build metadata (including :pom and :next-state
+   when built) so callers can persist state after remote deploy succeeds."
   [pkg global-version snapshot?]
   (let [{:keys [sdk-version version revision needs-deploy? dirty? hash deps-map]}
         (inspect-package pkg global-version)
         published-version (cond-> version
-                            snapshot? (str "-SNAPSHOT"))]
+                            snapshot? (str "-SNAPSHOT"))
+        next-state (when (and needs-deploy? (not dirty?))
+                     {:hash hash
+                      :sdk-version sdk-version
+                      :global-version global-version
+                      :revision revision})]
     (if (or needs-deploy? snapshot?)
       (let [p (pom pkg published-version global-version deps-map)]
         (if dirty?
@@ -211,19 +224,13 @@
           (println "Building" (:name pkg) "package version:" published-version))
         (util/jar p)
         (util/install-local p)
-        (when (and needs-deploy? (not dirty?))
-          (let [f (package-state-file pkg)]
-            (io/make-parents f)
-            (spit f (pr-str {:hash hash
-                             :sdk-version sdk-version
-                             :global-version global-version
-                             :revision revision}))))
-        {:package (name (:name pkg))
-         :version version
-         :published-version published-version
-         :needs-deploy? needs-deploy?
-         :dirty? dirty?
-         :pom p})
+        (cond-> {:package (name (:name pkg))
+                 :version version
+                 :published-version published-version
+                 :needs-deploy? needs-deploy?
+                 :dirty? dirty?
+                 :pom p}
+          next-state (assoc :next-state next-state)))
       (do
         (println "Package" (:name pkg) "up to date:" published-version)
         {:package (name (:name pkg))

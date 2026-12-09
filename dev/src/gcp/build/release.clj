@@ -37,21 +37,28 @@
   (let [repo-root (dev-util/get-gcp-repo-root)
         package-root (:package-root defs/global)
         rel-path (dev-util/relative-path repo-root package-root)]
-    (if (git/dirty? repo-root rel-path)
-      (throw (ex-info "Cannot deploy global: directory is dirty." {:package "global"}))
-      (let [needs-deploy? (global/needs-deploy?)
-            published-version (global/build snapshot?)
-            version (string/replace published-version #"-SNAPSHOT$" "")
-            p (global/pom published-version)]
-        (if (or needs-deploy? snapshot?)
-          (do
-            (println "Deploying global version:" published-version)
-            (util/deploy p))
-          (println "Global package up to date, skipping Clojars deploy:" published-version))
-        {:package "gcp.global"
-         :version version
-         :published-version published-version
-         :deployed? needs-deploy?}))))
+    (when (git/dirty? repo-root rel-path)
+      (throw (ex-info "Cannot deploy global: directory is dirty." {:package "global"})))
+    (let [{:keys [package version published-version needs-deploy? dirty? hash pom]}
+          (global/build-result snapshot?)]
+      (cond
+        (or dirty? (string/ends-with? version "-DIRTY"))
+        (throw (ex-info "Refusing to deploy DIRTY version of gcp.global"
+                        {:package "global" :version published-version}))
+
+        (or needs-deploy? snapshot?)
+        (do
+          (println "Deploying global version:" published-version)
+          (util/deploy pom)
+          (when (and needs-deploy? (not snapshot?) (not dirty?))
+            (global/write-state! hash version)))
+
+        :else
+        (println "Global package up to date, skipping Clojars deploy:" published-version))
+      {:package package
+       :version version
+       :published-version published-version
+       :deployed? needs-deploy?})))
 
 (defn deploy-wrapper [pkg global-version snapshot? & {:keys [skip-verify?]}]
   (let [repo-root (dev-util/get-gcp-repo-root)
@@ -62,7 +69,7 @@
                       {:package (:name pkg)})))
     (when-not skip-verify?
       (assert-release-ready! pkg))
-    (let [{:keys [package version published-version needs-deploy? dirty? pom]}
+    (let [{:keys [package version published-version needs-deploy? dirty? pom next-state]}
           (core/build-package-result pkg global-version snapshot?)]
       (cond
         (or dirty? (string/ends-with? version "-DIRTY"))
@@ -72,7 +79,9 @@
         (or needs-deploy? snapshot?)
         (do
           (println "Deploying" (:name pkg) "version:" published-version)
-          (util/deploy pom))
+          (util/deploy pom)
+          (when (and needs-deploy? (not snapshot?) (not dirty?) next-state)
+            (core/write-state! pkg next-state)))
 
         :else
         (println "Package" (:name pkg) "up to date, skipping Clojars deploy:" published-version))
@@ -85,15 +94,14 @@
   [packages & {:keys [snapshot? skip-verify?]}]
   (let [repo-root (dev-util/get-gcp-repo-root)]
     (println "Starting release orchestration for:" (map :name packages))
-    ;; 1. Check if the repo root is on main and clean (ignoring dev/state/)
-    (if (not= "main" (git/current-branch repo-root))
+    ;; 1. Check if the repo root is on main and completely clean
+    (when (not= "main" (git/current-branch repo-root))
       (throw (ex-info "Must be on main branch to release." {})))
-    (let [status-out (or (try (git/run-git repo-root "status" "--porcelain") (catch Exception e "")) "")]
-      (let [lines (remove string/blank? (string/split-lines status-out))
-            ;; Filter out any lines that are in dev/state/
-            relevant-lines (remove #(string/includes? % " dev/state/") lines)]
-        (when (seq relevant-lines)
-          (throw (ex-info "Working tree is dirty. Commit your changes before releasing." {:status relevant-lines})))))
+    (let [status-out (or (try (git/run-git repo-root "status" "--porcelain") (catch Exception _ "")) "")
+          dirty-lines (remove string/blank? (string/split-lines status-out))]
+      (when (seq dirty-lines)
+        (throw (ex-info "Working tree is dirty. Commit your changes before releasing."
+                        {:status dirty-lines}))))
 
     ;; 2. Deploy global first
     (let [global-info (deploy-global snapshot?)

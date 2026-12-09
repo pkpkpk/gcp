@@ -1,10 +1,16 @@
 (ns gcp.build.util
   (:require
    [clojure.java.io :as io]
+   [clojure.string :as string]
    [clojure.tools.build.api :as b]
    [deps-deploy.deps-deploy :as dd])
   (:import
-   (java.security MessageDigest)))
+   (java.io IOException)
+   (java.net ConnectException SocketException SocketTimeoutException URI UnknownHostException)
+   (java.net.http HttpClient HttpRequest HttpResponse$BodyHandlers)
+   (java.security MessageDigest)
+   (java.time Duration)
+   (javax.net.ssl SSLException)))
 
 (set! *print-namespace-maps* false)
 
@@ -67,18 +73,92 @@
                 :jar-file  jar-file
                 :pom-file  pom-file})))
 
+(defn clojars-artifact-url
+  "Returns the Clojars repository URL for a published Maven artifact file."
+  [lib version ext]
+  (let [group-path (if-let [ns-part (namespace lib)]
+                     (string/replace ns-part "." "/")
+                     (name lib))
+        artifact (name lib)]
+    (format "https://repo.clojars.org/%s/%s/%s/%s-%s.%s"
+            group-path artifact version artifact version ext)))
+
+(defn artifact-exists-on-clojars?
+  "Sends an HTTP HEAD check to Clojars for the jar artifact.
+   Returns true on HTTP 200 and false otherwise (including network errors)."
+  [lib version]
+  (try
+    (let [client (-> (HttpClient/newBuilder)
+                     (.connectTimeout (Duration/ofSeconds 10))
+                     (.build))
+          req (-> (HttpRequest/newBuilder (URI/create (clojars-artifact-url lib version "jar")))
+                  (.method "HEAD" (java.net.http.HttpRequest$BodyPublishers/noBody))
+                  (.timeout (Duration/ofSeconds 10))
+                  (.build))
+          resp (.send client req (HttpResponse$BodyHandlers/discarding))]
+      (= 200 (.statusCode resp)))
+    (catch Throwable _
+      false)))
+
+(defn transient-deploy-error?
+  "Returns true if throwable t represents a transient DNS, socket, TLS, or 5xx
+   transport failure rather than a permanent 4xx rejection."
+  [t]
+  (let [chain (take-while some? (iterate ex-cause t))
+        msgs (keep #(some-> ^Throwable % .getMessage) chain)
+        non-retryable? (some #(re-find #"(?i)(?:\b(?:400|401|403|409)\b|Unauthorized|Forbidden|Conflict|Bad Request)" %) msgs)]
+    (if non-retryable?
+      false
+      (boolean
+        (or (some #(or (instance? UnknownHostException %)
+                       (instance? SocketTimeoutException %)
+                       (instance? ConnectException %)
+                       (instance? SocketException %)
+                       (instance? SSLException %)
+                       (instance? IOException %))
+                  chain)
+            (some #(re-find #"(?i)(50[0-9]|temporarily|timeout|timed out|connection reset|name or service not known|try again)" %)
+                  msgs))))))
+
 (defn deploy
+  "Deploys the built jar and pom to Clojars with bounded backoff retries on
+   transient errors. Before retrying non-SNAPSHOT releases, performs a HEAD
+   check to avoid re-uploading an immutable artifact that already landed."
   [{:keys [lib version target-root]
     :or {target-root "target"}
-    :as pom}]
+    :as pom}
+   & {:keys [max-attempts backoff-ms]
+      :or {max-attempts 4 backoff-ms [2000 5000 10000]}}]
   (assert (some? (System/getenv "CLOJARS_USERNAME")))
   (assert (some? (System/getenv "CLOJARS_PASSWORD")))
   (let [class-dir (str target-root "/classes")
-        jar-file  (format "%s/%s-%s.jar" target-root (name lib) version)]
+        jar-file  (format "%s/%s-%s.jar" target-root (name lib) version)
+        pom-file  (b/pom-path (assoc pom :class-dir class-dir))
+        snapshot? (string/ends-with? version "-SNAPSHOT")]
     (assert (.exists (io/file jar-file)))
-    (dd/deploy {:artifact  jar-file
-                :installer :remote
-                :pom-file  (b/pom-path (assoc pom :class-dir class-dir))})))
+    (loop [attempt 1]
+      (if (and (> attempt 1)
+               (not snapshot?)
+               (artifact-exists-on-clojars? lib version))
+        (do
+          (println "Artifact already present on Clojars, skipping retry:" lib version)
+          {:status :already-present :lib lib :version version})
+        (let [[ok? val] (try
+                          [true (dd/deploy {:artifact  jar-file
+                                            :installer :remote
+                                            :pom-file  pom-file})]
+                          (catch Throwable t
+                            [false t]))]
+          (if ok?
+            val
+            (if (and (< attempt max-attempts)
+                     (transient-deploy-error? val))
+              (let [delay-ms (nth backoff-ms (min (dec attempt) (dec (count backoff-ms))) 2000)]
+                (println (format "Deploy attempt %d/%d failed with transient error (%s). Retrying in %dms..."
+                                 attempt max-attempts (.getMessage ^Throwable val) delay-ms))
+                (Thread/sleep delay-ms)
+                (recur (inc attempt)))
+              (throw val))))))))
 
 (comment
   (defn pom [{:keys [description lib sdk-version]}]
