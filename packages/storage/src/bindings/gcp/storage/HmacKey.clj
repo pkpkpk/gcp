@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.HmacKey
   {:doc "HMAC key for a service account."
-   :file-git-sha "8f9f5ec4506bde58fbf2351c99f0d67cdcfcd88e"
+   :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.HmacKey"
    :gcp.dev/certification
-     {:base-seed 1775342709947
-      :manifest "215ec381-0f5f-5884-ab6d-eb0bb246cd16"
+     {:base-seed 1796776459507
+      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :passed-stages
-        {:smoke 1775342709947 :standard 1775342709948 :stress 1775342709949}
+        {:smoke 1796776459507 :standard 1796776459508 :stress 1796776459509}
       :protocol-hash
-        "4c8153e592bbd21aa5ceea5ac76bb3400f5daf613bb57ad03e7e373f401ca3ad"
-      :timestamp "2026-04-04T22:45:11.654614440Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-09T00:34:20.494803772Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.ServiceAccount :as ServiceAccount])
   (:import [com.google.cloud.storage HmacKey HmacKey$Builder
@@ -84,7 +84,7 @@
     {:optional true,
      :getter-doc
        "Returns the access id for this HMAC key. This is the id needed to get or delete the key. *",
-     :setter-doc nil} [:string {:min 1}]]
+     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
    [:createTime
     {:optional true,
      :getter-doc "Returns the creation time of this HMAC key. *",
@@ -93,15 +93,15 @@
     {:optional true,
      :getter-doc
        "Returns HTTP 1.1 Entity tag for this HMAC key.\n\n@see <a href=\"http://tools.ietf.org/html/rfc2616#section-3.11\">Entity Tags</a>",
-     :setter-doc nil} [:string {:min 1}]]
+     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
    [:id
     {:optional true,
      :getter-doc "Returns the resource name of this HMAC key. *",
-     :setter-doc nil} [:string {:min 1}]]
+     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
    [:projectId
     {:optional true,
      :getter-doc "Returns the project id associated with this HMAC key. *",
-     :setter-doc nil} [:string {:min 1}]]
+     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
    [:serviceAccount
     {:getter-doc "Returns the service account associated with this HMAC key. *"}
     :gcp.storage/ServiceAccount]
@@ -116,7 +116,7 @@
 
 (defn ^HmacKey from-edn
   [arg]
-  (global/strict! :gcp.storage/HmacKey arg)
+  (global/strict! :gcp.storage/HmacKey arg :from-edn)
   (let [builder (HmacKey/newBuilder (get arg :secretKey))]
     (when (some? (get arg :metadata))
       (.setMetadata builder (HmacKeyMetadata-from-edn (get arg :metadata))))
@@ -124,7 +124,7 @@
 
 (defn to-edn
   [^HmacKey arg]
-  {:post [(global/strict! :gcp.storage/HmacKey %)]}
+  {:post [(global/strict! :gcp.storage/HmacKey % :to-edn)]}
   (when arg
     (cond-> {:secretKey (.getSecretKey arg)}
       (.getMetadata arg) (assoc :metadata
@@ -142,10 +142,10 @@
      :setter-doc nil} [:ref :gcp.storage/HmacKey.HmacKeyMetadata]]
    [:secretKey
     {:getter-doc "Returns the secret key associated with this HMAC key. *"}
-    [:string {:min 1}]]])
+    [:string {:min 1, :gen/max 1}]]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.storage/HmacKey schema,
-              :gcp.storage/HmacKey.HmacKeyMetadata HmacKeyMetadata-schema,
-              :gcp.storage/HmacKey.HmacKeyState HmacKeyState-schema}
-    {:gcp.global/name "gcp.storage.HmacKey"}))
+(global/include-registry!
+  "gcp.storage.HmacKey"
+  {:gcp.storage/HmacKey schema,
+   :gcp.storage/HmacKey.HmacKeyMetadata HmacKeyMetadata-schema,
+   :gcp.storage/HmacKey.HmacKeyState HmacKeyState-schema})

@@ -2,16 +2,16 @@
 (ns gcp.storage.BlobId
   {:doc
      "Google Storage Object identifier. A {@code BlobId} object includes the name of the containing\nbucket, the blob's name and possibly the blob's generation. If {@link #getGeneration()} is {@code\nnull} the identifier refers to the latest blob's generation."
-   :file-git-sha "8f9f5ec4506bde58fbf2351c99f0d67cdcfcd88e"
+   :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.BlobId"
    :gcp.dev/certification
-     {:base-seed 1775175411380
-      :manifest "215ec381-0f5f-5884-ab6d-eb0bb246cd16"
+     {:base-seed 1796776447371
+      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :passed-stages
-        {:smoke 1775175411380 :standard 1775175411381 :stress 1775175411382}
+        {:smoke 1796776447371 :standard 1796776447372 :stress 1796776447373}
       :protocol-hash
-        "f27f34d24f3d81b3e05f9de655c6ce1de28b53e620c5f9c1978cbce793727f86"
-      :timestamp "2026-04-03T00:16:52.693864206Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-09T00:34:08.472322034Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage BlobId]))
 
@@ -19,7 +19,7 @@
 
 (defn ^BlobId from-edn
   [arg]
-  (global/strict! :gcp.storage/BlobId arg)
+  (global/strict! :gcp.storage/BlobId arg :from-edn)
   (cond (string? arg) (BlobId/fromGsUtilUri arg)
         (get arg :gsUtilUri) (BlobId/fromGsUtilUri (get arg :gsUtilUri))
         (and (get arg :bucket) (get arg :name) (get arg :generation))
@@ -33,7 +33,7 @@
 
 (defn to-edn
   [^BlobId arg]
-  {:post [(global/strict! :gcp.storage/BlobId %)]}
+  {:post [(global/strict! :gcp.storage/BlobId % :to-edn)]}
   (when arg
     (cond (and (.getBucket arg) (.getName arg) (.getGeneration arg))
             {:bucket (.getBucket arg),
@@ -62,17 +62,18 @@
      :doc
        "Creates a blob identifier. Generation is set to {@code null}.\n\n@param bucket the name of the bucket that contains the blob\n@param name the name of the blob"}
     [:bucket {:doc "Returns the name of the bucket containing the blob."}
-     [:string {:min 1}]]
-    [:name {:doc "Returns the name of the blob."} [:string {:min 1}]]]
+     [:string {:min 1, :gen/max 1}]]
+    [:name {:doc "Returns the name of the blob."}
+     [:string {:min 1, :gen/max 1}]]]
    [:map
     {:closed true,
      :doc
        "Creates a {@code BlobId} object.\n\n@param bucket name of the containing bucket\n@param name blob's name\n@param generation blob's data generation, used for versioning. If {@code null} the identifier\n    refers to the latest blob's generation"}
     [:bucket {:doc "Returns the name of the bucket containing the blob."}
-     [:string {:min 1}]]
-    [:name {:doc "Returns the name of the blob."} [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
+    [:name {:doc "Returns the name of the blob."}
+     [:string {:min 1, :gen/max 1}]]
     [:generation {:doc "Returns blob's data generation. Used for versioning."}
      :i64]]])
 
-(global/include-schema-registry! (with-meta {:gcp.storage/BlobId schema}
-                                   {:gcp.global/name "gcp.storage.BlobId"}))
+(global/include-registry! "gcp.storage.BlobId" {:gcp.storage/BlobId schema})

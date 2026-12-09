@@ -38,7 +38,11 @@
       :gcp.foreign.io.opentelemetry.api/OpenTelemetry]
      [:blobWriteSessionConfig {:optional true :write-only? true} :gcp.storage/BlobWriteSessionConfigs]
      [:storageRetryStrategy {:optional true :write-only? true} :gcp.storage/StorageRetryStrategy]
-     [:transportOptions {:optional true} (g/instance-schema com.google.cloud.TransportOptions)]]]])
+     [:transportOptions {:optional true} (g/instance-schema com.google.cloud.TransportOptions)]
+     [:enableOtelMetrics {:optional true} :boolean]
+     [:enableOtelDebugMetrics {:optional true} :boolean]
+     [:meterProvider {:optional true} (g/instance-schema io.opentelemetry.api.metrics.MeterProvider)]
+     [:metricInterval {:optional true} :Duration]]]])
 
 (defn ^StorageOptions from-edn
   ([] (from-edn nil))
@@ -71,6 +75,12 @@
        (some->> (:storageRetryStrategy arg) StorageRetryStrategy/from-edn (.setStorageRetryStrategy builder))
        (when-some [transportOptions (get arg :transportOptions)]
          (.setTransportOptions builder transportOptions))
+       (when (some? (get arg :enableOtelMetrics))
+         (.setEnableOtelMetrics builder (boolean (get arg :enableOtelMetrics))))
+       (when (some? (get arg :enableOtelDebugMetrics))
+         (.setEnableOtelDebugMetrics builder (boolean (get arg :enableOtelDebugMetrics))))
+       (some->> (get arg :meterProvider) (.setMeterProvider builder))
+       (some->> (get arg :metricInterval) (.setMetricInterval builder))
        (.build builder)))))
 
 (defn to-edn [^StorageOptions arg]
@@ -87,7 +97,11 @@
     (some? (.getUseJwtAccessWithScope arg)) (assoc :useJwtAccessWithScope (.getUseJwtAccessWithScope arg))
     (.getRetrySettings arg)               (assoc :retrySettings (gax-retrying/RetrySettings-to-edn (.getRetrySettings arg)))
     (.getOpenTelemetry arg)               (assoc :openTelemetry (.getOpenTelemetry arg))
-    (.getTransportOptions arg)            (assoc :transportOptions (.getTransportOptions arg))))
+    (.getTransportOptions arg)            (assoc :transportOptions (.getTransportOptions arg))
+    (some? (.isEnableOtelMetrics arg))      (assoc :enableOtelMetrics (.isEnableOtelMetrics arg))
+    (some? (.isEnableOtelDebugMetrics arg)) (assoc :enableOtelDebugMetrics (.isEnableOtelDebugMetrics arg))
+    (.getMeterProvider arg)                 (assoc :meterProvider (.getMeterProvider arg))
+    (.getMetricInterval arg)                (assoc :metricInterval (.getMetricInterval arg))))
 
 (defn ^String get-library-version
   ([]

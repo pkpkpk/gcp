@@ -2,16 +2,16 @@
 (ns gcp.storage.StorageRoles
   {:doc
      "IAM roles specific to Storage. An overview of the permissions available to Storage and the\ncapabilities they grant can be found in the <a\nhref=\"https://cloud.google.com/storage/docs/access-control/iam\">Google Cloud Storage IAM\ndocumentation.</a>"
-   :file-git-sha "ca6878974eaf83f0237fa7faacd1e664db93e7a1"
+   :file-git-sha "de7aa84951f2a0392d47cdf31b5cd69bb94a1d53"
    :fqcn "com.google.cloud.storage.StorageRoles"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "215ec381-0f5f-5884-ab6d-eb0bb246cd16"
+      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :protocol-hash
-        "4c8153e592bbd21aa5ceea5ac76bb3400f5daf613bb57ad03e7e373f401ca3ad"
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
       :reason :write-only
       :skipped true
-      :timestamp "2026-04-04T03:02:38.882249969Z"}}
+      :timestamp "2026-12-09T00:34:18.867849566Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage StorageRoles]))
 
@@ -19,7 +19,7 @@
 
 (defn ^StorageRoles from-edn
   [arg]
-  (global/strict! :gcp.storage/StorageRoles arg)
+  (global/strict! :gcp.storage/StorageRoles arg :from-edn)
   (case (first (keys arg))
     :objectViewer (StorageRoles/objectViewer)
     :legacyBucketReader (StorageRoles/legacyBucketReader)
@@ -84,6 +84,5 @@
        "Grants the following permissions:\n\n<ul>\n  <li>storage.objects.get\n</ul>"}
     [:legacyObjectReader :nil]]])
 
-(global/include-schema-registry! (with-meta {:gcp.storage/StorageRoles schema}
-                                   {:gcp.global/name
-                                      "gcp.storage.StorageRoles"}))
+(global/include-registry! "gcp.storage.StorageRoles"
+                          {:gcp.storage/StorageRoles schema})

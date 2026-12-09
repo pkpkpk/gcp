@@ -11,9 +11,6 @@
    [gcp.storage.NotificationInfo :as NotificationInfo]
    [gcp.storage.ServiceAccount :as ServiceAccount]
    [gcp.storage.Storage :as S]
-   [gcp.storage.custom.Blob :as Blob]
-   [gcp.storage.custom.Bucket :as Bucket]
-   [gcp.storage.custom.Notification :as Notification]
    [gcp.storage.custom.StorageOptions :as SO])
   (:import
    (com.google.cloud.storage Storage)))
@@ -42,6 +39,13 @@
      :error/message "a Storage client, options map, or nil for default"}
     (g/instance-schema com.google.cloud.storage.Storage)
     :gcp.storage/StorageOptions]
+
+   :gcp.storage/bucket-name
+   [:re
+    {:doc           "A Cloud Storage bucket name (non-empty string without '/')."
+     :error/message "bucket name (not a gs:// URI)"
+     :error/example "my-bucket"}
+    #"^(?!gs://)[^/]+$"]
 
    :gcp.storage/blob-content
    [:or
@@ -78,7 +82,7 @@
    [:map {:closed true :doc "cmd definition for storage.get(bucket)"}
     [:op {:optional true} [:= :gcp.storage/BucketGet]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:opts {:optional true} :gcp.storage/Storage.BucketGetOption]]
 
    :gcp.storage/BucketCreate
@@ -99,7 +103,7 @@
    [:map {:closed true :doc "cmd definition for storage.delete(bucket)"}
     [:op {:optional true} [:= :gcp.storage/BucketDelete]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
 
    :gcp.storage/BucketLockRetentionPolicy
@@ -113,7 +117,7 @@
    [:map {:closed true :doc "cmd definition for storage.list(bucket)"}
     [:op {:optional true} [:= :gcp.storage/BlobList]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:opts {:optional true} :gcp.storage/Storage.BlobListOption]]
 
    :gcp.storage/BlobGet
@@ -215,106 +219,101 @@
     [:map {:closed true}
      [:op {:optional true} [:= :gcp.storage/AclList]]
      [:storage {:optional true} [:ref :gcp.storage/client]]
-     [:bucket :non-empty-string]
+     [:bucket :gcp.storage/bucket-name]
      [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
     [:map {:closed true}
      [:op {:optional true} [:= :gcp.storage/AclList]]
      [:storage {:optional true} [:ref :gcp.storage/client]]
-     [:blobId :gcp.storage/BlobId]
-     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]]
+     [:blobId :gcp.storage/BlobId]]]
 
    :gcp.storage/AclCreate
    [:or {:doc "cmd definition for storage.createAcl(bucket|blobId, acl)"}
     [:map {:closed true}
      [:op {:optional true} [:= :gcp.storage/AclCreate]]
      [:storage {:optional true} [:ref :gcp.storage/client]]
-     [:bucket :non-empty-string]
+     [:bucket :gcp.storage/bucket-name]
      [:acl :gcp.storage/Acl]
      [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
     [:map {:closed true}
      [:op {:optional true} [:= :gcp.storage/AclCreate]]
      [:storage {:optional true} [:ref :gcp.storage/client]]
      [:blobId :gcp.storage/BlobId]
-     [:acl :gcp.storage/Acl]
-     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]]
+     [:acl :gcp.storage/Acl]]]
 
    :gcp.storage/AclGet
    [:or {:doc "cmd definition for storage.getAcl(bucket|blobId, entity)"}
     [:map {:closed true}
      [:op {:optional true} [:= :gcp.storage/AclGet]]
      [:storage {:optional true} [:ref :gcp.storage/client]]
-     [:bucket :non-empty-string]
+     [:bucket :gcp.storage/bucket-name]
      [:entity :gcp.storage/Acl.Entity]
      [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
     [:map {:closed true}
      [:op {:optional true} [:= :gcp.storage/AclGet]]
      [:storage {:optional true} [:ref :gcp.storage/client]]
      [:blobId :gcp.storage/BlobId]
-     [:entity :gcp.storage/Acl.Entity]
-     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]]
+     [:entity :gcp.storage/Acl.Entity]]]
 
    :gcp.storage/AclDelete
    [:or {:doc "cmd definition for storage.deleteAcl(bucket|blobId, entity)"}
     [:map {:closed true}
      [:op {:optional true} [:= :gcp.storage/AclDelete]]
      [:storage {:optional true} [:ref :gcp.storage/client]]
-     [:bucket :non-empty-string]
+     [:bucket :gcp.storage/bucket-name]
      [:entity :gcp.storage/Acl.Entity]
      [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
     [:map {:closed true}
      [:op {:optional true} [:= :gcp.storage/AclDelete]]
      [:storage {:optional true} [:ref :gcp.storage/client]]
      [:blobId :gcp.storage/BlobId]
-     [:entity :gcp.storage/Acl.Entity]
-     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]]
+     [:entity :gcp.storage/Acl.Entity]]]
 
    :gcp.storage/AclUpdate
    [:or {:doc "cmd definition for storage.updateAcl(bucket|blobId, acl)"}
     [:map {:closed true}
      [:op {:optional true} [:= :gcp.storage/AclUpdate]]
      [:storage {:optional true} [:ref :gcp.storage/client]]
-     [:bucket :non-empty-string]
+     [:bucket :gcp.storage/bucket-name]
      [:acl :gcp.storage/Acl]
      [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
     [:map {:closed true}
      [:op {:optional true} [:= :gcp.storage/AclUpdate]]
      [:storage {:optional true} [:ref :gcp.storage/client]]
      [:blobId :gcp.storage/BlobId]
-     [:acl :gcp.storage/Acl]
-     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]]
+     [:acl :gcp.storage/Acl]]]
 
    :gcp.storage/DefaultAclList
    [:map {:closed true :doc "cmd definition for storage.listDefaultAcls(bucket)"}
     [:op {:optional true} [:= :gcp.storage/DefaultAclList]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]]
+    [:bucket :gcp.storage/bucket-name]]
 
    :gcp.storage/DefaultAclGet
    [:map {:closed true :doc "cmd definition for storage.getDefaultAcl(bucket, entity)"}
     [:op {:optional true} [:= :gcp.storage/DefaultAclGet]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:entity :gcp.storage/Acl.Entity]]
 
    :gcp.storage/DefaultAclCreate
    [:map {:closed true :doc "cmd definition for storage.createDefaultAcl(bucket, acl)"}
     [:op {:optional true} [:= :gcp.storage/DefaultAclCreate]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:acl :gcp.storage/Acl]]
 
    :gcp.storage/DefaultAclUpdate
    [:map {:closed true :doc "cmd definition for storage.updateDefaultAcl(bucket, acl)"}
     [:op {:optional true} [:= :gcp.storage/DefaultAclUpdate]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:acl :gcp.storage/Acl]]
 
    :gcp.storage/DefaultAclDelete
    [:map {:closed true :doc "cmd definition for storage.deleteDefaultAcl(bucket, entity)"}
     [:op {:optional true} [:= :gcp.storage/DefaultAclDelete]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:entity :gcp.storage/Acl.Entity]]
 
    :gcp.storage/HmacKeysList
@@ -356,41 +355,41 @@
    [:map {:closed true :doc "cmd definition for storage.listNotifications(bucket)"}
     [:op {:optional true} [:= :gcp.storage/NotificationsList]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]]
+    [:bucket :gcp.storage/bucket-name]]
 
    :gcp.storage/NotificationGet
    [:map {:closed true :doc "cmd definition for storage.getNotification(bucket, notificationId)"}
     [:op {:optional true} [:= :gcp.storage/NotificationGet]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:notificationId :non-empty-string]]
 
    :gcp.storage/NotificationCreate
    [:map {:closed true :doc "cmd definition for storage.createNotification(bucket, notificationInfo)"}
     [:op {:optional true} [:= :gcp.storage/NotificationCreate]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:notificationInfo :gcp.storage/NotificationInfo]]
 
    :gcp.storage/NotificationDelete
    [:map {:closed true :doc "cmd definition for storage.deleteNotification(bucket, notificationId)"}
     [:op {:optional true} [:= :gcp.storage/NotificationDelete]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:notificationId :non-empty-string]]
 
    :gcp.storage/IamPolicyGet
    [:map {:closed true :doc "cmd definition for storage.getIamPolicy(bucket)"}
     [:op {:optional true} [:= :gcp.storage/IamPolicyGet]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
 
    :gcp.storage/IamPolicySet
    [:map {:closed true :doc "cmd definition for storage.setIamPolicy(bucket, policy)"}
     [:op {:optional true} [:= :gcp.storage/IamPolicySet]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:policy ::cloud/Policy]
     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
 
@@ -398,7 +397,7 @@
    [:map {:closed true :doc "cmd definition for storage.testIamPermissions(bucket, permissions)"}
     [:op {:optional true} [:= :gcp.storage/IamPermissionsTest]]
     [:storage {:optional true} [:ref :gcp.storage/client]]
-    [:bucket :non-empty-string]
+    [:bucket :gcp.storage/bucket-name]
     [:permissions [:sequential :string]]
     [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]})
 
@@ -433,7 +432,7 @@
   (let [client (client storage)
         opts (S/BucketListOption-Array-from-edn opts)
         res (.list client opts)]
-    (map Bucket/to-edn (seq (.iterateAll res)))))
+    (map BucketInfo/to-edn (seq (.iterateAll res)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BucketGet
@@ -441,13 +440,13 @@
 (def ^:private BucketGet-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.storage/BucketGet]]]
-      [:bucket [:catn [:bucket :non-empty-string]]]]
+      [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]]
    2 [:altn
-      [:bucket-opts [:catn [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BucketGetOption]]]
-      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :non-empty-string]]]]
+      [:bucket-opts [:catn [:bucket :gcp.storage/bucket-name] [:opts :gcp.storage/Storage.BucketGetOption]]]
+      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name]]]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:opts :gcp.storage/Storage.BucketGetOption]]})
 
 (dwim/defdwim ->BucketGet
@@ -464,7 +463,7 @@
 (defmethod execute! :gcp.storage/BucketGet [{:keys [storage bucket opts]}]
   (let [client (client storage)
         opts (S/BucketGetOption-Array-from-edn opts)]
-    (Bucket/to-edn (.get client bucket opts))))
+    (BucketInfo/to-edn (.get client bucket opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BucketCreate
@@ -496,7 +495,7 @@
   (let [client (client storage)
         info (BucketInfo/from-edn bucketInfo)
         opts (S/BucketTargetOption-Array-from-edn opts)]
-    (Bucket/to-edn (.create client info opts))))
+    (BucketInfo/to-edn (.create client info opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BucketUpdate
@@ -528,7 +527,7 @@
   (let [client (client storage)
         info (BucketInfo/from-edn bucketInfo)
         opts (S/BucketTargetOption-Array-from-edn opts)]
-    (Bucket/to-edn (.update client info opts))))
+    (BucketInfo/to-edn (.update client info opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BucketDelete
@@ -536,13 +535,13 @@
 (def ^:private BucketDelete-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.storage/BucketDelete]]]
-      [:bucket [:catn [:bucket :non-empty-string]]]]
+      [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]]
    2 [:altn
-      [:bucket-opts [:catn [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :non-empty-string]]]]
+      [:bucket-opts [:catn [:bucket :gcp.storage/bucket-name] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name]]]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
 (dwim/defdwim ->BucketDelete
@@ -591,7 +590,7 @@
   (let [client (client storage)
         info (BucketInfo/from-edn bucketInfo)
         opts (S/BucketTargetOption-Array-from-edn opts)]
-    (Bucket/to-edn (.lockRetentionPolicy client info opts))))
+    (BucketInfo/to-edn (.lockRetentionPolicy client info opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BlobList
@@ -599,13 +598,13 @@
 (def ^:private BlobList-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.storage/BlobList]]]
-      [:bucket [:catn [:bucket :non-empty-string]]]]
+      [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]]
    2 [:altn
-      [:bucket-opts [:catn [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BlobListOption]]]
-      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :non-empty-string]]]]
+      [:bucket-opts [:catn [:bucket :gcp.storage/bucket-name] [:opts :gcp.storage/Storage.BlobListOption]]]
+      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name]]]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:opts :gcp.storage/Storage.BlobListOption]]})
 
 (dwim/defdwim ->BlobList
@@ -623,7 +622,7 @@
   (let [client (client storage)
         opts (S/BlobListOption-Array-from-edn opts)
         res (.list client bucket opts)]
-    (map Blob/to-edn (seq (.iterateAll res)))))
+    (map BlobInfo/to-edn (seq (.iterateAll res)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BlobGet
@@ -633,16 +632,16 @@
       [:cmd [:catn [:cmd :gcp.storage/BlobGet]]]
       [:blobId [:catn [:blobId :gcp.storage/BlobId]]]]
    2 [:altn
-      [:bucket-name [:catn [:bucket :non-empty-string] [:name :non-empty-string]]]
+      [:bucket-name [:catn [:bucket :gcp.storage/bucket-name] [:name :non-empty-string]]]
       [:id-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobGetOption]]]
       [:client-id [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]]
    3 [:altn
-      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:name :non-empty-string]]]
-      [:bucket-name-opts [:catn [:bucket :non-empty-string] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobGetOption]]]
+      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:name :non-empty-string]]]
+      [:bucket-name-opts [:catn [:bucket :gcp.storage/bucket-name] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobGetOption]]]
       [:client-id-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobGetOption]]]]
    4 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:name :non-empty-string]
       [:opts :gcp.storage/Storage.BlobGetOption]]})
 
@@ -662,7 +661,7 @@
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobGetOption-Array-from-edn opts)]
-    (Blob/to-edn (.get client id opts))))
+    (BlobInfo/to-edn (.get client id opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BlobGetMany
@@ -688,7 +687,7 @@
 (defmethod execute! :gcp.storage/BlobGetMany [{:keys [storage blobIds]}]
   (let [client (client storage)
         ids (into-array com.google.cloud.storage.BlobId (map BlobId/from-edn blobIds))]
-    (map Blob/to-edn (.get client ids))))
+    (map BlobInfo/to-edn (.get client ids))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BlobCreate
@@ -745,19 +744,19 @@
         is-stream (instance? java.io.InputStream content)]
     (cond
       (and is-stream bufferSize)
-      (Blob/to-edn (.createFrom client info ^java.io.InputStream content ^int bufferSize (S/BlobWriteOption-Array-from-edn opts)))
+      (BlobInfo/to-edn (.createFrom client info ^java.io.InputStream content ^int bufferSize (S/BlobWriteOption-Array-from-edn opts)))
       is-stream
-      (Blob/to-edn (.createFrom client info ^java.io.InputStream content (S/BlobWriteOption-Array-from-edn opts)))
+      (BlobInfo/to-edn (.createFrom client info ^java.io.InputStream content (S/BlobWriteOption-Array-from-edn opts)))
       (and is-path bufferSize)
-      (Blob/to-edn (.createFrom client info ^java.nio.file.Path content ^int bufferSize (S/BlobWriteOption-Array-from-edn opts)))
+      (BlobInfo/to-edn (.createFrom client info ^java.nio.file.Path content ^int bufferSize (S/BlobWriteOption-Array-from-edn opts)))
       is-path
-      (Blob/to-edn (.createFrom client info ^java.nio.file.Path content (S/BlobWriteOption-Array-from-edn opts)))
+      (BlobInfo/to-edn (.createFrom client info ^java.nio.file.Path content (S/BlobWriteOption-Array-from-edn opts)))
       (and content offset length)
-      (Blob/to-edn (.create client info ^bytes content ^int offset ^int length (S/BlobTargetOption-Array-from-edn opts)))
+      (BlobInfo/to-edn (.create client info ^bytes content ^int offset ^int length (S/BlobTargetOption-Array-from-edn opts)))
       content
-      (Blob/to-edn (.create client info ^bytes content (S/BlobTargetOption-Array-from-edn opts)))
+      (BlobInfo/to-edn (.create client info ^bytes content (S/BlobTargetOption-Array-from-edn opts)))
       :else
-      (Blob/to-edn (.create client info (S/BlobTargetOption-Array-from-edn opts))))))
+      (BlobInfo/to-edn (.create client info (S/BlobTargetOption-Array-from-edn opts))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BlobWriteSession
@@ -821,7 +820,7 @@
   (let [client (client storage)
         info (BlobInfo/from-edn blobInfo)
         opts (S/BlobTargetOption-Array-from-edn opts)]
-    (Blob/to-edn (.update client info opts))))
+    (BlobInfo/to-edn (.update client info opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BlobUpdateMany
@@ -847,7 +846,7 @@
 (defmethod execute! :gcp.storage/BlobUpdateMany [{:keys [storage blobInfos]}]
   (let [client (client storage)
         infos (into-array com.google.cloud.storage.BlobInfo (map BlobInfo/from-edn blobInfos))]
-    (map Blob/to-edn (.update client infos))))
+    (map BlobInfo/to-edn (.update client infos))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BlobDelete
@@ -857,16 +856,16 @@
       [:cmd [:catn [:cmd :gcp.storage/BlobDelete]]]
       [:blobId [:catn [:blobId :gcp.storage/BlobId]]]]
    2 [:altn
-      [:bucket-name [:catn [:bucket :non-empty-string] [:name :non-empty-string]]]
+      [:bucket-name [:catn [:bucket :gcp.storage/bucket-name] [:name :non-empty-string]]]
       [:id-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]
       [:client-id [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]]
    3 [:altn
-      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:name :non-empty-string]]]
-      [:bucket-name-opts [:catn [:bucket :non-empty-string] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobSourceOption]]]
+      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:name :non-empty-string]]]
+      [:bucket-name-opts [:catn [:bucket :gcp.storage/bucket-name] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobSourceOption]]]
       [:client-id-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]]
    4 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:name :non-empty-string]
       [:opts :gcp.storage/Storage.BlobSourceOption]]})
 
@@ -922,16 +921,16 @@
       [:cmd [:catn [:cmd :gcp.storage/BlobRead]]]
       [:blobId [:catn [:blobId :gcp.storage/BlobId]]]]
    2 [:altn
-      [:bucket-name [:catn [:bucket :non-empty-string] [:name :non-empty-string]]]
+      [:bucket-name [:catn [:bucket :gcp.storage/bucket-name] [:name :non-empty-string]]]
       [:id-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]
       [:client-id [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]]
    3 [:altn
-      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:name :non-empty-string]]]
-      [:bucket-name-opts [:catn [:bucket :non-empty-string] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobSourceOption]]]
+      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:name :non-empty-string]]]
+      [:bucket-name-opts [:catn [:bucket :gcp.storage/bucket-name] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobSourceOption]]]
       [:client-id-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]]
    4 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:name :non-empty-string]
       [:opts :gcp.storage/Storage.BlobSourceOption]]})
 
@@ -977,7 +976,7 @@
 (defmethod execute! :gcp.storage/BlobMove [{:keys [storage request]}]
   (let [client (client storage)
         req (S/MoveBlobRequest-from-edn request)]
-    (Blob/to-edn (.move client req))))
+    (BlobInfo/to-edn (.moveBlob client req))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BlobDownload
@@ -1044,7 +1043,7 @@
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobRestoreOption-Array-from-edn opts)]
-    (Blob/to-edn (.restore client id opts))))
+    (BlobInfo/to-edn (.restore client id opts))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BlobSignUrl
@@ -1082,7 +1081,7 @@
   (let [client (client storage)
         info (BlobInfo/from-edn blobInfo)
         opts (S/SignUrlOption-Array-from-edn opts)]
-    (.signUrl client info duration unit opts)))
+    (.signUrl client info (long duration) unit opts)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! AclList
@@ -1091,15 +1090,15 @@
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.storage/AclList]]]
       [:blobId [:catn [:blobId :gcp.storage/BlobId]]]
-      [:bucket [:catn [:bucket :non-empty-string]]]]
+      [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]]
    2 [:altn
       [:client-blobId [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]
-      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :non-empty-string]]]
-      [:blobId-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:bucket-opts [:catn [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
-   3 [:altn
-      [:client-blobId-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:client-bucket-opts [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BucketSourceOption]]]]})
+      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name]]]
+      [:bucket-opts [:catn [:bucket :gcp.storage/bucket-name] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
 (dwim/defdwim ->AclList
               {:facade    gcp.storage/list-acls
@@ -1114,12 +1113,12 @@
                                   (some? opts)   (assoc :opts opts))))})
 
 (defmethod execute! :gcp.storage/AclList [{:keys [storage bucket blobId opts]}]
-  (let [client (client storage)
-        opts (S/BucketSourceOption-Array-from-edn opts)]
+  (let [client (client storage)]
     (if bucket
-      (map Acl/to-edn (.listAcls client bucket opts))
+      (let [opts (S/BucketSourceOption-Array-from-edn opts)]
+        (map Acl/to-edn (.listAcls client bucket opts)))
       (let [id (BlobId/from-edn blobId)]
-        (map Acl/to-edn (.listAcls client id opts))))))
+        (map Acl/to-edn (.listAcls client id))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! AclCreate
@@ -1128,15 +1127,16 @@
   {1 [:catn [:cmd :gcp.storage/AclCreate]]
    2 [:altn
       [:blobId-acl [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
-      [:bucket-acl [:catn [:bucket :non-empty-string] [:acl :gcp.storage/Acl]]]]
+      [:bucket-acl [:catn [:bucket :gcp.storage/bucket-name] [:acl :gcp.storage/Acl]]]]
    3 [:altn
       [:client-blobId-acl [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
-      [:client-bucket-acl [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:acl :gcp.storage/Acl]]]
-      [:blobId-acl-opts [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:bucket-acl-opts [:catn [:bucket :non-empty-string] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
-   4 [:altn
-      [:client-blobId-acl-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:client-bucket-acl-opts [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]})
+      [:client-bucket-acl [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:acl :gcp.storage/Acl]]]
+      [:bucket-acl-opts [:catn [:bucket :gcp.storage/bucket-name] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:acl :gcp.storage/Acl]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
 (dwim/defdwim ->AclCreate
               {:facade    gcp.storage/create-acl
@@ -1153,12 +1153,12 @@
 
 (defmethod execute! :gcp.storage/AclCreate [{:keys [storage bucket blobId acl opts]}]
   (let [client (client storage)
-        opts (S/BucketSourceOption-Array-from-edn opts)
         acl-obj (Acl/from-edn acl)]
     (if bucket
-      (Acl/to-edn (.createAcl client bucket acl-obj opts))
+      (let [opts (S/BucketSourceOption-Array-from-edn opts)]
+        (Acl/to-edn (.createAcl client bucket acl-obj opts)))
       (let [id (BlobId/from-edn blobId)]
-        (Acl/to-edn (.createAcl client id acl-obj opts))))))
+        (Acl/to-edn (.createAcl client id acl-obj))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! AclGet
@@ -1167,15 +1167,16 @@
   {1 [:catn [:cmd :gcp.storage/AclGet]]
    2 [:altn
       [:blobId-entity [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]
-      [:bucket-entity [:catn [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity]]]]
+      [:bucket-entity [:catn [:bucket :gcp.storage/bucket-name] [:entity :gcp.storage/Acl.Entity]]]]
    3 [:altn
       [:client-blobId-entity [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]
-      [:client-bucket-entity [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity]]]
-      [:blobId-entity-opts [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:bucket-entity-opts [:catn [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
-   4 [:altn
-      [:client-blobId-entity-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:client-bucket-entity-opts [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]})
+      [:client-bucket-entity [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:entity :gcp.storage/Acl.Entity]]]
+      [:bucket-entity-opts [:catn [:bucket :gcp.storage/bucket-name] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:entity :gcp.storage/Acl.Entity]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
 (dwim/defdwim ->AclGet
               {:facade    gcp.storage/get-acl
@@ -1192,12 +1193,12 @@
 
 (defmethod execute! :gcp.storage/AclGet [{:keys [storage bucket blobId entity opts]}]
   (let [client (client storage)
-        opts (S/BucketSourceOption-Array-from-edn opts)
         ent (Acl/Entity-from-edn entity)]
     (if bucket
-      (Acl/to-edn (.getAcl client bucket ent opts))
+      (let [opts (S/BucketSourceOption-Array-from-edn opts)]
+        (Acl/to-edn (.getAcl client bucket ent opts)))
       (let [id (BlobId/from-edn blobId)]
-        (Acl/to-edn (.getAcl client id ent opts))))))
+        (Acl/to-edn (.getAcl client id ent))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! AclDelete
@@ -1206,15 +1207,16 @@
   {1 [:catn [:cmd :gcp.storage/AclDelete]]
    2 [:altn
       [:blobId-entity [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]
-      [:bucket-entity [:catn [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity]]]]
+      [:bucket-entity [:catn [:bucket :gcp.storage/bucket-name] [:entity :gcp.storage/Acl.Entity]]]]
    3 [:altn
       [:client-blobId-entity [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity]]]
-      [:client-bucket-entity [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity]]]
-      [:blobId-entity-opts [:catn [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:bucket-entity-opts [:catn [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
-   4 [:altn
-      [:client-blobId-entity-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:client-bucket-entity-opts [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]})
+      [:client-bucket-entity [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:entity :gcp.storage/Acl.Entity]]]
+      [:bucket-entity-opts [:catn [:bucket :gcp.storage/bucket-name] [:entity :gcp.storage/Acl.Entity] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:entity :gcp.storage/Acl.Entity]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
 (dwim/defdwim ->AclDelete
               {:facade    gcp.storage/delete-acl
@@ -1231,12 +1233,12 @@
 
 (defmethod execute! :gcp.storage/AclDelete [{:keys [storage bucket blobId entity opts]}]
   (let [client (client storage)
-        opts (S/BucketSourceOption-Array-from-edn opts)
         ent (Acl/Entity-from-edn entity)]
     (if bucket
-      (.deleteAcl client bucket ent opts)
+      (let [opts (S/BucketSourceOption-Array-from-edn opts)]
+        (.deleteAcl client bucket ent opts))
       (let [id (BlobId/from-edn blobId)]
-        (.deleteAcl client id ent opts)))))
+        (.deleteAcl client id ent)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! AclUpdate
@@ -1245,15 +1247,16 @@
   {1 [:catn [:cmd :gcp.storage/AclUpdate]]
    2 [:altn
       [:blobId-acl [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
-      [:bucket-acl [:catn [:bucket :non-empty-string] [:acl :gcp.storage/Acl]]]]
+      [:bucket-acl [:catn [:bucket :gcp.storage/bucket-name] [:acl :gcp.storage/Acl]]]]
    3 [:altn
       [:client-blobId-acl [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
-      [:client-bucket-acl [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:acl :gcp.storage/Acl]]]
-      [:blobId-acl-opts [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:bucket-acl-opts [:catn [:bucket :non-empty-string] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
-   4 [:altn
-      [:client-blobId-acl-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:client-bucket-acl-opts [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]})
+      [:client-bucket-acl [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:acl :gcp.storage/Acl]]]
+      [:bucket-acl-opts [:catn [:bucket :gcp.storage/bucket-name] [:acl :gcp.storage/Acl] [:opts :gcp.storage/Storage.BucketSourceOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:acl :gcp.storage/Acl]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
 (dwim/defdwim ->AclUpdate
               {:facade    gcp.storage/update-acl
@@ -1270,12 +1273,12 @@
 
 (defmethod execute! :gcp.storage/AclUpdate [{:keys [storage bucket blobId acl opts]}]
   (let [client (client storage)
-        opts (S/BucketSourceOption-Array-from-edn opts)
         acl-obj (Acl/from-edn acl)]
     (if bucket
-      (Acl/to-edn (.updateAcl client bucket acl-obj opts))
+      (let [opts (S/BucketSourceOption-Array-from-edn opts)]
+        (Acl/to-edn (.updateAcl client bucket acl-obj opts)))
       (let [id (BlobId/from-edn blobId)]
-        (Acl/to-edn (.updateAcl client id acl-obj opts))))))
+        (Acl/to-edn (.updateAcl client id acl-obj))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DefaultAclList
@@ -1283,10 +1286,10 @@
 (def ^:private DefaultAclList-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.storage/DefaultAclList]]]
-      [:bucket [:catn [:bucket :non-empty-string]]]]
+      [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]]
    2 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]]})
+      [:bucket :gcp.storage/bucket-name]]})
 
 (dwim/defdwim ->DefaultAclList
               {:facade    gcp.storage/list-default-acls
@@ -1308,11 +1311,11 @@
 (def ^:private DefaultAclGet-arities
   {1 [:catn [:cmd :gcp.storage/DefaultAclGet]]
    2 [:catn
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:entity :gcp.storage/Acl.Entity]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:entity :gcp.storage/Acl.Entity]]})
 
 (dwim/defdwim ->DefaultAclGet
@@ -1337,11 +1340,11 @@
 (def ^:private DefaultAclCreate-arities
   {1 [:catn [:cmd :gcp.storage/DefaultAclCreate]]
    2 [:catn
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:acl :gcp.storage/Acl]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:acl :gcp.storage/Acl]]})
 
 (dwim/defdwim ->DefaultAclCreate
@@ -1366,11 +1369,11 @@
 (def ^:private DefaultAclUpdate-arities
   {1 [:catn [:cmd :gcp.storage/DefaultAclUpdate]]
    2 [:catn
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:acl :gcp.storage/Acl]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:acl :gcp.storage/Acl]]})
 
 (dwim/defdwim ->DefaultAclUpdate
@@ -1395,11 +1398,11 @@
 (def ^:private DefaultAclDelete-arities
   {1 [:catn [:cmd :gcp.storage/DefaultAclDelete]]
    2 [:catn
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:entity :gcp.storage/Acl.Entity]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:entity :gcp.storage/Acl.Entity]]})
 
 (dwim/defdwim ->DefaultAclDelete
@@ -1584,10 +1587,10 @@
 (def ^:private NotificationsList-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.storage/NotificationsList]]]
-      [:bucket [:catn [:bucket :non-empty-string]]]]
+      [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]]
    2 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]]})
+      [:bucket :gcp.storage/bucket-name]]})
 
 (dwim/defdwim ->NotificationsList
               {:facade    gcp.storage/list-notifications
@@ -1601,7 +1604,7 @@
 
 (defmethod execute! :gcp.storage/NotificationsList [{:keys [storage bucket]}]
   (let [client (client storage)]
-    (.listNotifications client bucket)))
+    (map NotificationInfo/to-edn (.listNotifications client bucket))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! NotificationGet
@@ -1609,11 +1612,11 @@
 (def ^:private NotificationGet-arities
   {1 [:catn [:cmd :gcp.storage/NotificationGet]]
    2 [:catn
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:notificationId :non-empty-string]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:notificationId :non-empty-string]]})
 
 (dwim/defdwim ->NotificationGet
@@ -1629,7 +1632,7 @@
 
 (defmethod execute! :gcp.storage/NotificationGet [{:keys [storage bucket notificationId]}]
   (let [client (client storage)]
-    (.getNotification client bucket notificationId)))
+    (NotificationInfo/to-edn (.getNotification client bucket notificationId))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! NotificationCreate
@@ -1637,11 +1640,11 @@
 (def ^:private NotificationCreate-arities
   {1 [:catn [:cmd :gcp.storage/NotificationCreate]]
    2 [:catn
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:notificationInfo :gcp.storage/NotificationInfo]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:notificationInfo :gcp.storage/NotificationInfo]]})
 
 (dwim/defdwim ->NotificationCreate
@@ -1658,7 +1661,7 @@
 (defmethod execute! :gcp.storage/NotificationCreate [{:keys [storage bucket notificationInfo]}]
   (let [client (client storage)
         info (NotificationInfo/from-edn notificationInfo)]
-    (.createNotification client bucket info)))
+    (NotificationInfo/to-edn (.createNotification client bucket info))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! NotificationDelete
@@ -1666,11 +1669,11 @@
 (def ^:private NotificationDelete-arities
   {1 [:catn [:cmd :gcp.storage/NotificationDelete]]
    2 [:catn
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:notificationId :non-empty-string]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:notificationId :non-empty-string]]})
 
 (dwim/defdwim ->NotificationDelete
@@ -1694,13 +1697,13 @@
 (def ^:private IamPolicyGet-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.storage/IamPolicyGet]]]
-      [:bucket [:catn [:bucket :non-empty-string]]]]
+      [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]]
    2 [:altn
-      [:bucket-opts [:catn [:bucket :non-empty-string] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :non-empty-string]]]]
+      [:bucket-opts [:catn [:bucket :gcp.storage/bucket-name] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name]]]]
    3 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
 (dwim/defdwim ->IamPolicyGet
@@ -1717,7 +1720,7 @@
 (defmethod execute! :gcp.storage/IamPolicyGet [{:keys [storage bucket opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)]
-    (.getIamPolicy client bucket opts)))
+    (some-> (.getIamPolicy client bucket opts) cloud/Policy-to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! IamPolicySet
@@ -1725,14 +1728,14 @@
 (def ^:private IamPolicySet-arities
   {1 [:catn [:cmd :gcp.storage/IamPolicySet]]
    2 [:catn
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:policy ::cloud/Policy]]
    3 [:altn
-      [:bucket-policy-opts [:catn [:bucket :non-empty-string] [:policy ::cloud/Policy] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:client-bucket-policy [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:policy ::cloud/Policy]]]]
+      [:bucket-policy-opts [:catn [:bucket :gcp.storage/bucket-name] [:policy ::cloud/Policy] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket-policy [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:policy ::cloud/Policy]]]]
    4 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:policy ::cloud/Policy]
       [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
@@ -1750,8 +1753,9 @@
 
 (defmethod execute! :gcp.storage/IamPolicySet [{:keys [storage bucket policy opts]}]
   (let [client (client storage)
+        policy (cloud/Policy-from-edn policy)
         opts (S/BucketSourceOption-Array-from-edn opts)]
-    (.setIamPolicy client bucket ^com.google.cloud.Policy policy opts)))
+    (some-> (.setIamPolicy client bucket policy opts) cloud/Policy-to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! IamPermissionsTest
@@ -1759,14 +1763,14 @@
 (def ^:private IamPermissionsTest-arities
   {1 [:catn [:cmd :gcp.storage/IamPermissionsTest]]
    2 [:catn
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:permissions [:sequential :string]]]
    3 [:altn
-      [:bucket-perms-opts [:catn [:bucket :non-empty-string] [:permissions [:sequential :string]] [:opts :gcp.storage/Storage.BucketSourceOption]]]
-      [:client-bucket-perms [:catn [:client :gcp.storage/client] [:bucket :non-empty-string] [:permissions [:sequential :string]]]]]
+      [:bucket-perms-opts [:catn [:bucket :gcp.storage/bucket-name] [:permissions [:sequential :string]] [:opts :gcp.storage/Storage.BucketSourceOption]]]
+      [:client-bucket-perms [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:permissions [:sequential :string]]]]]
    4 [:catn
       [:client :gcp.storage/client]
-      [:bucket :non-empty-string]
+      [:bucket :gcp.storage/bucket-name]
       [:permissions [:sequential :string]]
       [:opts :gcp.storage/Storage.BucketSourceOption]]})
 
@@ -1784,6 +1788,7 @@
 
 (defmethod execute! :gcp.storage/IamPermissionsTest [{:keys [storage bucket permissions opts]}]
   (let [client (client storage)
+        permissions (vec permissions)
         opts (S/BucketSourceOption-Array-from-edn opts)]
     (into [] (.testIamPermissions client bucket permissions opts))))
 

@@ -572,24 +572,88 @@
                       new-mappings))
                   mappings)))))))))
 
+(defn- escape-regex-literal [s]
+  (string/replace s #"([\\^$.|?*+()\[\]{}])" "\\\\$1"))
+
+(defn- expand-path-template-pattern [pat]
+  (loop [i 0
+         sb (StringBuilder.)]
+    (if (>= i (count pat))
+      (str sb)
+      (cond
+        (and (< (inc i) (count pat))
+             (= \* (.charAt pat i))
+             (= \* (.charAt pat (inc i))))
+        (do (.append sb ".+")
+            (recur (+ i 2) sb))
+
+        (= \* (.charAt pat i))
+        (do (.append sb "[^/]+")
+            (recur (inc i) sb))
+
+        :else
+        (let [c (subs pat i (inc i))]
+          (.append sb (escape-regex-literal c))
+          (recur (inc i) sb))))))
+
+(defn- path-template->regex
+  "Converts a com.google.api.pathtemplate.PathTemplate string into an anchored regex."
+  [tpl]
+  (when (string? tpl)
+    (let [sb (StringBuilder. "^")
+          n (count tpl)]
+      (loop [i 0]
+        (if (>= i n)
+          (do (.append sb "$")
+              (str sb))
+          (let [open (.indexOf ^String tpl (int \{) (int i))]
+            (if (neg? open)
+              (do (.append sb (escape-regex-literal (subs tpl i)))
+                  (.append sb "$")
+                  (str sb))
+              (let [close (.indexOf ^String tpl (int \}) (inc open))]
+                (if (neg? close)
+                  (do (.append sb (escape-regex-literal (subs tpl i)))
+                      (.append sb "$")
+                      (str sb))
+                  (do
+                    (when (> open i)
+                      (.append sb (escape-regex-literal (subs tpl i open))))
+                    (let [inner (subs tpl (inc open) close)
+                          eq-idx (.indexOf ^String inner (int \=))
+                          rhs (when (>= eq-idx 0) (subs inner (inc eq-idx)))]
+                      (.append sb (cond
+                                    (nil? rhs) "[^/]+"
+                                    (= rhs "**") ".+"
+                                    (= rhs "*") "[^/]+"
+                                    :else (expand-path-template-pattern rhs))))
+                    (recur (inc close))))))))))))
+
 (defn- extract-regex-from-expr [expr parent-decl]
   (cond
     (instance? StringLiteralExpr expr)
     (.getValue ^StringLiteralExpr expr)
 
     (instance? MethodCallExpr expr)
-    (let [mce ^MethodCallExpr expr]
-      (when (and (= "compile" (.getNameAsString mce))
-                 (let [s (if (.isPresent (.getScope mce))
-                           (let [scope (.get (.getScope mce))]
-                             (if (instance? NameExpr scope)
-                               (.getNameAsString ^NameExpr scope)
-                               (.toString scope)))
-                           "Pattern")]
-                   (or (= "Pattern" s) (= "java.util.regex.Pattern" s))))
-        (let [args (.getArguments mce)]
-          (when (and (seq args))
-            (extract-regex-from-expr (first args) parent-decl)))))
+    (let [mce ^MethodCallExpr expr
+          m-name (.getNameAsString mce)
+          scope-str (when (.isPresent (.getScope mce))
+                      (let [scope (.get (.getScope mce))]
+                        (if (instance? NameExpr scope)
+                          (.getNameAsString ^NameExpr scope)
+                          (.toString scope))))
+          args (.getArguments mce)]
+      (cond
+        (and (= "compile" m-name)
+             (or (nil? scope-str) (= "Pattern" scope-str) (= "java.util.regex.Pattern" scope-str))
+             (seq args))
+        (extract-regex-from-expr (first args) parent-decl)
+
+        (and (contains? #{"create" "createWithoutUrlEncoding"} m-name)
+             (or (= "PathTemplate" scope-str) (= "com.google.api.pathtemplate.PathTemplate" scope-str))
+             (seq args))
+        (some-> (extract-regex-from-expr (first args) parent-decl)
+                path-template->regex)))
 
     (instance? NameExpr expr)
     (let [name (.getNameAsString ^NameExpr expr)]
@@ -614,28 +678,65 @@
 
     :else nil))
 
-(defn- extract-parameter-regexes [^MethodDeclaration m parent-decl]
-  (let [body (when (.isPresent (.getBody m)) (.get (.getBody m)))
-        mce-calls (when body (.findAll body MethodCallExpr))
-        params (mapv #(.getNameAsString %) (.getParameters m))]
-    (reduce
-      (fn [acc mce]
-        (if (and (= "matcher" (.getNameAsString mce))
-                 (.isPresent (.getScope mce)))
-          (let [args (.getArguments mce)]
-            (if (and (= 1 (count args))
-                     (instance? NameExpr (first args))
-                     (some #(= (.getNameAsString ^NameExpr (first args)) %) params))
-              (let [param-name (.getNameAsString ^NameExpr (first args))
-                    scope (.get (.getScope mce))
-                    regex (extract-regex-from-expr scope parent-decl)]
-                (if regex
-                  (assoc acc param-name regex)
-                  acc))
-              acc))
-          acc))
-      {}
-      mce-calls)))
+(defn- extract-parameter-regexes
+  ([^MethodDeclaration m ^TypeDeclaration parent-decl]
+   (extract-parameter-regexes m parent-decl #{}))
+  ([^MethodDeclaration m ^TypeDeclaration parent-decl visited]
+   (let [body (when (.isPresent (.getBody m)) (.get (.getBody m)))
+         mce-calls (when body (.findAll body MethodCallExpr))
+         params (mapv #(.getNameAsString %) (.getParameters m))
+         param-set (set params)]
+     (reduce
+       (fn [acc ^MethodCallExpr mce]
+         (let [m-name (.getNameAsString mce)
+               args (.getArguments mce)
+               has-scope? (.isPresent (.getScope mce))
+               scope-node (when has-scope? (.get (.getScope mce)))]
+           (cond
+             (and has-scope?
+                  (or (and (= "matcher" m-name) (= 1 (count args)))
+                      (and (contains? #{"validatedMatch" "matches" "match"} m-name) (seq args)))
+                  (instance? NameExpr (first args))
+                  (contains? param-set (.getNameAsString ^NameExpr (first args))))
+             (let [param-name (.getNameAsString ^NameExpr (first args))
+                   regex (extract-regex-from-expr scope-node parent-decl)]
+               (if regex
+                 (assoc acc param-name regex)
+                 acc))
+
+             (and (or (not has-scope?) (= "this" (.toString scope-node)))
+                  (seq args))
+             (let [arity (count args)
+                   sig [m-name arity]]
+               (if (contains? visited sig)
+                 acc
+                 (let [helpers (filter (fn [member]
+                                         (and (instance? MethodDeclaration member)
+                                              (= m-name (.getNameAsString ^MethodDeclaration member))
+                                              (= arity (.size (.getParameters ^MethodDeclaration member)))))
+                                       (.getMembers parent-decl))]
+                   (reduce
+                     (fn [acc2 ^MethodDeclaration helper]
+                       (let [helper-params (mapv #(.getNameAsString %) (.getParameters helper))
+                             helper-regexes (extract-parameter-regexes helper parent-decl (conj visited sig))]
+                         (reduce-kv
+                           (fn [acc3 idx arg]
+                             (if (instance? NameExpr arg)
+                               (let [caller-param (.getNameAsString ^NameExpr arg)
+                                     helper-param (nth helper-params idx)]
+                                 (if (and (contains? param-set caller-param)
+                                          (contains? helper-regexes helper-param))
+                                   (assoc acc3 caller-param (get helper-regexes helper-param))
+                                   acc3))
+                               acc3))
+                           acc2
+                           (vec args))))
+                     acc
+                     helpers))))
+
+             :else acc)))
+       {}
+       mce-calls))))
 
 (defn- builder-constructor? [^ConstructorDeclaration c]
   (let [params (.getParameters c)]

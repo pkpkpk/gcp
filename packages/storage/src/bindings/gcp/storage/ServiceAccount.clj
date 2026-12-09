@@ -2,16 +2,16 @@
 (ns gcp.storage.ServiceAccount
   {:doc
      "A service account, with its specified scopes, authorized for this instance.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication\">Authenticating from Google\n    Cloud Storage</a>"
-   :file-git-sha "ca6878974eaf83f0237fa7faacd1e664db93e7a1"
+   :file-git-sha "0600075d0455ca648c8647988bc4703f8161e3d6"
    :fqcn "com.google.cloud.storage.ServiceAccount"
    :gcp.dev/certification
-     {:base-seed 1775342707476
-      :manifest "215ec381-0f5f-5884-ab6d-eb0bb246cd16"
+     {:base-seed 1796776452960
+      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :passed-stages
-        {:smoke 1775342707476 :standard 1775342707477 :stress 1775342707478}
+        {:smoke 1796776452960 :standard 1796776452961 :stress 1796776452962}
       :protocol-hash
-        "4c8153e592bbd21aa5ceea5ac76bb3400f5daf613bb57ad03e7e373f401ca3ad"
-      :timestamp "2026-04-04T22:45:08.664992049Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-09T00:34:13.792821804Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage ServiceAccount]))
 
@@ -19,14 +19,14 @@
 
 (defn ^ServiceAccount from-edn
   [arg]
-  (global/strict! :gcp.storage/ServiceAccount arg)
+  (global/strict! :gcp.storage/ServiceAccount arg :from-edn)
   (if (string? arg)
     (ServiceAccount/of arg)
     (ServiceAccount/of (get arg :email))))
 
 (defn to-edn
   [^ServiceAccount arg]
-  {:post [(global/strict! :gcp.storage/ServiceAccount %)]}
+  {:post [(global/strict! :gcp.storage/ServiceAccount % :to-edn)]}
   (when arg {:email (.getEmail arg)}))
 
 (def schema
@@ -35,9 +35,8 @@
     :doc
       "A service account, with its specified scopes, authorized for this instance.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication\">Authenticating from Google\n    Cloud Storage</a>",
     :gcp/category :static-factory,
-    :gcp/key :gcp.storage/ServiceAccount} [:string {:min 1}]
-   [:map {:closed true} [:email [:string {:min 1}]]]])
+    :gcp/key :gcp.storage/ServiceAccount} [:string {:min 1, :gen/max 1}]
+   [:map {:closed true} [:email [:string {:min 1, :gen/max 1}]]]])
 
-(global/include-schema-registry! (with-meta {:gcp.storage/ServiceAccount schema}
-                                   {:gcp.global/name
-                                      "gcp.storage.ServiceAccount"}))
+(global/include-registry! "gcp.storage.ServiceAccount"
+                          {:gcp.storage/ServiceAccount schema})

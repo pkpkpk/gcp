@@ -1,8 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.NotificationInfo
-  {:doc "The class representing Pub/Sub Notification metadata for the Storage.",
-   :file-git-sha "8f9f5ec4506bde58fbf2351c99f0d67cdcfcd88e",
-   :fqcn "com.google.cloud.storage.NotificationInfo"}
+  {:doc "The class representing Pub/Sub Notification metadata for the Storage."
+   :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
+   :fqcn "com.google.cloud.storage.NotificationInfo"
+   :gcp.dev/certification
+     {:base-seed 1796776460835
+      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+      :passed-stages
+        {:smoke 1796776460835 :standard 1796776460836 :stress 1796776460837}
+      :protocol-hash
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-09T00:34:21.791761702Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage NotificationInfo NotificationInfo$Builder
             NotificationInfo$EventType NotificationInfo$PayloadFormat]))
@@ -31,7 +39,7 @@
 
 (defn ^NotificationInfo from-edn
   [arg]
-  (global/strict! :gcp.storage/NotificationInfo arg)
+  (global/strict! :gcp.storage/NotificationInfo arg :from-edn)
   (let [builder (NotificationInfo/newBuilder (get arg :topic))]
     (when (seq (get arg :customAttributes))
       (.setCustomAttributes
@@ -50,7 +58,7 @@
 
 (defn to-edn
   [^NotificationInfo arg]
-  {:post [(global/strict! :gcp.storage/NotificationInfo %)]}
+  {:post [(global/strict! :gcp.storage/NotificationInfo % :to-edn)]}
   (when arg
     (cond-> {:topic (.getTopic arg)}
       (seq (.getCustomAttributes arg)) (assoc :customAttributes
@@ -62,7 +70,7 @@
                (not= ""))
         (assoc :etag (.getEtag arg))
       (seq (.getEventTypes arg))
-        (assoc :eventTypes (map (fn [e] (.name e)) (.getEventTypes arg)))
+        (assoc :eventTypes (mapv (fn [e] (.name e)) (.getEventTypes arg)))
       (some->> (.getNotificationId arg)
                (not= ""))
         (assoc :notificationId (.getNotificationId arg))
@@ -87,30 +95,31 @@
      :getter-doc
        "Returns the list of additional attributes to attach to each Cloud PubSub message published for\nthis notification subscription.",
      :setter-doc nil}
-    [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]
+    [:map-of [:or simple-keyword? [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]]
    [:etag
     {:optional true,
      :getter-doc
        "Returns HTTP 1.1 Entity tag for the notification. See <a\nhref=\"http://tools.ietf.org/html/rfc2616#section-3.11\">Entity Tags</a>",
-     :setter-doc nil} [:string {:min 1}]]
+     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
    [:eventTypes
     {:optional true,
      :read-only? true,
      :getter-doc
        "Returns the events that trigger a notification to be sent. If empty, notifications are\ntriggered by any event. See <a\nhref=\"https://cloud.google.com/storage/docs/pubsub-notifications#events\">Event types</a> to get\nlist of available events."}
-    [:sequential {:min 1}
+    [:sequential {:min 1, :gen/max 2}
      [:enum {:closed true} "OBJECT_FINALIZE" "OBJECT_METADATA_UPDATE"
       "OBJECT_DELETE" "OBJECT_ARCHIVE"]]]
    [:notificationId
     {:optional true,
      :read-only? true,
      :getter-doc "Returns the service-generated id for the notification."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:objectNamePrefix
     {:optional true,
      :getter-doc
        "Returns the object name prefix for which this notification configuration applies.",
-     :setter-doc nil} [:string {:min 1}]]
+     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
    [:payloadFormat
     {:optional true,
      :getter-doc "Returns the desired content of the Payload.",
@@ -118,13 +127,13 @@
    [:selfLink
     {:optional true,
      :getter-doc "Returns the canonical URI of this topic as a string.",
-     :setter-doc nil} [:string {:min 1}]]
+     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
    [:topic
     {:getter-doc "Returns the topic in Pub/Sub that receives notifications."}
-    [:string {:min 1}]]])
+    [:re #"^projects/[^/]+/topics/[^/]+$"]]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.storage/NotificationInfo schema,
-              :gcp.storage/NotificationInfo.EventType EventType-schema,
-              :gcp.storage/NotificationInfo.PayloadFormat PayloadFormat-schema}
-    {:gcp.global/name "gcp.storage.NotificationInfo"}))
+(global/include-registry!
+  "gcp.storage.NotificationInfo"
+  {:gcp.storage/NotificationInfo schema,
+   :gcp.storage/NotificationInfo.EventType EventType-schema,
+   :gcp.storage/NotificationInfo.PayloadFormat PayloadFormat-schema})

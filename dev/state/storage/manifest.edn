@@ -1,8 +1,8 @@
 {:googleapis/mvn-org "com.google.cloud",
  :googleapis/mvn-artifact "google-cloud-storage",
- :googleapis/mvn-release "2.64.1",
- :googleapis/repo "java-storage",
- :googleapis/git-repo "java-storage",
- :googleapis/git-tag "v2.64.1",
- :googleapis/git-sha "ba5daed0c1d306f821cc26549142ff0bcfb80cbb",
- :gcp/release "2.64.1-0"}
+ :googleapis/mvn-release "2.80.0",
+ :googleapis/repo "google-cloud-java",
+ :googleapis/git-repo "google-cloud-java",
+ :googleapis/git-tag "v1.98.0",
+ :googleapis/git-sha "3f117dadf517e68b4e021b3742553e296bd198d4",
+ :gcp/release "2.80.0-0"}

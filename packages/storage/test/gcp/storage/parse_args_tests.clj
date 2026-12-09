@@ -134,6 +134,13 @@
       (is (= {:op :gcp.storage/BlobDownload :blobId blob-id :destination out}
              (gsc/->BlobDownload [{:blobId blob-id :destination out}])))))
 
+  (testing "move-blob (->BlobMove)"
+    (let [req {:source {:bucket "b1" :name "n1"}
+               :target {:bucket "b2" :name "n2"}}]
+      (is (= {:op :gcp.storage/BlobMove :request req} (gsc/->BlobMove [req])))
+      (is (= {:op :gcp.storage/BlobMove :storage client :request req} (gsc/->BlobMove [client req])))
+      (is (= {:op :gcp.storage/BlobMove :request req} (gsc/->BlobMove [{:request req}])))))
+
   (testing "sign-blob-url (->BlobSignUrl)"
     (is (= {:op :gcp.storage/BlobSignUrl :blobInfo blob-info :duration 60 :unit TimeUnit/SECONDS}
            (gsc/->BlobSignUrl [blob-info 60 TimeUnit/SECONDS])))))
@@ -148,7 +155,9 @@
     (is (= {:op :gcp.storage/AclList :blobId "gs://b/n"} (gsc/->AclList ["gs://b/n"])))
     (is (= {:op :gcp.storage/AclList :storage client :bucket "b"} (gsc/->AclList [client "b"])))
     (is (= {:op :gcp.storage/AclList :bucket "b" :opts {:userProject "p"}} (gsc/->AclList ["b" {:userProject "p"}])))
-    (is (= {:op :gcp.storage/AclList :bucket "b"} (gsc/->AclList [{:bucket "b"}]))))
+    (is (= {:op :gcp.storage/AclList :bucket "b"} (gsc/->AclList [{:bucket "b"}])))
+    (is (thrown? clojure.lang.ExceptionInfo (gsc/->AclList [blob-id {:userProject "p"}])))
+    (is (thrown? clojure.lang.ExceptionInfo (gsc/->AclList [{:blobId blob-id :opts {:userProject "p"}}]))))
 
   (testing "create-acl (->AclCreate)"
     (is (= {:op :gcp.storage/AclCreate :bucket "b" :acl acl} (gsc/->AclCreate ["b" acl])))
@@ -156,14 +165,16 @@
     (is (= {:op :gcp.storage/AclCreate :blobId "gs://b/n" :acl acl} (gsc/->AclCreate ["gs://b/n" acl])))
     (is (= {:op :gcp.storage/AclCreate :storage client :bucket "b" :acl acl} (gsc/->AclCreate [client "b" acl])))
     (is (= {:op :gcp.storage/AclCreate :bucket "b" :acl acl :opts {:userProject "p"}} (gsc/->AclCreate ["b" acl {:userProject "p"}])))
-    (is (= {:op :gcp.storage/AclCreate :bucket "b" :acl acl} (gsc/->AclCreate [{:bucket "b" :acl acl}]))))
+    (is (= {:op :gcp.storage/AclCreate :bucket "b" :acl acl} (gsc/->AclCreate [{:bucket "b" :acl acl}])))
+    (is (thrown? clojure.lang.ExceptionInfo (gsc/->AclCreate [blob-id acl {:userProject "p"}]))))
 
   (testing "get-acl (->AclGet)"
     (is (= {:op :gcp.storage/AclGet :bucket "b" :entity entity} (gsc/->AclGet ["b" entity])))
     (is (= {:op :gcp.storage/AclGet :blobId blob-id :entity entity} (gsc/->AclGet [blob-id entity])))
     (is (= {:op :gcp.storage/AclGet :blobId "gs://b/n" :entity entity} (gsc/->AclGet ["gs://b/n" entity])))
     (is (= {:op :gcp.storage/AclGet :storage client :bucket "b" :entity entity} (gsc/->AclGet [client "b" entity])))
-    (is (= {:op :gcp.storage/AclGet :bucket "b" :entity entity :opts {:userProject "p"}} (gsc/->AclGet ["b" entity {:userProject "p"}]))))
+    (is (= {:op :gcp.storage/AclGet :bucket "b" :entity entity :opts {:userProject "p"}} (gsc/->AclGet ["b" entity {:userProject "p"}])))
+    (is (thrown? clojure.lang.ExceptionInfo (gsc/->AclGet ["gs://b/n" entity {:userProject "p"}]))))
 
   (testing "delete-acl (->AclDelete)"
     (is (= {:op :gcp.storage/AclDelete :bucket "b" :entity entity} (gsc/->AclDelete ["b" entity])))
@@ -234,7 +245,7 @@
     (is (= {:op :gcp.storage/HmacKeyDelete :hmacKeyMetadata hmac-meta :opts {:userProject "p"}} (gsc/->HmacKeyDelete [hmac-meta {:userProject "p"}])))
     (is (= {:op :gcp.storage/HmacKeyDelete :storage client :hmacKeyMetadata hmac-meta :opts {:userProject "p"}} (gsc/->HmacKeyDelete [client hmac-meta {:userProject "p"}])))))
 
-(def notif-info {:topic "t" :payloadFormat "NONE"})
+(def notif-info {:topic "projects/p/topics/t" :payloadFormat "NONE"})
 
 (deftest notification-test
   (testing "list-notifications (->NotificationsList)"
@@ -247,7 +258,9 @@
 
   (testing "create-notification (->NotificationCreate)"
     (is (= {:op :gcp.storage/NotificationCreate :bucket "b" :notificationInfo notif-info} (gsc/->NotificationCreate ["b" notif-info])))
-    (is (= {:op :gcp.storage/NotificationCreate :storage client :bucket "b" :notificationInfo notif-info} (gsc/->NotificationCreate [client "b" notif-info]))))
+    (is (= {:op :gcp.storage/NotificationCreate :storage client :bucket "b" :notificationInfo notif-info} (gsc/->NotificationCreate [client "b" notif-info])))
+    (is (thrown? clojure.lang.ExceptionInfo
+                 (gsc/->NotificationCreate ["b" {:topic "t" :payloadFormat "NONE"}]))))
 
   (testing "delete-notification (->NotificationDelete)"
     (is (= {:op :gcp.storage/NotificationDelete :bucket "b" :notificationId "n1"} (gsc/->NotificationDelete ["b" "n1"])))
@@ -310,13 +323,21 @@
 
 (deftest custom-namespaces-test
   (testing "StorageOptions roundtrip and :quotaProjectId fix"
-    (let [opts (SO/from-edn {:projectId "p1" :quotaProjectId "qp1"})
+    (let [interval (java.time.Duration/ofSeconds 90)
+          opts (SO/from-edn {:projectId              "p1"
+                             :quotaProjectId         "qp1"
+                             :enableOtelMetrics      true
+                             :enableOtelDebugMetrics false
+                             :metricInterval         interval})
           edn  (SO/to-edn opts)]
       (is (instance? StorageOptions opts))
       (is (identical? opts (SO/from-edn opts)))
       (is (= "p1" (:projectId edn)))
       (is (= "qp1" (:quotaProjectId edn)))
-      (is (not (contains? edn :quoteProjectId)))))
+      (is (not (contains? edn :quoteProjectId)))
+      (is (true? (:enableOtelMetrics edn)))
+      (is (false? (:enableOtelDebugMetrics edn)))
+      (is (= interval (:metricInterval edn)))))
 
   (testing "StorageRetryStrategy/from-edn handles strategies, nil, and instances"
     (is (instance? StorageRetryStrategy (SRS/from-edn {:strategy :uniform})))

@@ -2,16 +2,16 @@
 (ns gcp.storage.Storage
   {:doc
      "An interface for Google Cloud Storage.\n\n@see <a href=\"https://cloud.google.com/storage/docs\">Google Cloud Storage</a>"
-   :file-git-sha "f14fb68fa236c9584c9843d242bbdffff4944687"
+   :file-git-sha "2cecd0caf4f15da2d894a70077ccb0d0fd69d296"
    :fqcn "com.google.cloud.storage.Storage"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "215ec381-0f5f-5884-ab6d-eb0bb246cd16"
+      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :protocol-hash
-        "f27f34d24f3d81b3e05f9de655c6ce1de28b53e620c5f9c1978cbce793727f86"
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
       :reason :client
       :skipped true
-      :timestamp "2026-04-03T18:33:11.159789754Z"}}
+      :timestamp "2026-12-09T00:34:15.850477460Z"}}
   (:require [gcp.foreign.com.google.auth :as auth]
             [gcp.global :as global]
             [gcp.storage.BlobId :as BlobId]
@@ -81,7 +81,7 @@
 (do
   (defn ^Storage$BucketTargetOption/1 BucketTargetOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BucketTargetOption arg)
+    (global/strict! :gcp.storage/Storage.BucketTargetOption arg :from-edn)
     (into-array
       Storage$BucketTargetOption
       (reduce-kv
@@ -118,7 +118,7 @@
         arg)))
   (defn ^Storage$BucketTargetOption BucketTargetOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BucketTargetOption arg)
+    (global/strict! :gcp.storage/Storage.BucketTargetOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -185,22 +185,23 @@
      {:optional true,
       :doc
         "Returns an option to define the billing user project. This option is required by buckets with\n`requester_pays` flag enabled to assign operation costs."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:projection
      {:optional true,
       :doc
         "Returns an option to define the projection in the API request. In some cases this option may\nbe needed to be set to `noAcl` to omit ACL data from the response. The default value is\n`full`\n\n@see <a href=\"https://cloud.google.com/storage/docs/json_api/v1/buckets/patch\">Buckets:\n    patch</a>"}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:extraHeaders
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$BucketSourceOption/1 BucketSourceOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BucketSourceOption arg)
+    (global/strict! :gcp.storage/Storage.BucketSourceOption arg :from-edn)
     (into-array
       Storage$BucketSourceOption
       (reduce-kv
@@ -226,7 +227,7 @@
         arg)))
   (defn ^Storage$BucketSourceOption BucketSourceOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BucketSourceOption arg)
+    (global/strict! :gcp.storage/Storage.BucketSourceOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -266,17 +267,19 @@
      {:optional true,
       :doc
         "Returns an option for bucket's billing user project. This option is only used by the buckets\nwith 'requester_pays' flag."}
-     [:string {:min 1}]] [:requestedPolicyVersion {:optional true} :i64]
+     [:string {:min 1, :gen/max 1}]]
+    [:requestedPolicyVersion {:optional true} :i64]
     [:extraHeaders
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$ListHmacKeysOption/1 ListHmacKeysOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.ListHmacKeysOption arg)
+    (global/strict! :gcp.storage/Storage.ListHmacKeysOption arg :from-edn)
     (into-array
       Storage$ListHmacKeysOption
       (reduce-kv
@@ -300,7 +303,7 @@
         arg)))
   (defn ^Storage$ListHmacKeysOption ListHmacKeysOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.ListHmacKeysOption arg)
+    (global/strict! :gcp.storage/Storage.ListHmacKeysOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -339,7 +342,7 @@
      {:optional true,
       :doc
         "Returns an option to specify the page token from which to start listing HMAC keys."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:showDeletedKeys
      {:optional true,
       :doc
@@ -349,22 +352,23 @@
      {:optional true,
       :doc
         "Returns an option to specify the project to be billed for this request. Required for\nRequester Pays buckets."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:projectId
      {:optional true,
       :doc
         "Returns an option to specify the Project ID for this request. If not specified, defaults to\nApplication Default Credentials."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:extraHeaders
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$CreateHmacKeyOption/1 CreateHmacKeyOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.CreateHmacKeyOption arg)
+    (global/strict! :gcp.storage/Storage.CreateHmacKeyOption arg :from-edn)
     (into-array
       Storage$CreateHmacKeyOption
       (reduce-kv
@@ -380,7 +384,7 @@
         arg)))
   (defn ^Storage$CreateHmacKeyOption CreateHmacKeyOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.CreateHmacKeyOption arg)
+    (global/strict! :gcp.storage/Storage.CreateHmacKeyOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -403,22 +407,23 @@
      {:optional true,
       :doc
         "Returns an option to specify the project to be billed for this request. Required for\nRequester Pays buckets."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:projectId
      {:optional true,
       :doc
         "Returns an option to specify the Project ID for this request. If not specified, defaults to\nApplication Default Credentials."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:extraHeaders
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$GetHmacKeyOption/1 GetHmacKeyOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.GetHmacKeyOption arg)
+    (global/strict! :gcp.storage/Storage.GetHmacKeyOption arg :from-edn)
     (into-array
       Storage$GetHmacKeyOption
       (reduce-kv
@@ -434,7 +439,7 @@
         arg)))
   (defn ^Storage$GetHmacKeyOption GetHmacKeyOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.GetHmacKeyOption arg)
+    (global/strict! :gcp.storage/Storage.GetHmacKeyOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -457,22 +462,23 @@
      {:optional true,
       :doc
         "Returns an option to specify the project to be billed for this request. Required for\nRequester Pays buckets."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:projectId
      {:optional true,
       :doc
         "Returns an option to specify the Project ID for this request. If not specified, defaults to\nApplication Default Credentials."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:extraHeaders
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$DeleteHmacKeyOption/1 DeleteHmacKeyOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.DeleteHmacKeyOption arg)
+    (global/strict! :gcp.storage/Storage.DeleteHmacKeyOption arg :from-edn)
     (into-array
       Storage$DeleteHmacKeyOption
       (reduce-kv
@@ -487,7 +493,7 @@
         arg)))
   (defn ^Storage$DeleteHmacKeyOption DeleteHmacKeyOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.DeleteHmacKeyOption arg)
+    (global/strict! :gcp.storage/Storage.DeleteHmacKeyOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -509,17 +515,18 @@
      {:optional true,
       :doc
         "Returns an option to specify the project to be billed for this request. Required for\nRequester Pays buckets."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:extraHeaders
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$UpdateHmacKeyOption/1 UpdateHmacKeyOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.UpdateHmacKeyOption arg)
+    (global/strict! :gcp.storage/Storage.UpdateHmacKeyOption arg :from-edn)
     (into-array
       Storage$UpdateHmacKeyOption
       (reduce-kv
@@ -534,7 +541,7 @@
         arg)))
   (defn ^Storage$UpdateHmacKeyOption UpdateHmacKeyOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.UpdateHmacKeyOption arg)
+    (global/strict! :gcp.storage/Storage.UpdateHmacKeyOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -556,17 +563,18 @@
      {:optional true,
       :doc
         "Returns an option to specify the project to be billed for this request. Required for\nRequester Pays buckets."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:extraHeaders
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$BucketGetOption/1 BucketGetOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BucketGetOption arg)
+    (global/strict! :gcp.storage/Storage.BucketGetOption arg :from-edn)
     (into-array
       Storage$BucketGetOption
       (reduce-kv
@@ -581,7 +589,7 @@
             :fields (conj acc
                           (Storage$BucketGetOption/fields
                             (into-array Storage$BucketField
-                                        (map Storage$BucketField/valueOf v))))
+                                        (mapv Storage$BucketField/valueOf v))))
             :extraHeaders (conj acc
                                 (Storage$BucketGetOption/extraHeaders
                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
@@ -590,7 +598,7 @@
         arg)))
   (defn ^Storage$BucketGetOption BucketGetOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BucketGetOption arg)
+    (global/strict! :gcp.storage/Storage.BucketGetOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -601,7 +609,7 @@
           :userProject (reduced (Storage$BucketGetOption/userProject v))
           :fields (reduced (Storage$BucketGetOption/fields
                              (into-array Storage$BucketField
-                                         (map Storage$BucketField/valueOf v))))
+                                         (mapv Storage$BucketField/valueOf v))))
           :extraHeaders (reduced (Storage$BucketGetOption/extraHeaders
                                    (into {} (map (fn [[k v]] [(name k) v])) v)))
           acc))
@@ -629,12 +637,12 @@
      {:optional true,
       :doc
         "Returns an option for bucket's billing user project. This option is only used by the buckets\nwith 'requester_pays' flag."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:fields
      {:optional true,
       :doc
         "Returns an option to specify the bucket's fields to be returned by the RPC call. If this\noption is not provided all bucket's fields are returned. {@code BucketGetOption.fields}) can\nbe used to specify only the fields of interest. Bucket name is always returned, even if not\nspecified."}
-     [:sequential {:min 1}
+     [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ID" "SELF_LINK" "NAME" "TIME_CREATED"
        "METAGENERATION" "ACL" "DEFAULT_OBJECT_ACL" "OWNER" "LABELS" "LOCATION"
        "LOCATION_TYPE" "WEBSITE" "VERSIONING" "CORS" "LIFECYCLE" "STORAGE_CLASS"
@@ -646,100 +654,101 @@
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$BlobTargetOption/1 BlobTargetOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobTargetOption arg)
+    (global/strict! :gcp.storage/Storage.BlobTargetOption arg :from-edn)
     (into-array
       Storage$BlobTargetOption
       (reduce-kv
         (fn [acc k v]
           (case k
-            :extraHeaders (conj acc
-                                (Storage$BlobTargetOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
-            :doesNotExist
-              (if v
-                (clojure.core/conj acc (Storage$BlobTargetOption/doesNotExist))
-                acc)
             :predefinedAcl (conj acc
                                  (Storage$BlobTargetOption/predefinedAcl
                                    (Storage$PredefinedAcl/valueOf v)))
-            :metagenerationMatch
+            :doesNotExist
               (if v
-                (clojure.core/conj
-                  acc
-                  (Storage$BlobTargetOption/metagenerationMatch))
-                acc)
-            :encryptionKey (conj acc (Storage$BlobTargetOption/encryptionKey v))
-            :generationNotMatch
-              (if v
-                (clojure.core/conj
-                  acc
-                  (Storage$BlobTargetOption/generationNotMatch))
-                acc)
-            :detectContentType (if v
-                                 (clojure.core/conj
-                                   acc
-                                   (Storage$BlobTargetOption/detectContentType))
-                                 acc)
-            :disableGzipContent
-              (if v
-                (clojure.core/conj
-                  acc
-                  (Storage$BlobTargetOption/disableGzipContent))
+                (clojure.core/conj acc (Storage$BlobTargetOption/doesNotExist))
                 acc)
             :generationMatch (if v
                                (clojure.core/conj
                                  acc
                                  (Storage$BlobTargetOption/generationMatch))
                                acc)
-            :overrideUnlockedRetention
-              (conj acc (Storage$BlobTargetOption/overrideUnlockedRetention v))
-            :kmsKeyName (conj acc (Storage$BlobTargetOption/kmsKeyName v))
-            :userProject (conj acc (Storage$BlobTargetOption/userProject v))
+            :generationNotMatch
+              (if v
+                (clojure.core/conj
+                  acc
+                  (Storage$BlobTargetOption/generationNotMatch))
+                acc)
+            :metagenerationMatch
+              (if v
+                (clojure.core/conj
+                  acc
+                  (Storage$BlobTargetOption/metagenerationMatch))
+                acc)
             :metagenerationNotMatch
               (if v
                 (clojure.core/conj
                   acc
                   (Storage$BlobTargetOption/metagenerationNotMatch))
                 acc)
+            :disableGzipContent
+              (if v
+                (clojure.core/conj
+                  acc
+                  (Storage$BlobTargetOption/disableGzipContent))
+                acc)
+            :detectContentType (if v
+                                 (clojure.core/conj
+                                   acc
+                                   (Storage$BlobTargetOption/detectContentType))
+                                 acc)
+            :encryptionKey (conj acc (Storage$BlobTargetOption/encryptionKey v))
+            :userProject (conj acc (Storage$BlobTargetOption/userProject v))
+            :kmsKeyName (conj acc (Storage$BlobTargetOption/kmsKeyName v))
+            :overrideUnlockedRetention
+              (conj acc (Storage$BlobTargetOption/overrideUnlockedRetention v))
+            :extraHeaders (conj acc
+                                (Storage$BlobTargetOption/extraHeaders
+                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
             acc))
         []
         arg)))
   (defn ^Storage$BlobTargetOption BlobTargetOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobTargetOption arg)
+    (global/strict! :gcp.storage/Storage.BlobTargetOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
-          :extraHeaders (reduced (Storage$BlobTargetOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
-          :doesNotExist
-            (if v (reduced (Storage$BlobTargetOption/doesNotExist)) acc)
           :predefinedAcl (reduced (Storage$BlobTargetOption/predefinedAcl
                                     (Storage$PredefinedAcl/valueOf v)))
-          :metagenerationMatch
-            (if v (reduced (Storage$BlobTargetOption/metagenerationMatch)) acc)
-          :encryptionKey (reduced (Storage$BlobTargetOption/encryptionKey v))
-          :generationNotMatch
-            (if v (reduced (Storage$BlobTargetOption/generationNotMatch)) acc)
-          :detectContentType
-            (if v (reduced (Storage$BlobTargetOption/detectContentType)) acc)
-          :disableGzipContent
-            (if v (reduced (Storage$BlobTargetOption/disableGzipContent)) acc)
+          :doesNotExist
+            (if v (reduced (Storage$BlobTargetOption/doesNotExist)) acc)
           :generationMatch
             (if v (reduced (Storage$BlobTargetOption/generationMatch)) acc)
-          :overrideUnlockedRetention
-            (reduced (Storage$BlobTargetOption/overrideUnlockedRetention v))
-          :kmsKeyName (reduced (Storage$BlobTargetOption/kmsKeyName v))
-          :userProject (reduced (Storage$BlobTargetOption/userProject v))
+          :generationNotMatch
+            (if v (reduced (Storage$BlobTargetOption/generationNotMatch)) acc)
+          :metagenerationMatch
+            (if v (reduced (Storage$BlobTargetOption/metagenerationMatch)) acc)
           :metagenerationNotMatch
             (if v
               (reduced (Storage$BlobTargetOption/metagenerationNotMatch))
               acc)
+          :disableGzipContent
+            (if v (reduced (Storage$BlobTargetOption/disableGzipContent)) acc)
+          :detectContentType
+            (if v (reduced (Storage$BlobTargetOption/detectContentType)) acc)
+          :encryptionKey (reduced (Storage$BlobTargetOption/encryptionKey v))
+          :userProject (reduced (Storage$BlobTargetOption/userProject v))
+          :kmsKeyName (reduced (Storage$BlobTargetOption/kmsKeyName v))
+          :overrideUnlockedRetention
+            (reduced (Storage$BlobTargetOption/overrideUnlockedRetention v))
+          :extraHeaders (reduced (Storage$BlobTargetOption/extraHeaders
+                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
           acc))
       nil
       arg)))
@@ -751,16 +760,6 @@
     :gcp/category :nested/client-options,
     :gcp/key :gcp.storage/Storage.BlobTargetOption}
    [:map {:closed true}
-    [:extraHeaders
-     {:optional true,
-      :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]
-    [:doesNotExist
-     {:optional true,
-      :doc
-        "Returns an option that causes an operation to succeed only if the target blob does not exist."}
-     :boolean]
     [:predefinedAcl
      {:optional true,
       :doc
@@ -768,153 +767,164 @@
      [:enum {:closed true} "AUTHENTICATED_READ" "ALL_AUTHENTICATED_USERS"
       "PRIVATE" "PROJECT_PRIVATE" "PUBLIC_READ" "PUBLIC_READ_WRITE"
       "BUCKET_OWNER_READ" "BUCKET_OWNER_FULL_CONTROL"]]
-    [:metagenerationMatch
+    [:doesNotExist
      {:optional true,
       :doc
-        "Returns an option for blob's metageneration match. If this option is used the request will\nfail if metageneration does not match."}
-     :boolean]
-    [:encryptionKey
-     {:optional true,
-      :doc
-        "Returns an option to set a customer-supplied AES256 key for server-side encryption of the\nblob."}
-     (gcp.global/instance-schema java.security.Key)]
-    [:generationNotMatch
-     {:optional true,
-      :doc
-        "Returns an option for blob's data generation mismatch. If this option is used the request\nwill fail if generation matches."}
-     :boolean]
-    [:detectContentType
-     {:optional true,
-      :doc
-        "Returns an option for detecting content type. If this option is used, the content type is\ndetected from the blob name if not explicitly set. This option is on the client side only, it\ndoes not appear in a RPC call."}
-     :boolean]
-    [:disableGzipContent
-     {:optional true,
-      :doc
-        "Returns an option for blob's data disabledGzipContent. If this option is used, the request\nwill create a blob with disableGzipContent; at present, this is only for upload."}
+        "Returns an option that causes an operation to succeed only if the target blob does not exist."}
      :boolean]
     [:generationMatch
      {:optional true,
       :doc
         "Returns an option for blob's data generation match. If this option is used the request will\nfail if generation does not match."}
      :boolean]
+    [:generationNotMatch
+     {:optional true,
+      :doc
+        "Returns an option for blob's data generation mismatch. If this option is used the request\nwill fail if generation matches."}
+     :boolean]
+    [:metagenerationMatch
+     {:optional true,
+      :doc
+        "Returns an option for blob's metageneration match. If this option is used the request will\nfail if metageneration does not match."}
+     :boolean]
+    [:metagenerationNotMatch
+     {:optional true,
+      :doc
+        "Returns an option for blob's metageneration mismatch. If this option is used the request will\nfail if metageneration matches."}
+     :boolean]
+    [:disableGzipContent
+     {:optional true,
+      :doc
+        "Returns an option for blob's data disabledGzipContent. If this option is used, the request\nwill create a blob with disableGzipContent; at present, this is only for upload."}
+     :boolean]
+    [:detectContentType
+     {:optional true,
+      :doc
+        "Returns an option for detecting content type. If this option is used, the content type is\ndetected from the blob name if not explicitly set. This option is on the client side only, it\ndoes not appear in a RPC call."}
+     :boolean]
+    [:encryptionKey
+     {:optional true,
+      :doc
+        "Returns an option to set a customer-supplied AES256 key for server-side encryption of the\nblob."}
+     (gcp.global/instance-schema java.security.Key)]
+    [:userProject
+     {:optional true,
+      :doc
+        "Returns an option for blob's billing user project. This option is only used by the buckets\nwith 'requester_pays' flag."}
+     [:string {:min 1, :gen/max 1}]]
+    [:kmsKeyName
+     {:optional true,
+      :doc
+        "Returns an option to set a customer-managed key for server-side encryption of the blob."}
+     [:string {:min 1, :gen/max 1}]]
     [:overrideUnlockedRetention
      {:optional true,
       :doc
         "Returns an option for overriding an Unlocked Retention policy. This must be set to true in\norder to change a policy from Unlocked to Locked, to set it to null, or to reduce its\nretainUntilTime attribute."}
      :boolean]
-    [:kmsKeyName
+    [:extraHeaders
      {:optional true,
       :doc
-        "Returns an option to set a customer-managed key for server-side encryption of the blob."}
-     [:string {:min 1}]]
-    [:userProject
-     {:optional true,
-      :doc
-        "Returns an option for blob's billing user project. This option is only used by the buckets\nwith 'requester_pays' flag."}
-     [:string {:min 1}]]
-    [:metagenerationNotMatch
-     {:optional true,
-      :doc
-        "Returns an option for blob's metageneration mismatch. If this option is used the request will\nfail if metageneration matches."}
-     :boolean]]])
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$BlobWriteOption/1 BlobWriteOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobWriteOption arg)
+    (global/strict! :gcp.storage/Storage.BlobWriteOption arg :from-edn)
     (into-array
       Storage$BlobWriteOption
       (reduce-kv
         (fn [acc k v]
           (case k
-            :extraHeaders (conj acc
-                                (Storage$BlobWriteOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
-            :doesNotExist
-              (if v
-                (clojure.core/conj acc (Storage$BlobWriteOption/doesNotExist))
-                acc)
             :predefinedAcl (conj acc
                                  (Storage$BlobWriteOption/predefinedAcl
                                    (Storage$PredefinedAcl/valueOf v)))
-            :metagenerationMatch
+            :doesNotExist
               (if v
-                (clojure.core/conj
-                  acc
-                  (Storage$BlobWriteOption/metagenerationMatch))
-                acc)
-            :crc32cMatch
-              (if v
-                (clojure.core/conj acc (Storage$BlobWriteOption/crc32cMatch))
-                acc)
-            :expectedObjectSize
-              (conj acc (Storage$BlobWriteOption/expectedObjectSize (long v)))
-            :encryptionKey (conj acc (Storage$BlobWriteOption/encryptionKey v))
-            :generationNotMatch
-              (if v
-                (clojure.core/conj acc
-                                   (Storage$BlobWriteOption/generationNotMatch))
-                acc)
-            :detectContentType (if v
-                                 (clojure.core/conj
-                                   acc
-                                   (Storage$BlobWriteOption/detectContentType))
-                                 acc)
-            :disableGzipContent
-              (if v
-                (clojure.core/conj acc
-                                   (Storage$BlobWriteOption/disableGzipContent))
+                (clojure.core/conj acc (Storage$BlobWriteOption/doesNotExist))
                 acc)
             :generationMatch (if v
                                (clojure.core/conj
                                  acc
                                  (Storage$BlobWriteOption/generationMatch))
                                acc)
-            :kmsKeyName (conj acc (Storage$BlobWriteOption/kmsKeyName v))
-            :userProject (conj acc (Storage$BlobWriteOption/userProject v))
+            :generationNotMatch
+              (if v
+                (clojure.core/conj acc
+                                   (Storage$BlobWriteOption/generationNotMatch))
+                acc)
+            :metagenerationMatch
+              (if v
+                (clojure.core/conj
+                  acc
+                  (Storage$BlobWriteOption/metagenerationMatch))
+                acc)
             :metagenerationNotMatch
               (if v
                 (clojure.core/conj
                   acc
                   (Storage$BlobWriteOption/metagenerationNotMatch))
                 acc)
+            :crc32cMatch
+              (if v
+                (clojure.core/conj acc (Storage$BlobWriteOption/crc32cMatch))
+                acc)
+            :encryptionKey (conj acc (Storage$BlobWriteOption/encryptionKey v))
+            :kmsKeyName (conj acc (Storage$BlobWriteOption/kmsKeyName v))
+            :userProject (conj acc (Storage$BlobWriteOption/userProject v))
+            :disableGzipContent
+              (if v
+                (clojure.core/conj acc
+                                   (Storage$BlobWriteOption/disableGzipContent))
+                acc)
+            :detectContentType (if v
+                                 (clojure.core/conj
+                                   acc
+                                   (Storage$BlobWriteOption/detectContentType))
+                                 acc)
+            :expectedObjectSize
+              (conj acc (Storage$BlobWriteOption/expectedObjectSize (long v)))
+            :extraHeaders (conj acc
+                                (Storage$BlobWriteOption/extraHeaders
+                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
             acc))
         []
         arg)))
   (defn ^Storage$BlobWriteOption BlobWriteOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobWriteOption arg)
+    (global/strict! :gcp.storage/Storage.BlobWriteOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
-          :extraHeaders (reduced (Storage$BlobWriteOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
-          :doesNotExist
-            (if v (reduced (Storage$BlobWriteOption/doesNotExist)) acc)
           :predefinedAcl (reduced (Storage$BlobWriteOption/predefinedAcl
                                     (Storage$PredefinedAcl/valueOf v)))
-          :metagenerationMatch
-            (if v (reduced (Storage$BlobWriteOption/metagenerationMatch)) acc)
-          :crc32cMatch
-            (if v (reduced (Storage$BlobWriteOption/crc32cMatch)) acc)
-          :expectedObjectSize
-            (reduced (Storage$BlobWriteOption/expectedObjectSize (long v)))
-          :encryptionKey (reduced (Storage$BlobWriteOption/encryptionKey v))
-          :generationNotMatch
-            (if v (reduced (Storage$BlobWriteOption/generationNotMatch)) acc)
-          :detectContentType
-            (if v (reduced (Storage$BlobWriteOption/detectContentType)) acc)
-          :disableGzipContent
-            (if v (reduced (Storage$BlobWriteOption/disableGzipContent)) acc)
+          :doesNotExist
+            (if v (reduced (Storage$BlobWriteOption/doesNotExist)) acc)
           :generationMatch
             (if v (reduced (Storage$BlobWriteOption/generationMatch)) acc)
-          :kmsKeyName (reduced (Storage$BlobWriteOption/kmsKeyName v))
-          :userProject (reduced (Storage$BlobWriteOption/userProject v))
+          :generationNotMatch
+            (if v (reduced (Storage$BlobWriteOption/generationNotMatch)) acc)
+          :metagenerationMatch
+            (if v (reduced (Storage$BlobWriteOption/metagenerationMatch)) acc)
           :metagenerationNotMatch
             (if v
               (reduced (Storage$BlobWriteOption/metagenerationNotMatch))
               acc)
+          :crc32cMatch
+            (if v (reduced (Storage$BlobWriteOption/crc32cMatch)) acc)
+          :encryptionKey (reduced (Storage$BlobWriteOption/encryptionKey v))
+          :kmsKeyName (reduced (Storage$BlobWriteOption/kmsKeyName v))
+          :userProject (reduced (Storage$BlobWriteOption/userProject v))
+          :disableGzipContent
+            (if v (reduced (Storage$BlobWriteOption/disableGzipContent)) acc)
+          :detectContentType
+            (if v (reduced (Storage$BlobWriteOption/detectContentType)) acc)
+          :expectedObjectSize
+            (reduced (Storage$BlobWriteOption/expectedObjectSize (long v)))
+          :extraHeaders (reduced (Storage$BlobWriteOption/extraHeaders
+                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
           acc))
       nil
       arg)))
@@ -926,16 +936,6 @@
     :gcp/category :nested/client-options,
     :gcp/key :gcp.storage/Storage.BlobWriteOption}
    [:map {:closed true}
-    [:extraHeaders
-     {:optional true,
-      :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]
-    [:doesNotExist
-     {:optional true,
-      :doc
-        "Returns an option that causes an operation to succeed only if the target blob does not exist."}
-     :boolean]
     [:predefinedAcl
      {:optional true,
       :doc
@@ -943,66 +943,77 @@
      [:enum {:closed true} "AUTHENTICATED_READ" "ALL_AUTHENTICATED_USERS"
       "PRIVATE" "PROJECT_PRIVATE" "PUBLIC_READ" "PUBLIC_READ_WRITE"
       "BUCKET_OWNER_READ" "BUCKET_OWNER_FULL_CONTROL"]]
-    [:metagenerationMatch
+    [:doesNotExist
      {:optional true,
       :doc
-        "Returns an option for blob's metageneration match. If this option is used the request will\nfail if metageneration does not match."}
-     :boolean]
-    [:crc32cMatch
-     {:optional true,
-      :doc
-        "Returns an option for blob's data CRC32C checksum match. If this option is used the request\nwill fail if blobs' data CRC32C checksum does not match."}
-     :boolean]
-    [:expectedObjectSize
-     {:optional true,
-      :doc
-        "Set a precondition on the number of bytes that GCS should expect for a resumable upload. See\nthe docs for <a\nhref=\"https://cloud.google.com/storage/docs/json_api/v1/parameters#xuploadcontentlength\">X-Upload-Content-Length</a>\nfor more detail.\n\n<p>If the method invoked with this option does not perform a resumable upload, this option\nwill be ignored.\n\n@since 2.42.0"}
-     :i64]
-    [:encryptionKey
-     {:optional true,
-      :doc
-        "Returns an option to set a customer-supplied AES256 key for server-side encryption of the\nblob."}
-     (gcp.global/instance-schema java.security.Key)]
-    [:generationNotMatch
-     {:optional true,
-      :doc
-        "Returns an option for blob's data generation mismatch. If this option is used the request\nwill fail if generation matches."}
-     :boolean]
-    [:detectContentType
-     {:optional true,
-      :doc
-        "Returns an option for detecting content type. If this option is used, the content type is\ndetected from the blob name if not explicitly set. This option is on the client side only, it\ndoes not appear in a RPC call.\n\n<p>Content type detection is based on the database presented by {@link\nURLConnection#getFileNameMap()}"}
-     :boolean]
-    [:disableGzipContent
-     {:optional true,
-      :doc
-        "Returns an option that signals automatic gzip compression should not be performed en route to\nthe bucket."}
+        "Returns an option that causes an operation to succeed only if the target blob does not exist."}
      :boolean]
     [:generationMatch
      {:optional true,
       :doc
         "Returns an option for blob's data generation match. If this option is used the request will\nfail if generation does not match."}
      :boolean]
-    [:kmsKeyName
+    [:generationNotMatch
      {:optional true,
       :doc
-        "Returns an option to set a customer-managed KMS key for server-side encryption of the blob.\n\n@param kmsKeyName the KMS key resource id"}
-     [:string {:min 1}]]
-    [:userProject
+        "Returns an option for blob's data generation mismatch. If this option is used the request\nwill fail if generation matches."}
+     :boolean]
+    [:metagenerationMatch
      {:optional true,
       :doc
-        "Returns an option for blob's billing user project. This option is only used by the buckets\nwith 'requester_pays' flag."}
-     [:string {:min 1}]]
+        "Returns an option for blob's metageneration match. If this option is used the request will\nfail if metageneration does not match."}
+     :boolean]
     [:metagenerationNotMatch
      {:optional true,
       :doc
         "Returns an option for blob's metageneration mismatch. If this option is used the request will\nfail if metageneration matches."}
-     :boolean]]])
+     :boolean]
+    [:crc32cMatch
+     {:optional true,
+      :doc
+        "Returns an option for blob's data CRC32C checksum match. If this option is used the request\nwill fail if blobs' data CRC32C checksum does not match."}
+     :boolean]
+    [:encryptionKey
+     {:optional true,
+      :doc
+        "Returns an option to set a customer-supplied AES256 key for server-side encryption of the\nblob."}
+     (gcp.global/instance-schema java.security.Key)]
+    [:kmsKeyName
+     {:optional true,
+      :doc
+        "Returns an option to set a customer-managed KMS key for server-side encryption of the blob.\n\n@param kmsKeyName the KMS key resource id"}
+     [:string {:min 1, :gen/max 1}]]
+    [:userProject
+     {:optional true,
+      :doc
+        "Returns an option for blob's billing user project. This option is only used by the buckets\nwith 'requester_pays' flag."}
+     [:string {:min 1, :gen/max 1}]]
+    [:disableGzipContent
+     {:optional true,
+      :doc
+        "Returns an option that signals automatic gzip compression should not be performed en route to\nthe bucket."}
+     :boolean]
+    [:detectContentType
+     {:optional true,
+      :doc
+        "Returns an option for detecting content type. If this option is used, the content type is\ndetected from the blob name if not explicitly set. This option is on the client side only, it\ndoes not appear in a RPC call.\n\n<p>Content type detection is based on the database presented by {@link\nURLConnection#getFileNameMap()}"}
+     :boolean]
+    [:expectedObjectSize
+     {:optional true,
+      :doc
+        "Set a precondition on the number of bytes that GCS should expect for a resumable upload. See\nthe docs for <a\nhref=\"https://cloud.google.com/storage/docs/json_api/v1/parameters#xuploadcontentlength\">X-Upload-Content-Length</a>\nfor more detail.\n\n<p>If the method invoked with this option does not perform a resumable upload, this option\nwill be ignored.\n\n@since 2.42.0"}
+     :i64]
+    [:extraHeaders
+     {:optional true,
+      :doc
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$BlobSourceOption/1 BlobSourceOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobSourceOption arg)
+    (global/strict! :gcp.storage/Storage.BlobSourceOption arg :from-edn)
     (into-array
       Storage$BlobSourceOption
       (reduce-kv
@@ -1032,7 +1043,7 @@
         arg)))
   (defn ^Storage$BlobSourceOption BlobSourceOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobSourceOption arg)
+    (global/strict! :gcp.storage/Storage.BlobSourceOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -1090,7 +1101,7 @@
      {:optional true,
       :doc
         "Returns an option for blob's billing user project. This option is only used by the buckets\nwith 'requester_pays' flag."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:shouldReturnRawInputStream
      {:optional true,
       :doc
@@ -1100,66 +1111,67 @@
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$BlobGetOption/1 BlobGetOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobGetOption arg)
+    (global/strict! :gcp.storage/Storage.BlobGetOption arg :from-edn)
     (into-array
       Storage$BlobGetOption
       (reduce-kv
         (fn [acc k v]
           (case k
-            :extraHeaders (conj acc
-                                (Storage$BlobGetOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
-            :metagenerationMatch
-              (conj acc (Storage$BlobGetOption/metagenerationMatch (long v)))
-            :fields (conj acc
-                          (Storage$BlobGetOption/fields
-                            (into-array Storage$BlobField
-                                        (map Storage$BlobField/valueOf v))))
-            :generationNotMatch
-              (conj acc (Storage$BlobGetOption/generationNotMatch (long v)))
-            :decryptionKey (conj acc (Storage$BlobGetOption/decryptionKey v))
-            :shouldReturnRawInputStream
-              (conj acc (Storage$BlobGetOption/shouldReturnRawInputStream v))
             :generationMatch
               (if v
                 (clojure.core/conj acc (Storage$BlobGetOption/generationMatch))
                 acc)
-            :userProject (conj acc (Storage$BlobGetOption/userProject v))
+            :generationNotMatch
+              (conj acc (Storage$BlobGetOption/generationNotMatch (long v)))
+            :metagenerationMatch
+              (conj acc (Storage$BlobGetOption/metagenerationMatch (long v)))
             :metagenerationNotMatch
               (conj acc (Storage$BlobGetOption/metagenerationNotMatch (long v)))
+            :fields (conj acc
+                          (Storage$BlobGetOption/fields
+                            (into-array Storage$BlobField
+                                        (mapv Storage$BlobField/valueOf v))))
+            :userProject (conj acc (Storage$BlobGetOption/userProject v))
+            :decryptionKey (conj acc (Storage$BlobGetOption/decryptionKey v))
+            :shouldReturnRawInputStream
+              (conj acc (Storage$BlobGetOption/shouldReturnRawInputStream v))
             :softDeleted (conj acc (Storage$BlobGetOption/softDeleted v))
+            :extraHeaders (conj acc
+                                (Storage$BlobGetOption/extraHeaders
+                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
             acc))
         []
         arg)))
   (defn ^Storage$BlobGetOption BlobGetOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobGetOption arg)
+    (global/strict! :gcp.storage/Storage.BlobGetOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
-          :extraHeaders (reduced (Storage$BlobGetOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
-          :metagenerationMatch
-            (reduced (Storage$BlobGetOption/metagenerationMatch (long v)))
-          :fields (reduced (Storage$BlobGetOption/fields
-                             (into-array Storage$BlobField
-                                         (map Storage$BlobField/valueOf v))))
+          :generationMatch
+            (if v (reduced (Storage$BlobGetOption/generationMatch)) acc)
           :generationNotMatch (reduced (Storage$BlobGetOption/generationNotMatch
                                          (long v)))
+          :metagenerationMatch
+            (reduced (Storage$BlobGetOption/metagenerationMatch (long v)))
+          :metagenerationNotMatch
+            (reduced (Storage$BlobGetOption/metagenerationNotMatch (long v)))
+          :fields (reduced (Storage$BlobGetOption/fields
+                             (into-array Storage$BlobField
+                                         (mapv Storage$BlobField/valueOf v))))
+          :userProject (reduced (Storage$BlobGetOption/userProject v))
           :decryptionKey (reduced (Storage$BlobGetOption/decryptionKey v))
           :shouldReturnRawInputStream
             (reduced (Storage$BlobGetOption/shouldReturnRawInputStream v))
-          :generationMatch
-            (if v (reduced (Storage$BlobGetOption/generationMatch)) acc)
-          :userProject (reduced (Storage$BlobGetOption/userProject v))
-          :metagenerationNotMatch
-            (reduced (Storage$BlobGetOption/metagenerationNotMatch (long v)))
           :softDeleted (reduced (Storage$BlobGetOption/softDeleted v))
+          :extraHeaders (reduced (Storage$BlobGetOption/extraHeaders
+                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
           acc))
       nil
       arg)))
@@ -1171,21 +1183,31 @@
     :gcp/category :nested/client-options,
     :gcp/key :gcp.storage/Storage.BlobGetOption}
    [:map {:closed true}
-    [:extraHeaders
+    [:generationMatch
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]
+        "Returns an option for blob's data generation match. If this option is used the request will\nfail if blob's generation does not match. The generation value to compare with the actual\nblob's generation is taken from a source {@link BlobId} object. When this option is passed to\na {@link Storage} method and {@link BlobId#getGeneration()} is {@code null} or no {@link\nBlobId} is provided an exception is thrown."}
+     :boolean]
+    [:generationNotMatch
+     {:optional true,
+      :doc
+        "Returns an option for blob's data generation mismatch. If this option is used the request\nwill fail if blob's generation matches the provided value."}
+     :i64]
     [:metagenerationMatch
      {:optional true,
       :doc
         "Returns an option for blob's metageneration match. If this option is used the request will\nfail if blob's metageneration does not match the provided value."}
      :i64]
+    [:metagenerationNotMatch
+     {:optional true,
+      :doc
+        "Returns an option for blob's metageneration mismatch. If this option is used the request will\nfail if blob's metageneration matches the provided value."}
+     :i64]
     [:fields
      {:optional true,
       :doc
         "Returns an option to specify the blob's fields to be returned by the RPC call. If this option\nis not provided all blob's fields are returned. {@code BlobGetOption.fields}) can be used to\nspecify only the fields of interest. Blob name and bucket are always returned, even if not\nspecified."}
-     [:sequential {:min 1}
+     [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ACL" "BUCKET" "CACHE_CONTROL" "COMPONENT_COUNT"
        "CONTENT_DISPOSITION" "CONTENT_ENCODING" "CONTENT_LANGUAGE"
        "CONTENT_TYPE" "CRC32C" "ETAG" "GENERATION" "ID" "KIND" "MD5HASH"
@@ -1194,11 +1216,11 @@
        "EVENT_BASED_HOLD" "TEMPORARY_HOLD" "RETENTION_EXPIRATION_TIME" "UPDATED"
        "CUSTOM_TIME" "TIME_STORAGE_CLASS_UPDATED" "CUSTOMER_ENCRYPTION"
        "RETENTION" "SOFT_DELETE_TIME" "HARD_DELETE_TIME" "OBJECT_CONTEXTS"]]]
-    [:generationNotMatch
+    [:userProject
      {:optional true,
       :doc
-        "Returns an option for blob's data generation mismatch. If this option is used the request\nwill fail if blob's generation matches the provided value."}
-     :i64]
+        "Returns an option for blob's billing user project. This option is only used by the buckets\nwith 'requester_pays' flag."}
+     [:string {:min 1, :gen/max 1}]]
     [:decryptionKey
      {:optional true,
       :doc
@@ -1209,31 +1231,22 @@
       :doc
         "Returns an option for whether the request should return the raw input stream, instead of\nautomatically decompressing the content. By default, this is false for Blob.downloadTo(), but\ntrue for ReadChannel.read()."}
      :boolean]
-    [:generationMatch
-     {:optional true,
-      :doc
-        "Returns an option for blob's data generation match. If this option is used the request will\nfail if blob's generation does not match. The generation value to compare with the actual\nblob's generation is taken from a source {@link BlobId} object. When this option is passed to\na {@link Storage} method and {@link BlobId#getGeneration()} is {@code null} or no {@link\nBlobId} is provided an exception is thrown."}
-     :boolean]
-    [:userProject
-     {:optional true,
-      :doc
-        "Returns an option for blob's billing user project. This option is only used by the buckets\nwith 'requester_pays' flag."}
-     [:string {:min 1}]]
-    [:metagenerationNotMatch
-     {:optional true,
-      :doc
-        "Returns an option for blob's metageneration mismatch. If this option is used the request will\nfail if blob's metageneration matches the provided value."}
-     :i64]
     [:softDeleted
      {:optional true,
       :doc
         "Returns an option for whether the request should return a soft-deleted object. If an object\nhas been soft-deleted (Deleted while a Soft Delete Policy) is in place, this must be true or\nthe request will return null."}
-     :boolean]]])
+     :boolean]
+    [:extraHeaders
+     {:optional true,
+      :doc
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$BlobRestoreOption/1 BlobRestoreOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobRestoreOption arg)
+    (global/strict! :gcp.storage/Storage.BlobRestoreOption arg :from-edn)
     (into-array
       Storage$BlobRestoreOption
       (reduce-kv
@@ -1259,7 +1272,7 @@
         arg)))
   (defn ^Storage$BlobRestoreOption BlobRestoreOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobRestoreOption arg)
+    (global/strict! :gcp.storage/Storage.BlobRestoreOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -1315,12 +1328,13 @@
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$BucketListOption/1 BucketListOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BucketListOption arg)
+    (global/strict! :gcp.storage/Storage.BucketListOption arg :from-edn)
     (into-array
       Storage$BucketListOption
       (reduce-kv
@@ -1335,7 +1349,7 @@
             :fields (conj acc
                           (Storage$BucketListOption/fields
                             (into-array Storage$BucketField
-                                        (map Storage$BucketField/valueOf v))))
+                                        (mapv Storage$BucketField/valueOf v))))
             :extraHeaders (conj acc
                                 (Storage$BucketListOption/extraHeaders
                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
@@ -1344,7 +1358,7 @@
         arg)))
   (defn ^Storage$BucketListOption BucketListOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BucketListOption arg)
+    (global/strict! :gcp.storage/Storage.BucketListOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -1356,7 +1370,7 @@
           :userProject (reduced (Storage$BucketListOption/userProject v))
           :fields (reduced (Storage$BucketListOption/fields
                              (into-array Storage$BucketField
-                                         (map Storage$BucketField/valueOf v))))
+                                         (mapv Storage$BucketField/valueOf v))))
           :extraHeaders (reduced (Storage$BucketListOption/extraHeaders
                                    (into {} (map (fn [[k v]] [(name k) v])) v)))
           acc))
@@ -1379,22 +1393,22 @@
      {:optional true,
       :doc
         "Returns an option to specify the page token from which to start listing buckets."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:prefix
      {:optional true,
       :doc
         "Returns an option to set a prefix to filter results to buckets whose names begin with this\nprefix."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:userProject
      {:optional true,
       :doc
         "Returns an option for bucket's billing user project. This option is only used by the buckets\nwith 'requester_pays' flag."}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:fields
      {:optional true,
       :doc
         "Returns an option to specify the bucket's fields to be returned by the RPC call. If this\noption is not provided all bucket's fields are returned. {@code BucketListOption.fields}) can\nbe used to specify only the fields of interest. Bucket name is always returned, even if not\nspecified."}
-     [:sequential {:min 1}
+     [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ID" "SELF_LINK" "NAME" "TIME_CREATED"
        "METAGENERATION" "ACL" "DEFAULT_OBJECT_ACL" "OWNER" "LABELS" "LOCATION"
        "LOCATION_TYPE" "WEBSITE" "VERSIONING" "CORS" "LIFECYCLE" "STORAGE_CLASS"
@@ -1406,79 +1420,80 @@
      {:optional true,
       :doc
         "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]]])
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (do
   (defn ^Storage$BlobListOption/1 BlobListOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobListOption arg)
+    (global/strict! :gcp.storage/Storage.BlobListOption arg :from-edn)
     (into-array
       Storage$BlobListOption
       (reduce-kv
         (fn [acc k v]
           (case k
-            :extraHeaders (conj acc
-                                (Storage$BlobListOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+            :pageSize (conj acc (Storage$BlobListOption/pageSize (long v)))
+            :pageToken (conj acc (Storage$BlobListOption/pageToken v))
+            :prefix (conj acc (Storage$BlobListOption/prefix v))
             :currentDirectory (if v
                                 (clojure.core/conj
                                   acc
                                   (Storage$BlobListOption/currentDirectory))
                                 acc)
-            :startOffset (conj acc (Storage$BlobListOption/startOffset v))
-            :includeFolders (conj acc (Storage$BlobListOption/includeFolders v))
-            :fields (conj acc
-                          (Storage$BlobListOption/fields
-                            (into-array Storage$BlobField
-                                        (map Storage$BlobField/valueOf v))))
-            :endOffset (conj acc (Storage$BlobListOption/endOffset v))
-            :prefix (conj acc (Storage$BlobListOption/prefix v))
-            :pageToken (conj acc (Storage$BlobListOption/pageToken v))
             :delimiter (conj acc (Storage$BlobListOption/delimiter v))
-            :filter (conj acc (Storage$BlobListOption/filter v))
-            :pageSize (conj acc (Storage$BlobListOption/pageSize (long v)))
-            :userProject (conj acc (Storage$BlobListOption/userProject v))
+            :startOffset (conj acc (Storage$BlobListOption/startOffset v))
+            :endOffset (conj acc (Storage$BlobListOption/endOffset v))
+            :matchGlob (conj acc (Storage$BlobListOption/matchGlob v))
+            :includeFolders (conj acc (Storage$BlobListOption/includeFolders v))
             :includeTrailingDelimiter
               (if v
                 (clojure.core/conj
                   acc
                   (Storage$BlobListOption/includeTrailingDelimiter))
                 acc)
-            :matchGlob (conj acc (Storage$BlobListOption/matchGlob v))
-            :softDeleted (conj acc (Storage$BlobListOption/softDeleted v))
+            :userProject (conj acc (Storage$BlobListOption/userProject v))
             :versions (conj acc (Storage$BlobListOption/versions v))
+            :fields (conj acc
+                          (Storage$BlobListOption/fields
+                            (into-array Storage$BlobField
+                                        (mapv Storage$BlobField/valueOf v))))
+            :softDeleted (conj acc (Storage$BlobListOption/softDeleted v))
+            :filter (conj acc (Storage$BlobListOption/filter v))
+            :extraHeaders (conj acc
+                                (Storage$BlobListOption/extraHeaders
+                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
             acc))
         []
         arg)))
   (defn ^Storage$BlobListOption BlobListOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.BlobListOption arg)
+    (global/strict! :gcp.storage/Storage.BlobListOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
-          :extraHeaders (reduced (Storage$BlobListOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+          :pageSize (reduced (Storage$BlobListOption/pageSize (long v)))
+          :pageToken (reduced (Storage$BlobListOption/pageToken v))
+          :prefix (reduced (Storage$BlobListOption/prefix v))
           :currentDirectory
             (if v (reduced (Storage$BlobListOption/currentDirectory)) acc)
-          :startOffset (reduced (Storage$BlobListOption/startOffset v))
-          :includeFolders (reduced (Storage$BlobListOption/includeFolders v))
-          :fields (reduced (Storage$BlobListOption/fields
-                             (into-array Storage$BlobField
-                                         (map Storage$BlobField/valueOf v))))
-          :endOffset (reduced (Storage$BlobListOption/endOffset v))
-          :prefix (reduced (Storage$BlobListOption/prefix v))
-          :pageToken (reduced (Storage$BlobListOption/pageToken v))
           :delimiter (reduced (Storage$BlobListOption/delimiter v))
-          :filter (reduced (Storage$BlobListOption/filter v))
-          :pageSize (reduced (Storage$BlobListOption/pageSize (long v)))
-          :userProject (reduced (Storage$BlobListOption/userProject v))
+          :startOffset (reduced (Storage$BlobListOption/startOffset v))
+          :endOffset (reduced (Storage$BlobListOption/endOffset v))
+          :matchGlob (reduced (Storage$BlobListOption/matchGlob v))
+          :includeFolders (reduced (Storage$BlobListOption/includeFolders v))
           :includeTrailingDelimiter
             (if v
               (reduced (Storage$BlobListOption/includeTrailingDelimiter))
               acc)
-          :matchGlob (reduced (Storage$BlobListOption/matchGlob v))
-          :softDeleted (reduced (Storage$BlobListOption/softDeleted v))
+          :userProject (reduced (Storage$BlobListOption/userProject v))
           :versions (reduced (Storage$BlobListOption/versions v))
+          :fields (reduced (Storage$BlobListOption/fields
+                             (into-array Storage$BlobField
+                                         (mapv Storage$BlobField/valueOf v))))
+          :softDeleted (reduced (Storage$BlobListOption/softDeleted v))
+          :filter (reduced (Storage$BlobListOption/filter v))
+          :extraHeaders (reduced (Storage$BlobListOption/extraHeaders
+                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
           acc))
       nil
       arg)))
@@ -1490,31 +1505,71 @@
     :gcp/category :nested/client-options,
     :gcp/key :gcp.storage/Storage.BlobListOption}
    [:map {:closed true}
-    [:extraHeaders
+    [:pageSize
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]
+        "Returns an option to specify the maximum number of blobs returned per page."}
+     :i64]
+    [:pageToken
+     {:optional true,
+      :doc
+        "Returns an option to specify the page token from which to start listing blobs."}
+     [:string {:min 1, :gen/max 1}]]
+    [:prefix
+     {:optional true,
+      :doc
+        "Returns an option to set a prefix to filter results to blobs whose names begin with this\nprefix."}
+     [:string {:min 1, :gen/max 1}]]
     [:currentDirectory
      {:optional true,
       :doc
         "If specified, results are returned in a directory-like mode. Blobs whose names, after a\npossible {@link #prefix(String)}, do not contain the '/' delimiter are returned as is. Blobs\nwhose names, after a possible {@link #prefix(String)}, contain the '/' delimiter, will have\ntheir name truncated after the delimiter and will be returned as {@link Blob} objects where\nonly {@link Blob#getBlobId()}, {@link Blob#getSize()} and {@link Blob#isDirectory()} are set.\nFor such directory blobs, ({@link BlobId#getGeneration()} returns {@code null}), {@link\nBlob#getSize()} returns {@code 0} while {@link Blob#isDirectory()} returns {@code true}.\nDuplicate directory blobs are omitted."}
      :boolean]
+    [:delimiter
+     {:optional true,
+      :doc
+        "Returns an option to set a delimiter.\n\n@param delimiter generally '/' is the one used most often, but you can used other delimiters\n    as well."}
+     [:string {:min 1, :gen/max 1}]]
     [:startOffset
      {:optional true,
       :doc
         "Returns an option to set a startOffset to filter results to objects whose names are\nlexicographically equal to or after startOffset. If endOffset is also set, the objects listed\nhave names between startOffset (inclusive) and endOffset (exclusive).\n\n@param startOffset startOffset to filter the results"}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
+    [:endOffset
+     {:optional true,
+      :doc
+        "Returns an option to set a endOffset to filter results to objects whose names are\nlexicographically before endOffset. If startOffset is also set, the objects listed have names\nbetween startOffset (inclusive) and endOffset (exclusive).\n\n@param endOffset endOffset to filter the results"}
+     [:string {:min 1, :gen/max 1}]]
+    [:matchGlob
+     {:optional true,
+      :doc
+        "Returns an option to set a glob pattern to filter results to blobs that match the pattern.\n\n@see <a href=\"https://cloud.google.com/storage/docs/json_api/v1/objects/list\">List\n    Objects</a>"}
+     [:string {:min 1, :gen/max 1}]]
     [:includeFolders
      {:optional true,
       :doc
         "Returns an option for whether to include all Folders (including empty Folders) in response."}
      :boolean]
+    [:includeTrailingDelimiter
+     {:optional true,
+      :doc
+        "Returns an option which will cause blobs that end in exactly one instance of `delimiter` will\nhave their metadata included rather than being synthetic objects.\n\n@since 2.52.0"}
+     :boolean]
+    [:userProject
+     {:optional true,
+      :doc
+        "Returns an option to define the billing user project. This option is required by buckets with\n`requester_pays` flag enabled to assign operation costs.\n\n@param userProject projectId of the billing user project."}
+     [:string {:min 1, :gen/max 1}]]
+    [:versions
+     {:optional true,
+      :doc
+        "If set to {@code true}, lists all versions of a blob. The default is {@code false}.\n\n@see <a href=\"https://cloud.google.com/storage/docs/object-versioning\">Object Versioning</a>"}
+     :boolean]
     [:fields
      {:optional true,
       :doc
         "Returns an option to specify the blob's fields to be returned by the RPC call. If this option\nis not provided all blob's fields are returned. {@code BlobListOption.fields}) can be used to\nspecify only the fields of interest. Blob name and bucket are always returned, even if not\nspecified."}
-     [:sequential {:min 1}
+     [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ACL" "BUCKET" "CACHE_CONTROL" "COMPONENT_COUNT"
        "CONTENT_DISPOSITION" "CONTENT_ENCODING" "CONTENT_LANGUAGE"
        "CONTENT_TYPE" "CRC32C" "ETAG" "GENERATION" "ID" "KIND" "MD5HASH"
@@ -1523,61 +1578,22 @@
        "EVENT_BASED_HOLD" "TEMPORARY_HOLD" "RETENTION_EXPIRATION_TIME" "UPDATED"
        "CUSTOM_TIME" "TIME_STORAGE_CLASS_UPDATED" "CUSTOMER_ENCRYPTION"
        "RETENTION" "SOFT_DELETE_TIME" "HARD_DELETE_TIME" "OBJECT_CONTEXTS"]]]
-    [:endOffset
-     {:optional true,
-      :doc
-        "Returns an option to set a endOffset to filter results to objects whose names are\nlexicographically before endOffset. If startOffset is also set, the objects listed have names\nbetween startOffset (inclusive) and endOffset (exclusive).\n\n@param endOffset endOffset to filter the results"}
-     [:string {:min 1}]]
-    [:prefix
-     {:optional true,
-      :doc
-        "Returns an option to set a prefix to filter results to blobs whose names begin with this\nprefix."}
-     [:string {:min 1}]]
-    [:pageToken
-     {:optional true,
-      :doc
-        "Returns an option to specify the page token from which to start listing blobs."}
-     [:string {:min 1}]]
-    [:delimiter
-     {:optional true,
-      :doc
-        "Returns an option to set a delimiter.\n\n@param delimiter generally '/' is the one used most often, but you can used other delimiters\n    as well."}
-     [:string {:min 1}]]
-    [:filter
-     {:optional true,
-      :doc
-        "Returns an option to filter list results based on object attributes, such as object contexts.\n\n@param filter The filter string."}
-     [:string {:min 1}]]
-    [:pageSize
-     {:optional true,
-      :doc
-        "Returns an option to specify the maximum number of blobs returned per page."}
-     :i64]
-    [:userProject
-     {:optional true,
-      :doc
-        "Returns an option to define the billing user project. This option is required by buckets with\n`requester_pays` flag enabled to assign operation costs.\n\n@param userProject projectId of the billing user project."}
-     [:string {:min 1}]]
-    [:includeTrailingDelimiter
-     {:optional true,
-      :doc
-        "Returns an option which will cause blobs that end in exactly one instance of `delimiter` will\nhave their metadata included rather than being synthetic objects.\n\n@since 2.52.0"}
-     :boolean]
-    [:matchGlob
-     {:optional true,
-      :doc
-        "Returns an option to set a glob pattern to filter results to blobs that match the pattern.\n\n@see <a href=\"https://cloud.google.com/storage/docs/json_api/v1/objects/list\">List\n    Objects</a>"}
-     [:string {:min 1}]]
     [:softDeleted
      {:optional true,
       :doc
         "Returns an option for whether the list result should include soft-deleted objects."}
      :boolean]
-    [:versions
+    [:filter
      {:optional true,
       :doc
-        "If set to {@code true}, lists all versions of a blob. The default is {@code false}.\n\n@see <a href=\"https://cloud.google.com/storage/docs/object-versioning\">Object Versioning</a>"}
-     :boolean]]])
+        "Returns an option to filter list results based on object attributes, such as object contexts.\n\n@param filter The filter string."}
+     [:string {:min 1, :gen/max 1}]]
+    [:extraHeaders
+     {:optional true,
+      :doc
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (def PostPolicyV4Option$Option-schema
   [:enum
@@ -1598,7 +1614,7 @@
 (do
   (defn ^Storage$PostPolicyV4Option/1 PostPolicyV4Option-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.PostPolicyV4Option arg)
+    (global/strict! :gcp.storage/Storage.PostPolicyV4Option arg :from-edn)
     (into-array
       Storage$PostPolicyV4Option
       (reduce-kv
@@ -1625,7 +1641,7 @@
         arg)))
   (defn ^Storage$PostPolicyV4Option PostPolicyV4Option-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.PostPolicyV4Option arg)
+    (global/strict! :gcp.storage/Storage.PostPolicyV4Option arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
@@ -1669,7 +1685,7 @@
      {:optional true,
       :doc
         "Use a bucket-bound hostname, which replaces the storage.googleapis.com host with the name of\na CNAME bucket, e.g. a bucket named 'gcs-subdomain.my.domain.tld', or a Google Cloud Load\nBalancer which routes to a bucket you own, e.g. 'my-load-balancer-domain.tld'. Note that this\ncannot be used alongside {@code withVirtualHostedStyle()} or {@code withPathStyle()}. This\nmethod signature uses HTTP for the URI scheme, and is equivalent to calling {@code\nwithBucketBoundHostname(\"...\", UriScheme.HTTP).}\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints#cname\">CNAME\n    Redirects</a>\n@see <a\n    href=\"https://cloud.google.com/load-balancing/docs/https/adding-backend-buckets-to-load-balancers\">\n    GCLB Redirects</a>"}
-     [:string {:min 1}]]]])
+     [:string {:min 1, :gen/max 1}]]]])
 
 (def SignUrlOption$Option-schema
   [:enum
@@ -1708,86 +1724,86 @@
 (do
   (defn ^Storage$SignUrlOption/1 SignUrlOption-Array-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.SignUrlOption arg)
+    (global/strict! :gcp.storage/Storage.SignUrlOption arg :from-edn)
     (into-array
       Storage$SignUrlOption
       (reduce-kv
         (fn [acc k v]
           (case k
-            :withMd5
-              (if v (clojure.core/conj acc (Storage$SignUrlOption/withMd5)) acc)
-            :withQueryParams (conj
-                               acc
-                               (Storage$SignUrlOption/withQueryParams
-                                 (into {} (map (fn [[k v]] [(name k) v])) v)))
+            :httpMethod (conj acc
+                              (Storage$SignUrlOption/httpMethod
+                                (HttpMethod/valueOf v)))
             :withContentType
               (if v
                 (clojure.core/conj acc (Storage$SignUrlOption/withContentType))
+                acc)
+            :withMd5
+              (if v (clojure.core/conj acc (Storage$SignUrlOption/withMd5)) acc)
+            :withExtHeaders (conj
+                              acc
+                              (Storage$SignUrlOption/withExtHeaders
+                                (into {} (map (fn [[k v]] [(name k) v])) v)))
+            :withV2Signature
+              (if v
+                (clojure.core/conj acc (Storage$SignUrlOption/withV2Signature))
                 acc)
             :withV4Signature
               (if v
                 (clojure.core/conj acc (Storage$SignUrlOption/withV4Signature))
                 acc)
-            :withExtHeaders (conj
-                              acc
-                              (Storage$SignUrlOption/withExtHeaders
-                                (into {} (map (fn [[k v]] [(name k) v])) v)))
-            :withPathStyle
-              (if v
-                (clojure.core/conj acc (Storage$SignUrlOption/withPathStyle))
-                acc)
-            :withV2Signature
-              (if v
-                (clojure.core/conj acc (Storage$SignUrlOption/withV2Signature))
-                acc)
+            :signWith (conj acc
+                            (Storage$SignUrlOption/signWith
+                              (auth/ServiceAccountSigner-from-edn v)))
             :withHostName (conj acc (Storage$SignUrlOption/withHostName v))
-            :withBucketBoundHostname
-              (conj acc (Storage$SignUrlOption/withBucketBoundHostname v))
             :withVirtualHostedStyle
               (if v
                 (clojure.core/conj
                   acc
                   (Storage$SignUrlOption/withVirtualHostedStyle))
                 acc)
-            :httpMethod (conj acc
-                              (Storage$SignUrlOption/httpMethod
-                                (HttpMethod/valueOf v)))
-            :signWith (conj acc
-                            (Storage$SignUrlOption/signWith
-                              (auth/ServiceAccountSigner-from-edn v)))
+            :withPathStyle
+              (if v
+                (clojure.core/conj acc (Storage$SignUrlOption/withPathStyle))
+                acc)
+            :withBucketBoundHostname
+              (conj acc (Storage$SignUrlOption/withBucketBoundHostname v))
+            :withQueryParams (conj
+                               acc
+                               (Storage$SignUrlOption/withQueryParams
+                                 (into {} (map (fn [[k v]] [(name k) v])) v)))
             acc))
         []
         arg)))
   (defn ^Storage$SignUrlOption SignUrlOption-from-edn
     [arg]
-    (global/strict! :gcp.storage/Storage.SignUrlOption arg)
+    (global/strict! :gcp.storage/Storage.SignUrlOption arg :from-edn)
     (reduce-kv
       (fn [acc k v]
         (case k
-          :withMd5 (if v (reduced (Storage$SignUrlOption/withMd5)) acc)
-          :withQueryParams (reduced
-                             (Storage$SignUrlOption/withQueryParams
-                               (into {} (map (fn [[k v]] [(name k) v])) v)))
+          :httpMethod (reduced (Storage$SignUrlOption/httpMethod
+                                 (HttpMethod/valueOf v)))
           :withContentType
             (if v (reduced (Storage$SignUrlOption/withContentType)) acc)
-          :withV4Signature
-            (if v (reduced (Storage$SignUrlOption/withV4Signature)) acc)
+          :withMd5 (if v (reduced (Storage$SignUrlOption/withMd5)) acc)
           :withExtHeaders (reduced
                             (Storage$SignUrlOption/withExtHeaders
                               (into {} (map (fn [[k v]] [(name k) v])) v)))
-          :withPathStyle
-            (if v (reduced (Storage$SignUrlOption/withPathStyle)) acc)
           :withV2Signature
             (if v (reduced (Storage$SignUrlOption/withV2Signature)) acc)
-          :withHostName (reduced (Storage$SignUrlOption/withHostName v))
-          :withBucketBoundHostname
-            (reduced (Storage$SignUrlOption/withBucketBoundHostname v))
-          :withVirtualHostedStyle
-            (if v (reduced (Storage$SignUrlOption/withVirtualHostedStyle)) acc)
-          :httpMethod (reduced (Storage$SignUrlOption/httpMethod
-                                 (HttpMethod/valueOf v)))
+          :withV4Signature
+            (if v (reduced (Storage$SignUrlOption/withV4Signature)) acc)
           :signWith (reduced (Storage$SignUrlOption/signWith
                                (auth/ServiceAccountSigner-from-edn v)))
+          :withHostName (reduced (Storage$SignUrlOption/withHostName v))
+          :withVirtualHostedStyle
+            (if v (reduced (Storage$SignUrlOption/withVirtualHostedStyle)) acc)
+          :withPathStyle
+            (if v (reduced (Storage$SignUrlOption/withPathStyle)) acc)
+          :withBucketBoundHostname
+            (reduced (Storage$SignUrlOption/withBucketBoundHostname v))
+          :withQueryParams (reduced
+                             (Storage$SignUrlOption/withQueryParams
+                               (into {} (map (fn [[k v]] [(name k) v])) v)))
           acc))
       nil
       arg)))
@@ -1799,66 +1815,68 @@
     :gcp/category :nested/client-options,
     :gcp/key :gcp.storage/Storage.SignUrlOption}
    [:map {:closed true}
+    [:httpMethod
+     {:optional true,
+      :doc
+        "The HTTP method to be used with the signed URL. If this method is not called, defaults to\nGET."}
+     [:enum {:closed true} "GET" "HEAD" "PUT" "POST" "DELETE" "OPTIONS"]]
+    [:withContentType
+     {:optional true,
+      :doc
+        "Use it if signature should include the blob's content-type. When used, users of the signed\nURL should include the blob's content-type with their request. If using this URL from a\nbrowser, you must include a content type that matches what the browser will send."}
+     :boolean]
     [:withMd5
      {:optional true,
       :doc
         "Use it if signature should include the blob's md5. When used, users of the signed URL should\ninclude the blob's md5 with their request."}
      :boolean]
-    [:withQueryParams
+    [:withExtHeaders
      {:optional true,
       :doc
-        "Use if the URL should contain additional query parameters.\n\n<p>Warning: For V2 Signed URLs, it is possible for query parameters to be altered after the\nURL has been signed, as the parameters are not used to compute the signature. The V4 signing\nmethod should be preferred when supplying additional query parameters, as the parameters\ncannot be added, removed, or otherwise altered after a V4 signature is generated.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication/canonical-requests\">\n    Canonical Requests</a>\n@see <a href=\"https://cloud.google.com/storage/docs/access-control/signed-urls-v2\">V2 Signing\n    Process</a>"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]
-    [:withContentType
+        "Use it if signature should include the blob's canonicalized extended headers. When used,\nusers of the signed URL should include the canonicalized extended headers with their request.\n\n@see <a href=\"https://cloud.google.com/storage/docs/xml-api/reference-headers\">Request\n    Headers</a>"}
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]
+    [:withV2Signature
      {:optional true,
       :doc
-        "Use it if signature should include the blob's content-type. When used, users of the signed\nURL should include the blob's content-type with their request. If using this URL from a\nbrowser, you must include a content type that matches what the browser will send."}
+        "Use if signature version should be V2. This is the default if neither this or {@code\nwithV4Signature()} is called."}
      :boolean]
     [:withV4Signature
      {:optional true,
       :doc
         "Use if signature version should be V4. Note that V4 Signed URLs can't have an expiration\nlonger than 7 days. V2 will be the default if neither this or {@code withV2Signature()} is\ncalled."}
      :boolean]
-    [:withExtHeaders
+    [:signWith
      {:optional true,
       :doc
-        "Use it if signature should include the blob's canonicalized extended headers. When used,\nusers of the signed URL should include the canonicalized extended headers with their request.\n\n@see <a href=\"https://cloud.google.com/storage/docs/xml-api/reference-headers\">Request\n    Headers</a>"}
-     [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]
-    [:withPathStyle
-     {:optional true,
-      :doc
-        "Generates a path-style URL, which places the bucket name in the path portion of the URL\ninstead of in the hostname, e.g 'https://storage.googleapis.com/mybucket/...'. This cannot be\nused alongside {@code withVirtualHostedStyle()}. Virtual hosted-style URLs, which can be used\nvia the {@code withVirtualHostedStyle()} method, should generally be preferred instead of\npath-style URLs.\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints\">Request Endpoints</a>"}
-     :boolean]
-    [:withV2Signature
-     {:optional true,
-      :doc
-        "Use if signature version should be V2. This is the default if neither this or {@code\nwithV4Signature()} is called."}
-     :boolean]
+        "Provides a service account signer to sign the URL. If not provided an attempt is made to get\nit from the environment.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication#service_accounts\">Service\n    Accounts</a>"}
+     :gcp.foreign.com.google.auth/ServiceAccountSigner]
     [:withHostName
      {:optional true,
       :doc
         "Use a different host name than the default host name 'storage.googleapis.com'. This option is\nparticularly useful for developers to point requests to an alternate endpoint (e.g. a staging\nenvironment or sending requests through VPC). If using this with the {@code\nwithVirtualHostedStyle()} method, you should omit the bucket name from the hostname, as it\nautomatically gets prepended to the hostname for virtual hosted-style URLs."}
-     [:string {:min 1}]]
-    [:withBucketBoundHostname
-     {:optional true,
-      :doc
-        "Use a bucket-bound hostname, which replaces the storage.googleapis.com host with the name of\na CNAME bucket, e.g. a bucket named 'gcs-subdomain.my.domain.tld', or a Google Cloud Load\nBalancer which routes to a bucket you own, e.g. 'my-load-balancer-domain.tld'. This cannot be\nused alongside {@code withVirtualHostedStyle()} or {@code withPathStyle()}. This method\nsignature uses HTTP for the URI scheme, and is equivalent to calling {@code\nwithBucketBoundHostname(\"...\", UriScheme.HTTP).}\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints#cname\">CNAME\n    Redirects</a>\n@see <a\n    href=\"https://cloud.google.com/load-balancing/docs/https/adding-backend-buckets-to-load-balancers\">\n    GCLB Redirects</a>"}
-     [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]
     [:withVirtualHostedStyle
      {:optional true,
       :doc
         "Use a virtual hosted-style hostname, which adds the bucket into the host portion of the URI\nrather than the path, e.g. 'https://mybucket.storage.googleapis.com/...'. The bucket name is\nobtained from the resource passed in. For V4 signing, this also sets the \"host\" header in the\ncanonicalized extension headers to the virtual hosted-style host, unless that header is\nsupplied via the {@code withExtHeaders()} method.\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints\">Request Endpoints</a>"}
      :boolean]
-    [:httpMethod
+    [:withPathStyle
      {:optional true,
       :doc
-        "The HTTP method to be used with the signed URL. If this method is not called, defaults to\nGET."}
-     [:enum {:closed true} "GET" "HEAD" "PUT" "POST" "DELETE" "OPTIONS"]]
-    [:signWith
+        "Generates a path-style URL, which places the bucket name in the path portion of the URL\ninstead of in the hostname, e.g 'https://storage.googleapis.com/mybucket/...'. This cannot be\nused alongside {@code withVirtualHostedStyle()}. Virtual hosted-style URLs, which can be used\nvia the {@code withVirtualHostedStyle()} method, should generally be preferred instead of\npath-style URLs.\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints\">Request Endpoints</a>"}
+     :boolean]
+    [:withBucketBoundHostname
      {:optional true,
       :doc
-        "Provides a service account signer to sign the URL. If not provided an attempt is made to get\nit from the environment.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication#service_accounts\">Service\n    Accounts</a>"}
-     :gcp.foreign.com.google.auth/ServiceAccountSigner]]])
+        "Use a bucket-bound hostname, which replaces the storage.googleapis.com host with the name of\na CNAME bucket, e.g. a bucket named 'gcs-subdomain.my.domain.tld', or a Google Cloud Load\nBalancer which routes to a bucket you own, e.g. 'my-load-balancer-domain.tld'. This cannot be\nused alongside {@code withVirtualHostedStyle()} or {@code withPathStyle()}. This method\nsignature uses HTTP for the URI scheme, and is equivalent to calling {@code\nwithBucketBoundHostname(\"...\", UriScheme.HTTP).}\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints#cname\">CNAME\n    Redirects</a>\n@see <a\n    href=\"https://cloud.google.com/load-balancing/docs/https/adding-backend-buckets-to-load-balancers\">\n    GCLB Redirects</a>"}
+     [:string {:min 1, :gen/max 1}]]
+    [:withQueryParams
+     {:optional true,
+      :doc
+        "Use if the URL should contain additional query parameters.\n\n<p>Warning: For V2 Signed URLs, it is possible for query parameters to be altered after the\nURL has been signed, as the parameters are not used to compute the signature. The V4 signing\nmethod should be preferred when supplying additional query parameters, as the parameters\ncannot be added, removed, or otherwise altered after a V4 signature is generated.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication/canonical-requests\">\n    Canonical Requests</a>\n@see <a href=\"https://cloud.google.com/storage/docs/access-control/signed-urls-v2\">V2 Signing\n    Process</a>"}
+     [:map-of [:or simple-keyword? [:string {:min 1}]]
+      [:string {:min 1, :gen/max 1}]]]]])
 
 (defn ^Storage$ComposeRequest$SourceBlob ComposeRequest$SourceBlob-from-edn
   [arg]
@@ -1872,8 +1890,8 @@
     :doc "Class for Compose source blobs.",
     :gcp/category :nested/read-only,
     :gcp/key :gcp.storage/Storage.ComposeRequest.SourceBlob}
-   [:generation {:read-only? true} :i64]
-   [:name {:read-only? true} [:string {:min 1}]]])
+   [:generation {:read-only? true, :optional true} :i64]
+   [:name {:read-only? true, :optional true} [:string {:min 1, :gen/max 1}]]])
 
 (defn ^Storage$ComposeRequest$SourceBlob ComposeRequest$SourceBlob-from-edn
   [arg]
@@ -1887,17 +1905,19 @@
     :doc "Class for Compose source blobs.",
     :gcp/category :nested/read-only,
     :gcp/key :gcp.storage/Storage.ComposeRequest.SourceBlob}
-   [:generation {:read-only? true} :i64]
-   [:name {:read-only? true} [:string {:min 1}]]])
+   [:generation {:read-only? true, :optional true} :i64]
+   [:name {:read-only? true, :optional true} [:string {:min 1, :gen/max 1}]]])
 
 (defn ^Storage$ComposeRequest ComposeRequest-from-edn
   [arg]
   (let [builder (Storage$ComposeRequest/newBuilder)]
+    (when (some? (get arg :deleteSourceObjects))
+      (.setDeleteSourceObjects builder (get arg :deleteSourceObjects)))
     (when (some? (get arg :target))
       (.setTarget builder (BlobInfo/from-edn (get arg :target))))
     (when (seq (get arg :targetOptions))
       (.setTargetOptions builder
-                         (map BlobTargetOption-from-edn
+                         (mapv BlobTargetOption-from-edn
                            (get arg :targetOptions))))
     (.build builder)))
 
@@ -1908,11 +1928,18 @@
       "A class to contain all information needed for a Google Cloud Storage Compose operation.\n\n@see <a href=\"https://cloud.google.com/storage/docs/composite-objects#_Compose\">Compose\n    Operation</a>",
     :gcp/category :nested/accessor-with-builder,
     :gcp/key :gcp.storage/Storage.ComposeRequest}
+   [:deleteSourceObjects
+    {:optional true,
+     :getter-doc
+       "Returns whether to delete source blobs after compose operation.",
+     :setter-doc
+       "Sets whether to delete source blobs after compose operation.\n\n@since 2.67.0"}
+    :boolean]
    [:sourceBlobs
     {:optional true,
      :read-only? true,
      :getter-doc "Returns compose operation's source blobs."}
-    [:sequential {:min 1}
+    [:sequential {:min 1, :gen/max 2}
      [:ref :gcp.storage/Storage.ComposeRequest.SourceBlob]]]
    [:target
     {:optional true,
@@ -1922,7 +1949,8 @@
     {:optional true,
      :getter-doc "Returns compose operation's target blob's options.",
      :setter-doc "Sets compose operation's target blob options."}
-    [:sequential {:min 1} [:ref :gcp.storage/Storage.BlobTargetOption]]]])
+    [:sequential {:min 1, :gen/max 2}
+     [:ref :gcp.storage/Storage.BlobTargetOption]]]])
 
 (defn ^Storage$CopyRequest CopyRequest-from-edn
   [arg]
@@ -1934,7 +1962,7 @@
       (.setSource builder (BlobId/from-edn (get arg :source))))
     (when (seq (get arg :sourceOptions))
       (.setSourceOptions builder
-                         (map BlobSourceOption-from-edn
+                         (mapv BlobSourceOption-from-edn
                            (get arg :sourceOptions))))
     (when (some? (get arg :target))
       (.setTarget builder (BlobId/from-edn (get arg :target))))
@@ -1961,8 +1989,7 @@
        "Returns whether to override the target blob information with {@link #getTarget()}. If {@code\ntrue}, the value of {@link #getTarget()} is used to replace source blob information (e.g.\n{@code contentType}, {@code contentLanguage}). Target blob information is set exactly to this\nvalue, no information is inherited from the source blob. If {@code false}, target blob\ninformation is inherited from the source blob."}
     :boolean]
    [:source
-    {:optional true,
-     :getter-doc "Returns the blob to copy, as a {@link BlobId}.",
+    {:getter-doc "Returns the blob to copy, as a {@link BlobId}.",
      :setter-doc
        "Sets the blob to copy given a {@link BlobId}.\n\n@return the builder"}
     :gcp.storage/BlobId]
@@ -1970,10 +1997,10 @@
     {:optional true,
      :getter-doc "Returns blob's source options.",
      :setter-doc "Sets blob's source options.\n\n@return the builder"}
-    [:sequential {:min 1} [:ref :gcp.storage/Storage.BlobSourceOption]]]
+    [:sequential {:min 1, :gen/max 2}
+     [:ref :gcp.storage/Storage.BlobSourceOption]]]
    [:target
-    {:optional true,
-     :getter-doc "Returns the {@link BlobInfo} for the target blob.",
+    {:getter-doc "Returns the {@link BlobInfo} for the target blob.",
      :setter-doc
        "Sets the copy target. Target blob information is copied from source.\n\n@return the builder"}
     :gcp.storage/BlobId]
@@ -1981,7 +2008,8 @@
     {:optional true,
      :read-only? true,
      :getter-doc "Returns blob's target options."}
-    [:sequential {:min 1} [:ref :gcp.storage/Storage.BlobTargetOption]]]])
+    [:sequential {:min 1, :gen/max 2}
+     [:ref :gcp.storage/Storage.BlobTargetOption]]]])
 
 (defn ^Storage$MoveBlobRequest MoveBlobRequest-from-edn
   [arg]
@@ -1990,13 +2018,13 @@
       (.setSource builder (BlobId/from-edn (get arg :source))))
     (when (seq (get arg :sourceOptions))
       (.setSourceOptions builder
-                         (map BlobSourceOption-from-edn
+                         (mapv BlobSourceOption-from-edn
                            (get arg :sourceOptions))))
     (when (some? (get arg :target))
       (.setTarget builder (BlobId/from-edn (get arg :target))))
     (when (seq (get arg :targetOptions))
       (.setTargetOptions builder
-                         (map BlobTargetOption-from-edn
+                         (mapv BlobTargetOption-from-edn
                            (get arg :targetOptions))))
     (.build builder)))
 
@@ -2009,42 +2037,43 @@
     :gcp/key :gcp.storage/Storage.MoveBlobRequest}
    [:source {:optional true, :setter-doc nil} :gcp.storage/BlobId]
    [:sourceOptions {:optional true, :setter-doc nil}
-    [:sequential {:min 1} [:ref :gcp.storage/Storage.BlobSourceOption]]]
+    [:sequential {:min 1, :gen/max 2}
+     [:ref :gcp.storage/Storage.BlobSourceOption]]]
    [:target {:optional true, :setter-doc nil} :gcp.storage/BlobId]
    [:targetOptions {:optional true, :setter-doc nil}
-    [:sequential {:min 1} [:ref :gcp.storage/Storage.BlobTargetOption]]]])
+    [:sequential {:min 1, :gen/max 2}
+     [:ref :gcp.storage/Storage.BlobTargetOption]]]])
 
-(global/include-schema-registry!
-  (with-meta
-    {:gcp.storage/Storage.BlobField BlobField-schema,
-     :gcp.storage/Storage.BlobGetOption BlobGetOption-schema,
-     :gcp.storage/Storage.BlobListOption BlobListOption-schema,
-     :gcp.storage/Storage.BlobRestoreOption BlobRestoreOption-schema,
-     :gcp.storage/Storage.BlobSourceOption BlobSourceOption-schema,
-     :gcp.storage/Storage.BlobTargetOption BlobTargetOption-schema,
-     :gcp.storage/Storage.BlobWriteOption BlobWriteOption-schema,
-     :gcp.storage/Storage.BucketField BucketField-schema,
-     :gcp.storage/Storage.BucketGetOption BucketGetOption-schema,
-     :gcp.storage/Storage.BucketListOption BucketListOption-schema,
-     :gcp.storage/Storage.BucketSourceOption BucketSourceOption-schema,
-     :gcp.storage/Storage.BucketTargetOption BucketTargetOption-schema,
-     :gcp.storage/Storage.ComposeRequest ComposeRequest-schema,
-     :gcp.storage/Storage.ComposeRequest.SourceBlob
-       ComposeRequest$SourceBlob-schema,
-     :gcp.storage/Storage.CopyRequest CopyRequest-schema,
-     :gcp.storage/Storage.CreateHmacKeyOption CreateHmacKeyOption-schema,
-     :gcp.storage/Storage.DeleteHmacKeyOption DeleteHmacKeyOption-schema,
-     :gcp.storage/Storage.GetHmacKeyOption GetHmacKeyOption-schema,
-     :gcp.storage/Storage.ListHmacKeysOption ListHmacKeysOption-schema,
-     :gcp.storage/Storage.MoveBlobRequest MoveBlobRequest-schema,
-     :gcp.storage/Storage.PostPolicyV4Option PostPolicyV4Option-schema,
-     :gcp.storage/Storage.PostPolicyV4Option.Option
-       PostPolicyV4Option$Option-schema,
-     :gcp.storage/Storage.PredefinedAcl PredefinedAcl-schema,
-     :gcp.storage/Storage.SignUrlOption SignUrlOption-schema,
-     :gcp.storage/Storage.SignUrlOption.Option SignUrlOption$Option-schema,
-     :gcp.storage/Storage.SignUrlOption.SignatureVersion
-       SignUrlOption$SignatureVersion-schema,
-     :gcp.storage/Storage.UpdateHmacKeyOption UpdateHmacKeyOption-schema,
-     :gcp.storage/Storage.UriScheme UriScheme-schema}
-    {:gcp.global/name "gcp.storage.Storage"}))
+(global/include-registry!
+  "gcp.storage.Storage"
+  {:gcp.storage/Storage.BlobField BlobField-schema,
+   :gcp.storage/Storage.BlobGetOption BlobGetOption-schema,
+   :gcp.storage/Storage.BlobListOption BlobListOption-schema,
+   :gcp.storage/Storage.BlobRestoreOption BlobRestoreOption-schema,
+   :gcp.storage/Storage.BlobSourceOption BlobSourceOption-schema,
+   :gcp.storage/Storage.BlobTargetOption BlobTargetOption-schema,
+   :gcp.storage/Storage.BlobWriteOption BlobWriteOption-schema,
+   :gcp.storage/Storage.BucketField BucketField-schema,
+   :gcp.storage/Storage.BucketGetOption BucketGetOption-schema,
+   :gcp.storage/Storage.BucketListOption BucketListOption-schema,
+   :gcp.storage/Storage.BucketSourceOption BucketSourceOption-schema,
+   :gcp.storage/Storage.BucketTargetOption BucketTargetOption-schema,
+   :gcp.storage/Storage.ComposeRequest ComposeRequest-schema,
+   :gcp.storage/Storage.ComposeRequest.SourceBlob
+     ComposeRequest$SourceBlob-schema,
+   :gcp.storage/Storage.CopyRequest CopyRequest-schema,
+   :gcp.storage/Storage.CreateHmacKeyOption CreateHmacKeyOption-schema,
+   :gcp.storage/Storage.DeleteHmacKeyOption DeleteHmacKeyOption-schema,
+   :gcp.storage/Storage.GetHmacKeyOption GetHmacKeyOption-schema,
+   :gcp.storage/Storage.ListHmacKeysOption ListHmacKeysOption-schema,
+   :gcp.storage/Storage.MoveBlobRequest MoveBlobRequest-schema,
+   :gcp.storage/Storage.PostPolicyV4Option PostPolicyV4Option-schema,
+   :gcp.storage/Storage.PostPolicyV4Option.Option
+     PostPolicyV4Option$Option-schema,
+   :gcp.storage/Storage.PredefinedAcl PredefinedAcl-schema,
+   :gcp.storage/Storage.SignUrlOption SignUrlOption-schema,
+   :gcp.storage/Storage.SignUrlOption.Option SignUrlOption$Option-schema,
+   :gcp.storage/Storage.SignUrlOption.SignatureVersion
+     SignUrlOption$SignatureVersion-schema,
+   :gcp.storage/Storage.UpdateHmacKeyOption UpdateHmacKeyOption-schema,
+   :gcp.storage/Storage.UriScheme UriScheme-schema})

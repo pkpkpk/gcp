@@ -2,16 +2,16 @@
 (ns gcp.storage.BlobInfo
   {:doc
      "Information about an object in Google Cloud Storage. A {@code BlobInfo} object includes the\n{@code BlobId} instance and the set of properties, such as the blob's access control\nconfiguration, user provided metadata, the CRC32C checksum, etc. Instances of this class are used\nto create a new object in Google Cloud Storage or update the properties of an existing object. To\ndeal with existing Storage objects the API includes the {@link Blob} class which extends {@code\nBlobInfo} and declares methods to perform operations on the object. Neither {@code BlobInfo} nor\n{@code Blob} instances keep the object content, just the object properties.\n\n<p>Example of usage {@code BlobInfo} to create an object in Google Cloud Storage:\n\n<pre>{@code\nBlobId blobId = BlobId.of(bucketName, blobName);\nBlobInfo blobInfo = BlobInfo.newBuilder(blobId).setContentType(\"text/plain\").build();\nBlob blob = storage.create(blobInfo, \"Hello, world\".getBytes(StandardCharsets.UTF_8));\n}</pre>\n\n@see <a href=\"https://cloud.google.com/storage/docs/concepts-techniques#concepts\">Concepts and\n    Terminology</a>"
-   :file-git-sha "2fd15f69e93a3df2b8dbbd4f08edd07c087e957c"
+   :file-git-sha "ea3067e8ff721dec38528af2a8da1c7d5ce32932"
    :fqcn "com.google.cloud.storage.BlobInfo"
    :gcp.dev/certification
-     {:base-seed 1775175413689
-      :manifest "215ec381-0f5f-5884-ab6d-eb0bb246cd16"
+     {:base-seed 1796776450985
+      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :passed-stages
-        {:smoke 1775175413689 :standard 1775175413690 :stress 1775175413691}
+        {:smoke 1796776450985 :standard 1796776450986 :stress 1796776450987}
       :protocol-hash
-        "f27f34d24f3d81b3e05f9de655c6ce1de28b53e620c5f9c1978cbce793727f86"
-      :timestamp "2026-04-03T00:16:56.842141049Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-09T00:34:12.569655211Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.Acl :as Acl]
             [gcp.storage.BlobId :as BlobId])
@@ -61,11 +61,15 @@
     :gcp/category :nested/read-only,
     :gcp/key :gcp.storage/BlobInfo.CustomerEncryption}
    [:encryptionAlgorithm
-    {:read-only? true, :doc "Returns the algorithm used to encrypt the blob."}
-    [:string {:min 1}]]
+    {:read-only? true,
+     :optional true,
+     :doc "Returns the algorithm used to encrypt the blob."}
+    [:string {:min 1, :gen/max 1}]]
    [:keySha256
-    {:read-only? true, :doc "Returns the SHA256 hash of the encryption key."}
-    [:string {:min 1}]]])
+    {:read-only? true,
+     :optional true,
+     :doc "Returns the SHA256 hash of the encryption key."}
+    [:string {:min 1, :gen/max 1}]]])
 
 (def Retention$Mode-schema
   [:enum
@@ -150,7 +154,8 @@
     :gcp/key :gcp.storage/BlobInfo.ObjectContexts}
    [:custom
     {:optional true,
-     :getter-doc "Returns the map of user-defined object contexts."}
+     :getter-doc "Returns the map of user-defined object contexts.",
+     :setter-doc nil}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      :gcp.storage/BlobInfo.ObjectCustomContextPayload]]])
 
@@ -182,16 +187,16 @@
     :doc "Represents the payload of a user-defined object context.",
     :gcp/category :nested/accessor-with-builder,
     :gcp/key :gcp.storage/BlobInfo.ObjectCustomContextPayload}
-   [:createTime {:optional true} :OffsetDateTime]
-   [:updateTime {:optional true} :OffsetDateTime]
-   [:value {:optional true} [:string {:min 1}]]])
+   [:createTime {:optional true, :setter-doc nil} :OffsetDateTime]
+   [:updateTime {:optional true, :setter-doc nil} :OffsetDateTime]
+   [:value {:optional true, :setter-doc nil} [:string {:min 1, :gen/max 1}]]])
 
 (defn ^BlobInfo from-edn
   [arg]
-  (global/strict! :gcp.storage/BlobInfo arg)
+  (global/strict! :gcp.storage/BlobInfo arg :from-edn)
   (let [builder (BlobInfo/newBuilder (BlobId/from-edn (get arg :blobId)))]
     (when (seq (get arg :acl))
-      (.setAcl builder (map Acl/from-edn (get arg :acl))))
+      (.setAcl builder (mapv Acl/from-edn (get arg :acl))))
     (when (some? (get arg :cacheControl))
       (.setCacheControl builder (get arg :cacheControl)))
     (when (some? (get arg :contentDisposition))
@@ -233,10 +238,10 @@
 
 (defn to-edn
   [^BlobInfo arg]
-  {:post [(global/strict! :gcp.storage/BlobInfo %)]}
+  {:post [(global/strict! :gcp.storage/BlobInfo % :to-edn)]}
   (when arg
     (cond-> {:blobId (BlobId/to-edn (.getBlobId arg))}
-      (seq (.getAcl arg)) (assoc :acl (map Acl/to-edn (.getAcl arg)))
+      (seq (.getAcl arg)) (assoc :acl (mapv Acl/to-edn (.getAcl arg)))
       (some->> (.getBucket arg)
                (not= ""))
         (assoc :bucket (.getBucket arg))
@@ -329,20 +334,20 @@
        "Returns the blob's access control configuration.\n\n@see <a href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>",
      :setter-doc
        "Sets the blob's access control configuration.\n\n@see <a\n    href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>"}
-    [:sequential {:min 1} :gcp.storage/Acl]]
+    [:sequential {:min 1, :gen/max 2} :gcp.storage/Acl]]
    [:blobId {:getter-doc "Returns the blob's identity."} :gcp.storage/BlobId]
    [:bucket
     {:optional true,
      :read-only? true,
      :getter-doc "Returns the name of the containing bucket."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:cacheControl
     {:optional true,
      :getter-doc
        "Returns the blob's data cache control.\n\n@see <a href=\"https://tools.ietf.org/html/rfc7234#section-5.2\">Cache-Control</a>",
      :setter-doc
        "Sets the blob's data cache control.\n\n@see <a href=\"https://tools.ietf.org/html/rfc7234#section-5.2\">Cache-Control</a>"}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:componentCount
     {:optional true,
      :read-only? true,
@@ -355,36 +360,37 @@
        "Returns the blob's data content disposition.\n\n@see <a href=\"https://tools.ietf.org/html/rfc6266\">Content-Disposition</a>",
      :setter-doc
        "Sets the blob's data content disposition.\n\n@see <a href=\"https://tools.ietf.org/html/rfc6266\">Content-Disposition</a>"}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:contentEncoding
     {:optional true,
      :getter-doc
        "Returns the blob's data content encoding.\n\n@see <a href=\"https://tools.ietf.org/html/rfc7231#section-3.1.2.2\">Content-Encoding</a>",
      :setter-doc
        "Sets the blob's data content encoding.\n\n@see <a href=\"https://tools.ietf.org/html/rfc7231#section-3.1.2.2\">Content-Encoding</a>"}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:contentLanguage
     {:optional true,
      :getter-doc
        "Returns the blob's data content language.\n\n@see <a href=\"http://tools.ietf.org/html/bcp47\">Content-Language</a>",
      :setter-doc
        "Sets the blob's data content language.\n\n@see <a href=\"http://tools.ietf.org/html/bcp47\">Content-Language</a>"}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:contentType
     {:optional true,
      :getter-doc
        "Returns the blob's data content type.\n\n@see <a href=\"https://tools.ietf.org/html/rfc2616#section-14.17\">Content-Type</a>",
      :setter-doc
        "Sets the blob's data content type.\n\n@see <a href=\"https://tools.ietf.org/html/rfc2616#section-14.17\">Content-Type</a>"}
-    [:string {:min 1}]]
-   [:contexts {:optional true} [:ref :gcp.storage/BlobInfo.ObjectContexts]]
+    [:string {:min 1, :gen/max 1}]]
+   [:contexts {:optional true, :setter-doc nil}
+    [:ref :gcp.storage/BlobInfo.ObjectContexts]]
    [:crc32c
     {:optional true,
      :getter-doc
        "Returns the CRC32C checksum of blob's data as described in <a\nhref=\"http://tools.ietf.org/html/rfc4960#appendix-B\">RFC 4960, Appendix B;</a> encoded in\nbase64 in big-endian order.\n\n@see <a href=\"https://cloud.google.com/storage/docs/hashes-etags#_JSONAPI\">Hashes and ETags:\n    Best Practices</a>",
      :setter-doc
        "Sets the CRC32C checksum of blob's data as described in <a\nhref=\"http://tools.ietf.org/html/rfc4960#appendix-B\">RFC 4960, Appendix B;</a> encoded in\nbase64 in big-endian order.\n\n@see <a href=\"https://cloud.google.com/storage/docs/hashes-etags#_JSONAPI\">Hashes and ETags:\n    Best Practices</a>"}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:createTime
     {:optional true,
      :read-only? true,
@@ -415,7 +421,7 @@
      :read-only? true,
      :getter-doc
        "Returns HTTP 1.1 Entity tag for the blob.\n\n@see <a href=\"http://tools.ietf.org/html/rfc2616#section-3.11\">Entity Tags</a>"}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:eventBasedHold
     {:optional true,
      :getter-doc
@@ -425,7 +431,7 @@
     {:optional true,
      :read-only? true,
      :getter-doc "Returns the service-generated for the blob."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:generation
     {:optional true,
      :read-only? true,
@@ -441,23 +447,25 @@
     {:optional true,
      :read-only? true,
      :getter-doc "Returns the Cloud KMS key used to encrypt the blob, if any."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:md5
     {:optional true,
      :getter-doc
        "Returns the MD5 hash of blob's data encoded in base64.\n\n@see <a href=\"https://cloud.google.com/storage/docs/hashes-etags#_JSONAPI\">Hashes and ETags:\n    Best Practices</a>",
      :setter-doc
        "Sets the MD5 hash of blob's data. MD5 value must be encoded in base64.\n\n@see <a href=\"https://cloud.google.com/storage/docs/hashes-etags#_JSONAPI\">Hashes and ETags:\n    Best Practices</a>"}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:mediaLink
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the blob's media download link."} [:string {:min 1}]]
+     :getter-doc "Returns the blob's media download link."}
+    [:string {:min 1, :gen/max 1}]]
    [:metadata
     {:optional true,
      :getter-doc "Returns blob's user provided metadata.",
      :setter-doc "Sets the blob's user provided metadata."}
-    [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]
+    [:map-of [:or simple-keyword? [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]]
    [:metageneration
     {:optional true,
      :read-only? true,
@@ -466,7 +474,7 @@
     :i64]
    [:name
     {:optional true, :read-only? true, :getter-doc "Returns the blob's name."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:owner
     {:optional true,
      :read-only? true,
@@ -474,8 +482,9 @@
        "Returns the blob's owner. This will always be the uploader of the blob."}
     :gcp.storage/Acl.Entity]
    [:retention
-    {:optional true, :getter-doc "Returns the object's Retention policy."}
-    [:ref :gcp.storage/BlobInfo.Retention]]
+    {:optional true,
+     :getter-doc "Returns the object's Retention policy.",
+     :setter-doc nil} [:ref :gcp.storage/BlobInfo.Retention]]
    [:retentionExpirationTime
     {:optional true,
      :read-only? true,
@@ -486,7 +495,7 @@
     {:optional true,
      :read-only? true,
      :getter-doc "Returns the URI of this blob as a string."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:size
     {:optional true,
      :read-only? true,
@@ -522,13 +531,12 @@
      :getter-doc "Returns the last modification time of the blob's metadata."}
     :OffsetDateTime]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.storage/BlobInfo schema,
-              :gcp.storage/BlobInfo.CustomerEncryption
-                CustomerEncryption-schema,
-              :gcp.storage/BlobInfo.ObjectContexts ObjectContexts-schema,
-              :gcp.storage/BlobInfo.ObjectCustomContextPayload
-                ObjectCustomContextPayload-schema,
-              :gcp.storage/BlobInfo.Retention Retention-schema,
-              :gcp.storage/BlobInfo.Retention.Mode Retention$Mode-schema}
-    {:gcp.global/name "gcp.storage.BlobInfo"}))
+(global/include-registry!
+  "gcp.storage.BlobInfo"
+  {:gcp.storage/BlobInfo schema,
+   :gcp.storage/BlobInfo.CustomerEncryption CustomerEncryption-schema,
+   :gcp.storage/BlobInfo.ObjectContexts ObjectContexts-schema,
+   :gcp.storage/BlobInfo.ObjectCustomContextPayload
+     ObjectCustomContextPayload-schema,
+   :gcp.storage/BlobInfo.Retention Retention-schema,
+   :gcp.storage/BlobInfo.Retention.Mode Retention$Mode-schema})

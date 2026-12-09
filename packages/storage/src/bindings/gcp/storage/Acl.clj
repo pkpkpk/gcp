@@ -2,16 +2,16 @@
 (ns gcp.storage.Acl
   {:doc
      "Access Control List for buckets or blobs.\n\n@see <a href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>"
-   :file-git-sha "ca6878974eaf83f0237fa7faacd1e664db93e7a1"
+   :file-git-sha "980810b5903cc2ca741088979ea2ed75ed9362f1"
    :fqcn "com.google.cloud.storage.Acl"
    :gcp.dev/certification
-     {:base-seed 1775175512170
-      :manifest "215ec381-0f5f-5884-ab6d-eb0bb246cd16"
+     {:base-seed 1796776448822
+      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :passed-stages
-        {:smoke 1775175512170 :standard 1775175512171 :stress 1775175512172}
+        {:smoke 1796776448822 :standard 1796776448823 :stress 1796776448824}
       :protocol-hash
-        "f27f34d24f3d81b3e05f9de655c6ce1de28b53e620c5f9c1978cbce793727f86"
-      :timestamp "2026-04-03T00:18:33.556793946Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-09T00:34:09.628693564Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage Acl Acl$Builder Acl$Domain Acl$Entity
             Acl$Entity$Type Acl$Group Acl$Project Acl$Project$ProjectRole
@@ -104,7 +104,7 @@
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.storage/Acl.Domain} [:type [:= "DOMAIN"]]
    [:domain {:doc "Returns the domain associated to this entity."}
-    [:string {:min 1}]]])
+    [:string {:min 1, :gen/max 1}]]])
 
 (defn ^Acl$Group Group-from-edn
   [arg]
@@ -126,7 +126,7 @@
     :doc "Class for ACL Group entities.",
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.storage/Acl.Group} [:type [:= "GROUP"]]
-   [:email {:doc "Returns the group email."} [:string {:min 1}]]])
+   [:email {:doc "Returns the group email."} [:string {:min 1, :gen/max 1}]]])
 
 (defn ^Acl$User User-from-edn
   [arg]
@@ -148,7 +148,7 @@
     :doc "Class for ACL User entities.",
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.storage/Acl.User} [:type [:= "USER"]]
-   [:email {:doc "Returns the user email."} [:string {:min 1}]]])
+   [:email {:doc "Returns the user email."} [:string {:min 1, :gen/max 1}]]])
 
 (def Project$ProjectRole-schema
   [:enum
@@ -193,7 +193,7 @@
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.storage/Acl.Project} [:type [:= "PROJECT"]]
    [:projectId {:doc "Returns the project id for this entity."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:projectRole {:doc "Returns the role in the project for this entity."}
     [:enum {:closed true} "OWNERS" "EDITORS" "VIEWERS"]]])
 
@@ -215,14 +215,14 @@
 
 (defn ^Acl from-edn
   [arg]
-  (global/strict! :gcp.storage/Acl arg)
+  (global/strict! :gcp.storage/Acl arg :from-edn)
   (let [builder (Acl/newBuilder (Entity-from-edn (get arg :entity))
                                 (Acl$Role/valueOf (get arg :role)))]
     (.build builder)))
 
 (defn to-edn
   [^Acl arg]
-  {:post [(global/strict! :gcp.storage/Acl %)]}
+  {:post [(global/strict! :gcp.storage/Acl % :to-edn)]}
   (when arg
     (cond-> {:entity (Entity-to-edn (.getEntity arg)),
              :role (.name (.getRole arg))}
@@ -247,25 +247,26 @@
      :read-only? true,
      :getter-doc
        "Returns HTTP 1.1 Entity tag for the ACL entry.\n\n@see <a href=\"http://tools.ietf.org/html/rfc2616#section-3.11\">Entity Tags</a>"}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:id
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the ID of the ACL entry."} [:string {:min 1}]]
+     :getter-doc "Returns the ID of the ACL entry."}
+    [:string {:min 1, :gen/max 1}]]
    [:role
     {:getter-doc
        "Returns the role associated to the entity in this ACL object."}
     [:enum {:closed true} "OWNER" "READER" "WRITER"]]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.storage/Acl schema,
-              :gcp.storage/Acl.Domain Domain-schema,
-              :gcp.storage/Acl.Entity Entity-schema,
-              :gcp.storage/Acl.Entity.Type Entity$Type-schema,
-              :gcp.storage/Acl.Group Group-schema,
-              :gcp.storage/Acl.Project Project-schema,
-              :gcp.storage/Acl.Project.ProjectRole Project$ProjectRole-schema,
-              :gcp.storage/Acl.RawEntity RawEntity-schema,
-              :gcp.storage/Acl.Role Role-schema,
-              :gcp.storage/Acl.User User-schema}
-    {:gcp.global/name "gcp.storage.Acl"}))
+(global/include-registry! "gcp.storage.Acl"
+                          {:gcp.storage/Acl schema,
+                           :gcp.storage/Acl.Domain Domain-schema,
+                           :gcp.storage/Acl.Entity Entity-schema,
+                           :gcp.storage/Acl.Entity.Type Entity$Type-schema,
+                           :gcp.storage/Acl.Group Group-schema,
+                           :gcp.storage/Acl.Project Project-schema,
+                           :gcp.storage/Acl.Project.ProjectRole
+                             Project$ProjectRole-schema,
+                           :gcp.storage/Acl.RawEntity RawEntity-schema,
+                           :gcp.storage/Acl.Role Role-schema,
+                           :gcp.storage/Acl.User User-schema})

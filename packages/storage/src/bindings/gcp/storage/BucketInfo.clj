@@ -2,16 +2,16 @@
 (ns gcp.storage.BucketInfo
   {:doc
      "Google Storage bucket metadata;\n\n@see <a href=\"https://cloud.google.com/storage/docs/concepts-techniques#concepts\">Concepts and\n    Terminology</a>"
-   :file-git-sha "41f9fbb36fae4f4bbdf9341064ad89fbb4be72d8"
+   :file-git-sha "940aa9c72b3856739dbe472fa297382640c158be"
    :fqcn "com.google.cloud.storage.BucketInfo"
    :gcp.dev/certification
-     {:base-seed 1775175951864
-      :manifest "215ec381-0f5f-5884-ab6d-eb0bb246cd16"
+     {:base-seed 1796776456652
+      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :passed-stages
-        {:smoke 1775175951864 :standard 1775175951865 :stress 1775175951866}
+        {:smoke 1796776456652 :standard 1796776456653 :stress 1796776456654}
       :protocol-hash
-        "f27f34d24f3d81b3e05f9de655c6ce1de28b53e620c5f9c1978cbce793727f86"
-      :timestamp "2026-04-03T00:25:54.939223192Z"}}
+        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+      :timestamp "2026-12-09T00:34:18.184234828Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.Acl :as Acl]
             [gcp.storage.custom.Cors :as Cors])
@@ -299,7 +299,7 @@
    [:dataLocations
     {:optional true,
      :setter-doc "A list of regions for custom placement configurations."}
-    [:sequential {:min 1} [:string {:min 1}]]]])
+    [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]])
 
 (defn ^BucketInfo$Logging Logging-from-edn
   [arg]
@@ -332,10 +332,10 @@
     {:optional true,
      :setter-doc
        "The destination bucket where the current bucket's logs should be placed."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:logObjectPrefix
     {:optional true, :setter-doc "A prefix for log object names."}
-    [:string {:min 1}]]])
+    [:string {:min 1, :gen/max 1}]]])
 
 (defn ^BucketInfo$HierarchicalNamespace HierarchicalNamespace-from-edn
   [arg]
@@ -382,7 +382,7 @@
       (.setMatchesPrefix builder (seq (get arg :matchesPrefix))))
     (when (seq (get arg :matchesStorageClass))
       (.setMatchesStorageClass builder
-                               (map StorageClass/valueOf
+                               (mapv StorageClass/valueOf
                                  (get arg :matchesStorageClass))))
     (when (seq (get arg :matchesSuffix))
       (.setMatchesSuffix builder (seq (get arg :matchesSuffix))))
@@ -413,7 +413,7 @@
       (seq (.getMatchesPrefix arg)) (assoc :matchesPrefix
                                       (seq (.getMatchesPrefix arg)))
       (seq (.getMatchesStorageClass arg)) (assoc :matchesStorageClass
-                                            (map (fn [e] (.name e))
+                                            (mapv (fn [e] (.name e))
                                               (.getMatchesStorageClass arg)))
       (seq (.getMatchesSuffix arg)) (assoc :matchesSuffix
                                       (seq (.getMatchesSuffix arg)))
@@ -472,19 +472,19 @@
     {:optional true,
      :setter-doc
        "Sets the list of prefixes. If any prefix matches the beginning of the object’s name, this\nportion of the condition is satisfied for that object."}
-    [:sequential {:min 1} [:string {:min 1}]]]
+    [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:matchesStorageClass
     {:optional true,
      :setter-doc
        "Sets a list of Storage Classes for a objects that satisfy the condition to execute the\nAction. *"}
-    [:sequential {:min 1}
+    [:sequential {:min 1, :gen/max 2}
      [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE" "REGIONAL"
       "MULTI_REGIONAL" "DURABLE_REDUCED_AVAILABILITY"]]]
    [:matchesSuffix
     {:optional true,
      :setter-doc
        "Sets the list of suffixes. If any suffix matches the end of the object’s name, this\nportion of the condition is satisfied for that object."}
-    [:sequential {:min 1} [:string {:min 1}]]]
+    [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:noncurrentTimeBefore
     {:optional true,
      :getter-doc
@@ -522,7 +522,7 @@
       "Base class for the Action to take when a Lifecycle Condition is met. Supported Actions are\nexpressed as subclasses of this class, accessed by static factory methods.",
     :gcp/category :nested/pojo,
     :gcp/key :gcp.storage/BucketInfo.LifecycleRule.LifecycleAction}
-   [:actionType {} [:string {:min 1}]]])
+   [:actionType {} [:string {:min 1, :gen/max 1}]]])
 
 (defn
   ^BucketInfo$LifecycleRule$DeleteLifecycleAction LifecycleRule$DeleteLifecycleAction-from-edn
@@ -607,7 +607,7 @@
       (.setMatchesPrefix builder (seq (get arg :matchesPrefix))))
     (when (seq (get arg :matchesStorageClass))
       (.setMatchesStorageClass builder
-                               (map StorageClass/valueOf
+                               (mapv StorageClass/valueOf
                                  (get arg :matchesStorageClass))))
     (when (seq (get arg :matchesSuffix))
       (.setMatchesSuffix builder (seq (get arg :matchesSuffix))))
@@ -638,7 +638,7 @@
       (seq (.getMatchesPrefix arg)) (assoc :matchesPrefix
                                       (seq (.getMatchesPrefix arg)))
       (seq (.getMatchesStorageClass arg)) (assoc :matchesStorageClass
-                                            (map (fn [e] (.name e))
+                                            (mapv (fn [e] (.name e))
                                               (.getMatchesStorageClass arg)))
       (seq (.getMatchesSuffix arg)) (assoc :matchesSuffix
                                       (seq (.getMatchesSuffix arg)))
@@ -697,19 +697,19 @@
     {:optional true,
      :setter-doc
        "Sets the list of prefixes. If any prefix matches the beginning of the object’s name, this\nportion of the condition is satisfied for that object."}
-    [:sequential {:min 1} [:string {:min 1}]]]
+    [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:matchesStorageClass
     {:optional true,
      :setter-doc
        "Sets a list of Storage Classes for a objects that satisfy the condition to execute the\nAction. *"}
-    [:sequential {:min 1}
+    [:sequential {:min 1, :gen/max 2}
      [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE" "REGIONAL"
       "MULTI_REGIONAL" "DURABLE_REDUCED_AVAILABILITY"]]]
    [:matchesSuffix
     {:optional true,
      :setter-doc
        "Sets the list of suffixes. If any suffix matches the end of the object’s name, this\nportion of the condition is satisfied for that object."}
-    [:sequential {:min 1} [:string {:min 1}]]]
+    [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:noncurrentTimeBefore
     {:optional true,
      :getter-doc
@@ -747,7 +747,7 @@
       "Base class for the Action to take when a Lifecycle Condition is met. Supported Actions are\nexpressed as subclasses of this class, accessed by static factory methods.",
     :gcp/category :nested/pojo,
     :gcp/key :gcp.storage/BucketInfo.LifecycleRule.LifecycleAction}
-   [:actionType {} [:string {:min 1}]]])
+   [:actionType {} [:string {:min 1, :gen/max 1}]]])
 
 (defn
   ^BucketInfo$LifecycleRule$DeleteLifecycleAction LifecycleRule$DeleteLifecycleAction-from-edn
@@ -892,9 +892,10 @@
       "The public network IP address ranges that can access the bucket and its data.\n\n@since 2.54.0",
     :gcp/category :nested/static-factory,
     :gcp/key :gcp.storage/BucketInfo.IpFilter.PublicNetworkSource}
-   [:sequential {:min 1} [:string {:min 1}]]
+   [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]
    [:map {:closed true}
-    [:allowedIpCidrRanges [:sequential {:min 1} [:string {:min 1}]]]]])
+    [:allowedIpCidrRanges
+     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]]])
 
 (defn
   ^BucketInfo$IpFilter$VpcNetworkSource IpFilter$VpcNetworkSource-from-edn
@@ -929,14 +930,14 @@
        "Optional. The list of public or private IPv4 and IPv6 CIDR ranges that can access the\nbucket. In the CIDR IP address block, the specified IP address must be properly truncated,\nmeaning all the host bits must be zero or else the input is considered malformed. For\nexample, `192.0.2.0/24` is accepted but `192.0.2.1/24` is not. Similarly, for IPv6,\n`2001:db8::/32` is accepted whereas `2001:db8::1/32` is not.\n\n@since 2.54.0\n@see Builder#setAllowedIpCidrRanges(List)",
      :setter-doc
        "Optional. The list of public or private IPv4 and IPv6 CIDR ranges that can access the\nbucket. In the CIDR IP address block, the specified IP address must be properly\ntruncated, meaning all the host bits must be zero or else the input is considered\nmalformed. For example, `192.0.2.0/24` is accepted but `192.0.2.1/24` is not. Similarly,\nfor IPv6, `2001:db8::/32` is accepted whereas `2001:db8::1/32` is not.\n\n@since 2.54.0\n@see VpcNetworkSource#getAllowedIpCidrRanges()"}
-    [:sequential {:min 1} [:string {:min 1}]]]
+    [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:network
     {:optional true,
      :getter-doc
        "Name of the network.\n\n<p>Format: `projects/PROJECT_ID/global/networks/NETWORK_NAME`\n\n@since 2.54.0\n@see Builder#setNetwork(String)",
      :setter-doc
        "Name of the network.\n\n<p>Format: `projects/PROJECT_ID/global/networks/NETWORK_NAME`\n\n@since 2.54.0\n@see VpcNetworkSource#getNetwork()"}
-    [:string {:min 1}]]])
+    [:string {:min 1, :gen/max 1}]]])
 
 (defn
   ^BucketInfo$IpFilter$PublicNetworkSource IpFilter$PublicNetworkSource-from-edn
@@ -958,9 +959,10 @@
       "The public network IP address ranges that can access the bucket and its data.\n\n@since 2.54.0",
     :gcp/category :nested/static-factory,
     :gcp/key :gcp.storage/BucketInfo.IpFilter.PublicNetworkSource}
-   [:sequential {:min 1} [:string {:min 1}]]
+   [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]
    [:map {:closed true}
-    [:allowedIpCidrRanges [:sequential {:min 1} [:string {:min 1}]]]]])
+    [:allowedIpCidrRanges
+     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]]])
 
 (defn
   ^BucketInfo$IpFilter$VpcNetworkSource IpFilter$VpcNetworkSource-from-edn
@@ -995,14 +997,14 @@
        "Optional. The list of public or private IPv4 and IPv6 CIDR ranges that can access the\nbucket. In the CIDR IP address block, the specified IP address must be properly truncated,\nmeaning all the host bits must be zero or else the input is considered malformed. For\nexample, `192.0.2.0/24` is accepted but `192.0.2.1/24` is not. Similarly, for IPv6,\n`2001:db8::/32` is accepted whereas `2001:db8::1/32` is not.\n\n@since 2.54.0\n@see Builder#setAllowedIpCidrRanges(List)",
      :setter-doc
        "Optional. The list of public or private IPv4 and IPv6 CIDR ranges that can access the\nbucket. In the CIDR IP address block, the specified IP address must be properly\ntruncated, meaning all the host bits must be zero or else the input is considered\nmalformed. For example, `192.0.2.0/24` is accepted but `192.0.2.1/24` is not. Similarly,\nfor IPv6, `2001:db8::/32` is accepted whereas `2001:db8::1/32` is not.\n\n@since 2.54.0\n@see VpcNetworkSource#getAllowedIpCidrRanges()"}
-    [:sequential {:min 1} [:string {:min 1}]]]
+    [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:network
     {:optional true,
      :getter-doc
        "Name of the network.\n\n<p>Format: `projects/PROJECT_ID/global/networks/NETWORK_NAME`\n\n@since 2.54.0\n@see Builder#setNetwork(String)",
      :setter-doc
        "Name of the network.\n\n<p>Format: `projects/PROJECT_ID/global/networks/NETWORK_NAME`\n\n@since 2.54.0\n@see VpcNetworkSource#getNetwork()"}
-    [:string {:min 1}]]])
+    [:string {:min 1, :gen/max 1}]]])
 
 (defn ^BucketInfo$IpFilter IpFilter-from-edn
   [arg]
@@ -1019,7 +1021,7 @@
                                  (get arg :publicNetworkSource))))
     (when (seq (get arg :vpcNetworkSources))
       (.setVpcNetworkSources builder
-                             (map IpFilter$VpcNetworkSource-from-edn
+                             (mapv IpFilter$VpcNetworkSource-from-edn
                                (get arg :vpcNetworkSources))))
     (.build builder)))
 
@@ -1038,7 +1040,7 @@
                                       (IpFilter$PublicNetworkSource-to-edn
                                         (.getPublicNetworkSource arg)))
       (seq (.getVpcNetworkSources arg)) (assoc :vpcNetworkSources
-                                          (map IpFilter$VpcNetworkSource-to-edn
+                                          (mapv IpFilter$VpcNetworkSource-to-edn
                                             (.getVpcNetworkSources arg))))))
 
 (def IpFilter-schema
@@ -1068,7 +1070,7 @@
        "The state of the IP filter configuration. Valid values are `Enabled` and `Disabled`. When set\nto `Enabled`, IP filtering rules are applied to a bucket and all incoming requests to the\nbucket are evaluated against these rules. When set to `Disabled`, IP filtering rules are not\napplied to a bucket.\n\n@since 2.54.0\n@see Builder#setMode",
      :setter-doc
        "The state of the IP filter configuration. Valid values are `Enabled` and `Disabled`. When\nset to `Enabled`, IP filtering rules are applied to a bucket and all incoming requests to\nthe bucket are evaluated against these rules. When set to `Disabled`, IP filtering rules\nare not applied to a bucket.\n\n@since 2.54.0\n@see IpFilter#getMode"}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:publicNetworkSource
     {:optional true,
      :getter-doc
@@ -1082,7 +1084,7 @@
        "Optional. The list of network sources that are allowed to access operations on the bucket or\nthe underlying objects.\n\n@since 2.54.0\n@see Builder#setVpcNetworkSources(List)",
      :setter-doc
        "Optional. The list of network sources that are allowed to access operations on the bucket\nor the underlying objects.\n\n@since 2.54.0\n@see IpFilter#getVpcNetworkSources()"}
-    [:sequential {:min 1}
+    [:sequential {:min 1, :gen/max 2}
      [:ref :gcp.storage/BucketInfo.IpFilter.VpcNetworkSource]]]])
 
 (defn
@@ -1217,14 +1219,14 @@
 
 (defn ^BucketInfo from-edn
   [arg]
-  (global/strict! :gcp.storage/BucketInfo arg)
+  (global/strict! :gcp.storage/BucketInfo arg :from-edn)
   (let [builder (BucketInfo/newBuilder (get arg :name))]
     (when (seq (get arg :acl))
-      (.setAcl builder (map Acl/from-edn (get arg :acl))))
+      (.setAcl builder (mapv Acl/from-edn (get arg :acl))))
     (when (some? (get arg :autoclass))
       (.setAutoclass builder (Autoclass-from-edn (get arg :autoclass))))
     (when (seq (get arg :cors))
-      (.setCors builder (map Cors/from-edn (get arg :cors))))
+      (.setCors builder (mapv Cors/from-edn (get arg :cors))))
     (when (some? (get arg :customPlacementConfig))
       (.setCustomPlacementConfig builder
                                  (CustomPlacementConfig-from-edn
@@ -1240,7 +1242,7 @@
         (CustomerSuppliedEncryptionEnforcementConfig-from-edn
           (get arg :customerSuppliedEncryptionEnforcementConfig))))
     (when (seq (get arg :defaultAcl))
-      (.setDefaultAcl builder (map Acl/from-edn (get arg :defaultAcl))))
+      (.setDefaultAcl builder (mapv Acl/from-edn (get arg :defaultAcl))))
     (when (some? (get arg :defaultEventBasedHold))
       (.setDefaultEventBasedHold builder (get arg :defaultEventBasedHold)))
     (when (some? (get arg :defaultKmsKeyName))
@@ -1269,7 +1271,7 @@
                   (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
     (when (seq (get arg :lifecycleRules))
       (.setLifecycleRules builder
-                          (map LifecycleRule-from-edn
+                          (mapv LifecycleRule-from-edn
                             (get arg :lifecycleRules))))
     (when (some? (get arg :location))
       (.setLocation builder (get arg :location)))
@@ -1294,13 +1296,13 @@
 
 (defn to-edn
   [^BucketInfo arg]
-  {:post [(global/strict! :gcp.storage/BucketInfo %)]}
+  {:post [(global/strict! :gcp.storage/BucketInfo % :to-edn)]}
   (when arg
     (cond-> {:name (.getName arg)}
-      (seq (.getAcl arg)) (assoc :acl (map Acl/to-edn (.getAcl arg)))
+      (seq (.getAcl arg)) (assoc :acl (mapv Acl/to-edn (.getAcl arg)))
       (.getAutoclass arg) (assoc :autoclass
                             (Autoclass-to-edn (.getAutoclass arg)))
-      (seq (.getCors arg)) (assoc :cors (map Cors/to-edn (.getCors arg)))
+      (seq (.getCors arg)) (assoc :cors (mapv Cors/to-edn (.getCors arg)))
       (.getCreateTimeOffsetDateTime arg) (assoc :createTime
                                            (.getCreateTimeOffsetDateTime arg))
       (.getCustomPlacementConfig arg) (assoc :customPlacementConfig
@@ -1315,7 +1317,7 @@
           (CustomerSuppliedEncryptionEnforcementConfig-to-edn
             (.getCustomerSuppliedEncryptionEnforcementConfig arg)))
       (seq (.getDefaultAcl arg)) (assoc :defaultAcl
-                                   (map Acl/to-edn (.getDefaultAcl arg)))
+                                   (mapv Acl/to-edn (.getDefaultAcl arg)))
       (.getDefaultEventBasedHold arg) (assoc :defaultEventBasedHold
                                         (.getDefaultEventBasedHold arg))
       (some->> (.getDefaultKmsKeyName arg)
@@ -1345,7 +1347,7 @@
         (assoc :labels
           (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabels arg)))
       (seq (.getLifecycleRules arg)) (assoc :lifecycleRules
-                                       (map LifecycleRule-to-edn
+                                       (mapv LifecycleRule-to-edn
                                          (.getLifecycleRules arg)))
       (some->> (.getLocation arg)
                (not= ""))
@@ -1399,21 +1401,23 @@
        "Returns the bucket's access control configuration.\n\n@see <a href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>",
      :setter-doc
        "Sets the bucket's access control configuration.\n\n@see <a\n    href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>"}
-    [:sequential {:min 1} :gcp.storage/Acl]]
+    [:sequential {:min 1, :gen/max 2} :gcp.storage/Acl]]
    [:autoclass
-    {:optional true, :getter-doc "Returns the Autoclass configuration"}
-    [:ref :gcp.storage/BucketInfo.Autoclass]]
+    {:optional true,
+     :getter-doc "Returns the Autoclass configuration",
+     :setter-doc nil} [:ref :gcp.storage/BucketInfo.Autoclass]]
    [:cors
     {:optional true,
      :getter-doc
        "Returns the bucket's Cross-Origin Resource Sharing (CORS) configuration.\n\n@see <a href=\"https://cloud.google.com/storage/docs/cross-origin\">Cross-Origin Resource Sharing\n    (CORS)</a>",
      :setter-doc
        "Sets the bucket's Cross-Origin Resource Sharing (CORS) configuration.\n\n@see <a href=\"https://cloud.google.com/storage/docs/cross-origin\">Cross-Origin Resource\n    Sharing (CORS)</a>"}
-    [:sequential {:min 1} :gcp.storage/Cors]]
+    [:sequential {:min 1, :gen/max 2} :gcp.storage/Cors]]
    [:createTime {:optional true, :read-only? true} :OffsetDateTime]
    [:customPlacementConfig
-    {:optional true, :getter-doc "Returns the Custom Placement Configuration"}
-    [:ref :gcp.storage/BucketInfo.CustomPlacementConfig]]
+    {:optional true,
+     :getter-doc "Returns the Custom Placement Configuration",
+     :setter-doc nil} [:ref :gcp.storage/BucketInfo.CustomPlacementConfig]]
    [:customerManagedEncryptionEnforcementConfig
     {:optional true,
      :setter-doc
@@ -1430,7 +1434,7 @@
        "Returns the default access control configuration for this bucket's blobs.\n\n@see <a href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>",
      :setter-doc
        "Sets the default access control configuration to apply to bucket's blobs when no other\nconfiguration is specified.\n\n@see <a\n    href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>"}
-    [:sequential {:min 1} :gcp.storage/Acl]]
+    [:sequential {:min 1, :gen/max 2} :gcp.storage/Acl]]
    [:defaultEventBasedHold
     {:optional true,
      :getter-doc
@@ -1441,18 +1445,18 @@
      :getter-doc
        "Returns the default Cloud KMS key to be applied to newly inserted objects in this bucket.",
      :setter-doc "Sets the default Cloud KMS key name for this bucket."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:etag
     {:optional true,
      :read-only? true,
      :getter-doc
        "Returns HTTP 1.1 Entity tag for the bucket.\n\n@see <a href=\"http://tools.ietf.org/html/rfc2616#section-3.11\">Entity Tags</a>"}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:generatedId
     {:optional true,
      :read-only? true,
      :getter-doc "Returns the service-generated id for the bucket."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:googleManagedEncryptionEnforcementConfig
     {:optional true,
      :setter-doc
@@ -1460,8 +1464,8 @@
     [:ref :gcp.storage/BucketInfo.GoogleManagedEncryptionEnforcementConfig]]
    [:hierarchicalNamespace
     {:optional true,
-     :getter-doc "Returns the Hierarchical Namespace (Folders) Configuration"}
-    [:ref :gcp.storage/BucketInfo.HierarchicalNamespace]]
+     :getter-doc "Returns the Hierarchical Namespace (Folders) Configuration",
+     :setter-doc nil} [:ref :gcp.storage/BucketInfo.HierarchicalNamespace]]
    [:iamConfiguration
     {:optional true,
      :getter-doc "Returns the IAM configuration",
@@ -1474,7 +1478,7 @@
        "Returns bucket's website index page. Behaves as the bucket's directory index where missing\nblobs are treated as potential directories.",
      :setter-doc
        "Sets the bucket's website index page. Behaves as the bucket's directory index where missing\nblobs are treated as potential directories."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:ipFilter
     {:optional true, :getter-doc "@since 2.54.0", :setter-doc "@since 2.54.0"}
     [:ref :gcp.storage/BucketInfo.IpFilter]]
@@ -1482,39 +1486,43 @@
     {:optional true,
      :getter-doc "Returns the labels for this bucket.",
      :setter-doc "Sets the label of this bucket."}
-    [:map-of [:or simple-keyword? [:string {:min 1}]] [:string {:min 1}]]]
+    [:map-of [:or simple-keyword? [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]]
    [:lifecycleRules
     {:optional true,
      :setter-doc
        "Sets the bucket's lifecycle configuration as a number of lifecycle rules, consisting of an\naction and a condition.\n\n@see <a href=\"https://cloud.google.com/storage/docs/lifecycle\">Object Lifecycle\n    Management</a>"}
-    [:sequential {:min 1} [:ref :gcp.storage/BucketInfo.LifecycleRule]]]
+    [:sequential {:min 1, :gen/max 2}
+     [:ref :gcp.storage/BucketInfo.LifecycleRule]]]
    [:location
     {:optional true,
      :getter-doc
        "Returns the bucket's location. Data for blobs in the bucket resides in physical storage within\nthis region or regions. If specifying more than one region `customPlacementConfig` should be\nset in conjunction.\n\n@see <a href=\"https://cloud.google.com/storage/docs/bucket-locations\">Bucket Locations</a>",
      :setter-doc
        "Sets the bucket's location. Data for blobs in the bucket resides in physical storage within\nthis region or regions. A list of supported values is available <a\nhref=\"https://cloud.google.com/storage/docs/bucket-locations\">here</a>."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:locationType
     {:optional true,
      :read-only? true,
      :getter-doc
        "Returns the bucket's locationType.\n\n@see <a href=\"https://cloud.google.com/storage/docs/bucket-locations\">Bucket LocationType</a>"}
-    [:string {:min 1}]]
-   [:logging {:optional true, :getter-doc "Returns the Logging"}
+    [:string {:min 1, :gen/max 1}]]
+   [:logging
+    {:optional true, :getter-doc "Returns the Logging", :setter-doc nil}
     [:ref :gcp.storage/BucketInfo.Logging]]
    [:metageneration
     {:optional true,
      :read-only? true,
      :getter-doc "Returns the metadata generation of this bucket."} :i64]
-   [:name {:getter-doc "Returns the bucket's name."} [:string {:min 1}]]
+   [:name {:getter-doc "Returns the bucket's name."}
+    [:string {:min 1, :gen/max 1}]]
    [:notFoundPage
     {:optional true,
      :getter-doc
        "Returns the custom object to return when a requested resource is not found.",
      :setter-doc
        "Sets the custom object to return when a requested resource is not found."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:objectRetention
     {:optional true,
      :read-only? true,
@@ -1565,10 +1573,11 @@
     {:optional true,
      :read-only? true,
      :getter-doc "Returns the URI of this bucket as a string."}
-    [:string {:min 1}]]
+    [:string {:min 1, :gen/max 1}]]
    [:softDeletePolicy
-    {:optional true, :getter-doc "returns the Soft Delete policy"}
-    [:ref :gcp.storage/BucketInfo.SoftDeletePolicy]]
+    {:optional true,
+     :getter-doc "returns the Soft Delete policy",
+     :setter-doc nil} [:ref :gcp.storage/BucketInfo.SoftDeletePolicy]]
    [:storageClass
     {:optional true,
      :getter-doc
@@ -1591,42 +1600,40 @@
        "Sets whether versioning should be enabled for this bucket. When set to true, versioning is\nfully enabled."}
     :boolean]])
 
-(global/include-schema-registry!
-  (with-meta
-    {:gcp.storage/BucketInfo schema,
-     :gcp.storage/BucketInfo.Autoclass Autoclass-schema,
-     :gcp.storage/BucketInfo.CustomPlacementConfig CustomPlacementConfig-schema,
-     :gcp.storage/BucketInfo.CustomerManagedEncryptionEnforcementConfig
-       CustomerManagedEncryptionEnforcementConfig-schema,
-     :gcp.storage/BucketInfo.CustomerSuppliedEncryptionEnforcementConfig
-       CustomerSuppliedEncryptionEnforcementConfig-schema,
-     :gcp.storage/BucketInfo.EncryptionEnforcementRestrictionMode
-       EncryptionEnforcementRestrictionMode-schema,
-     :gcp.storage/BucketInfo.GoogleManagedEncryptionEnforcementConfig
-       GoogleManagedEncryptionEnforcementConfig-schema,
-     :gcp.storage/BucketInfo.HierarchicalNamespace HierarchicalNamespace-schema,
-     :gcp.storage/BucketInfo.IamConfiguration IamConfiguration-schema,
-     :gcp.storage/BucketInfo.IpFilter IpFilter-schema,
-     :gcp.storage/BucketInfo.IpFilter.PublicNetworkSource
-       IpFilter$PublicNetworkSource-schema,
-     :gcp.storage/BucketInfo.IpFilter.VpcNetworkSource
-       IpFilter$VpcNetworkSource-schema,
-     :gcp.storage/BucketInfo.LifecycleRule LifecycleRule-schema,
-     :gcp.storage/BucketInfo.LifecycleRule.AbortIncompleteMPUAction
-       LifecycleRule$AbortIncompleteMPUAction-schema,
-     :gcp.storage/BucketInfo.LifecycleRule.DeleteLifecycleAction
-       LifecycleRule$DeleteLifecycleAction-schema,
-     :gcp.storage/BucketInfo.LifecycleRule.LifecycleAction
-       LifecycleRule$LifecycleAction-schema,
-     :gcp.storage/BucketInfo.LifecycleRule.LifecycleCondition
-       LifecycleRule$LifecycleCondition-schema,
-     :gcp.storage/BucketInfo.LifecycleRule.SetStorageClassLifecycleAction
-       LifecycleRule$SetStorageClassLifecycleAction-schema,
-     :gcp.storage/BucketInfo.Logging Logging-schema,
-     :gcp.storage/BucketInfo.ObjectRetention ObjectRetention-schema,
-     :gcp.storage/BucketInfo.ObjectRetention.Mode ObjectRetention$Mode-schema,
-     :gcp.storage/BucketInfo.PublicAccessPrevention
-       PublicAccessPrevention-schema,
-     :gcp.storage/BucketInfo.RawDeleteRule RawDeleteRule-schema,
-     :gcp.storage/BucketInfo.SoftDeletePolicy SoftDeletePolicy-schema}
-    {:gcp.global/name "gcp.storage.BucketInfo"}))
+(global/include-registry!
+  "gcp.storage.BucketInfo"
+  {:gcp.storage/BucketInfo schema,
+   :gcp.storage/BucketInfo.Autoclass Autoclass-schema,
+   :gcp.storage/BucketInfo.CustomPlacementConfig CustomPlacementConfig-schema,
+   :gcp.storage/BucketInfo.CustomerManagedEncryptionEnforcementConfig
+     CustomerManagedEncryptionEnforcementConfig-schema,
+   :gcp.storage/BucketInfo.CustomerSuppliedEncryptionEnforcementConfig
+     CustomerSuppliedEncryptionEnforcementConfig-schema,
+   :gcp.storage/BucketInfo.EncryptionEnforcementRestrictionMode
+     EncryptionEnforcementRestrictionMode-schema,
+   :gcp.storage/BucketInfo.GoogleManagedEncryptionEnforcementConfig
+     GoogleManagedEncryptionEnforcementConfig-schema,
+   :gcp.storage/BucketInfo.HierarchicalNamespace HierarchicalNamespace-schema,
+   :gcp.storage/BucketInfo.IamConfiguration IamConfiguration-schema,
+   :gcp.storage/BucketInfo.IpFilter IpFilter-schema,
+   :gcp.storage/BucketInfo.IpFilter.PublicNetworkSource
+     IpFilter$PublicNetworkSource-schema,
+   :gcp.storage/BucketInfo.IpFilter.VpcNetworkSource
+     IpFilter$VpcNetworkSource-schema,
+   :gcp.storage/BucketInfo.LifecycleRule LifecycleRule-schema,
+   :gcp.storage/BucketInfo.LifecycleRule.AbortIncompleteMPUAction
+     LifecycleRule$AbortIncompleteMPUAction-schema,
+   :gcp.storage/BucketInfo.LifecycleRule.DeleteLifecycleAction
+     LifecycleRule$DeleteLifecycleAction-schema,
+   :gcp.storage/BucketInfo.LifecycleRule.LifecycleAction
+     LifecycleRule$LifecycleAction-schema,
+   :gcp.storage/BucketInfo.LifecycleRule.LifecycleCondition
+     LifecycleRule$LifecycleCondition-schema,
+   :gcp.storage/BucketInfo.LifecycleRule.SetStorageClassLifecycleAction
+     LifecycleRule$SetStorageClassLifecycleAction-schema,
+   :gcp.storage/BucketInfo.Logging Logging-schema,
+   :gcp.storage/BucketInfo.ObjectRetention ObjectRetention-schema,
+   :gcp.storage/BucketInfo.ObjectRetention.Mode ObjectRetention$Mode-schema,
+   :gcp.storage/BucketInfo.PublicAccessPrevention PublicAccessPrevention-schema,
+   :gcp.storage/BucketInfo.RawDeleteRule RawDeleteRule-schema,
+   :gcp.storage/BucketInfo.SoftDeletePolicy SoftDeletePolicy-schema})

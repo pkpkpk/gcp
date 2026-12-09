@@ -163,6 +163,16 @@
                          :setter              setter
                          :setter-argument-schema (type-schema deps (get-in setter [:parameters 0 :type]))}))))))
 
+(defn- sanitize-regex-for-generator [re-str]
+  (-> re-str
+      (clojure.string/replace #"\+\?" "+")
+      (clojure.string/replace #"\*\?" "*")))
+
+(defn- apply-parameter-constraints [schema parameter]
+  (if-let [re (:regex parameter)]
+    [:re (re-pattern (sanitize-regex-for-generator re))]
+    schema))
+
 (defn- accessor-with-builder-schema
   [{:keys [deps parent-category fqcn] :as node}]
   (let [opts             (common-opts node)
@@ -175,9 +185,11 @@
                                    schema-type (if (and (= :client parent-category) setter)
                                                  (get-in setter [:parameters 0 :type])
                                                  returnType)
+                                   param (or (get-in node [:required-newBuilder-params-by-key k])
+                                             (get-in setter [:parameters 0]))
                                    opts (cond-> {:getter-doc doc}
                                           (some? setter) (assoc :setter-doc (:doc setter)))]
-                               (assoc acc k {:opts opts :schema (type-schema deps schema-type)})))
+                               (assoc acc k {:opts opts :schema (apply-parameter-constraints (type-schema deps schema-type) param)})))
                            (sorted-map)
                            (:keys/required node))
         optional-fields  (reduce
@@ -189,10 +201,11 @@
                                    schema-type (if (and (= :client parent-category) setter)
                                                  (get-in setter [:parameters 0 :type])
                                                  returnType)
+                                   param (get-in setter [:parameters 0])
                                    opts (cond-> {:optional true}
                                           doc (assoc :getter-doc doc)
                                           (some? setter) (assoc :setter-doc (:doc setter)))]
-                               (assoc acc k {:opts opts :schema (type-schema deps schema-type)})))
+                               (assoc acc k {:opts opts :schema (apply-parameter-constraints (type-schema deps schema-type) param)})))
                            (sorted-map)
                            (:keys/optional node))
         read-only-fields (reduce
@@ -221,16 +234,6 @@
   (assert (not= (:name method) "of"))
   (let [opts (common-opts node)]
     [:maybe opts [:map {:closed true}]]))
-
-(defn- sanitize-regex-for-generator [re-str]
-  (-> re-str
-      (clojure.string/replace #"\+\?" "+")
-      (clojure.string/replace #"\*\?" "*")))
-
-(defn- apply-parameter-constraints [schema parameter]
-  (if-let [re (:regex parameter)]
-    [:re (re-pattern (sanitize-regex-for-generator re))]
-    schema))
 
 (defn static-factory-cond-schema
   [{:keys [factory-methods getters-by-key deps] :as node}]
