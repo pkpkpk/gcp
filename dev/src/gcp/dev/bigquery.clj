@@ -93,6 +93,11 @@
   []
   (upd/verify! pkg-key main-namespaces))
 
+(defn release-status
+  "Returns read-only release readiness, next version, and global status for gcp.bigquery."
+  []
+  (upd/release-status pkg-key))
+
 (defn remaining
   "Returns uncertified BigQuery API types grouped by category."
   []

@@ -92,6 +92,11 @@
   []
   (upd/verify! pkg-key main-namespaces))
 
+(defn release-status
+  "Returns read-only release readiness, next version, and global status for gcp.storage."
+  []
+  (upd/release-status pkg-key))
+
 (defn remaining
   "Returns uncertified Storage API types grouped by category."
   []

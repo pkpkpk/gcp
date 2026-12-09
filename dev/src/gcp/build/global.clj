@@ -1,6 +1,7 @@
 (ns gcp.build.global
   (:require
    [clojure.java.io :as io]
+   [clojure.string :as string]
    [clojure.tools.build.api :as b]
    [gcp.build.util :as util]
    [gcp.dev.packages.definitions :as defs]
@@ -29,9 +30,32 @@
   (str (.format (java.time.LocalDateTime/now)
                 (java.time.format.DateTimeFormatter/ofPattern "yyyy.MM.dd.HHmmss"))))
 
+(defn status
+  "Returns read-only deployment status and version preview for gcp.global."
+  []
+  (let [state (current-state)
+        new-hash (current-hash)
+        repo-root (dev-util/get-gcp-repo-root)
+        rel-path (dev-util/relative-path repo-root package-root)
+        is-dirty? (git/dirty? repo-root rel-path)
+        deploy? (or is-dirty? (not= (:hash state) new-hash))
+        current-version (:version state)
+        next-ver (when deploy?
+                   (if is-dirty?
+                     (str (or current-version (next-version)) "-DIRTY")
+                     (next-version)))]
+    (cond-> {:package (:name defs/global)
+             :lib lib
+             :needs-deploy? deploy?
+             :dirty? is-dirty?
+             :hash new-hash}
+      current-version (assoc :current-version current-version)
+      next-ver (assoc :next-version next-ver))))
+
 (defn pom [version]
   (let [basis (b/create-basis {:project (.getPath (io/file package-root "deps.edn"))})
-        target-root (.getPath (io/file package-root "target"))]
+        target-root (.getPath (io/file package-root "target"))
+        clean-version (string/replace version #"-SNAPSHOT$" "")]
     {:src-dirs    [(.getPath src-root)]
      :lib         lib
      :version     version
@@ -39,7 +63,8 @@
      :target-root target-root
      :pom-data    (util/pom-template {:version     version
                                       :description (:description defs/global)
-                                      :url         "https://github.com/pkpkpk/gcp"})}))
+                                      :url         "https://github.com/pkpkpk/gcp"
+                                      :tag         (str (name (:name defs/global)) "-" clean-version)})}))
 
 (defn build
   ([]

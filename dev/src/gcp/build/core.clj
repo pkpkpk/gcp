@@ -47,11 +47,15 @@
   "
   (:require
    [clojure.java.io :as io]
+   [clojure.string :as string]
    [clojure.tools.build.api :as b]
    [gcp.build.global :as global]
    [gcp.build.util :as util]
    [gcp.dev.packages.definitions :as defs]
    [gcp.dev.packages.git :as git]
+   [gcp.dev.packages.layout :as layout]
+   [gcp.dev.packages.sync :as sync]
+   [gcp.dev.toolchain.fuzz :as fuzz]
    [gcp.dev.util :as dev-util]))
 
 (defn package-state-file [pkg]
@@ -97,7 +101,8 @@
         project (assoc deps-map :deps project-deps)
         basis (b/create-basis {:project project :dir (.getPath package-root)})
         src-dirs (mapv #(.getPath (io/file package-root %)) (:paths project))
-        target-root (.getPath (io/file package-root "target"))]
+        target-root (.getPath (io/file package-root "target"))
+        clean-version (string/replace version #"-SNAPSHOT$" "")]
     {:src-dirs    src-dirs
      :lib         (:lib pkg)
      :version     version
@@ -105,9 +110,13 @@
      :target-root target-root
      :pom-data    (util/pom-template {:version     version
                                       :description (:description pkg)
-                                      :url         "https://github.com/pkpkpk/gcp"})}))
+                                      :url         "https://github.com/pkpkpk/gcp"
+                                      :tag         (str (name (:name pkg)) "-" clean-version)})}))
 
-(defn build-package [pkg global-version snapshot?]
+(defn inspect-package
+  "Reads deps.edn, hashes source files, checks git dirty status, and computes
+   the next version info for pkg without building or modifying state files."
+  [pkg global-version]
   (let [package-root (:package-root pkg)
         deps-file (io/file package-root "deps.edn")
         deps-map (read-string (slurp deps-file))
@@ -118,24 +127,110 @@
         is-dirty? (git/dirty? repo-root rel-path)
         pkg-hash (current-hash pkg deps-map)
         state (current-state pkg)
-        {:keys [needs-deploy? dirty? version revision]} (determine-version state sdk-version pkg-hash global-version is-dirty?)
+        version-info (determine-version state sdk-version pkg-hash global-version is-dirty?)]
+    (cond-> {:package (:name pkg)
+             :lib (:lib pkg)
+             :sdk-version sdk-version
+             :version (:version version-info)
+             :needs-deploy? (:needs-deploy? version-info)
+             :dirty? (:dirty? version-info)
+             :hash pkg-hash
+             :global-version global-version
+             :deps-map deps-map
+             :state state}
+      (:revision version-info) (assoc :revision (:revision version-info)))))
+
+(defn stale-bindings
+  "Returns a sorted vector of package-relative binding file paths whose
+   certification is missing or stale relative to manifest.edn."
+  [pkg]
+  (let [bindings-root (layout/package-bindings-root pkg)
+        package-root (:package-root pkg)]
+    (if (and bindings-root (.exists bindings-root))
+      (->> (file-seq bindings-root)
+           (filter #(and (.isFile ^java.io.File %)
+                         (string/ends-with? (.getName ^java.io.File %) ".clj")))
+           (filter fuzz/certification-stale?)
+           (mapv #(dev-util/relative-path package-root %))
+           sort
+           vec)
+      [])))
+
+(defn release-status
+  "Returns a read-only release readiness report for pkg, combining deployment
+   version state, manifest/deps alignment, binding certification freshness,
+   git branch cleanliness, and gcp.global status."
+  [pkg]
+  (let [global-st (global/status)
+        global-version (or (:next-version global-st) (:current-version global-st))
+        pkg-info (inspect-package pkg global-version)
+        manifest (sync/load-manifest pkg)
+        manifest-ver (or (:googleapis/mvn-release manifest) (:version manifest))
+        stale (stale-bindings pkg)
+        repo-root (dev-util/get-gcp-repo-root)
+        branch (git/current-branch repo-root)
+        on-main? (= "main" branch)
+        state (:state pkg-info)
+        current-version (when-let [sv (:sdk-version state)]
+                          (str sv "." (or (:revision state) 0)))
+        manifest-aligned? (and (some? (:sdk-version pkg-info))
+                               (= (:sdk-version pkg-info) manifest-ver))]
+    (cond-> {:package (:name pkg)
+             :lib (:lib pkg)
+             :sdk-version (:sdk-version pkg-info)
+             :manifest-aligned? manifest-aligned?
+             :next-version (:version pkg-info)
+             :needs-deploy? (:needs-deploy? pkg-info)
+             :dirty? (:dirty? pkg-info)
+             :branch branch
+             :on-main? on-main?
+             :bindings-fresh? (empty? stale)
+             :global (dissoc global-st :hash)
+             :ready? (boolean
+                       (and on-main?
+                            (not (:dirty? pkg-info))
+                            (not (:dirty? global-st))
+                            manifest-aligned?
+                            (empty? stale)))}
+      manifest-ver (assoc :manifest-version manifest-ver)
+      current-version (assoc :current-version current-version)
+      (seq stale) (assoc :stale-bindings stale))))
+
+(defn build-package-result
+  "Evaluates, jars, and locally installs pkg when needed, returning full build
+   metadata (including :pom when built) without duplicate hashing."
+  [pkg global-version snapshot?]
+  (let [{:keys [sdk-version version revision needs-deploy? dirty? hash deps-map]}
+        (inspect-package pkg global-version)
         published-version (cond-> version
-                                  snapshot? (str "-SNAPSHOT"))]
-    (if-not needs-deploy?
-      (do
-        (println "Package" (:name pkg) "up to date:" published-version)
-        published-version)
+                            snapshot? (str "-SNAPSHOT"))]
+    (if (or needs-deploy? snapshot?)
       (let [p (pom pkg published-version global-version deps-map)]
         (if dirty?
           (println "Building DIRTY package version:" published-version "(state will not be updated)")
           (println "Building" (:name pkg) "package version:" published-version))
         (util/jar p)
         (util/install-local p)
-        (when-not dirty?
+        (when (and needs-deploy? (not dirty?))
           (let [f (package-state-file pkg)]
             (io/make-parents f)
-            (spit f (pr-str {:hash pkg-hash
+            (spit f (pr-str {:hash hash
                              :sdk-version sdk-version
                              :global-version global-version
                              :revision revision}))))
-        published-version))))
+        {:package (name (:name pkg))
+         :version version
+         :published-version published-version
+         :needs-deploy? needs-deploy?
+         :dirty? dirty?
+         :pom p})
+      (do
+        (println "Package" (:name pkg) "up to date:" published-version)
+        {:package (name (:name pkg))
+         :version version
+         :published-version published-version
+         :needs-deploy? needs-deploy?
+         :dirty? dirty?}))))
+
+(defn build-package [pkg global-version snapshot?]
+  (:published-version (build-package-result pkg global-version snapshot?)))

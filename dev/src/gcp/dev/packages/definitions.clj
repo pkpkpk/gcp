@@ -236,9 +236,6 @@
                              "/google-cloud-storage/src/main/java/com/google/cloud/storage/transfermanager"]
    :custom-namespace-mappings '{com.google.cloud.storage.PostPolicyV4 gcp.storage.custom.PostPolicyV4
                                 com.google.cloud.storage.Cors gcp.storage.custom.Cors
-                                com.google.cloud.storage.Blob gcp.storage.custom.Blob
-                                com.google.cloud.storage.Bucket gcp.storage.custom.Bucket
-                                com.google.cloud.storage.Notification gcp.storage.custom.Notification
                                 com.google.cloud.storage.StorageRetryStrategy gcp.storage.custom.StorageRetryStrategy
                                 com.google.cloud.storage.StorageOptions gcp.storage.custom.StorageOptions}
    :exempt-types            #{"com.google.cloud.storage.ApiFutureUtils"

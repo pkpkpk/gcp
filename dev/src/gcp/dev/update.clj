@@ -6,6 +6,7 @@
    4. verify! (assert runtime SDK, check binding/certification freshness, reload main namespaces)"
   (:require
    [clojure.string :as string]
+   [gcp.build.core :as build-core]
    [gcp.dev.compiler :as compiler]
    [gcp.dev.packages :as p]
    [gcp.dev.packages.sync :as sync]
@@ -164,6 +165,11 @@
      :missing missing
      :stale stale
      :reloaded (vec main-namespaces)}))
+
+(defn release-status
+  "Returns read-only release readiness, next version, and global status for pkg-key."
+  [pkg-key]
+  (build-core/release-status (p/as-pkg pkg-key)))
 
 (defn remaining-by-category
   "Returns uncertified API types grouped by category for pkg-key."

@@ -1,20 +1,44 @@
 (ns gcp.build.release
   (:require
-   [clojure.java.io :as io]
    [clojure.string :as string]
    [gcp.build.core :as core]
    [gcp.build.global :as global]
    [gcp.build.util :as util]
    [gcp.dev.packages.definitions :as defs]
    [gcp.dev.packages.git :as git]
+   [gcp.dev.packages.sync :as sync]
    [gcp.dev.util :as dev-util]))
+
+(defn assert-release-ready!
+  "Asserts manifest.edn exists, aligns with deps.edn SDK version, and has no stale bindings."
+  [pkg]
+  (let [manifest (sync/load-manifest pkg)
+        manifest-ver (or (:googleapis/mvn-release manifest) (:version manifest))
+        deps-ver (sync/deps-sdk-version pkg)]
+    (when-not manifest-ver
+      (throw (ex-info (str "Missing manifest.edn or :googleapis/mvn-release for " (:name pkg))
+                      {:package (:name pkg)})))
+    (when (not= manifest-ver deps-ver)
+      (throw (ex-info (str "SDK version mismatch between manifest.edn (" manifest-ver
+                           ") and deps.edn (" deps-ver ") for " (:name pkg))
+                      {:package (:name pkg)
+                       :manifest-version manifest-ver
+                       :deps-version deps-ver})))
+    (let [stale (core/stale-bindings pkg)]
+      (when (seq stale)
+        (throw (ex-info (str (count stale) " binding(s) are stale or uncertified for " (:name pkg))
+                        {:package (:name pkg)
+                         :stale-count (count stale)
+                         :stale-bindings stale}))))
+    ;; TODO: Enforce that unit tests and arity fuzzing have been run on the generated code (either by hash or as a bundled artifact) once more hermetic builds are in place.
+    ))
 
 (defn deploy-global [snapshot?]
   (let [repo-root (dev-util/get-gcp-repo-root)
         package-root (:package-root defs/global)
         rel-path (dev-util/relative-path repo-root package-root)]
     (if (git/dirty? repo-root rel-path)
-      (throw (ex-info "Cannot deploy global: directory is dirty or not on main branch." {:package "global"}))
+      (throw (ex-info "Cannot deploy global: directory is dirty." {:package "global"}))
       (let [needs-deploy? (global/needs-deploy?)
             published-version (global/build snapshot?)
             version (string/replace published-version #"-SNAPSHOT$" "")
@@ -29,41 +53,36 @@
          :published-version published-version
          :deployed? needs-deploy?}))))
 
-(defn deploy-wrapper [pkg global-version snapshot?]
+(defn deploy-wrapper [pkg global-version snapshot? & {:keys [skip-verify?]}]
   (let [repo-root (dev-util/get-gcp-repo-root)
         package-root (:package-root pkg)
         rel-path (dev-util/relative-path repo-root package-root)]
-    (if (git/dirty? repo-root rel-path)
-      (throw (ex-info (str "Cannot deploy " (:name pkg) ": directory is dirty or not on main branch.") {:package (:name pkg)}))
-      (let [deps-file (io/file package-root "deps.edn")
-            deps-map (read-string (slurp deps-file))
-            sdk-dep (symbol (str (:googleapis/mvn-org pkg) "/" (:googleapis/mvn-artifact pkg)))
-            sdk-version (get-in deps-map [:deps sdk-dep :mvn/version])
-            pkg-hash (core/current-hash pkg deps-map)
-            state (core/current-state pkg)
-            version-info (core/determine-version state sdk-version pkg-hash global-version false)
-            needs-deploy? (:needs-deploy? version-info)
-            published-version (core/build-package pkg global-version snapshot?)
-            version (string/replace published-version #"-SNAPSHOT$" "")
-            p (core/pom pkg published-version global-version deps-map)]
-        (cond
-          (string/ends-with? version "-DIRTY")
-          (throw (ex-info (str "Refusing to deploy DIRTY version of " (:name pkg)) {:package (:name pkg) :version published-version}))
+    (when (git/dirty? repo-root rel-path)
+      (throw (ex-info (str "Cannot deploy " (:name pkg) ": directory is dirty.")
+                      {:package (:name pkg)})))
+    (when-not skip-verify?
+      (assert-release-ready! pkg))
+    (let [{:keys [package version published-version needs-deploy? dirty? pom]}
+          (core/build-package-result pkg global-version snapshot?)]
+      (cond
+        (or dirty? (string/ends-with? version "-DIRTY"))
+        (throw (ex-info (str "Refusing to deploy DIRTY version of " (:name pkg))
+                        {:package (:name pkg) :version published-version}))
 
-          (or needs-deploy? snapshot?)
-          (do
-            (println "Deploying" (:name pkg) "version:" published-version)
-            (util/deploy p))
+        (or needs-deploy? snapshot?)
+        (do
+          (println "Deploying" (:name pkg) "version:" published-version)
+          (util/deploy pom))
 
-          :else
-          (println "Package" (:name pkg) "up to date, skipping Clojars deploy:" published-version))
-        {:package (name (:name pkg))
-         :version version
-         :published-version published-version
-         :deployed? needs-deploy?}))))
+        :else
+        (println "Package" (:name pkg) "up to date, skipping Clojars deploy:" published-version))
+      {:package package
+       :version version
+       :published-version published-version
+       :deployed? needs-deploy?})))
 
 (defn release-many
-  [packages & {:keys [snapshot?]}]
+  [packages & {:keys [snapshot? skip-verify?]}]
   (let [repo-root (dev-util/get-gcp-repo-root)]
     (println "Starting release orchestration for:" (map :name packages))
     ;; 1. Check if the repo root is on main and clean (ignoring dev/state/)
@@ -83,7 +102,7 @@
           deployed-info (atom initial-info)]
       ;; 3. Deploy requested wrapper packages
       (doseq [pkg packages]
-        (let [info (deploy-wrapper pkg published-global-version snapshot?)]
+        (let [info (deploy-wrapper pkg published-global-version snapshot? :skip-verify? skip-verify?)]
           (when (:deployed? info)
             (swap! deployed-info conj info))))
       (if (empty? @deployed-info)

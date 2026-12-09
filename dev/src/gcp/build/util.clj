@@ -26,7 +26,7 @@
          (apply str))))
 
 (defn pom-template
-  [{:keys [version description url]}]
+  [{:keys [version description url tag]}]
   [[:description description]
    [:url url]
    [:licenses
@@ -37,7 +37,7 @@
     [:url "https://github.com/pkpkpk/gcp"]
     [:connection "scm:git:https://github.com/pkpkpk/gcp.git"]
     [:developerConnection "scm:git:ssh:git@github.com:pkpkpk/gcp.git"]
-    [:tag (str "v" version)]]])
+    [:tag (or tag (str "v" version))]]])
 
 (defn jar
   [{:keys [src-dirs target-root lib version]
