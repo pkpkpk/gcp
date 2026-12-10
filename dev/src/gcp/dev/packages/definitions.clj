@@ -227,6 +227,9 @@
                              "com.google.cloud.storage.BucketInfo"
                              "com.google.cloud.storage.NotificationInfo"
                              "com.google.cloud.storage.BlobWriteSessionConfigs"
+                             "com.google.cloud.storage.BlobAppendableUploadConfig"
+                             "com.google.cloud.storage.FlushPolicy"
+                             "com.google.cloud.storage.RangeSpec"
                              "com.google.cloud.storage.HmacKey"
                              "com.google.cloud.storage.ReadProjectionConfigs"
                              "com.google.cloud.storage.StorageRoles"
@@ -237,7 +240,8 @@
    :custom-namespace-mappings '{com.google.cloud.storage.PostPolicyV4 gcp.storage.custom.PostPolicyV4
                                 com.google.cloud.storage.Cors gcp.storage.custom.Cors
                                 com.google.cloud.storage.StorageRetryStrategy gcp.storage.custom.StorageRetryStrategy
-                                com.google.cloud.storage.StorageOptions gcp.storage.custom.StorageOptions}
+                                com.google.cloud.storage.StorageOptions gcp.storage.custom.StorageOptions
+                                com.google.cloud.storage.RangeSpecFunction gcp.storage.custom.RangeSpecFunction}
    :exempt-types            #{"com.google.cloud.storage.ApiFutureUtils"
                               "com.google.cloud.storage.Backoff"
                               "com.google.cloud.storage.BlobInfo.ImmutableEmptyMap"

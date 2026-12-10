@@ -4,13 +4,13 @@
    :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.HmacKey"
    :gcp.dev/certification
-     {:base-seed 1796776459507
+     {:base-seed 1796918244647
       :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :passed-stages
-        {:smoke 1796776459507 :standard 1796776459508 :stress 1796776459509}
+        {:smoke 1796918244647 :standard 1796918244648 :stress 1796918244649}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-09T00:34:20.494803772Z"}}
+        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
+      :timestamp "2026-12-10T15:57:25.533811388Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.ServiceAccount :as ServiceAccount])
   (:import [com.google.cloud.storage HmacKey HmacKey$Builder

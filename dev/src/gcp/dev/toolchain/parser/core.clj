@@ -173,6 +173,41 @@
                   (flatten-nodes (:nested node))))
           nodes))
 
+(defn- fluent-config-class?
+  [node]
+  (let [self-sym (symbol (:fqcn node))]
+    (some (fn [m]
+            (and (not (:private? m))
+                 (not (:static? m))
+                 (string/starts-with? (:name m) "with")
+                 (> (count (:name m)) 4)
+                 (= 1 (count (:parameters m)))
+                 (= self-sym (:returnType m))))
+          (:methods node))))
+
+(defn- promote-fluent-config-factories
+  [by-fqcn]
+  (reduce-kv
+    (fn [acc fqcn node]
+      (if (= :factory (:category node))
+        (let [return-nodes (into {}
+                                 (keep (fn [m]
+                                         (when (and (:static? m)
+                                                    (not (:private? m)))
+                                           (let [ret-fqcn (str (:returnType m))]
+                                             (when-let [ret-node (get by-fqcn ret-fqcn)]
+                                               (when (fluent-config-class? ret-node)
+                                                 [ret-fqcn (select-keys ret-node [:fqcn :className :methods :deps])]))))))
+                                 (:methods node))]
+          (if (seq return-nodes)
+            (assoc acc fqcn (assoc node
+                                   :category :fluent-config-factory
+                                   :fluent-return-nodes return-nodes))
+            acc))
+        acc))
+    by-fqcn
+    by-fqcn))
+
 (defn analyze-package
   "Analyzes a package (directory of Java files).
    Orchestrates parsing of individual files (cached), and aggregates the results into a package AST.
@@ -322,6 +357,7 @@
                             (assoc acc fqcn (sync-nested node)))
                           {}
                           by-fqcn))
+              by-fqcn (promote-fluent-config-factories by-fqcn)
               service-clients (->> (vals class-name-map)
                                    (filter #(= (:category %) :client))
                                    (mapv #(symbol (:fqcn %))))

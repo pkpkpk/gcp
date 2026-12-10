@@ -19,6 +19,10 @@
     :error
     :exception
     :factory
+    ;; External *Configs factories whose static methods return distinct top-level
+    ;; immutable fluent-with*() config classes (e.g. ReadProjectionConfigs, BlobWriteSessionConfigs),
+    ;; promoted deterministically from :factory in parser/core.clj after :class/by-fqcn assembly.
+    :fluent-config-factory
     :functional-interface
     :interface
     :mutable-pojo

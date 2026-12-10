@@ -109,7 +109,7 @@
   (contains? #{:read-only :nested/read-only :interface :variant-read-only :nested/variant-read-only} cat))
 
 (defn- write-only-category? [cat]
-  (contains? #{:factory :nested/factory} cat))
+  (contains? #{:factory :nested/factory :fluent-config-factory} cat))
 
 (def ^:dynamic *visited-schemas* #{})
 

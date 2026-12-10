@@ -5,13 +5,13 @@
    :file-git-sha "980810b5903cc2ca741088979ea2ed75ed9362f1"
    :fqcn "com.google.cloud.storage.Acl"
    :gcp.dev/certification
-     {:base-seed 1796776448822
+     {:base-seed 1796918232540
       :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :passed-stages
-        {:smoke 1796776448822 :standard 1796776448823 :stress 1796776448824}
+        {:smoke 1796918232540 :standard 1796918232541 :stress 1796918232542}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-09T00:34:09.628693564Z"}}
+        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
+      :timestamp "2026-12-10T15:57:13.356664520Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage Acl Acl$Builder Acl$Domain Acl$Entity
             Acl$Entity$Type Acl$Group Acl$Project Acl$Project$ProjectRole
@@ -35,8 +35,6 @@
          Project$ProjectRole-to-edn
          Project-from-edn
          Project-to-edn
-         Project$ProjectRole-from-edn
-         Project$ProjectRole-to-edn
          RawEntity-from-edn
          RawEntity-to-edn)
 
@@ -149,14 +147,6 @@
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.storage/Acl.User} [:type [:= "USER"]]
    [:email {:doc "Returns the user email."} [:string {:min 1, :gen/max 1}]]])
-
-(def Project$ProjectRole-schema
-  [:enum
-   {:closed true,
-    :doc nil,
-    :gcp/category :nested/string-enum,
-    :gcp/key :gcp.storage/Acl.Project.ProjectRole} "OWNERS" "EDITORS"
-   "VIEWERS"])
 
 (def Project$ProjectRole-schema
   [:enum

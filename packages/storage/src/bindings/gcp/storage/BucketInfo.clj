@@ -5,13 +5,13 @@
    :file-git-sha "940aa9c72b3856739dbe472fa297382640c158be"
    :fqcn "com.google.cloud.storage.BucketInfo"
    :gcp.dev/certification
-     {:base-seed 1796776456652
+     {:base-seed 1796918238589
       :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :passed-stages
-        {:smoke 1796776456652 :standard 1796776456653 :stress 1796776456654}
+        {:smoke 1796918238589 :standard 1796918238590 :stress 1796918238591}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-09T00:34:18.184234828Z"}}
+        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
+      :timestamp "2026-12-10T15:57:19.909302400Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.Acl :as Acl]
             [gcp.storage.custom.Cors :as Cors])
@@ -56,8 +56,6 @@
   ObjectRetention$Mode-to-edn
   ObjectRetention-from-edn
   ObjectRetention-to-edn
-  ObjectRetention$Mode-from-edn
-  ObjectRetention$Mode-to-edn
   CustomPlacementConfig-from-edn
   CustomPlacementConfig-to-edn
   Logging-from-edn
@@ -76,16 +74,6 @@
   LifecycleRule$AbortIncompleteMPUAction-to-edn
   LifecycleRule-from-edn
   LifecycleRule-to-edn
-  LifecycleRule$LifecycleCondition-from-edn
-  LifecycleRule$LifecycleCondition-to-edn
-  LifecycleRule$LifecycleAction-from-edn
-  LifecycleRule$LifecycleAction-to-edn
-  LifecycleRule$DeleteLifecycleAction-from-edn
-  LifecycleRule$DeleteLifecycleAction-to-edn
-  LifecycleRule$SetStorageClassLifecycleAction-from-edn
-  LifecycleRule$SetStorageClassLifecycleAction-to-edn
-  LifecycleRule$AbortIncompleteMPUAction-from-edn
-  LifecycleRule$AbortIncompleteMPUAction-to-edn
   RawDeleteRule-from-edn
   RawDeleteRule-to-edn
   IpFilter$PublicNetworkSource-from-edn
@@ -94,10 +82,6 @@
   IpFilter$VpcNetworkSource-to-edn
   IpFilter-from-edn
   IpFilter-to-edn
-  IpFilter$PublicNetworkSource-from-edn
-  IpFilter$PublicNetworkSource-to-edn
-  IpFilter$VpcNetworkSource-from-edn
-  IpFilter$VpcNetworkSource-to-edn
   GoogleManagedEncryptionEnforcementConfig-from-edn
   GoogleManagedEncryptionEnforcementConfig-to-edn
   CustomerManagedEncryptionEnforcementConfig-from-edn
@@ -235,14 +219,6 @@
    [:terminalStorageClassUpdateTime {:optional true, :read-only? true}
     :OffsetDateTime]
    [:toggleTime {:optional true, :read-only? true} :OffsetDateTime]])
-
-(def ObjectRetention$Mode-schema
-  [:enum
-   {:closed true,
-    :doc nil,
-    :gcp/category :nested/string-enum,
-    :gcp/key :gcp.storage/BucketInfo.ObjectRetention.Mode} "ENABLED"
-   "DISABLED"])
 
 (def ObjectRetention$Mode-schema
   [:enum
@@ -585,231 +561,6 @@
     :gcp/key :gcp.storage/BucketInfo.LifecycleRule.AbortIncompleteMPUAction}
    [:type [:= "TYPE"]]])
 
-(defn
-  ^BucketInfo$LifecycleRule$LifecycleCondition LifecycleRule$LifecycleCondition-from-edn
-  [arg]
-  (let [builder (BucketInfo$LifecycleRule$LifecycleCondition/newBuilder)]
-    (when (some? (get arg :age)) (.setAge builder (int (get arg :age))))
-    (when (some? (get arg :createdBefore))
-      (.setCreatedBeforeOffsetDateTime builder
-                                       (get arg :createdBeforeOffsetDateTime)))
-    (when (some? (get arg :customTimeBefore))
-      (.setCustomTimeBeforeOffsetDateTime
-        builder
-        (get arg :customTimeBeforeOffsetDateTime)))
-    (when (some? (get arg :daysSinceCustomTime))
-      (.setDaysSinceCustomTime builder (int (get arg :daysSinceCustomTime))))
-    (when (some? (get arg :daysSinceNoncurrentTime))
-      (.setDaysSinceNoncurrentTime builder
-                                   (int (get arg :daysSinceNoncurrentTime))))
-    (when (some? (get arg :live)) (.setIsLive builder (get arg :isLive)))
-    (when (seq (get arg :matchesPrefix))
-      (.setMatchesPrefix builder (seq (get arg :matchesPrefix))))
-    (when (seq (get arg :matchesStorageClass))
-      (.setMatchesStorageClass builder
-                               (mapv StorageClass/valueOf
-                                 (get arg :matchesStorageClass))))
-    (when (seq (get arg :matchesSuffix))
-      (.setMatchesSuffix builder (seq (get arg :matchesSuffix))))
-    (when (some? (get arg :noncurrentTimeBefore))
-      (.setNoncurrentTimeBeforeOffsetDateTime
-        builder
-        (get arg :noncurrentTimeBeforeOffsetDateTime)))
-    (when (some? (get arg :numberOfNewerVersions))
-      (.setNumberOfNewerVersions builder
-                                 (int (get arg :numberOfNewerVersions))))
-    (.build builder)))
-
-(defn
-  LifecycleRule$LifecycleCondition-to-edn
-  [^BucketInfo$LifecycleRule$LifecycleCondition arg]
-  (when arg
-    (cond-> {}
-      (.getAge arg) (assoc :age (.getAge arg))
-      (.getCreatedBeforeOffsetDateTime arg)
-        (assoc :createdBefore (.getCreatedBeforeOffsetDateTime arg))
-      (.getCustomTimeBeforeOffsetDateTime arg)
-        (assoc :customTimeBefore (.getCustomTimeBeforeOffsetDateTime arg))
-      (.getDaysSinceCustomTime arg) (assoc :daysSinceCustomTime
-                                      (.getDaysSinceCustomTime arg))
-      (.getDaysSinceNoncurrentTime arg) (assoc :daysSinceNoncurrentTime
-                                          (.getDaysSinceNoncurrentTime arg))
-      (.getIsLive arg) (assoc :live (.getIsLive arg))
-      (seq (.getMatchesPrefix arg)) (assoc :matchesPrefix
-                                      (seq (.getMatchesPrefix arg)))
-      (seq (.getMatchesStorageClass arg)) (assoc :matchesStorageClass
-                                            (mapv (fn [e] (.name e))
-                                              (.getMatchesStorageClass arg)))
-      (seq (.getMatchesSuffix arg)) (assoc :matchesSuffix
-                                      (seq (.getMatchesSuffix arg)))
-      (.getNoncurrentTimeBeforeOffsetDateTime arg)
-        (assoc :noncurrentTimeBefore
-          (.getNoncurrentTimeBeforeOffsetDateTime arg))
-      (.getNumberOfNewerVersions arg) (assoc :numberOfNewerVersions
-                                        (.getNumberOfNewerVersions arg)))))
-
-(def LifecycleRule$LifecycleCondition-schema
-  [:map
-   {:closed true,
-    :doc
-      "Condition for a Lifecycle rule, specifies under what criteria an Action should be executed.\n\n@see <a href=\"https://cloud.google.com/storage/docs/lifecycle#conditions\">Object Lifecycle\n    Management</a>",
-    :gcp/category :nested/accessor-with-builder,
-    :gcp/key :gcp.storage/BucketInfo.LifecycleRule.LifecycleCondition}
-   [:age
-    {:optional true,
-     :setter-doc
-       "Sets the age in days. This condition is satisfied when a Blob reaches the specified age\n(in days). When you specify the Age condition, you are specifying a Time to Live (TTL)\nfor objects in a bucket with lifecycle management configured. The time when the Age\ncondition is considered to be satisfied is calculated by adding the specified value to\nthe object creation time."}
-    :i32]
-   [:createdBefore
-    {:optional true,
-     :getter-doc
-       "Returns the date and offset from UTC for this condition. If a time other than 00:00:00.000\nis present in the value, GCS will truncate to 00:00:00.000.",
-     :setter-doc
-       "Sets the date a Blob should be created before for an Action to be executed. Note that\nonly the date will be considered, if the time is specified it will be truncated. This\ncondition is satisfied when an object is created before midnight of the specified date in\nUTC."}
-    :OffsetDateTime]
-   [:customTimeBefore
-    {:optional true,
-     :getter-doc
-       "Returns the date and offset from UTC for this condition. If a time other than 00:00:00.000\nis present in the value, GCS will truncate to 00:00:00.000.",
-     :setter-doc
-       "Sets the date with only the date part (for instance, \"2013-01-15\"). Note that only date\npart will be considered, if the time is specified it will be truncated. This condition is\nsatisfied when the custom time on an object is before this date in UTC."}
-    :OffsetDateTime]
-   [:daysSinceCustomTime
-    {:optional true,
-     :getter-doc
-       "Returns the number of days elapsed since the user-specified timestamp set on an object.",
-     :setter-doc
-       "Sets the number of days elapsed since the user-specified timestamp set on an object. The\ncondition is satisfied if the days elapsed is at least this number. If no custom\ntimestamp is specified on an object, the condition does not apply."}
-    :i32]
-   [:daysSinceNoncurrentTime
-    {:optional true,
-     :getter-doc
-       "Returns the number of days elapsed since the noncurrent timestamp of an object.",
-     :setter-doc
-       "Sets the number of days elapsed since the noncurrent timestamp of an object. The\ncondition is satisfied if the days elapsed is at least this number. This condition is\nrelevant only for versioned objects. The value of the field must be a nonnegative\ninteger. If it's zero, the object version will become eligible for Lifecycle action as\nsoon as it becomes noncurrent."}
-    :i32]
-   [:live
-    {:optional true,
-     :setter-doc
-       "Sets an isLive Boolean condition. If the value is true, this lifecycle condition matches\nonly live Blobs; if the value is false, it matches only archived objects. For the\npurposes of this condition, Blobs in non-versioned buckets are considered live."}
-    :boolean]
-   [:matchesPrefix
-    {:optional true,
-     :setter-doc
-       "Sets the list of prefixes. If any prefix matches the beginning of the object’s name, this\nportion of the condition is satisfied for that object."}
-    [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
-   [:matchesStorageClass
-    {:optional true,
-     :setter-doc
-       "Sets a list of Storage Classes for a objects that satisfy the condition to execute the\nAction. *"}
-    [:sequential {:min 1, :gen/max 2}
-     [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE" "REGIONAL"
-      "MULTI_REGIONAL" "DURABLE_REDUCED_AVAILABILITY"]]]
-   [:matchesSuffix
-    {:optional true,
-     :setter-doc
-       "Sets the list of suffixes. If any suffix matches the end of the object’s name, this\nportion of the condition is satisfied for that object."}
-    [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
-   [:noncurrentTimeBefore
-    {:optional true,
-     :getter-doc
-       "Returns the date and offset from UTC for this condition. If a time other than 00:00:00.000\nis present in the value, GCS will truncate to 00:00:00.000.",
-     :setter-doc
-       "Sets the date with only the date part (for instance, \"2013-01-15\"). Note that only date\npart will be considered, if the time is specified it will be truncated. This condition is\nsatisfied when the noncurrent time on an object is before this date. This condition is\nrelevant only for versioned objects."}
-    :OffsetDateTime]
-   [:numberOfNewerVersions
-    {:optional true,
-     :setter-doc
-       "Sets the number of newer versions a Blob should have for an Action to be executed.\nRelevant only when versioning is enabled on a bucket. *"}
-    :i32]])
-
-(defn
-  ^BucketInfo$LifecycleRule$LifecycleAction LifecycleRule$LifecycleAction-from-edn
-  [arg]
-  (cond
-    (contains? arg :actionType) (new BucketInfo$LifecycleRule$LifecycleAction
-                                     (get arg :actionType))
-    :else
-      (throw
-        (ex-info
-          "No matching constructor found for com.google.cloud.storage.BucketInfo.LifecycleRule.LifecycleAction"
-          {:arg arg}))))
-
-(defn
-  LifecycleRule$LifecycleAction-to-edn
-  [^BucketInfo$LifecycleRule$LifecycleAction arg]
-  (when arg {:actionType (.getActionType arg)}))
-
-(def LifecycleRule$LifecycleAction-schema
-  [:map
-   {:closed true,
-    :doc
-      "Base class for the Action to take when a Lifecycle Condition is met. Supported Actions are\nexpressed as subclasses of this class, accessed by static factory methods.",
-    :gcp/category :nested/pojo,
-    :gcp/key :gcp.storage/BucketInfo.LifecycleRule.LifecycleAction}
-   [:actionType {} [:string {:min 1, :gen/max 1}]]])
-
-(defn
-  ^BucketInfo$LifecycleRule$DeleteLifecycleAction LifecycleRule$DeleteLifecycleAction-from-edn
-  [arg]
-  (throw
-    (Exception.
-      "Class com.google.cloud.storage.BucketInfo.LifecycleRule.DeleteLifecycleAction is read-only")))
-
-(defn
-  LifecycleRule$DeleteLifecycleAction-to-edn
-  [^BucketInfo$LifecycleRule$DeleteLifecycleAction arg]
-  (when arg {:type "TYPE"}))
-
-(def LifecycleRule$DeleteLifecycleAction-schema
-  [:map
-   {:closed true,
-    :doc nil,
-    :gcp/category :nested/variant-read-only,
-    :gcp/key :gcp.storage/BucketInfo.LifecycleRule.DeleteLifecycleAction}
-   [:type [:= "TYPE"]]])
-
-(defn
-  ^BucketInfo$LifecycleRule$SetStorageClassLifecycleAction LifecycleRule$SetStorageClassLifecycleAction-from-edn
-  [arg]
-  (throw
-    (Exception.
-      "Class com.google.cloud.storage.BucketInfo.LifecycleRule.SetStorageClassLifecycleAction is read-only")))
-
-(defn
-  LifecycleRule$SetStorageClassLifecycleAction-to-edn
-  [^BucketInfo$LifecycleRule$SetStorageClassLifecycleAction arg]
-  (when arg {:type "TYPE"}))
-
-(def LifecycleRule$SetStorageClassLifecycleAction-schema
-  [:map
-   {:closed true,
-    :doc nil,
-    :gcp/category :nested/variant-read-only,
-    :gcp/key
-      :gcp.storage/BucketInfo.LifecycleRule.SetStorageClassLifecycleAction}
-   [:type [:= "TYPE"]]])
-
-(defn
-  ^BucketInfo$LifecycleRule$AbortIncompleteMPUAction LifecycleRule$AbortIncompleteMPUAction-from-edn
-  [arg]
-  (throw
-    (Exception.
-      "Class com.google.cloud.storage.BucketInfo.LifecycleRule.AbortIncompleteMPUAction is read-only")))
-
-(defn
-  LifecycleRule$AbortIncompleteMPUAction-to-edn
-  [^BucketInfo$LifecycleRule$AbortIncompleteMPUAction arg]
-  (when arg {:type "TYPE"}))
-
-(def LifecycleRule$AbortIncompleteMPUAction-schema
-  [:map
-   {:closed true,
-    :doc nil,
-    :gcp/category :nested/variant-read-only,
-    :gcp/key :gcp.storage/BucketInfo.LifecycleRule.AbortIncompleteMPUAction}
-   [:type [:= "TYPE"]]])
-
 (defn ^BucketInfo$LifecycleRule LifecycleRule-from-edn
   [arg]
   (cond
@@ -871,73 +622,6 @@
     :doc nil,
     :gcp/category :nested/variant-read-only,
     :gcp/key :gcp.storage/BucketInfo.RawDeleteRule} [:type [:= "UNKNOWN"]]])
-
-(defn
-  ^BucketInfo$IpFilter$PublicNetworkSource IpFilter$PublicNetworkSource-from-edn
-  [arg]
-  (if (gcp.global/valid? [:sequential string?] arg)
-    (BucketInfo$IpFilter$PublicNetworkSource/of (seq arg))
-    (BucketInfo$IpFilter$PublicNetworkSource/of
-      (seq (get arg :allowedIpCidrRanges)))))
-
-(defn
-  IpFilter$PublicNetworkSource-to-edn
-  [^BucketInfo$IpFilter$PublicNetworkSource arg]
-  (when arg {:allowedIpCidrRanges (seq (.getAllowedIpCidrRanges arg))}))
-
-(def IpFilter$PublicNetworkSource-schema
-  [:or
-   {:closed true,
-    :doc
-      "The public network IP address ranges that can access the bucket and its data.\n\n@since 2.54.0",
-    :gcp/category :nested/static-factory,
-    :gcp/key :gcp.storage/BucketInfo.IpFilter.PublicNetworkSource}
-   [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]
-   [:map {:closed true}
-    [:allowedIpCidrRanges
-     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]]])
-
-(defn
-  ^BucketInfo$IpFilter$VpcNetworkSource IpFilter$VpcNetworkSource-from-edn
-  [arg]
-  (let [builder (BucketInfo$IpFilter$VpcNetworkSource/newBuilder)]
-    (when (seq (get arg :allowedIpCidrRanges))
-      (.setAllowedIpCidrRanges builder (seq (get arg :allowedIpCidrRanges))))
-    (when (some? (get arg :network)) (.setNetwork builder (get arg :network)))
-    (.build builder)))
-
-(defn
-  IpFilter$VpcNetworkSource-to-edn
-  [^BucketInfo$IpFilter$VpcNetworkSource arg]
-  (when arg
-    (cond-> {}
-      (seq (.getAllowedIpCidrRanges arg)) (assoc :allowedIpCidrRanges
-                                            (seq (.getAllowedIpCidrRanges arg)))
-      (some->> (.getNetwork arg)
-               (not= ""))
-        (assoc :network (.getNetwork arg)))))
-
-(def IpFilter$VpcNetworkSource-schema
-  [:map
-   {:closed true,
-    :doc
-      "The list of VPC networks that can access the bucket.\n\n@since 2.54.0",
-    :gcp/category :nested/accessor-with-builder,
-    :gcp/key :gcp.storage/BucketInfo.IpFilter.VpcNetworkSource}
-   [:allowedIpCidrRanges
-    {:optional true,
-     :getter-doc
-       "Optional. The list of public or private IPv4 and IPv6 CIDR ranges that can access the\nbucket. In the CIDR IP address block, the specified IP address must be properly truncated,\nmeaning all the host bits must be zero or else the input is considered malformed. For\nexample, `192.0.2.0/24` is accepted but `192.0.2.1/24` is not. Similarly, for IPv6,\n`2001:db8::/32` is accepted whereas `2001:db8::1/32` is not.\n\n@since 2.54.0\n@see Builder#setAllowedIpCidrRanges(List)",
-     :setter-doc
-       "Optional. The list of public or private IPv4 and IPv6 CIDR ranges that can access the\nbucket. In the CIDR IP address block, the specified IP address must be properly\ntruncated, meaning all the host bits must be zero or else the input is considered\nmalformed. For example, `192.0.2.0/24` is accepted but `192.0.2.1/24` is not. Similarly,\nfor IPv6, `2001:db8::/32` is accepted whereas `2001:db8::1/32` is not.\n\n@since 2.54.0\n@see VpcNetworkSource#getAllowedIpCidrRanges()"}
-    [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
-   [:network
-    {:optional true,
-     :getter-doc
-       "Name of the network.\n\n<p>Format: `projects/PROJECT_ID/global/networks/NETWORK_NAME`\n\n@since 2.54.0\n@see Builder#setNetwork(String)",
-     :setter-doc
-       "Name of the network.\n\n<p>Format: `projects/PROJECT_ID/global/networks/NETWORK_NAME`\n\n@since 2.54.0\n@see VpcNetworkSource#getNetwork()"}
-    [:string {:min 1, :gen/max 1}]]])
 
 (defn
   ^BucketInfo$IpFilter$PublicNetworkSource IpFilter$PublicNetworkSource-from-edn

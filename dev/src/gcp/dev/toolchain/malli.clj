@@ -87,7 +87,15 @@
                                                 (assert (= '? A))
                                                 (assert (= :extends B))
                                                 [:sequential {:min 1 :gen/max 2} [:ref (u/fqcn->gcp-key C)]])
-      [(:or :iterable :list :array) :nested]  [:sequential {:min 1 :gen/max 2} [:ref (u/fqcn->gcp-key (second t))]]
+      [(:or :iterable :list :array)
+       (:or :nested :sibling)] (let [elem-type (second t)]
+                                 ;; :nested/client-options classes represent option collections as a single EDN map
+                                 ;; (converted via *-Array-from-edn), matching how :opts works elsewhere.
+                                 (if (contains? (:client-option-types deps) elem-type)
+                                   [:ref (u/fqcn->gcp-key elem-type)]
+                                   (if (= :nested (second type-category))
+                                     [:sequential {:min 1 :gen/max 2} [:ref (u/fqcn->gcp-key elem-type)]]
+                                     [:sequential {:min 1 :gen/max 2} (u/fqcn->gcp-key elem-type)])))
       #!>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
       #! Foreign
       :foreign (u/fqcn->gcp-key t)
@@ -111,7 +119,11 @@
       [:map :scalar :self] (let [[_ K V] t] [:map-of (map-key-schema K) [:ref (u/fqcn->gcp-key (:self deps))]])
       [:array :self] (list 'gcp.global/instance-schema (symbol (str (name (second t)) "/1")))
       #!>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-      :native (list 'gcp.global/instance-schema (symbol (name t)))
+      :native (case t
+                java.util.OptionalLong   :i64
+                java.util.OptionalInt    :i32
+                java.util.OptionalDouble :f64
+                (list 'gcp.global/instance-schema (symbol (name t))))
       [(:or :iterable :list :array) :native] (list 'gcp.global/instance-schema (symbol (str (name (second t)) "/1")))
       [:array :native] (list 'gcp.global/instance-schema (symbol (str (name (second t)) "/1")))
       #!>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -173,6 +185,44 @@
     [:re (re-pattern (sanitize-regex-for-generator re))]
     schema))
 
+(defn- adder-field-schema
+  "Builds the Malli schema for a builder property backed by add*(...) methods
+   when no newBuilder param or 1-arg set*(...) exists."
+  [deps {:keys [iterable-adder multi-arg-adder]}]
+  (let [iterable-elem-type (when iterable-adder
+                             (get-in iterable-adder [:parameters 0 :type 1]))
+        iterable-elem-schema (when iterable-elem-type
+                               (type-schema deps iterable-elem-type))
+        multi-elem-schema (when-let [{:keys [parameters param-keys]} multi-arg-adder]
+                            (into [:map {:closed true}]
+                                  (map-indexed (fn [i p]
+                                                 (let [k (nth param-keys i)
+                                                       s (apply-parameter-constraints (type-schema deps (:type p)) p)]
+                                                   ;; When iterable-adder is also available (e.g. addSource(Iterable<String>)
+                                                   ;; alongside addSource(String, long)), only the first key is required.
+                                                   (if (and (pos? i) iterable-adder)
+                                                     [k {:optional true} s]
+                                                     [k s]))))
+                                  parameters))]
+    (cond
+      (and iterable-elem-schema multi-elem-schema)
+      [:sequential {:min 1 :gen/max 2} [:or iterable-elem-schema multi-elem-schema]]
+
+      iterable-elem-schema
+      [:sequential {:min 1 :gen/max 2} iterable-elem-schema]
+
+      :else
+      [:sequential {:min 1 :gen/max 2} multi-elem-schema])))
+
+(defn- paired-setter-field-schema
+  "Builds the Malli schema for a property with multiple primary overloads
+   in :paired-option-setters-by-key (e.g. BlobInfo or BlobId for CopyRequest.target)."
+  [deps {:keys [primary-types]}]
+  (let [schemas (distinct (mapv #(type-schema deps %) primary-types))]
+    (if (= 1 (count schemas))
+      (first schemas)
+      (into [:or] schemas))))
+
 (defn- accessor-with-builder-schema
   [{:keys [deps parent-category fqcn] :as node}]
   (let [opts             (common-opts node)
@@ -180,32 +230,52 @@
                            (fn [acc k]
                              (let [{:keys [doc returnType] :as getter} (get-in node [:getters-by-key k])
                                    {:as setter} (get-in node [:builder-setters-by-key k])
+                                   {:as adder} (get-in node [:builder-adders-by-key k])
+                                   paired-setter (get-in node [:paired-option-setters-by-key k])
                                    _ (assert (some? getter) (str "missing required :getters-by-key " k))
-                                   _ (when setter (assert-getter-setter-agree! deps getter setter parent-category fqcn))
+                                   _ (when (and setter (nil? paired-setter))
+                                       (assert-getter-setter-agree! deps getter setter parent-category fqcn))
                                    schema-type (if (and (= :client parent-category) setter)
                                                  (get-in setter [:parameters 0 :type])
                                                  returnType)
                                    param (or (get-in node [:required-newBuilder-params-by-key k])
                                              (get-in setter [:parameters 0]))
                                    opts (cond-> {:getter-doc doc}
-                                          (some? setter) (assoc :setter-doc (:doc setter)))]
-                               (assoc acc k {:opts opts :schema (apply-parameter-constraints (type-schema deps schema-type) param)})))
+                                          (some? setter) (assoc :setter-doc (:doc setter))
+                                          (and (nil? setter) (:doc paired-setter)) (assoc :setter-doc (:doc paired-setter))
+                                          (and (nil? setter) (:doc adder)) (assoc :setter-doc (:doc adder)))
+                                   field-schema (cond
+                                                  paired-setter (paired-setter-field-schema deps paired-setter)
+                                                  (and (nil? setter) (some? adder)) (adder-field-schema deps adder)
+                                                  :else (apply-parameter-constraints (type-schema deps schema-type) param))]
+                               (assoc acc k {:opts opts :schema field-schema})))
                            (sorted-map)
                            (:keys/required node))
         optional-fields  (reduce
                            (fn [acc k]
                              (let [{:keys [doc returnType] :as getter} (get-in node [:getters-by-key k])
                                    {:as setter} (get-in node [:builder-setters-by-key k])
+                                   {:as adder} (get-in node [:builder-adders-by-key k])
+                                   paired-setter (get-in node [:paired-option-setters-by-key k])
+                                   paired-opt (get-in node [:paired-option-keys k])
                                    _ (assert (some? getter) (str "missing optional :getters-by-key " k))
-                                   _ (when setter (assert-getter-setter-agree! deps getter setter parent-category fqcn))
+                                   _ (when (and setter (nil? paired-setter))
+                                       (assert-getter-setter-agree! deps getter setter parent-category fqcn))
                                    schema-type (if (and (= :client parent-category) setter)
                                                  (get-in setter [:parameters 0 :type])
                                                  returnType)
                                    param (get-in setter [:parameters 0])
                                    opts (cond-> {:optional true}
                                           doc (assoc :getter-doc doc)
-                                          (some? setter) (assoc :setter-doc (:doc setter)))]
-                               (assoc acc k {:opts opts :schema (apply-parameter-constraints (type-schema deps schema-type) param)})))
+                                          (some? setter) (assoc :setter-doc (:doc setter))
+                                          (and (nil? setter) (:doc paired-setter)) (assoc :setter-doc (:doc paired-setter))
+                                          (and (nil? setter) (:doc paired-opt)) (assoc :setter-doc (:doc paired-opt))
+                                          (and (nil? setter) (:doc adder)) (assoc :setter-doc (:doc adder)))
+                                   field-schema (cond
+                                                  paired-setter (paired-setter-field-schema deps paired-setter)
+                                                  (and (nil? setter) (some? adder)) (adder-field-schema deps adder)
+                                                  :else (apply-parameter-constraints (type-schema deps schema-type) param))]
+                               (assoc acc k {:opts opts :schema field-schema})))
                            (sorted-map)
                            (:keys/optional node))
         read-only-fields (reduce
@@ -309,9 +379,58 @@
             [k (type-schema deps returnType)]))
         getters-by-key))
 
+(defn static-factory-fluent-withers-schema
+  "Builds a closed Malli map schema for immutable fluent static-factory value types
+   (e.g. BlobAppendableUploadConfig.of().withFlushPolicy(...).withCloseAction(...))."
+  [{:keys [deps getters-by-key withers-by-key] :as node}]
+  (let [opts (common-opts node)]
+    (into [:map opts]
+          (map (fn [[k getter]]
+                 (let [wither      (get withers-by-key k)
+                       schema-type (if wither
+                                     (get-in wither [:parameters 0 :type])
+                                     (:returnType getter))
+                       field-opts  (cond-> {:optional true}
+                                     (:doc getter) (assoc :getter-doc (:doc getter))
+                                     (:doc wither) (assoc :setter-doc (:doc wither))
+                                     (nil? wither) (assoc :read-only? true))]
+                   [k field-opts (type-schema deps schema-type)])))
+          getters-by-key)))
+
+(defn static-factory-subclass-withers-schema
+  "Builds an inline [:or ...] Malli schema over closed maps for each nested subclass
+   variant returned by static factories (e.g. FlushPolicy MaxFlushSize/MinFlushSize).
+   Maps are emitted inline rather than via :ref so fuzz certification generates all variants
+   instead of pruning :nested/read-only refs."
+  [{:keys [deps subclass-variants] :as node}]
+  (let [opts (common-opts node)
+        variant-schemas
+        (map (fn [{:keys [sub-node factory-keys getters-by-key withers-by-key]}]
+               (let [req-set    (set factory-keys)
+                     variant-op (cond-> {:closed true}
+                                  (:doc sub-node) (assoc :doc (:doc sub-node)))]
+                 (into [:map variant-op]
+                       (keep (fn [[k getter]]
+                               (let [wither   (get withers-by-key k)
+                                     req?     (contains? req-set k)]
+                                 (when (or req? wither)
+                                   (let [schema-type (if wither
+                                                       (get-in wither [:parameters 0 :type])
+                                                       (:returnType getter))
+                                         field-opts  (cond-> {}
+                                                       (not req?) (assoc :optional true)
+                                                       (:doc getter) (assoc :getter-doc (:doc getter))
+                                                       (:doc wither) (assoc :setter-doc (:doc wither)))]
+                                     [k field-opts (type-schema deps schema-type)])))))
+                       getters-by-key)))
+             subclass-variants)]
+    (into [:or opts] variant-schemas)))
+
 (defn static-factory-schema
   [{:keys [strategy] :as node}]
   (case strategy
+    :fluent-withers             (static-factory-fluent-withers-schema node)
+    :subclass-withers           (static-factory-subclass-withers-schema node)
     :single-method-no-param     (static-factory-single-method-no-param-schema node)
     :single-method-single-param (static-factory-single-method-single-param node)
     :map-keys                   (static-factory-map-schema node)
@@ -639,6 +758,36 @@
 
 #!----------------------------------------------------------------------------------------------------------------------
 
+(defn- fluent-config-factory-schema
+  [{:keys [factory-methods fluent-withers-by-return deps] :as node}]
+  (let [opts (common-opts node)
+        methods (map
+                  (fn [{:keys [name parameters returnType doc]}]
+                    (let [m-opts (cond-> {:closed true} doc (assoc :doc doc))
+                          k (keyword name)
+                          withers (get fluent-withers-by-return (str returnType))]
+                      (if (empty? parameters)
+                        (if (seq withers)
+                          (let [wither-entries (mapv (fn [[wk wm]]
+                                                       (let [p-type (:type (first (:parameters wm)))
+                                                             p-schema (type-schema deps p-type)]
+                                                         [wk {:optional true} p-schema]))
+                                                     withers)]
+                            [:map m-opts [k [:maybe (into [:map {:closed true}] wither-entries)]]])
+                          [:map m-opts [k :nil]])
+                        (let [p-schemas (mapv (fn [p] (type-schema deps (:type p))) parameters)
+                              schema (if (= 1 (count p-schemas))
+                                       (first p-schemas)
+                                       (into [:vector] p-schemas))]
+                          [:map m-opts [k schema]]))))
+                  factory-methods)]
+    (if (= 1 (count methods))
+      (let [[_ m-props & m-body] (first methods)]
+        (into [:map (merge opts m-props)] m-body))
+      (into [:or opts] methods))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+
 (defn ->schema
   [{:keys [category] :as node}]
   {:pre   [(contains? shared/categories category)]
@@ -678,4 +827,5 @@
     (:collection-wrapper
       :nested/collection-wrapper) (collection-wrapper-schema node)
     (:factory :nested/factory) (factory-schema node)
+    :fluent-config-factory (fluent-config-factory-schema node)
     (throw (Exception. (str "->schema unimplemented for category " category)))))

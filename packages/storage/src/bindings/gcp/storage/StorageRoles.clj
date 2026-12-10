@@ -8,10 +8,10 @@
      {:base-seed 0
       :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
       :reason :write-only
       :skipped true
-      :timestamp "2026-12-09T00:34:18.867849566Z"}}
+      :timestamp "2026-12-10T15:57:21.686208745Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage StorageRoles]))
 

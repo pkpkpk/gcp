@@ -8,10 +8,10 @@
      {:base-seed 0
       :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
       :reason :client
       :skipped true
-      :timestamp "2026-12-09T00:34:15.850477460Z"}}
+      :timestamp "2026-12-10T15:57:17.662537552Z"}}
   (:require [gcp.foreign.com.google.auth :as auth]
             [gcp.global :as global]
             [gcp.storage.BlobId :as BlobId]
@@ -1603,14 +1603,6 @@
     :gcp/key :gcp.storage/Storage.PostPolicyV4Option.Option} "PATH_STYLE"
    "VIRTUAL_HOSTED_STYLE" "BUCKET_BOUND_HOST_NAME" "SERVICE_ACCOUNT_CRED"])
 
-(def PostPolicyV4Option$Option-schema
-  [:enum
-   {:closed true,
-    :doc nil,
-    :gcp/category :nested/enum,
-    :gcp/key :gcp.storage/Storage.PostPolicyV4Option.Option} "PATH_STYLE"
-   "VIRTUAL_HOSTED_STYLE" "BUCKET_BOUND_HOST_NAME" "SERVICE_ACCOUNT_CRED"])
-
 (do
   (defn ^Storage$PostPolicyV4Option/1 PostPolicyV4Option-Array-from-edn
     [arg]
@@ -1686,23 +1678,6 @@
       :doc
         "Use a bucket-bound hostname, which replaces the storage.googleapis.com host with the name of\na CNAME bucket, e.g. a bucket named 'gcs-subdomain.my.domain.tld', or a Google Cloud Load\nBalancer which routes to a bucket you own, e.g. 'my-load-balancer-domain.tld'. Note that this\ncannot be used alongside {@code withVirtualHostedStyle()} or {@code withPathStyle()}. This\nmethod signature uses HTTP for the URI scheme, and is equivalent to calling {@code\nwithBucketBoundHostname(\"...\", UriScheme.HTTP).}\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints#cname\">CNAME\n    Redirects</a>\n@see <a\n    href=\"https://cloud.google.com/load-balancing/docs/https/adding-backend-buckets-to-load-balancers\">\n    GCLB Redirects</a>"}
      [:string {:min 1, :gen/max 1}]]]])
-
-(def SignUrlOption$Option-schema
-  [:enum
-   {:closed true,
-    :doc nil,
-    :gcp/category :nested/enum,
-    :gcp/key :gcp.storage/Storage.SignUrlOption.Option} "HTTP_METHOD"
-   "CONTENT_TYPE" "MD5" "EXT_HEADERS" "SERVICE_ACCOUNT_CRED" "SIGNATURE_VERSION"
-   "HOST_NAME" "PATH_STYLE" "VIRTUAL_HOSTED_STYLE" "BUCKET_BOUND_HOST_NAME"
-   "QUERY_PARAMS"])
-
-(def SignUrlOption$SignatureVersion-schema
-  [:enum
-   {:closed true,
-    :doc nil,
-    :gcp/category :nested/enum,
-    :gcp/key :gcp.storage/Storage.SignUrlOption.SignatureVersion} "V2" "V4"])
 
 (def SignUrlOption$Option-schema
   [:enum
@@ -1893,32 +1868,26 @@
    [:generation {:read-only? true, :optional true} :i64]
    [:name {:read-only? true, :optional true} [:string {:min 1, :gen/max 1}]]])
 
-(defn ^Storage$ComposeRequest$SourceBlob ComposeRequest$SourceBlob-from-edn
-  [arg]
-  (throw
-    (Exception.
-      "Class com.google.cloud.storage.Storage.ComposeRequest.SourceBlob is read-only")))
-
-(def ComposeRequest$SourceBlob-schema
-  [:map
-   {:closed true,
-    :doc "Class for Compose source blobs.",
-    :gcp/category :nested/read-only,
-    :gcp/key :gcp.storage/Storage.ComposeRequest.SourceBlob}
-   [:generation {:read-only? true, :optional true} :i64]
-   [:name {:read-only? true, :optional true} [:string {:min 1, :gen/max 1}]]])
-
 (defn ^Storage$ComposeRequest ComposeRequest-from-edn
   [arg]
   (let [builder (Storage$ComposeRequest/newBuilder)]
     (when (some? (get arg :deleteSourceObjects))
       (.setDeleteSourceObjects builder (get arg :deleteSourceObjects)))
+    (when (seq (get arg :sourceBlobs))
+      (doseq [item (get arg :sourceBlobs)]
+        (if (string? item)
+          (.addSource builder (java.util.Collections/singletonList item))
+          (if (some? (get item :generation))
+            (.addSource builder (get item :name) (long (get item :generation)))
+            (.addSource builder
+                        (java.util.Collections/singletonList (get item
+                                                                  :name)))))))
     (when (some? (get arg :target))
       (.setTarget builder (BlobInfo/from-edn (get arg :target))))
     (when (seq (get arg :targetOptions))
       (.setTargetOptions builder
-                         (mapv BlobTargetOption-from-edn
-                           (get arg :targetOptions))))
+                         (vec (BlobTargetOption-Array-from-edn
+                                (get arg :targetOptions)))))
     (.build builder)))
 
 (def ComposeRequest-schema
@@ -1936,21 +1905,20 @@
        "Sets whether to delete source blobs after compose operation.\n\n@since 2.67.0"}
     :boolean]
    [:sourceBlobs
-    {:optional true,
-     :read-only? true,
-     :getter-doc "Returns compose operation's source blobs."}
+    {:getter-doc "Returns compose operation's source blobs.",
+     :setter-doc "Add source blobs for compose operation."}
     [:sequential {:min 1, :gen/max 2}
-     [:ref :gcp.storage/Storage.ComposeRequest.SourceBlob]]]
+     [:or [:string {:min 1, :gen/max 1}]
+      [:map {:closed true} [:name [:string {:min 1, :gen/max 1}]]
+       [:generation {:optional true} :i64]]]]]
    [:target
-    {:optional true,
-     :getter-doc "Returns compose operation's target blob.",
+    {:getter-doc "Returns compose operation's target blob.",
      :setter-doc "Sets compose operation's target blob."} :gcp.storage/BlobInfo]
    [:targetOptions
     {:optional true,
      :getter-doc "Returns compose operation's target blob's options.",
      :setter-doc "Sets compose operation's target blob options."}
-    [:sequential {:min 1, :gen/max 2}
-     [:ref :gcp.storage/Storage.BlobTargetOption]]]])
+    [:ref :gcp.storage/Storage.BlobTargetOption]]])
 
 (defn ^Storage$CopyRequest CopyRequest-from-edn
   [arg]
@@ -1962,10 +1930,18 @@
       (.setSource builder (BlobId/from-edn (get arg :source))))
     (when (seq (get arg :sourceOptions))
       (.setSourceOptions builder
-                         (mapv BlobSourceOption-from-edn
-                           (get arg :sourceOptions))))
+                         (vec (BlobSourceOption-Array-from-edn
+                                (get arg :sourceOptions)))))
     (when (some? (get arg :target))
-      (.setTarget builder (BlobId/from-edn (get arg :target))))
+      (let [target-val (get arg :target)
+            target-opts (if (seq (get arg :targetOptions))
+                          (vec (BlobTargetOption-Array-from-edn
+                                 (get arg :targetOptions)))
+                          [])]
+        (cond (global/valid? :gcp.storage/BlobInfo target-val)
+                (.setTarget builder (BlobInfo/from-edn target-val) target-opts)
+              :else
+                (.setTarget builder (BlobId/from-edn target-val) target-opts))))
     (.build builder)))
 
 (def CopyRequest-schema
@@ -1997,19 +1973,18 @@
     {:optional true,
      :getter-doc "Returns blob's source options.",
      :setter-doc "Sets blob's source options.\n\n@return the builder"}
-    [:sequential {:min 1, :gen/max 2}
-     [:ref :gcp.storage/Storage.BlobSourceOption]]]
+    [:ref :gcp.storage/Storage.BlobSourceOption]]
    [:target
     {:getter-doc "Returns the {@link BlobInfo} for the target blob.",
      :setter-doc
-       "Sets the copy target. Target blob information is copied from source.\n\n@return the builder"}
-    :gcp.storage/BlobId]
+       "Sets the copy target and target options. {@code target} parameter is used to override\nsource blob information (e.g. {@code contentType}, {@code contentLanguage}). Target blob\ninformation is set exactly to {@code target}, no information is inherited from the source\nblob.\n\n@return the builder"}
+    [:or :gcp.storage/BlobInfo :gcp.storage/BlobId]]
    [:targetOptions
     {:optional true,
-     :read-only? true,
-     :getter-doc "Returns blob's target options."}
-    [:sequential {:min 1, :gen/max 2}
-     [:ref :gcp.storage/Storage.BlobTargetOption]]]])
+     :getter-doc "Returns blob's target options.",
+     :setter-doc
+       "Sets the copy target and target options. {@code target} parameter is used to override\nsource blob information (e.g. {@code contentType}, {@code contentLanguage}). Target blob\ninformation is set exactly to {@code target}, no information is inherited from the source\nblob.\n\n@return the builder"}
+    [:ref :gcp.storage/Storage.BlobTargetOption]]])
 
 (defn ^Storage$MoveBlobRequest MoveBlobRequest-from-edn
   [arg]
@@ -2018,14 +1993,14 @@
       (.setSource builder (BlobId/from-edn (get arg :source))))
     (when (seq (get arg :sourceOptions))
       (.setSourceOptions builder
-                         (mapv BlobSourceOption-from-edn
-                           (get arg :sourceOptions))))
+                         (vec (BlobSourceOption-Array-from-edn
+                                (get arg :sourceOptions)))))
     (when (some? (get arg :target))
       (.setTarget builder (BlobId/from-edn (get arg :target))))
     (when (seq (get arg :targetOptions))
       (.setTargetOptions builder
-                         (mapv BlobTargetOption-from-edn
-                           (get arg :targetOptions))))
+                         (vec (BlobTargetOption-Array-from-edn
+                                (get arg :targetOptions)))))
     (.build builder)))
 
 (def MoveBlobRequest-schema
@@ -2037,12 +2012,10 @@
     :gcp/key :gcp.storage/Storage.MoveBlobRequest}
    [:source {:optional true, :setter-doc nil} :gcp.storage/BlobId]
    [:sourceOptions {:optional true, :setter-doc nil}
-    [:sequential {:min 1, :gen/max 2}
-     [:ref :gcp.storage/Storage.BlobSourceOption]]]
+    [:ref :gcp.storage/Storage.BlobSourceOption]]
    [:target {:optional true, :setter-doc nil} :gcp.storage/BlobId]
    [:targetOptions {:optional true, :setter-doc nil}
-    [:sequential {:min 1, :gen/max 2}
-     [:ref :gcp.storage/Storage.BlobTargetOption]]]])
+    [:ref :gcp.storage/Storage.BlobTargetOption]]])
 
 (global/include-registry!
   "gcp.storage.Storage"

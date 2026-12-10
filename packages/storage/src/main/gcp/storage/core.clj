@@ -4,6 +4,7 @@
    [gcp.foreign.com.google.cloud :as cloud]
    [gcp.global :as g]
    [gcp.storage.Acl :as Acl]
+   [gcp.storage.BlobAppendableUploadConfig :as BAUC]
    [gcp.storage.BlobId :as BlobId]
    [gcp.storage.BlobInfo :as BlobInfo]
    [gcp.storage.BucketInfo :as BucketInfo]
@@ -11,9 +12,12 @@
    [gcp.storage.NotificationInfo :as NotificationInfo]
    [gcp.storage.ServiceAccount :as ServiceAccount]
    [gcp.storage.Storage :as S]
+   [gcp.storage.custom.PostPolicyV4 :as PostPolicyV4]
    [gcp.storage.custom.StorageOptions :as SO])
   (:import
-   (com.google.cloud.storage Storage)))
+   (com.google.cloud.storage BlobAppendableUploadConfig Storage Storage$ComposeRequest Storage$CopyRequest StorageBatchResult)
+   (java.net URI URL)
+   (java.util.concurrent TimeUnit)))
 
 (defonce ^:dynamic *client* nil)
 
@@ -71,6 +75,67 @@
     {:doc "Download destination as a java.nio.file.Path or java.io.OutputStream."}
     (g/instance-schema java.nio.file.Path)
     (g/instance-schema java.io.OutputStream)]
+
+   :gcp.storage/compose-source
+   [:or
+    {:doc "Compose source blob as a blob name string or map with :name and optional :generation."}
+    :non-empty-string
+    [:map {:closed true}
+     [:name :non-empty-string]
+     [:generation {:optional true} :i64]]]
+
+   :gcp.storage/compose-request
+   [:or
+    {:doc "A Storage$ComposeRequest instance or :gcp.storage/Storage.ComposeRequest map."}
+    (g/instance-schema com.google.cloud.storage.Storage$ComposeRequest)
+    :gcp.storage/Storage.ComposeRequest]
+
+   :gcp.storage/signed-url
+   [:or
+    {:doc "Signed URL as a java.net.URL or http(s) URL string."
+     :error/message "a java.net.URL or http(s) URL string"}
+    (g/instance-schema java.net.URL)
+    [:re #"^https?://.+"]]
+
+   :gcp.storage/time-unit
+   (g/instance-schema java.util.concurrent.TimeUnit)
+
+   :gcp.storage/appendable-upload-config
+   [:or
+    {:doc "A BlobAppendableUploadConfig instance or :gcp.storage/BlobAppendableUploadConfig map."}
+    (g/instance-schema com.google.cloud.storage.BlobAppendableUploadConfig)
+    :gcp.storage/BlobAppendableUploadConfig]
+
+   :gcp.storage/copy-target
+   [:or
+    {:doc "Copy target as a BlobInfo map (overrides metadata) or BlobId (inherits metadata)."}
+    :gcp.storage/BlobInfo
+    :gcp.storage/BlobId]
+
+   :gcp.storage/copy-request
+   [:or
+    {:doc "A Storage$CopyRequest instance or :gcp.storage/Storage.CopyRequest map."}
+    (g/instance-schema com.google.cloud.storage.Storage$CopyRequest)
+    :gcp.storage/Storage.CopyRequest]
+
+   :gcp.storage/batch-op
+   [:or
+    {:doc "A single Storage batch operation map (:get, :update, or :delete)."}
+    [:map {:closed true}
+     [:op [:enum :get :gcp.storage/BlobGet]]
+     [:blobId :gcp.storage/BlobId]
+     [:opts {:optional true} :gcp.storage/Storage.BlobGetOption]]
+    [:map {:closed true}
+     [:op [:enum :update :gcp.storage/BlobUpdate]]
+     [:blobInfo :gcp.storage/BlobInfo]
+     [:opts {:optional true} :gcp.storage/Storage.BlobTargetOption]]
+    [:map {:closed true}
+     [:op [:enum :delete :gcp.storage/BlobDelete]]
+     [:blobId :gcp.storage/BlobId]
+     [:opts {:optional true} :gcp.storage/Storage.BlobSourceOption]]]
+
+   :gcp.storage/batch-ops
+   [:sequential {:min 1} [:ref :gcp.storage/batch-op]]
 
    :gcp.storage/BucketList
    [:map {:closed true :doc "cmd definition for storage.list()"}
@@ -399,7 +464,76 @@
     [:storage {:optional true} [:ref :gcp.storage/client]]
     [:bucket :gcp.storage/bucket-name]
     [:permissions [:sequential :string]]
-    [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]})
+    [:opts {:optional true} :gcp.storage/Storage.BucketSourceOption]]
+
+   :gcp.storage/ServiceAccountGet
+   [:map {:closed true :doc "cmd definition for storage.getServiceAccount(projectId)"}
+    [:op {:optional true} [:= :gcp.storage/ServiceAccountGet]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:projectId :non-empty-string]]
+
+   :gcp.storage/BlobCompose
+   [:map {:closed true :doc "cmd definition for storage.compose(composeRequest)"}
+    [:op {:optional true} [:= :gcp.storage/BlobCompose]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:request [:ref :gcp.storage/compose-request]]]
+
+   :gcp.storage/BlobReader
+   [:map {:closed true :doc "cmd definition for storage.reader(blobId, options)"}
+    [:op {:optional true} [:= :gcp.storage/BlobReader]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:blobId :gcp.storage/BlobId]
+    [:opts {:optional true} :gcp.storage/Storage.BlobSourceOption]]
+
+   :gcp.storage/BlobWriter
+   [:or {:doc "cmd definition for storage.writer(blobInfo, options) or storage.writer(signedURL)"}
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/BlobWriter]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:blobInfo :gcp.storage/BlobInfo]
+     [:opts {:optional true} :gcp.storage/Storage.BlobWriteOption]]
+    [:map {:closed true}
+     [:op {:optional true} [:= :gcp.storage/BlobWriter]]
+     [:storage {:optional true} [:ref :gcp.storage/client]]
+     [:signedURL [:ref :gcp.storage/signed-url]]]]
+
+   :gcp.storage/BlobCopy
+   [:map {:closed true :doc "cmd definition for storage.copy(copyRequest)"}
+    [:op {:optional true} [:= :gcp.storage/BlobCopy]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:request [:ref :gcp.storage/copy-request]]]
+
+   :gcp.storage/Batch
+   [:map {:closed true :doc "cmd definition for storage.batch()"}
+    [:op {:optional true} [:= :gcp.storage/Batch]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:ops {:optional true} [:ref :gcp.storage/batch-ops]]]
+
+   :gcp.storage/BlobReadSession
+   [:map {:closed true :doc "cmd definition for storage.blobReadSession(blobId, opts...) -> ApiFuture<BlobReadSession>"}
+    [:op {:optional true} [:= :gcp.storage/BlobReadSession]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:blobId :gcp.storage/BlobId]
+    [:opts {:optional true} :gcp.storage/Storage.BlobSourceOption]]
+
+   :gcp.storage/BlobSignPostPolicyV4
+   [:map {:closed true :doc "cmd definition for storage.generateSignedPostPolicyV4(blobInfo, duration, unit, ...)"}
+    [:op {:optional true} [:= :gcp.storage/BlobSignPostPolicyV4]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:duration :int]
+    [:unit [:ref :gcp.storage/time-unit]]
+    [:fields {:optional true} :gcp.storage/PostPolicyV4.PostFieldsV4]
+    [:conditions {:optional true} :gcp.storage/PostPolicyV4.PostConditionsV4]
+    [:opts {:optional true} :gcp.storage/Storage.PostPolicyV4Option]]
+
+   :gcp.storage/BlobAppendableUpload
+   [:map {:closed true :doc "cmd definition for storage.blobAppendableUpload(blobInfo, uploadConfig, opts...)"}
+    [:op {:optional true} [:= :gcp.storage/BlobAppendableUpload]]
+    [:storage {:optional true} [:ref :gcp.storage/client]]
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:uploadConfig {:optional true} [:ref :gcp.storage/appendable-upload-config]]
+    [:opts {:optional true} :gcp.storage/Storage.BlobWriteOption]]})
 
 (g/include-registry! "gcp.storage.core" registry)
 
@@ -1791,6 +1925,490 @@
         permissions (vec permissions)
         opts (S/BucketSourceOption-Array-from-edn opts)]
     (into [] (.testIamPermissions client bucket permissions opts))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! ServiceAccountGet
+
+(def ^:private ServiceAccountGet-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/ServiceAccountGet]]]
+      [:project [:catn [:projectId :non-empty-string]]]]
+   2 [:catn
+      [:client :gcp.storage/client]
+      [:projectId :non-empty-string]]})
+
+(dwim/defdwim ->ServiceAccountGet
+              {:facade    gcp.storage/get-service-account
+               :cmd       :gcp.storage/ServiceAccountGet
+               :arities   ServiceAccountGet-arities
+               :normalize (fn [{:keys [cmd client projectId]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/ServiceAccountGet))
+                                (cond-> {:op        :gcp.storage/ServiceAccountGet
+                                         :projectId projectId}
+                                  (some? client) (assoc :storage client))))})
+
+(defmethod execute! :gcp.storage/ServiceAccountGet [{:keys [storage projectId]}]
+  (let [client (client storage)]
+    (ServiceAccount/to-edn (.getServiceAccount client projectId))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! BlobCompose
+
+(def ^:private BlobCompose-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobCompose]]]
+      [:request [:catn [:request :gcp.storage/compose-request]]]]
+   2 [:altn
+      [:client-request [:catn [:client :gcp.storage/client] [:request :gcp.storage/compose-request]]]
+      [:sources-target [:catn [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]] [:target :gcp.storage/BlobInfo]]]]
+   3 [:altn
+      [:client-sources-target [:catn [:client :gcp.storage/client] [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]] [:target :gcp.storage/BlobInfo]]]
+      [:sources-target-opts [:catn [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]] [:target :gcp.storage/BlobInfo] [:targetOptions :gcp.storage/Storage.BlobTargetOption]]]
+      [:bucket-sources-target [:catn [:bucket :gcp.storage/bucket-name] [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]] [:targetName :non-empty-string]]]]
+   4 [:altn
+      [:client-sources-target-opts [:catn [:client :gcp.storage/client] [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]] [:target :gcp.storage/BlobInfo] [:targetOptions :gcp.storage/Storage.BlobTargetOption]]]
+      [:client-bucket-sources-target [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]] [:targetName :non-empty-string]]]
+      [:bucket-sources-target-opts [:catn [:bucket :gcp.storage/bucket-name] [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]] [:targetName :non-empty-string] [:targetOptions :gcp.storage/Storage.BlobTargetOption]]]]
+   5 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]]
+      [:targetName :non-empty-string]
+      [:targetOptions :gcp.storage/Storage.BlobTargetOption]]})
+
+(dwim/defdwim ->BlobCompose
+              {:facade    gcp.storage/compose-blobs
+               :cmd       :gcp.storage/BlobCompose
+               :arities   BlobCompose-arities
+               :normalize (fn [{:keys [cmd client request bucket sourceBlobs target targetName targetOptions]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobCompose))
+                                (let [resolved-target (or target {:blobId {:bucket bucket :name targetName}})
+                                      resolved-req    (or request
+                                                          (cond-> {:sourceBlobs sourceBlobs
+                                                                   :target      resolved-target}
+                                                            (some? targetOptions) (assoc :targetOptions targetOptions)))]
+                                  (cond-> {:op      :gcp.storage/BlobCompose
+                                           :request resolved-req}
+                                    (some? client) (assoc :storage client)))))})
+
+(defmethod execute! :gcp.storage/BlobCompose [{:keys [storage request]}]
+  (let [client (client storage)
+        req (if (instance? Storage$ComposeRequest request)
+              request
+              (S/ComposeRequest-from-edn request))]
+    (BlobInfo/to-edn (.compose client req))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! BlobReader
+
+(def ^:private BlobReader-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobReader]]]
+      [:blobId [:catn [:blobId :gcp.storage/BlobId]]]]
+   2 [:altn
+      [:bucket-name [:catn [:bucket :gcp.storage/bucket-name] [:name :non-empty-string]]]
+      [:id-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]
+      [:client-id [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]]
+   3 [:altn
+      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:name :non-empty-string]]]
+      [:bucket-name-opts [:catn [:bucket :gcp.storage/bucket-name] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobSourceOption]]]
+      [:client-id-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]})
+
+(dwim/defdwim ->BlobReader
+              {:facade    gcp.storage/reader
+               :cmd       :gcp.storage/BlobReader
+               :arities   BlobReader-arities
+               :normalize (fn [{:keys [cmd client bucket name blobId opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobReader))
+                                (let [resolved-id (or blobId {:bucket bucket :name name})]
+                                  (cond-> {:op     :gcp.storage/BlobReader
+                                           :blobId resolved-id}
+                                    (some? client) (assoc :storage client)
+                                    (some? opts)   (assoc :opts opts)))))})
+
+(defmethod execute! :gcp.storage/BlobReader [{:keys [storage blobId opts]}]
+  (let [client (client storage)
+        id (BlobId/from-edn blobId)
+        opts (S/BlobSourceOption-Array-from-edn opts)]
+    (.reader client id opts)))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! BlobWriter
+
+(def ^:private BlobWriter-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobWriter]]]
+      [:blobInfo [:catn [:blobInfo :gcp.storage/BlobInfo]]]
+      [:signedURL [:catn [:signedURL :gcp.storage/signed-url]]]]
+   2 [:altn
+      [:info-opts [:catn [:blobInfo :gcp.storage/BlobInfo] [:opts :gcp.storage/Storage.BlobWriteOption]]]
+      [:client-info [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo]]]
+      [:client-url [:catn [:client :gcp.storage/client] [:signedURL :gcp.storage/signed-url]]]]
+   3 [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:opts :gcp.storage/Storage.BlobWriteOption]]})
+
+(dwim/defdwim ->BlobWriter
+              {:facade    gcp.storage/writer
+               :cmd       :gcp.storage/BlobWriter
+               :arities   BlobWriter-arities
+               :normalize (fn [{:keys [cmd client blobInfo signedURL opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobWriter))
+                                (cond-> {:op :gcp.storage/BlobWriter}
+                                  (some? client)    (assoc :storage client)
+                                  (some? blobInfo)  (assoc :blobInfo blobInfo)
+                                  (some? signedURL) (assoc :signedURL signedURL)
+                                  (some? opts)      (assoc :opts opts))))})
+
+(defmethod execute! :gcp.storage/BlobWriter [{:keys [storage blobInfo signedURL opts]}]
+  (let [client (client storage)]
+    (if (some? signedURL)
+      (let [^URL url (if (instance? URL signedURL)
+                       signedURL
+                       (.toURL (URI/create signedURL)))]
+        (.writer client url))
+      (.writer client (BlobInfo/from-edn blobInfo) (S/BlobWriteOption-Array-from-edn opts)))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! BlobCopy
+
+(def ^:private BlobCopy-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobCopy]]]
+      [:request [:catn [:request :gcp.storage/copy-request]]]]
+   2 [:altn
+      [:client-request [:catn [:client :gcp.storage/client] [:request :gcp.storage/copy-request]]]
+      [:source-target [:catn [:source :gcp.storage/BlobId] [:target :gcp.storage/copy-target]]]]
+   3 [:altn
+      [:client-source-target [:catn [:client :gcp.storage/client] [:source :gcp.storage/BlobId] [:target :gcp.storage/copy-target]]]
+      [:source-target-opts [:catn [:source :gcp.storage/BlobId] [:target :gcp.storage/copy-target] [:targetOptions :gcp.storage/Storage.BlobTargetOption]]]]
+   4 [:altn
+      [:client-source-target-opts [:catn [:client :gcp.storage/client] [:source :gcp.storage/BlobId] [:target :gcp.storage/copy-target] [:targetOptions :gcp.storage/Storage.BlobTargetOption]]]
+      [:bucket-names [:catn [:sourceBucket :gcp.storage/bucket-name] [:sourceName :non-empty-string] [:targetBucket :gcp.storage/bucket-name] [:targetName :non-empty-string]]]]
+   5 [:catn
+      [:client :gcp.storage/client]
+      [:sourceBucket :gcp.storage/bucket-name]
+      [:sourceName :non-empty-string]
+      [:targetBucket :gcp.storage/bucket-name]
+      [:targetName :non-empty-string]]})
+
+(dwim/defdwim ->BlobCopy
+              {:facade    gcp.storage/copy-blob
+               :cmd       :gcp.storage/BlobCopy
+               :arities   BlobCopy-arities
+               :normalize (fn [{:keys [cmd client request source sourceBucket sourceName target targetBucket targetName targetOptions]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobCopy))
+                                (let [resolved-req (or request
+                                                       (let [src (or source {:bucket sourceBucket :name sourceName})
+                                                             dst (or target {:bucket targetBucket :name targetName})]
+                                                         (cond-> {:source src
+                                                                  :target dst}
+                                                           (some? targetOptions) (assoc :targetOptions targetOptions))))]
+                                  (cond-> {:op      :gcp.storage/BlobCopy
+                                           :request resolved-req}
+                                    (some? client) (assoc :storage client)))))})
+
+(defmethod execute! :gcp.storage/BlobCopy [{:keys [storage request]}]
+  (let [client (client storage)
+        ^Storage$CopyRequest req (if (instance? Storage$CopyRequest request)
+                                   request
+                                   (S/CopyRequest-from-edn request))]
+    (.copy client req)))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! Batch
+
+(def ^:private Batch-arities
+  {0 [:catn]
+   1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/Batch]]]
+      [:client [:catn [:client :gcp.storage/client]]]
+      [:ops [:catn [:ops :gcp.storage/batch-ops]]]]
+   2 [:catn
+      [:client :gcp.storage/client]
+      [:ops :gcp.storage/batch-ops]]})
+
+(dwim/defdwim ->Batch
+              {:facade    gcp.storage/batch
+               :cmd       :gcp.storage/Batch
+               :arities   Batch-arities
+               :normalize (fn [{:keys [cmd client ops]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/Batch))
+                                (cond-> {:op :gcp.storage/Batch}
+                                  (some? client) (assoc :storage client)
+                                  (some? ops)    (assoc :ops ops))))})
+
+(defmethod execute! :gcp.storage/Batch [{:keys [storage ops]}]
+  (let [client (client storage)
+        batch  (.batch client)]
+    (if-not (seq ops)
+      batch
+      (let [results (mapv (fn [{:keys [op blobId blobInfo opts]}]
+                            (case op
+                              (:get :gcp.storage/BlobGet)
+                              [:blob (.get batch (BlobId/from-edn blobId) (S/BlobGetOption-Array-from-edn opts))]
+
+                              (:update :gcp.storage/BlobUpdate)
+                              [:blob (.update batch (BlobInfo/from-edn blobInfo) (S/BlobTargetOption-Array-from-edn opts))]
+
+                              (:delete :gcp.storage/BlobDelete)
+                              [:bool (.delete batch (BlobId/from-edn blobId) (S/BlobSourceOption-Array-from-edn opts))]))
+                          ops)]
+        (.submit batch)
+        (mapv (fn [[kind ^StorageBatchResult res]]
+                (case kind
+                  :blob (some-> (.get res) BlobInfo/to-edn)
+                  :bool (boolean (.get res))))
+              results)))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! BlobReadSession
+
+(def ^:private BlobReadSession-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobReadSession]]]
+      [:blobId [:catn [:blobId :gcp.storage/BlobId]]]]
+   2 [:altn
+      [:bucket-name [:catn [:bucket :gcp.storage/bucket-name] [:name :non-empty-string]]]
+      [:id-opts [:catn [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]
+      [:client-id [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId]]]]
+   3 [:altn
+      [:client-bucket-name [:catn [:client :gcp.storage/client] [:bucket :gcp.storage/bucket-name] [:name :non-empty-string]]]
+      [:bucket-name-opts [:catn [:bucket :gcp.storage/bucket-name] [:name :non-empty-string] [:opts :gcp.storage/Storage.BlobSourceOption]]]
+      [:client-id-opts [:catn [:client :gcp.storage/client] [:blobId :gcp.storage/BlobId] [:opts :gcp.storage/Storage.BlobSourceOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]})
+
+(dwim/defdwim ->BlobReadSession
+              {:facade    gcp.storage/blob-read-session
+               :cmd       :gcp.storage/BlobReadSession
+               :arities   BlobReadSession-arities
+               :normalize (fn [{:keys [cmd client bucket name blobId opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobReadSession))
+                                (let [resolved-id (or blobId {:bucket bucket :name name})]
+                                  (cond-> {:op     :gcp.storage/BlobReadSession
+                                           :blobId resolved-id}
+                                    (some? client) (assoc :storage client)
+                                    (some? opts)   (assoc :opts opts)))))})
+
+(defmethod execute! :gcp.storage/BlobReadSession [{:keys [storage blobId opts]}]
+  (let [client (client storage)
+        id (BlobId/from-edn blobId)
+        opts (S/BlobSourceOption-Array-from-edn opts)]
+    (.blobReadSession client id opts)))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! BlobSignPostPolicyV4
+
+(def ^:private BlobSignPostPolicyV4-arities
+  {1 [:catn [:cmd :gcp.storage/BlobSignPostPolicyV4]]
+   3 [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]]
+   4 [:altn
+      [:client-info-dur-unit
+       [:catn
+        [:client :gcp.storage/client]
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]]]
+      [:info-dur-unit-fields
+       [:catn
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]]]
+      [:info-dur-unit-conditions
+       [:catn
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]]]
+      [:info-dur-unit-opts
+       [:catn
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:opts :gcp.storage/Storage.PostPolicyV4Option]]]]
+   5 [:altn
+      [:client-info-dur-unit-fields
+       [:catn
+        [:client :gcp.storage/client]
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]]]
+      [:client-info-dur-unit-conditions
+       [:catn
+        [:client :gcp.storage/client]
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]]]
+      [:client-info-dur-unit-opts
+       [:catn
+        [:client :gcp.storage/client]
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:opts :gcp.storage/Storage.PostPolicyV4Option]]]
+      [:info-dur-unit-fields-conditions
+       [:catn
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+        [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]]]
+      [:info-dur-unit-fields-opts
+       [:catn
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+        [:opts :gcp.storage/Storage.PostPolicyV4Option]]]
+      [:info-dur-unit-conditions-opts
+       [:catn
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]
+        [:opts :gcp.storage/Storage.PostPolicyV4Option]]]]
+   6 [:altn
+      [:client-info-dur-unit-fields-conditions
+       [:catn
+        [:client :gcp.storage/client]
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+        [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]]]
+      [:client-info-dur-unit-fields-opts
+       [:catn
+        [:client :gcp.storage/client]
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+        [:opts :gcp.storage/Storage.PostPolicyV4Option]]]
+      [:client-info-dur-unit-conditions-opts
+       [:catn
+        [:client :gcp.storage/client]
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]
+        [:opts :gcp.storage/Storage.PostPolicyV4Option]]]
+      [:info-dur-unit-fields-conditions-opts
+       [:catn
+        [:blobInfo :gcp.storage/BlobInfo]
+        [:duration :int]
+        [:unit :gcp.storage/time-unit]
+        [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+        [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]
+        [:opts :gcp.storage/Storage.PostPolicyV4Option]]]]
+   7 [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+      [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]
+      [:opts :gcp.storage/Storage.PostPolicyV4Option]]})
+
+(dwim/defdwim ->BlobSignPostPolicyV4
+              {:facade    gcp.storage/sign-post-policy-v4
+               :cmd       :gcp.storage/BlobSignPostPolicyV4
+               :arities   BlobSignPostPolicyV4-arities
+               :normalize (fn [{:keys [cmd client blobInfo duration unit fields conditions opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobSignPostPolicyV4))
+                                (cond-> {:op       :gcp.storage/BlobSignPostPolicyV4
+                                         :blobInfo blobInfo
+                                         :duration duration
+                                         :unit     unit}
+                                  (some? client)     (assoc :storage client)
+                                  (some? fields)     (assoc :fields fields)
+                                  (some? conditions) (assoc :conditions conditions)
+                                  (some? opts)       (assoc :opts opts))))})
+
+(defmethod execute! :gcp.storage/BlobSignPostPolicyV4
+  [{:keys [storage blobInfo duration unit fields conditions opts]}]
+  (let [^Storage client (client storage)
+        info            (BlobInfo/from-edn blobInfo)
+        dur             (long duration)
+        ^TimeUnit u     unit
+        opts-arr        (S/PostPolicyV4Option-Array-from-edn opts)]
+    (PostPolicyV4/to-edn
+      (cond
+        (and (some? fields) (some? conditions))
+        (.generateSignedPostPolicyV4 client info dur u
+                                     (PostPolicyV4/PostFieldsV4-from-edn fields)
+                                     (PostPolicyV4/PostConditionsV4-from-edn conditions)
+                                     opts-arr)
+
+        (some? fields)
+        (.generateSignedPostPolicyV4 client info dur u
+                                     (PostPolicyV4/PostFieldsV4-from-edn fields)
+                                     opts-arr)
+
+        (some? conditions)
+        (.generateSignedPostPolicyV4 client info dur u
+                                     (PostPolicyV4/PostConditionsV4-from-edn conditions)
+                                     opts-arr)
+
+        :else
+        (.generateSignedPostPolicyV4 client info dur u opts-arr)))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! BlobAppendableUpload
+
+(def ^:private BlobAppendableUpload-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.storage/BlobAppendableUpload]]]
+      [:blobInfo [:catn [:blobInfo :gcp.storage/BlobInfo]]]]
+   2 [:altn
+      [:client-info [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo]]]
+      [:info-cfg [:catn [:blobInfo :gcp.storage/BlobInfo] [:uploadConfig :gcp.storage/appendable-upload-config]]]]
+   3 [:altn
+      [:client-info-cfg [:catn [:client :gcp.storage/client] [:blobInfo :gcp.storage/BlobInfo] [:uploadConfig :gcp.storage/appendable-upload-config]]]
+      [:info-cfg-opts [:catn [:blobInfo :gcp.storage/BlobInfo] [:uploadConfig :gcp.storage/appendable-upload-config] [:opts :gcp.storage/Storage.BlobWriteOption]]]]
+   4 [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:uploadConfig :gcp.storage/appendable-upload-config]
+      [:opts :gcp.storage/Storage.BlobWriteOption]]})
+
+(dwim/defdwim ->BlobAppendableUpload
+              {:facade    gcp.storage/blob-appendable-upload
+               :cmd       :gcp.storage/BlobAppendableUpload
+               :arities   BlobAppendableUpload-arities
+               :normalize (fn [{:keys [cmd client blobInfo uploadConfig opts]}]
+                            (or (some-> cmd (assoc :op :gcp.storage/BlobAppendableUpload))
+                                (cond-> {:op       :gcp.storage/BlobAppendableUpload
+                                         :blobInfo blobInfo}
+                                  (some? client)       (assoc :storage client)
+                                  (some? uploadConfig) (assoc :uploadConfig uploadConfig)
+                                  (some? opts)         (assoc :opts opts))))})
+
+(defmethod execute! :gcp.storage/BlobAppendableUpload [{:keys [storage blobInfo uploadConfig opts]}]
+  (let [client (client storage)
+        info   (BlobInfo/from-edn blobInfo)
+        ^BlobAppendableUploadConfig cfg
+        (cond
+          (instance? BlobAppendableUploadConfig uploadConfig) uploadConfig
+          (some? uploadConfig) (BAUC/from-edn uploadConfig)
+          :else (BlobAppendableUploadConfig/of))
+        opts-arr (S/BlobWriteOption-Array-from-edn opts)]
+    (.blobAppendableUpload client info cfg opts-arr)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 

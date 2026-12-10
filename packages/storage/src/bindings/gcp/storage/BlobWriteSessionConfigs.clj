@@ -8,11 +8,13 @@
      {:base-seed 0
       :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
       :reason :write-only
       :skipped true
-      :timestamp "2026-12-09T00:34:18.562358576Z"}}
-  (:require [gcp.global :as global])
+      :timestamp "2026-12-10T15:57:20.227730658Z"}}
+  (:require [gcp.global :as global]
+            [gcp.storage.ParallelCompositeUploadBlobWriteSessionConfig :as
+             ParallelCompositeUploadBlobWriteSessionConfig])
   (:import [com.google.cloud.storage BlobWriteSessionConfigs]))
 
 (declare from-edn to-edn)
@@ -21,11 +23,39 @@
   [arg]
   (global/strict! :gcp.storage/BlobWriteSessionConfigs arg :from-edn)
   (case (first (keys arg))
-    :getDefault (BlobWriteSessionConfigs/getDefault)
-    :bidiWrite (BlobWriteSessionConfigs/bidiWrite)
+    :getDefault (let [cfg172248 (:getDefault arg)]
+                  (cond-> (BlobWriteSessionConfigs/getDefault)
+                    (some? (:chunkSize cfg172248))
+                      (.withChunkSize (int (:chunkSize cfg172248)))))
+    :bidiWrite (let [cfg172249 (:bidiWrite arg)]
+                 (cond-> (BlobWriteSessionConfigs/bidiWrite)
+                   (some? (:bufferSize cfg172249))
+                     (.withBufferSize (int (:bufferSize cfg172249)))))
     :bufferToTempDirThenUpload
       (BlobWriteSessionConfigs/bufferToTempDirThenUpload)
-    :parallelCompositeUpload (BlobWriteSessionConfigs/parallelCompositeUpload)
+    :parallelCompositeUpload
+      (let [cfg172250 (:parallelCompositeUpload arg)]
+        (cond-> (BlobWriteSessionConfigs/parallelCompositeUpload)
+          (some? (:bufferAllocationStrategy cfg172250))
+            (.withBufferAllocationStrategy
+              (ParallelCompositeUploadBlobWriteSessionConfig/BufferAllocationStrategy-from-edn
+                (:bufferAllocationStrategy cfg172250)))
+          (some? (:executorSupplier cfg172250))
+            (.withExecutorSupplier
+              (ParallelCompositeUploadBlobWriteSessionConfig/ExecutorSupplier-from-edn
+                (:executorSupplier cfg172250)))
+          (some? (:partCleanupStrategy cfg172250))
+            (.withPartCleanupStrategy
+              (ParallelCompositeUploadBlobWriteSessionConfig/PartCleanupStrategy-from-edn
+                (:partCleanupStrategy cfg172250)))
+          (some? (:partMetadataFieldDecorator cfg172250))
+            (.withPartMetadataFieldDecorator
+              (ParallelCompositeUploadBlobWriteSessionConfig/PartMetadataFieldDecorator-from-edn
+                (:partMetadataFieldDecorator cfg172250)))
+          (some? (:partNamingStrategy cfg172250))
+            (.withPartNamingStrategy
+              (ParallelCompositeUploadBlobWriteSessionConfig/PartNamingStrategy-from-edn
+                (:partNamingStrategy cfg172250)))))
     :bufferToDiskThenUpload (if (some? (get arg :bufferToDiskThenUpload))
                               (BlobWriteSessionConfigs/bufferToDiskThenUpload
                                 (get arg :bufferToDiskThenUpload))
@@ -39,18 +69,20 @@
    {:closed true,
     :doc
       "Factory class to select and construct {@link BlobWriteSessionConfig}s.\n\n<p>There are several strategies which can be used to upload a {@link Blob} to Google Cloud\nStorage. This class provides factories which allow you to select the appropriate strategy for\nyour workload.\n\n<table>\n  <caption>Comparison of Strategies</caption>\n  <tr>\n    <th>Strategy</th>\n    <th>Factory Method(s)</th>\n    <th>Description</th>\n    <th>Transport(s) Supported</th>\n    <th>Considerations</th>\n    <th>Retry Support</th>\n    <th>Cloud Storage API used</th>\n  </tr>\n  <tr>\n    <td>Default (Chunk based upload)</td>\n    <td>{@link #getDefault()}</td>\n    <td>\n      Buffer up to a configurable amount of bytes in memory, write to Cloud Storage when\n      full or close. Buffer size is configurable via\n      {@link DefaultBlobWriteSessionConfig#withChunkSize(int)}\n    </td>\n    <td>gRPC, HTTP</td>\n    <td>The network will only be used for the following operations:\n    <ol>\n      <li>Creating the Resumable Upload Session</li>\n      <li>Transmitting zero or more incremental chunks</li>\n      <li>Transmitting the final chunk and finalizing the Resumable Upload Session</li>\n      <li>\n        If any of the above are interrupted with a retryable error, the Resumable Upload Session\n        will be queried to reconcile client side state with Cloud Storage\n      </li>\n    </ol>\n    </td>\n    <td>\n      Each chunk is retried up to the limitations specified in\n      {@link StorageOptions#getRetrySettings()}\n    </td>\n    <td><a href=\"https://cloud.google.com/storage/docs/resumable-uploads\">Resumable Upload</a></td>\n  </tr>\n  <tr>\n    <td>Buffer to disk then upload</td>\n    <td>\n      <ul>\n        <li>{@link #bufferToDiskThenUpload(Path)}</li>\n        <li>{@link #bufferToDiskThenUpload(Collection) bufferToDiskThenUpload(Collection&lt;Path>)}</li>\n        <li>{@link #bufferToTempDirThenUpload()}</li>\n      </ul>\n    </td>\n    <td>\n      Buffer bytes to a temporary file on disk. On {@link WritableByteChannel#close() close()}\n      upload the entire files contents to Cloud Storage. Delete the temporary file.\n    </td>\n    <td>gRPC, HTTP</td>\n    <td>\n      <ol>\n        <li>A Resumable Upload Session will be used to upload the file on disk.</li>\n        <li>\n          If the upload is interrupted with a retryable error, the Resumable Upload Session will\n          be queried to restart the upload from Cloud Storage's last received byte\n        </li>\n      </ol>\n    </td>\n    <td>\n      Upload the file in the fewest number of RPC possible retrying within the limitations\n      specified in {@link StorageOptions#getRetrySettings()}\n    </td>\n    <td><a href=\"https://cloud.google.com/storage/docs/resumable-uploads\">Resumable Upload</a></td>\n  </tr>\n  <tr>\n    <td>Journal to disk while uploading</td>\n    <td>{@link #journaling(Collection) journaling(Collection&lt;Path>)}</td>\n    <td>\n      Create a Resumable Upload Session, before transmitting bytes to Cloud Storage write\n      to a recovery file on disk. If the stream to Cloud Storage is interrupted with a\n      retryable error query the offset of the Resumable Upload Session, then open the recovery\n      file from the offset and transmit the bytes to Cloud Storage.\n    </td>\n    <td>gRPC</td>\n    <td>\n      <ol>\n        <li>\n          The stream to Cloud Storage will be held open until a) the write is complete\n          b) the stream is interrupted\n        </li>\n        <li>\n          Because the bytes are journaled to disk, the upload to Cloud Storage can only\n          be as fast as the disk.\n        </li>\n        <li>\n          The use of <a href=\"https://cloud.google.com/compute/docs/disks/local-ssd#nvme\">Compute\n          Engine Local NVMe SSD</a> is strongly encouraged compared to Compute Engine Persistent\n          Disk.\n        </li>\n      </ol>\n    </td>\n    <td>\n      Opening the stream for upload will be retried up to the limitations specified in {@link StorageOptions#getRetrySettings()}\n      All bytes are buffered to disk and allow for recovery from any arbitrary offset.\n    </td>\n    <td><a href=\"https://cloud.google.com/storage/docs/resumable-uploads\">Resumable Upload</a></td>\n  </tr>\n  <tr>\n    <td>Parallel Composite Upload</td>\n    <td>{@link #parallelCompositeUpload()}</td>\n    <td>\n      Break the stream of bytes into smaller part objects uploading each part in parallel. Then\n      composing the parts together to make the ultimate object.\n    </td>\n    <td>gRPC, HTTP</td>\n    <td>\n      <ol>\n        <li>\n          Performing parallel composite uploads costs more money.\n          <a href=\"https://cloud.google.com/storage/pricing#operations-by-class\">Class A</a>\n          operations are performed to create each part and to perform each compose. If a storage\n          tier other than\n          <a href=\"https://cloud.google.com/storage/docs/storage-classes\"><code>STANDARD</code></a>\n          is used, early deletion fees apply to deletion of the parts.\n          <p>An illustrative example. Upload a 5GiB object using 64MiB as the max size per part.\n          <ol>\n            <li>80 Parts will be created (Class A)</li>\n            <li>3 compose calls will be performed (Class A)</li>\n            <li>Delete 80 Parts along with 2 intermediary Compose objects (Free tier as long as {@code STANDARD} class)</li>\n          </ol>\n\n          Once the parts and intermediary compose objects are deleted, there will be no storage charges related to those temporary objects.\n        </li>\n        <li>\n          The service account/credentials used to perform the parallel composite upload require\n          <a href=\"https://cloud.google.com/storage/docs/access-control/iam-permissions#object_permissions\">{@code storage.objects.delete}</a>\n          in order to cleanup the temporary part and intermediary compose objects.\n          <p><i>To handle handle part and intermediary compose object deletion out of band</i>\n          passing {@link PartCleanupStrategy#never()} to {@link ParallelCompositeUploadBlobWriteSessionConfig#withPartCleanupStrategy(PartCleanupStrategy)}\n          will prevent automatic cleanup.\n        </li>\n        <li>\n          Please see the <a href=\"https://cloud.google.com/storage/docs/parallel-composite-uploads\">\n          Parallel composite uploads</a> documentation for a more in depth explanation of the\n          limitations of Parallel composite uploads.\n        </li>\n        <li>\n          A failed upload can leave part and intermediary compose objects behind which will count\n          as storage usage, and you will be billed for it.\n          <p>By default if an upload fails, an attempt to cleanup the part and intermediary compose\n          will be made. However if the program were to crash there is no means for the client to\n          perform the cleanup.\n          <p>Every part and intermediary compose object will be created with a name which ends in\n          {@code .part}. An Object Lifecycle Management rule can be setup on your bucket to automatically\n          cleanup objects with the suffix after some period of time. See\n          <a href=\"https://cloud.google.com/storage/docs/lifecycle\">Object Lifecycle Management</a>\n          for full details and a guide on how to setup a <a href=\"https://cloud.google.com/storage/docs/lifecycle#delete\">Delete</a>\n          rule with a <a href=\"https://cloud.google.com/storage/docs/lifecycle#matchesprefix-suffix\">suffix match</a> condition.\n        </li>\n        <li>\n          Using parallel composite uploads are not a one size fits all solution. They have very\n          real overhead until uploading a large enough object. The inflection point is dependent\n          upon many factors, and there is no one size fits all value. You will need to experiment\n          with your deployment and workload to determine if parallel composite uploads are useful\n          to you.\n        </li>\n      </ol>\n    </td>\n    <td>\n      Automatic retires will be applied for the following:\n      <ol>\n        <li>Creation of each individual part</li>\n        <li>Performing an intermediary compose</li>\n        <li>Performing a delete to cleanup each part and intermediary compose object</li>\n      </ol>\n\n      Retrying the creation of the final object is contingent upon if an appropriate precondition\n      is supplied when calling {@link Storage#blobWriteSession(BlobInfo, BlobWriteOption...)}.\n      Either {@link BlobTargetOption#doesNotExist()} or {@link Storage.BlobTargetOption#generationMatch(long)}\n      should be specified in order to make the final request idempotent.\n      <p>Each operation will be retried up to the limitations specified in {@link StorageOptions#getRetrySettings()}\n    </td>\n    <td>\n      <ul>\n        <li><a href=\"https://cloud.google.com/storage/docs/parallel-composite-uploads\">Parallel composite uploads</a></li>\n        <li><a href=\"https://cloud.google.com/storage/docs/uploading-objects-from-memory\">Direct uploads</a></li>\n        <li><a href=\"https://cloud.google.com/storage/docs/composite-objects\">Compose</a></li>\n        <li><a href=\"https://cloud.google.com/storage/docs/deleting-objects\">Object delete</a></li>\n      </ul>\n    </td>\n  </tr>\n</table>\n\n@see BlobWriteSessionConfig\n@see GrpcStorageOptions.Builder#setBlobWriteSessionConfig(BlobWriteSessionConfig)\n@see Storage#blobWriteSession(BlobInfo, BlobWriteOption...)\n@since 2.26.0 This new api is in preview and is subject to breaking changes.",
-    :gcp/category :factory,
+    :gcp/category :fluent-config-factory,
     :gcp/key :gcp.storage/BlobWriteSessionConfigs}
    [:map
     {:closed true,
      :doc
        "Factory to produce the default configuration for uploading an object to Cloud Storage.\n\n<p>Configuration of the chunk size can be performed via {@link\nDefaultBlobWriteSessionConfig#withChunkSize(int)}.\n\n@see GrpcStorageDefaults#getDefaultStorageWriterConfig()\n@since 2.26.0 This new api is in preview and is subject to breaking changes."}
-    [:getDefault :nil]]
+    [:getDefault
+     [:maybe [:map {:closed true} [:chunkSize {:optional true} :i32]]]]]
    [:map
     {:closed true,
      :doc
        "Factory to produce a resumable upload using a bi-directional stream. This should provide a\nsmall performance increase compared to a regular resumable upload.\n\n<p>Configuration of the buffer size can be performed via {@link\nBidiBlobWriteSessionConfig#withBufferSize(int)}.\n\n@since 2.34.0 This new api is in preview and is subject to breaking changes."}
-    [:bidiWrite :nil]]
+    [:bidiWrite
+     [:maybe [:map {:closed true} [:bufferSize {:optional true} :i32]]]]]
    [:map
     {:closed true,
      :doc
@@ -60,7 +92,19 @@
     {:closed true,
      :doc
        "Create a new {@link BlobWriteSessionConfig} which will perform a <a\nhref=\"https://cloud.google.com/storage/docs/parallel-composite-uploads\">Parallel Composite\nUpload</a> by breaking the stream into parts and composing the parts together to make the\nultimate object.\n\n@see Storage#blobWriteSession(BlobInfo, BlobWriteOption...)\n@see GrpcStorageOptions.Builder#setBlobWriteSessionConfig(BlobWriteSessionConfig)\n@since 2.28.0 This new api is in preview and is subject to breaking changes."}
-    [:parallelCompositeUpload :nil]]
+    [:parallelCompositeUpload
+     [:maybe
+      [:map {:closed true}
+       [:bufferAllocationStrategy {:optional true}
+        :gcp.storage/ParallelCompositeUploadBlobWriteSessionConfig.BufferAllocationStrategy]
+       [:executorSupplier {:optional true}
+        :gcp.storage/ParallelCompositeUploadBlobWriteSessionConfig.ExecutorSupplier]
+       [:partCleanupStrategy {:optional true}
+        :gcp.storage/ParallelCompositeUploadBlobWriteSessionConfig.PartCleanupStrategy]
+       [:partMetadataFieldDecorator {:optional true}
+        :gcp.storage/ParallelCompositeUploadBlobWriteSessionConfig.PartMetadataFieldDecorator]
+       [:partNamingStrategy {:optional true}
+        :gcp.storage/ParallelCompositeUploadBlobWriteSessionConfig.PartNamingStrategy]]]]]
    [:map
     {:closed true,
      :doc

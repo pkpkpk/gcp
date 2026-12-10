@@ -128,6 +128,11 @@
           (-> acc
               (update :requires assoc (nth t 2) :foreign)
               (update :imports conj (nth t 2)))
+          [:foreign :peer/nested]
+          (let [[a b] t]
+            (-> acc
+                (update :requires assoc a :foreign b :peer/nested)
+                (update :imports conj a b)))
           #!-------------------------------------------------------------
 
           :else (throw (ex-info (str "unmatched user type-category " cat " for type: " t)
@@ -148,67 +153,175 @@
 (defn- basic-info
   [{:keys [category deps] :as node}]
   {:pre [(contains? shared/categories category)]}
-  (let [select (select-keys node [:fqcn :className :file-git-sha :package :category :parent-category :doc :resource-identifier? :deps :gcp/key :gcp/ns :discriminator :variant-mappings])
-        parent-cat (or (:parent-category node) category)
-        nested (letfn [(rf [acc child-node]
-                         (conj (reduce rf acc (:nested child-node))
-                               (_analyze-class-node (assoc child-node
-                                                           :deps deps
-                                                           :parent-category parent-cat))))]
-                 (reduce rf [] (:nested node)))
+  (let [;; Nested :nested/client-options classes represent option collections as a single EDN map
+        ;; (via *-Array-from-edn). Propagate them so sibling builders taking Iterable<*Option>
+        ;; (e.g. Storage.ComposeRequest/MoveBlobRequest/CopyRequest) emit single-map option schemas.
+        client-option-types (into (or (:client-option-types deps) #{})
+                                  (comp (filter #(= :nested/client-options (:category %)))
+                                        (map (comp symbol :fqcn)))
+                                  (:nested node))
+        deps'               (cond-> deps
+                              (seq client-option-types) (assoc :client-option-types client-option-types))
+        select              (cond-> (select-keys node [:fqcn :className :file-git-sha :package :category :parent-category :doc :resource-identifier? :deps :gcp/key :gcp/ns :discriminator :variant-mappings])
+                              (seq client-option-types) (assoc :deps deps'))
+        parent-cat          (or (:parent-category node) category)
+        nested              (letfn [(rf [acc child-node]
+                                      (conj (reduce rf acc (:nested child-node))
+                                            (_analyze-class-node (assoc child-node
+                                                                        :deps deps'
+                                                                        :parent-category parent-cat))))]
+                              (reduce rf [] (:nested node)))
         {:keys [requires imports]} (merge-nested-deps {:requires {} :imports #{}} nested)]
     (cond-> (assoc (into (sorted-map) select)
                    :require-types requires
                    :import-types imports)
             (seq nested) (assoc :nested nested))))
 
-(defn analyze-static-factory [{:keys [deps] :as node}]
-  (let [base (basic-info node)
-        static-methods (sequence (comp (remove #(:varArgs? (last (:parameters %))))
-                                       (filter :static?))
-                                 (:methods node))
-        factory-methods (vec (sort-by #(count (:parameters %)) < static-methods))
-        _ (let [param-types (mapv #(map :type (:parameters %)) factory-methods)]
-            (assert (= (count param-types) (count (into #{} param-types)))
-                    (str "found ambiguous static factory methods for type " (:fqcn node) "; they need to be unique by arity count and type")))
-        ;; Determine required parameters (intersection of all 'of' method parameters)
-        ;; WARNING: This currently only intersects based on literal parameter names.
-        ;; If different factory methods use different names for parameters that map to the same
-        ;; underlying field (e.g. 'of(View view)' vs 'of(Entity entity)'), the intersection will be empty.
-        ;; TO FIX: Map parameter names to their underlying property-keys (via field-name metadata)
-        ;; before performing the intersection to correctly identify required fields.
-        required-params (if-some [param-names-seq (not-empty (map (fn [m] (set (map (comp keyword :name) (:parameters m)))) factory-methods))]
-                          (apply clojure.set/intersection param-names-seq)
-                          #{})
-        getters-by-key (into (sorted-map)
-                             (map
-                               (fn [m]
-                                 (let [pname (u/property-key (:name m))]
-                                   [pname (-> m
-                                              (dissoc :parameters :abstract? :static?)
-                                              (assoc :required? (contains? required-params pname)))])))
-                             (getters node))
-        method-count  (count factory-methods)
-        min-arity     (apply min (map (comp count :parameters) factory-methods))
-        max-arity     (apply max (map (comp count :parameters) factory-methods))
-        intersect?    (shared/intersecting-methods? factory-methods)
-        strategy      (match [method-count min-arity max-arity intersect?]
-                             [1 0 0 false] :single-method-no-param
-                             [1 1 1 false] :single-method-single-param
-                             [1 _ _ false] :map-keys
-                             [_ 1 _ true]  :intersecting-with-sugar
-                             [_ _ _ true]  :intersecting-no-sugar
-                             [_ _ _ false] :cond)
+(defn- fluent-withers-by-key
+  "Extracts public non-static 1-arg fluent 'with<Prop>' mutators returning the class itself
+   that correspond to public getters in getters-by-key (or all public 1-arg with* mutators
+   when :include-write-only? is true)."
+  [{:keys [fqcn className methods]} getters-by-key & [{:keys [include-write-only?]}]]
+  (let [returns-self?       (fn [rt]
+                              (let [s (str rt)]
+                                (or (= s className)
+                                    (= s fqcn)
+                                    (string/ends-with? s (str "." className)))))
+        getter-key-by-field (into {}
+                                  (keep (fn [[k g]]
+                                          (when-let [fname (:field-name g)]
+                                            [fname k])))
+                                  getters-by-key)]
+    (into (sorted-map)
+          (keep (fn [m]
+                  (when (and (not (static? m))
+                             (public? m)
+                             (string/starts-with? (:name m) "with")
+                             (> (count (:name m)) 4)
+                             (= 1 (count (:parameters m)))
+                             (returns-self? (:returnType m)))
+                    ;; Trust analytical :field-name first (handles mismatched names like getRange <-> withRangeSpec);
+                    ;; fall back to stripping "with" for abstract/bodyless classes (e.g. @AutoValue) where :field-name is nil.
+                    (when-let [k (or (when-let [fname (:field-name m)]
+                                       (or (get getter-key-by-field fname)
+                                           (let [fk (u/property-key fname)]
+                                             (when (contains? getters-by-key fk)
+                                               fk))))
+                                     (let [mk (u/property-key (subs (:name m) 4))]
+                                       (when (or include-write-only?
+                                                 (contains? getters-by-key mk))
+                                         mk)))]
+                      [k (dissoc m :abstract? :static? :private?)]))))
+          methods)))
 
-        factory-method-types (into #{} (mapcat (fn [m] (map :type (:parameters m)))) factory-methods)
-        getter-types (into #{} (map :returnType (vals getters-by-key)))
-        {:keys [requires imports]} (classify-dependencies deps (set/union factory-method-types getter-types))
-        {:keys [requires imports]} (merge-nested-deps {:requires requires :imports imports} (:nested base))]
-    (cond-> (assoc base :factory-methods factory-methods
-                        :strategy strategy
-                        :require-types requires
-                        :import-types imports)
-            (seq getters-by-key) (assoc :getters-by-key getters-by-key))))
+(defn analyze-static-factory [{:keys [deps] :as node}]
+  (let [base           (basic-info node)
+        self-fqcn      (symbol (:fqcn node))
+        nested-subs    (into {}
+                             (keep (fn [c]
+                                     (when (some #{self-fqcn} (:extends c))
+                                       [(symbol (:fqcn c)) c])))
+                             (:nested node))
+        static-methods (sequence (comp (remove #(:varArgs? (last (:parameters %))))
+                                       (filter :static?)
+                                       (filter public?))
+                                 (:methods node))
+        ;; Detect sealed abstract factory families whose public static methods construct direct nested subclasses
+        ;; (e.g. FlushPolicy.maxFlushSize() -> MaxFlushSizeFlushPolicy, minFlushSize() -> MinFlushSizeFlushPolicy).
+        sub-factories  (filter #(contains? nested-subs (:returnType %)) static-methods)
+        self-factories (filter #(let [rt (str (:returnType %))]
+                                  (or (= rt (:className node))
+                                      (= rt (:fqcn node))
+                                      (string/ends-with? rt (str "." (:className node)))))
+                               static-methods)]
+    (if (and (seq sub-factories) (empty? self-factories))
+      (let [by-sub   (group-by :returnType sub-factories)
+            variants (mapv
+                       (fn [[sub-sym ms]]
+                         (let [sub-node      (get nested-subs sub-sym)
+                               analyzed-sub  (first (filter #(= (:fqcn sub-node) (:fqcn %)) (:nested base)))
+                               sub-getters   (or (:getters-by-key analyzed-sub)
+                                                 (into (sorted-map)
+                                                       (map (fn [m]
+                                                              [(u/property-key (:name m))
+                                                               (dissoc m :parameters :abstract? :static?)]))
+                                                       (getters sub-node)))
+                               sub-withers   (fluent-withers-by-key sub-node sub-getters)
+                               matching-ms   (filter (fn [m]
+                                                       (every? #(contains? sub-getters (u/property-key (:name %)))
+                                                               (:parameters m)))
+                                                     ms)
+                               primary       (first (sort-by #(count (:parameters %)) > (or (seq matching-ms) ms)))
+                               factory-keys  (mapv (comp u/property-key :name) (:parameters primary))
+                               extra-withers (apply dissoc sub-withers factory-keys)]
+                           {:sub-node      sub-node
+                            :factory       primary
+                            :factory-keys  factory-keys
+                            :getters-by-key sub-getters
+                            :withers-by-key sub-withers
+                            :extra-withers extra-withers}))
+                       (sort-by (comp str key) by-sub))
+            all-types (reduce (fn [acc {:keys [factory getters-by-key withers-by-key]}]
+                                (-> acc
+                                    (into (map :type) (:parameters factory))
+                                    (into (map :returnType) (vals getters-by-key))
+                                    (into (map #(get-in % [:parameters 0 :type])) (vals withers-by-key))))
+                              #{}
+                              variants)
+            {:keys [requires imports]} (classify-dependencies deps all-types)
+            {:keys [requires imports]} (merge-nested-deps {:requires requires :imports imports} (:nested base))]
+        (assoc base
+          :factory-methods (mapv :factory variants)
+          :subclass-variants variants
+          :strategy :subclass-withers
+          :require-types requires
+          :import-types imports))
+      (let [factory-methods (vec (sort-by #(count (:parameters %)) < (or (seq self-factories) static-methods)))
+            _ (let [param-types (mapv #(map :type (:parameters %)) factory-methods)]
+                (assert (= (count param-types) (count (into #{} param-types)))
+                        (str "found ambiguous static factory methods for type " (:fqcn node) "; they need to be unique by arity count and type")))
+            ;; Determine required parameters (intersection of all 'of' method parameters)
+            ;; WARNING: This currently only intersects based on literal parameter names.
+            ;; If different factory methods use different names for parameters that map to the same
+            ;; underlying field (e.g. 'of(View view)' vs 'of(Entity entity)'), the intersection will be empty.
+            ;; TO FIX: Map parameter names to their underlying property-keys (via field-name metadata)
+            ;; before performing the intersection to correctly identify required fields.
+            required-params (if-some [param-names-seq (not-empty (map (fn [m] (set (map (comp keyword :name) (:parameters m)))) factory-methods))]
+                              (apply clojure.set/intersection param-names-seq)
+                              #{})
+            getters-by-key (into (sorted-map)
+                                 (map
+                                   (fn [m]
+                                     (let [pname (u/property-key (:name m))]
+                                       [pname (-> m
+                                                  (dissoc :parameters :abstract? :static?)
+                                                  (assoc :required? (contains? required-params pname)))])))
+                                 (getters node))
+            withers-by-key (fluent-withers-by-key node getters-by-key)
+            method-count  (count factory-methods)
+            min-arity     (apply min (map (comp count :parameters) factory-methods))
+            max-arity     (apply max (map (comp count :parameters) factory-methods))
+            intersect?    (shared/intersecting-methods? factory-methods)
+            strategy      (match [method-count min-arity max-arity intersect? (boolean (seq withers-by-key))]
+                                 [1 0 0 false true]  :fluent-withers
+                                 [1 0 0 false false] :single-method-no-param
+                                 [1 1 1 false _]     :single-method-single-param
+                                 [1 _ _ false _]     :map-keys
+                                 [_ 1 _ true _]      :intersecting-with-sugar
+                                 [_ _ _ true _]      :intersecting-no-sugar
+                                 [_ _ _ false _]     :cond)
+
+            factory-method-types (into #{} (mapcat (fn [m] (map :type (:parameters m)))) factory-methods)
+            getter-types         (into #{} (map :returnType (vals getters-by-key)))
+            wither-types         (into #{} (map #(get-in % [:parameters 0 :type])) (vals withers-by-key))
+            {:keys [requires imports]} (classify-dependencies deps (set/union factory-method-types getter-types wither-types))
+            {:keys [requires imports]} (merge-nested-deps {:requires requires :imports imports} (:nested base))]
+        (cond-> (assoc base :factory-methods factory-methods
+                            :strategy strategy
+                            :require-types requires
+                            :import-types imports)
+          (seq getters-by-key) (assoc :getters-by-key getters-by-key)
+          (seq withers-by-key) (assoc :withers-by-key withers-by-key))))))
 
 (defn analyze-union-abstract
   [{:keys [nested methods variant-mappings deps] :as node}]
@@ -518,8 +631,128 @@
                                                             (assoc p :key (param->key (:name p))))
                                                           params)))
 
-        ;; Capture required fields from constructor validation (e.g., checkNotNull)
-        checked-required-keys             (into (sorted-set)
+        newBuilder-keys                   (into #{} (map :key (:parameters newBuilder)))
+        nested-by-fqcn                    (into {} (map (juxt :fqcn identity)) (:nested node))
+        find-multi-arg-param-keys         (fn [getter multi-adder]
+                                            (let [ret         (:returnType getter)
+                                                  elem-fqcn   (when (and (vector? ret)
+                                                                         (#{'java.util.List 'java.lang.Iterable 'java.util.Collection 'java.util.Set} (first ret)))
+                                                                (str (second ret)))
+                                                  elem-node   (get nested-by-fqcn elem-fqcn)
+                                                  elem-fields (->> (:fields elem-node)
+                                                                   (remove :static?)
+                                                                   (mapv (fn [f] [(u/property-key (:name f)) (:type f)])))
+                                                  elem-keys   (set (map first elem-fields))]
+                                              (mapv (fn [p]
+                                                      (let [pk (u/property-key (:name p))]
+                                                        (or (elem-keys pk)
+                                                            ;; Fall back to matching field type (e.g. addSource(String blob, ...) -> :name)
+                                                            (some (fn [[fk ft]]
+                                                                    (when (= ft (:type p)) fk))
+                                                                  elem-fields)
+                                                            pk)))
+                                                    (:parameters multi-adder))))
+
+        ;; Fallback for collection properties populated only via builder add*(...) methods
+        ;; (e.g. ComposeRequest.Builder.addSource) when neither newBuilder nor set* handles them.
+        builder-adders-by-key             (into (sorted-map)
+                                                (keep (fn [[k getter]]
+                                                        (when-not (or (contains? newBuilder-keys k)
+                                                                      (contains? setters-by-key k))
+                                                          (let [matching (filter #(= k (u/property-key (:field-name %)))
+                                                                                 (:adders builder-node))]
+                                                            (when (seq matching)
+                                                              (let [iterable-adder  (first (filter (fn [a]
+                                                                                                     (and (= 1 (count (:parameters a)))
+                                                                                                          (vector? (get-in a [:parameters 0 :type]))
+                                                                                                          (#{'java.lang.Iterable 'java.util.List 'java.util.Collection}
+                                                                                                           (get-in a [:parameters 0 :type 0]))))
+                                                                                                   matching))
+                                    multi-arg-adder (when-let [ma (first (filter #(> (count (:parameters %)) 1) matching))]
+                                                                                      (assoc ma :param-keys (find-multi-arg-param-keys getter ma)))
+                                                                    single-adder    (first (filter #(= 1 (count (:parameters %))) matching))]
+                                                                (when (or iterable-adder multi-arg-adder)
+                                                                  [k (cond-> {:doc (or (:doc iterable-adder) (:doc multi-arg-adder) (:doc single-adder))}
+                                                                       iterable-adder (assoc :iterable-adder iterable-adder)
+                                                                       multi-arg-adder (assoc :multi-arg-adder multi-arg-adder))])))))))
+                                                getters-by-key)
+
+        ;; Detect paired 2-arg fluent builder setters (e.g. CopyRequest.Builder.setTarget(BlobId|BlobInfo, Iterable<BlobTargetOption>))
+        ;; where arg0 sets the primary property and arg1 sets a client-option collection property (:targetOptions)
+        ;; that has no standalone 1-arg setter. Gating on :client-option-types avoids affecting other 2-arg setters
+        ;; such as BigQuery Field.Builder.setType(SQLTypeName, FieldList).
+        builder-fqcn                      (:fqcn builder-node)
+        builder-class-name                (:className builder-node)
+        client-option-types               (:client-option-types deps)
+        find-paired-opt-key               (fn [primary-k opt-elem-type]
+                                            (let [matches (keep (fn [[gk g]]
+                                                                  (let [rt (:returnType g)]
+                                                                    (when (and (not= gk primary-k)
+                                                                               (string/starts-with? (name gk) (name primary-k))
+                                                                               (vector? rt)
+                                                                               (#{'java.util.List 'java.lang.Iterable 'java.util.Collection 'java.util.Set}
+                                                                                (first rt))
+                                                                               (= opt-elem-type (second rt)))
+                                                                      gk)))
+                                                                getters-by-key)]
+                                              (when (= 1 (count matches))
+                                                (first matches))))
+        raw-paired-setters                (filter (fn [m]
+                                                    (and (not (static? m))
+                                                         (public? m)
+                                                         (= 2 (count (:parameters m)))
+                                                         (let [rt (str (:returnType m))
+                                                               p2 (second (:parameters m))]
+                                                           (and (or (= rt builder-class-name)
+                                                                    (= rt builder-fqcn)
+                                                                    (string/ends-with? rt (str "." builder-class-name)))
+                                                                (not (:varArgs? p2))
+                                                                (vector? (:type p2))
+                                                                (#{'java.lang.Iterable 'java.util.List 'java.util.Collection}
+                                                                 (first (:type p2)))
+                                                                (contains? client-option-types (second (:type p2)))))))
+                                                  (:methods builder-node))
+        paired-option-setters-by-key      (into (sorted-map)
+                                                (keep (fn [[k ms]]
+                                                        (when (and (contains? getters-by-key k)
+                                                                   (not (contains? newBuilder-keys k)))
+                                                          (let [getter-rt (get-in getters-by-key [k :returnType])
+                                                                opt-type  (get-in (first ms) [:parameters 1 :type])
+                                                                opt-elem  (second opt-type)
+                                                                opt-key   (find-paired-opt-key k opt-elem)]
+                                                            (when opt-key
+                                                              (let [;; Prefer getter's exact returnType first (e.g. BlobInfo before BlobId)
+                                                                    ;; so schema validation and EDN conversion check the overriding type first.
+                                                                    sorted-ms (vec (sort-by (fn [m]
+                                                                                              (let [t (get-in m [:parameters 0 :type])]
+                                                                                                [(if (= getter-rt t) 0 1) (str t)]))
+                                                                                            ms))]
+                                                                [k {:opt-key       opt-key
+                                                                    :opt-type      opt-type
+                                                                    :opt-elem-type opt-elem
+                                                                    :primary-types (mapv #(get-in % [:parameters 0 :type]) sorted-ms)
+                                                                    :methods       sorted-ms
+                                                                    :doc           (some :doc sorted-ms)}]))))))
+                                                (group-by #(u/property-key (or (:field-name %) (:name %)))
+                                                          raw-paired-setters))
+        paired-option-keys                (into (sorted-map)
+                                                (map (fn [[k {:keys [opt-key doc]}]]
+                                                       [opt-key {:primary-key k :doc doc}]))
+                                                paired-option-setters-by-key)
+
+        settable-keys                     (set/union (set (keys setters-by-key))
+                                                     (set (keys builder-adders-by-key))
+                                                     (set (keys paired-option-setters-by-key))
+                                                     (set (keys paired-option-keys)))
+        ;; Capture required fields from constructor AND Builder.build() validation (e.g.
+        ;; ComposeRequest.Builder.build()'s checkNotNull(target) and checkArgument(!sourceBlobs.isEmpty())),
+        ;; restricted to public gettable+settable keys so internal fields (like Builder.opts) are ignored.
+        build-checked-keys                (-> (into #{}
+                                                    (comp (filter #(= "build" (:name %)))
+                                                          (mapcat :checked-fields))
+                                                    (:methods builder-node))
+                                              (set/intersection (set/intersection (set (keys getters-by-key)) settable-keys)))
+        checked-required-keys             (into build-checked-keys
                                                 (mapcat :checked-fields)
                                                 (:constructors node))
 
@@ -533,19 +766,38 @@
         [required-keys
          builder-setters-by-key
          optional-keys]                   (if (:autovalue? node)
-                                            (let [newBuilder-keys (into #{} (map :key (:parameters newBuilder)))
-                                                  settable-keys (set/union newBuilder-keys (set (keys setters-by-key)))
+                                            (let [settable-keys (set/union newBuilder-keys (set (keys setters-by-key)))
                                                   required-keys (set/intersection settable-keys (into #{} (remove #(get-in getters-by-key [% :nullable?])) (keys getters-by-key)))
                                                   builder-setters-by-key setters-by-key
                                                   optional-keys (set/intersection settable-keys (into #{} (filter #(get-in getters-by-key [% :nullable?])) (keys getters-by-key)))]
                                               [(into (sorted-set) required-keys) builder-setters-by-key optional-keys])
-                                            (let [newBuilder-keys (into #{} (mapv (comp param->key :name) (:parameters newBuilder)))
-                                                  all-required-keys (into (sorted-set) (concat newBuilder-keys checked-required-keys))
-                                                  builder-setters-by-key (apply dissoc setters-by-key newBuilder-keys)
+                                            (let [all-required-keys (into (sorted-set) (concat newBuilder-keys checked-required-keys))
+                                                  ;; Exclude paired-option keys from 1-arg builder-setters so all primary overloads
+                                                  ;; (e.g. BlobId and BlobInfo) and their paired options are emitted together.
+                                                  builder-setters-by-key (apply dissoc setters-by-key (concat newBuilder-keys (keys paired-option-setters-by-key)))
+                                                  settable-after-new-builder (set/union (set (keys builder-setters-by-key))
+                                                                                        (set (keys builder-adders-by-key))
+                                                                                        (set (keys paired-option-setters-by-key))
+                                                                                        (set (keys paired-option-keys)))
                                                   optional-keys (set/intersection (set (keys getters-by-key))
-                                                                                  (set/difference (set (keys builder-setters-by-key)) all-required-keys))]
+                                                                                  (set/difference settable-after-new-builder all-required-keys))]
                                               [all-required-keys builder-setters-by-key optional-keys]))
-        setter-types                      (reduce (fn [acc {:keys [parameters]}] (into acc (map :type parameters))) #{} (vals builder-setters-by-key))
+        adder-types                       (reduce (fn [acc {:keys [iterable-adder multi-arg-adder]}]
+                                                    (cond-> acc
+                                                      iterable-adder (into (map :type) (:parameters iterable-adder))
+                                                      multi-arg-adder (into (map :type) (:parameters multi-arg-adder))))
+                                                  #{}
+                                                  (vals builder-adders-by-key))
+        paired-types                      (reduce (fn [acc {:keys [primary-types opt-type]}]
+                                                    (-> acc
+                                                        (into primary-types)
+                                                        (conj opt-type)))
+                                                  #{}
+                                                  (vals paired-option-setters-by-key))
+        setter-types                      (-> adder-types
+                                              (into paired-types)
+                                              (into (mapcat (fn [{:keys [parameters]}] (map :type parameters)))
+                                                    (vals builder-setters-by-key)))
         #!--------------------------------------------------------------------------------------------------------------
         required-newBuilder-params-by-key (into {}
                                                 (map (fn [{:keys [name] :as parameter}]
@@ -580,20 +832,23 @@
                                                                               :optional-keys optional-keys
                                                                               :read-only read-only-keys
                                                                               :intersection  intersected})))
-    (assoc base
-      :newBuilder newBuilder
-      :builder builder-node
-      :getters-by-key getters-by-key
-      :builder-setters-by-key builder-setters-by-key
-      ; :fields-by-key fields-by-key
-      ; :keys/fields   field-keys
-      :keys/required required-keys
-      :keys/optional (into (sorted-set) optional-keys)
-      :keys/read-only (into (sorted-set) read-only-keys)
-      :required-newBuilder-params-by-key required-newBuilder-params-by-key
-      :require-types requires
-      :import-types imports
-      :autovalue? (boolean (:autovalue? node)))))
+    (cond-> (assoc base
+              :newBuilder newBuilder
+              :builder builder-node
+              :getters-by-key getters-by-key
+              :builder-setters-by-key builder-setters-by-key
+              ; :fields-by-key fields-by-key
+              ; :keys/fields   field-keys
+              :keys/required required-keys
+              :keys/optional (into (sorted-set) optional-keys)
+              :keys/read-only (into (sorted-set) read-only-keys)
+              :required-newBuilder-params-by-key required-newBuilder-params-by-key
+              :require-types requires
+              :import-types imports
+              :autovalue? (boolean (:autovalue? node)))
+      (seq builder-adders-by-key) (assoc :builder-adders-by-key builder-adders-by-key)
+      (seq paired-option-setters-by-key) (assoc :paired-option-setters-by-key paired-option-setters-by-key
+                                                :paired-option-keys paired-option-keys))))
 
 (defn analyze-variant-accessor
   [{:keys [deps] :as node}]
@@ -662,6 +917,14 @@
         getter-types (into #{} (map :returnType) (vals getters-by-key))
         {:keys [requires imports]} (classify-dependencies deps getter-types)
         {:keys [requires imports]} (merge-nested-deps {:requires requires :imports imports} (:nested base))]
+    (when (and (empty? getters-by-key)
+               (some (fn [m]
+                       (and (public? m)
+                            (or (static? m)
+                                (and (string/starts-with? (:name m) "with")
+                                     (> (count (:name m)) 4)))))
+                     (:methods node)))
+      (tel/log! :warn (str "Class " (:fqcn node) " categorized as :read-only with 0 public getters despite having public static methods or with* mutators")))
     (assoc base :getters-by-key getters-by-key
                 :require-types requires
                 :import-types imports)))
@@ -676,6 +939,14 @@
         getter-types (into #{} (map :returnType) (vals getters-by-key))
         {:keys [requires imports]} (classify-dependencies deps getter-types)
         {:keys [requires imports]} (merge-nested-deps {:requires requires :imports imports} (:nested base))]
+    (when (and (empty? getters-by-key)
+               (some (fn [m]
+                       (and (public? m)
+                            (or (static? m)
+                                (and (string/starts-with? (:name m) "with")
+                                     (> (count (:name m)) 4)))))
+                     (:methods node)))
+      (tel/log! :warn (str "Class " (:fqcn node) " categorized as :read-only with 0 public getters despite having public static methods or with* mutators")))
     (assoc base :getters-by-key getters-by-key
                 :require-types requires
                 :import-types imports)))
@@ -1249,6 +1520,29 @@
                 :require-types requires
                 :import-types imports)))
 
+(defn analyze-fluent-config-factory [{:keys [deps fluent-return-nodes] :as node}]
+  (let [base (analyze-factory node)
+        fluent-withers-by-return
+        (into {}
+              (keep (fn [[ret-fqcn ret-node]]
+                      (let [g (into (sorted-map)
+                                    (map (fn [m] [(u/property-key (:name m)) m]))
+                                    (getters ret-node))
+                            withers (fluent-withers-by-key ret-node g {:include-write-only? true})]
+                        (when (seq withers)
+                          [ret-fqcn withers]))))
+              fluent-return-nodes)
+        wither-types (into #{}
+                           (comp (mapcat vals)
+                                 (mapcat :parameters)
+                                 (map :type))
+                           (vals fluent-withers-by-return))
+        {:keys [requires imports]} (classify-dependencies deps wither-types)]
+    (-> base
+        (assoc :fluent-withers-by-return fluent-withers-by-return)
+        (update :require-types merge requires)
+        (update :import-types into imports))))
+
 (defn _analyze-class-node
   [{:keys [category] :as node}]
   {:post [(= category (:category %)) (contains? % :className)]}
@@ -1260,6 +1554,7 @@
     :client                (basic-info node)
     :collection-wrapper    (analyze-collection-wrapper node)
     :factory               (analyze-factory node)
+    :fluent-config-factory (analyze-fluent-config-factory node)
     :functional-interface  (basic-info node)
     :interface             (analyze-interface node)
     :pojo                  (analyze-pojo node)

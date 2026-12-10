@@ -5,7 +5,20 @@
             [gcp.global :as g]
             [gcp.storage.BlobWriteSessionConfigs :as BlobWriteSessionConfigs]
             [gcp.storage.custom.StorageRetryStrategy :as StorageRetryStrategy])
-  (:import (com.google.cloud.storage Storage StorageOptions)))
+  (:import (com.google.cloud.storage
+             GrpcStorageOptions
+             GrpcStorageOptions$Builder
+             HttpStorageOptions
+             Storage
+             StorageOptions
+             StorageOptions$Builder)))
+
+(def ^:private grpc-only-keys
+  #{:attemptDirectPath
+    :attemptDirectPathXdsOverInterconnect
+    :enableGrpcClientMetrics
+    :terminationAwaitJavaTimeDuration
+    :grpcInterceptorProvider})
 
 (def schema
   [:or
@@ -16,6 +29,7 @@
    (g/instance-schema com.google.cloud.storage.StorageOptions)
    [:maybe
     [:map {:closed true}
+     [:transport {:optional true} [:enum :http :grpc]]
      [:projectId {:optional true} :string]
      [:host {:optional true} :string]
      [:quotaProjectId {:optional true} :string]
@@ -42,7 +56,40 @@
      [:enableOtelMetrics {:optional true} :boolean]
      [:enableOtelDebugMetrics {:optional true} :boolean]
      [:meterProvider {:optional true} (g/instance-schema io.opentelemetry.api.metrics.MeterProvider)]
-     [:metricInterval {:optional true} :Duration]]]])
+     [:metricInterval {:optional true} :Duration]
+     [:attemptDirectPath {:optional true :write-only? true} :boolean]
+     [:attemptDirectPathXdsOverInterconnect {:optional true :write-only? true} :boolean]
+     [:enableGrpcClientMetrics {:optional true :write-only? true} :boolean]
+     [:terminationAwaitJavaTimeDuration {:optional true :write-only? true} :Duration]
+     [:grpcInterceptorProvider {:optional true :write-only? true} (g/instance-schema com.google.api.gax.grpc.GrpcInterceptorProvider)]]]])
+
+(defn- apply-common-options!
+  [^StorageOptions$Builder builder arg]
+  (some->> (get arg :projectId) (.setProjectId builder))
+  (some->> (get arg :quotaProjectId) (.setQuotaProjectId builder))
+  (some->> (get arg :host) (.setHost builder))
+  (some->> (get arg :apiTracerFactory) (.setApiTracerFactory builder))
+  (some->> (get arg :clientLibToken) (.setClientLibToken builder))
+  (some->> (get arg :clock) (.setClock builder))
+  (some->> (get arg :credentials) (.setCredentials builder))
+  (some->> (get arg :headerProvider) (.setHeaderProvider builder))
+  (some->> (get arg :universeDomain) (.setUniverseDomain builder))
+  (when (some? (get arg :useJwtAccessWithScope))
+    (.setUseJwtAccessWithScope builder (boolean (get arg :useJwtAccessWithScope))))
+  (when-let [retrySettings (get arg :retrySettings)]
+    (.setRetrySettings builder (gax-retrying/RetrySettings-from-edn retrySettings)))
+  (some->> (:openTelemetry arg) (.setOpenTelemetry builder))
+  (some->> (:blobWriteSessionConfig arg) BlobWriteSessionConfigs/from-edn (.setBlobWriteSessionConfig builder))
+  (some->> (:storageRetryStrategy arg) StorageRetryStrategy/from-edn (.setStorageRetryStrategy builder))
+  (when-some [transportOptions (get arg :transportOptions)]
+    (.setTransportOptions builder transportOptions))
+  (when (some? (get arg :enableOtelMetrics))
+    (.setEnableOtelMetrics builder (boolean (get arg :enableOtelMetrics))))
+  (when (some? (get arg :enableOtelDebugMetrics))
+    (.setEnableOtelDebugMetrics builder (boolean (get arg :enableOtelDebugMetrics))))
+  (some->> (get arg :meterProvider) (.setMeterProvider builder))
+  (some->> (get arg :metricInterval) (.setMetricInterval builder))
+  builder)
 
 (defn ^StorageOptions from-edn
   ([] (from-edn nil))
@@ -56,36 +103,34 @@
      (StorageOptions/getDefaultInstance)
 
      :else
-     (let [builder (StorageOptions/newBuilder)]
-       (some->> (get arg :projectId) (.setProjectId builder))
-       (some->> (get arg :quotaProjectId) (.setQuotaProjectId builder))
-       (some->> (get arg :host) (.setHost builder))
-       (some->> (get arg :apiTracerFactory) (.setApiTracerFactory builder))
-       (some->> (get arg :clientLibToken) (.setClientLibToken builder))
-       (some->> (get arg :clock) (.setClock builder))
-       (some->> (get arg :credentials) (.setCredentials builder))
-       (some->> (get arg :headerProvider) (.setHeaderProvider builder))
-       (some->> (get arg :universeDomain) (.setUniverseDomain builder))
-       (when (some? (get arg :useJwtAccessWithScope))
-         (.setUseJwtAccessWithScope builder (boolean (get arg :useJwtAccessWithScope))))
-       (when-let [retrySettings (get arg :retrySettings)]
-         (.setRetrySettings builder (gax-retrying/RetrySettings-from-edn retrySettings)))
-       (some->> (:openTelemetry arg) (.setOpenTelemetry builder))
-       (some->> (:blobWriteSessionConfig arg) BlobWriteSessionConfigs/from-edn (.setBlobWriteSessionConfig builder))
-       (some->> (:storageRetryStrategy arg) StorageRetryStrategy/from-edn (.setStorageRetryStrategy builder))
-       (when-some [transportOptions (get arg :transportOptions)]
-         (.setTransportOptions builder transportOptions))
-       (when (some? (get arg :enableOtelMetrics))
-         (.setEnableOtelMetrics builder (boolean (get arg :enableOtelMetrics))))
-       (when (some? (get arg :enableOtelDebugMetrics))
-         (.setEnableOtelDebugMetrics builder (boolean (get arg :enableOtelDebugMetrics))))
-       (some->> (get arg :meterProvider) (.setMeterProvider builder))
-       (some->> (get arg :metricInterval) (.setMetricInterval builder))
-       (.build builder)))))
+     (let [has-grpc-keys? (some #(contains? arg %) grpc-only-keys)
+           transport      (:transport arg)]
+       (when (and (= :http transport) has-grpc-keys?)
+         (throw (ex-info "gRPC-only StorageOptions keys cannot be used with :transport :http"
+                         {:arg arg})))
+       (if (or (= :grpc transport) has-grpc-keys?)
+         (let [^GrpcStorageOptions$Builder builder (StorageOptions/grpc)]
+           (apply-common-options! builder arg)
+           (when (some? (get arg :attemptDirectPath))
+             (.setAttemptDirectPath builder (boolean (get arg :attemptDirectPath))))
+           (when (some? (get arg :attemptDirectPathXdsOverInterconnect))
+             (.setAttemptDirectPathXdsOverInterconnect builder (boolean (get arg :attemptDirectPathXdsOverInterconnect))))
+           (when (some? (get arg :enableGrpcClientMetrics))
+             (.setEnableGrpcClientMetrics builder (boolean (get arg :enableGrpcClientMetrics))))
+           (some->> (get arg :terminationAwaitJavaTimeDuration)
+                    (.setTerminationAwaitJavaTimeDuration builder))
+           (some->> (get arg :grpcInterceptorProvider)
+                    (.setGrpcInterceptorProvider builder))
+           (.build builder))
+         (let [builder (StorageOptions/http)]
+           (apply-common-options! builder arg)
+           (.build builder)))))))
 
 (defn to-edn [^StorageOptions arg]
   {:post [(g/strict! :gcp.storage/StorageOptions %)]}
   (cond-> {:version (.getLibraryVersion arg)}
+    (instance? GrpcStorageOptions arg)    (assoc :transport :grpc)
+    (instance? HttpStorageOptions arg)    (assoc :transport :http)
     (.getProjectId arg)                   (assoc :projectId (.getProjectId arg))
     (.getHost arg)                        (assoc :host (.getHost arg))
     (.getQuotaProjectId arg)              (assoc :quotaProjectId (.getQuotaProjectId arg))

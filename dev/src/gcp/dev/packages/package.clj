@@ -560,16 +560,32 @@
         field-deps      (into (sorted-set) (mapcat (fn [f] (when-not (:private f) (extract-type-symbols (:type f)))) fields))
         method-deps     (into (sorted-set)
                               (mapcat (fn [m]
-                                        (concat (extract-type-symbols (:returnType m))
-                                                (mapcat #(extract-type-symbols (:type %)) (:parameters m))))
-                                      methods))
+                                        (let [ts (concat (extract-type-symbols (:returnType m))
+                                                         (mapcat #(extract-type-symbols (:type %)) (:parameters m)))]
+                                          (if (:private? m)
+                                            (filter native-types ts)
+                                            ts))))
+                              methods)
         ctor-deps       (into (sorted-set) (mapcat (fn [c] (mapcat #(extract-type-symbols (:type %)) (:parameters c))) ctors))
         extends-deps    (if (contains? ignore-extends-categories (:category node))
                           []
                           (into (sorted-set) (mapcat extract-type-symbols extends)))
         implements-deps (mapcat extract-type-symbols implements)
         nested-deps     (into (sorted-set) (mapcat extract-all-dependencies nested))
-        candidates      (reduce into #{} (list field-deps method-deps ctor-deps extends-deps implements-deps nested-deps subclasses))]
+        fluent-wither-deps (into (sorted-set)
+                                 (mapcat (fn [ret-node]
+                                           (let [self-sym (symbol (:fqcn ret-node))]
+                                             (mapcat (fn [m]
+                                                       (when (and (not (:private? m))
+                                                                  (not (:static? m))
+                                                                  (string/starts-with? (:name m) "with")
+                                                                  (> (count (:name m)) 4)
+                                                                  (= 1 (count (:parameters m)))
+                                                                  (= self-sym (:returnType m)))
+                                                         (extract-type-symbols (:type (first (:parameters m))))))
+                                                     (:methods ret-node)))))
+                                 (vals (:fluent-return-nodes node)))
+        candidates      (reduce into #{} (list field-deps method-deps ctor-deps extends-deps implements-deps nested-deps fluent-wither-deps subclasses))]
     (into #{}
           (comp
             (map
@@ -644,12 +660,17 @@
                                   (when (some #(string/starts-with? dep-str %) (:package-prefixes spkg))
                                     (reduced spkg)))
                                 nil support-pkgs)))
+        exempt?           (fn [dep]
+                            (let [dep-str (str dep)]
+                              (or (contains? exempt-types dep-str)
+                                  (when (u/nested-fqcn? dep)
+                                    (contains? exempt-types (:parent-fqcn (u/split-fqcn dep-str)))))))
         unresolved        (into #{}
                                 (filter (fn [dep]
                                           (and (not (native-types dep))
                                                (not (scalars dep))
                                                (not (collections dep))
-                                               (not (exempt-types dep))
+                                               (not (exempt? dep))
                                                (not (opaque-types dep))
                                                (not (peer? dep))
                                                (not (nested? dep))
@@ -749,7 +770,7 @@
                                               {:missing missing}))))
         peer-mappings     (reduce
                             (fn [acc peer]
-                              (if (or (exempt-types (str peer)) (opaque-types (str peer)))
+                              (if (or (exempt? peer) (opaque-types (str peer)))
                                 acc
                                 (if-let [custom (get custom-namespace-mappings (str peer))]
                                   (assoc acc peer custom)

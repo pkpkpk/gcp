@@ -86,6 +86,8 @@
     java.lang.Object  object?
     java.util.UUID    uuid?
     java.nio.file.Path some?
+    java.util.concurrent.Executor some?
+    java.time.Duration some?
     int     int?
     long    int?
     byte    int?
@@ -239,6 +241,9 @@
   (case t
     java.lang.Throwable '(Throwable->map arg)
     java.sql.ResultSet arg
+    java.util.OptionalLong (list 'when (list '.isPresent arg) (list '.getAsLong arg))
+    java.util.OptionalInt (list 'when (list '.isPresent arg) (list '.getAsInt arg))
+    java.util.OptionalDouble (list 'when (list '.isPresent arg) (list '.getAsDouble arg))
     (java.time.Duration
       java.time.OffsetDateTime) arg
     (throw (ex-info (str "missing invoke-native-to-edn branch for " t) {:type t :arg arg}))))
@@ -337,13 +342,23 @@
                             (invoke-foreign-from-edn binding-ns (first parameter-type) arg))
 
       [(:or :array :list :set :iterable)
-       (:or :peer :nested :sibling :foreign :custom :support :self :enum)] (let [[_ element-type] parameter-type
-                                                                                 [_ element-category] type-category
-                                                                                 from-edn (resolve-from-edn-var deps element-category element-type)
-                                                                                 ls (list 'mapv from-edn arg)]
-                                                                             (if (= :array (first type-category))
-                                                                               (list 'into-array (symbol (short-java-name element-type)) ls)
-                                                                               ls))
+       (:or :peer :nested :sibling :foreign :custom :support :self :enum)]
+      (let [[_ element-type] parameter-type
+            [_ element-category] type-category]
+        (if (and (#{:nested :sibling} element-category)
+                 (contains? (:client-option-types deps) element-type))
+          ;; :nested/client-options takes one EDN option map and expands it via *-Array-from-edn;
+          ;; mapping *-from-edn would hit `reduced` on the first key and drop remaining options.
+          (let [array-from-edn (symbol (string/replace (nested-from-edn element-type) #"-from-edn$" "-Array-from-edn"))
+                arr-call       (list array-from-edn arg)]
+            (if (= :array (first type-category))
+              arr-call
+              (list 'vec arr-call)))
+          (let [from-edn (resolve-from-edn-var deps element-category element-type)
+                ls       (list 'mapv from-edn arg)]
+            (if (= :array (first type-category))
+              (list 'into-array (symbol (short-java-name element-type)) ls)
+              ls))))
 
       [:map :scalar
        (:or :scalar :generic)] (let [K (second parameter-type)]
@@ -602,11 +617,15 @@
         other (remove (set intersected) factory-methods)
         _ (assert (= (+ (count other) (count intersected)) (count factory-methods)))
         ;; more specific intersectional conditionals must come before less specific conditionals
-        methods (into (vec other) (sort-by (comp count :parameters) > intersected))
+        ;; Sort non-intersecting overloads DESC by parameter count too so multi-param methods
+        ;; (e.g. RangeSpec.of(begin, maxLength)) match before overlapping 1-param methods (beginAt(begin)).
+        methods (into (vec (sort-by (comp count :parameters) > other))
+                      (sort-by (comp count :parameters) > intersected))
         branch-rf (fn [acc {:keys [parameters] :as method}]
                     (cond
                       (empty? parameters)
-                      (conj acc '(empty? arg)
+                      ;; Guard with map? so scalar sugar inputs (e.g. 123) never hit (empty? 123).
+                      (conj acc '(or (nil? arg) (and (map? arg) (empty? arg)))
                                 (list (symbol (str class-sym "/" (:name method)))))
 
                       (= 1 (count parameters))
@@ -667,18 +686,140 @@
 
 (defn- emit-factory-to-edn [node] nil)
 
+(defn- emit-fluent-config-factory-from-edn
+  [{:keys [methods-by-name fluent-withers-by-return deps] :as node}]
+  (let [class-sym (class-sym node)
+        branches (mapcat
+                   (fn [[method-name methods]]
+                     (let [k (keyword method-name)
+                           call (if (= 1 (count methods))
+                                  (let [{:keys [parameters returnType]} (first methods)
+                                        withers (get fluent-withers-by-return (str returnType))]
+                                    (if (and (empty? parameters) (seq withers))
+                                      (let [base-call (invoke-static class-sym method-name)
+                                            cfg-sym (gensym "cfg")
+                                            clauses (mapcat
+                                                      (fn [[wk wm]]
+                                                        (let [p-type (:type (first (:parameters wm)))
+                                                              m-sym (symbol (str "." (:name wm)))
+                                                              val-form (convert-param-type-from-edn deps p-type `(~wk ~cfg-sym))]
+                                                          [`(~'some? (~wk ~cfg-sym)) `(~m-sym ~val-form)]))
+                                                      withers)]
+                                        `(~'let [~cfg-sym (~k ~'arg)]
+                                           (~'cond-> ~base-call
+                                             ~@clauses)))
+                                      (if (empty? parameters)
+                                        (invoke-static class-sym method-name)
+                                        (let [args (if (= 1 (count parameters))
+                                                     [(convert-param-type-from-edn deps (get-in parameters [0 :type]) `(~'get ~'arg ~k))]
+                                                     (map-indexed (fn [i p]
+                                                                    (convert-param-type-from-edn deps (:type p) `(~'nth (~'get ~'arg ~k) ~i)))
+                                                                  parameters))]
+                                          (apply invoke-static class-sym method-name args)))))
+                                  (let [overloads (sort-by (comp count :parameters) < methods)
+                                        body (reduce
+                                               (fn [else-branch {:keys [parameters]}]
+                                                 (let [arg-form `(~'get ~'arg ~k)
+                                                       call (let [args (if (= 1 (count parameters))
+                                                                         [(convert-param-type-from-edn deps (get-in parameters [0 :type]) arg-form)]
+                                                                         (map-indexed (fn [i p]
+                                                                                        (convert-param-type-from-edn deps (:type p) `(~'nth ~arg-form ~i)))
+                                                                                      parameters))]
+                                                              (apply invoke-static class-sym method-name args))]
+                                                   (if (empty? parameters)
+                                                     call
+                                                     (let [pred (if (= 1 (count parameters))
+                                                                  (from-edn-param-predicate-test deps (get-in parameters [0 :type]) arg-form)
+                                                                  `(and (vector? ~arg-form) (= ~(count parameters) (count ~arg-form))))]
+                                                       (if (= else-branch :fail)
+                                                         call
+                                                         `(~'if ~pred ~call ~else-branch))))))
+                                               :fail
+                                               (reverse overloads))]
+                                    body))]
+                       [k call]))
+                   methods-by-name)]
+    (defn-from-edn node
+                   (if (= 2 (count branches))
+                     (let [[k call] branches]
+                       `(~'when (~'contains? ~'arg ~k) ~call))
+                     `(~'case (~'first (~'keys ~'arg))
+                        ~@branches)))))
+
 #!----------------------------------------------------------------------------------------------------------------------
+
+(declare from-edn-key-branch-test to-edn-branch-test)
+
+(defn- static-factory-fluent-withers-from-edn
+  "Emits from-edn for an immutable static-factory + fluent with*() value class
+   by starting from the 0-arg static factory and threading present wither keys via cond->."
+  [{:keys [deps factory-methods withers-by-key]} class-sym]
+  (let [init-form (invoke-static class-sym (get-in factory-methods [0 :name]))
+        branches  (mapcat
+                    (fn [[k wither]]
+                      (let [p0-type (get-in wither [:parameters 0 :type])
+                            test    (from-edn-key-branch-test deps wither k 'arg)
+                            call    `(~(symbol (str "." (:name wither)))
+                                      ~(convert-param-type-from-edn deps p0-type (list 'get 'arg k)))]
+                        [test call]))
+                    withers-by-key)]
+    `(~'cond-> ~init-form ~@branches)))
+
+(defn- static-factory-subclass-withers-from-edn
+  "Emits from-edn for an abstract factory class returning direct nested subclasses
+   (e.g. FlushPolicy.maxFlushSize/minFlushSize), chaining any extra fluent with*() methods."
+  [{:keys [deps gcp/key fqcn subclass-variants]} class-sym]
+  (let [ordered  (sort-by (fn [{:keys [factory-keys sub-node]}]
+                            [(- (count factory-keys)) (:fqcn sub-node)])
+                          subclass-variants)
+        branches (mapcat
+                   (fn [{:keys [factory factory-keys extra-withers]}]
+                     (let [cond-form (cond
+                                       (empty? factory-keys) true
+                                       (= 1 (count factory-keys)) (list 'contains? 'arg (first factory-keys))
+                                       :else `(~'and ~@(map #(list 'contains? 'arg %) factory-keys)))
+                           init-call (apply invoke-static
+                                            class-sym
+                                            (:name factory)
+                                            (map (fn [p]
+                                                   (convert-param-type-from-edn
+                                                     deps
+                                                     (:type p)
+                                                     (list 'get 'arg (u/property-key (:name p)))))
+                                                 (:parameters factory)))
+                           body      (if (seq extra-withers)
+                                       (let [wither-steps (mapcat
+                                                            (fn [[k wither]]
+                                                              (let [p0-type (get-in wither [:parameters 0 :type])
+                                                                    test    (from-edn-key-branch-test deps wither k 'arg)
+                                                                    call    `(~(symbol (str "." (:name wither)))
+                                                                              ~(convert-param-type-from-edn deps p0-type (list 'get 'arg k)))]
+                                                                [test call]))
+                                                            extra-withers)]
+                                         `(~'cond-> ~init-call ~@wither-steps))
+                                       init-call)]
+                       [cond-form body]))
+                   ordered)
+        has-default? (true? (first (take-last 2 branches)))
+        final-branches (if has-default?
+                         branches
+                         (concat branches
+                                 [:else `(~'throw (~'ex-info ~(str "failed to match edn for " fqcn)
+                                                             {:arg ~'arg :key ~key}))]))]
+    `(~'cond ~@final-branches)))
 
 (defn- emit-static-factory-from-edn
   [{:keys [deps factory-methods strategy] :as node}]
   (let [class-sym (class-sym node)
         body      (case strategy
-                    :single-method-no-param (invoke-static class-sym (get-in factory-methods [0 :name]))
+                    :fluent-withers            (static-factory-fluent-withers-from-edn node class-sym)
+                    :subclass-withers          (static-factory-subclass-withers-from-edn node class-sym)
+                    :single-method-no-param    (invoke-static class-sym (get-in factory-methods [0 :name]))
                     :single-method-single-param (static-factory-from-edn-body:single-method-single-param node class-sym)
-                    :map-keys (invoke-static-method-via-map-keys-from-edn deps class-sym (first factory-methods))
-                    :intersecting-with-sugar (static-factory-from-edn-body:intersecting-params node class-sym true)
-                    :intersecting-no-sugar (static-factory-from-edn-body:intersecting-params node class-sym false)
-                    :cond (static-factory-from-edn-body:cond node class-sym))]
+                    :map-keys                  (invoke-static-method-via-map-keys-from-edn deps class-sym (first factory-methods))
+                    :intersecting-with-sugar   (static-factory-from-edn-body:intersecting-params node class-sym true)
+                    :intersecting-no-sugar     (static-factory-from-edn-body:intersecting-params node class-sym false)
+                    :cond                      (static-factory-from-edn-body:cond node class-sym))]
     (defn-from-edn node body)))
 
 (defn- resolve-factory-method-getters [getters-by-key method]
@@ -707,15 +848,23 @@
         ;; sort by count DESC to ensure that the most specific factory is matched first,
         ;; and zero-arg factories (fallbacks) are last.
         methods (sort-by (comp count :parameters) > factory-methods)
+        optional-primitives '#{java.util.OptionalLong java.util.OptionalInt java.util.OptionalDouble}
         branches (reduce
                    (fn [acc method]
                      (try
                        (let [mappings (resolve-factory-method-getters getters-by-key method)
                              conditions (map
                                           (fn [{:keys [param getter instance-check?]}]
-                                            (let [getter-expr (list (symbol (str "." (:name getter))) 'arg)]
-                                              (if instance-check?
+                                            (let [getter-expr (list (symbol (str "." (:name getter))) 'arg)
+                                                  rt          (:returnType getter)]
+                                              (cond
+                                                instance-check?
                                                 `(~'and ~getter-expr (~'instance? ~(symbol (short-java-name (:type param))) ~getter-expr))
+
+                                                (contains? optional-primitives rt)
+                                                (list '.isPresent getter-expr)
+
+                                                :else
                                                 getter-expr)))
                                           mappings)
                              condition (if (seq conditions)
@@ -726,8 +875,12 @@
                              result (into {}
                                           (map
                                             (fn [{:keys [param getter]}]
-                                              [(keyword (:name param))
-                                               (emit-invoke-getter-to-edn deps (assoc getter :returnType (:type param)) 'arg)])
+                                              (let [rt          (:returnType getter)
+                                                    getter-spec (if (contains? optional-primitives rt)
+                                                                  getter
+                                                                  (assoc getter :returnType (:type param)))]
+                                                [(keyword (:name param))
+                                                 (emit-invoke-getter-to-edn deps getter-spec 'arg)]))
                                             mappings))]
                          (conj acc condition result))
                        (catch Exception _ acc)))
@@ -736,28 +889,47 @@
     `(~'cond ~@branches :else (throw (ex-info "failed to match edn for static-factory cond body" {:arg ~'arg :key ~(:gcp/key node)})))))
 
 (defn- emit-static-factory-to-edn
-  [{:keys [deps getters-by-key strategy] :as node}]
-  (if (empty? getters-by-key)
+  [{:keys [deps getters-by-key strategy subclass-variants fqcn gcp/key] :as node}]
+  (cond
+    (= strategy :subclass-withers)
+    (let [branches (mapcat
+                     (fn [{:keys [sub-node]}]
+                       [(list 'instance? (symbol (short-java-name (:fqcn sub-node))) 'arg)
+                        (list (symbol (nested-to-edn (:fqcn sub-node))) 'arg)])
+                     subclass-variants)]
+      (defn-to-edn node
+        `(~'cond
+           ~@branches
+           :else (~'throw (~'ex-info ~(str "failed to match subclass for " fqcn)
+                                     {:arg ~'arg :key ~key})))))
+
+    (empty? getters-by-key)
     `(~'defn ~(to-edn-function-name node) [~'arg]
-       ~(list 'throw (list 'Exception. (str "to-edn is not supported for type " (:fqcn node)))))
-    (if (= strategy :cond)
-      (defn-to-edn node (static-factory-to-edn-body:cond node))
-      (let [[required-fields optional-fields] (reduce (fn [[req opt] [k v]]
-                                                        (if (:required? v)
-                                                          [(conj req [k v]) opt]
-                                                          [req (conj opt [k v])]))
-                                                      [[] []]
-                                                      getters-by-key)
-            base-map  (into {}
-                            (for [[field-key getter] required-fields]
-                              [field-key (emit-invoke-getter-to-edn deps getter 'arg)]))
-            opt-steps (for [[field-key getter] optional-fields]
-                        [(invoke-method getter 'arg) (list 'assoc field-key (emit-invoke-getter-to-edn deps getter 'arg))])]
-        (defn-to-edn node
-          (if (empty? optional-fields)
-            base-map
-            `(~'cond-> ~base-map
-               ~@(mapcat identity opt-steps))))))))
+       ~(list 'throw (list 'Exception. (str "to-edn is not supported for type " fqcn))))
+
+    (= strategy :cond)
+    (defn-to-edn node (static-factory-to-edn-body:cond node))
+
+    :else
+    (let [[required-fields optional-fields] (reduce (fn [[req opt] [k v]]
+                                                      (if (:required? v)
+                                                        [(conj req [k v]) opt]
+                                                        [req (conj opt [k v])]))
+                                                    [[] []]
+                                                    getters-by-key)
+          base-map  (into {}
+                          (for [[field-key getter] required-fields]
+                            [field-key (emit-invoke-getter-to-edn deps getter 'arg)]))
+          opt-steps (for [[field-key getter] optional-fields]
+                      [(if (= strategy :fluent-withers)
+                         (to-edn-branch-test deps getter 'arg)
+                         (invoke-method getter 'arg))
+                       (list 'assoc field-key (emit-invoke-getter-to-edn deps getter 'arg))])]
+      (defn-to-edn node
+        (if (empty? optional-fields)
+          base-map
+          `(~'cond-> ~base-map
+             ~@(mapcat identity opt-steps)))))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! :union-abstract
@@ -868,6 +1040,7 @@
           invocation))
       (case returnType
         java.lang.String (list 'some->> invocation (list 'not= ""))
+        (java.util.OptionalLong java.util.OptionalInt java.util.OptionalDouble) (list '.isPresent invocation)
         com.google.protobuf.Value (list 'not= "KIND_NOT_SET" (list '.name (list '.getKindCase invocation)))
         com.google.protobuf.ProtocolStringList (list 'seq invocation)
         invocation))))
@@ -886,16 +1059,102 @@
 #!----------------------------------------------------------------------------------------------------------------------
 #! :accessor-with-builder
 
+(defn- emit-adder-branch
+  "Emits builder add*(...) calls for a property backed by :builder-adders-by-key."
+  [deps k {:keys [iterable-adder multi-arg-adder]}]
+  (let [arg-seq (list 'get 'arg k)]
+    (cond
+      (and iterable-adder multi-arg-adder)
+      (let [elem-type   (get-in iterable-adder [:parameters 0 :type 1])
+            iter-method (symbol (str "." (:name iterable-adder)))
+            ma-method   (symbol (str "." (:name multi-arg-adder)))
+            ma-params   (:parameters multi-arg-adder)
+            ma-keys     (:param-keys multi-arg-adder)
+            k0          (first ma-keys)
+            extra-cond  (if (= 2 (count ma-keys))
+                          (list 'some? (list 'get 'item (second ma-keys)))
+                          `(~'and ~@(map #(list 'some? (list 'get 'item %)) (rest ma-keys))))
+            ma-args     (mapv (fn [p pk]
+                                (convert-param-type-from-edn deps (:type p) (list 'get 'item pk)))
+                              ma-params
+                              ma-keys)
+            scalar-pred (from-edn-param-predicate-test deps elem-type 'item)
+            ;; Wrap single element with Collections/singletonList so Java calls add*(Iterable)
+            ;; unambiguously without matching any varargs add*(T...) overload.
+            singleton   (fn [x] (list 'java.util.Collections/singletonList x))]
+        `(~'when (~'seq ~arg-seq)
+           (~'doseq [~'item ~arg-seq]
+             (~'if ~scalar-pred
+               (~iter-method ~'builder ~(singleton (convert-param-type-from-edn deps elem-type 'item)))
+               (~'if ~extra-cond
+                 (~ma-method ~'builder ~@ma-args)
+                 (~iter-method ~'builder ~(singleton (convert-param-type-from-edn deps elem-type (list 'get 'item k0)))))))))
+
+      iterable-adder
+      (let [iter-method (symbol (str "." (:name iterable-adder)))
+            param-type  (get-in iterable-adder [:parameters 0 :type])]
+        `(~'when (~'seq ~arg-seq)
+           (~iter-method ~'builder ~(convert-param-type-from-edn deps param-type arg-seq))))
+
+      :else
+      (let [ma-method (symbol (str "." (:name multi-arg-adder)))
+            ma-args   (mapv (fn [p pk]
+                              (convert-param-type-from-edn deps (:type p) (list 'get 'item pk)))
+                            (:parameters multi-arg-adder)
+                            (:param-keys multi-arg-adder))]
+        `(~'when (~'seq ~arg-seq)
+           (~'doseq [~'item ~arg-seq]
+             (~ma-method ~'builder ~@ma-args)))))))
+
+(defn- emit-paired-option-setter-branch
+  "Emits a builder branch for paired 2-arg option setters (e.g. CopyRequest.Builder.setTarget(BlobInfo|BlobId, Iterable)).
+   Dispatches on the primary value using global/valid? and always passes an Iterable (defaulting to [] when opts are omitted)
+   so Clojure selects the Iterable overload rather than varargs."
+  [deps k {:keys [opt-key opt-type methods]}]
+  (let [val-sym  (symbol (str (name k) "-val"))
+        opts-sym (symbol (str (name k) "-opts"))
+        opts-arg (list 'get 'arg opt-key)
+        opts-vec `(~'if (~'seq ~opts-arg)
+                    ~(convert-param-type-from-edn deps opt-type opts-arg)
+                    [])
+        call-for (fn [m]
+                   (let [p0-type (get-in m [:parameters 0 :type])]
+                     `(~(symbol (str "." (:name m))) ~'builder
+                       ~(convert-param-type-from-edn deps p0-type val-sym)
+                       ~opts-sym)))
+        dispatch (if (= 1 (count methods))
+                   (call-for (first methods))
+                   (let [clauses (mapcat (fn [m]
+                                           [(list 'global/valid? (u/fqcn->gcp-key (get-in m [:parameters 0 :type])) val-sym)
+                                            (call-for m)])
+                                         (butlast methods))]
+                     `(~'cond
+                        ~@clauses
+                        :else ~(call-for (last methods)))))]
+    `(~'when (~'some? (~'get ~'arg ~k))
+       (~'let [~val-sym (~'get ~'arg ~k)
+               ~opts-sym ~opts-vec]
+         ~dispatch))))
+
 (defn emit-accessor-with-builder-from-edn
-  [{:keys [deps newBuilder] :as node}]
-  (let [class-sym (class-sym node)
-        body `(~'let [~'builder ~(invoke-static-method-via-map-keys-from-edn deps class-sym newBuilder)]
-                ~@(map
-                    (fn [[k method]]
-                      (list 'when (from-edn-key-branch-test deps method k 'arg)
-                        (invoke-instance-method-from-edn deps method 'builder)))
-                    (or (:builder-setters-by-key node) (:setters-by-key node)))
-                (~'.build ~'builder))]
+  [{:keys [deps newBuilder builder-adders-by-key paired-option-setters-by-key] :as node}]
+  (let [class-sym       (class-sym node)
+        setter-branches (map (fn [[k method]]
+                               [k (list 'when (from-edn-key-branch-test deps method k 'arg)
+                                    (invoke-instance-method-from-edn deps method 'builder))])
+                             (or (:builder-setters-by-key node) (:setters-by-key node)))
+        paired-branches (map (fn [[k spec]]
+                               [k (emit-paired-option-setter-branch deps k spec)])
+                             paired-option-setters-by-key)
+        adder-branches  (map (fn [[k adder-spec]]
+                               [k (emit-adder-branch deps k adder-spec)])
+                             builder-adders-by-key)
+        ordered-forms   (->> (concat setter-branches paired-branches adder-branches)
+                             (sort-by first)
+                             (map second))
+        body            `(~'let [~'builder ~(invoke-static-method-via-map-keys-from-edn deps class-sym newBuilder)]
+                           ~@ordered-forms
+                           (~'.build ~'builder))]
     (defn-from-edn node body)))
 
 (defn emit-accessor-with-builder-to-edn
@@ -1433,12 +1692,20 @@
       [(emit-factory-from-edn node)
        (when to-edn? (emit-factory-to-edn node))]
 
+      :fluent-config-factory
+      [(emit-fluent-config-factory-from-edn node)
+       (when to-edn? (emit-factory-to-edn node))]
+
       (throw (Exception. (str "bindings unimplemented for category " category " for class " (:fqcn node)))))))
 
 (defn- emit-schema [node]
   (when-not (#{:client} (:category node))
     `(~'def ~(var-symbol node "schema") ~(m/->schema node))))
 
+;; Note: analyzer/basic-info already flattens all descendant nested nodes in post-order
+;; (children before parents) into (:nested node), while still preserving each child's own
+;; :nested vector for builder lookup. Iterating linearly avoids duplicate definitions for
+;; grandchild classes (e.g. Storage$ComposeRequest$SourceBlob, SignUrlOption$Option).
 (defn- emit-all-nested-forms
   ([node]
    (emit-all-nested-forms node []))
@@ -1447,7 +1714,7 @@
      (fn [acc nested-node]
        (if (= :nested/builder (get nested-node :category))
          acc
-         (-> (emit-all-nested-forms nested-node acc)
+         (-> acc
              (into (emit-class-bindings nested-node))
              (conj (emit-schema nested-node)))))
      acc
@@ -1462,9 +1729,9 @@
      (fn [acc nested-node]
        (if (contains? #{:nested/builder} (:category nested-node))
          acc
-         (let [acc (conj acc (var-symbol nested-node "from-edn")
-                             (var-symbol nested-node "to-edn"))]
-           (collect-declarations nested-node acc))))
+         (conj acc
+               (var-symbol nested-node "from-edn")
+               (var-symbol nested-node "to-edn"))))
      acc
      (:nested node))))
 
@@ -1477,8 +1744,7 @@
      (fn [acc nested-node]
        (if (contains? #{:nested/builder} (:category nested-node))
          acc
-         (-> (collect-registry-entries (:nested nested-node) acc)
-             (conj [(:gcp/key nested-node) (symbol (var-name nested-node "schema"))]))))
+         (conj acc [(:gcp/key nested-node) (symbol (var-name nested-node "schema"))])))
      acc
      (:nested node))))
 

@@ -5,13 +5,13 @@
    :file-git-sha "ea3067e8ff721dec38528af2a8da1c7d5ce32932"
    :fqcn "com.google.cloud.storage.BlobInfo"
    :gcp.dev/certification
-     {:base-seed 1796776450985
+     {:base-seed 1796918233817
       :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :passed-stages
-        {:smoke 1796776450985 :standard 1796776450986 :stress 1796776450987}
+        {:smoke 1796918233817 :standard 1796918233818 :stress 1796918233819}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-09T00:34:12.569655211Z"}}
+        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
+      :timestamp "2026-12-10T15:57:15.068408683Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.Acl :as Acl]
             [gcp.storage.BlobId :as BlobId])
@@ -29,8 +29,6 @@
          Retention$Mode-to-edn
          Retention-from-edn
          Retention-to-edn
-         Retention$Mode-from-edn
-         Retention$Mode-to-edn
          ObjectContexts-from-edn
          ObjectContexts-to-edn
          ObjectCustomContextPayload-from-edn
@@ -70,13 +68,6 @@
      :optional true,
      :doc "Returns the SHA256 hash of the encryption key."}
     [:string {:min 1, :gen/max 1}]]])
-
-(def Retention$Mode-schema
-  [:enum
-   {:closed true,
-    :doc nil,
-    :gcp/category :nested/string-enum,
-    :gcp/key :gcp.storage/BlobInfo.Retention.Mode} "UNLOCKED" "LOCKED"])
 
 (def Retention$Mode-schema
   [:enum

@@ -5,13 +5,34 @@
    [gcp.dwim :as dwim]
    [gcp.global :as g]
    [gcp.storage]
+   [gcp.storage.BlobAppendableUploadConfig :as BlobAppendableUploadConfig]
+   [gcp.storage.FlushPolicy :as FlushPolicy]
+   [gcp.storage.RangeSpec :as RangeSpec]
+   [gcp.storage.Storage :as S]
    [gcp.storage.core :as gsc]
    [gcp.storage.custom.Cors :as Cors]
+   [gcp.storage.custom.PostPolicyV4 :as PostPolicyV4]
    [gcp.storage.custom.StorageOptions :as SO]
    [gcp.storage.custom.StorageRetryStrategy :as SRS])
   (:import
-   (com.google.cloud.storage StorageOptions StorageRetryStrategy)
+   (com.google.cloud.storage
+     BlobAppendableUploadConfig
+     FlushPolicy$MaxFlushSizeFlushPolicy
+     FlushPolicy$MinFlushSizeFlushPolicy
+     GrpcStorageOptions
+     HttpStorageOptions
+     PostPolicyV4
+     PostPolicyV4$PostConditionsV4
+     PostPolicyV4$PostFieldsV4
+     PostPolicyV4$PostPolicyV4Document
+     RangeSpec
+     Storage$ComposeRequest
+     Storage$CopyRequest
+     StorageBatch
+     StorageOptions
+     StorageRetryStrategy)
    (java.io ByteArrayInputStream ByteArrayOutputStream File)
+   (java.net URI)
    (java.util.concurrent TimeUnit)))
 
 (def client (gsc/client))
@@ -136,14 +157,220 @@
 
   (testing "move-blob (->BlobMove)"
     (let [req {:source {:bucket "b1" :name "n1"}
-               :target {:bucket "b2" :name "n2"}}]
+               :target {:bucket "b2" :name "n2"}}
+          req-with-opts (assoc req
+                               :sourceOptions {:metagenerationMatch 1 :userProject "p1"}
+                               :targetOptions {:doesNotExist true :userProject "p2"})
+          built (S/MoveBlobRequest-from-edn req-with-opts)]
       (is (= {:op :gcp.storage/BlobMove :request req} (gsc/->BlobMove [req])))
       (is (= {:op :gcp.storage/BlobMove :storage client :request req} (gsc/->BlobMove [client req])))
-      (is (= {:op :gcp.storage/BlobMove :request req} (gsc/->BlobMove [{:request req}])))))
+      (is (= {:op :gcp.storage/BlobMove :request req} (gsc/->BlobMove [{:request req}])))
+      (is (= {:op :gcp.storage/BlobMove :request req-with-opts} (gsc/->BlobMove [req-with-opts])))
+      (is (= 2 (count (.getSourceOptions built))))
+      (is (= 2 (count (.getTargetOptions built))))))
+
+  (testing "copy-blob (->BlobCopy)"
+    (let [src-id {:bucket "src-b" :name "src-o"}
+          dst-id {:bucket "dst-b" :name "dst-o"}
+          dst-info {:blobId dst-id :contentType "text/plain"}
+          req-id {:source src-id :target dst-id}
+          req-info {:source "gs://src-b/src-o"
+                    :target dst-info
+                    :sourceOptions {:metagenerationMatch 1 :userProject "p1"}
+                    :targetOptions {:doesNotExist true :userProject "p2"}
+                    :megabytesCopiedPerChunk 16}
+          built-id (S/CopyRequest-from-edn req-id)
+          built-info (S/CopyRequest-from-edn req-info)]
+      (is (= {:op :gcp.storage/BlobCopy :request req-id} (gsc/->BlobCopy [req-id])))
+      (is (= {:op :gcp.storage/BlobCopy :request req-info} (gsc/->BlobCopy [{:request req-info}])))
+      (is (= {:op :gcp.storage/BlobCopy :request built-id} (gsc/->BlobCopy [built-id])))
+      (is (= {:op :gcp.storage/BlobCopy :storage client :request req-info} (gsc/->BlobCopy [client req-info])))
+      (is (= {:op :gcp.storage/BlobCopy :request {:source src-id :target dst-id}}
+             (gsc/->BlobCopy [src-id dst-id])))
+      (is (= {:op :gcp.storage/BlobCopy :request {:source src-id :target dst-info}}
+             (gsc/->BlobCopy [src-id dst-info])))
+      (is (= {:op :gcp.storage/BlobCopy :storage client :request {:source src-id :target dst-info}}
+             (gsc/->BlobCopy [client src-id dst-info])))
+      (is (= {:op :gcp.storage/BlobCopy :request {:source src-id :target dst-info :targetOptions {:doesNotExist true}}}
+             (gsc/->BlobCopy [src-id dst-info {:doesNotExist true}])))
+      (is (= {:op :gcp.storage/BlobCopy :storage client :request {:source src-id :target dst-info :targetOptions {:doesNotExist true}}}
+             (gsc/->BlobCopy [client src-id dst-info {:doesNotExist true}])))
+      (is (= {:op :gcp.storage/BlobCopy :request {:source src-id :target dst-id}}
+             (gsc/->BlobCopy ["src-b" "src-o" "dst-b" "dst-o"])))
+      (is (= {:op :gcp.storage/BlobCopy :storage client :request {:source src-id :target dst-id}}
+             (gsc/->BlobCopy [client "src-b" "src-o" "dst-b" "dst-o"])))
+      (is (instance? Storage$CopyRequest built-id))
+      (is (false? (.overrideInfo built-id)))
+      (is (true? (.overrideInfo built-info)))
+      (is (= "text/plain" (.getContentType (.getTarget built-info))))
+      (is (= 2 (count (.getSourceOptions built-info))))
+      (is (= 2 (count (.getTargetOptions built-info))))
+      (is (= 16 (.getMegabytesCopiedPerChunk built-info)))))
 
   (testing "sign-blob-url (->BlobSignUrl)"
     (is (= {:op :gcp.storage/BlobSignUrl :blobInfo blob-info :duration 60 :unit TimeUnit/SECONDS}
-           (gsc/->BlobSignUrl [blob-info 60 TimeUnit/SECONDS])))))
+           (gsc/->BlobSignUrl [blob-info 60 TimeUnit/SECONDS]))))
+
+  (testing "sign-post-policy-v4 (->BlobSignPostPolicyV4)"
+    (let [fields {:acl "public-read" :contentType "image/jpeg"}
+          conds  [{:type "MATCHES" :field "content-type" :value "image/jpeg"}]
+          opts   {:withVirtualHostedStyle true}]
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS}
+             (gsc/->BlobSignPostPolicyV4 [blob-info 7 TimeUnit/DAYS])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :fields fields :conditions conds :opts opts}
+             (gsc/->BlobSignPostPolicyV4 [{:blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :fields fields :conditions conds :opts opts}])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :storage client :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS}
+             (gsc/->BlobSignPostPolicyV4 [client blob-info 7 TimeUnit/DAYS])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :fields fields}
+             (gsc/->BlobSignPostPolicyV4 [blob-info 7 TimeUnit/DAYS fields])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :conditions conds}
+             (gsc/->BlobSignPostPolicyV4 [blob-info 7 TimeUnit/DAYS conds])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :opts opts}
+             (gsc/->BlobSignPostPolicyV4 [blob-info 7 TimeUnit/DAYS opts])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :opts {}}
+             (gsc/->BlobSignPostPolicyV4 [blob-info 7 TimeUnit/DAYS {}])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :storage client :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :fields fields}
+             (gsc/->BlobSignPostPolicyV4 [client blob-info 7 TimeUnit/DAYS fields])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :storage client :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :conditions conds}
+             (gsc/->BlobSignPostPolicyV4 [client blob-info 7 TimeUnit/DAYS conds])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :storage client :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :opts opts}
+             (gsc/->BlobSignPostPolicyV4 [client blob-info 7 TimeUnit/DAYS opts])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :fields fields :conditions conds}
+             (gsc/->BlobSignPostPolicyV4 [blob-info 7 TimeUnit/DAYS fields conds])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :fields fields :opts opts}
+             (gsc/->BlobSignPostPolicyV4 [blob-info 7 TimeUnit/DAYS fields opts])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :conditions conds :opts opts}
+             (gsc/->BlobSignPostPolicyV4 [blob-info 7 TimeUnit/DAYS conds opts])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :storage client :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :fields fields :conditions conds}
+             (gsc/->BlobSignPostPolicyV4 [client blob-info 7 TimeUnit/DAYS fields conds])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :storage client :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :fields fields :opts opts}
+             (gsc/->BlobSignPostPolicyV4 [client blob-info 7 TimeUnit/DAYS fields opts])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :storage client :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :conditions conds :opts opts}
+             (gsc/->BlobSignPostPolicyV4 [client blob-info 7 TimeUnit/DAYS conds opts])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :fields fields :conditions conds :opts opts}
+             (gsc/->BlobSignPostPolicyV4 [blob-info 7 TimeUnit/DAYS fields conds opts])))
+      (is (= {:op :gcp.storage/BlobSignPostPolicyV4 :storage client :blobInfo blob-info :duration 7 :unit TimeUnit/DAYS :fields fields :conditions conds :opts opts}
+             (gsc/->BlobSignPostPolicyV4 [client blob-info 7 TimeUnit/DAYS fields conds opts])))))
+
+  (testing "compose-blobs (->BlobCompose)"
+    (let [req {:sourceBlobs ["a" {:name "b" :generation 42} {:name "c"}]
+               :target      {:blobId {:bucket "b" :name "out"}}}
+          built (S/ComposeRequest-from-edn (assoc req
+                                                  :targetOptions {:doesNotExist true :userProject "p"}
+                                                  :deleteSourceObjects true))]
+      (is (= {:op :gcp.storage/BlobCompose :request req} (gsc/->BlobCompose [req])))
+      (is (= {:op :gcp.storage/BlobCompose :request req} (gsc/->BlobCompose [{:request req}])))
+      (is (= {:op :gcp.storage/BlobCompose :storage client :request req} (gsc/->BlobCompose [client req])))
+      (is (= {:op :gcp.storage/BlobCompose :request {:sourceBlobs ["a" "b"] :target blob-info}}
+             (gsc/->BlobCompose [["a" "b"] blob-info])))
+      (is (= {:op :gcp.storage/BlobCompose :storage client :request {:sourceBlobs ["a" "b"] :target blob-info}}
+             (gsc/->BlobCompose [client ["a" "b"] blob-info])))
+      (is (= {:op :gcp.storage/BlobCompose :request {:sourceBlobs ["a"] :target blob-info :targetOptions {:doesNotExist true}}}
+             (gsc/->BlobCompose [["a"] blob-info {:doesNotExist true}])))
+      (is (= {:op :gcp.storage/BlobCompose :request {:sourceBlobs ["a" "b"] :target {:blobId {:bucket "b" :name "out"}}}}
+             (gsc/->BlobCompose ["b" ["a" "b"] "out"])))
+      (is (= {:op :gcp.storage/BlobCompose :storage client :request {:sourceBlobs ["a"] :target blob-info :targetOptions {:doesNotExist true}}}
+             (gsc/->BlobCompose [client ["a"] blob-info {:doesNotExist true}])))
+      (is (= {:op :gcp.storage/BlobCompose :storage client :request {:sourceBlobs ["a" "b"] :target {:blobId {:bucket "b" :name "out"}}}}
+             (gsc/->BlobCompose [client "b" ["a" "b"] "out"])))
+      (is (= {:op :gcp.storage/BlobCompose :request {:sourceBlobs ["a" "b"] :target {:blobId {:bucket "b" :name "out"}} :targetOptions {:doesNotExist true}}}
+             (gsc/->BlobCompose ["b" ["a" "b"] "out" {:doesNotExist true}])))
+      (is (= {:op :gcp.storage/BlobCompose :storage client :request {:sourceBlobs ["a" "b"] :target {:blobId {:bucket "b" :name "out"}} :targetOptions {:doesNotExist true}}}
+             (gsc/->BlobCompose [client "b" ["a" "b"] "out" {:doesNotExist true}])))
+      (is (thrown? clojure.lang.ExceptionInfo (gsc/->BlobCompose [{:sourceBlobs ["a"]}])))
+      (is (thrown? clojure.lang.ExceptionInfo (gsc/->BlobCompose [{:target blob-info}])))
+      (is (instance? Storage$ComposeRequest built))
+      (is (= {:op :gcp.storage/BlobCompose :request built} (gsc/->BlobCompose [built])))
+      (is (= [{:name "a" :generation nil} {:name "b" :generation 42} {:name "c" :generation nil}]
+             (mapv (fn [s] {:name (.getName s) :generation (.getGeneration s)}) (.getSourceBlobs built))))
+      (is (= "out" (.getName (.getBlobId (.getTarget built)))))
+      (is (true? (.isDeleteSourceObjects built)))
+      (is (= 2 (count (.getTargetOptions built))))))
+
+  (testing "reader (->BlobReader)"
+    (is (= {:op :gcp.storage/BlobReader :blobId blob-id} (gsc/->BlobReader [blob-id])))
+    (is (= {:op :gcp.storage/BlobReader :blobId "gs://b/n"} (gsc/->BlobReader ["gs://b/n"])))
+    (is (= {:op :gcp.storage/BlobReader :blobId blob-id} (gsc/->BlobReader [{:blobId blob-id}])))
+    (is (= {:op :gcp.storage/BlobReader :blobId blob-id} (gsc/->BlobReader ["b" "n"])))
+    (is (= {:op :gcp.storage/BlobReader :blobId blob-id :opts {:userProject "p"}} (gsc/->BlobReader [blob-id {:userProject "p"}])))
+    (is (= {:op :gcp.storage/BlobReader :storage client :blobId blob-id} (gsc/->BlobReader [client blob-id])))
+    (is (= {:op :gcp.storage/BlobReader :storage client :blobId blob-id} (gsc/->BlobReader [client "b" "n"])))
+    (is (= {:op :gcp.storage/BlobReader :blobId blob-id :opts {:userProject "p"}} (gsc/->BlobReader ["b" "n" {:userProject "p"}])))
+    (is (= {:op :gcp.storage/BlobReader :storage client :blobId blob-id :opts {:userProject "p"}} (gsc/->BlobReader [client blob-id {:userProject "p"}])))
+    (is (= {:op :gcp.storage/BlobReader :storage client :blobId blob-id :opts {:userProject "p"}} (gsc/->BlobReader [client "b" "n" {:userProject "p"}]))))
+
+  (testing "writer (->BlobWriter)"
+    (let [url-str "https://storage.googleapis.com/b/n?X-Goog-Signature=abc"
+          url     (.toURL (URI/create url-str))]
+      (is (= {:op :gcp.storage/BlobWriter :blobInfo blob-info} (gsc/->BlobWriter [blob-info])))
+      (is (= {:op :gcp.storage/BlobWriter :blobInfo blob-info} (gsc/->BlobWriter [{:blobInfo blob-info}])))
+      (is (= {:op :gcp.storage/BlobWriter :blobInfo blob-info :opts {:doesNotExist true}}
+             (gsc/->BlobWriter [blob-info {:doesNotExist true}])))
+      (is (= {:op :gcp.storage/BlobWriter :storage client :blobInfo blob-info}
+             (gsc/->BlobWriter [client blob-info])))
+      (is (= {:op :gcp.storage/BlobWriter :storage client :blobInfo blob-info :opts {:doesNotExist true}}
+             (gsc/->BlobWriter [client blob-info {:doesNotExist true}])))
+      (is (= {:op :gcp.storage/BlobWriter :signedURL url} (gsc/->BlobWriter [url])))
+      (is (= {:op :gcp.storage/BlobWriter :signedURL url-str} (gsc/->BlobWriter [url-str])))
+      (is (= {:op :gcp.storage/BlobWriter :signedURL url-str} (gsc/->BlobWriter [{:signedURL url-str}])))
+      (is (= {:op :gcp.storage/BlobWriter :storage client :signedURL url} (gsc/->BlobWriter [client url])))
+      (is (= {:op :gcp.storage/BlobWriter :storage client :signedURL url-str} (gsc/->BlobWriter [client url-str])))
+      (is (thrown? clojure.lang.ExceptionInfo (gsc/->BlobWriter ["not-a-url"])))))
+
+  (testing "blob-read-session (->BlobReadSession)"
+    (is (= {:op :gcp.storage/BlobReadSession :blobId blob-id} (gsc/->BlobReadSession [blob-id])))
+    (is (= {:op :gcp.storage/BlobReadSession :blobId "gs://b/n"} (gsc/->BlobReadSession ["gs://b/n"])))
+    (is (= {:op :gcp.storage/BlobReadSession :blobId blob-id} (gsc/->BlobReadSession [{:blobId blob-id}])))
+    (is (= {:op :gcp.storage/BlobReadSession :blobId blob-id} (gsc/->BlobReadSession ["b" "n"])))
+    (is (= {:op :gcp.storage/BlobReadSession :blobId blob-id :opts {:userProject "p"}} (gsc/->BlobReadSession [blob-id {:userProject "p"}])))
+    (is (= {:op :gcp.storage/BlobReadSession :storage client :blobId blob-id} (gsc/->BlobReadSession [client blob-id])))
+    (is (= {:op :gcp.storage/BlobReadSession :storage client :blobId blob-id} (gsc/->BlobReadSession [client "b" "n"])))
+    (is (= {:op :gcp.storage/BlobReadSession :blobId blob-id :opts {:userProject "p"}} (gsc/->BlobReadSession ["b" "n" {:userProject "p"}])))
+    (is (= {:op :gcp.storage/BlobReadSession :storage client :blobId blob-id :opts {:userProject "p"}} (gsc/->BlobReadSession [client blob-id {:userProject "p"}])))
+    (is (= {:op :gcp.storage/BlobReadSession :storage client :blobId blob-id :opts {:userProject "p"}} (gsc/->BlobReadSession [client "b" "n" {:userProject "p"}]))))
+
+  (testing "blob-appendable-upload (->BlobAppendableUpload)"
+    (let [cfg      {:closeAction "FINALIZE_WHEN_CLOSING"
+                    :flushPolicy {:minFlushSize 262144 :maxPendingBytes 1048576}}
+          cfg-inst (BlobAppendableUploadConfig/from-edn cfg)
+          opts     {:doesNotExist true}]
+      (is (= {:op :gcp.storage/BlobAppendableUpload :blobInfo blob-info}
+             (gsc/->BlobAppendableUpload [blob-info])))
+      (is (= {:op :gcp.storage/BlobAppendableUpload :blobInfo blob-info :uploadConfig cfg}
+             (gsc/->BlobAppendableUpload [{:blobInfo blob-info :uploadConfig cfg}])))
+      (is (= {:op :gcp.storage/BlobAppendableUpload :storage client :blobInfo blob-info}
+             (gsc/->BlobAppendableUpload [client blob-info])))
+      (is (= {:op :gcp.storage/BlobAppendableUpload :blobInfo blob-info :uploadConfig cfg}
+             (gsc/->BlobAppendableUpload [blob-info cfg])))
+      (is (= {:op :gcp.storage/BlobAppendableUpload :blobInfo blob-info :uploadConfig cfg-inst}
+             (gsc/->BlobAppendableUpload [blob-info cfg-inst])))
+      (is (= {:op :gcp.storage/BlobAppendableUpload :storage client :blobInfo blob-info :uploadConfig cfg}
+             (gsc/->BlobAppendableUpload [client blob-info cfg])))
+      (is (= {:op :gcp.storage/BlobAppendableUpload :blobInfo blob-info :uploadConfig cfg :opts opts}
+             (gsc/->BlobAppendableUpload [blob-info cfg opts])))
+      (is (= {:op :gcp.storage/BlobAppendableUpload :storage client :blobInfo blob-info :uploadConfig cfg :opts opts}
+             (gsc/->BlobAppendableUpload [client blob-info cfg opts])))))
+
+  (testing "generated fluent static-factory roots (FlushPolicy, BlobAppendableUploadConfig, RangeSpec)"
+    (let [fp-max (FlushPolicy/from-edn {:maxFlushSize 1048576})
+          fp-min (FlushPolicy/from-edn {:minFlushSize 262144 :maxPendingBytes 2097152})
+          cfg    (BlobAppendableUploadConfig/from-edn {:closeAction "FINALIZE_WHEN_CLOSING"
+                                                      :flushPolicy {:minFlushSize 262144}})
+          r-all  (RangeSpec/from-edn nil)
+          r-beg  (RangeSpec/from-edn 10)
+          r-len  (RangeSpec/from-edn {:begin 10 :maxLength 20})]
+      (is (instance? FlushPolicy$MaxFlushSizeFlushPolicy fp-max))
+      (is (= {:maxFlushSize 1048576} (FlushPolicy/to-edn fp-max)))
+      (is (instance? FlushPolicy$MinFlushSizeFlushPolicy fp-min))
+      (is (= {:minFlushSize 262144 :maxPendingBytes 2097152} (FlushPolicy/to-edn fp-min)))
+      (is (instance? BlobAppendableUploadConfig cfg))
+      (is (= {:closeAction "FINALIZE_WHEN_CLOSING"
+              :flushPolicy {:minFlushSize 262144 :maxPendingBytes 16777216}}
+             (BlobAppendableUploadConfig/to-edn cfg)))
+      (is (instance? RangeSpec r-all))
+      (is (= {:begin 0} (RangeSpec/to-edn r-all)))
+      (is (= {:begin 10} (RangeSpec/to-edn r-beg)))
+      (is (= {:begin 10 :maxLength 20} (RangeSpec/to-edn r-len))))))
 
 (def acl {:entity {:type "USER" :email "p@example.com"} :role "OWNER"})
 (def entity {:type "USER" :email "p@example.com"})
@@ -287,10 +514,29 @@
     (is (= {:op :gcp.storage/IamPermissionsTest :bucket "b" :permissions ["p1"] :opts {:userProject "p"}} (gsc/->IamPermissionsTest ["b" ["p1"] {:userProject "p"}])))
     (is (= {:op :gcp.storage/IamPermissionsTest :storage client :bucket "b" :permissions ["p1"] :opts {:userProject "p"}} (gsc/->IamPermissionsTest [client "b" ["p1"] {:userProject "p"}])))))
 
+(deftest service-account-test
+  (testing "get-service-account (->ServiceAccountGet)"
+    (is (= {:op :gcp.storage/ServiceAccountGet :projectId "my-project"} (gsc/->ServiceAccountGet ["my-project"])))
+    (is (= {:op :gcp.storage/ServiceAccountGet :projectId "my-project"} (gsc/->ServiceAccountGet [{:projectId "my-project"}])))
+    (is (= {:op :gcp.storage/ServiceAccountGet :storage client :projectId "my-project"} (gsc/->ServiceAccountGet [client "my-project"])))
+    (is (thrown? clojure.lang.ExceptionInfo (gsc/->ServiceAccountGet [""])))))
+
+(deftest batch-test
+  (testing "batch (->Batch)"
+    (let [ops [{:op :get :blobId {:bucket "b" :name "o1"} :opts {:userProject "p"}}
+               {:op :gcp.storage/BlobUpdate :blobInfo {:blobId {:bucket "b" :name "o2"} :contentType "text/plain"}}
+               {:op :delete :blobId "gs://b/o3"}]]
+      (is (= {:op :gcp.storage/Batch} (gsc/->Batch [])))
+      (is (= {:op :gcp.storage/Batch :storage client} (gsc/->Batch [client])))
+      (is (= {:op :gcp.storage/Batch :ops ops} (gsc/->Batch [ops])))
+      (is (= {:op :gcp.storage/Batch :storage client :ops ops} (gsc/->Batch [client ops])))
+      (is (= {:op :gcp.storage/Batch :storage client :ops ops} (gsc/->Batch [{:storage client :ops ops}])))
+      (is (instance? StorageBatch (gcp.storage/batch client))))))
+
 (deftest dwim-discovery-and-diagnostics-test
-  (testing "discover-commands finds all 42 commands with valid facades, schemas, and execute! methods"
+  (testing "discover-commands finds all 51 commands with valid facades, schemas, and execute! methods"
     (let [cmds (dwim/discover-commands 'gcp.storage.core)]
-      (is (= 42 (count cmds)))
+      (is (= 51 (count cmds)))
       (doseq [[op cmd] cmds]
         (is (resolve (:facade cmd)) (str "missing facade for " op))
         (is (g/schema op) (str "missing schema for " op))
@@ -322,22 +568,39 @@
           (is (string/includes? (ex-message e) "(clojure.repl/doc gcp.storage/get-bucket)")))))))
 
 (deftest custom-namespaces-test
-  (testing "StorageOptions roundtrip and :quotaProjectId fix"
+  (testing "StorageOptions roundtrip, :quotaProjectId fix, and HTTP/gRPC transport selection"
     (let [interval (java.time.Duration/ofSeconds 90)
           opts (SO/from-edn {:projectId              "p1"
                              :quotaProjectId         "qp1"
                              :enableOtelMetrics      true
                              :enableOtelDebugMetrics false
                              :metricInterval         interval})
-          edn  (SO/to-edn opts)]
+          edn  (SO/to-edn opts)
+          grpc-explicit (SO/from-edn {:projectId "p1" :transport :grpc})
+          grpc-inferred (SO/from-edn {:projectId                        "p1"
+                                      :attemptDirectPath                true
+                                      :enableGrpcClientMetrics          false
+                                      :terminationAwaitJavaTimeDuration (java.time.Duration/ofSeconds 5)})]
       (is (instance? StorageOptions opts))
+      (is (instance? HttpStorageOptions opts))
       (is (identical? opts (SO/from-edn opts)))
+      (is (= :http (:transport edn)))
       (is (= "p1" (:projectId edn)))
       (is (= "qp1" (:quotaProjectId edn)))
       (is (not (contains? edn :quoteProjectId)))
       (is (true? (:enableOtelMetrics edn)))
       (is (false? (:enableOtelDebugMetrics edn)))
-      (is (= interval (:metricInterval edn)))))
+      (is (= interval (:metricInterval edn)))
+      (is (instance? GrpcStorageOptions grpc-explicit))
+      (is (= :grpc (:transport (SO/to-edn grpc-explicit))))
+      (is (instance? GrpcStorageOptions grpc-inferred))
+      (is (= :grpc (:transport (SO/to-edn grpc-inferred))))
+      (is (thrown? clojure.lang.ExceptionInfo
+                   (SO/from-edn {:transport :http :attemptDirectPath true})))
+      (is (= {:op      :gcp.storage/BlobReadSession
+              :storage {:projectId "p1" :transport :grpc}
+              :blobId  "gs://b/n"}
+             (gsc/->BlobReadSession [{:projectId "p1" :transport :grpc} "gs://b/n"])))))
 
   (testing "StorageRetryStrategy/from-edn handles strategies, nil, and instances"
     (is (instance? StorageRetryStrategy (SRS/from-edn {:strategy :uniform})))
@@ -355,4 +618,75 @@
 
   (testing "Cors/Origin-from-edn throws on invalid input"
     (is (thrown? clojure.lang.ExceptionInfo
-                 (Cors/Origin-from-edn {:invalid true})))))
+                 (Cors/Origin-from-edn {:invalid true}))))
+
+  (testing "PostPolicyV4 custom conversions and roundtrips"
+    (let [fields-edn {:acl                   "public-read"
+                      :cacheControl          "max-age=3600"
+                      :contentDisposition    "inline"
+                      :contentEncoding       "gzip"
+                      :contentType           "image/jpeg"
+                      :expires               "2026-12-31T00:00:00Z"
+                      :successActionRedirect "https://example.com/done"
+                      :successActionStatus   201
+                      :customMetadata        {:env "prod" :x-goog-meta-team "core"}}
+          fields-obj (PostPolicyV4/PostFieldsV4-from-edn fields-edn)
+          fields-map (PostPolicyV4/PostFieldsV4-from-edn {:fieldsMap {:acl "private"}})
+          conds-edn  [{:type "MATCHES" :field "acl" :value "public-read"}
+                      {:type "STARTS_WITH" :field "key" :value "uploads/"}
+                      {:type "MATCHES" :field "expires" :value "2026-12-31T00:00:00Z"}
+                      {:field "success_action_status" :value 201}
+                      {:type "CONTENT_LENGTH_RANGE" :min 10 :max 1024}]
+          conds-obj  (PostPolicyV4/PostConditionsV4-from-edn conds-edn)
+          doc-obj    (PostPolicyV4/PostPolicyV4Document-from-edn {:expiration "2026-12-31T00:00:00Z"
+                                                                :conditions conds-obj})
+          policy-edn {:url    "https://storage.googleapis.com/my-bucket"
+                      :fields {:key "uploads/a.jpg" :policy "abc"}}
+          policy-obj (PostPolicyV4/from-edn policy-edn)]
+      (is (instance? PostPolicyV4$PostFieldsV4 fields-obj))
+      (is (= "prod" (get (.getFieldsMap fields-obj) "x-goog-meta-env")))
+      (is (= "core" (get (.getFieldsMap fields-obj) "x-goog-meta-team")))
+      (is (= {:fieldsMap {:acl "private"}} (PostPolicyV4/PostFieldsV4-to-edn fields-map)))
+      (is (instance? PostPolicyV4$PostConditionsV4 conds-obj))
+      (is (= [{:type "MATCHES" :field "acl" :value "public-read"}
+              {:type "STARTS_WITH" :field "key" :value "uploads/"}
+              {:type "MATCHES" :field "expires" :value "2026-12-31T00:00:00Z"}
+              {:type "MATCHES" :field "success_action_status" :value 201}
+              {:type "CONTENT_LENGTH_RANGE" :min 10 :max 1024}]
+             (:conditions (PostPolicyV4/PostConditionsV4-to-edn conds-obj))))
+      (is (instance? PostPolicyV4$PostPolicyV4Document doc-obj))
+      (is (string/includes? (.toJson doc-obj) "\"content-length-range\""))
+      (is (instance? PostPolicyV4 policy-obj))
+      (is (= policy-edn (PostPolicyV4/to-edn policy-obj)))
+      (is (false? (g/valid? :gcp.storage/PostPolicyV4.PostFieldsV4 {})))
+      (binding [g/*strict-mode* true]
+        (is (thrown? clojure.lang.ExceptionInfo
+                     (PostPolicyV4/PostFieldsV4-from-edn {})))))))
+
+(deftest fluent-config-factory-test
+  (testing "ReadProjectionConfigs supports nil and fluent with* tuning maps"
+    (is (instance? com.google.cloud.storage.ReadAsChannel
+                   (gcp.storage.ReadProjectionConfigs/from-edn {:asChannel nil})))
+    (is (instance? com.google.cloud.storage.ReadAsChannel
+                   (gcp.storage.ReadProjectionConfigs/from-edn {:asChannel {:crc32cValidationEnabled true}})))
+    (is (instance? com.google.cloud.storage.ReadAsFutureBytes
+                   (gcp.storage.ReadProjectionConfigs/from-edn {:asFutureBytes nil}))))
+  (testing "BlobWriteSessionConfigs supports nil and fluent with* tuning maps"
+    (is (instance? com.google.cloud.storage.DefaultBlobWriteSessionConfig
+                   (gcp.storage.BlobWriteSessionConfigs/from-edn {:getDefault nil})))
+    (is (instance? com.google.cloud.storage.DefaultBlobWriteSessionConfig
+                   (gcp.storage.BlobWriteSessionConfigs/from-edn {:getDefault {:chunkSize 1048576}})))))
+
+(deftest range-spec-function-test
+  (require '[gcp.storage.custom.RangeSpecFunction])
+  (testing "RangeSpecFunction supports maxLength, linearExponential, and recursive andThen"
+    (is (g/valid? :gcp.storage/RangeSpecFunction {:maxLength 1024}))
+    (is (g/valid? :gcp.storage/RangeSpecFunction {:linearExponential nil}))
+    (is (g/valid? :gcp.storage/RangeSpecFunction {:linearExponential {:initialMaxLength 512 :maxLengthScalar 2.0}}))
+    (is (g/valid? :gcp.storage/RangeSpecFunction {:andThen [{:linearExponential nil} {:maxLength 4096}]}))
+    (is (instance? com.google.cloud.storage.MaxLengthRangeSpecFunction
+                   (gcp.storage.custom.RangeSpecFunction/from-edn {:maxLength 1024})))
+    (is (instance? com.google.cloud.storage.LinearExponentialRangeSpecFunction
+                   (gcp.storage.custom.RangeSpecFunction/from-edn {:linearExponential {:initialMaxLength 512 :maxLengthScalar 2.0}})))
+    (is (instance? com.google.cloud.storage.AndThenRangeSpecFunction
+                   (gcp.storage.custom.RangeSpecFunction/from-edn {:andThen [{:linearExponential nil} {:maxLength 4096}]})))))

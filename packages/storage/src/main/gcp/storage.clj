@@ -71,6 +71,27 @@
 (defn sign-blob-url [& args]
   (gsc/execute! (gsc/->BlobSignUrl (vec args))))
 
+(defn sign-post-policy-v4 [& args]
+  (gsc/execute! (gsc/->BlobSignPostPolicyV4 (vec args))))
+
+(defn compose-blobs [& args]
+  (gsc/execute! (gsc/->BlobCompose (vec args))))
+
+(defn copy-blob [& args]
+  (gsc/execute! (gsc/->BlobCopy (vec args))))
+
+(defn reader [& args]
+  (gsc/execute! (gsc/->BlobReader (vec args))))
+
+(defn writer [& args]
+  (gsc/execute! (gsc/->BlobWriter (vec args))))
+
+(defn blob-read-session [& args]
+  (gsc/execute! (gsc/->BlobReadSession (vec args))))
+
+(defn blob-appendable-upload [& args]
+  (gsc/execute! (gsc/->BlobAppendableUpload (vec args))))
+
 #!----------------------------------------------------------------------------------------------------------------------
 #! Acl https://docs.cloud.google.com/storage/docs/access-control/lists
 
@@ -148,6 +169,18 @@
 
 (defn test-iam-permissions [& args]
   (gsc/execute! (gsc/->IamPermissionsTest (vec args))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! Service Account
+
+(defn get-service-account [& args]
+  (gsc/execute! (gsc/->ServiceAccountGet (vec args))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! Batch
+
+(defn batch [& args]
+  (gsc/execute! (gsc/->Batch (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 

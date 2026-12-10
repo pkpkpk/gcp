@@ -12,7 +12,7 @@
    (com.github.javaparser.ast CompilationUnit ImportDeclaration Modifier$Keyword PackageDeclaration)
    (com.github.javaparser.ast.body AnnotationDeclaration BodyDeclaration ClassOrInterfaceDeclaration ConstructorDeclaration EnumConstantDeclaration EnumDeclaration FieldDeclaration MethodDeclaration Parameter TypeDeclaration VariableDeclarator)
    (com.github.javaparser.ast.comments JavadocComment)
-   (com.github.javaparser.ast.expr AssignExpr FieldAccessExpr MethodCallExpr NameExpr NormalAnnotationExpr ObjectCreationExpr SingleMemberAnnotationExpr StringLiteralExpr ThisExpr)
+   (com.github.javaparser.ast.expr AssignExpr BinaryExpr FieldAccessExpr MethodCallExpr NameExpr NormalAnnotationExpr NullLiteralExpr ObjectCreationExpr SingleMemberAnnotationExpr StringLiteralExpr ThisExpr UnaryExpr UnaryExpr$Operator)
    (com.github.javaparser.ast.stmt ExplicitConstructorInvocationStmt ExpressionStmt ReturnStmt)
    (com.github.javaparser.ast.type ArrayType ClassOrInterfaceType PrimitiveType Type TypeParameter VoidType WildcardType)
    (com.github.javaparser.javadoc Javadoc)
@@ -452,18 +452,262 @@
            (when (= 1 (count unique-accessed-fields))
              (first unique-accessed-fields))))))))
 
+(defn- instance-fields
+  "Returns the set of non-static field names declared on `type-decl`."
+  [^TypeDeclaration type-decl]
+  (into #{}
+        (mapcat (fn [member]
+                  (when (and (instance? FieldDeclaration member)
+                             (not (.isStatic ^FieldDeclaration member)))
+                    (map #(.getNameAsString ^VariableDeclarator %)
+                         (.getVariables ^FieldDeclaration member)))))
+        (.getMembers type-decl)))
+
+(defn- this-field-name
+  "Resolves `expr` to a declared instance field name on `this`, returning nil if
+   `expr` is a bare NameExpr shadowed by a local variable or parameter."
+  [expr fields shadowed]
+  (cond
+    (instance? FieldAccessExpr expr)
+    (let [^FieldAccessExpr fa expr]
+      (when (instance? ThisExpr (.getScope fa))
+        (let [n (.getNameAsString fa)]
+          (when (contains? fields n) n))))
+
+    (instance? NameExpr expr)
+    (let [n (.getNameAsString ^NameExpr expr)]
+      (when (and (contains? fields n)
+                 (not (contains? shadowed n)))
+        n))))
+
+(defn- expr-uses-any?
+  "Returns true if any identifier in `var-names` appears in `expr`."
+  [expr var-names]
+  (boolean
+    (some (fn [^NameExpr ne]
+            (contains? var-names (.getNameAsString ne)))
+          (.findAll expr NameExpr))))
+
+(defn- null-check-expr?
+  "Returns true if `expr` is a `!= null` or `== null` comparison."
+  [expr]
+  (and (instance? BinaryExpr expr)
+       (let [^BinaryExpr be expr]
+         (or (instance? NullLiteralExpr (.getLeft be))
+             (instance? NullLiteralExpr (.getRight be))))))
+
+(defn- normalize-protobuf-builder-field
+  "Maps a Protobuf companion sub-builder field (e.g. `summaryDetailsBuilder_`)
+   back to its canonical storage field (`summaryDetails_`) when declared."
+  [fname fields]
+  (if (and fname
+           (string/ends-with? fname "Builder_")
+           (> (count fname) (count "Builder_")))
+    (let [base (str (subs fname 0 (- (count fname) (count "Builder_"))) "_")]
+      (if (contains? fields base)
+        base
+        fname))
+    fname))
+
+(defn- compute-tainted
+  "Fixed-point intra-procedural forward taint over local variables starting from `init-names`.
+   Excludes unshadowed instance-field writes so assigning one field never taints another."
+  [body fields locals init-names]
+  (let [vds (.findAll body VariableDeclarator)
+        assigns (.findAll body AssignExpr)]
+    (loop [tainted (set init-names)]
+      (let [t1 (reduce (fn [acc ^VariableDeclarator vd]
+                         (if (and (.isPresent (.getInitializer vd))
+                                  (expr-uses-any? (.get (.getInitializer vd)) acc))
+                           (conj acc (.getNameAsString vd))
+                           acc))
+                       tainted
+                       vds)
+            t2 (reduce (fn [acc ^AssignExpr a]
+                         (if (and (instance? NameExpr (.getTarget a))
+                                  (let [n (.getNameAsString ^NameExpr (.getTarget a))]
+                                    (not (and (contains? fields n)
+                                              (not (contains? locals n)))))
+                                  (expr-uses-any? (.getValue a) acc))
+                           (conj acc (.getNameAsString ^NameExpr (.getTarget a)))
+                           acc))
+                       t1
+                       assigns)]
+        (if (= t2 tainted)
+          tainted
+          (recur t2))))))
+
+(defn- direct-assigned-fields
+  "Case 1: Returns declared instance fields written by AssignExpr whose RHS uses `tainted`.
+   When multiple fields are written (e.g. a value field plus a `param != null` flag),
+   excludes secondary null-check assignments if that uniquely identifies the primary field."
+  [body fields locals tainted]
+  (let [hits (keep (fn [^AssignExpr a]
+                     (when-let [fname (this-field-name (.getTarget a) fields locals)]
+                       (when (expr-uses-any? (.getValue a) tainted)
+                         {:field (normalize-protobuf-builder-field fname fields)
+                          :null-check? (null-check-expr? (.getValue a))})))
+                   (.findAll body AssignExpr))
+        all-fields (set (map :field hits))]
+    (if (> (count all-fields) 1)
+      (let [non-null-checks (set (map :field (remove :null-check? hits)))]
+        (if (= 1 (count non-null-checks))
+          non-null-checks
+          all-fields))
+      all-fields)))
+
+(defn- trace-ctor-param
+  "Traces constructor parameter `param-idx` on `decl` to its written instance field(s),
+   following `this(...)` explicit constructor delegation up to depth 4."
+  [^TypeDeclaration decl ^ConstructorDeclaration ctor param-idx depth]
+  (if (or (> depth 4) (nil? (.getBody ctor)))
+    #{}
+    (let [fields (instance-fields decl)
+          cparams (mapv #(.getNameAsString %) (.getParameters ctor))
+          pname (nth cparams param-idx)
+          body (.getBody ctor)
+          locals (into (set cparams)
+                       (map #(.getNameAsString ^VariableDeclarator %)
+                            (.findAll body VariableDeclarator)))
+          tainted (compute-tainted body fields locals #{pname})
+          direct (direct-assigned-fields body fields locals tainted)]
+      (if (seq direct)
+        direct
+        (let [ecis (filter #(and (instance? ExplicitConstructorInvocationStmt %)
+                                 (.isThis ^ExplicitConstructorInvocationStmt %))
+                           (.getStatements body))]
+          (if-let [^ExplicitConstructorInvocationStmt eci (first ecis)]
+            (let [args (.getArguments eci)
+                  matched (keep-indexed (fn [i arg]
+                                          (when (expr-uses-any? arg tainted) i))
+                                        args)]
+              (if (= 1 (count matched))
+                (let [next-idx (first matched)
+                      ctors (filter #(and (instance? ConstructorDeclaration %)
+                                          (not= % ctor)
+                                          (= (.size args) (.size (.getParameters ^ConstructorDeclaration %))))
+                                    (.getMembers decl))]
+                  (into #{} (mapcat #(trace-ctor-param decl % next-idx (inc depth))) ctors))
+                #{}))
+            #{}))))))
+
+(defn- ctor-assigned-fields
+  "Case 2: Immutable `return new SameClass(...)` where a single tainted argument slot
+   maps unambiguously across matching-arity constructors of `decl` to one instance field."
+  [body ^TypeDeclaration decl tainted]
+  (let [self-name (.getNameAsString decl)
+        rets (.findAll body ReturnStmt)]
+    (into #{}
+          (mapcat (fn [^ReturnStmt rs]
+                    (when (.isPresent (.getExpression rs))
+                      (let [e (.get (.getExpression rs))]
+                        (when (instance? ObjectCreationExpr e)
+                          (let [^ObjectCreationExpr oce e
+                                tname (.getNameAsString (.getType oce))]
+                            (when (= tname self-name)
+                              (let [args (.getArguments oce)
+                                    matched (keep-indexed (fn [i arg]
+                                                            (when (expr-uses-any? arg tainted) i))
+                                                          args)]
+                                (when (= 1 (count matched))
+                                  (let [idx (first matched)
+                                        ctors (filter #(and (instance? ConstructorDeclaration %)
+                                                            (= (.size args) (.size (.getParameters ^ConstructorDeclaration %))))
+                                                      (.getMembers decl))
+                                        per-ctor (map #(trace-ctor-param decl % idx 0) ctors)]
+                                    (when (and (seq per-ctor)
+                                               (every? #(= 1 (count %)) per-ctor)
+                                               (= 1 (count (set per-ctor))))
+                                      (first per-ctor))))))))))))
+          rets)))
+
+(defn- receiver-mutated-fields
+  "Case 3: Top-level ExpressionStmt method calls whose root receiver is a `this` field
+   (e.g. `items.add(x)`, `builder_.addMessage(x)`), or static/utility `addAll` calls
+   transferring a tainted argument into a `this` field (`Collections.addAll`, `Iterables.addAll`,
+   Protobuf `AbstractMessageLite.Builder.addAll`). Structurally excludes guards like
+   `Preconditions.checkArgument(...)` and `if (this.field.equals(x))`."
+  [body fields locals tainted]
+  (into #{}
+        (keep (fn [^ExpressionStmt stmt]
+                (let [e (.getExpression stmt)]
+                  (when (instance? MethodCallExpr e)
+                    (let [^MethodCallExpr mce e
+                          root-scope (loop [cur mce]
+                                       (if (and (instance? MethodCallExpr cur)
+                                                (.isPresent (.getScope ^MethodCallExpr cur)))
+                                         (recur (.get (.getScope ^MethodCallExpr cur)))
+                                         cur))]
+                      (some-> (or (when-let [fname (this-field-name root-scope fields locals)]
+                                    (when (expr-uses-any? mce tainted)
+                                      fname))
+                                  (when (= "addAll" (.getNameAsString mce))
+                                    (let [args (vec (.getArguments mce))
+                                          nargs (count args)]
+                                      (when (>= nargs 2)
+                                        (or (when-let [fname (this-field-name (first args) fields locals)]
+                                              (when (some #(expr-uses-any? % tainted) (rest args))
+                                                fname))
+                                            (when (= 2 nargs)
+                                              (when-let [fname (this-field-name (second args) fields locals)]
+                                                (when (expr-uses-any? (first args) tainted)
+                                                  fname))))))))
+                              (normalize-protobuf-builder-field fields)))))))
+        (.findAll body ExpressionStmt)))
+
+(defn- self-delegated-fields
+  "Case 4: Top-level `ReturnStmt` / `ExpressionStmt` 1-arg delegation to another non-static
+   1-arg method on `decl` (`this.setOther(param)` / `setOther(param)`), returning a field
+   only when all matching sibling candidates agree on the same single field."
+  [body ^TypeDeclaration decl tainted visited extract-fn]
+  (let [stmts (vec (.getStatements body))
+        calls (keep (fn [stmt]
+                      (cond
+                        (instance? ReturnStmt stmt)
+                        (when (.isPresent (.getExpression ^ReturnStmt stmt))
+                          (let [e (.get (.getExpression ^ReturnStmt stmt))]
+                            (when (instance? MethodCallExpr e) e)))
+
+                        (instance? ExpressionStmt stmt)
+                        (let [e (.getExpression ^ExpressionStmt stmt)]
+                          (when (instance? MethodCallExpr e) e))))
+                    stmts)]
+    (into #{}
+          (mapcat (fn [^MethodCallExpr mce]
+                    (when (and (= 1 (.size (.getArguments mce)))
+                               (or (not (.isPresent (.getScope mce)))
+                                   (instance? ThisExpr (.get (.getScope mce))))
+                               (expr-uses-any? (.get (.getArguments mce) 0) tainted))
+                      (let [target-name (.getNameAsString mce)
+                            candidates (filter (fn [mem]
+                                                 (and (instance? MethodDeclaration mem)
+                                                      (not (.isStatic ^MethodDeclaration mem))
+                                                      (= target-name (.getNameAsString ^MethodDeclaration mem))
+                                                      (= 1 (.size (.getParameters ^MethodDeclaration mem)))
+                                                      (not (contains? visited mem))))
+                                               (.getMembers decl))
+                            results (keep #(extract-fn % decl (conj visited %)) candidates)]
+                        (when (and (seq results) (= 1 (count (set results))))
+                          [(first results)])))))
+          calls)))
+
 (defn extract-assigned-field
-  "Extracts the name of the field assigned in a simple setter method.
-   Matches 'this.field = arg;' or 'field = arg;' and optionally a second 'return this;' statement for fluent setters. Falls back to looking for a single accessed class field."
+  "Analytically extracts the unique instance field written by a 1-arg mutator/wither method.
+   When `parent-decl` is nil, handles simple 1-or-2-statement `this.field = arg;` setters.
+   When `parent-decl` is provided, propagates local taint forward from the parameter and checks:
+   1. Direct field assignments (`AssignExpr`, filtering secondary `!= null` flags),
+   2. Immutable copy-constructor calls (`return new Self(...)` traced into constructor),
+   3. Statement-level receiver mutations / `addAll` calls on a `this` field,
+   4. Single-hop delegation to sibling 1-arg methods on `parent-decl`.
+   Returns nil when no unique target field can be proved (never guesses)."
   ([^MethodDeclaration m]
    (extract-assigned-field m nil))
   ([^MethodDeclaration m ^TypeDeclaration parent-decl]
+   (extract-assigned-field m parent-decl #{m}))
+  ([^MethodDeclaration m ^TypeDeclaration parent-decl visited]
    (let [body (when (.isPresent (.getBody m)) (.get (.getBody m)))
          stmts (when body (.getStatements body))]
-     (or
-       ;; First pass: the original, strict pattern-matching heuristic.
-       ;; This is fast and highly reliable for standard POJO setters (e.g. `this.field = arg;`).
-       ;; We preserve this to ensure no regressions for simple, well-behaved classes.
+     (if-not parent-decl
        (when stmts
          (let [size (.size stmts)
                valid-setter? (or (= size 1)
@@ -483,63 +727,33 @@
                          (instance? FieldAccessExpr target) (.getNameAsString ^FieldAccessExpr target)
                          (instance? NameExpr target) (.getNameAsString ^NameExpr target)
                          :else nil)))))))))
-
-       ;; Second pass: the generalized AST fallback.
-       ;; Used for complex generated setters (like Protobuf's) where the method body might contain
-       ;; null checks, bitfield assignments, or derive values via method calls (e.g. `field = val.getNumber()`).
-       ;; This identifies fields that are either directly assigned using a parameter,
-       ;; or mutated by a method call that involves a parameter.
-       (when (and parent-decl body)
-         (let [;; Collect all formal parameter names of the method.
-               params (set (map #(.getNameAsString %) (.getParameters m)))
-               ;; Collect all field names defined in the parent class to ensure we only return valid fields.
-               fields (set (mapcat (fn [member]
-                                     (when (instance? FieldDeclaration member)
-                                       (map #(.getNameAsString %) (.getVariables ^FieldDeclaration member))))
-                                   (.getMembers parent-decl)))
-               assignments (.findAll m AssignExpr)
-               method-calls (.findAll m MethodCallExpr)
-
-               ;; Identify fields assigned a value that involves a method parameter.
-               ;; Handles cases like: `this.language_ = value.getNumber();`
-               assigned-fields
-               (keep (fn [^AssignExpr a]
-                       (let [target (.getTarget a)
-                             value (.getValue a)
-                             target-name (cond
-                                           (instance? NameExpr target) (.getNameAsString ^NameExpr target)
-                                           (instance? FieldAccessExpr target) (.getNameAsString ^FieldAccessExpr target)
-                                           :else nil)
-                             ;; Find all symbols used in the value (RHS) of the assignment.
-                             involved-in-value (set (concat (map #(.getNameAsString %) (.findAll value NameExpr))
-                                                            (map #(.getNameAsString %) (.findAll value FieldAccessExpr))))]
-                         ;; If the target is a known field and any parameter is involved in the assignment...
-                         (when (and target-name (fields target-name)
-                                    (some params involved-in-value))
-                           target-name)))
-                     assignments)
-
-               ;; Identify fields involved in method calls that also use a method parameter.
-               ;; Handles cases like: `onChanged(field, param);` or `field.update(param);`
-               mutated-fields
-               (mapcat (fn [^MethodCallExpr call]
-                         ;; Find all symbols involved in the entire method call (scope and arguments).
-                         (let [involved-names (set (concat (map #(.getNameAsString %) (.findAll call NameExpr))
-                                                           (map #(.getNameAsString %) (.findAll call FieldAccessExpr))))
-                               ;; If any method parameter is used in this call...
-                               has-param? (some params involved-names)]
-                           (if has-param?
-                             ;; ...then all class fields mentioned in the same call are potentially being mutated.
-                             (filter fields involved-names)
-                             [])))
-                       method-calls)
-
-               ;; Merge all candidate fields identified via assignment or mutation.
-               all-involved-fields (set (concat assigned-fields mutated-fields))]
-           (when (seq all-involved-fields)
-             ;; Tie-breaking: If multiple fields are involved (e.g. Protobuf's `parts_` vs `partsBuilder_`),
-             ;; we prefer the shortest name, which typically represents the underlying storage field.
-             (first (sort-by count all-involved-fields)))))))))
+       (when (and body
+                  (<= (count visited) 4)
+                  (= 1 (.size (.getParameters m))))
+         (let [fields (instance-fields parent-decl)
+               params (mapv #(.getNameAsString %) (.getParameters m))
+               locals (into (set params)
+                            (map #(.getNameAsString ^VariableDeclarator %)
+                                 (.findAll body VariableDeclarator)))
+               tainted (compute-tainted body fields locals params)
+               c1 (direct-assigned-fields body fields locals tainted)]
+           (cond
+             (= 1 (count c1)) (first c1)
+             (> (count c1) 1) nil
+             :else
+             (let [c2 (ctor-assigned-fields body parent-decl tainted)]
+               (cond
+                 (= 1 (count c2)) (first c2)
+                 (> (count c2) 1) nil
+                 :else
+                 (let [c3 (receiver-mutated-fields body fields locals tainted)]
+                   (cond
+                     (= 1 (count c3)) (first c3)
+                     (> (count c3) 1) nil
+                     :else
+                     (let [c4 (self-delegated-fields body parent-decl tainted visited extract-assigned-field)]
+                       (when (= 1 (count c4))
+                         (first c4))))))))))))))
 
 (defn extract-parameter-mappings
   "Analyzes a builder factory method body to map parameters to their corresponding setter methods.
@@ -747,26 +961,29 @@
         (string/ends-with? (string/lower-case t-str) "builder")))))
 
 (defn extract-checked-fields
-  "Extracts field names that are validated using Preconditions.checkNotNull.
+  "Extracts field names that are validated using Preconditions checks.
    Supports:
    1. Standalone: checkNotNull(field)
    2. Assignment: field = checkNotNull(arg)
    3. Builder getter: field = checkNotNull(builder.getField())
-   4. Static method: checkNotNull(param)"
+   4. Static method: checkNotNull(param)
+   5. Non-empty collection guard: checkArgument(!field.isEmpty())"
   [^BodyDeclaration decl]
   (let [body (cond
                (instance? MethodDeclaration decl) (when (.isPresent (.getBody ^MethodDeclaration decl)) (.get (.getBody ^MethodDeclaration decl)))
                (instance? ConstructorDeclaration decl) (.getBody ^ConstructorDeclaration decl)
                :else nil)
         stmts (when body (.getStatements body))
-        check-not-null? (fn [^MethodCallExpr mce]
-                          (let [name (.getNameAsString mce)
-                                scope (when (.isPresent (.getScope mce)) (.get (.getScope mce)))]
-                            (or (= name "checkNotNull")
-                                (and (= name "checkNotNull")
-                                     (some? scope)
-                                     (or (= (.toString scope) "Preconditions")
-                                         (= (.toString scope) "com.google.common.base.Preconditions"))))))]
+        preconditions-call? (fn [target-name ^MethodCallExpr mce]
+                              (let [n     (.getNameAsString mce)
+                                    scope (when (.isPresent (.getScope mce)) (.get (.getScope mce)))]
+                                (and (= n target-name)
+                                     (or (nil? scope)
+                                         (= (.toString scope) "Preconditions")
+                                         (= (.toString scope) "com.google.common.base.Preconditions")))))
+        check-not-null? (partial preconditions-call? "checkNotNull")
+        ;; Captures builder.build() guards like checkArgument(!sourceBlobs.isEmpty())
+        check-arg?      (partial preconditions-call? "checkArgument")]
     (when stmts
       (into (sorted-set)
             (comp
@@ -775,9 +992,10 @@
                           (instance? ExpressionStmt stmt)
                           (let [expr (.getExpression ^ExpressionStmt stmt)]
                             (cond
-                              ;; Direct call: checkNotNull(x)
+                              ;; Direct call: checkNotNull(x) or checkArgument(!x.isEmpty())
                               (and (instance? MethodCallExpr expr)
-                                   (check-not-null? expr))
+                                   (or (check-not-null? expr)
+                                       (check-arg? expr)))
                               [expr]
 
                               ;; Assignment: x = checkNotNull(y)
@@ -794,6 +1012,29 @@
                           (when (seq args)
                             (let [arg (.get args 0)]
                               (cond
+                                ;; checkArgument(!field.isEmpty()) / checkArgument(!this.field.isEmpty()) -> :field
+                                (and (check-arg? check-call)
+                                     (instance? UnaryExpr arg)
+                                     (= UnaryExpr$Operator/LOGICAL_COMPLEMENT (.getOperator ^UnaryExpr arg)))
+                                (let [inner (.getExpression ^UnaryExpr arg)]
+                                  (if (and (instance? MethodCallExpr inner)
+                                           (= "isEmpty" (.getNameAsString ^MethodCallExpr inner))
+                                           (.isEmpty (.getArguments ^MethodCallExpr inner))
+                                           (.isPresent (.getScope ^MethodCallExpr inner)))
+                                    (let [target (.get (.getScope ^MethodCallExpr inner))]
+                                      (cond
+                                        (instance? NameExpr target)
+                                        [(keyword (u/property-name (.getNameAsString ^NameExpr target)))]
+
+                                        (instance? FieldAccessExpr target)
+                                        [(keyword (u/property-name (.getIdentifier (.getName ^FieldAccessExpr target))))]
+
+                                        :else []))
+                                    []))
+
+                                (check-arg? check-call)
+                                []
+
                                 ;; checkNotNull(project) -> :project
                                 (instance? NameExpr arg)
                                 [(keyword (u/property-name (.getNameAsString ^NameExpr arg)))]
@@ -902,6 +1143,9 @@
                            (string/starts-with? methodName "remove")
                            (string/starts-with? methodName "merge")
                            (string/ends-with? methodName "Callable")
+                           ;; Keep add* out of :methods so protobuf/setter builders stay canonical;
+                           ;; builder-only add* methods (e.g. ComposeRequest.Builder.addSource) are
+                           ;; extracted separately via extract-builder-adders.
                            (and (string/starts-with? methodName "add")
                                 (not (string/starts-with? methodName "addAll")))
                            (string/includes? methodName "$")
@@ -920,6 +1164,56 @@
                               (string/starts-with? (:name m) "get"))
                           (= "index" (get-in parameters [0 :name])))
                      (protobuf-types (:returnType m))))))))
+
+(defn extract-builder-adders
+  "Extracts fluent builder add*(...) methods for :nested/builder classes and
+   annotates each with the mutated builder field name (:field-name).
+   Kept separate from :methods so standard protobuf/setter classes are unaffected."
+  [^TypeDeclaration type-decl solver options type-params]
+  (let [builder-name   (.getNameAsString type-decl)
+        declared-fields (into #{}
+                              (mapcat (fn [^FieldDeclaration f]
+                                        (map #(.getNameAsString ^VariableDeclarator %)
+                                             (.getVariables f))))
+                              (.getFields type-decl))
+        adder-field    (fn [^MethodDeclaration m]
+                         (when (.isPresent (.getBody m))
+                           (some (fn [^MethodCallExpr mce]
+                                   (when (and (= "add" (.getNameAsString mce))
+                                              (.isPresent (.getScope mce)))
+                                     (let [s (.get (.getScope mce))
+                                           fname (cond
+                                                   (instance? NameExpr s)
+                                                   (.getNameAsString ^NameExpr s)
+
+                                                   (instance? FieldAccessExpr s)
+                                                   (.getIdentifier (.getName ^FieldAccessExpr s)))]
+                                       (when (contains? declared-fields fname)
+                                         fname))))
+                                 (.findAll (.get (.getBody m)) MethodCallExpr))))]
+    (->> (.getMethods type-decl)
+         (filter #(visible? % options))
+         (keep (fn [^MethodDeclaration m]
+                 (let [methodName  (.getNameAsString m)
+                       annotations (extract-annotations m)
+                       params      (.getParameters m)
+                       ret-str     (.asString (.getType m))]
+                   (when (and (.isPublic m)
+                              (not (.isStatic m))
+                              (not (annotated-deprecated? annotations))
+                              (not (annotated-obsolete? annotations))
+                              (string/starts-with? methodName "add")
+                              (not (string/starts-with? methodName "addAll"))
+                              (not= "addRepeatedField" methodName)
+                              (not (some #(.isVarArgs ^Parameter %) params))
+                              (or (= ret-str builder-name)
+                                  (string/ends-with? ret-str (str "." builder-name))))
+                     (when-let [fname (adder-field m)]
+                       (let [m-edn (method->edn solver type-params type-decl m)]
+                         (when-not (or (= "index" (get-in m-edn [:parameters 0 :name]))
+                                       (protobuf-types (:returnType m-edn)))
+                           (assoc m-edn :field-name fname))))))))
+         vec)))
 
 (defn extract-fields
   "Extracts field details (name, type, modifiers, doc, annotations) from a type declaration."
@@ -1154,13 +1448,31 @@
     false))
 
 (defn has-static-factories? [type-decl]
-  (let [self-name (.getNameAsString type-decl)]
+  (let [self-name (.getNameAsString type-decl)
+        ;; Also recognize public static factories returning direct nested subclasses of self-name
+        ;; (e.g. FlushPolicy.maxFlushSize() -> MaxFlushSizeFlushPolicy) so sealed abstract factory
+        ;; families categorize as :static-factory rather than falling back to :read-only.
+        nested-subclasses (if (instance? ClassOrInterfaceDeclaration type-decl)
+                            (into #{}
+                                  (keep (fn [member]
+                                          (when (and (instance? ClassOrInterfaceDeclaration member)
+                                                     (some (fn [^ClassOrInterfaceType ext]
+                                                             (= self-name (.getNameAsString ext)))
+                                                           (.getExtendedTypes ^ClassOrInterfaceDeclaration member)))
+                                            (.getNameAsString ^ClassOrInterfaceDeclaration member))))
+                                  (.getMembers type-decl))
+                            #{})
+        valid-target? (fn [rt-name]
+                        (or (= rt-name self-name)
+                            (string/ends-with? rt-name (str "." self-name))
+                            (some (fn [sub]
+                                    (or (= rt-name sub)
+                                        (string/ends-with? rt-name (str "." sub))))
+                                  nested-subclasses)))]
     (some (fn [^MethodDeclaration m]
             (and (.isStatic m)
                  (.isPublic m)
-                 (let [ret (.asString (.getType m))]
-                   (or (= ret self-name)
-                       (string/ends-with? ret (str "." self-name))))))
+                 (valid-target? (.asString (.getType m)))))
           (.getMethods type-decl))))
 
 (defn has-nested-builder? [type-decl]
@@ -1271,6 +1583,18 @@
                                     :else "")]
                       (= rt-name (.getNameAsString type-decl)))))
              (.getMethods type-decl))))
+
+(defn- ambiguous-static-factory-signatures?
+  [^TypeDeclaration type-decl]
+  (let [self-name (.getNameAsString type-decl)
+        sigs (keep (fn [^MethodDeclaration m]
+                     (when (and (.isPublic m)
+                                (.isStatic m)
+                                (= self-name (.asString (.getType m))))
+                       (mapv #(-> ^com.github.javaparser.ast.body.Parameter % .getType .asString)
+                             (.getParameters m))))
+                   (.getMethods type-decl))]
+    (not= (count sigs) (count (distinct sigs)))))
 
 (defn static-factory?
   "Detects if a class is a static factory (no public constructors, has static factories returning self)."
@@ -1592,6 +1916,9 @@
         (abstract-union? type-decl)           :nested/union-abstract
         (union-tagged? type-decl)             :nested/union-tagged
         (mutable-pojo? type-decl)             :nested/mutable-pojo
+        (static-variants? type-decl)          :nested/static-variants
+        (and (static-factory? type-decl)
+             (ambiguous-static-factory-signatures? type-decl)) :nested/factory
         (static-factory? type-decl)           :nested/static-factory
         (variant-read-only? type-decl)        :nested/variant-read-only
         (variant-pojo? type-decl)             :nested/variant-pojo
@@ -1599,7 +1926,6 @@
         (exception? type-decl)                :nested/read-only
         (pojo? type-decl)                     :nested/pojo
         (client-options? type-decl)           :nested/client-options
-        (static-variants? type-decl)          :nested/static-variants
         (static-utilities? type-decl)         :nested/static-utilities
         :else  #! << REMOVING THIS BRANCH IS FORBIDDEN>>
         (let [msg (str "unknown category for nested-type: '" fqcn "'")]
@@ -1763,6 +2089,8 @@
            constructors (when (= kind :class)
                           (extract-constructors type-decl solver options all-type-params hidden-nested))
            methods (extract-methods type-decl solver options all-type-params)
+           adders (when (= category :nested/builder)
+                    (extract-builder-adders type-decl solver options all-type-params))
            fields (extract-fields type-decl solver options all-type-params)
            modifiers (extract-modifiers type-decl)
            autovalue? (annotated-autovalue? annotations)]
@@ -1787,6 +2115,7 @@
          (seq current-type-params) (assoc :type-parameters current-type-params)
          (seq annotations) (assoc :annotations annotations)
          (seq methods) (assoc :methods methods)
+         (seq adders) (assoc :adders adders)
          (seq nested) (assoc :nested nested)
          (seq extends) (assoc :extends extends)
          (seq implements) (assoc :implements implements)
