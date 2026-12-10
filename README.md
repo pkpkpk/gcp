@@ -36,7 +36,7 @@ Every generated type has a Malli schema key discoverable through g/get-schema
 
 ### argument parse errors
 
-DWIM argument parsing produces structured errors rather than opaque arity/type failures. The exception data contains the failing arguments, mismatched positions, expected schemas, and suggested schema/discovery forms.
+DWIM argument parsing produces structured errors rather than opaque arity/type failures. The exception message renders the diagnostic details, while `ex-data` contains the invocation metadata (`:arity`, `:argv`, `:facade`, `:cmd`) and `:suggested-forms` for schema discovery.
 
 ```clojure
 (try
@@ -45,23 +45,15 @@ DWIM argument parsing produces structured errors rather than opaque arity/type f
     (ex-data e)))
 
 #_ {
-     :gcp.dwim/type :gcp.dwim/parse-error
      :arity 1
-     :argv "[42]"
-     :mismatches
-     [{:index 0
-       :value "42"
-       :expected [:or
-                   :gcp.bigquery/DatasetId
-                   :gcp.bigquery/DatasetInfo
-                   :string]}]
-     :suggested-keys
-     #{:gcp.bigquery/DatasetId
-       :gcp.bigquery/DatasetInfo}
+     :argv [42]
+     :facade gcp.bigquery/get-dataset
+     :cmd :gcp.bigquery/DatasetGet
      :suggested-forms
      [(clojure.repl/doc gcp.bigquery/get-dataset)
+      (gcp.global/get-schema :gcp.bigquery/DatasetGet)
       (gcp.global/get-schema :gcp.bigquery/DatasetId)
-      (gcp.global/get-schema :gcp.bigquery/DatasetInfo)]}
+      (gcp.global/get-schema :gcp.bigquery/dataset)]}
 ```
 
 ### DWIM & structural polymorphism
@@ -149,11 +141,11 @@ Each package has a core namespace with a *client* dynamic var, this will take pr
 
 ### links
 
-malli
-gcp docs
-sdks docs
-sdks maven
-sdks reps
+- [malli](https://github.com/metosin/malli)
+- [gcp docs](https://cloud.google.com/docs)
+- [sdks docs](https://cloud.google.com/java/docs/reference)
+- [sdks maven](https://central.sonatype.com/search?q=com.google.cloud)
+- [sdks repos](https://github.com/googleapis/google-cloud-java)
 
 ### refs
 
