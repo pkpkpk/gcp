@@ -1,4 +1,4 @@
-(ns gcp.storage.parse-args-tests
+(ns gcp.storage.tests.dwim-test
   (:require
    [clojure.string :as string]
    [clojure.test :refer :all]
@@ -690,3 +690,36 @@
                    (gcp.storage.custom.RangeSpecFunction/from-edn {:linearExponential {:initialMaxLength 512 :maxLengthScalar 2.0}})))
     (is (instance? com.google.cloud.storage.AndThenRangeSpecFunction
                    (gcp.storage.custom.RangeSpecFunction/from-edn {:andThen [{:linearExponential nil} {:maxLength 4096}]})))))
+
+(deftest missing-blob-ops-test
+  (let [client {:projectId "my-project"}
+        blob-id {:bucket "b" :name "o"}
+        blob-info {:blobId blob-id}]
+    (testing "BlobWriteSession"
+      (is (= {:op :gcp.storage/BlobWriteSession :blobInfo blob-info}
+             (gsc/->BlobWriteSession [blob-info])))
+      (is (= {:op :gcp.storage/BlobWriteSession :blobInfo blob-info :opts {:doesNotExist true}}
+             (gsc/->BlobWriteSession [blob-info {:doesNotExist true}])))
+      (is (= {:op :gcp.storage/BlobWriteSession :storage client :blobInfo blob-info}
+             (gsc/->BlobWriteSession [client blob-info])))
+      (is (= {:op :gcp.storage/BlobWriteSession :storage client :blobInfo blob-info :opts {:doesNotExist true}}
+             (gsc/->BlobWriteSession [client blob-info {:doesNotExist true}]))))
+    (testing "BlobUpdateMany"
+      (is (= {:op :gcp.storage/BlobUpdateMany :blobInfos [blob-info]}
+             (gsc/->BlobUpdateMany [[blob-info]])))
+      (is (= {:op :gcp.storage/BlobUpdateMany :storage client :blobInfos [blob-info]}
+             (gsc/->BlobUpdateMany [client [blob-info]]))))
+    (testing "BlobDeleteMany"
+      (is (= {:op :gcp.storage/BlobDeleteMany :blobIds [blob-id]}
+             (gsc/->BlobDeleteMany [[blob-id]])))
+      (is (= {:op :gcp.storage/BlobDeleteMany :storage client :blobIds [blob-id]}
+             (gsc/->BlobDeleteMany [client [blob-id]]))))
+    (testing "BlobRestore"
+      (is (= {:op :gcp.storage/BlobRestore :blobId blob-id}
+             (gsc/->BlobRestore [blob-id])))
+      (is (= {:op :gcp.storage/BlobRestore :blobId blob-id :opts {}}
+             (gsc/->BlobRestore [blob-id {}])))
+      (is (= {:op :gcp.storage/BlobRestore :storage client :blobId blob-id}
+             (gsc/->BlobRestore [client blob-id])))
+      (is (= {:op :gcp.storage/BlobRestore :storage client :blobId blob-id :opts {}}
+             (gsc/->BlobRestore [client blob-id {}]))))))
