@@ -2,16 +2,16 @@
 (ns gcp.pubsub.v1.DeleteSubscriptionRequest
   {:doc
      "<pre>\nRequest for the DeleteSubscription method.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.DeleteSubscriptionRequest}"
-   :file-git-sha "a7edd5b705557bcf72ca47dc8219677ba8595f8c"
+   :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.DeleteSubscriptionRequest"
    :gcp.dev/certification
-     {:base-seed 1777403413321
-      :manifest "1278e47a-581c-5be4-ab42-9f07d3602a33"
+     {:base-seed 1796999174234
+      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1777403413321 :standard 1777403413322 :stress 1777403413323}
+        {:smoke 1796999174234 :standard 1796999174235 :stress 1796999174236}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-04-28T19:10:15.187763015Z"}}
+        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
+      :timestamp "2026-12-11T14:26:14.988074769Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 DeleteSubscriptionRequest
             DeleteSubscriptionRequest$Builder]))
@@ -20,7 +20,7 @@
 
 (defn ^DeleteSubscriptionRequest from-edn
   [arg]
-  (global/strict! :gcp.pubsub.v1/DeleteSubscriptionRequest arg)
+  (global/strict! :gcp.pubsub.v1/DeleteSubscriptionRequest arg :from-edn)
   (let [builder (DeleteSubscriptionRequest/newBuilder)]
     (when (some? (get arg :subscription))
       (.setSubscription builder (get arg :subscription)))
@@ -28,7 +28,7 @@
 
 (defn to-edn
   [^DeleteSubscriptionRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/DeleteSubscriptionRequest %)]}
+  {:post [(global/strict! :gcp.pubsub.v1/DeleteSubscriptionRequest % :to-edn)]}
   (when arg (cond-> {:subscription (.getSubscription arg)})))
 
 (def schema
@@ -45,6 +45,5 @@
        "<pre>\nRequired. The subscription to delete.\nFormat is `projects/{project}/subscriptions/{sub}`.\n</pre>\n\n<code>\nstring subscription = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The subscription to set.\n@return This builder for chaining."}
     [:string {:min 1, :gen/max 1}]]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.pubsub.v1/DeleteSubscriptionRequest schema}
-    {:gcp.global/name "gcp.pubsub.v1.DeleteSubscriptionRequest"}))
+(global/include-registry! "gcp.pubsub.v1.DeleteSubscriptionRequest"
+                          {:gcp.pubsub.v1/DeleteSubscriptionRequest schema})

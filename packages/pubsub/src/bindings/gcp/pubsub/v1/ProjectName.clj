@@ -1,32 +1,31 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub.v1.ProjectName
   {:doc nil
-   :file-git-sha "fe73614cdb6c2aca445c46e917c325cbfee3adfd"
+   :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.pubsub.v1.ProjectName"
-   :gcp.dev/certification {:base-seed 1777049813828
-      :manifest "1278e47a-581c-5be4-ab42-9f07d3602a33"
+   :gcp.dev/certification
+     {:base-seed 1796999152268
+      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1777049813828 :standard 1777049813829 :stress 1777049813830}
+        {:smoke 1796999152268 :standard 1796999152269 :stress 1796999152270}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-04-24T16:56:54.939931569Z"}}
-  (:require
-   [gcp.global :as global])
-  (:import
-   (com.google.pubsub.v1 ProjectName ProjectName$Builder)))
+        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
+      :timestamp "2026-12-11T14:25:52.960642056Z"}}
+  (:require [gcp.global :as global])
+  (:import [com.google.pubsub.v1 ProjectName ProjectName$Builder]))
 
 (declare from-edn to-edn)
 
 (defn ^ProjectName from-edn
   [arg]
-  (global/strict! :gcp.pubsub.v1/ProjectName arg)
+  (global/strict! :gcp.pubsub.v1/ProjectName arg :from-edn)
   (let [builder (ProjectName/newBuilder)]
     (when (some? (get arg :project)) (.setProject builder (get arg :project)))
     (.build builder)))
 
 (defn to-edn
   [^ProjectName arg]
-  {:post [(global/strict! :gcp.pubsub.v1/ProjectName %)]}
+  {:post [(global/strict! :gcp.pubsub.v1/ProjectName % :to-edn)]}
   (when arg
     (cond-> {:project (.getProject arg)}
       (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
@@ -36,9 +35,9 @@
 
 (def schema
   [:map
-   {:closed true
-    :doc nil
-    :gcp/category :accessor-with-builder
+   {:closed true,
+    :doc nil,
+    :gcp/category :accessor-with-builder,
     :gcp/key :gcp.pubsub.v1/ProjectName}
    [:fieldValuesMap {:optional true, :read-only? true}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
@@ -46,6 +45,5 @@
    [:project {:getter-doc nil, :setter-doc nil}
     [:string {:min 1, :gen/max 1}]]])
 
-(global/include-schema-registry! (with-meta {:gcp.pubsub.v1/ProjectName schema}
-                                   {:gcp.global/name
-                                    "gcp.pubsub.v1.ProjectName"}))
+(global/include-registry! "gcp.pubsub.v1.ProjectName"
+                          {:gcp.pubsub.v1/ProjectName schema})

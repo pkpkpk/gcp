@@ -2,18 +2,19 @@
 (ns gcp.pubsub.v1.MessageTransform
   {:doc
      "<pre>\nAll supported message transforms types.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.MessageTransform}"
-   :file-git-sha "a7edd5b705557bcf72ca47dc8219677ba8595f8c"
+   :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.pubsub.v1.MessageTransform"
    :gcp.dev/certification
-     {:base-seed 1777403449641
-      :manifest "1278e47a-581c-5be4-ab42-9f07d3602a33"
+     {:base-seed 1796999159379
+      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1777403449641 :standard 1777403449642 :stress 1777403449643}
+        {:smoke 1796999159379 :standard 1796999159380 :stress 1796999159381}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-04-28T19:10:50.861116117Z"}}
+        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
+      :timestamp "2026-12-11T14:26:00.240445565Z"}}
   (:require [gcp.global :as global]
             [gcp.pubsub.v1.AIInference :as AIInference]
+            [gcp.pubsub.v1.Compression :as Compression]
             [gcp.pubsub.v1.JavaScriptUDF :as JavaScriptUDF])
   (:import [com.google.pubsub.v1 MessageTransform MessageTransform$Builder
             MessageTransform$TransformCase]))
@@ -26,26 +27,27 @@
     :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.pubsub.v1/MessageTransform.TransformCase} "JAVASCRIPT_UDF"
-   "AI_INFERENCE" "TRANSFORM_NOT_SET"])
+   "COMPRESSION" "AI_INFERENCE" "TRANSFORM_NOT_SET"])
 
 (defn ^MessageTransform from-edn
   [arg]
-  (global/strict! :gcp.pubsub.v1/MessageTransform arg)
+  (global/strict! :gcp.pubsub.v1/MessageTransform arg :from-edn)
   (let [builder (MessageTransform/newBuilder)]
     (when (some? (get arg :disabled))
       (.setDisabled builder (get arg :disabled)))
-    (cond (contains? arg :aiInference)
-            (.setAiInference builder
-                             (AIInference/from-edn (get arg :aiInference)))
-          (contains? arg :javascriptUdf) (.setJavascriptUdf
-                                           builder
-                                           (JavaScriptUDF/from-edn
-                                             (get arg :javascriptUdf))))
+    (cond
+      (contains? arg :aiInference)
+        (.setAiInference builder (AIInference/from-edn (get arg :aiInference)))
+      (contains? arg :compression)
+        (.setCompression builder (Compression/from-edn (get arg :compression)))
+      (contains? arg :javascriptUdf)
+        (.setJavascriptUdf builder
+                           (JavaScriptUDF/from-edn (get arg :javascriptUdf))))
     (.build builder)))
 
 (defn to-edn
   [^MessageTransform arg]
-  {:post [(global/strict! :gcp.pubsub.v1/MessageTransform %)]}
+  {:post [(global/strict! :gcp.pubsub.v1/MessageTransform % :to-edn)]}
   (when arg
     (let [res (cond-> {}
                 (.getDisabled arg) (assoc :disabled (.getDisabled arg)))
@@ -53,6 +55,9 @@
                 "AI_INFERENCE" (assoc res
                                  :aiInference (AIInference/to-edn
                                                 (.getAiInference arg)))
+                "COMPRESSION" (assoc res
+                                :compression (Compression/to-edn
+                                               (.getCompression arg)))
                 "JAVASCRIPT_UDF" (assoc res
                                    :javascriptUdf (JavaScriptUDF/to-edn
                                                     (.getJavascriptUdf arg)))
@@ -74,6 +79,13 @@
       :setter-doc
         "<pre>\nOptional. AI Inference. Specifies the Vertex AI endpoint that inference\nrequests built from the Pub/Sub message data and provided parameters will\nbe sent to.\n</pre>\n\n<code>\n.google.pubsub.v1.AIInference ai_inference = 6 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
      :gcp.pubsub.v1/AIInference]
+    [:compression
+     {:optional true,
+      :getter-doc
+        "<pre>\nOptional. Compression/Decompression.\n</pre>\n\n<code>.google.pubsub.v1.Compression compression = 7 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The compression.",
+      :setter-doc
+        "<pre>\nOptional. Compression/Decompression.\n</pre>\n\n<code>\n.google.pubsub.v1.Compression compression = 7 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :gcp.pubsub.v1/Compression]
     [:disabled
      {:optional true,
       :getter-doc
@@ -90,13 +102,13 @@
      :gcp.pubsub.v1/JavaScriptUDF]]
    [:fn
     {:error/message
-       "Only one of these keys may be present: #{:javascriptUdf :aiInference}"}
+       "Only one of these keys may be present: #{:javascriptUdf :compression :aiInference}"}
     (quote (fn [m]
-             (<= (count (filter (set (keys m)) #{:javascriptUdf :aiInference}))
+             (<= (count (filter (set (keys m))
+                          #{:javascriptUdf :compression :aiInference}))
                  1)))]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.pubsub.v1/MessageTransform schema,
-              :gcp.pubsub.v1/MessageTransform.TransformCase
-                TransformCase-schema}
-    {:gcp.global/name "gcp.pubsub.v1.MessageTransform"}))
+(global/include-registry! "gcp.pubsub.v1.MessageTransform"
+                          {:gcp.pubsub.v1/MessageTransform schema,
+                           :gcp.pubsub.v1/MessageTransform.TransformCase
+                             TransformCase-schema})

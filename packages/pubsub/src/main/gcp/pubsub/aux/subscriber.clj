@@ -1,4 +1,5 @@
 (ns gcp.pubsub.aux.subscriber
+  {:fqcn "com.google.cloud.pubsub.v1.Subscriber"}
   (:require
    [clojure.core.async :as a]
    [clojure.core.async.impl.protocols :as impl :refer [ReadPort]]
@@ -12,12 +13,30 @@
    (com.google.pubsub.v1 Subscription)
    (io.grpc ManagedChannel ManagedChannelBuilder)))
 
+(def schema
+  [:map {:closed true
+         :gcp/key :gcp.pubsub.aux.subscriber/options
+         :doc "Options map for gcp.pubsub.aux.subscriber/subscribe-channel."}
+   [:subscription
+    [:or
+     (g/instance-schema com.google.pubsub.v1.Subscription)
+     :gcp.pubsub.v1/SubscriptionName
+     :non-empty-string
+     [:map {:closed true}
+      [:name [:or :non-empty-string :gcp.pubsub.v1/SubscriptionName]]]]]
+   [:channel-buffer {:optional true} :pi32]
+   [:xform {:optional true} 'ifn?]])
+
+(g/include-registry! "gcp.pubsub.aux.subscriber"
+                      {:gcp.pubsub.aux.subscriber/options schema})
+
 (defrecord ReadportSubscriber [chan subscriber mc]
   ReadPort
   (take! [_ handler] (impl/take! chan handler)))
 
 (defn subscribe-channel
-  [{:keys [channel-buffer xform subscription] :or {channel-buffer 10}}]
+  [{:keys [channel-buffer xform subscription] :or {channel-buffer 10} :as arg}]
+  (g/strict! :gcp.pubsub.aux.subscriber/options arg)
   (let [chan (if xform
                (a/chan channel-buffer xform)
                (a/chan channel-buffer))

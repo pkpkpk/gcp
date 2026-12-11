@@ -1,8 +1,11 @@
 (ns gcp.pubsub.Publisher
+  {:fqcn "com.google.cloud.pubsub.v1.Publisher"}
   (:require
    [gcp.foreign.com.google.api.gax.batching :as batching]
    [gcp.foreign.com.google.api.gax.retrying :as retrying]
+   gcp.foreign.io.opentelemetry.api
    [gcp.global :as g]
+   [gcp.pubsub.v1.HedgingSettings :as HedgingSettings]
    [gcp.pubsub.v1.TopicName :as TopicName]
    [jsonista.core :as j])
   (:import
@@ -18,10 +21,30 @@
    (java.util.concurrent TimeUnit)))
 
 (def schema
-  [:map {:closed true}
+  [:map {:closed true
+         :gcp/category :accessor-with-builder
+         :gcp/key :gcp.pubsub/Publisher}
    [:topicName :gcp.pubsub.v1/TopicName]
    [:batchingSettings {:optional true} ::batching/BatchingSettings]
    [:retrySettings {:optional true} ::retrying/RetrySettings]
+   [:hedgingSettings {:optional true
+                      :doc "Sets the hedging settings for configuring publish hedging."}
+    :gcp.pubsub.v1/HedgingSettings]
+   [:enableCompression {:optional true
+                        :doc "Gives the ability to enable transport compression."}
+    :boolean]
+   [:compressionBytesThreshold {:optional true
+                                  :doc "Sets the threshold (in bytes) above which messages are compressed for transport."}
+    :i64]
+   [:enableMessageOrdering {:optional true
+                            :doc "Sets the message ordering option."}
+    :boolean]
+   [:endpoint {:optional true
+               :doc "Gives the ability to override the gRPC endpoint."}
+    :non-empty-string]
+   [:universeDomain {:optional true
+                     :doc "Gives the ability to override the universe domain."}
+    :non-empty-string]
    [:enableOpenTelemetryTracing {:optional true
                                  :doc "Gives the ability to enable Open Telemetry Tracing"} :boolean]
    [:openTelemetry {:optional true
@@ -37,7 +60,20 @@
       (.setBatchingSettings builder (batching/BatchingSettings-from-edn batchingSettings)))
     (when-let [retrySettings (:retrySettings arg)]
       (.setRetrySettings builder (retrying/RetrySettings-from-edn retrySettings)))
-    (some->> (:enableOpenTelemetryTracing arg) (.setEnableOpenTelemetryTracing builder))
+    (when-let [hedgingSettings (:hedgingSettings arg)]
+      (.setHedgingSettings builder (HedgingSettings/from-edn hedgingSettings)))
+    (when (some? (:enableCompression arg))
+      (.setEnableCompression builder (boolean (:enableCompression arg))))
+    (when (some? (:compressionBytesThreshold arg))
+      (.setCompressionBytesThreshold builder (long (:compressionBytesThreshold arg))))
+    (when (some? (:enableMessageOrdering arg))
+      (.setEnableMessageOrdering builder (boolean (:enableMessageOrdering arg))))
+    (when-let [endpoint (:endpoint arg)]
+      (.setEndpoint builder endpoint))
+    (when-let [universeDomain (:universeDomain arg)]
+      (.setUniverseDomain builder universeDomain))
+    (when (some? (:enableOpenTelemetryTracing arg))
+      (.setEnableOpenTelemetryTracing builder (boolean (:enableOpenTelemetryTracing arg))))
     (some->> (:openTelemetry arg) (.setOpenTelemetry builder))
     ;; ----------------------------------------------------------------------------------
     (when-let [host (System/getenv "PUBSUB_EMULATOR_HOST")]
@@ -80,7 +116,8 @@
                                  (on-failure throwable edn-map)))
                              (MoreExecutors/directExecutor)))))
 
-(g/include-schema-registry! (with-meta {:gcp.pubsub/Publisher schema} {::g/name "gcp.pubsub.Publisher"}))
+(g/include-registry! "gcp.pubsub.Publisher"
+                      {:gcp.pubsub/Publisher schema})
 
 (comment
   {:name "setChannelProvider"

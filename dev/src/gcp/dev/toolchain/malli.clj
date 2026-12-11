@@ -180,10 +180,40 @@
       (clojure.string/replace #"\+\?" "+")
       (clojure.string/replace #"\*\?" "*")))
 
+(def ^:private int-schema-bounds
+  {:i32  [-2147483648 2147483647]
+   :pi32 [0 2147483647]
+   :pi64 [0 nil]
+   :i64  [nil nil]})
+
 (defn- apply-parameter-constraints [schema parameter]
-  (if-let [re (:regex parameter)]
-    [:re (re-pattern (sanitize-regex-for-generator re))]
-    schema))
+  (let [c (:constraints parameter)]
+    (cond
+      (:regex parameter)
+      [:re (re-pattern (sanitize-regex-for-generator (:regex parameter)))]
+
+      (and c (contains? int-schema-bounds schema) (nil? (:unit c)))
+      (let [[base-lo base-hi] (get int-schema-bounds schema)
+            lo (cond
+                 (and base-lo (:min c)) (max base-lo (:min c))
+                 :else (or (:min c) base-lo))
+            hi (cond
+                 (and base-hi (:max c)) (min base-hi (:max c))
+                 :else (or (:max c) base-hi))]
+        [:int (cond-> {}
+                (some? lo) (assoc :min lo)
+                (some? hi) (assoc :max hi))])
+
+      (and c (contains? #{:f32 :f64} schema) (nil? (:unit c)))
+      (list 'global/float-range (assoc c :base schema))
+
+      (and c (= :Duration schema) (= :millis (:unit c)))
+      (list 'global/duration-range
+            (cond-> {}
+              (some? (:min c)) (assoc :min-ms (:min c))
+              (some? (:max c)) (assoc :max-ms (:max c))))
+
+      :else schema)))
 
 (defn- adder-field-schema
   "Builds the Malli schema for a builder property backed by add*(...) methods

@@ -5,6 +5,7 @@
    [clojure.java.io :as io]
    [clojure.string :as string]
    [clojure.test.check :as tc]
+   [clojure.test.check.generators :as tgen]
    [clojure.test.check.properties :as prop]
    [gcp.dev.digest :as digest]
    [gcp.dev.packages :as pkg]
@@ -15,7 +16,7 @@
    [malli.core :as m]
    [taoensso.telemere :as tel])
   (:import
-   (java.time Instant)
+   (java.time Duration Instant)
    (java.util.concurrent CancellationException)))
 
 (def CERTIFICATION_PROTOCOL
@@ -113,6 +114,34 @@
 
 (def ^:dynamic *visited-schemas* #{})
 
+(defn- bounded-and-gen
+  "Returns a test.check generator when an :and schema carries :gcp/min-ms or :gcp/min/:gcp/max metadata."
+  [children options]
+  (some (fn [child]
+          (let [cprops (m/properties child options)]
+            (cond
+              (or (contains? cprops :gcp/min-ms) (contains? cprops :gcp/max-ms))
+              (let [lo (or (:gcp/min-ms cprops) 0)
+                    hi (or (:gcp/max-ms cprops) (+ lo 10000))]
+                (tgen/fmap #(Duration/ofMillis %) (tgen/choose lo hi)))
+
+              (or (contains? cprops :gcp/min) (contains? cprops :gcp/max))
+              (let [lo      (double (or (:gcp/min cprops) -1000.0))
+                    hi      (double (or (:gcp/max cprops) (+ lo 1000.0)))
+                    min-ex? (:gcp/min-exclusive? cprops)
+                    max-ex? (:gcp/max-exclusive? cprops)
+                    cast-fn (if (= :f32 (:gcp/base cprops)) float double)
+                    base-g  (tgen/double* {:min lo :max hi :NaN? false :infinite? false})]
+                (cond->> base-g
+                  (or min-ex? max-ex?)
+                  (tgen/such-that (fn [v]
+                                    (and (or (not min-ex?) (> v lo))
+                                         (or (not max-ex?) (< v hi)))))
+                  true (tgen/fmap cast-fn)))
+
+              :else nil)))
+        children))
+
 (defn- prune-read-only-walker [schema _ children options]
   (let [type (m/type schema)
         props (g/properties schema)
@@ -163,7 +192,12 @@
               ::pruned
               (m/into-schema type props valid options)))
           ::pruned)
-        (m/into-schema type props children options)))))
+        (let [props' (if (= :and type)
+                       (if-let [g (bounded-and-gen children options)]
+                         (assoc props :gen/gen g)
+                         props)
+                       props)]
+          (m/into-schema type props' children options))))))
 
 (defn prune-read-only-schema [schema]
   (assert (some? schema) "schema cannot be nil")

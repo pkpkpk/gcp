@@ -72,6 +72,48 @@
    :Duration       (instance-schema java.time.Duration)
    :PeriodDuration (instance-schema org.threeten.extra.PeriodDuration)})
 
+(defn float-range
+  "Returns an EDN-safe Malli schema for :f32 or :f64 constrained to the given bounds."
+  [{:keys [base min max min-exclusive? max-exclusive?] :or {base :f32}}]
+  (let [cast-fn (if (= base :f32) float double)
+        lo      (when (some? min) (double (cast-fn min)))
+        hi      (when (some? max) (double (cast-fn max)))
+        msg     (str (name base) " must satisfy"
+                     (when (some? min) (str (if min-exclusive? " > " " >= ") min))
+                     (when (and (some? min) (some? max)) " and")
+                     (when (some? max) (str (if max-exclusive? " < " " <= ") max)))
+        checks  (cond-> []
+                  (some? lo) (conj (list (if min-exclusive? '> '>=) 'dv lo))
+                  (some? hi) (conj (list (if max-exclusive? '< '<=) 'dv hi)))
+        pred    (list 'fn '[v]
+                      (list 'let ['dv (list 'double 'v)]
+                            (if (= 1 (count checks))
+                              (first checks)
+                              (cons 'and checks))))]
+    [:and
+     base
+     [:fn (cond-> {:error/message msg
+                   :gcp/base      base}
+            (some? lo) (assoc :gcp/min lo)
+            (some? hi) (assoc :gcp/max hi)
+            min-exclusive? (assoc :gcp/min-exclusive? true)
+            max-exclusive? (assoc :gcp/max-exclusive? true))
+      pred]]))
+
+(defn duration-range
+  "Returns an EDN-safe Malli schema for :Duration constrained by millisecond bounds."
+  [{:keys [min-ms max-ms]}]
+  (let [lo   (or min-ms 0)
+        hi   (or max-ms Long/MAX_VALUE)
+        msg  (str "Duration must be between " lo "ms and " hi "ms")
+        pred (list 'fn '[d] (list '<= lo (list '.toMillis 'd) hi))]
+    [:and
+     :Duration
+     [:fn {:error/message msg
+           :gcp/min-ms    lo
+           :gcp/max-ms    hi}
+      pred]]))
+
 (defn resolve-strict-mode-env
   "Resolves the default strict mode from -Dgcp.strict.mode or GCP_STRICT_MODE.
    Defaults to :off (no-op for users) until build-info/versioning is wired into

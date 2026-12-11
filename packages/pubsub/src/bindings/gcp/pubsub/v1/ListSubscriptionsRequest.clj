@@ -2,16 +2,16 @@
 (ns gcp.pubsub.v1.ListSubscriptionsRequest
   {:doc
      "<pre>\nRequest for the `ListSubscriptions` method.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.ListSubscriptionsRequest}"
-   :file-git-sha "a7edd5b705557bcf72ca47dc8219677ba8595f8c"
+   :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.ListSubscriptionsRequest"
    :gcp.dev/certification
-     {:base-seed 1777312575201
-      :manifest "1278e47a-581c-5be4-ab42-9f07d3602a33"
+     {:base-seed 1796999173123
+      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1777312575201 :standard 1777312575202 :stress 1777312575203}
+        {:smoke 1796999173123 :standard 1796999173124 :stress 1796999173125}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-04-27T17:56:16.060882960Z"}}
+        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
+      :timestamp "2026-12-11T14:26:13.871660352Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 ListSubscriptionsRequest
             ListSubscriptionsRequest$Builder]))
@@ -20,7 +20,7 @@
 
 (defn ^ListSubscriptionsRequest from-edn
   [arg]
-  (global/strict! :gcp.pubsub.v1/ListSubscriptionsRequest arg)
+  (global/strict! :gcp.pubsub.v1/ListSubscriptionsRequest arg :from-edn)
   (let [builder (ListSubscriptionsRequest/newBuilder)]
     (when (some? (get arg :pageSize))
       (.setPageSize builder (int (get arg :pageSize))))
@@ -31,7 +31,7 @@
 
 (defn to-edn
   [^ListSubscriptionsRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/ListSubscriptionsRequest %)]}
+  {:post [(global/strict! :gcp.pubsub.v1/ListSubscriptionsRequest % :to-edn)]}
   (when arg
     (cond-> {:project (.getProject arg)}
       (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
@@ -67,6 +67,5 @@
        "<pre>\nRequired. The name of the project in which to list subscriptions.\nFormat is `projects/{project-id}`.\n</pre>\n\n<code>\nstring project = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The project to set.\n@return This builder for chaining."}
     [:string {:min 1, :gen/max 1}]]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.pubsub.v1/ListSubscriptionsRequest schema}
-    {:gcp.global/name "gcp.pubsub.v1.ListSubscriptionsRequest"}))
+(global/include-registry! "gcp.pubsub.v1.ListSubscriptionsRequest"
+                          {:gcp.pubsub.v1/ListSubscriptionsRequest schema})

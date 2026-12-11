@@ -12,8 +12,8 @@
    (com.github.javaparser.ast CompilationUnit ImportDeclaration Modifier$Keyword PackageDeclaration)
    (com.github.javaparser.ast.body AnnotationDeclaration BodyDeclaration ClassOrInterfaceDeclaration ConstructorDeclaration EnumConstantDeclaration EnumDeclaration FieldDeclaration MethodDeclaration Parameter TypeDeclaration VariableDeclarator)
    (com.github.javaparser.ast.comments JavadocComment)
-   (com.github.javaparser.ast.expr AssignExpr BinaryExpr FieldAccessExpr MethodCallExpr NameExpr NormalAnnotationExpr NullLiteralExpr ObjectCreationExpr SingleMemberAnnotationExpr StringLiteralExpr ThisExpr UnaryExpr UnaryExpr$Operator)
-   (com.github.javaparser.ast.stmt ExplicitConstructorInvocationStmt ExpressionStmt ReturnStmt)
+   (com.github.javaparser.ast.expr AssignExpr BinaryExpr BinaryExpr$Operator DoubleLiteralExpr EnclosedExpr FieldAccessExpr IntegerLiteralExpr LongLiteralExpr MethodCallExpr NameExpr NormalAnnotationExpr NullLiteralExpr ObjectCreationExpr SingleMemberAnnotationExpr StringLiteralExpr ThisExpr UnaryExpr UnaryExpr$Operator)
+   (com.github.javaparser.ast.stmt BlockStmt ExplicitConstructorInvocationStmt ExpressionStmt IfStmt ReturnStmt ThrowStmt)
    (com.github.javaparser.ast.type ArrayType ClassOrInterfaceType PrimitiveType Type TypeParameter VoidType WildcardType)
    (com.github.javaparser.javadoc Javadoc)
    (java.io File FileInputStream)))
@@ -952,6 +952,221 @@
        {}
        mce-calls))))
 
+(defn- find-field-initializer
+  "Searches decl and its enclosing TypeDeclarations for a field named field-name with an initializer."
+  [^String field-name ^TypeDeclaration decl]
+  (loop [cur decl]
+    (when cur
+      (or (some (fn [member]
+                  (when (instance? FieldDeclaration member)
+                    (some (fn [^VariableDeclarator v]
+                            (when (and (= field-name (.getNameAsString v))
+                                       (.isPresent (.getInitializer v)))
+                              (.get (.getInitializer v))))
+                          (.getVariables ^FieldDeclaration member))))
+                (.getMembers cur))
+          (let [parent (.getParentNode cur)]
+            (when (and (.isPresent parent) (instance? TypeDeclaration (.get parent)))
+              (recur (.get parent))))))))
+
+(defn- eval-numeric-expr
+  "Evaluates a constant numeric AST expression, resolving static/final fields on decl or enclosing classes."
+  ([expr ^TypeDeclaration decl]
+   (eval-numeric-expr expr decl #{}))
+  ([expr ^TypeDeclaration decl visited]
+   (try
+     (cond
+       (instance? EnclosedExpr expr)
+       (eval-numeric-expr (.getInner ^EnclosedExpr expr) decl visited)
+
+       (instance? IntegerLiteralExpr expr)
+       (.longValue (.asNumber ^IntegerLiteralExpr expr))
+
+       (instance? LongLiteralExpr expr)
+       (.longValue (.asNumber ^LongLiteralExpr expr))
+
+       (instance? DoubleLiteralExpr expr)
+       (.asDouble ^DoubleLiteralExpr expr)
+
+       (instance? UnaryExpr expr)
+       (let [ue ^UnaryExpr expr
+             op (.getOperator ue)
+             v  (eval-numeric-expr (.getExpression ue) decl visited)]
+         (when v
+           (cond
+             (= op UnaryExpr$Operator/MINUS) (- v)
+             (= op UnaryExpr$Operator/PLUS) v
+             :else nil)))
+
+       (or (instance? NameExpr expr) (instance? FieldAccessExpr expr))
+       (let [fname (if (instance? NameExpr expr)
+                     (.getNameAsString ^NameExpr expr)
+                     (.getIdentifier (.getName ^FieldAccessExpr expr)))]
+         (when-not (contains? visited fname)
+           (when-let [init-expr (find-field-initializer fname decl)]
+             (eval-numeric-expr init-expr decl (conj visited fname)))))
+
+       :else nil)
+     (catch Exception _ nil))))
+
+(defn- extract-param-target
+  "Returns {:param name [:unit :millis]} if expr is a parameter or Duration accessor on it."
+  [expr param-set]
+  (cond
+    (and (instance? NameExpr expr)
+         (contains? param-set (.getNameAsString ^NameExpr expr)))
+    {:param (.getNameAsString ^NameExpr expr)}
+
+    (and (instance? MethodCallExpr expr)
+         (empty? (.getArguments ^MethodCallExpr expr))
+         (.isPresent (.getScope ^MethodCallExpr expr)))
+    (let [mce   ^MethodCallExpr expr
+          scope (.get (.getScope mce))
+          mname (.getNameAsString mce)]
+      (when (and (instance? NameExpr scope)
+                 (contains? param-set (.getNameAsString ^NameExpr scope)))
+        (case mname
+          "toMillis" {:param (.getNameAsString ^NameExpr scope) :unit :millis}
+          ("toSeconds" "getSeconds") {:param (.getNameAsString ^NameExpr scope) :unit :seconds}
+          nil)))
+
+    :else nil))
+
+(def ^:private flip-comparison-op
+  {BinaryExpr$Operator/LESS          BinaryExpr$Operator/GREATER
+   BinaryExpr$Operator/LESS_EQUALS   BinaryExpr$Operator/GREATER_EQUALS
+   BinaryExpr$Operator/GREATER       BinaryExpr$Operator/LESS
+   BinaryExpr$Operator/GREATER_EQUALS BinaryExpr$Operator/LESS_EQUALS})
+
+(def ^:private negate-comparison-op
+  {BinaryExpr$Operator/LESS          BinaryExpr$Operator/GREATER_EQUALS
+   BinaryExpr$Operator/LESS_EQUALS   BinaryExpr$Operator/GREATER
+   BinaryExpr$Operator/GREATER       BinaryExpr$Operator/LESS_EQUALS
+   BinaryExpr$Operator/GREATER_EQUALS BinaryExpr$Operator/LESS})
+
+(defn- collect-conjunctive-predicates
+  "Extracts normalized {:param :unit :op :val} valid-domain predicates from a guard expression.
+   When negate? is true (e.g. `if (cond) throw ...`), applies De Morgan negation."
+  [expr negate? param-set ^TypeDeclaration decl]
+  (cond
+    (instance? EnclosedExpr expr)
+    (collect-conjunctive-predicates (.getInner ^EnclosedExpr expr) negate? param-set decl)
+
+    (instance? BinaryExpr expr)
+    (let [be ^BinaryExpr expr
+          op (.getOperator be)
+          l  (.getLeft be)
+          r  (.getRight be)]
+      (cond
+        (or (and negate? (= op BinaryExpr$Operator/OR))
+            (and (not negate?) (= op BinaryExpr$Operator/AND)))
+        (into (collect-conjunctive-predicates l negate? param-set decl)
+              (collect-conjunctive-predicates r negate? param-set decl))
+
+        (contains? flip-comparison-op op)
+        (let [l-target (extract-param-target l param-set)
+              r-target (extract-param-target r param-set)
+              [target raw-op num-val]
+              (cond
+                l-target (when-let [v (eval-numeric-expr r decl)]
+                           [l-target op v])
+                r-target (when-let [v (eval-numeric-expr l decl)]
+                           [r-target (get flip-comparison-op op) v])
+                :else nil)]
+          (if target
+            (let [final-op (if negate? (get negate-comparison-op raw-op) raw-op)
+                  unit     (if (= :seconds (:unit target)) :millis (:unit target))
+                  val*     (if (= :seconds (:unit target)) (* 1000 (long num-val)) num-val)]
+              [(cond-> {:param (:param target)
+                        :op    final-op
+                        :val   val*}
+                 unit (assoc :unit unit))])
+            []))
+
+        :else []))
+
+    :else []))
+
+(defn- then-throws?
+  "Returns true if an IfStmt's then-branch unconditionally throws an exception."
+  [stmt]
+  (cond
+    (instance? ThrowStmt stmt) true
+    (instance? BlockStmt stmt) (boolean (some #(instance? ThrowStmt %) (.getStatements ^BlockStmt stmt)))
+    :else false))
+
+(defn- merge-param-predicates
+  "Combines conjunctive predicates for a parameter into {:min :max :min-exclusive? :max-exclusive? :unit}."
+  [preds integer-param?]
+  (reduce
+    (fn [acc {:keys [op val unit]}]
+      (let [acc      (if unit (assoc acc :unit unit) acc)
+            discrete? (or integer-param? (= :millis unit))]
+        (cond
+          (or (= op BinaryExpr$Operator/GREATER)
+              (= op BinaryExpr$Operator/GREATER_EQUALS))
+          (let [excl? (and (not discrete?) (= op BinaryExpr$Operator/GREATER))
+                lo    (if (and discrete? (= op BinaryExpr$Operator/GREATER))
+                        (inc (long val))
+                        (if discrete? (long val) val))]
+            (if (or (nil? (:min acc)) (> lo (:min acc)))
+              (cond-> (assoc acc :min lo)
+                excl? (assoc :min-exclusive? true)
+                (not excl?) (dissoc :min-exclusive?))
+              acc))
+
+          (or (= op BinaryExpr$Operator/LESS)
+              (= op BinaryExpr$Operator/LESS_EQUALS))
+          (let [excl? (and (not discrete?) (= op BinaryExpr$Operator/LESS))
+                hi    (if (and discrete? (= op BinaryExpr$Operator/LESS))
+                        (dec (long val))
+                        (if discrete? (long val) val))]
+            (if (or (nil? (:max acc)) (< hi (:max acc)))
+              (cond-> (assoc acc :max hi)
+                excl? (assoc :max-exclusive? true)
+                (not excl?) (dissoc :max-exclusive?))
+              acc))
+
+          :else acc)))
+    {}
+    preds))
+
+(defn- extract-parameter-constraints
+  "Extracts numeric/Duration range constraints from `if (...) throw ...` and
+   `Preconditions.checkArgument(...)` guards in method m."
+  [^MethodDeclaration m ^TypeDeclaration parent-decl]
+  (when (.isPresent (.getBody m))
+    (let [body       (.get (.getBody m))
+          params     (.getParameters m)
+          param-set  (into #{} (map #(.getNameAsString %)) params)
+          param-int? (into {}
+                           (map (fn [^Parameter p]
+                                  [(.getNameAsString p)
+                                   (contains? #{"int" "long" "short" "byte"
+                                                "Integer" "Long" "Short" "Byte"}
+                                              (.asString (.getType p)))]))
+                           params)
+          if-preds   (mapcat (fn [^IfStmt if-stmt]
+                               (when (and (not (.isPresent (.getElseStmt if-stmt)))
+                                          (then-throws? (.getThenStmt if-stmt)))
+                                 (collect-conjunctive-predicates (.getCondition if-stmt) true param-set parent-decl)))
+                             (.findAll body IfStmt))
+          arg-preds  (mapcat (fn [^MethodCallExpr mce]
+                               (when (and (= "checkArgument" (.getNameAsString mce))
+                                          (seq (.getArguments mce))
+                                          (or (not (.isPresent (.getScope mce)))
+                                              (contains? #{"Preconditions" "com.google.common.base.Preconditions"}
+                                                         (.toString (.get (.getScope mce))))))
+                                 (collect-conjunctive-predicates (.get (.getArguments mce) 0) false param-set parent-decl)))
+                             (.findAll body MethodCallExpr))
+          by-param   (group-by :param (concat if-preds arg-preds))]
+      (into {}
+            (keep (fn [[pname preds]]
+                    (let [merged (merge-param-predicates preds (get param-int? pname))]
+                      (when (or (some? (:min merged)) (some? (:max merged)))
+                        [pname merged]))))
+            by-param))))
+
 (defn- builder-constructor? [^ConstructorDeclaration c]
   (let [params (.getParameters c)]
     (when (and (= 1 (.size params)))
@@ -1067,6 +1282,7 @@
         factory-variant (extract-factory-variant m parent-decl)
         parameter-mappings (extract-parameter-mappings m)
         parameter-regexes (extract-parameter-regexes m parent-decl)
+        parameter-constraints (extract-parameter-constraints m parent-decl)
         checked (extract-checked-fields m)
         annotations' (remove (fn [{:keys [name] :as annotation}]
                                (or (known-annotations annotation)
@@ -1087,10 +1303,13 @@
               ; :modifiers (extract-modifiers m)
               :returnType (parse-type-ast (.getType m) solver all-type-params)
               :parameters (mapv (fn [p]
-                                  (let [p-edn (parameter->edn solver all-type-params p)]
-                                    (if-let [re (get parameter-regexes (:name p-edn))]
-                                      (assoc p-edn :regex re)
-                                      p-edn)))
+                                  (let [p-edn (parameter->edn solver all-type-params p)
+                                        pname (:name p-edn)
+                                        re    (get parameter-regexes pname)
+                                        c     (get parameter-constraints pname)]
+                                    (cond-> p-edn
+                                      re (assoc :regex re)
+                                      c  (assoc :constraints c))))
                                 (.getParameters m))
               :static? (.isStatic m)
               :private? (not (.isPublic m))

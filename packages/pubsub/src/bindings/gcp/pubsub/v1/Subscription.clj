@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub.v1.Subscription
   {:doc
-     "<pre>\nA subscription resource. If none of `push_config`, `bigquery_config`, or\n`cloud_storage_config` is set, then the subscriber will pull and ack messages\nusing API methods. At most one of these fields may be set.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.Subscription}"
-   :file-git-sha "f69de7ee2cb5b96adbf3fc5b11e1f8a3bbbd0bee"
+     "<pre>\nA subscription resource. If none of `push_config`, `bigquery_config`,\n`cloud_storage_config`, or `bigtable_config` is set, then the subscriber will\npull and ack messages using API methods. At most one of these fields may be\nset.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.Subscription}"
+   :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.Subscription"
    :gcp.dev/certification
-     {:base-seed 1777403454615
-      :manifest "1278e47a-581c-5be4-ab42-9f07d3602a33"
+     {:base-seed 1796999170336
+      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1777403454615 :standard 1777403454616 :stress 1777403454617}
+        {:smoke 1796999170336 :standard 1796999170337 :stress 1796999170338}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-04-28T19:10:56.512395361Z"}}
+        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
+      :timestamp "2026-12-11T14:26:11.336091520Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.pubsub.v1.BigQueryConfig :as BigQueryConfig]
@@ -89,7 +89,7 @@
 
 (defn ^Subscription from-edn
   [arg]
-  (global/strict! :gcp.pubsub.v1/Subscription arg)
+  (global/strict! :gcp.pubsub.v1/Subscription arg :from-edn)
   (let [builder (Subscription/newBuilder)]
     (when (some? (get arg :ackDeadlineSeconds))
       (.setAckDeadlineSeconds builder (int (get arg :ackDeadlineSeconds))))
@@ -158,7 +158,7 @@
 
 (defn to-edn
   [^Subscription arg]
-  {:post [(global/strict! :gcp.pubsub.v1/Subscription %)]}
+  {:post [(global/strict! :gcp.pubsub.v1/Subscription % :to-edn)]}
   (when arg
     (cond-> {:name (.getName arg), :topic (.getTopic arg)}
       (.getAckDeadlineSeconds arg) (assoc :ackDeadlineSeconds
@@ -215,7 +215,7 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA subscription resource. If none of `push_config`, `bigquery_config`, or\n`cloud_storage_config` is set, then the subscriber will pull and ack messages\nusing API methods. At most one of these fields may be set.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.Subscription}",
+      "<pre>\nA subscription resource. If none of `push_config`, `bigquery_config`,\n`cloud_storage_config`, or `bigtable_config` is set, then the subscriber will\npull and ack messages using API methods. At most one of these fields may be\nset.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.Subscription}",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.pubsub.v1/Subscription}
    [:ackDeadlineSeconds
@@ -352,9 +352,9 @@
    [:tags
     {:optional true,
      :getter-doc
-       "<pre>\nOptional. Input only. Immutable. Tag keys/values directly bound to this\nresource. For example:\n\"123/environment\": \"production\",\n\"123/costCenter\": \"marketing\"\nSee https://docs.cloud.google.com/pubsub/docs/tags for more information on\nusing tags with Pub/Sub resources.\n</pre>\n\n<code>\nmap&lt;string, string&gt; tags = 26 [(.google.api.field_behavior) = INPUT_ONLY, (.google.api.field_behavior) = IMMUTABLE, (.google.api.field_behavior) = OPTIONAL];\n</code>",
+       "<pre>\nOptional. Input only. Immutable. Tag keys/values directly bound to this\nresource. For example:\n\"123/environment\": \"production\",\n\"123/costCenter\": \"marketing\"\nSee\nhttps://{$universe.dns_names.final_documentation_domain}/pubsub/docs/tags\nfor more information on using tags with Pub/Sub resources.\n</pre>\n\n<code>\nmap&lt;string, string&gt; tags = 26 [(.google.api.field_behavior) = INPUT_ONLY, (.google.api.field_behavior) = IMMUTABLE, (.google.api.field_behavior) = OPTIONAL];\n</code>",
      :setter-doc
-       "<pre>\nOptional. Input only. Immutable. Tag keys/values directly bound to this\nresource. For example:\n\"123/environment\": \"production\",\n\"123/costCenter\": \"marketing\"\nSee https://docs.cloud.google.com/pubsub/docs/tags for more information on\nusing tags with Pub/Sub resources.\n</pre>\n\n<code>\nmap&lt;string, string&gt; tags = 26 [(.google.api.field_behavior) = INPUT_ONLY, (.google.api.field_behavior) = IMMUTABLE, (.google.api.field_behavior) = OPTIONAL];\n</code>"}
+       "<pre>\nOptional. Input only. Immutable. Tag keys/values directly bound to this\nresource. For example:\n\"123/environment\": \"production\",\n\"123/costCenter\": \"marketing\"\nSee\nhttps://{$universe.dns_names.final_documentation_domain}/pubsub/docs/tags\nfor more information on using tags with Pub/Sub resources.\n</pre>\n\n<code>\nmap&lt;string, string&gt; tags = 26 [(.google.api.field_behavior) = INPUT_ONLY, (.google.api.field_behavior) = IMMUTABLE, (.google.api.field_behavior) = OPTIONAL];\n</code>"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:topic
@@ -370,9 +370,9 @@
        "<pre>\nOutput only. Indicates the minimum duration for which a message is retained\nafter it is published to the subscription's topic. If this field is set,\nmessages published to the subscription's topic in the last\n`topic_message_retention_duration` are always available to subscribers. See\nthe `message_retention_duration` field in `Topic`. This field is set only\nin responses from the server; it is ignored if it is set in any requests.\n</pre>\n\n<code>\n.google.protobuf.Duration topic_message_retention_duration = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The topicMessageRetentionDuration."}
     :gcp.foreign.com.google.protobuf/Duration]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.pubsub.v1/Subscription schema,
-              :gcp.pubsub.v1/Subscription.AnalyticsHubSubscriptionInfo
-                AnalyticsHubSubscriptionInfo-schema,
-              :gcp.pubsub.v1/Subscription.State State-schema}
-    {:gcp.global/name "gcp.pubsub.v1.Subscription"}))
+(global/include-registry!
+  "gcp.pubsub.v1.Subscription"
+  {:gcp.pubsub.v1/Subscription schema,
+   :gcp.pubsub.v1/Subscription.AnalyticsHubSubscriptionInfo
+     AnalyticsHubSubscriptionInfo-schema,
+   :gcp.pubsub.v1/Subscription.State State-schema})

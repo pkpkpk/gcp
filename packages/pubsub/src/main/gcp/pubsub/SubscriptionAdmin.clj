@@ -1,26 +1,27 @@
 (ns gcp.pubsub.SubscriptionAdmin
   (:require
    [clojure.string :as string]
+   [gcp.dwim :as dwim]
    [gcp.global :as g]
    [gcp.global.util :as gu]
    [gcp.pubsub.SubscriptionAdminSettings :as SubscriptionAdminSettings]
    [gcp.pubsub.v1.DeleteSubscriptionRequest :as DeleteSubscriptionRequest]
    [gcp.pubsub.v1.GetSubscriptionRequest :as GetSubscriptionRequest]
    [gcp.pubsub.v1.ListSubscriptionsRequest :as ListSubscriptionsRequest]
-   [gcp.pubsub.v1.UpdateSubscriptionRequest :as UpdateSubscriptionRequest]
    [gcp.pubsub.v1.ProjectName :as ProjectName]
    [gcp.pubsub.v1.PushConfig :as PushConfig]
    [gcp.pubsub.v1.Subscription :as Subscription]
    [gcp.pubsub.v1.SubscriptionName :as SubscriptionName]
    [gcp.pubsub.v1.TopicName :as TopicName]
+   [gcp.pubsub.v1.UpdateSubscriptionRequest :as UpdateSubscriptionRequest]
    [malli.core :as m])
   (:import
-    (com.google.api.gax.rpc NotFoundException)
-    (com.google.cloud.pubsub.v1 SubscriptionAdminClient)))
+   (com.google.api.gax.rpc NotFoundException)
+   (com.google.cloud.pubsub.v1 SubscriptionAdminClient)))
 
 (defonce ^:dynamic *client* nil)
 
-(def *clients (atom {}))
+(defonce *clients (atom {}))
 
 (defn client
   ([]
@@ -47,154 +48,173 @@
       (throw (Exception. "PUBSUB_EMULATOR_HOST is not set."))))
 
 (def registry
-  {::clientable
-   [:maybe
-    [:or
-     (g/instance-schema com.google.cloud.pubsub.v1.SubscriptionAdminClient)
-     :gcp.pubsub/SubscriptionAdminSettings]]
-     
-   ::ProjectResourcePathString
-   [:and
-    :string
-    [:fn
-     {:error/message "string representations of project must be in form 'projects/{project}'"}
-     '(fn [s]
-        (let [parts (clojure.string/split s (re-pattern "/"))]
-          (and
-            (= "projects" (nth parts 0))
-            (some? (nth parts 1)))))]]
+  {:gcp.pubsub.SubscriptionAdmin/client
+   [:or
+    {:gcp/key       :gcp.pubsub.SubscriptionAdmin/client
+     :doc           "A SubscriptionAdminClient instance, SubscriptionAdminSettings map/instance, or nil for the default client."
+     :error/message "a SubscriptionAdminClient, SubscriptionAdminSettings, or nil for default"}
+    (g/instance-schema com.google.cloud.pubsub.v1.SubscriptionAdminClient)
+    :gcp.pubsub/SubscriptionAdminSettings]
 
-   ::SubscriptionResourcePathString
-   [:and
-    :string
-    [:fn
-     {:error/message "string representations of subscriptions must be in form 'projects/{project}/subscriptions/{subscription}'"}
-     '(fn [s]
-        (let [parts (clojure.string/split s (re-pattern "/"))]
-          (and
-            (= "projects" (nth parts 0))
-            (some? (nth parts 1))
-            (= "subscriptions" (nth parts 2))
-            (some? (nth parts 3)))))]]
+   :gcp.pubsub.SubscriptionAdmin/project-path
+   [:re
+    {:doc           "A GCP project resource path in the form 'projects/{project}'."
+     :error/message "project resource path ('projects/{project}')"
+     :error/example "projects/my-project"}
+    #"^projects/[^/]+$"]
 
-   ::TopicResourcePathString
-   [:and
-    :string
-    [:fn
-     {:error/message "string representations of topics must be in form 'projects/{project}/topics/{topic}'"}
-     '(fn [s]
-        (let [parts (clojure.string/split s (re-pattern "/"))]
-          (and
-            (= "projects" (nth parts 0))
-            (some? (nth parts 1))
-            (= "topics" (nth parts 2))
-            (some? (nth parts 3)))))]]
+   :gcp.pubsub.SubscriptionAdmin/project-id
+   [:re
+    {:doc           "A GCP project ID (non-empty string without '/')."
+     :error/message "project ID"
+     :error/example "my-project"}
+    #"^[^/]+$"]
 
-   ::SubscriptionList
-   [:map {:closed true :doc "call record for SubscriptionAdminClient.listSubscriptions"}
-    [:subscriptionAdmin {:optional true} [:ref ::clientable]]
+   :gcp.pubsub.SubscriptionAdmin/subscription-path
+   [:re
+    {:doc           "A Pub/Sub subscription resource path in the form 'projects/{project}/subscriptions/{subscription}'."
+     :error/message "subscription resource path ('projects/{project}/subscriptions/{subscription}')"
+     :error/example "projects/my-project/subscriptions/my-sub"}
+    #"^projects/[^/]+/subscriptions/[^/]+$"]
+
+   :gcp.pubsub.SubscriptionAdmin/subscription-shorthand
+   [:re
+    {:doc           "A Pub/Sub subscription shorthand in the form '{project}.{subscription}'."
+     :error/message "subscription shorthand ('{project}.{subscription}')"
+     :error/example "my-project.my-sub"}
+    #"^[^/.]+\.[^/]+$"]
+
+   :gcp.pubsub.SubscriptionAdmin/subscription-ref
+   [:or
+    {:doc           "A Pub/Sub subscription reference as 'projects/{project}/subscriptions/{subscription}' or '{project}.{subscription}'."
+     :error/message "subscription path ('projects/{project}/subscriptions/{subscription}') or '{project}.{subscription}'"}
+    [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path]
+    [:ref :gcp.pubsub.SubscriptionAdmin/subscription-shorthand]]
+
+   :gcp.pubsub.SubscriptionAdmin/topic-path
+   [:re
+    {:doc           "A Pub/Sub topic resource path in the form 'projects/{project}/topics/{topic}'."
+     :error/message "topic resource path ('projects/{project}/topics/{topic}')"
+     :error/example "projects/my-project/topics/my-topic"}
+    #"^projects/[^/]+/topics/[^/]+$"]
+
+   :gcp.pubsub.SubscriptionAdmin/topic-shorthand
+   [:re
+    {:doc           "A Pub/Sub topic shorthand in the form '{project}.{topic}'."
+     :error/message "topic shorthand ('{project}.{topic}')"
+     :error/example "my-project.my-topic"}
+    #"^[^/.]+\.[^/]+$"]
+
+   :gcp.pubsub.SubscriptionAdmin/topic-ref
+   [:or
+    {:doc           "A Pub/Sub topic reference as 'projects/{project}/topics/{topic}' or '{project}.{topic}'."
+     :error/message "topic path ('projects/{project}/topics/{topic}') or '{project}.{topic}'"}
+    [:ref :gcp.pubsub.SubscriptionAdmin/topic-path]
+    [:ref :gcp.pubsub.SubscriptionAdmin/topic-shorthand]]
+
+   :gcp.pubsub.SubscriptionAdmin/SubscriptionList
+   [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.listSubscriptions"}
+    [:op {:optional true} [:= :gcp.pubsub.SubscriptionAdmin/SubscriptionList]]
+    [:subscriptionAdmin {:optional true} [:ref :gcp.pubsub.SubscriptionAdmin/client]]
     [:request :gcp.pubsub.v1/ListSubscriptionsRequest]]
 
-   ::GetSubscriptionRequest (gu/assoc :gcp.pubsub.v1/GetSubscriptionRequest :subscription [:ref ::SubscriptionResourcePathString])
+   :gcp.pubsub.SubscriptionAdmin/GetSubscriptionRequest
+   (m/form (gu/assoc :gcp.pubsub.v1/GetSubscriptionRequest
+                     :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path]))
 
-   ::SubscriptionGet
-   [:map {:closed true :doc "call record for SubscriptionAdminClient.getSubscription"}
-    [:subscriptionAdmin {:optional true} [:ref ::clientable]]
-    [:request [:ref ::GetSubscriptionRequest]]]
+   :gcp.pubsub.SubscriptionAdmin/SubscriptionGet
+   [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.getSubscription"}
+    [:op {:optional true} [:= :gcp.pubsub.SubscriptionAdmin/SubscriptionGet]]
+    [:subscriptionAdmin {:optional true} [:ref :gcp.pubsub.SubscriptionAdmin/client]]
+    [:request [:ref :gcp.pubsub.SubscriptionAdmin/GetSubscriptionRequest]]]
 
-   ::CreateSubscriptionRequest
-   (-> :gcp.pubsub.v1/Subscription
-       (gu/assoc :name [:or [:string {:min 1, :gen/max 1}] [:ref ::SubscriptionResourcePathString] :gcp.pubsub.v1/SubscriptionName])
-       (gu/assoc :topic [:or [:string {:min 1, :gen/max 1}] [:ref ::TopicResourcePathString] :gcp.pubsub.v1/TopicName]))
+   :gcp.pubsub.SubscriptionAdmin/CreateSubscriptionRequest
+   (m/form (-> :gcp.pubsub.v1/Subscription
+               (gu/assoc :name [:or :non-empty-string [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path] :gcp.pubsub.v1/SubscriptionName])
+               (gu/assoc :topic [:or :non-empty-string [:ref :gcp.pubsub.SubscriptionAdmin/topic-path] :gcp.pubsub.v1/TopicName])))
 
-   ::SubscriptionCreate
-   [:map {:closed true :doc "call record for SubscriptionAdminClient.createSubscription"}
-    [:subscriptionAdmin {:optional true} [:ref ::clientable]]
-    [:request [:ref ::CreateSubscriptionRequest]]]
+   :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate
+   [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.createSubscription"}
+    [:op {:optional true} [:= :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate]]
+    [:subscriptionAdmin {:optional true} [:ref :gcp.pubsub.SubscriptionAdmin/client]]
+    [:request [:ref :gcp.pubsub.SubscriptionAdmin/CreateSubscriptionRequest]]]
 
-   ::DeleteSubscriptionRequest (gu/assoc :gcp.pubsub.v1/DeleteSubscriptionRequest :subscription [:ref ::SubscriptionResourcePathString])
+   :gcp.pubsub.SubscriptionAdmin/DeleteSubscriptionRequest
+   (m/form (gu/assoc :gcp.pubsub.v1/DeleteSubscriptionRequest
+                     :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path]))
 
-   ::SubscriptionDelete
-   [:map {:closed true :doc "call record for SubscriptionAdminClient.deleteSubscription"}
-    [:subscriptionAdmin {:optional true} [:ref ::clientable]]
-    [:request [:ref ::DeleteSubscriptionRequest]]]
-   })
+   :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete
+   [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.deleteSubscription"}
+    [:op {:optional true} [:= :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete]]
+    [:subscriptionAdmin {:optional true} [:ref :gcp.pubsub.SubscriptionAdmin/client]]
+    [:request [:ref :gcp.pubsub.SubscriptionAdmin/DeleteSubscriptionRequest]]]})
 
-(g/include-schema-registry! (with-meta registry {::g/name "gcp.pubsub.SubscriptionAdmin"}))
-
-#!----------------------------------------------------------------------------------------------------------------------
-
-(defn- extract-parse-values [parsed]
-  (cond
-    (instance? malli.core.Tag parsed)
-    (extract-parse-values (:value parsed))
-
-    (instance? malli.core.Tags parsed)
-    (:values parsed)
-
-    (map? parsed)
-    parsed
-
-    :else parsed))
-
-(defmulti execute! :op)
+(g/include-registry! "gcp.pubsub.SubscriptionAdmin" registry)
 
 #!----------------------------------------------------------------------------------------------------------------------
-
-(def ^:private list-subscriptions-args-schema
-  [:altn
-   [:arity-1-CR [:altn [:callRecord [:catn [:callRecord ::SubscriptionList]]]]]
-   [:arity-1 [:altn
-              [:request     [:catn [:request :gcp.pubsub.v1/ListSubscriptionsRequest]]]
-              [:projectName [:catn [:projectName :gcp.pubsub.v1/ProjectName]]]
-              [:project     [:catn [:project string?]]]]]
-   [:arity-2 [:altn
-              [:client-request     [:catn [:clientable ::clientable] [:request :gcp.pubsub.v1/ListSubscriptionsRequest]]]
-              [:client-projectName [:catn [:clientable ::clientable] [:projectName :gcp.pubsub.v1/ProjectName]]]
-              [:client-project     [:catn [:clientable ::clientable] [:project string?]]]]]])
 
 (defn conform-project-resource-string [project]
-  (if (g/valid? ::ProjectResourcePathString project)
+  (if (g/valid? :gcp.pubsub.SubscriptionAdmin/project-path project)
     project
     (str "projects/" project)))
 
 (defn conform-subscription-resource-string [subscription]
-  (if (g/valid? ::SubscriptionResourcePathString subscription)
+  (if (g/valid? :gcp.pubsub.SubscriptionAdmin/subscription-path subscription)
     subscription
-    (let [[project subscription-id] (clojure.string/split subscription #"\.")]
+    (let [[project subscription-id] (string/split subscription #"\.")]
       (if subscription-id
         (str "projects/" project "/subscriptions/" subscription-id)
         (throw (ex-info "Invalid subscription string. Must be 'projects/{project}/subscriptions/{subscription}' or '{project}.{subscription}'" {:subscription subscription}))))))
 
 (defn conform-topic-resource-string [topic]
-  (if (g/valid? ::TopicResourcePathString topic)
+  (if (g/valid? :gcp.pubsub.SubscriptionAdmin/topic-path topic)
     topic
-    (let [[project topic-id] (clojure.string/split topic #"\.")]
+    (let [[project topic-id] (string/split topic #"\.")]
       (if topic-id
         (str "projects/" project "/topics/" topic-id)
         (throw (ex-info "Invalid topic string. Must be 'projects/{project}/topics/{topic}' or '{project}.{topic}'" {:topic topic}))))))
 
-(defn parse-list-subscriptions-args [args]
-  (let [schema (g/schema list-subscriptions-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to list-subscriptions" {:args args :explain (g/explain schema args)}))
-      (extract-parse-values parsed))))
+(defn- resolve-subscription-ref
+  [{:keys [subscriptionRef subscriptionName project subscription]}]
+  (cond
+    subscriptionName (str (SubscriptionName/from-edn subscriptionName))
+    subscriptionRef  (conform-subscription-resource-string subscriptionRef)
+    (and project subscription) (str "projects/" project "/subscriptions/" subscription)
+    :else            (conform-subscription-resource-string subscription)))
 
-(defn ->SubscriptionList [args]
-  (let [{:keys [clientable project projectName request callRecord]} (parse-list-subscriptions-args args)]
-    (if callRecord
-      (assoc callRecord :op ::SubscriptionList)
-      (let [request (if request
-                      (update-in request [:project] conform-project-resource-string)
-                      (if projectName
-                        {:project (str (ProjectName/from-edn projectName))}
-                        {:project (conform-project-resource-string project)}))]
-        {:op ::SubscriptionList
-         :subscriptionAdmin clientable
-         :request request}))))
+(defmulti execute! :op)
 
-(defmethod execute! ::SubscriptionList [{:keys [subscriptionAdmin request]}]
+#!----------------------------------------------------------------------------------------------------------------------
+#! SubscriptionList
+
+(def ^:private SubscriptionList-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionList]]]
+      [:request [:catn [:request :gcp.pubsub.v1/ListSubscriptionsRequest]]]
+      [:projectName [:catn [:projectName :gcp.pubsub.v1/ProjectName]]]
+      [:projectPath [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-path]]]
+      [:project [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-id]]]]
+   2 [:altn
+      [:client-request [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:request :gcp.pubsub.v1/ListSubscriptionsRequest]]]
+      [:client-projectName [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:projectName :gcp.pubsub.v1/ProjectName]]]
+      [:client-projectPath [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:project :gcp.pubsub.SubscriptionAdmin/project-path]]]
+      [:client-project [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:project :gcp.pubsub.SubscriptionAdmin/project-id]]]]})
+
+(dwim/defdwim ->SubscriptionList
+              {:facade    gcp.pubsub/list-subscriptions
+               :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionList
+               :arities   SubscriptionList-arities
+               :normalize (fn [{:keys [cmd client project projectName request]}]
+                            (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionList))
+                                (let [resolved-req (cond
+                                                     request     (update request :project conform-project-resource-string)
+                                                     projectName {:project (str (ProjectName/from-edn projectName))}
+                                                     :else       {:project (conform-project-resource-string project)})]
+                                  (cond-> {:op      :gcp.pubsub.SubscriptionAdmin/SubscriptionList
+                                           :request resolved-req}
+                                    (some? client) (assoc :subscriptionAdmin client)))))})
+
+(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionList [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)
         response (.listSubscriptions client (ListSubscriptionsRequest/from-edn request))]
     (map Subscription/to-edn (seq (.iterateAll response)))))
@@ -202,43 +222,34 @@
 #!----------------------------------------------------------------------------------------------------------------------
 #! SubscriptionGet
 
-(def ^:private get-subscription-args-schema
-  [:altn
-   [:arity-1-CR [:altn [:callRecord [:catn [:callRecord ::SubscriptionGet]]]]]
-   [:arity-1 [:altn
-              [:request              [:catn [:request ::GetSubscriptionRequest]]]
-              [:subscriptionName     [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
-              [:subscriptionResource [:catn [:subscriptionResource ::SubscriptionResourcePathString]]]]]
-   [:arity-2 [:altn
-              [:client-request              [:catn [:clientable ::clientable] [:request ::GetSubscriptionRequest]]]
-              [:client-subscriptionName     [:catn [:clientable ::clientable] [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
-              [:client-subscriptionResource [:catn [:clientable ::clientable] [:subscriptionResource ::SubscriptionResourcePathString]]]
-              [:project-subscription        [:catn [:project string?] [:subscription string?]]]]]
-   [:arity-3 [:altn
-              [:client-project-subscription [:catn [:clientable ::clientable] [:project string?] [:subscription string?]]]]]])
+(def ^:private SubscriptionGet-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionGet]]]
+      [:request [:catn [:request :gcp.pubsub.SubscriptionAdmin/GetSubscriptionRequest]]]
+      [:subscriptionName [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+      [:subscriptionRef [:catn [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]]
+   2 [:altn
+      [:client-request [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:request :gcp.pubsub.SubscriptionAdmin/GetSubscriptionRequest]]]
+      [:client-subscriptionName [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+      [:client-subscriptionRef [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]
+      [:project-subscription [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-id] [:subscription :non-empty-string]]]]
+   3 [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]]})
 
-(defn parse-get-subscription-args [args]
-  (let [schema (g/schema get-subscription-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to get-subscription" {:args args :explain (g/explain schema args)}))
-      (extract-parse-values parsed))))
+(dwim/defdwim ->SubscriptionGet
+              {:facade    gcp.pubsub/get-subscription
+               :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionGet
+               :arities   SubscriptionGet-arities
+               :normalize (fn [{:keys [cmd client request] :as m}]
+                            (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionGet))
+                                (let [resolved-req (or request {:subscription (resolve-subscription-ref m)})]
+                                  (cond-> {:op      :gcp.pubsub.SubscriptionAdmin/SubscriptionGet
+                                           :request resolved-req}
+                                    (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defn ->SubscriptionGet [args]
-  (let [{:keys [clientable subscriptionResource subscriptionName project subscription request callRecord]} (parse-get-subscription-args args)]
-    (if callRecord
-      (assoc callRecord :op ::SubscriptionGet)
-      (let [request (or request
-                        (if subscriptionName
-                          {:subscription (str (SubscriptionName/from-edn subscriptionName))}
-                          (if subscriptionResource
-                            {:subscription (conform-subscription-resource-string subscriptionResource)}
-                            {:subscription (str "projects/" project "/subscriptions/" subscription)})))]
-        {:op ::SubscriptionGet
-         :subscriptionAdmin clientable
-         :request request}))))
-
-(defmethod execute! ::SubscriptionGet [{:keys [subscriptionAdmin request]}]
+(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionGet [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (try
       (when-some [res (Subscription/to-edn (.getSubscription client (GetSubscriptionRequest/from-edn request)))]
@@ -249,67 +260,61 @@
 #!----------------------------------------------------------------------------------------------------------------------
 #! SubscriptionCreate
 
-(def ^:private create-subscription-args-schema
-  [:altn
-   [:arity-1-CR [:altn [:callRecord [:catn [:callRecord ::SubscriptionCreate]]]]]
-   [:arity-1 [:altn
-              [:request              [:catn [:request ::CreateSubscriptionRequest]]]
-              [:subscriptionName     [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
-              [:subscriptionResource [:catn [:subscriptionResource ::SubscriptionResourcePathString]]]]]
-   [:arity-2 [:altn
-              [:client-request              [:catn [:clientable ::clientable] [:request ::CreateSubscriptionRequest]]]
-              [:client-subscriptionName     [:catn [:clientable ::clientable] [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
-              [:client-subscriptionResource [:catn [:clientable ::clientable] [:subscriptionResource ::SubscriptionResourcePathString]]]
-              [:project-subscription        [:catn [:project string?] [:subscription string?]]]
-              [:subscription-topic          [:catn [:subscription string?] [:topic string?]]]]]
-   [:arity-3 [:altn
-              [:client-project-subscription [:catn [:clientable ::clientable] [:project string?] [:subscription string?]]]
-              [:client-subscription-topic   [:catn [:clientable ::clientable] [:subscription string?] [:topic string?]]]
-              [:project-subscription-topic  [:catn [:project string?] [:subscription string?] [:topic string?]]]]]
-   [:arity-4 [:altn
-              [:client-project-subscription-topic [:catn [:clientable ::clientable] [:project string?] [:subscription string?] [:topic string?]]]
-              [:project-subscription-topic-push   [:catn [:project string?] [:subscription string?] [:topic string?] [:pushConfig :gcp.pubsub.v1/PushConfig]]]]]
-   [:arity-5 [:altn
-              [:client-project-subscription-topic-push [:catn [:clientable ::clientable] [:project string?] [:subscription string?] [:topic string?] [:pushConfig :gcp.pubsub.v1/PushConfig]]]
-              [:project-subscription-topic-push-ack   [:catn [:project string?] [:subscription string?] [:topic string?] [:pushConfig :gcp.pubsub.v1/PushConfig] [:ackDeadlineSeconds int?]]]]]
-   [:arity-6 [:altn
-              [:client-project-subscription-topic-push-ack [:catn [:clientable ::clientable] [:project string?] [:subscription string?] [:topic string?] [:pushConfig :gcp.pubsub.v1/PushConfig] [:ackDeadlineSeconds int?]]]]]])
+(def ^:private SubscriptionCreate-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate]]]
+      [:request [:catn [:request :gcp.pubsub.SubscriptionAdmin/CreateSubscriptionRequest]]]
+      [:subscriptionName [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+      [:subscriptionRef [:catn [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]]
+   2 [:altn
+      [:client-request [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:request :gcp.pubsub.SubscriptionAdmin/CreateSubscriptionRequest]]]
+      [:client-subscriptionName [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+      [:client-subscriptionRef [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]
+      [:subscription-topic [:catn [:subscription :gcp.pubsub.SubscriptionAdmin/subscription-ref] [:topic :gcp.pubsub.SubscriptionAdmin/topic-ref]]]
+      [:project-subscription [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-id] [:subscription :non-empty-string]]]]
+   3 [:altn
+      [:client-project-subscription [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:project :gcp.pubsub.SubscriptionAdmin/project-id] [:subscription :non-empty-string]]]
+      [:client-subscription-topic [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:subscription :gcp.pubsub.SubscriptionAdmin/subscription-ref] [:topic :gcp.pubsub.SubscriptionAdmin/topic-ref]]]
+      [:project-subscription-topic [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-id] [:subscription :non-empty-string] [:topic :non-empty-string]]]]
+   4 [:altn
+      [:client-project-subscription-topic [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:project :gcp.pubsub.SubscriptionAdmin/project-id] [:subscription :non-empty-string] [:topic :non-empty-string]]]
+      [:project-subscription-topic-push [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-id] [:subscription :non-empty-string] [:topic :non-empty-string] [:pushConfig :gcp.pubsub.v1/PushConfig]]]]
+   5 [:altn
+      [:client-project-subscription-topic-push [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:project :gcp.pubsub.SubscriptionAdmin/project-id] [:subscription :non-empty-string] [:topic :non-empty-string] [:pushConfig :gcp.pubsub.v1/PushConfig]]]
+      [:project-subscription-topic-push-ack [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-id] [:subscription :non-empty-string] [:topic :non-empty-string] [:pushConfig :gcp.pubsub.v1/PushConfig] [:ackDeadlineSeconds :i32]]]]
+   6 [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:topic :non-empty-string]
+      [:pushConfig :gcp.pubsub.v1/PushConfig]
+      [:ackDeadlineSeconds :i32]]})
 
-(defn parse-create-subscription-args [args]
-  (let [schema (g/schema create-subscription-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to create-subscription" {:args args :explain (g/explain schema args)}))
-      (extract-parse-values parsed))))
+(dwim/defdwim ->SubscriptionCreate
+              {:facade    gcp.pubsub/create-subscription
+               :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate
+               :arities   SubscriptionCreate-arities
+               :normalize (fn [{:keys [cmd client project topic pushConfig ackDeadlineSeconds request] :as m}]
+                            (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate))
+                                (let [req (or request
+                                              (cond-> {:name (resolve-subscription-ref m)}
+                                                topic
+                                                (assoc :topic (if project
+                                                                (cond
+                                                                  (string/includes? topic "/topics/") topic
+                                                                  (string/includes? topic ".") (conform-topic-resource-string topic)
+                                                                  :else (str "projects/" project "/topics/" topic))
+                                                                (conform-topic-resource-string topic)))
+                                                (some? pushConfig) (assoc :pushConfig pushConfig)
+                                                (some? ackDeadlineSeconds) (assoc :ackDeadlineSeconds ackDeadlineSeconds)))
+                                      resolved-req (cond-> req
+                                                     (map? (:name req)) (assoc :name (str (SubscriptionName/from-edn (:name req))))
+                                                     (map? (:topic req)) (assoc :topic (str (TopicName/from-edn (:topic req)))))]
+                                  (cond-> {:op      :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate
+                                           :request resolved-req}
+                                    (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defn ->SubscriptionCreate [args]
-  (let [{:keys [clientable subscriptionResource subscriptionName project subscription topic pushConfig ackDeadlineSeconds request callRecord]} (parse-create-subscription-args args)]
-    (if callRecord
-      (assoc callRecord :op ::SubscriptionCreate)
-      (let [request (or request
-                        (cond-> {}
-                          subscriptionName (assoc :name (str (SubscriptionName/from-edn subscriptionName)))
-                          subscriptionResource (assoc :name (conform-subscription-resource-string subscriptionResource))
-                          (and project subscription) (assoc :name (str "projects/" project "/subscriptions/" subscription))
-                          (and (not (or project subscriptionName subscriptionResource)) subscription) (assoc :name (conform-subscription-resource-string subscription))
-
-                          topic (assoc :topic (if project
-                                                (if (string/includes? topic "/topics/")
-                                                  topic
-                                                  (if (string/includes? topic ".")
-                                                    (conform-topic-resource-string topic)
-                                                    (str "projects/" project "/topics/" topic)))
-                                                (conform-topic-resource-string topic)))
-                          (some? pushConfig) (assoc :pushConfig pushConfig)
-                          (some? ackDeadlineSeconds) (assoc :ackDeadlineSeconds ackDeadlineSeconds)))
-            request (cond-> request
-                      (map? (:name request)) (assoc :name (str (SubscriptionName/from-edn (:name request))))
-                      (map? (:topic request)) (assoc :topic (str (TopicName/from-edn (:topic request)))))]
-        {:op ::SubscriptionCreate
-         :subscriptionAdmin clientable
-         :request request}))))
-
-(defmethod execute! ::SubscriptionCreate [{:keys [subscriptionAdmin request]}]
+(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)
         response (.createSubscription client (Subscription/from-edn request))]
     (Subscription/to-edn response)))
@@ -317,65 +322,33 @@
 #!----------------------------------------------------------------------------------------------------------------------
 #! SubscriptionDelete
 
-(def ^:private delete-subscription-args-schema
-  [:altn
-   [:arity-1-CR [:altn [:callRecord [:catn [:callRecord ::SubscriptionDelete]]]]]
-   [:arity-1 [:altn
-              [:request              [:catn [:request ::DeleteSubscriptionRequest]]]
-              [:subscriptionName     [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
-              [:subscriptionResource [:catn [:subscriptionResource ::SubscriptionResourcePathString]]]]]
-   [:arity-2 [:altn
-              [:client-request              [:catn [:clientable ::clientable] [:request ::DeleteSubscriptionRequest]]]
-              [:client-subscriptionName     [:catn [:clientable ::clientable] [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
-              [:client-subscriptionResource [:catn [:clientable ::clientable] [:subscriptionResource ::SubscriptionResourcePathString]]]
-              [:project-subscription        [:catn [:project string?] [:subscription string?]]]]]
-   [:arity-3 [:altn
-              [:client-project-subscription [:catn [:clientable ::clientable] [:project string?] [:subscription string?]]]]]])
+(def ^:private SubscriptionDelete-arities
+  {1 [:altn
+      [:cmd [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete]]]
+      [:request [:catn [:request :gcp.pubsub.SubscriptionAdmin/DeleteSubscriptionRequest]]]
+      [:subscriptionName [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+      [:subscriptionRef [:catn [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]]
+   2 [:altn
+      [:client-request [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:request :gcp.pubsub.SubscriptionAdmin/DeleteSubscriptionRequest]]]
+      [:client-subscriptionName [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+      [:client-subscriptionRef [:catn [:client :gcp.pubsub.SubscriptionAdmin/client] [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]
+      [:project-subscription [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-id] [:subscription :non-empty-string]]]]
+   3 [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]]})
 
-(defn parse-delete-subscription-args [args]
-  (let [schema (g/schema delete-subscription-args-schema)
-        parsed (m/parse schema args)]
-    (if (= ::m/invalid parsed)
-      (throw (ex-info "Invalid arguments to delete-subscription" {:args args :explain (g/explain schema args)}))
-      (extract-parse-values parsed))))
+(dwim/defdwim ->SubscriptionDelete
+              {:facade    gcp.pubsub/delete-subscription
+               :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete
+               :arities   SubscriptionDelete-arities
+               :normalize (fn [{:keys [cmd client request] :as m}]
+                            (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete))
+                                (let [resolved-req (or request {:subscription (resolve-subscription-ref m)})]
+                                  (cond-> {:op      :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete
+                                           :request resolved-req}
+                                    (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defn ->SubscriptionDelete [args]
-  (let [{:keys [clientable subscriptionResource subscriptionName project subscription request callRecord]} (parse-delete-subscription-args args)]
-    (if callRecord
-      (assoc callRecord :op ::SubscriptionDelete)
-      (let [request (or request
-                        (if subscriptionName
-                          {:subscription (str (SubscriptionName/from-edn subscriptionName))}
-                          (if subscriptionResource
-                            {:subscription (conform-subscription-resource-string subscriptionResource)}
-                            {:subscription (str "projects/" project "/subscriptions/" subscription)})))]
-        {:op ::SubscriptionDelete
-         :subscriptionAdmin clientable
-         :request request}))))
-
-(defmethod execute! ::SubscriptionDelete [{:keys [subscriptionAdmin request]}]
+(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (.deleteSubscription client (DeleteSubscriptionRequest/from-edn request))))
-
-(comment
-  [{:name "deleteSubscription",
-    :returnType void,
-    :parameters
-    [{:name "subscription",
-      :type com.google.pubsub.v1.SubscriptionName}],
-    :doc
-    "Deletes an existing subscription. All messages retained in the subscription are immediately\ndropped. Calls to `Pull` after deletion will return `NOT_FOUND`. After a subscription is\ndeleted, a new one may be created with the same name, but the new one has no association with\nthe old subscription or its topic unless the same topic is specified.\n\n<p>Sample code:\n\n<pre>{@code\n// This snippet has been automatically generated and should be regarded as a code template only.\n// It will require modifications to work:\n// - It may require correct/in-range values for request initialization.\n// - It may require specifying regional endpoints when creating the service client as shown in\n// https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\ntry (SubscriptionAdminClient subscriptionAdminClient = SubscriptionAdminClient.create()) {\n  SubscriptionName subscription = SubscriptionName.of(\"[PROJECT]\", \"[SUBSCRIPTION]\");\n  subscriptionAdminClient.deleteSubscription(subscription);\n}\n}</pre>\n\n@param subscription Required. The subscription to delete. Format is\n    `projects/{project}/subscriptions/{sub}`.\n@throws com.google.api.gax.rpc.ApiException if the remote call fails"}
-   {:name "deleteSubscription",
-    :returnType void,
-    :parameters [{:name "subscription", :type java.lang.String}],
-    :doc
-    "Deletes an existing subscription. All messages retained in the subscription are immediately\ndropped. Calls to `Pull` after deletion will return `NOT_FOUND`. After a subscription is\ndeleted, a new one may be created with the same name, but the new one has no association with\nthe old subscription or its topic unless the same topic is specified.\n\n<p>Sample code:\n\n<pre>{@code\n// This snippet has been automatically generated and should be regarded as a code template only.\n// It will require modifications to work:\n// - It may require correct/in-range values for request initialization.\n// - It may require specifying regional endpoints when creating the service client as shown in\n// https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\ntry (SubscriptionAdminClient subscriptionAdminClient = SubscriptionAdminClient.create()) {\n  String subscription = SubscriptionName.of(\"[PROJECT]\", \"[SUBSCRIPTION]\").toString();\n  subscriptionAdminClient.deleteSubscription(subscription);\n}\n}</pre>\n\n@param subscription Required. The subscription to delete. Format is\n    `projects/{project}/subscriptions/{sub}`.\n@throws com.google.api.gax.rpc.ApiException if the remote call fails"}
-   {:name "deleteSubscription",
-    :returnType void,
-    :parameters
-    [{:name "request",
-      :type com.google.pubsub.v1.DeleteSubscriptionRequest}],
-    :doc
-    "Deletes an existing subscription. All messages retained in the subscription are immediately\ndropped. Calls to `Pull` after deletion will return `NOT_FOUND`. After a subscription is\ndeleted, a new one may be created with the same name, but the new one has no association with\nthe old subscription or its topic unless the same topic is specified.\n\n<p>Sample code:\n\n<pre>{@code\n// This snippet has been automatically generated and should be regarded as a code template only.\n// It will require modifications to work:\n// - It may require correct/in-range values for request initialization.\n// - It may require specifying regional endpoints when creating the service client as shown in\n// https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\ntry (SubscriptionAdminClient subscriptionAdminClient = SubscriptionAdminClient.create()) {\n  DeleteSubscriptionRequest request =\n      DeleteSubscriptionRequest.newBuilder()\n          .setSubscription(SubscriptionName.of(\"[PROJECT]\", \"[SUBSCRIPTION]\").toString())\n          .build();\n  subscriptionAdminClient.deleteSubscription(request);\n}\n}</pre>\n\n@param request The request object containing all of the parameters for the API call.\n@throws com.google.api.gax.rpc.ApiException if the remote call fails"}],
-
-  )

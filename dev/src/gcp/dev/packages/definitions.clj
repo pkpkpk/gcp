@@ -294,10 +294,12 @@
    :bindings-target-root    (io/file layout/packages-root "pubsub/src/bindings")
    :state-root              (io/file layout/state-root "pubsub")
    :type                    :static
+   :monorepo?               true
    :discovery-url           "https://pubsub.googleapis.com/$discovery/rest?version=v1"
    :googleapis/mvn-org      "com.google.cloud"
    :googleapis/mvn-artifact "google-cloud-pubsub"
-   :googleapis/git-repo     "java-pubsub"
+   :googleapis/git-repo     "google-cloud-java"
+   :googleapis/git-repo-root "java-pubsub"
    :api-roots               ["com.google.cloud.pubsub.v1.TopicAdminClient"
                              "com.google.cloud.pubsub.v1.TopicAdminSettings"
                              "com.google.cloud.pubsub.v1.SubscriptionAdminClient"
@@ -306,8 +308,41 @@
                              "com.google.cloud.pubsub.v1.SchemaServiceSettings"
                              "com.google.cloud.pubsub.v1.Subscriber"
                              "com.google.cloud.pubsub.v1.Publisher"]
+   :certify-roots           ["com.google.pubsub.v1.Topic"
+                             "com.google.pubsub.v1.Subscription"
+                             "com.google.pubsub.v1.TopicName"
+                             "com.google.pubsub.v1.ProjectTopicName"
+                             "com.google.pubsub.v1.SubscriptionName"
+                             "com.google.pubsub.v1.ProjectName"
+                             "com.google.pubsub.v1.GetTopicRequest"
+                             "com.google.pubsub.v1.DeleteTopicRequest"
+                             "com.google.pubsub.v1.ListTopicsRequest"
+                             "com.google.pubsub.v1.ListTopicSubscriptionsRequest"
+                             "com.google.pubsub.v1.GetSubscriptionRequest"
+                             "com.google.pubsub.v1.DeleteSubscriptionRequest"
+                             "com.google.pubsub.v1.ListSubscriptionsRequest"
+                             "com.google.pubsub.v1.UpdateSubscriptionRequest"
+                             "com.google.pubsub.v1.AIInference"
+                             "com.google.pubsub.v1.BigQueryConfig"
+                             "com.google.pubsub.v1.BigtableConfig"
+                             "com.google.pubsub.v1.CloudStorageConfig"
+                             "com.google.pubsub.v1.DeadLetterPolicy"
+                             "com.google.pubsub.v1.ExpirationPolicy"
+                             "com.google.pubsub.v1.IngestionDataSourceSettings"
+                             "com.google.pubsub.v1.JavaScriptUDF"
+                             "com.google.pubsub.v1.MessageStoragePolicy"
+                             "com.google.pubsub.v1.MessageTransform"
+                             "com.google.pubsub.v1.PlatformLogsSettings"
+                             "com.google.pubsub.v1.PushConfig"
+                             "com.google.pubsub.v1.RetryPolicy"
+                             "com.google.pubsub.v1.SchemaSettings"
+                             "com.google.cloud.pubsub.v1.HedgingSettings"]
    :package-prefixes         #{"com.google.cloud.pubsub" "com.google.pubsub" "com.google.pubsub.v1"}
    :support-packages        [:pubsub-services]
+   :exempt-types            #{"com.google.pubsub.v1.CompiledProtoSchema"
+                              "com.google.pubsub.v1.CompiledProtoSchemaOrBuilder"
+                              "com.google.pubsub.v1.PubsubClientTelemetry"
+                              "com.google.pubsub.v1.PubsubClientTelemetryOrBuilder"}
    :include                 ["/google-cloud-pubsub/src/main/java/com/google/cloud/pubsub/v1"
                              "/proto-google-cloud-pubsub-v1/src/main/java/com/google/pubsub/v1"]
    :exclude                 ["/google-cloud-pubsub/src/main/java/com/google/cloud/pubsub/v1/stub"]})

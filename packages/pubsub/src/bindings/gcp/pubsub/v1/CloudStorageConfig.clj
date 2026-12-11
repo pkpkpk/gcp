@@ -2,16 +2,16 @@
 (ns gcp.pubsub.v1.CloudStorageConfig
   {:doc
      "<pre>\nConfiguration for a Cloud Storage subscription.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.CloudStorageConfig}"
-   :file-git-sha "a7edd5b705557bcf72ca47dc8219677ba8595f8c"
+   :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.CloudStorageConfig"
    :gcp.dev/certification
-     {:base-seed 1777403440522
-      :manifest "1278e47a-581c-5be4-ab42-9f07d3602a33"
+     {:base-seed 1796999164432
+      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1777403440522 :standard 1777403440523 :stress 1777403440524}
+        {:smoke 1796999164432 :standard 1796999164433 :stress 1796999164434}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-04-28T19:10:42.199735922Z"}}
+        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
+      :timestamp "2026-12-11T14:26:05.229164141Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf Duration]
@@ -106,7 +106,7 @@
 
 (defn ^CloudStorageConfig from-edn
   [arg]
-  (global/strict! :gcp.pubsub.v1/CloudStorageConfig arg)
+  (global/strict! :gcp.pubsub.v1/CloudStorageConfig arg :from-edn)
   (let [builder (CloudStorageConfig/newBuilder)]
     (when (some? (get arg :bucket)) (.setBucket builder (get arg :bucket)))
     (when (some? (get arg :filenameDatetimeFormat))
@@ -135,7 +135,7 @@
 
 (defn to-edn
   [^CloudStorageConfig arg]
-  {:post [(global/strict! :gcp.pubsub.v1/CloudStorageConfig %)]}
+  {:post [(global/strict! :gcp.pubsub.v1/CloudStorageConfig % :to-edn)]}
   (when arg
     (let [res (cond-> {:bucket (.getBucket arg)}
                 (some->> (.getFilenameDatetimeFormat arg)
@@ -258,11 +258,10 @@
              (<= (count (filter (set (keys m)) #{:avroConfig :textConfig}))
                  1)))]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.pubsub.v1/CloudStorageConfig schema,
-              :gcp.pubsub.v1/CloudStorageConfig.AvroConfig AvroConfig-schema,
-              :gcp.pubsub.v1/CloudStorageConfig.OutputFormatCase
-                OutputFormatCase-schema,
-              :gcp.pubsub.v1/CloudStorageConfig.State State-schema,
-              :gcp.pubsub.v1/CloudStorageConfig.TextConfig TextConfig-schema}
-    {:gcp.global/name "gcp.pubsub.v1.CloudStorageConfig"}))
+(global/include-registry!
+  "gcp.pubsub.v1.CloudStorageConfig"
+  {:gcp.pubsub.v1/CloudStorageConfig schema,
+   :gcp.pubsub.v1/CloudStorageConfig.AvroConfig AvroConfig-schema,
+   :gcp.pubsub.v1/CloudStorageConfig.OutputFormatCase OutputFormatCase-schema,
+   :gcp.pubsub.v1/CloudStorageConfig.State State-schema,
+   :gcp.pubsub.v1/CloudStorageConfig.TextConfig TextConfig-schema})

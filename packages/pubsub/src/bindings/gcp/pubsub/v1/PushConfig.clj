@@ -2,16 +2,16 @@
 (ns gcp.pubsub.v1.PushConfig
   {:doc
      "<pre>\nConfiguration for a push delivery endpoint.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.PushConfig}"
-   :file-git-sha "a7edd5b705557bcf72ca47dc8219677ba8595f8c"
+   :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.PushConfig"
    :gcp.dev/certification
-     {:base-seed 1777403451455
-      :manifest "1278e47a-581c-5be4-ab42-9f07d3602a33"
+     {:base-seed 1796999167942
+      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1777403451455 :standard 1777403451456 :stress 1777403451457}
+        {:smoke 1796999167942 :standard 1796999167943 :stress 1796999167944}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-04-28T19:10:52.637828773Z"}}
+        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
+      :timestamp "2026-12-11T14:26:08.788042326Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 PushConfig PushConfig$AuthenticationMethodCase
             PushConfig$Builder PushConfig$NoWrapper PushConfig$NoWrapper$Builder
@@ -136,7 +136,7 @@
 
 (defn ^PushConfig from-edn
   [arg]
-  (global/strict! :gcp.pubsub.v1/PushConfig arg)
+  (global/strict! :gcp.pubsub.v1/PushConfig arg :from-edn)
   (let [builder (PushConfig/newBuilder)]
     (when (seq (get arg :attributes))
       (.putAllAttributes
@@ -156,7 +156,7 @@
 
 (defn to-edn
   [^PushConfig arg]
-  {:post [(global/strict! :gcp.pubsub.v1/PushConfig %)]}
+  {:post [(global/strict! :gcp.pubsub.v1/PushConfig % :to-edn)]}
   (when arg
     (let [res (cond-> {}
                 (seq (.getAttributesMap arg))
@@ -233,12 +233,12 @@
              (<= (count (filter (set (keys m)) #{:noWrapper :pubsubWrapper}))
                  1)))]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.pubsub.v1/PushConfig schema,
-              :gcp.pubsub.v1/PushConfig.AuthenticationMethodCase
-                AuthenticationMethodCase-schema,
-              :gcp.pubsub.v1/PushConfig.NoWrapper NoWrapper-schema,
-              :gcp.pubsub.v1/PushConfig.OidcToken OidcToken-schema,
-              :gcp.pubsub.v1/PushConfig.PubsubWrapper PubsubWrapper-schema,
-              :gcp.pubsub.v1/PushConfig.WrapperCase WrapperCase-schema}
-    {:gcp.global/name "gcp.pubsub.v1.PushConfig"}))
+(global/include-registry!
+  "gcp.pubsub.v1.PushConfig"
+  {:gcp.pubsub.v1/PushConfig schema,
+   :gcp.pubsub.v1/PushConfig.AuthenticationMethodCase
+     AuthenticationMethodCase-schema,
+   :gcp.pubsub.v1/PushConfig.NoWrapper NoWrapper-schema,
+   :gcp.pubsub.v1/PushConfig.OidcToken OidcToken-schema,
+   :gcp.pubsub.v1/PushConfig.PubsubWrapper PubsubWrapper-schema,
+   :gcp.pubsub.v1/PushConfig.WrapperCase WrapperCase-schema})

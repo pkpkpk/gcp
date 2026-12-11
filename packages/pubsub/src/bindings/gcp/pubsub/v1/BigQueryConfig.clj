@@ -2,16 +2,16 @@
 (ns gcp.pubsub.v1.BigQueryConfig
   {:doc
      "<pre>\nConfiguration for a BigQuery subscription.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.BigQueryConfig}"
-   :file-git-sha "a7edd5b705557bcf72ca47dc8219677ba8595f8c"
+   :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.BigQueryConfig"
    :gcp.dev/certification
-     {:base-seed 1777403434239
-      :manifest "1278e47a-581c-5be4-ab42-9f07d3602a33"
+     {:base-seed 1796999161968
+      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1777403434239 :standard 1777403434240 :stress 1777403434241}
+        {:smoke 1796999161968 :standard 1796999161969 :stress 1796999161970}
       :protocol-hash
-        "75d3372fb35f1e40bc5550be4e402bfd0b7a7edb8010ca96440bb4161b829c72"
-      :timestamp "2026-04-28T19:10:35.805397671Z"}}
+        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
+      :timestamp "2026-12-11T14:26:02.718356520Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 BigQueryConfig BigQueryConfig$Builder
             BigQueryConfig$State]))
@@ -30,7 +30,7 @@
 
 (defn ^BigQueryConfig from-edn
   [arg]
-  (global/strict! :gcp.pubsub.v1/BigQueryConfig arg)
+  (global/strict! :gcp.pubsub.v1/BigQueryConfig arg :from-edn)
   (let [builder (BigQueryConfig/newBuilder)]
     (when (some? (get arg :dropUnknownFields))
       (.setDropUnknownFields builder (get arg :dropUnknownFields)))
@@ -49,7 +49,7 @@
 
 (defn to-edn
   [^BigQueryConfig arg]
-  {:post [(global/strict! :gcp.pubsub.v1/BigQueryConfig %)]}
+  {:post [(global/strict! :gcp.pubsub.v1/BigQueryConfig % :to-edn)]}
   (when arg
     (cond-> {}
       (.getDropUnknownFields arg) (assoc :dropUnknownFields
@@ -75,9 +75,9 @@
    [:dropUnknownFields
     {:optional true,
      :getter-doc
-       "<pre>\nOptional. When true and use_topic_schema is true, any fields that are a\npart of the topic schema that are not part of the BigQuery table schema are\ndropped when writing to BigQuery. Otherwise, the schemas must be kept in\nsync and any messages with extra fields are not written and remain in the\nsubscription's backlog.\n</pre>\n\n<code>bool drop_unknown_fields = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The dropUnknownFields.",
+       "<pre>\nOptional. If true and `use_topic_schema` is true, drops any fields that are\npart of the topic schema that are not part of the BigQuery table schema\nwhen writing to BigQuery. Otherwise, the schemas must be kept in sync and\nany messages with extra fields are not written and remain in the\nsubscription's backlog. If true and `use_table_schema` is true, drops any\nfields in the message that are not part of the BigQuery table schema when\nwriting to BigQuery. Otherwise, the write to BigQuery will fail.\n</pre>\n\n<code>bool drop_unknown_fields = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The dropUnknownFields.",
      :setter-doc
-       "<pre>\nOptional. When true and use_topic_schema is true, any fields that are a\npart of the topic schema that are not part of the BigQuery table schema are\ndropped when writing to BigQuery. Otherwise, the schemas must be kept in\nsync and any messages with extra fields are not written and remain in the\nsubscription's backlog.\n</pre>\n\n<code>bool drop_unknown_fields = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The dropUnknownFields to set.\n@return This builder for chaining."}
+       "<pre>\nOptional. If true and `use_topic_schema` is true, drops any fields that are\npart of the topic schema that are not part of the BigQuery table schema\nwhen writing to BigQuery. Otherwise, the schemas must be kept in sync and\nany messages with extra fields are not written and remain in the\nsubscription's backlog. If true and `use_table_schema` is true, drops any\nfields in the message that are not part of the BigQuery table schema when\nwriting to BigQuery. Otherwise, the write to BigQuery will fail.\n</pre>\n\n<code>bool drop_unknown_fields = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The dropUnknownFields to set.\n@return This builder for chaining."}
     :boolean]
    [:serviceAccountEmail
     {:optional true,
@@ -123,7 +123,6 @@
        "<pre>\nOptional. When true, write the subscription name, message_id, publish_time,\nattributes, and ordering_key to additional columns in the table. The\nsubscription name, message_id, and publish_time fields are put in their own\ncolumns while all other message properties (other than data) are written to\na JSON object in the attributes column.\n</pre>\n\n<code>bool write_metadata = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The writeMetadata to set.\n@return This builder for chaining."}
     :boolean]])
 
-(global/include-schema-registry!
-  (with-meta {:gcp.pubsub.v1/BigQueryConfig schema,
-              :gcp.pubsub.v1/BigQueryConfig.State State-schema}
-    {:gcp.global/name "gcp.pubsub.v1.BigQueryConfig"}))
+(global/include-registry! "gcp.pubsub.v1.BigQueryConfig"
+                          {:gcp.pubsub.v1/BigQueryConfig schema,
+                           :gcp.pubsub.v1/BigQueryConfig.State State-schema})
