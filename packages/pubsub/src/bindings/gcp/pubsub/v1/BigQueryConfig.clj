@@ -5,13 +5,13 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.BigQueryConfig"
    :gcp.dev/certification
-     {:base-seed 1796999161968
+     {:base-seed 1797003939802
       :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1796999161968 :standard 1796999161969 :stress 1796999161970}
+        {:smoke 1797003939802 :standard 1797003939803 :stress 1797003939804}
       :protocol-hash
         "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
-      :timestamp "2026-12-11T14:26:02.718356520Z"}}
+      :timestamp "2026-12-11T15:45:40.770960562Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 BigQueryConfig BigQueryConfig$Builder
             BigQueryConfig$State]))

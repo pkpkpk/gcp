@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.MessageStoragePolicy"
    :gcp.dev/certification
-     {:base-seed 1796999155939
+     {:base-seed 1797003915261
       :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1796999155939 :standard 1796999155940 :stress 1796999155941}
+        {:smoke 1797003915261 :standard 1797003915262 :stress 1797003915263}
       :protocol-hash
         "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
-      :timestamp "2026-12-11T14:25:56.690269933Z"}}
+      :timestamp "2026-12-11T15:45:16.269095836Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf ProtocolStringList]

@@ -5,13 +5,13 @@
    :file-git-sha "75cb0a83529ce06f472f7e12eef70865422069a8"
    :fqcn "com.google.pubsub.v1.BigtableConfig"
    :gcp.dev/certification
-     {:base-seed 1796999163131
+     {:base-seed 1797003941234
       :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1796999163131 :standard 1796999163132 :stress 1796999163133}
+        {:smoke 1797003941234 :standard 1797003941235 :stress 1797003941236}
       :protocol-hash
         "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
-      :timestamp "2026-12-11T14:26:04.012993805Z"}}
+      :timestamp "2026-12-11T15:45:42.287089038Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf ByteString ProtocolStringList]

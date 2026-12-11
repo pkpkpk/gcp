@@ -423,14 +423,15 @@
          parameters)))
 
 (defn invoke-instance-method-from-edn
-  [deps {method-name :name :keys [parameters]} instance]
-  `(~(symbol (str "." method-name)) ~instance
-     ~@(map
-         (fn [param]
-           (let [key (u/property-key method-name)]
-             ;; TODO force key derivation upstream into analysis and assert already present here
-             (convert-param-type-from-edn deps (:type param) (list 'get 'arg key))))
-         parameters)))
+  ([deps method instance]
+   (invoke-instance-method-from-edn deps method instance nil))
+  ([deps {method-name :name :keys [parameters]} instance k]
+   `(~(symbol (str "." method-name)) ~instance
+      ~@(map
+          (fn [param]
+            (let [key (or k (u/property-key method-name))]
+              (convert-param-type-from-edn deps (:type param) (list 'get 'arg key))))
+          parameters))))
 
 (defn invoke-method
   ([{:keys [name]} instance & args]
@@ -1141,7 +1142,7 @@
   (let [class-sym       (class-sym node)
         setter-branches (map (fn [[k method]]
                                [k (list 'when (from-edn-key-branch-test deps method k 'arg)
-                                    (invoke-instance-method-from-edn deps method 'builder))])
+                                    (invoke-instance-method-from-edn deps method 'builder k))])
                              (or (:builder-setters-by-key node) (:setters-by-key node)))
         paired-branches (map (fn [[k spec]]
                                [k (emit-paired-option-setter-branch deps k spec)])

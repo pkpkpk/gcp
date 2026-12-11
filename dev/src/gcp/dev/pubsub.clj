@@ -11,6 +11,7 @@
 (def main-namespaces
   ['gcp.pubsub.TopicAdmin
    'gcp.pubsub.SubscriptionAdmin
+   'gcp.pubsub.SchemaService
    'gcp.pubsub.Publisher
    'gcp.pubsub.aux.subscriber
    'gcp.pubsub])
@@ -18,6 +19,7 @@
 (def client-fqcns
   ["com.google.cloud.pubsub.v1.TopicAdminClient"
    "com.google.cloud.pubsub.v1.SubscriptionAdminClient"
+   "com.google.cloud.pubsub.v1.SchemaServiceClient"
    "com.google.cloud.pubsub.v1.Publisher"
    "com.google.cloud.pubsub.v1.Subscriber"])
 

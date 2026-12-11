@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.PushConfig"
    :gcp.dev/certification
-     {:base-seed 1796999167942
+     {:base-seed 1797003909136
       :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1796999167942 :standard 1796999167943 :stress 1796999167944}
+        {:smoke 1797003909136 :standard 1797003909137 :stress 1797003909138}
       :protocol-hash
         "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
-      :timestamp "2026-12-11T14:26:08.788042326Z"}}
+      :timestamp "2026-12-11T15:45:10.285259779Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 PushConfig PushConfig$AuthenticationMethodCase
             PushConfig$Builder PushConfig$NoWrapper PushConfig$NoWrapper$Builder

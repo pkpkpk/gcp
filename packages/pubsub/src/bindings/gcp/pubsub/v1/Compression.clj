@@ -5,13 +5,13 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.pubsub.v1.Compression"
    :gcp.dev/certification
-     {:base-seed 1796999148052
+     {:base-seed 1797003896549
       :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1796999148052 :standard 1796999148053 :stress 1796999148054}
+        {:smoke 1797003896549 :standard 1797003896550 :stress 1797003896551}
       :protocol-hash
         "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
-      :timestamp "2026-12-11T14:25:48.720699887Z"}}
+      :timestamp "2026-12-11T15:44:57.498142439Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 Compression Compression$Builder
             Compression$CompressionAlgorithm Compression$CompressionMode]))

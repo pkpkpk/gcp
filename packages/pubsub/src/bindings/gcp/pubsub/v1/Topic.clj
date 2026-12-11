@@ -5,13 +5,13 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.Topic"
    :gcp.dev/certification
-     {:base-seed 1796999160639
+     {:base-seed 1797003921060
       :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
       :passed-stages
-        {:smoke 1796999160639 :standard 1796999160640 :stress 1796999160641}
+        {:smoke 1797003921060 :standard 1797003921061 :stress 1797003921062}
       :protocol-hash
         "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
-      :timestamp "2026-12-11T14:26:01.593557891Z"}}
+      :timestamp "2026-12-11T15:45:22.317111803Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.pubsub.v1.IngestionDataSourceSettings :as
@@ -47,7 +47,7 @@
     (when (seq (get arg :labels))
       (.putAllLabels
         builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :putAllLabels))))
+        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
     (when (some? (get arg :messageRetentionDuration))
       (.setMessageRetentionDuration builder
                                     (protobuf/Duration-from-edn
@@ -69,9 +69,8 @@
     (when (some? (get arg :state))
       (.setState builder (Topic$State/valueOf (get arg :state))))
     (when (seq (get arg :tags))
-      (.putAllTags
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :putAllTags))))
+      (.putAllTags builder
+                   (into {} (map (fn [[k v]] [(name k) v])) (get arg :tags))))
     (.build builder)))
 
 (defn to-edn
