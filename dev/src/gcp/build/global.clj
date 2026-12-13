@@ -4,17 +4,17 @@
    [clojure.string :as string]
    [clojure.tools.build.api :as b]
    [gcp.build.util :as util]
-   [gcp.dev.packages.definitions :as defs]
-   [gcp.dev.packages.git :as git]
+   [gcp.dev.pkg.git :as git]
+   [gcp.dev.pkg.registry :as reg]
    [gcp.dev.util :as dev-util])
   (:import
    (java.time Instant ZoneOffset)
    (java.time.format DateTimeFormatter)))
 
-(def lib (:lib defs/global))
-(def package-root (:package-root defs/global))
-(def src-root (:src-root defs/global))
-(def state-file (io/file (:state-root defs/global) "deployment.edn"))
+(def lib (:lib reg/global))
+(def package-root (:package-root reg/global))
+(def src-root (:src-root reg/global))
+(def state-file (io/file (:state-root reg/global) "deployment.edn"))
 
 (defn current-state []
   (if (.exists state-file)
@@ -68,7 +68,7 @@
                    (if is-dirty?
                      (str (or current-version (next-version)) "-DIRTY")
                      (next-version)))]
-    (cond-> {:package (:name defs/global)
+    (cond-> {:package (:name reg/global)
              :lib lib
              :needs-deploy? deploy?
              :dirty? is-dirty?
@@ -86,9 +86,9 @@
      :basis       basis
      :target-root target-root
      :pom-data    (util/pom-template {:version     version
-                                      :description (:description defs/global)
+                                      :description (:description reg/global)
                                       :url         "https://github.com/pkpkpk/gcp"
-                                      :tag         (str (name (:name defs/global)) "-" clean-version)})}))
+                                      :tag         (str (name (:name reg/global)) "-" clean-version)})}))
 
 (defn build-result
   "Jars and locally installs gcp.global when needed without mutating deployment.edn.

@@ -172,19 +172,29 @@
                                      "com.google.api.services.bigquery"
                                      "com.google.api.services.storage"]))))
 
+(def ^:private prefix-rewrites
+  [["com.google.developers.knowledge" "gcp.developer-knowledge"]])
+
 (defn- fqcn->gcp-prefix [fqcn]
   (let [{:keys [package]} (split-fqcn fqcn)
         pkg-parts (string/split package #"\.")
-        gcp-parts (cond
-                    (re-find drop-3-re package)
-                    (vec (drop 3 pkg-parts))
+        rewritten (some (fn [[from to]]
+                          (cond
+                            (= package from) to
+                            (string/starts-with? package (str from "."))
+                            (str to (subs package (count from)))))
+                        prefix-rewrites)]
+    (or rewritten
+        (let [gcp-parts (cond
+                          (re-find drop-3-re package)
+                          (vec (drop 3 pkg-parts))
 
-                    (re-find drop-2-re package)
-                    (vec (drop 2 pkg-parts))
+                          (re-find drop-2-re package)
+                          (vec (drop 2 pkg-parts))
 
-                    :else
-                    (into ["foreign"] pkg-parts))]
-    (str "gcp." (string/join "." gcp-parts))))
+                          :else
+                          (into ["foreign"] pkg-parts))]
+          (str "gcp." (string/join "." gcp-parts))))))
 
 (defn fqcn->gcp-key [fqcn]
   (let [{:keys [class]} (split-fqcn fqcn)]

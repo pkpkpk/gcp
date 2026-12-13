@@ -1,6 +1,6 @@
 (ns gcp.dev.toolchain.emit.facade
   (:require [clojure.string :as string]
-            [gcp.dev.packages :as p]
+            [gcp.dev.pkg :as p]
             gcp.gcloud
             [mendel.alpha.completions :as completions]
             [manifold.deferred :as d]))

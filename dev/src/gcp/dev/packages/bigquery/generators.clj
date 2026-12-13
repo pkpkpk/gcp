@@ -1,4 +1,4 @@
-(ns gcp.dev.bigquery.generators
+(ns gcp.dev.packages.bigquery.generators
   "Hand-written test.check generators for complex BigQuery schemas (Field, Range, RangeSequence)
    and automatic registration with gcp.dev.toolchain.fuzz.generators."
   (:require
@@ -159,4 +159,4 @@
    :gcp.bigquery.custom/RangeSequence range-sequence-generator})
 
 (comment
-  (do (require :reload 'gcp.dev.bigquery.generators) (in-ns 'gcp.dev.bigquery.generators)))
+  (do (require :reload 'gcp.dev.packages.bigquery.generators) (in-ns 'gcp.dev.packages.bigquery.generators)))

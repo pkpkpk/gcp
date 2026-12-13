@@ -1,12 +1,12 @@
-(ns gcp.dev.packages.diff
+(ns gcp.dev.pkg.diff
   "Commit classification, comment/format-insensitive Java AST diffing,
    public API surface comparison, and change triage for SDK updates."
   (:require
    [clojure.java.io :as io]
    [clojure.set :as set]
    [clojure.string :as string]
-   [gcp.dev.packages.git :as git]
-   [gcp.dev.packages.package :as pkg-ops])
+   [gcp.dev.pkg.git :as git]
+   [gcp.dev.pkg.package :as pkg-ops])
   (:import
    (com.github.javaparser StaticJavaParser)
    (com.github.javaparser.ast CompilationUnit)

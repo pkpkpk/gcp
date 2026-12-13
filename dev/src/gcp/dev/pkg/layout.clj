@@ -1,4 +1,4 @@
-(ns gcp.dev.packages.layout
+(ns gcp.dev.pkg.layout
   (:require
    [clojure.java.io :as io]
    [gcp.dev.util :as u]))

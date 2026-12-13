@@ -1,4 +1,4 @@
-(ns gcp.dev.packages.maven
+(ns gcp.dev.pkg.maven
   (:require
    [clojure.string :as string]
    [clojure.tools.deps.util.maven :as mvn])

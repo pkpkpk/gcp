@@ -4,8 +4,8 @@
    [gcp.build.core :as core]
    [gcp.build.global :as global]
    [gcp.build.release :as release]
-   [gcp.dev.packages :as p]
-   [gcp.dev.packages.definitions :as defs]))
+   [gcp.dev.packages.all]
+   [gcp.dev.pkg :as p]))
 
 (defn global []
   (global/build))
@@ -36,16 +36,16 @@
     (release/release-many pkgs :snapshot? snapshot? :skip-verify? skip-verify?)))
 
 (defn release-bigquery []
-  (release! defs/bigquery))
+  (release! :bigquery))
 
 (defn release-storage []
-  (release! defs/storage))
+  (release! :storage))
 
 (defn release-vertexai []
-  (release! defs/vertexai))
+  (release! :vertexai))
 
 (defn release-pubsub []
-  (release! defs/pubsub))
+  (release! :pubsub))
 
 
 

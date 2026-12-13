@@ -4,9 +4,9 @@
    [gcp.build.core :as core]
    [gcp.build.global :as global]
    [gcp.build.util :as util]
-   [gcp.dev.packages.definitions :as defs]
-   [gcp.dev.packages.git :as git]
-   [gcp.dev.packages.sync :as sync]
+   [gcp.dev.pkg.git :as git]
+   [gcp.dev.pkg.registry :as reg]
+   [gcp.dev.pkg.sync :as sync]
    [gcp.dev.util :as dev-util]))
 
 (defn assert-release-ready!
@@ -35,7 +35,7 @@
 
 (defn deploy-global [snapshot?]
   (let [repo-root (dev-util/get-gcp-repo-root)
-        package-root (:package-root defs/global)
+        package-root (:package-root reg/global)
         rel-path (dev-util/relative-path repo-root package-root)]
     (when (git/dirty? repo-root rel-path)
       (throw (ex-info "Cannot deploy global: directory is dirty." {:package "global"})))

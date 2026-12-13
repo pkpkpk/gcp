@@ -1,16 +1,16 @@
-(ns gcp.dev.packages
+(ns gcp.dev.pkg
   (:require
    [babashka.fs :as fs]
    [clojure.edn :as edn]
    [clojure.java.io :as io]
    [clojure.string :as string]
    [edamame.core :as eda]
-   [gcp.dev.packages.definitions :as defs]
-   [gcp.dev.packages.git :as git]
-   [gcp.dev.packages.layout :as layout]
-   [gcp.dev.packages.maven :as mvn]
-   [gcp.dev.packages.package :as pkg]
-   [gcp.dev.packages.sync :as sync]
+   [gcp.dev.pkg.git :as git]
+   [gcp.dev.pkg.layout :as layout]
+   [gcp.dev.pkg.maven :as mvn]
+   [gcp.dev.pkg.package :as pkg]
+   [gcp.dev.pkg.registry :as reg]
+   [gcp.dev.pkg.sync :as sync]
    [gcp.dev.toolchain.analyzer :as analyzer]
    [gcp.dev.toolchain.parser :as parser]
    [gcp.dev.toolchain.shared :as shared]
@@ -19,19 +19,9 @@
   (:import
    (java.io File)))
 
-(def global defs/global)
-(def foreign defs/foreign)
-(defn packages [] defs/pkg-key->package)
-
-(def vertexai defs/vertexai)
-(def bigquery defs/bigquery)
-(def pubsub defs/pubsub)
-(def storage defs/storage)
-(def storage-control defs/storage-control)
-(def logging defs/logging)
-(def genai defs/genai)
-(def monitoring defs/monitoring)
-(def artifact-registry defs/artifact-registry)
+(def global reg/global)
+(def foreign reg/foreign)
+(defn packages [] (reg/packages))
 
 #!----------------------------------------------------------------------------------------------------------------------
 
@@ -225,19 +215,19 @@
    (let [path (if (instance? File file)
                 (.getPath file)
                 (str file))
-         pkg-key (cond
-                   (and (string/includes? path "bigquery")
-                        (not (string/includes? path "services"))) :bigquery
-                   (and (string/includes? path "bigquery")
-                        (string/includes? path "services")) :bigquery-services
-                   (and (string/includes? path "storage")
-                        (not (string/includes? path "services"))) :storage
-                   (and (string/includes? path "storage")
-                        (string/includes? path "services")) :storage-services
-                   (string/includes? path "vertexai") :vertexai
-                   (string/includes? path "pubsub") :pubsub
-                   true
-                   (throw (Exception. "TODO")))]
+         services? (string/includes? path "services")
+         candidates (->> (packages)
+                         (filter (fn [[_ pkg]]
+                                   (or (string/starts-with? path (.getPath (layout/package-bindings-root pkg)))
+                                       (string/starts-with? path (.getPath (:package-root pkg))))))
+                         (sort-by (fn [[_ pkg]] (- (count (.getPath (layout/package-bindings-root pkg)))))))
+         pkg-key (or (some (fn [[k _]]
+                             (when (= services? (string/ends-with? (name k) "-services"))
+                               k))
+                           candidates)
+                     (ffirst candidates)
+                     (throw (ex-info (str "Could not determine package for target file: " path)
+                                     {:path path})))]
      (target-file->fqcn pkg-key file)))
   ([pkg-like file]
    (let [pkg (parse pkg-like)]
@@ -355,7 +345,10 @@
                                      ;; For custom handwritten bindings, we STRICTLY rely on the parsed Clojure :require graph.
                                      ;; Including Java-level class-deps here would re-introduce the circular dependencies
                                      ;; (e.g., Field <-> FieldList) that the handwritten files are specifically designed to sever.
-                                     (let [rel-path (str (string/replace (name custom-ns) "." "/") ".clj")
+                                     (let [rel-path (str (-> (name custom-ns)
+                                                             (string/replace "." "/")
+                                                             (string/replace "-" "_"))
+                                                         ".clj")
                                            ;; use io/resource to seamlessly find the file whether it's in src/ or src/custom/
                                            res (io/resource rel-path)
                                            clj-deps (if res

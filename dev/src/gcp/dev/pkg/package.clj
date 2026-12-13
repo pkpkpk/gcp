@@ -1,10 +1,10 @@
-(ns gcp.dev.packages.package
+(ns gcp.dev.pkg.package
   (:require
    [clojure.java.io :as io]
    [clojure.reflect :as r]
    [clojure.set :as s]
    [clojure.string :as string]
-   [gcp.dev.packages.layout :as layout]
+   [gcp.dev.pkg.layout :as layout]
    [gcp.dev.toolchain.parser :as parser]
    [gcp.dev.util :as u]
    [malli.core :as m])
@@ -238,7 +238,10 @@
   (if (map? node-or-fqcn)
     (fqcn->target-file pkg (:fqcn node-or-fqcn))
     (let [target-ns (fqcn->target-ns pkg node-or-fqcn)
-          rel-path (str (string/replace (str target-ns) "." "/") ".clj")
+          rel-path (str (-> (str target-ns)
+                            (string/replace "." "/")
+                            (string/replace "-" "_"))
+                        ".clj")
           bindings-root (layout/package-bindings-root pkg)]
       (io/file bindings-root rel-path))))
 

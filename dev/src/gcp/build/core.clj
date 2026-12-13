@@ -51,10 +51,10 @@
    [clojure.tools.build.api :as b]
    [gcp.build.global :as global]
    [gcp.build.util :as util]
-   [gcp.dev.packages.definitions :as defs]
-   [gcp.dev.packages.git :as git]
-   [gcp.dev.packages.layout :as layout]
-   [gcp.dev.packages.sync :as sync]
+   [gcp.dev.pkg.git :as git]
+   [gcp.dev.pkg.layout :as layout]
+   [gcp.dev.pkg.registry :as reg]
+   [gcp.dev.pkg.sync :as sync]
    [gcp.dev.toolchain.fuzz :as fuzz]
    [gcp.dev.util :as dev-util]))
 
@@ -97,7 +97,7 @@
   (let [package-root (:package-root pkg)
         project-deps (-> (:deps deps-map)
                          (dissoc 'gcp/global)
-                         (assoc (:lib defs/global) {:mvn/version global-version}))
+                         (assoc (:lib reg/global) {:mvn/version global-version}))
         project (assoc deps-map :deps project-deps)
         basis (b/create-basis {:project project :dir (.getPath package-root)})
         src-dirs (mapv #(.getPath (io/file package-root %)) (:paths project))

@@ -1,4 +1,4 @@
-(ns gcp.dev.packages.sync
+(ns gcp.dev.pkg.sync
   (:require
    [babashka.fs :as fs]
    [clojure.edn :as edn]
@@ -6,12 +6,12 @@
    [clojure.pprint :as pprint]
    [clojure.string :as string]
    [clojure.tools.deps :as deps]
-   [gcp.dev.packages.definitions :as defs]
-   [gcp.dev.packages.diff :as diff]
-   [gcp.dev.packages.git :as git]
-   [gcp.dev.packages.layout :as layout]
-   [gcp.dev.packages.maven :as mvn]
-   [gcp.dev.packages.package :as pkg]
+   [gcp.dev.pkg.diff :as diff]
+   [gcp.dev.pkg.git :as git]
+   [gcp.dev.pkg.layout :as layout]
+   [gcp.dev.pkg.maven :as mvn]
+   [gcp.dev.pkg.package :as pkg]
+   [gcp.dev.pkg.registry :as reg]
    [gcp.dev.util :as u]
    [taoensso.telemere :as tel])
   (:import
@@ -184,11 +184,10 @@
         (spit deps-file (with-out-str
                           (binding [*print-namespace-maps* false]
                             (pprint/pprint updated)))))
-      ;; Create new deps.edn
-      (let [new-deps {:paths ["src"]
+      ;; Create new deps.edn using the standard 3-root package layout
+      (let [new-deps {:paths ["src/bindings" "src/custom" "src/main"]
                       :deps {mvn-coord {:mvn/version version}
-                             'gcp/global {:local/root "../global"}
-                             'gcp/foreign {:local/root "../foreign"}}}]
+                             'gcp/global {:local/root "../global"}}}]
         (io/make-parents deps-file)
         (spit deps-file (with-out-str
                           (binding [*print-namespace-maps* false]
@@ -368,7 +367,7 @@
                    (filter #(and (.isDirectory %) (.exists (io/file % ".git")))))
         pruned (atom {})
         cross-repo-stale (atom [])
-        registered-wt-names (into #{} (map (comp name :name) (vals defs/pkg-key->package)))]
+        registered-wt-names (into #{} (map (comp name :name) (vals (reg/packages))))]
     (doseq [repo-dir repos]
       (let [repo-name (.getName repo-dir)
             repo-canon (.getCanonicalFile repo-dir)
@@ -777,7 +776,10 @@
   "Resolves the local Clojure file path for a custom-mapped FQCN, or nil if not found."
   [pkg fqcn]
   (when-let [ns-sym (get (:custom-namespace-mappings pkg) (symbol (str fqcn)))]
-    (let [rel-path (str (string/replace (name ns-sym) "." "/") ".clj")
+    (let [rel-path (str (-> (name ns-sym)
+                            (string/replace "." "/")
+                            (string/replace "-" "_"))
+                        ".clj")
           res-file (some-> (io/resource rel-path) io/as-file)
           custom-file (io/file (:package-root pkg) "src" "custom" rel-path)
           main-file (io/file (:package-root pkg) "src" "main" rel-path)]
@@ -798,7 +800,7 @@
 (defn- support-package-statuses
   [pkg]
   (mapv (fn [sp-key]
-          (let [sp (get defs/pkg-key->package sp-key)
+          (let [sp (get (reg/packages) sp-key)
                 st (status sp)]
             (cond-> {:package (:name sp)
                      :needs-sync? (not= (:release st) (:latest-release st))
@@ -925,7 +927,7 @@
   "Returns a sorted map of synchronization, deployment, and runtime status across all registered packages."
   []
   (into (sorted-map)
-        (for [[pkg-key pkg] defs/pkg-key->package
+        (for [[pkg-key pkg] (reg/packages)
               :let [manifest (load-manifest pkg)
                     deployment (load-deployment pkg)
                     r-status (runtime-status pkg)

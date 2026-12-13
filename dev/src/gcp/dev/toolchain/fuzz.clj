@@ -8,7 +8,7 @@
    [clojure.test.check.generators :as tgen]
    [clojure.test.check.properties :as prop]
    [gcp.dev.digest :as digest]
-   [gcp.dev.packages :as pkg]
+   [gcp.dev.pkg :as pkg]
    [gcp.dev.toolchain.fuzz.generators :as fg]
    [gcp.dev.util :as u]
    [gcp.gen :as gen]

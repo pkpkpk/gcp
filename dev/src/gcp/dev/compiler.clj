@@ -5,7 +5,7 @@
    [clojure.java.io :as io]
    [clojure.string :as string]
    [gcp.dev.digest :as digest]
-   [gcp.dev.packages :as pkg]
+   [gcp.dev.pkg :as pkg]
    [gcp.dev.toolchain.emitter :as emitter]
    [gcp.dev.toolchain.fuzz :as fuzz]
    [gcp.dev.toolchain.shared :as shared]

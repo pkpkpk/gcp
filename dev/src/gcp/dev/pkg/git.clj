@@ -1,4 +1,4 @@
-(ns gcp.dev.packages.git
+(ns gcp.dev.pkg.git
   (:require
    [clojure.java.io :as io]
    [clojure.string :as string])

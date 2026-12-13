@@ -1,11 +1,11 @@
-(ns gcp.dev.bigquery.arity-fuzz
+(ns gcp.dev.packages.bigquery.arity-fuzz
   (:require
    [clojure.test :refer [deftest is testing]]
    [clojure.test.check :as tc]
    [clojure.test.check.generators :as gen]
    [clojure.test.check.properties :as prop]
    [gcp.bigquery.core :as bqc]
-   [gcp.dev.bigquery.generators :as bqg]
+   [gcp.dev.packages.bigquery.generators :as bqg]
    [gcp.dev.toolchain.fuzz.generators :as fg]
    [gcp.dwim :as dwim]
    [gcp.gen]
@@ -84,6 +84,6 @@
           (recur (rest fixtures)))))))
 
 (comment
-  (do (require :reload 'gcp.dev.bigquery.arity-fuzz) (in-ns 'gcp.dev.bigquery.arity-fuzz))
+  (do (require :reload 'gcp.dev.packages.bigquery.arity-fuzz) (in-ns 'gcp.dev.packages.bigquery.arity-fuzz))
   (gen/generate [:altn [:two-strings [:catn [:project :string] [:dataset :string]]]])
   (proptest))

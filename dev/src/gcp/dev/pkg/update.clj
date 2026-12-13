@@ -1,16 +1,20 @@
-(ns gcp.dev.update
+(ns gcp.dev.pkg.update
   "Common 3-tier SDK update protocol shared across gcp packages:
    1. inspect / status / handoff (read-only analysis + local file mapping)
    2. sync! (advance manifest.edn, deps.edn, and worktree; warn on REPL restart)
    3. regenerate! (assert runtime SDK, refuse :interpret unless :force? true, skip :superficial)
    4. verify! (assert runtime SDK, check binding/certification freshness, reload main namespaces)"
   (:require
+   [clojure.core.match :refer [match]]
+   [clojure.set :as set]
    [clojure.string :as string]
    [gcp.build.core :as build-core]
    [gcp.dev.compiler :as compiler]
-   [gcp.dev.packages :as p]
-   [gcp.dev.packages.sync :as sync]
+   [gcp.dev.pkg :as p]
+   [gcp.dev.pkg.package :as pkg]
+   [gcp.dev.pkg.sync :as sync]
    [gcp.dev.toolchain.fuzz :as fuzz]
+   [gcp.dev.util :as u]
    [taoensso.telemere :as tel]))
 
 (defn inspect
@@ -138,33 +142,35 @@
 (defn verify!
   "Asserts runtime SDK alignment, checks all :certify-roots binding files exist and have
    fresh certifications, and reloads main-namespaces with :reload."
-  [pkg-key main-namespaces]
-  (let [pkg (p/as-pkg pkg-key)
-        _ (sync/assert-runtime-sdk! pkg)
-        _ (sync/assert-worktree-ready! pkg)
-        roots (or (seq (:certify-roots pkg)) (:api-roots pkg))
-        order (if (seq roots) (p/topological-order-many roots) [])
-        {:keys [missing stale]}
-        (reduce (fn [acc fqcn]
-                  (let [target (p/target-file fqcn)]
-                    (cond
-                      (or (nil? target) (not (.exists target)))
-                      (update acc :missing conj {:fqcn fqcn :file (some-> target .getPath)})
+  ([pkg-key]
+   (verify! pkg-key (:main-namespaces (p/as-pkg pkg-key))))
+  ([pkg-key main-namespaces]
+   (let [pkg (p/as-pkg pkg-key)
+         _ (sync/assert-runtime-sdk! pkg)
+         _ (sync/assert-worktree-ready! pkg)
+         roots (or (seq (:certify-roots pkg)) (:api-roots pkg))
+         order (if (seq roots) (p/topological-order-many roots) [])
+         {:keys [missing stale]}
+         (reduce (fn [acc fqcn]
+                   (let [target (p/target-file fqcn)]
+                     (cond
+                       (or (nil? target) (not (.exists target)))
+                       (update acc :missing conj {:fqcn fqcn :file (some-> target .getPath)})
 
-                      (fuzz/certification-stale? target)
-                      (update acc :stale conj {:fqcn fqcn :file (.getPath target)})
+                       (fuzz/certification-stale? target)
+                       (update acc :stale conj {:fqcn fqcn :file (.getPath target)})
 
-                      :else acc)))
-                {:missing [] :stale []}
-                order)]
-    (doseq [ns-sym main-namespaces]
-      (require :reload ns-sym))
-    {:package (:name pkg)
-     :status (if (and (empty? missing) (empty? stale)) :ok :stale)
-     :total (count order)
-     :missing missing
-     :stale stale
-     :reloaded (vec main-namespaces)}))
+                       :else acc)))
+                 {:missing [] :stale []}
+                 order)]
+     (doseq [ns-sym main-namespaces]
+       (require :reload ns-sym))
+     {:package (:name pkg)
+      :status (if (and (empty? missing) (empty? stale)) :ok :stale)
+      :total (count order)
+      :missing missing
+      :stale stale
+      :reloaded (vec main-namespaces)})))
 
 (defn release-status
   "Returns read-only release readiness, next version, and global status for pkg-key."
@@ -184,3 +190,52 @@
                   (when (seq remaining)
                     [cat (vec remaining)]))))
         (p/api-types-by-category pkg-key)))
+
+(defn reduce-types
+  [acc t]
+  (if (symbol? t)
+    (conj acc t)
+    (match t
+      [(:or
+         :array
+         'java.util.List
+         'java.lang.Iterable
+         'com.google.api.gax.paging.Page
+         'com.google.api.core.ApiFuture
+         'com.google.common.util.concurrent.ListenableFuture) E] (reduce-types acc E)
+      ['java.util.Map (K :guard symbol?) (V :guard symbol?)] (conj acc K V)
+      [(:or 'com.google.api.gax.longrunning.OperationFuture) A B] (conj acc A B)
+
+      :else (throw (Exception. (str "unmatched shape: " t))))))
+
+(defn client-method-types
+  [client-fqcn]
+  (let [{:keys [category methods]} (p/lookup-class client-fqcn)
+        _       (assert (= :client category))
+        all     (reduce
+                  (fn [acc {:keys [returnType parameters]}]
+                    (let [acc (reduce-types acc returnType)]
+                      (reduce reduce-types acc (map :type parameters))))
+                  #{}
+                  (remove #(string/ends-with? (:name %) "Callable") methods))
+        {:keys [package]} (u/split-fqcn client-fqcn)
+        native  (into (sorted-set) (filter pkg/native-types all))
+        peer    (into (sorted-set) (filter #(string/starts-with? % package) all))
+        foreign (into (sorted-set) (remove (set/union native peer pkg/scalars)) all)]
+    {:peer    peer
+     :foreign foreign
+     :native  native}))
+
+(defn clean-method [m]
+  (-> (dissoc m :static? :private? :abstract? :beta? :parameter-mappings)
+      (update :parameters (fn [ps] (mapv #(dissoc % :varArgs?) ps)))))
+
+(defn user-types [& client-fqcns]
+  (let [ms    (map client-method-types client-fqcns)
+        {:keys [peer]} (apply (partial merge-with into) ms)
+        peers (into (sorted-set)
+                    (map #(if (u/nested-fqcn? %)
+                            (symbol (:parent-fqcn (u/split-fqcn %)))
+                            %))
+                    peer)]
+    (p/topological-order-many peers)))
