@@ -1,0 +1,5 @@
+{:paths ["src/bindings" "src/custom" "src/main"],
+ :deps
+ {com.google.cloud/google-cloud-developer-knowledge
+  {:mvn/version "0.13.0"},
+  gcp/global {:local/root "../global"}}}

@@ -1,0 +1,63 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.developer-knowledge.v1.AnswerQueryRequest
+  {:doc
+     "<pre>\nRequest message for\n[DeveloperKnowledge.AnswerQuery][google.developers.knowledge.v1.DeveloperKnowledge.AnswerQuery].\n</pre>\n\nProtobuf type {@code google.developers.knowledge.v1.AnswerQueryRequest}"
+   :file-git-sha "5ef03d05e3e6b46a41e21fc24677de6d547df2bf"
+   :fqcn "com.google.developers.knowledge.v1.AnswerQueryRequest"
+   :gcp.dev/certification
+     {:base-seed 1797169756921
+      :manifest "3e3b1b62-a116-5a3d-a366-d47cf5a317c4"
+      :passed-stages
+        {:smoke 1797169756921 :standard 1797169756922 :stress 1797169756923}
+      :protocol-hash
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-13T13:49:17.712359236Z"}}
+  (:require [gcp.global :as global])
+  (:import [com.google.developers.knowledge.v1 AnswerQueryRequest
+            AnswerQueryRequest$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^AnswerQueryRequest from-edn
+  [arg]
+  (global/strict! :gcp.developer-knowledge.v1/AnswerQueryRequest arg :from-edn)
+  (let [builder (AnswerQueryRequest/newBuilder)]
+    (when (some? (get arg :filter)) (.setFilter builder (get arg :filter)))
+    (when (some? (get arg :query)) (.setQuery builder (get arg :query)))
+    (.build builder)))
+
+(defn to-edn
+  [^AnswerQueryRequest arg]
+  {:post [(global/strict! :gcp.developer-knowledge.v1/AnswerQueryRequest
+                          %
+                          :to-edn)]}
+  (when arg
+    (cond-> {:query (.getQuery arg)}
+      (some->> (.getFilter arg)
+               (not= ""))
+        (assoc :filter (.getFilter arg)))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc
+      "<pre>\nRequest message for\n[DeveloperKnowledge.AnswerQuery][google.developers.knowledge.v1.DeveloperKnowledge.AnswerQuery].\n</pre>\n\nProtobuf type {@code google.developers.knowledge.v1.AnswerQueryRequest}",
+    :gcp/category :protobuf-message,
+    :gcp/key :gcp.developer-knowledge.v1/AnswerQueryRequest}
+   [:filter
+    {:optional true,
+     :getter-doc
+       "<pre>\nOptional. Applies a strict filter to the search results used to ground the\nanswer. The expression supports a subset of the syntax described at\nhttps://google.aip.dev/160.\n\nSupported fields for filtering:\n\n* `content_length_bytes` (INTEGER): The length of the `Document.content`\nfield in bytes.\n* `data_source` (STRING): The source of the document, e.g.\n`docs.cloud.google.com`. See\nhttps://developers.google.com/knowledge/reference/corpus-reference for\nthe complete list of data sources in the corpus.\n* `update_time` (TIMESTAMP): The timestamp of when the document was last\nmeaningfully updated. A meaningful update is one that changes document's\nmarkdown content or metadata.\n* `uri` (STRING): The document URI, e.g.\n`https://docs.cloud.google.com/bigquery/docs/tables` or\n`https://docs.cloud.google.com/bigquery/&#42;`.\n\nINTEGER fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.\n\nSTRING fields support `=` (equals) and `!=` (not equals) operators for\n**exact match** on the whole string. The `uri` field also supports `*`\nwildcards, as described below:\n\n* Each dot-separated label in the hostname can be either a literal or a\nsingle `*` (e.g. `uri = \"https://&#42;.google.com/bigquery/&#42;\"` or\n`uri = \"https://&#42;&#47;bigquery/&#42;\"`), where `*` matches zero or more labels.\nPrefix wildcards are not supported for hostnames.\n* Each path segment can be either a literal, a single `*`, or a prefix\nfollowed by a `*`, to a limit of 12 prefix characters (e.g.\n`uri = \"https://docs.cloud.google.com/bigquery/&#42;\"` or\n`uri = \"https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;\"` or\n`uri = \"https://docs.cloud.google.com/&#42;&#47;docs/release-notes\"` or\n`uri = \"https://docs.cloud.google.com/big*&#47;&#42;\"`), where `/&#42;&#47;` matches a\nsingle path segment at that position and a trailing `/&#42;` matches zero or\nmore additional path segments.\n* Wildcard `uri` filters support up to five path segments before a trailing\n`/&#42;`, or four without a trailing `/&#42;`.\n\nTIMESTAMP fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.\nTimestamps must be in RFC-3339 format, e.g., `\"2025-01-01T00:00:00Z\"`.\n\nYou can combine expressions using `AND`, `OR`, and `NOT` (or `-`) logical\noperators. `OR` has higher precedence than `AND`. Use parentheses for\nexplicit precedence grouping.\n\nExamples:\n\n* Filter by `Document.content_length_bytes`:\n`content_length_bytes &lt; 50000`\n* `data_source = \"docs.cloud.google.com\" OR data_source =\n\"firebase.google.com\"`\n* `data_source != \"firebase.google.com\"`\n* `update_time &lt; \"2024-01-01T00:00:00Z\"`\n* `update_time &gt;= \"2025-01-22T00:00:00Z\" AND (data_source =\n\"developer.chrome.com\" OR data_source = \"web.dev\")`\n* `uri = \"https://docs.cloud.google.com/release-notes\"`\n* `uri = \"https://docs.cloud.google.com/bigquery/&#42;\"`\n* `uri != \"https://docs.cloud.google.com/bigquery/&#42;\"`\n* `uri = \"https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;\"`\n* `uri = \"https://&#42;.google.com/big*&#47;&#42;\"`\n\nThe `filter` string must not exceed 500 characters; values longer than 500\ncharacters will result in an `INVALID_ARGUMENT` error.\n</pre>\n\n<code>string filter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The filter.",
+     :setter-doc
+       "<pre>\nOptional. Applies a strict filter to the search results used to ground the\nanswer. The expression supports a subset of the syntax described at\nhttps://google.aip.dev/160.\n\nSupported fields for filtering:\n\n* `content_length_bytes` (INTEGER): The length of the `Document.content`\nfield in bytes.\n* `data_source` (STRING): The source of the document, e.g.\n`docs.cloud.google.com`. See\nhttps://developers.google.com/knowledge/reference/corpus-reference for\nthe complete list of data sources in the corpus.\n* `update_time` (TIMESTAMP): The timestamp of when the document was last\nmeaningfully updated. A meaningful update is one that changes document's\nmarkdown content or metadata.\n* `uri` (STRING): The document URI, e.g.\n`https://docs.cloud.google.com/bigquery/docs/tables` or\n`https://docs.cloud.google.com/bigquery/&#42;`.\n\nINTEGER fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.\n\nSTRING fields support `=` (equals) and `!=` (not equals) operators for\n**exact match** on the whole string. The `uri` field also supports `*`\nwildcards, as described below:\n\n* Each dot-separated label in the hostname can be either a literal or a\nsingle `*` (e.g. `uri = \"https://&#42;.google.com/bigquery/&#42;\"` or\n`uri = \"https://&#42;&#47;bigquery/&#42;\"`), where `*` matches zero or more labels.\nPrefix wildcards are not supported for hostnames.\n* Each path segment can be either a literal, a single `*`, or a prefix\nfollowed by a `*`, to a limit of 12 prefix characters (e.g.\n`uri = \"https://docs.cloud.google.com/bigquery/&#42;\"` or\n`uri = \"https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;\"` or\n`uri = \"https://docs.cloud.google.com/&#42;&#47;docs/release-notes\"` or\n`uri = \"https://docs.cloud.google.com/big*&#47;&#42;\"`), where `/&#42;&#47;` matches a\nsingle path segment at that position and a trailing `/&#42;` matches zero or\nmore additional path segments.\n* Wildcard `uri` filters support up to five path segments before a trailing\n`/&#42;`, or four without a trailing `/&#42;`.\n\nTIMESTAMP fields support `=`, `&lt;`, `&lt;=`, `&gt;`, and `&gt;=` operators.\nTimestamps must be in RFC-3339 format, e.g., `\"2025-01-01T00:00:00Z\"`.\n\nYou can combine expressions using `AND`, `OR`, and `NOT` (or `-`) logical\noperators. `OR` has higher precedence than `AND`. Use parentheses for\nexplicit precedence grouping.\n\nExamples:\n\n* Filter by `Document.content_length_bytes`:\n`content_length_bytes &lt; 50000`\n* `data_source = \"docs.cloud.google.com\" OR data_source =\n\"firebase.google.com\"`\n* `data_source != \"firebase.google.com\"`\n* `update_time &lt; \"2024-01-01T00:00:00Z\"`\n* `update_time &gt;= \"2025-01-22T00:00:00Z\" AND (data_source =\n\"developer.chrome.com\" OR data_source = \"web.dev\")`\n* `uri = \"https://docs.cloud.google.com/release-notes\"`\n* `uri = \"https://docs.cloud.google.com/bigquery/&#42;\"`\n* `uri != \"https://docs.cloud.google.com/bigquery/&#42;\"`\n* `uri = \"https://docs.cloud.google.com/&#42;&#47;&#42;&#47;reference/&#42;\"`\n* `uri = \"https://&#42;.google.com/big*&#47;&#42;\"`\n\nThe `filter` string must not exceed 500 characters; values longer than 500\ncharacters will result in an `INVALID_ARGUMENT` error.\n</pre>\n\n<code>string filter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The filter to set.\n@return This builder for chaining."}
+    [:string {:min 1, :gen/max 1}]]
+   [:query
+    {:getter-doc
+       "<pre>\nRequired. The query to answer. The query must not exceed 2,000 Unicode\ncharacters; values longer than 2,000 Unicode characters will result in an\n`INVALID_ARGUMENT` error.\n</pre>\n\n<code>string query = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The query.",
+     :setter-doc
+       "<pre>\nRequired. The query to answer. The query must not exceed 2,000 Unicode\ncharacters; values longer than 2,000 Unicode characters will result in an\n`INVALID_ARGUMENT` error.\n</pre>\n\n<code>string query = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The query to set.\n@return This builder for chaining."}
+    [:string {:min 1, :gen/max 1}]]])
+
+(global/include-registry! "gcp.developer-knowledge.v1.AnswerQueryRequest"
+                          {:gcp.developer-knowledge.v1/AnswerQueryRequest
+                             schema})
