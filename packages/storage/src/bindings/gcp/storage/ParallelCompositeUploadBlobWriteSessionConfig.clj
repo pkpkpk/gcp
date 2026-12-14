@@ -8,10 +8,10 @@
      {:base-seed 0
       :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
       :reason :read-only
       :skipped true
-      :timestamp "2026-12-10T15:57:18.114102948Z"}}
+      :timestamp "2026-12-13T15:11:58.377282023Z"}}
   (:require [gcp.global :as global])
   (:import
     [com.google.cloud.storage ParallelCompositeUploadBlobWriteSessionConfig
@@ -79,17 +79,18 @@
     :gcp/category :nested/static-factory,
     :gcp/key
       :gcp.storage/ParallelCompositeUploadBlobWriteSessionConfig.BufferAllocationStrategy}
-   :i32
+   [:int {:min 1, :max 2147483647}]
    [:map
     {:closed true,
      :doc
        "Create a buffer strategy which will rely upon standard garbage collection. Each buffer will\nbe used once and then garbage collected.\n\n@param capacity the number of bytes each buffer should be\n@see #withBufferAllocationStrategy(BufferAllocationStrategy)\n@since 2.28.0 This new api is in preview and is subject to breaking changes."}
-    [:capacity :i32]]
+    [:capacity [:int {:min 1, :max 2147483647}]]]
    [:map
     {:closed true,
      :doc
        "Create a buffer strategy which will have a fixed size pool of buffers. Each buffer will be\nlazily allocated.\n\n@param bufferCount the number of buffers the pool will be\n@param bufferCapacity the number of bytes each buffer should be\n@see #withBufferAllocationStrategy(BufferAllocationStrategy)\n@since 2.28.0 This new api is in preview and is subject to breaking changes."}
-    [:bufferCount :i32] [:bufferCapacity :i32]]])
+    [:bufferCount [:int {:min 1, :max 2147483647}]]
+    [:bufferCapacity [:int {:min 1, :max 2147483647}]]]])
 
 (defn
   ^ParallelCompositeUploadBlobWriteSessionConfig$ExecutorSupplier ExecutorSupplier-from-edn
@@ -136,12 +137,13 @@
      {:closed true,
       :doc
         "Create a cached thread pool for submitting work\n\n@see #withExecutorSupplier(ExecutorSupplier)\n@since 2.28.0 This new api is in preview and is subject to breaking changes."}]]
-   :i32
+   [:int {:min 1, :max 2147483647}]
    [:map
     {:closed true,
      :doc
        "Create a fixed size thread pool for submitting work\n\n@param poolSize the number of threads in the pool\n@see #withExecutorSupplier(ExecutorSupplier)\n@since 2.28.0 This new api is in preview and is subject to breaking changes."}
-    [:poolSize :i32]] (gcp.global/instance-schema java.util.concurrent.Executor)
+    [:poolSize [:int {:min 1, :max 2147483647}]]]
+   (gcp.global/instance-schema java.util.concurrent.Executor)
    [:map
     {:closed true,
      :doc
