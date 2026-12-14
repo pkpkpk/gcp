@@ -1,11 +1,13 @@
 
  lib | release |  notes
 -----|---------|---------|
-`gcp.bigquery` | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.bigquery.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.bigquery) | 
-`gcp.developer-knowledge`  | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.developer-knowledge.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.developer-knowledge) | 
+`gcp.bigquery` | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.bigquery.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.bigquery) | WIP :construction:
+`gcp.developer-knowledge`  | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.developer-knowledge.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.developer-knowledge) | WIP :construction:
+`gcp.logging`   | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.logging.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.logging) | WIP :construction:
 `gcp.pubsub`   | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.pubsub.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.pubsub) | WIP :construction:
 `gcp.storage`  | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.storage.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.storage) | WIP :construction:
-~gcp.vertexai~ | :dead: | :dead:
+`gcp.storage-control`  | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.storage-control.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.storage-control) | WIP :construction:
+~gcp.vertexai~ | 💀 | 💀
 
 ### usage
 
