@@ -20,7 +20,7 @@
       [:map [:id :string]]]}
     {:gcp.global/name :gcp.foreign.com.google.api.gax.core/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.api.gax.core" registry)
 
 (defn BackgroundResource-to-edn [^BackgroundResource arg]
   {:id (str arg)})

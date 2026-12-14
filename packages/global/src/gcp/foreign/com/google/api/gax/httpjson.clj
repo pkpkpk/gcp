@@ -20,7 +20,7 @@
       [:map [:id :string]]]}
     {:gcp.global/name :gcp.foreign.com.google.api.gax.httpjson/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.api.gax.httpjson" registry)
 
 (defn HttpJsonStubCallableFactory-to-edn [^HttpJsonStubCallableFactory arg]
   {:id (str arg)})

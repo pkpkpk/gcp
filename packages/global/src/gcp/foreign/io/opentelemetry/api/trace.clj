@@ -22,7 +22,7 @@
                                                    (g/instance-schema io.opentelemetry.api.trace.Tracer)
                                                    :any]})
 
-(g/include-schema-registry! registry)
+(g/include-registry! "gcp.foreign.io.opentelemetry.api.trace" registry)
 
 (defn ^Tracer Tracer-from-edn [arg]
   (if (instance? Tracer arg)

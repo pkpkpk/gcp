@@ -19,7 +19,7 @@
            [:map [:name :string]]]})
     {:gcp.global/name :gcp.foreign.com.google.api.gax.longrunning/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.api.gax.longrunning" registry)
 
 (defn OperationFuture-to-edn [^OperationFuture arg]
   {:name (.getName arg)})

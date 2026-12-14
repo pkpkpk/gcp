@@ -32,7 +32,7 @@
               [:map [:values [:sequential :string]]]]})
     {:gcp.global/name :gcp.foreign.com.google.api.gax.paging/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.api.gax.paging" registry)
 
 #!-----------------------------------------------------------------------------
 

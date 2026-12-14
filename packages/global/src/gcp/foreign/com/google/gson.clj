@@ -24,4 +24,4 @@
     [:map-of :keyword :any]
     :string]})
 
-(global/include-schema-registry! (with-meta registry {:gcp.global/name (str *ns*)}))
+(global/include-registry! (str *ns*) registry)

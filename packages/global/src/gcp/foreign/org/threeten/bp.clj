@@ -22,11 +22,10 @@
   {:seconds (.getSeconds arg)
    :nanos (.getNano arg)})
 
-(global/include-schema-registry!
- (with-meta
-   {::Duration [:or
-                :int
-                [:map
-                 [:seconds :int]
-                 [:nanos [:int {:min 0 :max 999999999}]]]]}
-   {::global/name ::registry}))
+(global/include-registry!
+ "gcp.foreign.org.threeten.bp"
+ {::Duration [:or
+              :int
+              [:map
+               [:seconds :int]
+               [:nanos [:int {:min 0 :max 999999999}]]]]})

@@ -20,7 +20,7 @@
       [:map [:id :string]]]}
     {:gcp.global/name :gcp.foreign.com.google.cloud.spi/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.cloud.spi" registry)
 
 (defn ServiceRpcFactory-to-edn [^ServiceRpcFactory arg]
   {:id (str arg)})

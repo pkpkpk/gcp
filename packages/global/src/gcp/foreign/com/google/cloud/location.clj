@@ -99,22 +99,21 @@
   {:nextPageToken (.getNextPageToken arg)
    :locations (mapv Location-to-edn (.getLocationsList arg))})
 
-(global/include-schema-registry!
- (with-meta
-   {::Location [:map
-                [:name :string]
-                [:locationId :string]
-                [:displayName :string]
-                [:labels [:map-of :string :string]]
-                [:metadata {:optional true} :any]]
-    ::GetLocationRequest [:map
-                          [:name :string]]
-    ::ListLocationsRequest [:map
-                            [:name :string]
-                            [:filter :string]
-                            [:pageSize [:int {:min 0 :max 2147483647}]]
-                            [:pageToken :string]]
-    ::ListLocationsResponse [:map
-                             [:nextPageToken :string]
-                             [:locations [:sequential ::Location]]]}
-   {::global/name ::registry}))
+(global/include-registry!
+ "gcp.foreign.com.google.cloud.location"
+ {::Location [:map
+              [:name :string]
+              [:locationId :string]
+              [:displayName :string]
+              [:labels [:map-of :string :string]]
+              [:metadata {:optional true} :any]]
+  ::GetLocationRequest [:map
+                        [:name :string]]
+  ::ListLocationsRequest [:map
+                          [:name :string]
+                          [:filter :string]
+                          [:pageSize [:int {:min 0 :max 2147483647}]]
+                          [:pageToken :string]]
+  ::ListLocationsResponse [:map
+                           [:nextPageToken :string]
+                           [:locations [:sequential ::Location]]]})

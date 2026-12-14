@@ -28,7 +28,7 @@
        cc-sk [:map [:endpoint :string]]})
     {:gcp.global/name :gcp.foreign.com.google.api.gax.rpc/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.api.gax.rpc" registry)
 
 #!-----------------------------------------------------------------------------
 

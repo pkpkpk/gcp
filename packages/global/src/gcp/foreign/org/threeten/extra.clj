@@ -31,14 +31,13 @@
      :duration {:seconds (.getSeconds d)
                 :nanos (.getNano d)}}))
 
-(global/include-schema-registry!
- (with-meta
-   {::PeriodDuration [:map
-                      [:period [:map
-                                [:years [:int {:min -2147483648 :max 2147483647}]]
-                                [:months [:int {:min -2147483648 :max 2147483647}]]
-                                [:days [:int {:min -2147483648 :max 2147483647}]]]]
-                      [:duration [:map
-                                  [:seconds :int]
-                                  [:nanos [:int {:min 0 :max 999999999}]]]]]}
-   {::global/name ::registry}))
+(global/include-registry!
+ "gcp.foreign.org.threeten.extra"
+ {::PeriodDuration [:map
+                    [:period [:map
+                              [:years [:int {:min -2147483648 :max 2147483647}]]
+                              [:months [:int {:min -2147483648 :max 2147483647}]]
+                              [:days [:int {:min -2147483648 :max 2147483647}]]]]
+                    [:duration [:map
+                                [:seconds :int]
+                                [:nanos [:int {:min 0 :max 999999999}]]]]]})

@@ -40,4 +40,4 @@
       [:response {:optional true} [:ref :gcp.foreign.com.google.protobuf/Any]]]}
     {:gcp.global/name :gcp.foreign.com.google.longrunning/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.longrunning" registry)

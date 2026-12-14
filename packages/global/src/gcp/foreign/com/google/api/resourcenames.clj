@@ -18,7 +18,6 @@
 (defn ResourceName-to-edn [^ResourceName arg]
   (.toString arg))
 
-(global/include-schema-registry!
- (with-meta
-   {::ResourceName :string}
-   {::global/name ::registry}))
+(global/include-registry!
+ "gcp.foreign.com.google.api.resourcenames"
+ {::ResourceName :string})

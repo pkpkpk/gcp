@@ -21,7 +21,7 @@
                                                         (g/instance-schema io.opentelemetry.api.common.Attributes)
                                                         :map]})
 
-(g/include-schema-registry! registry)
+(g/include-registry! "gcp.foreign.io.opentelemetry.api.common" registry)
 
 (defn ^Attributes Attributes-from-edn [arg]
   (if (instance? Attributes arg)

@@ -301,12 +301,6 @@
                                      (println "successfully merged registry " keyable))
                                    candidate-reg))))
 
-(defn include-schema-registry!
-  [registry]
-  (println "gcp.global/include-schema-registry! is deprecated, use (gcp.global/include-registry! keyable registry-map)" *ns*)
-  (let [{registry-name ::name :as rmeta} (meta registry)]
-    (include-registry! registry-name registry)))
-
 (defn register-schema!
   [key schema]
   (assert-schema-key! key)

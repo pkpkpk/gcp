@@ -20,7 +20,7 @@
       [:map [:val :string]]]}
     {:gcp.global/name :gcp.foreign.com.google.common.util.concurrent/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.common.util.concurrent" registry)
 
 (defn ListenableFuture-to-edn [^ListenableFuture arg]
   {:val (.get arg)})

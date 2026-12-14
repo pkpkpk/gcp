@@ -44,7 +44,7 @@
               [:map [:state [:enum :NEW :STARTING :RUNNING :STOPPING :TERMINATED :FAILED]]]]})
     {:gcp.global/name :gcp.foreign.com.google.api.core/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.api.core" registry)
 
 #!-----------------------------------------------------------------------------
 

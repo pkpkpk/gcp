@@ -18,7 +18,6 @@
 (defn ImmutableList-to-edn [^ImmutableList arg]
   (into [] arg))
 
-(global/include-schema-registry!
- (with-meta
-   {::ImmutableList [:sequential [:or :string :int :boolean :double]]}
-   {::global/name ::registry}))
+(global/include-registry!
+ "gcp.foreign.com.google.common.collect"
+ {::ImmutableList [:sequential [:or :string :int :boolean :double]]})

@@ -18,7 +18,7 @@
                               [:isEnabled {:optional true} :boolean]]}
     {::g/name ::registry}))
 
-(g/include-schema-registry! registry)
+(g/include-registry! "gcp.foreign.com.google.api.gax.batching" registry)
 
 #!-----------------------------------------------------------------------------
 

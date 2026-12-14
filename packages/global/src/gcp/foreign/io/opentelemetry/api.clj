@@ -21,7 +21,7 @@
                                                     (g/instance-schema io.opentelemetry.api.OpenTelemetry)
                                                     :any]})
 
-(g/include-schema-registry! registry)
+(g/include-registry! "gcp.foreign.io.opentelemetry.api" registry)
 
 (defn ^OpenTelemetry OpenTelemetry-from-edn [arg]
   (if (instance? OpenTelemetry arg)

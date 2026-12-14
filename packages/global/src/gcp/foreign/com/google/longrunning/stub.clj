@@ -28,7 +28,7 @@
        gos-sk [:map [:id :string]]})
     {:gcp.global/name :gcp.foreign.com.google.longrunning.stub/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.longrunning.stub" registry)
 
 #!-----------------------------------------------------------------------------
 

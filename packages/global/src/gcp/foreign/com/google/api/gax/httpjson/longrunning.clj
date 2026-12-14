@@ -17,7 +17,7 @@
     {:gcp.foreign.com.google.api.gax.httpjson.longrunning/OperationsClient [:map [:id :string]]}
     {:gcp.global/name :gcp.foreign.com.google.api.gax.httpjson.longrunning/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.api.gax.httpjson.longrunning" registry)
 
 (defn OperationsClient-to-edn [arg]
   (if (instance? OperationsClient arg)

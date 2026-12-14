@@ -14,7 +14,7 @@
        ::ServiceAccountSigner [:any]})
     {::g/name ::registry}))
 
-(g/include-schema-registry! registry)
+(g/include-registry! "gcp.foreign.com.google.auth" registry)
 
 (defn Credentials-to-edn [arg]
   (cond

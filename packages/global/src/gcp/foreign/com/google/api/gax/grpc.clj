@@ -20,7 +20,7 @@
       [:map [:id :string]]]}
     {:gcp.global/name :gcp.foreign.com.google.api.gax.grpc/registry}))
 
-(global/include-schema-registry! registry)
+(global/include-registry! "gcp.foreign.com.google.api.gax.grpc" registry)
 
 (defn GrpcStubCallableFactory-to-edn [^GrpcStubCallableFactory arg]
   {:id (str arg)})

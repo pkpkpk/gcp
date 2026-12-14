@@ -100,19 +100,18 @@
 (defn TestIamPermissionsResponse-to-edn [^TestIamPermissionsResponse arg]
   {:permissions (into [] (.getPermissionsList arg))})
 
-(global/include-schema-registry!
- (with-meta
-   {::Policy [:map
-              [:version [:int {:min 0 :max 3}]]
-              [:etag :gcp.foreign.com.google.protobuf/ByteString]]
-    ::GetIamPolicyRequest [:map
-                           [:resource :string]]
-    ::SetIamPolicyRequest [:map
-                           [:resource :string]
-                           [:policy ::Policy]]
-    ::TestIamPermissionsRequest [:map
-                                 [:resource :string]
-                                 [:permissions [:sequential :string]]]
-    ::TestIamPermissionsResponse [:map
-                                  [:permissions [:sequential :string]]]}
-   {::global/name ::registry}))
+(global/include-registry!
+ "gcp.foreign.com.google.iam.v1"
+ {::Policy [:map
+            [:version [:int {:min 0 :max 3}]]
+            [:etag :gcp.foreign.com.google.protobuf/ByteString]]
+  ::GetIamPolicyRequest [:map
+                         [:resource :string]]
+  ::SetIamPolicyRequest [:map
+                         [:resource :string]
+                         [:policy ::Policy]]
+  ::TestIamPermissionsRequest [:map
+                               [:resource :string]
+                               [:permissions [:sequential :string]]]
+  ::TestIamPermissionsResponse [:map
+                                [:permissions [:sequential :string]]]})
