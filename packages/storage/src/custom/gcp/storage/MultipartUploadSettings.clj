@@ -1,7 +1,5 @@
-;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.MultipartUploadSettings
   {:doc "Settings for configuring the {@link MultipartUploadClient}.",
-   :file-git-sha "c8c17c395a8c7de600917ec8fc8d51f33cc71ebc",
    :fqcn "com.google.cloud.storage.MultipartUploadSettings"}
   (:require [gcp.global :as global]
             [gcp.storage.HttpStorageOptions :as HttpStorageOptions])

@@ -55,7 +55,8 @@
                                 com.google.cloud.storage.Cors gcp.storage.custom.Cors
                                 com.google.cloud.storage.StorageRetryStrategy gcp.storage.custom.StorageRetryStrategy
                                 com.google.cloud.storage.StorageOptions gcp.storage.custom.StorageOptions
-                                com.google.cloud.storage.HttpStorageOptions gcp.storage.custom.HttpStorageOptions
+                                com.google.cloud.storage.HttpStorageOptions gcp.storage.HttpStorageOptions
+                                com.google.cloud.storage.MultipartUploadSettings gcp.storage.MultipartUploadSettings
                                 com.google.cloud.storage.RangeSpecFunction gcp.storage.custom.RangeSpecFunction
                                 com.google.cloud.storage.transfermanager.TransferManagerConfig gcp.storage.custom.TransferManagerConfig
                                 com.google.cloud.storage.transfermanager.ParallelUploadConfig gcp.storage.custom.ParallelUploadConfig
@@ -63,7 +64,8 @@
                                 com.google.cloud.storage.transfermanager.UploadResult gcp.storage.custom.UploadResult
                                 com.google.cloud.storage.transfermanager.DownloadResult gcp.storage.custom.DownloadResult
                                 com.google.cloud.storage.transfermanager.UploadJob gcp.storage.custom.UploadJob
-                                com.google.cloud.storage.transfermanager.DownloadJob gcp.storage.custom.DownloadJob}
+                                com.google.cloud.storage.transfermanager.DownloadJob gcp.storage.custom.DownloadJob
+                                com.google.cloud.storage.transfermanager.TransferStatus gcp.storage.transfermanager.TransferStatus}
    :exempt-types              #{"com.google.cloud.storage.ApiFutureUtils"
                                 "com.google.cloud.storage.Backoff"
                                 "com.google.cloud.storage.BlobInfo.ImmutableEmptyMap"
