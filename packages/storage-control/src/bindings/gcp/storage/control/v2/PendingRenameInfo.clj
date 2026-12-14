@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.PendingRenameInfo"
    :gcp.dev/certification
-     {:base-seed 1797179872486
+     {:base-seed 1797254210882
       :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
       :passed-stages
-        {:smoke 1797179872486 :standard 1797179872487 :stress 1797179872488}
+        {:smoke 1797254210882 :standard 1797254210883 :stress 1797254210884}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T16:37:53.680917311Z"}}
+      :timestamp "2026-12-14T13:16:51.700878974Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 PendingRenameInfo
             PendingRenameInfo$Builder]))

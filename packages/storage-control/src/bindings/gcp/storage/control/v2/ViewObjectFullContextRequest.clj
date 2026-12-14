@@ -5,13 +5,13 @@
    :file-git-sha "6bf696fa2b83da2d7e006876286632b9079920d7"
    :fqcn "com.google.storage.control.v2.ViewObjectFullContextRequest"
    :gcp.dev/certification
-     {:base-seed 1797179865530
+     {:base-seed 1797254205523
       :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
       :passed-stages
-        {:smoke 1797179865530 :standard 1797179865531 :stress 1797179865532}
+        {:smoke 1797254205523 :standard 1797254205524 :stress 1797254205525}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T16:37:46.761551149Z"}}
+      :timestamp "2026-12-14T13:16:46.327967667Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 ViewObjectFullContextRequest
             ViewObjectFullContextRequest$Builder]))

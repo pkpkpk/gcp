@@ -1,9 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.CreateFolderRequest
   {:doc
-     "<pre>\nRequest message for CreateFolder. This operation is only applicable to a\nhierarchical namespace enabled bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.CreateFolderRequest}",
-   :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345",
-   :fqcn "com.google.storage.control.v2.CreateFolderRequest"}
+     "<pre>\nRequest message for CreateFolder. This operation is only applicable to a\nhierarchical namespace enabled bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.CreateFolderRequest}"
+   :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
+   :fqcn "com.google.storage.control.v2.CreateFolderRequest"
+   :gcp.dev/certification
+     {:base-seed 1797254269435
+      :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
+      :passed-stages
+        {:smoke 1797254269435 :standard 1797254269436 :stress 1797254269437}
+      :protocol-hash
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-14T13:17:50.271310100Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.control.v2.Folder :as Folder])
   (:import [com.google.storage.control.v2 CreateFolderRequest

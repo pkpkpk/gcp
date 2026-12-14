@@ -5,13 +5,13 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.storage.control.v2.DisableRapidCacheRequest"
    :gcp.dev/certification
-     {:base-seed 1797179840168
+     {:base-seed 1797254186282
       :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
       :passed-stages
-        {:smoke 1797179840168 :standard 1797179840169 :stress 1797179840170}
+        {:smoke 1797254186282 :standard 1797254186283 :stress 1797254186284}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T16:37:21.335068601Z"}}
+      :timestamp "2026-12-14T13:16:27.024535667Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 DisableRapidCacheRequest
             DisableRapidCacheRequest$Builder]))

@@ -753,9 +753,11 @@
                                                           (mapcat :checked-fields))
                                                     (:methods builder-node))
                                               (set/intersection (set/intersection (set (keys getters-by-key)) settable-keys)))
-        checked-required-keys             (into build-checked-keys
-                                                (mapcat :checked-fields)
-                                                (:constructors node))
+        checked-required-keys             (-> (into build-checked-keys
+                                                    (mapcat :checked-fields)
+                                                    (:constructors node))
+                                              (set/intersection (set/intersection (set (keys getters-by-key))
+                                                                                  (set/union newBuilder-keys settable-keys))))
 
         ;;; Required === must be param to builder OR must be set by builder
         ;;;   1) for autovalue they are all required unless marked nullable in getter

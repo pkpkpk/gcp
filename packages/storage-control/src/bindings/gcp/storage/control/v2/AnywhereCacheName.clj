@@ -4,13 +4,13 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.storage.control.v2.AnywhereCacheName"
    :gcp.dev/certification
-     {:base-seed 1797179870902
+     {:base-seed 1797254209706
       :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
       :passed-stages
-        {:smoke 1797179870902 :standard 1797179870903 :stress 1797179870904}
+        {:smoke 1797254209706 :standard 1797254209707 :stress 1797254209708}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T16:37:52.117749028Z"}}
+      :timestamp "2026-12-14T13:16:50.548702536Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 AnywhereCacheName
             AnywhereCacheName$Builder]))

@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.GetIntelligenceFindingRevisionRequest"
    :gcp.dev/certification
-     {:base-seed 1797179874046
+     {:base-seed 1797254212031
       :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
       :passed-stages
-        {:smoke 1797179874046 :standard 1797179874047 :stress 1797179874048}
+        {:smoke 1797254212031 :standard 1797254212032 :stress 1797254212033}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T16:37:55.248547243Z"}}
+      :timestamp "2026-12-14T13:16:52.866185425Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 GetIntelligenceFindingRevisionRequest
             GetIntelligenceFindingRevisionRequest$Builder]))

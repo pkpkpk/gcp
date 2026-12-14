@@ -5,13 +5,13 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.ManagedFolder"
    :gcp.dev/certification
-     {:base-seed 1797179850980
+     {:base-seed 1797254194301
       :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
       :passed-stages
-        {:smoke 1797179850980 :standard 1797179850981 :stress 1797179850982}
+        {:smoke 1797254194301 :standard 1797254194302 :stress 1797254194303}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T16:37:32.194508166Z"}}
+      :timestamp "2026-12-14T13:16:35.317761084Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf Timestamp]
