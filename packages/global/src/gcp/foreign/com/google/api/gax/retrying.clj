@@ -17,14 +17,14 @@
 
 (defn RetrySettings-to-edn [^RetrySettings arg]
   (cond-> {}
-    (.getInitialRetryDelay arg)    (assoc :initialRetryDelay (.getInitialRetryDelay arg))
-    (.getInitialRpcTimeout arg)    (assoc :initialRpcTimeout (.getInitialRpcTimeout arg))
-    (.getMaxAttempts arg)          (assoc :maxAttempts (.getMaxAttempts arg))
-    (.getMaxRetryDelay arg)        (assoc :maxRetryDelay (.getMaxRetryDelay arg))
-    (.getMaxRpcTimeout arg)        (assoc :maxRpcTimeout (.getMaxRpcTimeout arg))
-    (.getRetryDelayMultiplier arg) (assoc :retryDelayMultiplier (.getRetryDelayMultiplier arg))
-    (.getRpcTimeoutMultiplier arg) (assoc :rpcTimeoutMultiplier (.getRpcTimeoutMultiplier arg))
-    (.getTotalTimeout arg)         (assoc :totalTimeout (.getTotalTimeout arg))))
+    (.getInitialRetryDelayDuration arg) (assoc :initialRetryDelay (.getSeconds (.getInitialRetryDelayDuration arg)))
+    (.getInitialRpcTimeoutDuration arg) (assoc :initialRpcTimeout (.getSeconds (.getInitialRpcTimeoutDuration arg)))
+    (.getMaxAttempts arg)               (assoc :maxAttempts (.getMaxAttempts arg))
+    (.getMaxRetryDelayDuration arg)     (assoc :maxRetryDelay (.getSeconds (.getMaxRetryDelayDuration arg)))
+    (.getMaxRpcTimeoutDuration arg)     (assoc :maxRpcTimeout (.getSeconds (.getMaxRpcTimeoutDuration arg)))
+    (.getRetryDelayMultiplier arg)      (assoc :retryDelayMultiplier (.getRetryDelayMultiplier arg))
+    (.getRpcTimeoutMultiplier arg)      (assoc :rpcTimeoutMultiplier (.getRpcTimeoutMultiplier arg))
+    (.getTotalTimeoutDuration arg)      (assoc :totalTimeout (.getSeconds (.getTotalTimeoutDuration arg)))))
 
 (defn ^RetrySettings RetrySettings-from-edn [arg]
   (let [builder (RetrySettings/newBuilder)]

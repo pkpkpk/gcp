@@ -1,5 +1,6 @@
 (ns gcp.storage.multipart-upload-test
   (:require [clojure.test :refer [deftest is testing]]
+            [gcp.global :as g]
             [gcp.storage.MultipartUploadSettings :as MultipartUploadSettings]
             [gcp.storage.RequestBody :as RequestBody]
             [gcp.storage.multipart-upload :as mu]
@@ -17,8 +18,11 @@
 
 (deftest settings-and-payload-test
   (testing "MultipartUploadSettings coercion"
-    (is (instance? MultipartUploadSettings
-                   (MultipartUploadSettings/from-edn {:projectId "test-proj"}))))
+    (let [settings (MultipartUploadSettings/from-edn {:projectId "test-proj"})]
+      (is (instance? MultipartUploadSettings settings))
+      (binding [g/*strict-mode* true]
+        (is (= "test-proj"
+               (get-in (MultipartUploadSettings/to-edn settings) [:options :projectId]))))))
   (testing "RequestBody coercions"
     (is (instance? RequestBody (RequestBody/from-edn nil)))
     (is (instance? RequestBody (RequestBody/from-edn (.getBytes "hello"))))
