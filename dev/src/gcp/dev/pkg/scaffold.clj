@@ -577,159 +577,292 @@
   [fqcn]
   (last (string/split (str fqcn) #"\.")))
 
-(defn render-core-ops-clj
-  "Renders an initial packages/<name>/src/main/gcp/<ns>/core.clj from the parsed
-   client's RPC methods: client constructor, Malli command registry, execute! multimethod,
-   and per-operation dwim/defdwim + defmethod skeletons."
-  [pkg-key client-fqcn]
+(defn- resolve-type-spec
+  "Maps a parsed Java parameter or return type (symbol or parameterized vector like
+   [java.util.List T]) into {:schema ..., :requires [[ns alias] ...], :to-java-fn (fn [expr] ...)}."
+  [pkg-key t]
   (let [pkg (p/as-pkg pkg-key)
-        ns-seg (pkg-key->ns-segment pkg-key)
-        core-ns (str "gcp." ns-seg ".core")
-        facade-ns (str "gcp." ns-seg)
-        client-simple (fqcn->simple-class client-fqcn)
-        settings-fqcn (string/replace client-fqcn #"Client$" "Settings")
-        settings-ns (get (:custom-namespace-mappings pkg) (symbol settings-fqcn)
-                         (u/fqcn->gcp-ns settings-fqcn))
-        settings-simple (fqcn->simple-class settings-fqcn)
-        rpc-map (client-rpc-methods pkg-key client-fqcn)
-        ops (for [[meth-name overloads] rpc-map
-                  :let [primary (primary-request-overload overloads)
-                        req-fqcn (str (:type (first (:parameters primary))))
-                        ret-fqcn (str (:returnType primary))
-                        paged? (paged-response-type? ret-fqcn)
-                        op-name (camel->pascal meth-name)
-                        kebab-name (camel->kebab meth-name)]]
-              {:method-name meth-name
-               :op-name op-name
-               :kebab-name kebab-name
-               :cmd-key (keyword core-ns op-name)
-               :req-fqcn req-fqcn
-               :req-ns (u/fqcn->gcp-ns req-fqcn)
-               :req-key (u/fqcn->gcp-key req-fqcn)
-               :req-simple (fqcn->simple-class req-fqcn)
-               :ret-fqcn ret-fqcn
-               :ret-ns (when-not paged? (u/fqcn->gcp-ns ret-fqcn))
-               :ret-simple (fqcn->simple-class ret-fqcn)
-               :paged? paged?
-               :overloads overloads})
-        binding-requires (->> (concat [[settings-ns settings-simple]]
-                                      (map (fn [{:keys [req-ns req-simple]}] [req-ns req-simple]) ops)
-                                      (keep (fn [{:keys [ret-ns ret-simple]}]
-                                              (when ret-ns [ret-ns ret-simple]))
-                                            ops))
-                              distinct
-                              (sort-by (comp str first)))]
-    (str "(ns " core-ns "\n"
-         "  (:require\n"
-         "   [gcp.dwim :as dwim]\n"
-         "   [gcp.global :as g]\n"
-         (string/join "\n"
-                      (map (fn [[ns-sym alias-sym]]
-                             (str "   [" ns-sym " :as " alias-sym "]"))
-                           binding-requires))
-         ")\n"
-         "  (:import\n"
-         "   (" (:package (u/split-fqcn client-fqcn)) " " client-simple ")))\n\n"
-         "(defonce ^:dynamic *client* nil)\n\n"
-         "(defonce *clients (atom {}))\n\n"
-         "(defn client\n"
-         "  \"Returns a " client-simple " instance (cached per settings arg).\"\n"
-         "  ([]\n"
-         "   (client nil))\n"
-         "  ([arg]\n"
-         "   (or *client*\n"
-         "       (if (instance? " client-simple " arg)\n"
-         "         arg\n"
-         "         (or (get @*clients arg)\n"
-         "             (let [c (" client-simple "/create (" settings-simple "/from-edn arg))]\n"
-         "               (swap! *clients assoc arg c)\n"
-         "               c))))))\n\n"
-         "(def registry\n"
-         "  {:" core-ns "/client\n"
-         "   [:or\n"
-         "    {:gcp/key       :" core-ns "/client\n"
-         "     :doc           \"A " client-simple " instance, " settings-simple " map/instance, or nil for the default client.\"\n"
-         "     :error/message \"a " client-simple ", " settings-simple ", or nil for default\"}\n"
-         "    (g/instance-schema " client-fqcn ")\n"
-         "    " (pr-str (keyword (str "gcp." ns-seg) settings-simple)) "]\n\n"
-         (string/join
-           "\n\n"
-           (for [{:keys [cmd-key method-name req-key]} ops]
-             (str "   " cmd-key "\n"
-                  "   [:map {:closed true :doc \"cmd definition for " client-simple "." method-name "\"}\n"
-                  "    [:op {:optional true} [:= " cmd-key "]]\n"
-                  "    [:client {:optional true} [:ref :" core-ns "/client]]\n"
-                  "    [:request " req-key "]]")))
-         "})\n\n"
-         "(g/include-registry! \"" core-ns "\" registry)\n\n"
-         "(defmulti execute! :op)\n\n"
-         (string/join
-           "\n"
-           (for [{:keys [op-name kebab-name cmd-key method-name req-key req-simple ret-simple paged?]} ops]
-             (str "#!----------------------------------------------------------------------------------------------------------------------\n"
-                  "#! " op-name "\n\n"
-                  "(def ^:private " op-name "-arities\n"
-                  "  {1 [:altn\n"
-                  "      [:cmd [:catn [:cmd " cmd-key "]]]\n"
-                  "      [:request [:catn [:request " req-key "]]]]\n"
-                  "   2 [:altn\n"
-                  "      [:client-request [:catn [:client :" core-ns "/client] [:request " req-key "]]]]})\n\n"
-                  "(dwim/defdwim ->" op-name "\n"
-                  "  {:facade    " facade-ns "/" kebab-name "\n"
-                  "   :cmd       " cmd-key "\n"
-                  "   :arities   " op-name "-arities\n"
-                  "   :normalize (fn [{:keys [cmd client request]}]\n"
-                  "                (or (some-> cmd (assoc :op " cmd-key "))\n"
-                  "                    (cond-> {:op      " cmd-key "\n"
-                  "                             :request request}\n"
-                  "                      (some? client) (assoc :client client))))})\n\n"
-                  "(defmethod execute! " cmd-key " [{c :client :keys [request]}]\n"
-                  "  (let [cli (client c)\n"
-                  "        response (." method-name " cli (" req-simple "/from-edn request))]\n"
-                  (if paged?
-                    "    ;; TODO: replace identity with the element binding's to-edn fn\n    (map identity (seq (.iterateAll response)))))\n"
-                    (str "    (" ret-simple "/to-edn response)))\n"))))))))
+        in-pkg? (fn [fqcn-str]
+                  (some #(string/starts-with? fqcn-str %) (:package-prefixes pkg)))]
+    (cond
+      (vector? t)
+      (let [[outer inner] t]
+        (if (contains? #{'java.util.List 'java.lang.Iterable 'java.util.Collection} outer)
+          (let [elem (resolve-type-spec pkg-key inner)]
+            {:schema (str "[:sequential " (:schema elem) "]")
+             :requires (:requires elem)
+             :to-java (fn [expr]
+                        (if (:identity? elem)
+                          expr
+                          (str "(mapv (fn [x] " ((:to-java elem) "x") ") " expr ")")))})
+          {:schema ":any"
+           :requires []
+           :identity? true
+           :to-java identity}))
+
+      :else
+      (let [s (str t)]
+        (cond
+          (= s "java.lang.String") {:schema ":string" :requires [] :identity? true :to-java identity}
+          (#{"int" "long" "java.lang.Integer" "java.lang.Long"} s) {:schema ":int" :requires [] :identity? true :to-java identity}
+          (#{"boolean" "java.lang.Boolean"} s) {:schema ":boolean" :requires [] :identity? true :to-java identity}
+          (#{"double" "float" "java.lang.Double" "java.lang.Float"} s) {:schema ":double" :requires [] :identity? true :to-java identity}
+          (in-pkg? s)
+          (let [ns-sym (get (:custom-namespace-mappings pkg) (symbol s) (u/fqcn->gcp-ns s))
+                alias-sym (fqcn->simple-class s)
+                key-kw (u/fqcn->gcp-key s)]
+            {:schema (pr-str key-kw)
+             :requires [[ns-sym alias-sym]]
+             :to-java (fn [expr] (str "(" alias-sym "/from-edn " expr ")"))})
+          :else
+          {:schema (str "(g/instance-schema " s ")")
+           :requires []
+           :identity? true
+           :to-java identity})))))
+
+(defn render-core-ops-clj
+  "Renders an initial core.clj from a parsed client's RPC methods: client constructor,
+   Malli command registry, execute! multimethod, and per-operation dwim/defdwim + defmethod skeletons.
+
+   Options:
+   - :sub-ns          optional sub-namespace segment for secondary clients (e.g. \"multipart-upload\"
+                      emits gcp.<pkg>.multipart-upload.core instead of gcp.<pkg>.core)
+   - :settings-fqcn   override the Settings/Config FQCN (defaults to replacing Client$ with Settings)
+   - :client-factory  override the Java client creation expression string"
+  ([pkg-key client-fqcn]
+   (render-core-ops-clj pkg-key client-fqcn {}))
+  ([pkg-key client-fqcn {:keys [sub-ns settings-fqcn client-factory]}]
+   (let [pkg (p/as-pkg pkg-key)
+         ns-seg (pkg-key->ns-segment pkg-key)
+         base-ns (if sub-ns (str "gcp." ns-seg "." (name sub-ns)) (str "gcp." ns-seg))
+         core-ns (str base-ns ".core")
+         facade-ns base-ns
+         client-simple (fqcn->simple-class client-fqcn)
+         settings-fqcn (or settings-fqcn
+                           (when (string/ends-with? client-fqcn "Client")
+                             (string/replace client-fqcn #"Client$" "Settings")))
+         settings-ns (when settings-fqcn
+                       (get (:custom-namespace-mappings pkg) (symbol settings-fqcn)
+                            (u/fqcn->gcp-ns settings-fqcn)))
+         settings-simple (when settings-fqcn (fqcn->simple-class settings-fqcn))
+         settings-key (when settings-fqcn
+                        (if (contains? (:custom-namespace-mappings pkg) (symbol settings-fqcn))
+                          (keyword (str "gcp." ns-seg) settings-simple)
+                          (u/fqcn->gcp-key settings-fqcn)))
+         factory-expr (or client-factory
+                          (if settings-simple
+                            (str "(" client-simple "/create (" settings-simple "/from-edn arg))")
+                            (str "(" client-simple "/create)")))
+         rpc-map (client-rpc-methods pkg-key client-fqcn)
+         ops (for [[meth-name overloads] rpc-map
+                   :let [primary (primary-request-overload overloads)
+                         params (mapv (fn [{p-name :name p-type :type}]
+                                        (merge {:name p-name
+                                                :kw (keyword p-name)
+                                                :type p-type}
+                                               (resolve-type-spec pkg-key p-type)))
+                                      (:parameters primary))
+                         ret-fqcn (str (:returnType primary))
+                         paged? (paged-response-type? ret-fqcn)
+                         ret-node (when-not (or paged? (= "void" ret-fqcn))
+                                    (p/lookup-class pkg-key ret-fqcn))
+                         ret-binding? (and ret-node
+                                           (contains? #{:accessor-with-builder :protobuf-message :sentinel :enum}
+                                                      (:category ret-node)))
+                         ret-ns (when ret-binding? (u/fqcn->gcp-ns ret-fqcn))
+                         ret-simple (fqcn->simple-class ret-fqcn)
+                         op-name (camel->pascal meth-name)
+                         kebab-name (camel->kebab meth-name)]]
+               {:method-name meth-name
+                :op-name op-name
+                :kebab-name kebab-name
+                :cmd-key (keyword core-ns op-name)
+                :params params
+                :ret-fqcn ret-fqcn
+                :ret-ns ret-ns
+                :ret-simple ret-simple
+                :ret-binding? ret-binding?
+                :paged? paged?
+                :overloads overloads})
+         binding-requires (->> (concat (when settings-ns [[settings-ns settings-simple]])
+                                       (mapcat (fn [{:keys [params]}] (mapcat :requires params)) ops)
+                                       (keep (fn [{:keys [ret-ns ret-simple]}]
+                                               (when ret-ns [ret-ns ret-simple]))
+                                             ops))
+                               distinct
+                               (sort-by (comp str first)))]
+     (str "(ns " core-ns "\n"
+          "  (:require\n"
+          "   [gcp.dwim :as dwim]\n"
+          "   [gcp.global :as g]\n"
+          (string/join "\n"
+                       (map (fn [[ns-sym alias-sym]]
+                              (str "   [" ns-sym " :as " alias-sym "]"))
+                            binding-requires))
+          ")\n"
+          "  (:import\n"
+          "   (" (:package (u/split-fqcn client-fqcn)) " " client-simple ")))\n\n"
+          "(defonce ^:dynamic *client* nil)\n\n"
+          "(defonce *clients (atom {}))\n\n"
+          "(defn client\n"
+          "  \"Returns a " client-simple " instance (cached per settings arg).\"\n"
+          "  ([]\n"
+          "   (client nil))\n"
+          "  ([arg]\n"
+          "   (or *client*\n"
+          "       (if (instance? " client-simple " arg)\n"
+          "         arg\n"
+          "         (or (get @*clients arg)\n"
+          "             (let [c " factory-expr "]\n"
+          "               (swap! *clients assoc arg c)\n"
+          "               c))))))\n\n"
+          "(def registry\n"
+          "  {:" core-ns "/client\n"
+          "   [:or\n"
+          "    {:gcp/key       :" core-ns "/client\n"
+          "     :doc           \"A " client-simple " instance"
+          (when settings-simple (str ", " settings-simple " map/instance"))
+          ", or nil for the default client.\"\n"
+          "     :error/message \"a " client-simple
+          (when settings-simple (str ", " settings-simple))
+          ", or nil for default\"}\n"
+          "    (g/instance-schema " client-fqcn ")"
+          (when settings-key (str "\n    " (pr-str settings-key)))
+          "]\n\n"
+          (string/join
+            "\n\n"
+            (for [{:keys [cmd-key method-name params]} ops]
+              (str "   " cmd-key "\n"
+                   "   [:map {:closed true :doc \"cmd definition for " client-simple "." method-name "\"}\n"
+                   "    [:op {:optional true} [:= " cmd-key "]]\n"
+                   "    [:client {:optional true} [:ref :" core-ns "/client]]"
+                   (apply str
+                          (for [{:keys [kw schema]} params]
+                            (str "\n    [" kw " " schema "]")))
+                   "]")))
+          "})\n\n"
+          "(g/include-registry! \"" core-ns "\" registry)\n\n"
+          "(defmulti execute! :op)\n\n"
+          (string/join
+            "\n"
+            (for [{:keys [op-name kebab-name cmd-key method-name params ret-simple ret-binding? ret-fqcn paged?]} ops
+                  :let [n (count params)
+                        param-syms (map :name params)
+                        catn-entries (string/join " " (for [{:keys [kw schema]} params]
+                                                        (str "[" kw " " schema "]")))
+                        arities-str (cond
+                                      (= n 0)
+                                      (str "  {0 [:catn]\n"
+                                           "   1 [:altn\n"
+                                           "      [:cmd [:catn [:cmd " cmd-key "]]]\n"
+                                           "      [:client [:catn [:client :" core-ns "/client]]]]}")
+
+                                      (= n 1)
+                                      (let [{:keys [kw]} (first params)]
+                                        (str "  {1 [:altn\n"
+                                             "      [:cmd [:catn [:cmd " cmd-key "]]]\n"
+                                             "      [" kw " [:catn " catn-entries "]]]\n"
+                                             "   2 [:altn\n"
+                                             "      [:client-" (name kw) " [:catn [:client :" core-ns "/client] " catn-entries "]]]}"))
+
+                                      :else
+                                      (str "  {1 [:altn\n"
+                                           "      [:cmd [:catn [:cmd " cmd-key "]]]]\n"
+                                           "   " n " [:altn\n"
+                                           "      [:params [:catn " catn-entries "]]]\n"
+                                           "   " (inc n) " [:altn\n"
+                                           "      [:client-params [:catn [:client :" core-ns "/client] " catn-entries "]]]}"))
+                        java-args (string/join " " (for [{:keys [name to-java]} params]
+                                                     (to-java name)))]]
+              (str "#!----------------------------------------------------------------------------------------------------------------------\n"
+                   "#! " op-name "\n\n"
+                   "(def ^:private " op-name "-arities\n"
+                   arities-str ")\n\n"
+                   "(dwim/defdwim ->" op-name "\n"
+                   "  {:facade    " facade-ns "/" kebab-name "\n"
+                   "   :cmd       " cmd-key "\n"
+                   "   :arities   " op-name "-arities\n"
+                   "   :normalize (fn [{:keys [cmd client"
+                   (when (seq param-syms) (str " " (string/join " " param-syms)))
+                   "]}]\n"
+                   "                (or (some-> cmd (assoc :op " cmd-key "))\n"
+                   "                    (cond-> {:op " cmd-key
+                   (apply str (for [{:keys [kw name]} params]
+                                (str "\n                             " kw " " name)))
+                   "}\n"
+                   "                      (some? client) (assoc :client client))))})\n\n"
+                   "(defmethod execute! " cmd-key " [{c :client"
+                   (when (seq param-syms) (str " :keys [" (string/join " " param-syms) "]"))
+                   "}]\n"
+                   "  (let [cli (client c)\n"
+                   "        response (." method-name " cli"
+                   (when (seq java-args) (str " " java-args))
+                   ")]\n"
+                   (cond
+                     paged?
+                     "    ;; TODO: replace identity with the element binding's to-edn fn\n    (map identity (seq (.iterateAll response)))))\n"
+
+                     (= "void" ret-fqcn)
+                     "    nil))\n"
+
+                     ret-binding?
+                     (str "    (" ret-simple "/to-edn response)))\n")
+
+                     :else
+                     (str "    ;; Returns " ret-fqcn " handle directly (refine if unwrapping/to-edn is desired)\n"
+                          "    response))\n")))))))))
 
 (defn render-facade-ops-clj
-  "Renders an initial packages/<name>/src/main/gcp/<ns>.clj facade delegating each
-   discovered RPC operation to gcp.<ns>.core, plus discovery and build-info stubs."
-  [pkg-key client-fqcn]
-  (let [ns-seg (pkg-key->ns-segment pkg-key)
-        rpc-map (client-rpc-methods pkg-key client-fqcn)]
-    (str "(ns gcp." ns-seg "\n"
-         "  (:require\n"
-         "   [gcp." ns-seg ".core :as core]))\n\n"
-         "(def client core/client)\n\n"
-         "(defn discovery\n"
-         "  \"Returns discovery metadata for gcp." ns-seg ".\"\n"
-         "  []\n"
-         "  ;; TODO: implement discovery metadata\n"
-         "  {:package 'gcp." ns-seg "})\n\n"
-         "(defn build-info\n"
-         "  \"Returns build and SDK version metadata for gcp." ns-seg ".\"\n"
-         "  []\n"
-         "  ;; TODO: implement build-info metadata\n"
-         "  {:package 'gcp." ns-seg "})\n\n"
-         "#!----------------------------------------------------------------------------------------------------------------------\n\n"
-         (string/join
-           "\n"
-           (for [[meth-name _] rpc-map
-                 :let [kebab-name (camel->kebab meth-name)
-                       op-name (camel->pascal meth-name)]]
-             (str "(defn " kebab-name " [& args]\n"
-                  "  (core/execute! (core/->" op-name " (vec args))))\n"))))))
+  "Renders an initial facade namespace delegating each discovered RPC operation to
+   its corresponding .core namespace, plus discovery and build-info stubs.
+
+   Options:
+   - :sub-ns  optional sub-namespace segment for secondary clients (e.g. \"multipart-upload\")"
+  ([pkg-key client-fqcn]
+   (render-facade-ops-clj pkg-key client-fqcn {}))
+  ([pkg-key client-fqcn {:keys [sub-ns]}]
+   (let [ns-seg (pkg-key->ns-segment pkg-key)
+         facade-ns (if sub-ns (str "gcp." ns-seg "." (name sub-ns)) (str "gcp." ns-seg))
+         rpc-map (client-rpc-methods pkg-key client-fqcn)]
+     (str "(ns " facade-ns "\n"
+          "  (:require\n"
+          "   [" facade-ns ".core :as core]))\n\n"
+          "(def client core/client)\n\n"
+          "(defn discovery\n"
+          "  \"Returns discovery metadata for " facade-ns ".\"\n"
+          "  []\n"
+          "  ;; TODO: implement discovery metadata\n"
+          "  {:package '" facade-ns "})\n\n"
+          "(defn build-info\n"
+          "  \"Returns build and SDK version metadata for " facade-ns ".\"\n"
+          "  []\n"
+          "  ;; TODO: implement build-info metadata\n"
+          "  {:package '" facade-ns "})\n\n"
+          "#!----------------------------------------------------------------------------------------------------------------------\n\n"
+          (string/join
+            "\n"
+            (for [[meth-name _] rpc-map
+                  :let [kebab-name (camel->kebab meth-name)
+                        op-name (camel->pascal meth-name)]]
+              (str "(defn " kebab-name " [& args]\n"
+                   "  (core/execute! (core/->" op-name " (vec args))))\n")))))))
 
 (defn scaffold-ops!
-  "Introspects the parsed client for pkg-key and emits initial core.clj and facade files.
+  "Introspects a parsed client for pkg-key and emits initial core.clj and facade files.
+   Works for both primary package clients and secondary sub-clients inside existing packages.
    Requires the package's worktree to be synced first.
 
    Options:
-   - :client-fqcn  explicit client FQCN (defaults to first entry in :client-fqcns)
-   - :dry-run?     preview generated file paths without writing (default false)
-   - :overwrite?   overwrite existing core.clj / facade files (default false)"
+   - :client-fqcn     explicit client FQCN (defaults to first entry in :client-fqcns)
+   - :sub-ns          optional sub-namespace segment (e.g. \"multipart-upload\" -> gcp.<pkg>.multipart-upload)
+   - :settings-fqcn   override Settings/Config FQCN (e.g. TransferManagerConfig)
+   - :client-factory  override Java client instantiation expression
+   - :dry-run?        preview generated file paths without writing (default false)
+   - :overwrite?      overwrite existing core.clj / facade files (default false)"
   ([pkg-key]
    (scaffold-ops! pkg-key {}))
-  ([pkg-key {:keys [client-fqcn dry-run? overwrite?] :or {dry-run? false overwrite? false}}]
+  ([pkg-key {:keys [client-fqcn sub-ns settings-fqcn client-factory dry-run? overwrite?]
+             :or {dry-run? false overwrite? false}}]
    (let [pkg (p/as-pkg pkg-key)
          target-client (or client-fqcn (first (:client-fqcns pkg)))
          _ (when-not target-client
@@ -737,13 +870,29 @@
                              {:pkg-key pkg-key})))
          ns-seg (pkg-key->ns-segment pkg-key)
          file-seg (pkg-key->file-segment pkg-key)
+         sub-file (when sub-ns (pkg-key->file-segment sub-ns))
          pkg-root (io/file layout/packages-root ns-seg)
-         plan-map {:spec {:name (:name pkg)}
+         main-dir (if sub-file
+                    (io/file pkg-root "src/main/gcp" file-seg)
+                    (io/file pkg-root "src/main/gcp"))
+         core-file (if sub-file
+                     (io/file main-dir sub-file "core.clj")
+                     (io/file main-dir file-seg "core.clj"))
+         facade-file (if sub-file
+                       (io/file main-dir (str sub-file ".clj"))
+                       (io/file main-dir (str file-seg ".clj")))
+         render-opts (cond-> {}
+                       sub-ns (assoc :sub-ns sub-ns)
+                       settings-fqcn (assoc :settings-fqcn settings-fqcn)
+                       client-factory (assoc :client-factory client-factory))
+         plan-map {:spec {:name (if sub-ns
+                                  (symbol (str (:name pkg) "." (name sub-ns)))
+                                  (:name pkg))}
                    :dirs []
-                   :files [{:path (io/file pkg-root "src/main/gcp" file-seg "core.clj")
-                            :content (render-core-ops-clj pkg-key target-client)}
-                           {:path (io/file pkg-root "src/main/gcp" (str file-seg ".clj"))
-                            :content (render-facade-ops-clj pkg-key target-client)}]
+                   :files [{:path core-file
+                            :content (render-core-ops-clj pkg-key target-client render-opts)}
+                           {:path facade-file
+                            :content (render-facade-ops-clj pkg-key target-client render-opts)}]
                    :snippets {}}]
      (scaffold! plan-map :dry-run? (boolean dry-run?) :overwrite? (boolean overwrite?)))))
 

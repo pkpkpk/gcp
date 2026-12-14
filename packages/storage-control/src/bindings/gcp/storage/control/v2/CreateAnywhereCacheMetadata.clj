@@ -1,0 +1,116 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.storage.control.v2.CreateAnywhereCacheMetadata
+  {:doc
+     "<pre>\nMessage returned in the metadata field of the Operation resource for\nCreateAnywhereCache operations.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.CreateAnywhereCacheMetadata}"
+   :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
+   :fqcn "com.google.storage.control.v2.CreateAnywhereCacheMetadata"
+   :gcp.dev/certification
+     {:base-seed 1797179863950
+      :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
+      :passed-stages
+        {:smoke 1797179863950 :standard 1797179863951 :stress 1797179863952}
+      :protocol-hash
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-13T16:37:45.160145798Z"}}
+  (:require [gcp.foreign.com.google.protobuf :as protobuf]
+            [gcp.global :as global]
+            [gcp.storage.control.v2.CommonLongRunningOperationMetadata :as
+             CommonLongRunningOperationMetadata])
+  (:import [com.google.protobuf Duration]
+           [com.google.storage.control.v2 CreateAnywhereCacheMetadata
+            CreateAnywhereCacheMetadata$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^CreateAnywhereCacheMetadata from-edn
+  [arg]
+  (global/strict! :gcp.storage.control.v2/CreateAnywhereCacheMetadata
+                  arg
+                  :from-edn)
+  (let [builder (CreateAnywhereCacheMetadata/newBuilder)]
+    (when (some? (get arg :admissionPolicy))
+      (.setAdmissionPolicy builder (get arg :admissionPolicy)))
+    (when (some? (get arg :anywhereCacheId))
+      (.setAnywhereCacheId builder (get arg :anywhereCacheId)))
+    (when (some? (get arg :commonMetadata))
+      (.setCommonMetadata builder
+                          (CommonLongRunningOperationMetadata/from-edn
+                            (get arg :commonMetadata))))
+    (when (some? (get arg :ingestOnWrite))
+      (.setIngestOnWrite builder (get arg :ingestOnWrite)))
+    (when (some? (get arg :ttl))
+      (.setTtl builder (protobuf/Duration-from-edn (get arg :ttl))))
+    (when (some? (get arg :zone)) (.setZone builder (get arg :zone)))
+    (.build builder)))
+
+(defn to-edn
+  [^CreateAnywhereCacheMetadata arg]
+  {:post [(global/strict! :gcp.storage.control.v2/CreateAnywhereCacheMetadata
+                          %
+                          :to-edn)]}
+  (when arg
+    (cond-> {}
+      (.hasAdmissionPolicy arg) (assoc :admissionPolicy
+                                  (.getAdmissionPolicy arg))
+      (.hasAnywhereCacheId arg) (assoc :anywhereCacheId
+                                  (.getAnywhereCacheId arg))
+      (.hasCommonMetadata arg) (assoc :commonMetadata
+                                 (CommonLongRunningOperationMetadata/to-edn
+                                   (.getCommonMetadata arg)))
+      (.hasIngestOnWrite arg) (assoc :ingestOnWrite (.getIngestOnWrite arg))
+      (.hasTtl arg) (assoc :ttl (protobuf/Duration-to-edn (.getTtl arg)))
+      (.hasZone arg) (assoc :zone (.getZone arg)))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc
+      "<pre>\nMessage returned in the metadata field of the Operation resource for\nCreateAnywhereCache operations.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.CreateAnywhereCacheMetadata}",
+    :gcp/category :protobuf-message,
+    :gcp/key :gcp.storage.control.v2/CreateAnywhereCacheMetadata}
+   [:admissionPolicy
+    {:optional true,
+     :getter-doc
+       "<pre>\nAnywhere Cache entry Admission Policy in kebab-case (e.g.,\n\"admit-on-first-miss\"). Default admission policy (admit-on-first-miss) is\napplied if not specified in the create request.\n</pre>\n\n<code>optional string admission_policy = 5;</code>\n\n@return The admissionPolicy.",
+     :setter-doc
+       "<pre>\nAnywhere Cache entry Admission Policy in kebab-case (e.g.,\n\"admit-on-first-miss\"). Default admission policy (admit-on-first-miss) is\napplied if not specified in the create request.\n</pre>\n\n<code>optional string admission_policy = 5;</code>\n\n@param value The admissionPolicy to set.\n@return This builder for chaining."}
+    [:string {:min 1, :gen/max 1}]]
+   [:anywhereCacheId
+    {:optional true,
+     :getter-doc
+       "<pre>\nAnywhere Cache ID.\n</pre>\n\n<code>optional string anywhere_cache_id = 2;</code>\n\n@return The anywhereCacheId.",
+     :setter-doc
+       "<pre>\nAnywhere Cache ID.\n</pre>\n\n<code>optional string anywhere_cache_id = 2;</code>\n\n@param value The anywhereCacheId to set.\n@return This builder for chaining."}
+    [:string {:min 1, :gen/max 1}]]
+   [:commonMetadata
+    {:optional true,
+     :getter-doc
+       "<pre>\nGeneric metadata for the long running operation.\n</pre>\n\n<code>.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;</code>\n\n@return The commonMetadata.",
+     :setter-doc
+       "<pre>\nGeneric metadata for the long running operation.\n</pre>\n\n<code>.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;\n</code>"}
+    :gcp.storage.control.v2/CommonLongRunningOperationMetadata]
+   [:ingestOnWrite
+    {:optional true,
+     :getter-doc
+       "<pre>\nOptional. Specifies whether objects are ingested into the cache upon write.\nDefaults to false.\n</pre>\n\n<code>optional bool ingest_on_write = 7 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The ingestOnWrite.",
+     :setter-doc
+       "<pre>\nOptional. Specifies whether objects are ingested into the cache upon write.\nDefaults to false.\n</pre>\n\n<code>optional bool ingest_on_write = 7 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The ingestOnWrite to set.\n@return This builder for chaining."}
+    :boolean]
+   [:ttl
+    {:optional true,
+     :getter-doc
+       "<pre>\nAnywhere Cache entry's TTL. A cache-level config that is applied to all new\ncache entries on admission. Default ttl value (24hrs) is applied if not\nspecified in the create request.\n</pre>\n\n<code>optional .google.protobuf.Duration ttl = 3;</code>\n\n@return The ttl.",
+     :setter-doc
+       "<pre>\nAnywhere Cache entry's TTL. A cache-level config that is applied to all new\ncache entries on admission. Default ttl value (24hrs) is applied if not\nspecified in the create request.\n</pre>\n\n<code>optional .google.protobuf.Duration ttl = 3;</code>"}
+    :gcp.foreign.com.google.protobuf/Duration]
+   [:zone
+    {:optional true,
+     :getter-doc
+       "<pre>\nThe zone in which the cache instance is running. For example,\nus-central1-a.\n</pre>\n\n<code>optional string zone = 6;</code>\n\n@return The zone.",
+     :setter-doc
+       "<pre>\nThe zone in which the cache instance is running. For example,\nus-central1-a.\n</pre>\n\n<code>optional string zone = 6;</code>\n\n@param value The zone to set.\n@return This builder for chaining."}
+    [:string {:min 1, :gen/max 1}]]])
+
+(global/include-registry! "gcp.storage.control.v2.CreateAnywhereCacheMetadata"
+                          {:gcp.storage.control.v2/CreateAnywhereCacheMetadata
+                             schema})

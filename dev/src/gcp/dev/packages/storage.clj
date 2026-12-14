@@ -13,7 +13,9 @@
 (def main-namespaces
   ['gcp.storage.core
    'gcp.storage.aux
-   'gcp.storage])
+   'gcp.storage
+   'gcp.storage.transfer-manager.core
+   'gcp.storage.transfer-manager])
 
 (def package
   {:name                      'gcp.storage
@@ -42,7 +44,10 @@
                                "com.google.cloud.storage.HmacKey"
                                "com.google.cloud.storage.ReadProjectionConfigs"
                                "com.google.cloud.storage.StorageRoles"
-                               "com.google.cloud.storage.Storage"]
+                               "com.google.cloud.storage.Storage"
+                               "com.google.cloud.storage.transfermanager.BucketNameMismatchException"
+                               "com.google.cloud.storage.transfermanager.PathTraversalBlockedException"
+                               "com.google.cloud.storage.transfermanager.TransferManager"]
    :include                   ["/google-cloud-storage/src/main/java/com/google/cloud/storage"
                                "/google-cloud-storage/src/main/java/com/google/cloud/storage/multipartupload/model"
                                "/google-cloud-storage/src/main/java/com/google/cloud/storage/transfermanager"]
@@ -50,7 +55,15 @@
                                 com.google.cloud.storage.Cors gcp.storage.custom.Cors
                                 com.google.cloud.storage.StorageRetryStrategy gcp.storage.custom.StorageRetryStrategy
                                 com.google.cloud.storage.StorageOptions gcp.storage.custom.StorageOptions
-                                com.google.cloud.storage.RangeSpecFunction gcp.storage.custom.RangeSpecFunction}
+                                com.google.cloud.storage.HttpStorageOptions gcp.storage.custom.HttpStorageOptions
+                                com.google.cloud.storage.RangeSpecFunction gcp.storage.custom.RangeSpecFunction
+                                com.google.cloud.storage.transfermanager.TransferManagerConfig gcp.storage.custom.TransferManagerConfig
+                                com.google.cloud.storage.transfermanager.ParallelUploadConfig gcp.storage.custom.ParallelUploadConfig
+                                com.google.cloud.storage.transfermanager.ParallelDownloadConfig gcp.storage.custom.ParallelDownloadConfig
+                                com.google.cloud.storage.transfermanager.UploadResult gcp.storage.custom.UploadResult
+                                com.google.cloud.storage.transfermanager.DownloadResult gcp.storage.custom.DownloadResult
+                                com.google.cloud.storage.transfermanager.UploadJob gcp.storage.custom.UploadJob
+                                com.google.cloud.storage.transfermanager.DownloadJob gcp.storage.custom.DownloadJob}
    :exempt-types              #{"com.google.cloud.storage.ApiFutureUtils"
                                 "com.google.cloud.storage.Backoff"
                                 "com.google.cloud.storage.BlobInfo.ImmutableEmptyMap"

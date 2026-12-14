@@ -163,12 +163,14 @@
   (re-pattern (str (string/join "|" ["com.google.cloud.vertexai"
                                      "com.google.cloud.pubsub"
                                      "com.google.cloud.storage"
-                                     "com.google.cloud.bigquery"]))))
+                                     "com.google.cloud.bigquery"
+                                     "com.google.cloud.logging"]))))
 
 (def drop-2-re
   (re-pattern (str (string/join "|" ["com.google.pubsub"
                                      "com.google.pubsub.v1"
                                      "com.google.storage.control"
+                                     "com.google.logging"
                                      "com.google.api.services.bigquery"
                                      "com.google.api.services.storage"]))))
 

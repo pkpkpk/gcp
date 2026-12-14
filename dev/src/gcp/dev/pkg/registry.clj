@@ -47,6 +47,8 @@
                    com.google.cloud.spi.ServiceRpcFactory                              gcp.foreign.com.google.cloud.spi
                    com.google.gson.JsonObject                                          gcp.foreign.com.google.gson
                    com.google.type.Date                                                gcp.foreign.com.google.type
+                   com.google.type.Interval                                            gcp.foreign.com.google.type
+                   com.google.type.Interval.Builder                                    gcp.foreign.com.google.type
                    com.google.type.LatLng                                              gcp.foreign.com.google.type
                    com.google.common.util.concurrent.ListenableFuture                  gcp.foreign.com.google.common.util.concurrent
                    com.google.common.collect.ImmutableList                             gcp.foreign.com.google.common.collect

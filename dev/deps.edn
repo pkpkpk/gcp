@@ -35,5 +35,5 @@
          gcp/pubsub                            {:local/root "../packages/pubsub"}
          gcp/storage                           {:local/root "../packages/storage"}
          gcp/storage-services                  {:local/root "../packages/storage-services"}
-         ;gcp/storage-control                   {:local/root "../packages/storage-control"}
+         gcp/storage-control                   {:local/root "../packages/storage-control"}
          gcp/vertexai                          {:local/root "../packages/vertexai"}}}

@@ -245,14 +245,17 @@
     java.util.OptionalInt (list 'when (list '.isPresent arg) (list '.getAsInt arg))
     java.util.OptionalDouble (list 'when (list '.isPresent arg) (list '.getAsDouble arg))
     (java.time.Duration
-      java.time.OffsetDateTime) arg
+      java.time.OffsetDateTime
+      java.nio.file.Path) arg
     (throw (ex-info (str "missing invoke-native-to-edn branch for " t) {:type t :arg arg}))))
 
 (defn invoke-static
   ([className method-name]
    (list (symbol (str (symbol className) "/" method-name))))
   ([className method-name arg]
-   (list (symbol (str (symbol className) "/" method-name)) arg)))
+   (list (symbol (str (symbol className) "/" method-name)) arg))
+  ([className method-name arg & args]
+   (list* (symbol (str (symbol className) "/" method-name)) arg args)))
 
 (defn self-to-edn-sym [fqcn]
   (let [{:keys [nested class]} (u/split-fqcn (str fqcn))]
@@ -1444,18 +1447,32 @@
         schema-key (:gcp/key node)
         branches-array (mapcat
                          (fn [[k {:keys [parameters] :as method}]]
-                           [k (if (seq parameters)
+                           [k (cond
+                                (> (count parameters) 1)
+                                (let [converted (map-indexed (fn [i p] (convert-param-type-from-edn deps (:type p) (list 'nth 'v i))) parameters)]
+                                  `(~'conj ~'acc ~(apply invoke-static class-sym (:name method) converted)))
+
+                                (= 1 (count parameters))
                                 (let [param (first parameters)
                                       converted (convert-param-type-from-edn deps (:type param) 'v)]
                                   `(~'conj ~'acc ~(invoke-static class-sym (:name method) converted)))
+
+                                :else
                                 `(~'if ~'v (conj ~'acc ~(invoke-static class-sym (:name method))) ~'acc))])
                          key->factory)
         branches-single (mapcat
                           (fn [[k {:keys [parameters] :as method}]]
-                            [k (if (seq parameters)
+                            [k (cond
+                                 (> (count parameters) 1)
+                                 (let [converted (map-indexed (fn [i p] (convert-param-type-from-edn deps (:type p) (list 'nth 'v i))) parameters)]
+                                   `(~'reduced ~(apply invoke-static class-sym (:name method) converted)))
+
+                                 (= 1 (count parameters))
                                  (let [param (first parameters)
                                        converted (convert-param-type-from-edn deps (:type param) 'v)]
                                    `(~'reduced ~(invoke-static class-sym (:name method) converted)))
+
+                                 :else
                                  `(~'if ~'v (~'reduced ~(invoke-static class-sym (:name method))) ~'acc))])
                           key->factory)
         body-array `(~'into-array ~class-sym

@@ -535,9 +535,10 @@
                              (let [setter-type (get-in builder-setters-by-key [k :parameters 0 :type])
                                    field-type (get-in fields-by-key [k :type])
                                    actual (or setter-type field-type)]
-                               (if-not (or (get-in node [:deps :foreign-mappings actual])
-                                           (get-in node [:deps :custom-mappings actual])
-                                           (get-in node [:deps :peer-mappings actual]))
+                               (if-not (and (symbol? actual)
+                                            (or (get-in node [:deps :foreign-mappings actual])
+                                                (get-in node [:deps :custom-mappings actual])
+                                                (get-in node [:deps :peer-mappings actual])))
                                  (do
                                    (tel/log! :warn ["unresolved generic returnType for getter" (str (:className node) "." name "()")])
                                    (assoc acc k m))

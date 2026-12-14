@@ -664,10 +664,15 @@
   (let [opts (common-opts node)
         fields (map
                  (fn [[k {:keys [doc parameters]}]]
-                   (let [field-opts (cond-> {:optional true} doc (assoc :doc doc))
-                         ?T (get-in parameters [0 :type])]
-                     (if ?T
-                       [k field-opts (type-schema deps ?T)]
+                   (let [field-opts (cond-> {:optional true} doc (assoc :doc doc))]
+                     (cond
+                       (> (count parameters) 1)
+                       [k field-opts (into [:tuple] (map #(type-schema deps (:type %)) parameters))]
+
+                       (= 1 (count parameters))
+                       [k field-opts (type-schema deps (:type (first parameters)))]
+
+                       :else
                        [k field-opts :boolean])))
                  key->factory)]
     [:maybe opts (into [:map {:closed true}] fields)]))

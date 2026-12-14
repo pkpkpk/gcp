@@ -1,4 +1,4 @@
-{:path ["src"],
+{:paths ["src/bindings" "src/custom" "src/main"],
  :deps
- {com.google.cloud/google-cloud-logging {:mvn/version "3.25.0"},
+ {com.google.cloud/google-cloud-logging {:mvn/version "3.46.0"},
   gcp/global {:local/root "../global"}}}
