@@ -467,7 +467,9 @@
                      :else
                      (list (symbol (str "." name)) instance))
         type-category (categorize-type deps returnType)]
-    (match type-category
+    ((fn resolve-expr [returnType extraction]
+       (let [type-category (categorize-type deps returnType)]
+         (match type-category
       (:or :scalar :generic) extraction
       :enum (list '.name extraction)
       :native (invoke-native-to-edn returnType extraction)
@@ -532,21 +534,9 @@
                                                                                       'k)]
                                                                          `(~'into {} (~'map (~'fn [[~'k ~'v]] [~k ~ls])) ~extraction))
 
-      [:optional
-       (:or :custom :support :peer :foreign :nested :sibling :self)] (let [[_ element-type] returnType
-                                                                           [_ element-category] type-category
-                                                                           to-edn (resolve-to-edn-var deps element-category element-type)]
-                                                                       `(~'when (~'.isPresent ~extraction)
-                                                                          (~to-edn (~'.get ~extraction))))
-
-      [:optional (:or :scalar :generic)] `(~'when (~'.isPresent ~extraction) (~'.get ~extraction))
-
-      [:optional                                            ;; TODO the map body could be recursive
-       [:map :scalar (:or :scalar :generic)]] (let [K (first (second returnType))]
-                                                `(~'when (~'.isPresent ~extraction)
-                                                   ~(if (= K 'java.lang.String)
-                                                      `(~'into {} (~'map (~'fn [[~'k ~'v]] [(~'keyword ~'k) ~'v])) (~'.get ~extraction))
-                                                      (list '.get extraction))))
+      [:optional _]
+      (let [inner-expr (resolve-expr (second returnType) (list '.get extraction))]
+        `(~'when (~'.isPresent ~extraction) ~inner-expr))
 
       [:iterator (:or :scalar :generic)] (list 'iterator-seq extraction)
 
@@ -566,6 +556,7 @@
                             {:deps deps
                              :type-category type-category
                              :method method})))))
+     returnType extraction)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! :static-factory
@@ -1208,6 +1199,12 @@
   [node]
   (defn-to-edn node (list '.name 'arg)))
 
+(defn emit-string-enum-from-edn [node]
+  (defn-from-edn node (list (symbol (str (class-sym node) ".")) (with-meta 'arg {:tag 'String}))))
+
+(defn emit-string-enum-to-edn [node]
+  (defn-to-edn node (list '.toString 'arg)))
+
 #!----------------------------------------------------------------------------------------------------------------------
 #! :read-only
 
@@ -1633,8 +1630,12 @@
       :client
       nil
 
-      (:enum :string-enum :nested/enum :nested/string-enum)
+      (:enum :nested/enum :nested/string-enum)
       nil
+
+      :string-enum
+      [(emit-string-enum-from-edn node)
+       (when to-edn? (emit-string-enum-to-edn node))]
 
       (:protobuf-message :nested/protobuf-message)
       [(emit-protobuf-message-from-edn node)

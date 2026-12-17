@@ -167,7 +167,8 @@
                                      "com.google.cloud.logging"]))))
 
 (def drop-2-re
-  (re-pattern (str (string/join "|" ["com.google.pubsub"
+  (re-pattern (str (string/join "|" ["com.google.genai"
+                                     "com.google.pubsub"
                                      "com.google.pubsub.v1"
                                      "com.google.storage.control"
                                      "com.google.logging"

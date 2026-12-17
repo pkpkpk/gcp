@@ -47,7 +47,10 @@
 (defn classify-dependencies [deps ts]
   (reduce
     (fn [{:keys [requires imports] :as acc} t]
-      (let [cat (categorize-type deps t)]
+      (let [cat (categorize-type deps t)
+            [t cat] (if (and (vector? cat) (= :optional (first cat)))
+                      [(second t) (second cat)]
+                      [t cat])]
         (match cat
           ;; TODO do we want to require a native binding ns?
           (:or :native [:array :native] [:list :native] [:iterable :native]) acc
@@ -77,6 +80,7 @@
 
           [:map :scalar :nested] acc
           [:map :scalar :scalar] acc
+          [:map :native :scalar] acc
           [:map :scalar (:or :peer :custom :support)] (update acc :requires assoc (nth t 2) (nth cat 2))
           [:map :scalar [:list (:or :custom :peer :support)]] (update acc :requires assoc (get-in t [2 1]) (get-in cat [2 1]))
           #!-------------------------------------------------------------
@@ -515,7 +519,11 @@
                                                         (fn [_ setter]
                                                           (let [k        (u/property-key setter)
                                                                 resolved (resolve-setter-param k (get-in setter [:parameters 0 :type]))
-                                                                actual   (get-in fields-by-key [k :type])]
+                                                                getter-rt (get-in getters-by-key [k :returnType])
+                                                                 unwrapped-rt (if (and (vector? getter-rt) (= 'java.util.Optional (first getter-rt)))
+                                                                                (second getter-rt)
+                                                                                getter-rt)
+                                                                 actual   (or (get-in fields-by-key [k :type]) unwrapped-rt)]
                                                             (if (= actual resolved)
                                                               (reduced [k (assoc-in setter [:parameters 0 :type] resolved)])
                                                               nil)))
@@ -526,7 +534,12 @@
                                  (sorted-map)
                                  (group-by #(u/property-key (:or (:field-name %) (:name %)))
                                            (map #(dissoc % :returnType :abstract? :static?)
-                                                (remove #(:varArgs? (first (:parameters %))) (setters builder-node)))))
+                                                (remove (fn [s]
+                                                          (or (:varArgs? (first (:parameters s)))
+                                                              (let [pt (get-in s [:parameters 0 :type])]
+                                                                (and (symbol? pt)
+                                                                     (string/ends-with? (name pt) ".Builder")))))
+                                                        (setters builder-node)))))
         getters-by-key (reduce-kv
                          (fn [acc k {:keys [returnType name] :as m}]
                            (assert (some? k))
@@ -554,7 +567,7 @@
         candidates (sequence
                      (comp
                        (remove #(:varArgs? (last (get % :parameters))))
-                       (filter #(= (:name %) "newBuilder"))
+                       (filter #(contains? #{"newBuilder" "builder"} (:name %)))
                        (remove :private?)
                        (remove :protected?))
                      (:methods node))
@@ -1025,15 +1038,19 @@
 (defn analyze-enum [node]
   (let [base (basic-info node)
         values (if (contains? #{:nested/string-enum :string-enum} (:category node))
-                 (reduce
-                   (fn [acc {:keys [] :as f}]
-                     (if (and (static? f)
-                              (public? f)
-                              (= (string/upper-case (:name f)) (:name f)))
-                       (conj acc {:name (:name f) :doc (:doc f)})
-                       acc))
-                   []
-                   (:fields node))
+                 (let [field-vals (reduce
+                                    (fn [acc {:keys [] :as f}]
+                                      (if (and (static? f)
+                                               (public? f)
+                                               (= (string/upper-case (:name f)) (:name f)))
+                                        (conj acc {:name (:name f) :doc (:doc f)})
+                                        acc))
+                                    []
+                                    (:fields node))]
+                   (if (seq field-vals)
+                     field-vals
+                     (some #(when (= "Known" (:className %)) (:values %))
+                           (:nested node))))
                  (:values node))
         {:keys [requires imports]} (merge-nested-deps {:requires {} :imports #{}} (:nested base))]
     (assert (seq values))

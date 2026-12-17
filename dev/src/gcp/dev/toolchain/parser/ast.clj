@@ -1868,13 +1868,22 @@
     false))
 
 (defn string-enum?
-  "Detects if a class extends StringEnumValue."
+  "Detects if a class extends StringEnumValue or is a Known-enum String wrapper."
   [^TypeDeclaration type-decl]
   (if (instance? ClassOrInterfaceDeclaration type-decl)
     (let [extended (.getExtendedTypes type-decl)]
-      (some (fn [^ClassOrInterfaceType t]
-              (= (.getNameAsString t) "StringEnumValue"))
-            extended))
+      (or (some (fn [^ClassOrInterfaceType t]
+                  (= (.getNameAsString t) "StringEnumValue"))
+                extended)
+          (and (some #(and (instance? EnumDeclaration %)
+                           (= (.getNameAsString ^EnumDeclaration %) "Known"))
+                     (.getMembers type-decl))
+               (some #(and (= 1 (count (.getParameters ^ConstructorDeclaration %)))
+                           (= "String" (.asString (.getType (.getParameter ^ConstructorDeclaration % 0)))))
+                     (.getConstructors ^ClassOrInterfaceDeclaration type-decl))
+               (some #(and (= "knownEnum" (.getNameAsString ^MethodDeclaration %))
+                           (empty? (.getParameters ^MethodDeclaration %)))
+                     (.getMethods ^ClassOrInterfaceDeclaration type-decl)))))
     false))
 
 (defn union-protobuf-oneof?
@@ -2165,6 +2174,7 @@
         (functional-interface? type-decl)      :functional-interface
         (interface? type-decl)                 :interface
         (exception? type-decl)                 :read-only
+        (string-enum? type-decl)               :string-enum
         (pojo? type-decl)                      :pojo
         (read-only? type-decl)                 :read-only
         (resource-extended? type-decl)         :resource-extended
@@ -2172,7 +2182,6 @@
         (static-variants? type-decl)           :static-variants
         (static-utilities? type-decl)          :static-utilities
         (static-factory? type-decl)            :static-factory
-        (string-enum? type-decl)               :string-enum
         (abstract-union? type-decl)            :union-abstract
         (concrete-union? type-decl)            :union-concrete
         (union-tagged? type-decl)              :union-tagged

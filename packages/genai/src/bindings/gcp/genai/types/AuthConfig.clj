@@ -1,0 +1,118 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.genai.types.AuthConfig
+  {:doc "The authentication config to access the API."
+   :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
+   :fqcn "com.google.genai.types.AuthConfig"
+   :gcp.dev/certification
+     {:base-seed 1797517244060
+      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+      :passed-stages
+        {:smoke 1797517244060 :standard 1797517244061 :stress 1797517244062}
+      :protocol-hash
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-17T14:20:44.876362689Z"}}
+  (:require [gcp.genai.types.ApiKeyConfig :as ApiKeyConfig]
+            [gcp.genai.types.AuthConfigGoogleServiceAccountConfig :as
+             AuthConfigGoogleServiceAccountConfig]
+            [gcp.genai.types.AuthConfigHttpBasicAuthConfig :as
+             AuthConfigHttpBasicAuthConfig]
+            [gcp.genai.types.AuthConfigOauthConfig :as AuthConfigOauthConfig]
+            [gcp.genai.types.AuthConfigOidcConfig :as AuthConfigOidcConfig]
+            [gcp.genai.types.AuthType :as AuthType]
+            [gcp.global :as global])
+  (:import [com.google.genai.types AuthConfig AuthConfig$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^AuthConfig from-edn
+  [arg]
+  (global/strict! :gcp.genai.types/AuthConfig arg :from-edn)
+  (let [builder (AuthConfig/builder)]
+    (when (some? (get arg :apiKey)) (.apiKey builder (get arg :apiKey)))
+    (when (some? (get arg :apiKeyConfig))
+      (.apiKeyConfig builder (ApiKeyConfig/from-edn (get arg :apiKeyConfig))))
+    (when (some? (get arg :authType))
+      (.authType builder (AuthType/from-edn (get arg :authType))))
+    (when (some? (get arg :googleServiceAccountConfig))
+      (.googleServiceAccountConfig
+        builder
+        (AuthConfigGoogleServiceAccountConfig/from-edn
+          (get arg :googleServiceAccountConfig))))
+    (when (some? (get arg :httpBasicAuthConfig))
+      (.httpBasicAuthConfig builder
+                            (AuthConfigHttpBasicAuthConfig/from-edn
+                              (get arg :httpBasicAuthConfig))))
+    (when (some? (get arg :oauthConfig))
+      (.oauthConfig builder
+                    (AuthConfigOauthConfig/from-edn (get arg :oauthConfig))))
+    (when (some? (get arg :oidcConfig))
+      (.oidcConfig builder
+                   (AuthConfigOidcConfig/from-edn (get arg :oidcConfig))))
+    (.build builder)))
+
+(defn to-edn
+  [^AuthConfig arg]
+  {:post [(global/strict! :gcp.genai.types/AuthConfig % :to-edn)]}
+  (when arg
+    (cond->
+      {:apiKey (when (.isPresent (.apiKey arg)) (.get (.apiKey arg))),
+       :apiKeyConfig (when (.isPresent (.apiKeyConfig arg))
+                       (ApiKeyConfig/to-edn (.get (.apiKeyConfig arg)))),
+       :authType (when (.isPresent (.authType arg))
+                   (AuthType/to-edn (.get (.authType arg)))),
+       :googleServiceAccountConfig
+         (when (.isPresent (.googleServiceAccountConfig arg))
+           (AuthConfigGoogleServiceAccountConfig/to-edn
+             (.get (.googleServiceAccountConfig arg)))),
+       :httpBasicAuthConfig (when (.isPresent (.httpBasicAuthConfig arg))
+                              (AuthConfigHttpBasicAuthConfig/to-edn
+                                (.get (.httpBasicAuthConfig arg)))),
+       :oauthConfig (when (.isPresent (.oauthConfig arg))
+                      (AuthConfigOauthConfig/to-edn (.get (.oauthConfig arg)))),
+       :oidcConfig (when (.isPresent (.oidcConfig arg))
+                     (AuthConfigOidcConfig/to-edn (.get (.oidcConfig arg))))})))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc "The authentication config to access the API.",
+    :gcp/category :accessor-with-builder,
+    :gcp/key :gcp.genai.types/AuthConfig}
+   [:apiKey
+    {:getter-doc
+       "The authentication config to access the API. Only API key is supported. This field is not\nsupported in Gemini API.",
+     :setter-doc
+       "Setter for apiKey.\n\n<p>apiKey: The authentication config to access the API. Only API key is supported. This field\nis not supported in Gemini API."}
+    [:string {:min 1, :gen/max 1}]]
+   [:apiKeyConfig
+    {:getter-doc "Config for API key auth.",
+     :setter-doc
+       "Setter for apiKeyConfig.\n\n<p>apiKeyConfig: Config for API key auth."}
+    :gcp.genai.types/ApiKeyConfig]
+   [:authType
+    {:getter-doc "Type of auth scheme.",
+     :setter-doc "Setter for authType.\n\n<p>authType: Type of auth scheme."}
+    :gcp.genai.types/AuthType]
+   [:googleServiceAccountConfig
+    {:getter-doc "Config for Google Service Account auth.",
+     :setter-doc
+       "Setter for googleServiceAccountConfig.\n\n<p>googleServiceAccountConfig: Config for Google Service Account auth."}
+    :gcp.genai.types/AuthConfigGoogleServiceAccountConfig]
+   [:httpBasicAuthConfig
+    {:getter-doc "Config for HTTP Basic auth.",
+     :setter-doc
+       "Setter for httpBasicAuthConfig.\n\n<p>httpBasicAuthConfig: Config for HTTP Basic auth."}
+    :gcp.genai.types/AuthConfigHttpBasicAuthConfig]
+   [:oauthConfig
+    {:getter-doc "Config for user oauth.",
+     :setter-doc
+       "Setter for oauthConfig.\n\n<p>oauthConfig: Config for user oauth."}
+    :gcp.genai.types/AuthConfigOauthConfig]
+   [:oidcConfig
+    {:getter-doc "Config for user OIDC auth.",
+     :setter-doc
+       "Setter for oidcConfig.\n\n<p>oidcConfig: Config for user OIDC auth."}
+    :gcp.genai.types/AuthConfigOidcConfig]])
+
+(global/include-registry! "gcp.genai.types.AuthConfig"
+                          {:gcp.genai.types/AuthConfig schema})

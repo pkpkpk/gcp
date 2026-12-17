@@ -1,9 +1,8 @@
 {:paths ["src"]
- :deps  {org.clojure/clojure                   {:mvn/version "1.13.0-alpha9"}
-         org.clojure/core.match                {:mvn/version "1.1.1"}
+ :deps  {org.clojure/core.match                {:mvn/version "1.1.1"}
          org.clojure/math.combinatorics        {:mvn/version "0.3.2"}
          org.clojure/test.check                {:mvn/version "1.1.3"}
-         org.clojure/tools.deps                {:mvn/version "0.31.1646"}
+         org.clojure/tools.deps                {:mvn/version "0.33.1655"}
          org.clojure/tools.gitlibs             {:mvn/version "2.6.217"}
          org.clojure/tools.namespace           {:mvn/version "1.5.1"}
          io.github.clojure/tools.build         {:mvn/version "0.10.14"}
@@ -13,10 +12,10 @@
          ;;-------------------------------------------------------------------------------
          com.gfredericks/test.chuck            {:mvn/version "0.2.15"}
          com.github.javaparser/javaparser-core {:mvn/version "3.28.2"}
-         metosin/malli                         {:mvn/version "0.20.3"}
-         aleph/aleph                           {:mvn/version "0.9.11"}
-         manifold/manifold                     {:mvn/version "0.5.0"}
-         babashka/fs                           {:mvn/version "0.5.34"}
+         ;metosin/malli                         {:mvn/version "0.20.4"}
+         ;aleph/aleph                           {:mvn/version "0.9.13"}
+         ;manifold/manifold                     {:mvn/version "0.5.0"}
+         babashka/fs                           {:mvn/version "0.5.35"}
          com.taoensso/telemere                 {:mvn/version "1.4.0"}
          zprint/zprint                         {:mvn/version "1.3.0"}
          ;clj-http/clj-http                     {:mvn/version "3.13.1"}
@@ -36,4 +35,5 @@
          gcp/storage                           {:local/root "../packages/storage"}
          gcp/storage-services                  {:local/root "../packages/storage-services"}
          gcp/storage-control                   {:local/root "../packages/storage-control"}
-         gcp/vertexai                          {:local/root "../packages/vertexai"}}}
+         ;gcp/vertexai                          {:local/root "../packages/vertexai"}
+         }}

@@ -139,6 +139,7 @@
       [(:or :iterable :list :array) :scalar] [:sequential {:min 1 :gen/max 2} (scalar-type (second t))]
       #!>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
       [:set :scalar] [:set (scalar-type (second t))]
+      [:optional _] (type-schema deps (second t))
       #!>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
       :else (throw (Exception. (str "could not resolve schema type: " (pr-str t) " with category " type-category))))))
 
