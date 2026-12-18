@@ -28,8 +28,14 @@
    :main-namespaces         main-namespaces
    :api-roots               ["com.google.genai.Client"]
    :include                 ["/src/main/java/com/google/genai"]
-   :exclude                 ["/src/main/java/com/google/genai/gaos"]
-   :certify-roots           ["com.google.genai.types.AuthToken"
+   :exclude                 ["/src/main/java/com/google/genai/gaos/operations"
+                             "/src/main/java/com/google/genai/gaos/utils"
+                             "/src/main/java/com/google/genai/gaos/hooks"
+                             "/src/main/java/com/google/genai/gaos/models/errors"
+                             "/src/main/java/com/google/genai/gaos/models/operations"]
+   :certify-roots           ["com.google.genai.gaos.models.decisions.CreateDecisionRequest"
+                             "com.google.genai.gaos.models.decisions.CreateDecisionResponse"
+                             "com.google.genai.types.AuthToken"
                              "com.google.genai.types.BatchJob"
                              "com.google.genai.types.BatchJobSource"
                              "com.google.genai.types.CachedContent"

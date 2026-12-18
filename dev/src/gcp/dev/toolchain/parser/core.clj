@@ -328,7 +328,7 @@
                                                 (reduce (fn [inner-acc parent]
                                                           (update inner-acc (str parent) (fnil conj #{}) fqcn))
                                                         acc
-                                                        (:extends node)))
+                                                        (concat (:extends node) (:implements node))))
                                               {}
                                               by-fqcn)]
                         (reduce-kv

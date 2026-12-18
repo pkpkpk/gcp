@@ -296,12 +296,17 @@
                               (apply clojure.set/intersection param-names-seq)
                               #{})
             getters-by-key (into (sorted-map)
-                                 (map
-                                   (fn [m]
-                                     (let [pname (u/property-key (:name m))]
-                                       [pname (-> m
-                                                  (dissoc :parameters :abstract? :static?)
-                                                  (assoc :required? (contains? required-params pname)))])))
+                                 (comp
+                                   (remove (fn [m]
+                                             (and (= "asJson" (:name m))
+                                                  (= '[java.util.Optional com.fasterxml.jackson.databind.JsonNode]
+                                                     (:returnType m)))))
+                                   (map
+                                     (fn [m]
+                                       (let [pname (u/property-key (:name m))]
+                                         [pname (-> m
+                                                    (dissoc :parameters :abstract? :static?)
+                                                    (assoc :required? (contains? required-params pname)))]))))
                                  (getters node))
             withers-by-key (fluent-withers-by-key node getters-by-key)
             method-count  (count factory-methods)
@@ -330,32 +335,52 @@
           (seq withers-by-key) (assoc :withers-by-key withers-by-key))))))
 
 (defn analyze-union-abstract
-  [{:keys [nested methods variant-mappings deps] :as node}]
+  [{:keys [nested methods variant-mappings deps annotations] :as node}]
   (assert (seq variant-mappings))
   (let [base                   (dissoc (basic-info node) :nested)
         methods-by-name      (into {} (map (fn [{:keys [name] :as m}] [name m])) methods)
-        _                    (assert (contains? methods-by-name "getType"))
-        nested-by-name       (into {} (map (fn [{:keys [className] :as c}] [className c])) nested)
-        _                    (assert (contains? nested-by-name "Type"))
-        discriminator-enum   (get nested-by-name "Type")
-        _                    (assert (some? discriminator-enum))
-        discriminator-values (into #{} (map :name)
-                                       (if (= :enum (:category discriminator-enum))
-                                         (get discriminator-enum :values)
-                                         (filter #(and
-                                                    (not (:private? %))
-                                                    (= (symbol (:fqcn discriminator-enum)) (:type %)))
-                                                 (get discriminator-enum :fields))))
-        variant-types        (into #{} (map symbol) (vals variant-mappings))
-        {:keys [requires imports]} (classify-dependencies deps variant-types)
-        ;; Note: unions don't usually have nested nodes besides the Type enum which is handled above
-        {:keys [requires imports]} (merge-nested-deps {:requires requires :imports imports} (:nested base))]
-    (assoc base :discriminator-values discriminator-values
-                :discriminator-enum discriminator-enum
-                :variant-mappings variant-mappings
-                :discriminator-method (get methods-by-name "getType")
-                :require-types requires
-                :import-types imports)))
+        json-type-info?      (some #(= "JsonTypeInfo" (:name %)) annotations)]
+    (if (and json-type-info? (not (contains? methods-by-name "getType")))
+      (let [discriminator-method (some (fn [m]
+                                         (when (and (empty? (:parameters m))
+                                                    (= 'java.lang.String (:returnType m)))
+                                           m))
+                                       methods)
+            _                    (assert (some? discriminator-method)
+                                         (str "missing String discriminator method for @JsonTypeInfo " (:fqcn node)))
+            discriminator-values (into #{} (keys variant-mappings))
+            variant-types        (into #{} (map symbol) (vals variant-mappings))
+            {:keys [requires imports]} (classify-dependencies deps variant-types)
+            {:keys [requires imports]} (merge-nested-deps {:requires requires :imports imports} (:nested base))]
+        (assoc base :discriminator-values discriminator-values
+                    :discriminator-key (keyword (:name discriminator-method))
+                    :discriminator-string? true
+                    :variant-mappings variant-mappings
+                    :discriminator-method discriminator-method
+                    :require-types requires
+                    :import-types imports))
+      (let [_                    (assert (contains? methods-by-name "getType"))
+            nested-by-name       (into {} (map (fn [{:keys [className] :as c}] [className c])) nested)
+            _                    (assert (contains? nested-by-name "Type"))
+            discriminator-enum   (get nested-by-name "Type")
+            _                    (assert (some? discriminator-enum))
+            discriminator-values (into #{} (map :name)
+                                           (if (= :enum (:category discriminator-enum))
+                                             (get discriminator-enum :values)
+                                             (filter #(and
+                                                        (not (:private? %))
+                                                        (= (symbol (:fqcn discriminator-enum)) (:type %)))
+                                                     (get discriminator-enum :fields))))
+            variant-types        (into #{} (map symbol) (vals variant-mappings))
+            {:keys [requires imports]} (classify-dependencies deps variant-types)
+            ;; Note: unions don't usually have nested nodes besides the Type enum which is handled above
+            {:keys [requires imports]} (merge-nested-deps {:requires requires :imports imports} (:nested base))]
+        (assoc base :discriminator-values discriminator-values
+                    :discriminator-enum discriminator-enum
+                    :variant-mappings variant-mappings
+                    :discriminator-method (get methods-by-name "getType")
+                    :require-types requires
+                    :import-types imports)))))
 
 (defn analyze-union-concrete
   [{:keys [variant-mappings methods deps] :as node}]
@@ -768,7 +793,7 @@
                                                           (mapcat :checked-fields))
                                                     (:methods builder-node))
                                               (set/intersection (set/intersection (set (keys getters-by-key)) settable-keys)))
-        checked-required-keys             (-> (into build-checked-keys
+        checked-required-keys             (-> (into (into build-checked-keys (:checked-fields node))
                                                     (mapcat :checked-fields)
                                                     (:constructors node))
                                               (set/intersection (set/intersection (set (keys getters-by-key))
@@ -869,6 +894,7 @@
               :require-types requires
               :import-types imports
               :autovalue? (boolean (:autovalue? node)))
+      (:discriminator-key node) (assoc :discriminator-key (:discriminator-key node))
       (seq builder-adders-by-key) (assoc :builder-adders-by-key builder-adders-by-key)
       (seq paired-option-setters-by-key) (assoc :paired-option-setters-by-key paired-option-setters-by-key
                                                 :paired-option-keys paired-option-keys))))
@@ -1044,27 +1070,41 @@
 
 (defn analyze-enum [node]
   (let [base (basic-info node)
+        open-enum-of? (boolean
+                        (and (contains? #{:nested/string-enum :string-enum} (:category node))
+                             (some #(and (static? %)
+                                         (public? %)
+                                         (= "of" (:name %))
+                                         (= ['java.lang.String] (mapv :type (:parameters %))))
+                                   (:methods node))))
         values (if (contains? #{:nested/string-enum :string-enum} (:category node))
-                 (let [field-vals (reduce
-                                    (fn [acc {:keys [] :as f}]
-                                      (if (and (static? f)
-                                               (public? f)
-                                               (= (string/upper-case (:name f)) (:name f)))
-                                        (conj acc {:name (:name f) :doc (:doc f)})
-                                        acc))
-                                    []
-                                    (:fields node))]
-                   (if (seq field-vals)
-                     field-vals
-                     (some #(when (= "Known" (:className %)) (:values %))
-                           (:nested node))))
+                 (if open-enum-of?
+                   (let [enum-name (str (:className node) "Enum")]
+                     (mapv (fn [{:keys [name value doc]}]
+                             {:name (or value name) :doc doc})
+                           (some #(when (= enum-name (:className %)) (:values %))
+                                 (:nested node))))
+                   (let [field-vals (reduce
+                                      (fn [acc {:keys [] :as f}]
+                                        (if (and (static? f)
+                                                 (public? f)
+                                                 (= (string/upper-case (:name f)) (:name f)))
+                                          (conj acc {:name (:name f) :doc (:doc f)})
+                                          acc))
+                                      []
+                                      (:fields node))]
+                     (if (seq field-vals)
+                       field-vals
+                       (some #(when (= "Known" (:className %)) (:values %))
+                             (:nested node)))))
                  (:values node))
         {:keys [requires imports]} (merge-nested-deps {:requires {} :imports #{}} (:nested base))]
     (assert (seq values))
     (assert (every? #(and (map? %) (contains? % :doc)) values))
-    (assoc base :values values
-                :require-types requires
-                :import-types imports)))
+    (cond-> (assoc base :values values
+                        :require-types requires
+                        :import-types imports)
+      open-enum-of? (assoc :static-factory-of? true))))
 
 (defn by-field-key [ms]
   (into {}

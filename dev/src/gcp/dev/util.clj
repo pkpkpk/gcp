@@ -64,6 +64,7 @@
         (string/ends-with? type-name "BuilderImpl")
         (string/ends-with? type-name "Callable")
         (string/ends-with? type-name "Serializer")
+        (string/ends-with? type-name "Deserializer")
         (string/ends-with? type-name "UnusedPrivateParameter")
         (string/ends-with? type-name "Proto")
         (string/ends-with? type-name "AutoCloseable")

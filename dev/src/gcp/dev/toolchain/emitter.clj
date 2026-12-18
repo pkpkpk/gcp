@@ -101,7 +101,8 @@
 
 (defn scalar->pred [deps t]
   (if (vector? t)
-    (if (= t '[java.util.Map java.lang.String java.lang.String])
+    (if (or (= t '[java.util.Map java.lang.String java.lang.String])
+            (= t '[java.util.Map java.lang.String java.lang.Object]))
       'map?
       (throw (Exception. (str "no predicate for native vector-type: " (pr-str t)))))
     (or (get native-predicates (g/coerce symbol? t))
@@ -425,10 +426,13 @@
             `(g/valid? ~schema ~arg))
     :native (list (scalar->pred deps param-type) arg)
     (:or :scalar [:map :scalar :scalar]) (list (scalar->pred deps param-type) arg)
+    [:map :scalar :native] (list 'map? arg)
     [:list :scalar] `(g/valid? [:sequential ~(scalar->pred deps (second param-type))] ~arg)
     [(:or :list :iterable) :native] (list 'sequential? arg)
-    [:iterable
+    [(:or :list :iterable)
      (:or :foreign :custom :support :peer)] `(g/valid? [:sequential ~(u/fqcn->gcp-key (second param-type))] ~arg)
+    [:map :scalar
+     (:or :foreign :custom :support :peer)] `(g/valid? [:map-of :string ~(u/fqcn->gcp-key (nth param-type 2))] ~arg)
     (:or :foreign :peer :custom :support :nested :sibling) `(g/valid? ~(u/fqcn->gcp-key param-type) ~arg)
     :else (throw (Exception. (str "could not resolve type predicate: " (pr-str param-type) " with category " (categorize-type deps param-type))))))
 
@@ -590,11 +594,13 @@
 
 (defn _static-factory-single-param-method-from-edn-cond-branches
   [{:keys [deps]} {[parameter] :parameters method-name :name} class-sym]
-  (let [from-edn (partial convert-param-type-from-edn deps (:type parameter))]
+  (let [from-edn (partial convert-param-type-from-edn deps (:type parameter))
+        kw       (keyword (:name parameter))]
     [(from-edn-param-predicate-test deps (:type parameter) 'arg)
      (invoke-static class-sym method-name (from-edn 'arg))
-     (list 'get 'arg (keyword (:name parameter)))
-     (invoke-static class-sym method-name (from-edn (list 'get 'arg (keyword (:name parameter)))))]))
+     (list 'and (list 'map? 'arg) (list 'contains? 'arg kw)
+           (from-edn-param-predicate-test deps (:type parameter) (list 'get 'arg kw)))
+     (invoke-static class-sym method-name (from-edn (list 'get 'arg kw)))]))
 
 (defn- static-factory-from-edn-body:intersecting-params
   ([{:keys [factory-methods] :as node} class-sym]
@@ -844,13 +850,24 @@
         (let [param-key (keyword name)
               exact-getter (get getters-by-key param-key)
               field-getter (when-let [fname (:field-name method)]
-                             (get getters-by-key (u/property-key fname)))]
+                             (get getters-by-key (u/property-key fname)))
+              optional-typed-getter (when (= 1 (count parameters))
+                                      (some (fn [[_ g]]
+                                              (let [rt (:returnType g)]
+                                                (when (and (vector? rt)
+                                                           (= 'java.util.Optional (first rt))
+                                                           (= type (second rt)))
+                                                  g)))
+                                            getters-by-key))]
           (cond
             exact-getter
             {:param param, :getter exact-getter, :instance-check? false}
 
             (and field-getter (= 1 (count parameters)))
             {:param param, :getter field-getter, :instance-check? true}
+
+            optional-typed-getter
+            {:param param, :getter optional-typed-getter, :instance-check? false}
 
             :else
             (throw (ex-info "No matching getter found for factory parameter" {:method method, :param param})))))
@@ -876,7 +893,8 @@
                                                 instance-check?
                                                 `(~'and ~getter-expr (~'instance? ~(symbol (short-java-name (:type param))) ~getter-expr))
 
-                                                (contains? optional-primitives rt)
+                                                (or (contains? optional-primitives rt)
+                                                    (and (vector? rt) (= 'java.util.Optional (first rt))))
                                                 (list '.isPresent getter-expr)
 
                                                 :else
@@ -891,7 +909,8 @@
                                           (map
                                             (fn [{:keys [param getter]}]
                                               (let [rt          (:returnType getter)
-                                                    getter-spec (if (contains? optional-primitives rt)
+                                                    getter-spec (if (or (contains? optional-primitives rt)
+                                                                        (and (vector? rt) (= 'java.util.Optional (first rt))))
                                                                   getter
                                                                   (assoc getter :returnType (:type param)))]
                                                 [(keyword (:name param))
@@ -950,22 +969,25 @@
 #! :union-abstract
 
 (defn emit-union-abstract-from-edn
-  [{:keys [variant-mappings deps] :as node}]
+  [{:keys [variant-mappings deps discriminator-key] :as node}]
   (let [branches  (mapcat
                     (fn [[t fqcn]]
                       (let [from-edn (resolve-from-edn-var deps (categorize-type deps fqcn) fqcn)]
                         [t (list from-edn 'arg)]))
                     variant-mappings)]
-    (defn-from-edn node `(~'case (~'get ~'arg :type) ~@branches))))
+    (defn-from-edn node `(~'case (~'get ~'arg ~(or discriminator-key :type)) ~@branches))))
 
 (defn emit-union-abstract-to-edn
-  [{:keys [discriminator-method deps variant-mappings] :as node}]
+  [{:keys [discriminator-method discriminator-string? deps variant-mappings] :as node}]
   (let [branches (mapcat
                    (fn [[t fqcn]]
                      (let [to-edn (resolve-to-edn-var deps (categorize-type deps fqcn) fqcn)]
                        [t (list to-edn 'arg)]))
-                   variant-mappings)]
-    (defn-to-edn node `(~'case (~'.name ~(invoke-method discriminator-method 'arg)) ~@branches))))
+                   variant-mappings)
+        disc-expr (if discriminator-string?
+                    (invoke-method discriminator-method 'arg)
+                    (list '.name (invoke-method discriminator-method 'arg)))]
+    (defn-to-edn node `(~'case ~disc-expr ~@branches))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! :union-concrete
@@ -1156,7 +1178,9 @@
   [{:keys [deps newBuilder builder-adders-by-key paired-option-setters-by-key] :as node}]
   (let [class-sym       (class-sym node)
         setter-branches (map (fn [[k method]]
-                               [k (list 'when (from-edn-key-branch-test deps method k 'arg)
+                               [k (list 'when (if (contains? (:keys/required node) k)
+                                                (list 'some? (list 'get 'arg k))
+                                                (from-edn-key-branch-test deps method k 'arg))
                                     (invoke-instance-method-from-edn deps method 'builder k))])
                              (or (:builder-setters-by-key node) (:setters-by-key node)))
         paired-branches (map (fn [[k spec]]
@@ -1220,11 +1244,15 @@
   [node]
   (defn-to-edn node (list '.name 'arg)))
 
-(defn emit-string-enum-from-edn [node]
-  (defn-from-edn node (list (symbol (str (class-sym node) ".")) (with-meta 'arg {:tag 'String}))))
+(defn emit-string-enum-from-edn [{:keys [static-factory-of?] :as node}]
+  (if static-factory-of?
+    (defn-from-edn node (list (symbol (str (class-sym node) "/of")) (with-meta 'arg {:tag 'String})))
+    (defn-from-edn node (list (symbol (str (class-sym node) ".")) (with-meta 'arg {:tag 'String})))))
 
-(defn emit-string-enum-to-edn [node]
-  (defn-to-edn node (list '.toString 'arg)))
+(defn emit-string-enum-to-edn [{:keys [static-factory-of?] :as node}]
+  (if static-factory-of?
+    (defn-to-edn node (list '.value 'arg))
+    (defn-to-edn node (list '.toString 'arg))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! :read-only

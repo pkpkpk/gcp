@@ -1213,17 +1213,35 @@
                                        (check-arg? expr)))
                               [expr]
 
-                              ;; Assignment: x = checkNotNull(y)
+                              ;; Assignment: x = checkNotNull(y) or x = Optional.ofNullable(y).orElseThrow(...)
                               (instance? AssignExpr expr)
                               (let [rhs (.getValue ^AssignExpr expr)]
-                                (if (and (instance? MethodCallExpr rhs)
-                                         (check-not-null? rhs))
+                                (cond
+                                  (and (instance? MethodCallExpr rhs)
+                                       (check-not-null? rhs))
                                   [rhs]
-                                  []))
+
+                                  (and (instance? MethodCallExpr rhs)
+                                       (= "orElseThrow" (.getNameAsString ^MethodCallExpr rhs))
+                                       (.isPresent (.getScope ^MethodCallExpr rhs))
+                                       (instance? MethodCallExpr (.get (.getScope ^MethodCallExpr rhs))))
+                                  (let [of-call ^MethodCallExpr (.get (.getScope ^MethodCallExpr rhs))]
+                                    (if (and (= "ofNullable" (.getNameAsString of-call))
+                                             (= 1 (.size (.getArguments of-call)))
+                                             (.isPresent (.getScope of-call))
+                                             (contains? #{"Optional" "java.util.Optional"}
+                                                        (.toString (.get (.getScope of-call)))))
+                                      [(.get (.getArguments of-call) 0)]
+                                      []))
+
+                                  :else []))
                               :else []))
                           :else [])))
-              (mapcat (fn [^MethodCallExpr check-call]
-                        (let [args (.getArguments check-call)]
+              (mapcat (fn [check-call]
+                        (if (instance? NameExpr check-call)
+                          [(keyword (u/property-name (.getNameAsString ^NameExpr check-call)))]
+                          (let [^MethodCallExpr check-call check-call
+                                args (.getArguments check-call)]
                           (when (seq args)
                             (let [arg (.get args 0)]
                               (cond
@@ -1267,7 +1285,7 @@
                                 (instance? FieldAccessExpr arg)
                                 [(keyword (u/property-name (.getIdentifier (.getName ^FieldAccessExpr arg))))]
 
-                                :else []))))))
+                                :else [])))))))
               (remove nil?))
             stmts))))
 
@@ -1531,17 +1549,35 @@
                 (annotated-deprecated? annotations))))
           (map (fn [^EnumConstantDeclaration c]
                  (let [annotations (extract-annotations c)
+                       args (.getArguments c)
+                       value (when (and (= 1 (.size args))
+                                        (.isStringLiteralExpr (.get args 0)))
+                               (.getValue (.asStringLiteralExpr (.get args 0))))
                        #_ #_ arguments   (mapv #(.toString %) (.getArguments c))]
                    (cond-> {:name  (.getNameAsString c)
                             :doc (extract-javadoc c)}
+                     value (assoc :value value)
                      (seq annotations) (assoc :annotations annotations))))))
         (.getEntries type-decl)))
+
+(defn json-type-info-interface?
+  "Detects if a type declaration is a Jackson @JsonTypeInfo polymorphic interface."
+  [^TypeDeclaration type-decl]
+  (and (instance? ClassOrInterfaceDeclaration type-decl)
+       (.isInterface ^ClassOrInterfaceDeclaration type-decl)
+       (some #(= "JsonTypeInfo" (:name %)) (extract-annotations type-decl))
+       (boolean
+         (some (fn [^MethodDeclaration m]
+                 (and (.isEmpty (.getParameters m))
+                      (= "String" (.asString (.getType m)))))
+               (.getMethods ^ClassOrInterfaceDeclaration type-decl)))))
 
 (defn functional-interface?
   "Detects if a type declaration represents a functional interface (single abstract method)."
   [^TypeDeclaration type-decl]
   (and (instance? ClassOrInterfaceDeclaration type-decl)
        (.isInterface type-decl)
+       (not (json-type-info-interface? type-decl))
        (= 1 (count (filter (fn [^MethodDeclaration m]
                              (and (.isAbstract m)
                                   (not (contains? #{"toString" "equals" "hashCode"} (.getNameAsString m)))))
@@ -1656,6 +1692,55 @@
             (when builder
               (check-constructor (.getConstructors builder)))))]
     (or from-builder-method from-constructor from-nested-builder)))
+
+(defn extract-singleton-discriminator
+  "Extracts [discriminator discriminator-key] from Speakeasy Builder._SINGLETON_VALUE_Type / EventType."
+  [^TypeDeclaration type-decl]
+  (when (and (instance? ClassOrInterfaceDeclaration type-decl)
+             (seq (.getImplementedTypes ^ClassOrInterfaceDeclaration type-decl)))
+    (let [string-method-keys (into #{}
+                                   (keep (fn [^MethodDeclaration m]
+                                           (when (and (not (.isStatic m))
+                                                      (.isEmpty (.getParameters m))
+                                                      (= "String" (.asString (.getType m))))
+                                             (u/property-key (.getNameAsString m)))))
+                                   (.getMethods ^ClassOrInterfaceDeclaration type-decl))
+          builder (some (fn [m]
+                          (when (and (instance? ClassOrInterfaceDeclaration m)
+                                     (= "Builder" (.getNameAsString ^ClassOrInterfaceDeclaration m)))
+                            m))
+                        (.getMembers ^ClassOrInterfaceDeclaration type-decl))]
+      (when builder
+        (some (fn [^FieldDeclaration f]
+                (some (fn [^VariableDeclarator v]
+                        (let [vname (.getNameAsString v)]
+                          (when (string/starts-with? vname "_SINGLETON_VALUE_")
+                            (let [k (u/property-key (subs vname (count "_SINGLETON_VALUE_")))]
+                              (when (and (contains? #{:type :eventType} k)
+                                         (contains? string-method-keys k)
+                                         (.isPresent (.getInitializer v))
+                                         (instance? ObjectCreationExpr (.get (.getInitializer v))))
+                                (let [^ObjectCreationExpr oce (.get (.getInitializer v))
+                                      args (.getArguments oce)]
+                                  (when (and (= "LazySingletonValue" (.getNameAsString (.getType oce)))
+                                             (>= (.size args) 2)
+                                             (instance? StringLiteralExpr (.get args 1)))
+                                    (let [raw (.getValue (.asStringLiteralExpr (.get args 1)))
+                                          unquoted (cond
+                                                     (and (string/starts-with? raw "\\\"")
+                                                          (string/ends-with? raw "\\\"")
+                                                          (>= (count raw) 4))
+                                                     (subs raw 2 (- (count raw) 2))
+
+                                                     (and (string/starts-with? raw "\"")
+                                                          (string/ends-with? raw "\"")
+                                                          (>= (count raw) 2))
+                                                     (subs raw 1 (dec (count raw)))
+
+                                                     :else raw)]
+                                      [unquoted (when (not= k :type) k)]))))))))
+                      (.getVariables f)))
+              (.getFields ^ClassOrInterfaceDeclaration builder))))))
 
 (defn public-constructors?
   "Checks if a class has any public constructors."
@@ -1883,7 +1968,27 @@
                      (.getConstructors ^ClassOrInterfaceDeclaration type-decl))
                (some #(and (= "knownEnum" (.getNameAsString ^MethodDeclaration %))
                            (empty? (.getParameters ^MethodDeclaration %)))
-                     (.getMethods ^ClassOrInterfaceDeclaration type-decl)))))
+                     (.getMethods ^ClassOrInterfaceDeclaration type-decl)))
+          (let [self-name (.getNameAsString type-decl)
+                enum-name (str self-name "Enum")]
+            (and (some #(and (instance? EnumDeclaration %)
+                             (= (.getNameAsString ^EnumDeclaration %) enum-name))
+                       (.getMembers type-decl))
+                 (some #(and (.isPublic ^MethodDeclaration %)
+                             (.isStatic ^MethodDeclaration %)
+                             (= "of" (.getNameAsString ^MethodDeclaration %))
+                             (= 1 (count (.getParameters ^MethodDeclaration %)))
+                             (= "String" (.asString (.getType (.getParameter ^MethodDeclaration % 0))))
+                             (let [rt (.asString (.getType ^MethodDeclaration %))]
+                               (or (= rt self-name)
+                                   (string/ends-with? rt (str "." self-name)))))
+                       (.getMethods ^ClassOrInterfaceDeclaration type-decl))
+                 (some #(and (.isPublic ^MethodDeclaration %)
+                             (not (.isStatic ^MethodDeclaration %))
+                             (= "value" (.getNameAsString ^MethodDeclaration %))
+                             (empty? (.getParameters ^MethodDeclaration %))
+                             (= "String" (.asString (.getType ^MethodDeclaration %))))
+                       (.getMethods ^ClassOrInterfaceDeclaration type-decl))))))
     false))
 
 (defn union-protobuf-oneof?
@@ -2139,6 +2244,7 @@
         (collection-wrapper? type-decl)       :nested/collection-wrapper
         (instance? EnumDeclaration type-decl) :nested/enum
         (factory? type-decl)                  :nested/factory
+        (json-type-info-interface? type-decl) :nested/union-abstract
         (functional-interface? type-decl)      :nested/functional-interface
         (string-enum? type-decl)              :nested/string-enum
         (abstract-union? type-decl)           :nested/union-abstract
@@ -2171,6 +2277,7 @@
         (mutable-pojo? type-decl)              :mutable-pojo
         (instance? EnumDeclaration type-decl)  :enum
         (factory? type-decl)                   :factory
+        (json-type-info-interface? type-decl)  :union-abstract
         (functional-interface? type-decl)      :functional-interface
         (interface? type-decl)                 :interface
         (exception? type-decl)                 :read-only
@@ -2289,11 +2396,18 @@
            tag-field           (when (or (= category :union-tagged)
                                          (= category :nested/union-tagged))
                                  (extract-tag-field type-decl))
-           discriminator       (when (or (= category :variant-accessor)
-                                         (= category :variant-read-only)
-                                         (= category :nested/variant-read-only)
-                                         (= category :nested/variant-pojo))
-                                 (extract-discriminator type-decl))
+           [discriminator discriminator-key]
+           (cond
+             (or (= category :variant-accessor)
+                 (= category :variant-read-only)
+                 (= category :nested/variant-read-only)
+                 (= category :nested/variant-pojo))
+             [(extract-discriminator type-decl) nil]
+
+             (= category :accessor-with-builder)
+             (or (extract-singleton-discriminator type-decl) [nil nil])
+
+             :else [nil nil])
            resource-id?        (resource-identifier? type-decl)
            nested              (->> (.getMembers type-decl)
                                     (filter #(and (instance? TypeDeclaration %) (visible? % options)))
@@ -2316,6 +2430,10 @@
            annotations (extract-annotations type-decl)
            constructors (when (= kind :class)
                           (extract-constructors type-decl solver options all-type-params hidden-nested))
+           checked-fields (when (and (= kind :class) (= category :accessor-with-builder))
+                            (into (sorted-set)
+                                  (mapcat extract-checked-fields)
+                                  (.getConstructors ^ClassOrInterfaceDeclaration type-decl)))
            methods (extract-methods type-decl solver options all-type-params)
            adders (when (= category :nested/builder)
                     (extract-builder-adders type-decl solver options all-type-params))
@@ -2348,10 +2466,12 @@
          (seq extends) (assoc :extends extends)
          (seq implements) (assoc :implements implements)
          (seq constructors) (assoc :constructors constructors)
+         (seq checked-fields) (assoc :checked-fields checked-fields)
          resource-id? (assoc :resource-identifier? true)
          payload-field (assoc :payload-field payload-field)
          tag-field (assoc :tag-field tag-field)
          discriminator (assoc :discriminator discriminator)
+         discriminator-key (assoc :discriminator-key discriminator-key)
          (= kind :enum) (assoc :values (extract-enum-constants type-decl)))))))
 
 (defn parse

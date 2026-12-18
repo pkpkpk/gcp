@@ -316,9 +316,14 @@
                            (fn [acc k]
                              (let [{:keys [doc returnType] :as getter} (get-in node [:getters-by-key k])
                                    _ (assert (some? getter) (str "missing read-only :getters-by-key " k))
-                                   opts (cond-> {:optional true :read-only? true}
-                                          doc (assoc :getter-doc doc))]
-                               (assoc acc k {:opts opts :schema (type-schema deps returnType)})))
+                                   disc-key (or (:discriminator-key node) :type)]
+                               (if (and (:discriminator node) (= k disc-key))
+                                 (assoc acc k {:opts (cond-> {:read-only? true}
+                                                       doc (assoc :getter-doc doc))
+                                               :schema [:= (:discriminator node)]})
+                                 (assoc acc k {:opts (cond-> {:optional true :read-only? true}
+                                                       doc (assoc :getter-doc doc))
+                                               :schema (type-schema deps returnType)}))))
                            (sorted-map)
                            (:keys/read-only node))
         fields           (into (sorted-map) (merge required-fields optional-fields read-only-fields))]
