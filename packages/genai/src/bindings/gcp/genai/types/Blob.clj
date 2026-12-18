@@ -5,13 +5,13 @@
    :file-git-sha "7af0777878476d8b84442583446c65d4c4ab1b57"
    :fqcn "com.google.genai.types.Blob"
    :gcp.dev/certification
-     {:base-seed 1797534278328
+     {:base-seed 1797599501336
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534278328 :standard 1797534278329 :stress 1797534278330}
+        {:smoke 1797599501336 :standard 1797599501337 :stress 1797599501338}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:39.204358346Z"}}
+      :timestamp "2026-12-18T13:11:42.265750913Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Blob Blob$Builder]))
 

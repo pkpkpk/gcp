@@ -4,13 +4,13 @@
    :file-git-sha "cd173282e8cd4f18253bfafdad56a2c73e324602"
    :fqcn "com.google.genai.types.SpeechConfig"
    :gcp.dev/certification
-     {:base-seed 1797534450304
+     {:base-seed 1797599897715
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534450304 :standard 1797534450305 :stress 1797534450306}
+        {:smoke 1797599897715 :standard 1797599897716 :stress 1797599897717}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:07:31.317543509Z"}}
+      :timestamp "2026-12-18T13:18:19.692990479Z"}}
   (:require [gcp.genai.types.MultiSpeakerVoiceConfig :as
              MultiSpeakerVoiceConfig]
             [gcp.genai.types.TextNormalization :as TextNormalization]

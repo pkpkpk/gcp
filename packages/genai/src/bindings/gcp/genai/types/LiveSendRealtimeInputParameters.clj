@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.LiveSendRealtimeInputParameters"
    :gcp.dev/certification
-     {:base-seed 1797534637286
+     {:base-seed 1797600134821
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534637286 :standard 1797534637287 :stress 1797534637288}
+        {:smoke 1797600134821 :standard 1797600134822 :stress 1797600134823}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:38.306315430Z"}}
+      :timestamp "2026-12-18T13:22:15.897352509Z"}}
   (:require [gcp.genai.types.ActivityEnd :as ActivityEnd]
             [gcp.genai.types.ActivityStart :as ActivityStart]
             [gcp.genai.types.Blob :as Blob]

@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfigHybridSearch"
    :gcp.dev/certification
-     {:base-seed 1797534250205
+     {:base-seed 1797598529746
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534250205 :standard 1797534250206 :stress 1797534250207}
+        {:smoke 1797598529746 :standard 1797598529747 :stress 1797598529748}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:11.190445165Z"}}
+      :timestamp "2026-12-18T12:55:30.717557269Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types RagRetrievalConfigHybridSearch
             RagRetrievalConfigHybridSearch$Builder]))

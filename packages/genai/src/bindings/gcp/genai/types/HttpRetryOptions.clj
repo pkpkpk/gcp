@@ -4,13 +4,13 @@
    :file-git-sha "127b85ceb5cf9dcd5038fa44f43a756a3f90d22d"
    :fqcn "com.google.genai.types.HttpRetryOptions"
    :gcp.dev/certification
-     {:base-seed 1797534220134
+     {:base-seed 1797598476480
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534220134 :standard 1797534220135 :stress 1797534220136}
+        {:smoke 1797598476480 :standard 1797598476481 :stress 1797598476482}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:03:41.040731595Z"}}
+      :timestamp "2026-12-18T12:54:37.319345625Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types HttpRetryOptions HttpRetryOptions$Builder]))
 

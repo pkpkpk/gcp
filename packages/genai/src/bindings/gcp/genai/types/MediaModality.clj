@@ -4,13 +4,13 @@
    :file-git-sha "df1288b41fb885186781caa62321085034cac6eb"
    :fqcn "com.google.genai.types.MediaModality"
    :gcp.dev/certification
-     {:base-seed 1797534262067
+     {:base-seed 1797598551635
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534262067 :standard 1797534262068 :stress 1797534262069}
+        {:smoke 1797598551635 :standard 1797598551636 :stress 1797598551637}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:22.943240637Z"}}
+      :timestamp "2026-12-18T12:55:52.487020861Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types MediaModality MediaModality$Known]))
 

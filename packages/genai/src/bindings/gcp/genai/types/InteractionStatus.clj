@@ -4,13 +4,13 @@
    :file-git-sha "8259f12284375218b940a9ac71c9aaef09f92da5"
    :fqcn "com.google.genai.types.InteractionStatus"
    :gcp.dev/certification
-     {:base-seed 1797534490435
+     {:base-seed 1797599948232
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534490435 :standard 1797534490436 :stress 1797534490437}
+        {:smoke 1797599948232 :standard 1797599948233 :stress 1797599948234}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:08:11.354118961Z"}}
+      :timestamp "2026-12-18T13:19:09.176958279Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types InteractionStatus InteractionStatus$Known]))
 

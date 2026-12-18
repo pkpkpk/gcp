@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.DeleteDocumentConfig"
    :gcp.dev/certification
-     {:base-seed 1797534630999
+     {:base-seed 1797600126936
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534630999 :standard 1797534631000 :stress 1797534631001}
+        {:smoke 1797600126936 :standard 1797600126937 :stress 1797600126938}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:31.930510819Z"}}
+      :timestamp "2026-12-18T13:22:07.917345685Z"}}
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types DeleteDocumentConfig

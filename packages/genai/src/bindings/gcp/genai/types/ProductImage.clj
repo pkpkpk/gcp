@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ProductImage"
    :gcp.dev/certification
-     {:base-seed 1797534392665
+     {:base-seed 1797599805471
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534392665 :standard 1797534392666 :stress 1797534392667}
+        {:smoke 1797599805471 :standard 1797599805472 :stress 1797599805473}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:06:33.564719922Z"}}
+      :timestamp "2026-12-18T13:16:46.426468855Z"}}
   (:require [gcp.genai.types.Image :as Image]
             [gcp.global :as global])
   (:import [com.google.genai.types ProductImage ProductImage$Builder]))

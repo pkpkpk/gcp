@@ -4,13 +4,13 @@
    :file-git-sha "5716305543f07985b191b54882156a8385f35ea0"
    :fqcn "com.google.genai.types.HarmCategory"
    :gcp.dev/certification
-     {:base-seed 1797534436453
+     {:base-seed 1797599857388
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534436453 :standard 1797534436454 :stress 1797534436455}
+        {:smoke 1797599857388 :standard 1797599857389 :stress 1797599857390}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:07:17.386602929Z"}}
+      :timestamp "2026-12-18T13:17:38.220427464Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types HarmCategory HarmCategory$Known]))
 

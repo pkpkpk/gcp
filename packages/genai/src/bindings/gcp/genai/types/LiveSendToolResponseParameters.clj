@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.LiveSendToolResponseParameters"
    :gcp.dev/certification
-     {:base-seed 1797534681709
+     {:base-seed 1797600188509
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534681709 :standard 1797534681710 :stress 1797534681711}
+        {:smoke 1797600188509 :standard 1797600188510 :stress 1797600188511}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:11:22.775166882Z"}}
+      :timestamp "2026-12-18T13:23:09.619694956Z"}}
   (:require [gcp.genai.types.FunctionResponse :as FunctionResponse]
             [gcp.global :as global])
   (:import [com.google.genai.types LiveSendToolResponseParameters

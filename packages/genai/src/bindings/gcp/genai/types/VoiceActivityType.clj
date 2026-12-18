@@ -4,13 +4,13 @@
    :file-git-sha "5ffcf2b20c95bf7cd84070700383b105e849d7a3"
    :fqcn "com.google.genai.types.VoiceActivityType"
    :gcp.dev/certification
-     {:base-seed 1797534586686
+     {:base-seed 1797600069524
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534586686 :standard 1797534586687 :stress 1797534586688}
+        {:smoke 1797600069524 :standard 1797600069525 :stress 1797600069526}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:09:47.620800592Z"}}
+      :timestamp "2026-12-18T13:21:10.467969763Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types VoiceActivityType VoiceActivityType$Known]))
 

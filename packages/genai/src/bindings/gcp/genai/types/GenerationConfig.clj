@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GenerationConfig"
    :gcp.dev/certification
-     {:base-seed 1797534695110
+     {:base-seed 1797600208868
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534695110 :standard 1797534695111 :stress 1797534695112}
+        {:smoke 1797600208868 :standard 1797600208869 :stress 1797600208870}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:11:36.381610106Z"}}
+      :timestamp "2026-12-18T13:23:30.226033818Z"}}
   (:require [gcp.genai.types.AudioTranscriptionConfig :as
              AudioTranscriptionConfig]
             [gcp.genai.types.GenerationConfigRoutingConfig :as

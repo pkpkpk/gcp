@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ExternalApiElasticSearchParams"
    :gcp.dev/certification
-     {:base-seed 1797534241262
+     {:base-seed 1797598513694
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534241262 :standard 1797534241263 :stress 1797534241264}
+        {:smoke 1797598513694 :standard 1797598513695 :stress 1797598513696}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:02.140902179Z"}}
+      :timestamp "2026-12-18T12:55:14.521032844Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ExternalApiElasticSearchParams
             ExternalApiElasticSearchParams$Builder]))

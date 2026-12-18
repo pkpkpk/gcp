@@ -4,13 +4,13 @@
    :file-git-sha "c229a62034f1f195fa662fde617da1a1761b5950"
    :fqcn "com.google.genai.types.SpeechMetadata"
    :gcp.dev/certification
-     {:base-seed 1797534312625
+     {:base-seed 1797599543599
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534312625 :standard 1797534312626 :stress 1797534312627}
+        {:smoke 1797599543599 :standard 1797599543600 :stress 1797599543601}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:05:13.512861247Z"}}
+      :timestamp "2026-12-18T13:12:24.477992679Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types SpeechMetadata SpeechMetadata$Builder]))
 

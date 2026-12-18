@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.GenerationConfigRoutingConfigAutoRoutingMode"
    :gcp.dev/certification
-     {:base-seed 1797534411017
+     {:base-seed 1797599826288
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534411017 :standard 1797534411018 :stress 1797534411019}
+        {:smoke 1797599826288 :standard 1797599826289 :stress 1797599826290}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:06:51.956955714Z"}}
+      :timestamp "2026-12-18T13:17:07.188563116Z"}}
   (:require [gcp.genai.types.ModelRoutingPreference :as ModelRoutingPreference]
             [gcp.global :as global])
   (:import [com.google.genai.types GenerationConfigRoutingConfigAutoRoutingMode

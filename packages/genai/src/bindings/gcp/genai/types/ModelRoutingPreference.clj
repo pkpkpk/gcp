@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ModelRoutingPreference"
    :gcp.dev/certification
-     {:base-seed 1797534409512
+     {:base-seed 1797599824398
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534409512 :standard 1797534409513 :stress 1797534409514}
+        {:smoke 1797599824398 :standard 1797599824399 :stress 1797599824400}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:06:50.441057788Z"}}
+      :timestamp "2026-12-18T13:17:05.311404841Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ModelRoutingPreference
             ModelRoutingPreference$Known]))

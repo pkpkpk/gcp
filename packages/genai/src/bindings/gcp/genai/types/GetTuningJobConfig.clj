@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GetTuningJobConfig"
    :gcp.dev/certification
-     {:base-seed 1797534654880
+     {:base-seed 1797600155973
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534654880 :standard 1797534654881 :stress 1797534654882}
+        {:smoke 1797600155973 :standard 1797600155974 :stress 1797600155975}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:55.868956377Z"}}
+      :timestamp "2026-12-18T13:22:36.929247561Z"}}
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types GetTuningJobConfig

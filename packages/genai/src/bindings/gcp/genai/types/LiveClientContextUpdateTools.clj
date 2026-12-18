@@ -5,13 +5,13 @@
    :file-git-sha "89ef7e58d273fb42c02593e57ed60f98d2fe35c5"
    :fqcn "com.google.genai.types.LiveClientContextUpdateTools"
    :gcp.dev/certification
-     {:base-seed 1797534582666
+     {:base-seed 1797600064630
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534582666 :standard 1797534582667 :stress 1797534582668}
+        {:smoke 1797600064630 :standard 1797600064631 :stress 1797600064632}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:09:43.772305652Z"}}
+      :timestamp "2026-12-18T13:21:05.785981223Z"}}
   (:require [gcp.genai.types.Tool :as Tool]
             [gcp.global :as global])
   (:import [com.google.genai.types LiveClientContextUpdateTools

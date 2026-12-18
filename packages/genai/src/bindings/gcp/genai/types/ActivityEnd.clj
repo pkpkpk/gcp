@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ActivityEnd"
    :gcp.dev/certification
-     {:base-seed 1797534634251
+     {:base-seed 1797600130956
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534634251 :standard 1797534634252 :stress 1797534634253}
+        {:smoke 1797600130956 :standard 1797600130957 :stress 1797600130958}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:35.173460339Z"}}
+      :timestamp "2026-12-18T13:22:11.913110776Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ActivityEnd ActivityEnd$Builder]))
 

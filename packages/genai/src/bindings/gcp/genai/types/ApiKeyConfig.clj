@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ApiKeyConfig"
    :gcp.dev/certification
-     {:base-seed 1797534232219
+     {:base-seed 1797598497828
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534232219 :standard 1797534232220 :stress 1797534232221}
+        {:smoke 1797598497828 :standard 1797598497829 :stress 1797598497830}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:03:53.133943666Z"}}
+      :timestamp "2026-12-18T12:54:58.690420281Z"}}
   (:require [gcp.genai.types.HttpElementLocation :as HttpElementLocation]
             [gcp.global :as global])
   (:import [com.google.genai.types ApiKeyConfig ApiKeyConfig$Builder]))

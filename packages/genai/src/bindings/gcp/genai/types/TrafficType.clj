@@ -5,13 +5,13 @@
    :file-git-sha "7af0777878476d8b84442583446c65d4c4ab1b57"
    :fqcn "com.google.genai.types.TrafficType"
    :gcp.dev/certification
-     {:base-seed 1797534266510
+     {:base-seed 1797598559689
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534266510 :standard 1797534266511 :stress 1797534266512}
+        {:smoke 1797598559689 :standard 1797598559690 :stress 1797598559691}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:27.343232247Z"}}
+      :timestamp "2026-12-18T12:56:00.546745949Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types TrafficType TrafficType$Known]))
 

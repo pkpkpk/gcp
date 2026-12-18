@@ -5,13 +5,13 @@
    :file-git-sha "7af0777878476d8b84442583446c65d4c4ab1b57"
    :fqcn "com.google.genai.types.VideoResponseFormat"
    :gcp.dev/certification
-     {:base-seed 1797534599166
+     {:base-seed 1797600084727
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534599166 :standard 1797534599167 :stress 1797534599168}
+        {:smoke 1797600084727 :standard 1797600084728 :stress 1797600084729}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:00.168465296Z"}}
+      :timestamp "2026-12-18T13:21:25.703054399Z"}}
   (:require [gcp.genai.types.AspectRatio :as AspectRatio]
             [gcp.genai.types.Delivery :as Delivery]
             [gcp.global :as global])

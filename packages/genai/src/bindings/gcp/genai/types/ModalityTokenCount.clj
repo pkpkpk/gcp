@@ -5,13 +5,13 @@
    :file-git-sha "df1288b41fb885186781caa62321085034cac6eb"
    :fqcn "com.google.genai.types.ModalityTokenCount"
    :gcp.dev/certification
-     {:base-seed 1797534263561
+     {:base-seed 1797598554332
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534263561 :standard 1797534263562 :stress 1797534263563}
+        {:smoke 1797598554332 :standard 1797598554333 :stress 1797598554334}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:24.423905508Z"}}
+      :timestamp "2026-12-18T12:55:55.169244878Z"}}
   (:require [gcp.genai.types.MediaModality :as MediaModality]
             [gcp.global :as global])
   (:import [com.google.genai.types ModalityTokenCount

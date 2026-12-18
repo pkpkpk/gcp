@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GetDocumentConfig"
    :gcp.dev/certification
-     {:base-seed 1797534677032
+     {:base-seed 1797600182789
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534677032 :standard 1797534677033 :stress 1797534677034}
+        {:smoke 1797600182789 :standard 1797600182790 :stress 1797600182791}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:11:18.009564617Z"}}
+      :timestamp "2026-12-18T13:23:03.733633523Z"}}
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types GetDocumentConfig

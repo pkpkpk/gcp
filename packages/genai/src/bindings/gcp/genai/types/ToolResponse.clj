@@ -5,13 +5,13 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.ToolResponse"
    :gcp.dev/certification
-     {:base-seed 1797534317322
+     {:base-seed 1797599549210
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534317322 :standard 1797534317323 :stress 1797534317324}
+        {:smoke 1797599549210 :standard 1797599549211 :stress 1797599549212}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:05:18.202567517Z"}}
+      :timestamp "2026-12-18T13:12:30.137270712Z"}}
   (:require [gcp.genai.types.ToolType :as ToolType]
             [gcp.global :as global])
   (:import [com.google.genai.types ToolResponse ToolResponse$Builder]))

@@ -4,13 +4,13 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.ImageSize"
    :gcp.dev/certification
-     {:base-seed 1797534594547
+     {:base-seed 1797600078971
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534594547 :standard 1797534594548 :stress 1797534594549}
+        {:smoke 1797600078971 :standard 1797600078972 :stress 1797600078973}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:09:55.468446817Z"}}
+      :timestamp "2026-12-18T13:21:19.894432435Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ImageSize ImageSize$Known]))
 

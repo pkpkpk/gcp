@@ -4,13 +4,13 @@
    :file-git-sha "b0712f63d8d91427e5c92c50162265757bff4b33"
    :fqcn "com.google.genai.types.LanguageHints"
    :gcp.dev/certification
-     {:base-seed 1797534404867
+     {:base-seed 1797599818751
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534404867 :standard 1797534404868 :stress 1797534404869}
+        {:smoke 1797599818751 :standard 1797599818752 :stress 1797599818753}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:06:45.786833487Z"}}
+      :timestamp "2026-12-18T13:16:59.651482558Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types LanguageHints LanguageHints$Builder]))
 

@@ -4,13 +4,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.TuningDataset"
    :gcp.dev/certification
-     {:base-seed 1797534680169
+     {:base-seed 1797600186625
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534680169 :standard 1797534680170 :stress 1797534680171}
+        {:smoke 1797600186625 :standard 1797600186626 :stress 1797600186627}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:11:21.106934832Z"}}
+      :timestamp "2026-12-18T13:23:07.551350033Z"}}
   (:require [gcp.genai.types.TuningExample :as TuningExample]
             [gcp.global :as global])
   (:import [com.google.genai.types TuningDataset TuningDataset$Builder]))

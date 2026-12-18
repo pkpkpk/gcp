@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.SafetyAttributes"
    :gcp.dev/certification
-     {:base-seed 1797534400271
+     {:base-seed 1797599815031
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534400271 :standard 1797534400272 :stress 1797534400273}
+        {:smoke 1797599815031 :standard 1797599815032 :stress 1797599815033}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:06:41.212374294Z"}}
+      :timestamp "2026-12-18T13:16:55.960516212Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types SafetyAttributes SafetyAttributes$Builder]))
 

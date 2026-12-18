@@ -5,13 +5,13 @@
    :file-git-sha "ac0e49e187ecbda2b58d10e60161b3ab6fd24667"
    :fqcn "com.google.genai.types.WebhookConfig"
    :gcp.dev/certification
-     {:base-seed 1797534398764
+     {:base-seed 1797599813150
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534398764 :standard 1797534398765 :stress 1797534398766}
+        {:smoke 1797599813150 :standard 1797599813151 :stress 1797599813152}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:06:39.647033209Z"}}
+      :timestamp "2026-12-18T13:16:54.068971100Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types WebhookConfig WebhookConfig$Builder]))
 

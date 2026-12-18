@@ -5,13 +5,13 @@
    :file-git-sha "abcf4bb55883c6a7cb26c488c6a737c22aa40a71"
    :fqcn "com.google.genai.types.LiveServerSetupComplete"
    :gcp.dev/certification
-     {:base-seed 1797534643802
+     {:base-seed 1797600142684
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534643802 :standard 1797534643803 :stress 1797534643804}
+        {:smoke 1797600142684 :standard 1797600142685 :stress 1797600142686}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:44.757223812Z"}}
+      :timestamp "2026-12-18T13:22:23.605136422Z"}}
   (:require [gcp.genai.types.VoiceConsentSignature :as VoiceConsentSignature]
             [gcp.global :as global])
   (:import [com.google.genai.types LiveServerSetupComplete

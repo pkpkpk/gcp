@@ -4,13 +4,13 @@
    :file-git-sha "5716305543f07985b191b54882156a8385f35ea0"
    :fqcn "com.google.genai.types.AuthToken"
    :gcp.dev/certification
-     {:base-seed 1797534667551
+     {:base-seed 1797600171230
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534667551 :standard 1797534667552 :stress 1797534667553}
+        {:smoke 1797600171230 :standard 1797600171231 :stress 1797600171232}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:11:08.474062312Z"}}
+      :timestamp "2026-12-18T13:22:52.159507158Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AuthToken AuthToken$Builder]))
 

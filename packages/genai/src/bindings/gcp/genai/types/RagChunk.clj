@@ -5,13 +5,13 @@
    :file-git-sha "d4b0867de323902cad5e8c7e4085a937f6c4aa25"
    :fqcn "com.google.genai.types.RagChunk"
    :gcp.dev/certification
-     {:base-seed 1797534474608
+     {:base-seed 1797599928660
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534474608 :standard 1797534474609 :stress 1797534474610}
+        {:smoke 1797599928660 :standard 1797599928661 :stress 1797599928662}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:07:55.538597988Z"}}
+      :timestamp "2026-12-18T13:18:49.594604680Z"}}
   (:require [gcp.genai.types.RagChunkPageSpan :as RagChunkPageSpan]
             [gcp.global :as global])
   (:import [com.google.genai.types RagChunk RagChunk$Builder]))

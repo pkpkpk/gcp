@@ -4,13 +4,13 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.VideoMetadataContentLayer"
    :gcp.dev/certification
-     {:base-seed 1797534302001
+     {:base-seed 1797599530395
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534302001 :standard 1797534302002 :stress 1797534302003}
+        {:smoke 1797599530395 :standard 1797599530396 :stress 1797599530397}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:05:02.886780230Z"}}
+      :timestamp "2026-12-18T13:12:11.239421156Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types VideoMetadataContentLayer
             VideoMetadataContentLayer$Known]))

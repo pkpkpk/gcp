@@ -4,13 +4,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.LogprobsResultCandidate"
    :gcp.dev/certification
-     {:base-seed 1797534530199
+     {:base-seed 1797600001137
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534530199 :standard 1797534530200 :stress 1797534530201}
+        {:smoke 1797600001137 :standard 1797600001138 :stress 1797600001139}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:08:51.266421139Z"}}
+      :timestamp "2026-12-18T13:20:02.123460137Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types LogprobsResultCandidate
             LogprobsResultCandidate$Builder]))

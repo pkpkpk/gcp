@@ -5,13 +5,13 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.Behavior"
    :gcp.dev/certification
-     {:base-seed 1797534340805
+     {:base-seed 1797599741988
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534340805 :standard 1797534340806 :stress 1797534340807}
+        {:smoke 1797599741988 :standard 1797599741989 :stress 1797599741990}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:05:41.694792807Z"}}
+      :timestamp "2026-12-18T13:15:42.843957220Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Behavior Behavior$Known]))
 

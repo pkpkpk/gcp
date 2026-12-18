@@ -5,13 +5,13 @@
    :file-git-sha "a37253910516da0ccd4073f3ff677c8eb2224eff"
    :fqcn "com.google.genai.types.FunctionDeclaration"
    :gcp.dev/certification
-     {:base-seed 1797534345791
+     {:base-seed 1797599748162
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534345791 :standard 1797534345792 :stress 1797534345793}
+        {:smoke 1797599748162 :standard 1797599748163 :stress 1797599748164}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:05:46.796733944Z"}}
+      :timestamp "2026-12-18T13:15:49.249670418Z"}}
   (:require [gcp.genai.types.Behavior :as Behavior]
             [gcp.genai.types.Schema :as Schema]
             [gcp.global :as global])

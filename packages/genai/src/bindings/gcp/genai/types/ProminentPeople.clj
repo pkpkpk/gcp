@@ -5,13 +5,13 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.ProminentPeople"
    :gcp.dev/certification
-     {:base-seed 1797534421466
+     {:base-seed 1797599839240
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534421466 :standard 1797534421467 :stress 1797534421468}
+        {:smoke 1797599839240 :standard 1797599839241 :stress 1797599839242}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:07:02.375893560Z"}}
+      :timestamp "2026-12-18T13:17:20.094228563Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ProminentPeople ProminentPeople$Known]))
 

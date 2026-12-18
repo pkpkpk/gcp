@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.SegmentImageConfig"
    :gcp.dev/certification
-     {:base-seed 1797534728388
+     {:base-seed 1797600250531
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534728388 :standard 1797534728389 :stress 1797534728390}
+        {:smoke 1797600250531 :standard 1797600250532 :stress 1797600250533}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:12:09.374733930Z"}}
+      :timestamp "2026-12-18T13:24:11.595811953Z"}}
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.genai.types.SegmentMode :as SegmentMode]
             [gcp.global :as global])

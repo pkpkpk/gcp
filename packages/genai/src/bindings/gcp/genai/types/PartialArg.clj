@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.PartialArg"
    :gcp.dev/certification
-     {:base-seed 1797534288653
+     {:base-seed 1797599514303
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534288653 :standard 1797534288654 :stress 1797534288655}
+        {:smoke 1797599514303 :standard 1797599514304 :stress 1797599514305}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:49.537568807Z"}}
+      :timestamp "2026-12-18T13:11:55.122067489Z"}}
   (:require [gcp.genai.types.NullValue :as NullValue]
             [gcp.global :as global])
   (:import [com.google.genai.types PartialArg PartialArg$Builder]))

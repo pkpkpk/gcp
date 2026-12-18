@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.Part"
    :gcp.dev/certification
-     {:base-seed 1797534321806
+     {:base-seed 1797599594828
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534321806 :standard 1797534321807 :stress 1797534321808}
+        {:smoke 1797599594828 :standard 1797599594829 :stress 1797599594830}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:05:23.053848629Z"}}
+      :timestamp "2026-12-18T13:13:16.212615877Z"}}
   (:require [gcp.genai.types.AudioMetadata :as AudioMetadata]
             [gcp.genai.types.Blob :as Blob]
             [gcp.genai.types.CodeExecutionResult :as CodeExecutionResult]

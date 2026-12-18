@@ -5,13 +5,13 @@
    :file-git-sha "29724c1c022b1b273e5785abc42679b54aae2c4e"
    :fqcn "com.google.genai.types.FunctionResponseScheduling"
    :gcp.dev/certification
-     {:base-seed 1797534306626
+     {:base-seed 1797599536134
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534306626 :standard 1797534306627 :stress 1797534306628}
+        {:smoke 1797599536134 :standard 1797599536135 :stress 1797599536136}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:05:07.480084896Z"}}
+      :timestamp "2026-12-18T13:12:16.996539255Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types FunctionResponseScheduling
             FunctionResponseScheduling$Known]))

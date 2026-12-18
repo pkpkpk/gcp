@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfigRanking"
    :gcp.dev/certification
-     {:base-seed 1797534254741
+     {:base-seed 1797598537827
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534254741 :standard 1797534254742 :stress 1797534254743}
+        {:smoke 1797598537827 :standard 1797598537828 :stress 1797598537829}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:15.608209062Z"}}
+      :timestamp "2026-12-18T12:55:38.666215885Z"}}
   (:require [gcp.genai.types.RagRetrievalConfigRankingLlmRanker :as
              RagRetrievalConfigRankingLlmRanker]
             [gcp.genai.types.RagRetrievalConfigRankingRankService :as

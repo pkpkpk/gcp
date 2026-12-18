@@ -5,13 +5,13 @@
    :file-git-sha "a955c64ab69a3429e13de759fc332fb7984fd05c"
    :fqcn "com.google.genai.types.RequestCacheControlMode"
    :gcp.dev/certification
-     {:base-seed 1797534430438
+     {:base-seed 1797599850106
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534430438 :standard 1797534430439 :stress 1797534430440}
+        {:smoke 1797599850106 :standard 1797599850107 :stress 1797599850108}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:07:11.395817720Z"}}
+      :timestamp "2026-12-18T13:17:30.927220353Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types RequestCacheControlMode
             RequestCacheControlMode$Known]))

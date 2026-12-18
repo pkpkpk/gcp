@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.SpreadsheetMetadata"
    :gcp.dev/certification
-     {:base-seed 1797534300550
+     {:base-seed 1797599528630
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534300550 :standard 1797534300551 :stress 1797534300552}
+        {:smoke 1797599528630 :standard 1797599528631 :stress 1797599528632}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:05:01.426439442Z"}}
+      :timestamp "2026-12-18T13:12:09.479625357Z"}}
   (:require [gcp.genai.types.SpreadsheetMetadataContentLayer :as
              SpreadsheetMetadataContentLayer]
             [gcp.global :as global])

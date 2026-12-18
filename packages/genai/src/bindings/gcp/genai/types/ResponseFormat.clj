@@ -5,13 +5,13 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.ResponseFormat"
    :gcp.dev/certification
-     {:base-seed 1797534600756
+     {:base-seed 1797600086685
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534600756 :standard 1797534600757 :stress 1797534600758}
+        {:smoke 1797600086685 :standard 1797600086686 :stress 1797600086687}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:01.742808459Z"}}
+      :timestamp "2026-12-18T13:21:27.650018638Z"}}
   (:require [gcp.genai.types.AudioResponseFormat :as AudioResponseFormat]
             [gcp.genai.types.ImageResponseFormat :as ImageResponseFormat]
             [gcp.genai.types.TextResponseFormat :as TextResponseFormat]

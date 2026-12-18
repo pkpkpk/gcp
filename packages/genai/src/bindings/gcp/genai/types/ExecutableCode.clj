@@ -5,13 +5,13 @@
    :file-git-sha "5716305543f07985b191b54882156a8385f35ea0"
    :fqcn "com.google.genai.types.ExecutableCode"
    :gcp.dev/certification
-     {:base-seed 1797534284277
+     {:base-seed 1797599509028
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534284277 :standard 1797534284278 :stress 1797534284279}
+        {:smoke 1797599509028 :standard 1797599509029 :stress 1797599509030}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:45.144395851Z"}}
+      :timestamp "2026-12-18T13:11:49.819920683Z"}}
   (:require [gcp.genai.types.Language :as Language]
             [gcp.global :as global])
   (:import [com.google.genai.types ExecutableCode ExecutableCode$Builder]))

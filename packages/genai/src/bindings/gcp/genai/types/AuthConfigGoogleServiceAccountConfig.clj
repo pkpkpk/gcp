@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.AuthConfigGoogleServiceAccountConfig"
    :gcp.dev/certification
-     {:base-seed 1797534233699
+     {:base-seed 1797598500458
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534233699 :standard 1797534233700 :stress 1797534233701}
+        {:smoke 1797598500458 :standard 1797598500459 :stress 1797598500460}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:03:54.588565976Z"}}
+      :timestamp "2026-12-18T12:55:01.324506016Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AuthConfigGoogleServiceAccountConfig
             AuthConfigGoogleServiceAccountConfig$Builder]))

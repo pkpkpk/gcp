@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GenerateImagesResponse"
    :gcp.dev/certification
-     {:base-seed 1797534632598
+     {:base-seed 1797600128892
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534632598 :standard 1797534632599 :stress 1797534632600}
+        {:smoke 1797600128892 :standard 1797600128893 :stress 1797600128894}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:33.681728787Z"}}
+      :timestamp "2026-12-18T13:22:09.999986474Z"}}
   (:require [gcp.genai.types.GeneratedImage :as GeneratedImage]
             [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.genai.types.Image :as Image]

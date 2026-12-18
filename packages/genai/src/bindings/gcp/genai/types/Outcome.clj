@@ -4,13 +4,13 @@
    :file-git-sha "d4b0867de323902cad5e8c7e4085a937f6c4aa25"
    :fqcn "com.google.genai.types.Outcome"
    :gcp.dev/certification
-     {:base-seed 1797534273843
+     {:base-seed 1797598573248
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534273843 :standard 1797534273844 :stress 1797534273845}
+        {:smoke 1797598573248 :standard 1797598573249 :stress 1797598573250}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:34.736490283Z"}}
+      :timestamp "2026-12-18T12:56:14.167993342Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Outcome Outcome$Known]))
 

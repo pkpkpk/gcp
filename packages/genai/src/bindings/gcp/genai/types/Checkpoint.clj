@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.Checkpoint"
    :gcp.dev/certification
-     {:base-seed 1797534670746
+     {:base-seed 1797600175026
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534670746 :standard 1797534670747 :stress 1797534670748}
+        {:smoke 1797600175026 :standard 1797600175027 :stress 1797600175028}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:11:11.698313116Z"}}
+      :timestamp "2026-12-18T13:22:55.970607998Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Checkpoint Checkpoint$Builder]))
 

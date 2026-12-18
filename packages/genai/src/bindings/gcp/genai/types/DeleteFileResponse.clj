@@ -4,13 +4,13 @@
    :file-git-sha "9bd8ae3fdb974845710493a1f38d5eeef4f993c5"
    :fqcn "com.google.genai.types.DeleteFileResponse"
    :gcp.dev/certification
-     {:base-seed 1797534658120
+     {:base-seed 1797600159789
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534658120 :standard 1797534658121 :stress 1797534658122}
+        {:smoke 1797600159789 :standard 1797600159790 :stress 1797600159791}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:59.064837966Z"}}
+      :timestamp "2026-12-18T13:22:40.707178297Z"}}
   (:require [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.global :as global])
   (:import [com.google.genai.types DeleteFileResponse

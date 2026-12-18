@@ -4,13 +4,13 @@
    :file-git-sha "e089fcb3d99a03cc1ecb7786b8ef58966c25ac4d"
    :fqcn "com.google.genai.types.GenerateVideosConfig"
    :gcp.dev/certification
-     {:base-seed 1797534771264
+     {:base-seed 1797600303692
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534771264 :standard 1797534771265 :stress 1797534771266}
+        {:smoke 1797600303692 :standard 1797600303693 :stress 1797600303694}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:12:52.290324137Z"}}
+      :timestamp "2026-12-18T13:25:04.778968100Z"}}
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.genai.types.Image :as Image]
             [gcp.genai.types.ImageResizeMode :as ImageResizeMode]

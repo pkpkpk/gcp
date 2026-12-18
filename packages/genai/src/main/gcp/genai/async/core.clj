@@ -1,6 +1,7 @@
 (ns gcp.genai.async.core
   "Core async helpers for gcp.genai.async (client.async.*), returning CompletableFuture."
   (:require
+   [gcp.genai.decisions.core :as decisions-core]
    [gcp.genai.types.AuthToken :as AuthToken]
    [gcp.genai.types.BatchJob :as BatchJob]
    [gcp.genai.types.BatchJobSource :as BatchJobSource]
@@ -153,3 +154,11 @@
   ([^Client cli ^String model config]
    (let [cfg (when config (GenerateContentConfig/from-edn config))]
      (.create (.chats (.async cli)) model cfg))))
+
+(defn create-decision
+  "Asynchronously evaluates a batch of structured decision questions, returning a CompletableFuture of EDN."
+  (^CompletableFuture [^Client cli request]
+   (create-decision cli request nil))
+  (^CompletableFuture [^Client cli request opts]
+   (then-edn (.create (.decisions (.async cli)) (decisions-core/->op-request request opts))
+             decisions-core/unwrap-response)))

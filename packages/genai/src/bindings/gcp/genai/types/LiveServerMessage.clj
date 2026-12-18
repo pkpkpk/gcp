@@ -4,13 +4,13 @@
    :file-git-sha "5ffcf2b20c95bf7cd84070700383b105e849d7a3"
    :fqcn "com.google.genai.types.LiveServerMessage"
    :gcp.dev/certification
-     {:base-seed 1797534777538
+     {:base-seed 1797600311677
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534777538 :standard 1797534777539 :stress 1797534777540}
+        {:smoke 1797600311677 :standard 1797600311678 :stress 1797600311679}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:12:59.477907608Z"}}
+      :timestamp "2026-12-18T13:25:13.575497614Z"}}
   (:require [gcp.genai.types.LiveServerContent :as LiveServerContent]
             [gcp.genai.types.LiveServerGoAway :as LiveServerGoAway]
             [gcp.genai.types.LiveServerSessionResumptionUpdate :as

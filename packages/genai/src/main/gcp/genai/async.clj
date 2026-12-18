@@ -90,3 +90,12 @@
   ([model] (core/create-chat (genai-core/client) model))
   ([model config] (core/create-chat (genai-core/client) model config))
   ([^Client cli model config] (core/create-chat cli model config)))
+
+(defn create-decision
+  "Asynchronously evaluates a batch of structured decision questions, returning a CompletableFuture of EDN."
+  ([request] (core/create-decision (genai-core/client) request))
+  ([cli-or-request request-or-opts]
+   (if (instance? Client cli-or-request)
+     (core/create-decision cli-or-request request-or-opts)
+     (core/create-decision (genai-core/client) cli-or-request request-or-opts)))
+  ([^Client cli request opts] (core/create-decision cli request opts)))

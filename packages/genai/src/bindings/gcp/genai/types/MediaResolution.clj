@@ -5,13 +5,13 @@
    :file-git-sha "db8f5b5002559246cbf87223dbc327aa1bee341c"
    :fqcn "com.google.genai.types.MediaResolution"
    :gcp.dev/certification
-     {:base-seed 1797534424526
+     {:base-seed 1797599842901
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534424526 :standard 1797534424527 :stress 1797534424528}
+        {:smoke 1797599842901 :standard 1797599842902 :stress 1797599842903}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:07:05.428652360Z"}}
+      :timestamp "2026-12-18T13:17:23.726268353Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types MediaResolution MediaResolution$Known]))
 

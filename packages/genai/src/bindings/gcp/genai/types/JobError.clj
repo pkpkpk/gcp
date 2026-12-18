@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.JobError"
    :gcp.dev/certification
-     {:base-seed 1797534516304
+     {:base-seed 1797599979884
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534516304 :standard 1797534516305 :stress 1797534516306}
+        {:smoke 1797599979884 :standard 1797599979885 :stress 1797599979886}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:08:37.212101421Z"}}
+      :timestamp "2026-12-18T13:19:40.817438765Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types JobError JobError$Builder]))
 

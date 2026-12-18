@@ -5,13 +5,13 @@
    :file-git-sha "2347e267945652b473a9c04e3935000944a630b1"
    :fqcn "com.google.genai.types.RealtimeInputConfig"
    :gcp.dev/certification
-     {:base-seed 1797534622711
+     {:base-seed 1797600117280
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534622711 :standard 1797534622712 :stress 1797534622713}
+        {:smoke 1797600117280 :standard 1797600117281 :stress 1797600117282}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:23.850869517Z"}}
+      :timestamp "2026-12-18T13:21:58.230628084Z"}}
   (:require [gcp.genai.types.ActivityHandling :as ActivityHandling]
             [gcp.genai.types.AutomaticActivityDetection :as
              AutomaticActivityDetection]

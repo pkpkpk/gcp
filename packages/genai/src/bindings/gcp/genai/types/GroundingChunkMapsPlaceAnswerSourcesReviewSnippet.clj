@@ -5,13 +5,13 @@
    :fqcn
      "com.google.genai.types.GroundingChunkMapsPlaceAnswerSourcesReviewSnippet"
    :gcp.dev/certification
-     {:base-seed 1797534463646
+     {:base-seed 1797599915107
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534463646 :standard 1797534463647 :stress 1797534463648}
+        {:smoke 1797599915107 :standard 1797599915108 :stress 1797599915109}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:07:44.572607134Z"}}
+      :timestamp "2026-12-18T13:18:36.068411572Z"}}
   (:require
     [gcp.genai.types.GroundingChunkMapsPlaceAnswerSourcesAuthorAttribution :as
      GroundingChunkMapsPlaceAnswerSourcesAuthorAttribution]

@@ -4,13 +4,13 @@
    :file-git-sha "bf99a9215fe6035a702091263ab89bdea204f77e"
    :fqcn "com.google.genai.types.RetrievalConfig"
    :gcp.dev/certification
-     {:base-seed 1797534270940
+     {:base-seed 1797598567879
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534270940 :standard 1797534270941 :stress 1797534270942}
+        {:smoke 1797598567879 :standard 1797598567880 :stress 1797598567881}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:04:31.867313577Z"}}
+      :timestamp "2026-12-18T12:56:08.780679711Z"}}
   (:require [gcp.genai.types.LatLng :as LatLng]
             [gcp.global :as global])
   (:import [com.google.genai.types RetrievalConfig RetrievalConfig$Builder]))

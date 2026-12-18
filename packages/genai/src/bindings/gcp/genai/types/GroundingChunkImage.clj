@@ -5,13 +5,13 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.GroundingChunkImage"
    :gcp.dev/certification
-     {:base-seed 1797534460627
+     {:base-seed 1797599911251
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534460627 :standard 1797534460628 :stress 1797534460629}
+        {:smoke 1797599911251 :standard 1797599911252 :stress 1797599911253}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:07:41.526412318Z"}}
+      :timestamp "2026-12-18T13:18:32.189259623Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types GroundingChunkImage
             GroundingChunkImage$Builder]))

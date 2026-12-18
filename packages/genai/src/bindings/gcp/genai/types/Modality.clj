@@ -4,13 +4,13 @@
    :file-git-sha "db8f5b5002559246cbf87223dbc327aa1bee341c"
    :fqcn "com.google.genai.types.Modality"
    :gcp.dev/certification
-     {:base-seed 1797534613374
+     {:base-seed 1797600105875
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534613374 :standard 1797534613375 :stress 1797534613376}
+        {:smoke 1797600105875 :standard 1797600105876 :stress 1797600105877}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:14.330240985Z"}}
+      :timestamp "2026-12-18T13:21:46.818405801Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Modality Modality$Known]))
 

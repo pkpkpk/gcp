@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.SafetySetting"
    :gcp.dev/certification
-     {:base-seed 1797534438036
+     {:base-seed 1797599859189
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534438036 :standard 1797534438037 :stress 1797534438038}
+        {:smoke 1797599859189 :standard 1797599859190 :stress 1797599859191}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:07:19.044337405Z"}}
+      :timestamp "2026-12-18T13:17:40.040707185Z"}}
   (:require [gcp.genai.types.HarmBlockMethod :as HarmBlockMethod]
             [gcp.genai.types.HarmBlockThreshold :as HarmBlockThreshold]
             [gcp.genai.types.HarmCategory :as HarmCategory]

@@ -5,13 +5,13 @@
    :file-git-sha "55a92c6e817e7b63911fca009580922a0888d4de"
    :fqcn "com.google.genai.types.UpscaleImageConfig"
    :gcp.dev/certification
-     {:base-seed 1797534389412
+     {:base-seed 1797599801684
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534389412 :standard 1797534389413 :stress 1797534389414}
+        {:smoke 1797599801684 :standard 1797599801685 :stress 1797599801686}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:06:30.361607664Z"}}
+      :timestamp "2026-12-18T13:16:42.649582039Z"}}
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.genai.types.PersonGeneration :as PersonGeneration]
             [gcp.genai.types.SafetyFilterLevel :as SafetyFilterLevel]

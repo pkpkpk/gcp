@@ -4,13 +4,13 @@
    :file-git-sha "19c39fc2f01ecca870e7ddc0940c6fc8ce2cbabd"
    :fqcn "com.google.genai.types.WordInfo"
    :gcp.dev/certification
-     {:base-seed 1797534318767
+     {:base-seed 1797599551041
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534318767 :standard 1797534318768 :stress 1797534318769}
+        {:smoke 1797599551041 :standard 1797599551042 :stress 1797599551043}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:05:19.669204415Z"}}
+      :timestamp "2026-12-18T13:12:31.948025893Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types WordInfo WordInfo$Builder]))
 

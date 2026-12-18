@@ -5,13 +5,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.ContentEmbeddingStatistics"
    :gcp.dev/certification
-     {:base-seed 1797534517796
+     {:base-seed 1797599981760
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534517796 :standard 1797534517797 :stress 1797534517798}
+        {:smoke 1797599981760 :standard 1797599981761 :stress 1797599981762}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:08:38.775423740Z"}}
+      :timestamp "2026-12-18T13:19:42.744874914Z"}}
   (:require [gcp.genai.types.ModalityTokenCount :as ModalityTokenCount]
             [gcp.global :as global])
   (:import [com.google.genai.types ContentEmbeddingStatistics

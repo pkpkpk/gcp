@@ -4,13 +4,13 @@
    :file-git-sha "5f70d375ff234e628d64562c4811ab7f3f52b472"
    :fqcn "com.google.genai.types.BatchJobOutputInfo"
    :gcp.dev/certification
-     {:base-seed 1797534559305
+     {:base-seed 1797600036401
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534559305 :standard 1797534559306 :stress 1797534559307}
+        {:smoke 1797600036401 :standard 1797600036402 :stress 1797600036403}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:09:20.239479648Z"}}
+      :timestamp "2026-12-18T13:20:37.374776301Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types BatchJobOutputInfo
             BatchJobOutputInfo$Builder]))

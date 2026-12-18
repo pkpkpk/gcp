@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GoogleMaps"
    :gcp.dev/certification
-     {:base-seed 1797534351864
+     {:base-seed 1797599755770
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534351864 :standard 1797534351865 :stress 1797534351866}
+        {:smoke 1797599755770 :standard 1797599755771 :stress 1797599755772}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:05:52.815681675Z"}}
+      :timestamp "2026-12-18T13:15:56.670376128Z"}}
   (:require [gcp.genai.types.AuthConfig :as AuthConfig]
             [gcp.genai.types.GoogleMapsGroundingTypes :as
              GoogleMapsGroundingTypes]

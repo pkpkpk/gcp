@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.SingleEmbedContentResponse"
    :gcp.dev/certification
-     {:base-seed 1797534520934
+     {:base-seed 1797599989532
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534520934 :standard 1797534520935 :stress 1797534520936}
+        {:smoke 1797599989532 :standard 1797599989533 :stress 1797599989534}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:08:41.917253280Z"}}
+      :timestamp "2026-12-18T13:19:50.533631092Z"}}
   (:require [gcp.genai.types.ContentEmbedding :as ContentEmbedding]
             [gcp.global :as global])
   (:import [com.google.genai.types SingleEmbedContentResponse

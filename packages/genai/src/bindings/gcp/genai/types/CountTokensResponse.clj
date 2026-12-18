@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.CountTokensResponse"
    :gcp.dev/certification
-     {:base-seed 1797534653197
+     {:base-seed 1797600154077
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534653197 :standard 1797534653198 :stress 1797534653199}
+        {:smoke 1797600154077 :standard 1797600154078 :stress 1797600154079}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:54.152743124Z"}}
+      :timestamp "2026-12-18T13:22:35.010896177Z"}}
   (:require [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.global :as global])
   (:import [com.google.genai.types CountTokensResponse

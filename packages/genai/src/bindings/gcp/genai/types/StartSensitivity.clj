@@ -4,13 +4,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.StartSensitivity"
    :gcp.dev/certification
-     {:base-seed 1797534618017
+     {:base-seed 1797600111573
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797534618017 :standard 1797534618018 :stress 1797534618019}
+        {:smoke 1797600111573 :standard 1797600111574 :stress 1797600111575}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T19:10:19.004212258Z"}}
+      :timestamp "2026-12-18T13:21:52.519203798Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types StartSensitivity StartSensitivity$Known]))
 
