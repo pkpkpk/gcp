@@ -1,0 +1,121 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.genai.types.UploadToFileSearchStoreConfig
+  {:doc "Optional parameters for uploading a file to a FileSearchStore."
+   :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
+   :fqcn "com.google.genai.types.UploadToFileSearchStoreConfig"
+   :gcp.dev/certification
+     {:base-seed 1797534766654
+      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+      :passed-stages
+        {:smoke 1797534766654 :standard 1797534766655 :stress 1797534766656}
+      :protocol-hash
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-17T19:12:47.637013263Z"}}
+  (:require [gcp.genai.types.ChunkingConfig :as ChunkingConfig]
+            [gcp.genai.types.CustomMetadata :as CustomMetadata]
+            [gcp.genai.types.HttpOptions :as HttpOptions]
+            [gcp.global :as global])
+  (:import [com.google.genai.types UploadToFileSearchStoreConfig
+            UploadToFileSearchStoreConfig$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^UploadToFileSearchStoreConfig from-edn
+  [arg]
+  (global/strict! :gcp.genai.types/UploadToFileSearchStoreConfig arg :from-edn)
+  (let [builder (UploadToFileSearchStoreConfig/builder)]
+    (when (some? (get arg :chunkingConfig))
+      (.chunkingConfig builder
+                       (ChunkingConfig/from-edn (get arg :chunkingConfig))))
+    (when (seq (get arg :customMetadata))
+      (.customMetadata builder
+                       (mapv CustomMetadata/from-edn
+                         (get arg :customMetadata))))
+    (when (some? (get arg :displayName))
+      (.displayName builder (get arg :displayName)))
+    (when (some? (get arg :httpOptions))
+      (.httpOptions builder (HttpOptions/from-edn (get arg :httpOptions))))
+    (when (some? (get arg :mimeType)) (.mimeType builder (get arg :mimeType)))
+    (when (some? (get arg :shouldReturnHttpResponse))
+      (.shouldReturnHttpResponse builder (get arg :shouldReturnHttpResponse)))
+    (.build builder)))
+
+(defn to-edn
+  [^UploadToFileSearchStoreConfig arg]
+  {:post [(global/strict! :gcp.genai.types/UploadToFileSearchStoreConfig
+                          %
+                          :to-edn)]}
+  (when arg
+    (cond-> {}
+      (.isPresent (.chunkingConfig arg))
+        (assoc :chunkingConfig
+          (when (.isPresent (.chunkingConfig arg))
+            (ChunkingConfig/to-edn (.get (.chunkingConfig arg)))))
+      (.isPresent (.customMetadata arg))
+        (assoc :customMetadata
+          (when (.isPresent (.customMetadata arg))
+            (mapv CustomMetadata/to-edn (.get (.customMetadata arg)))))
+      (.isPresent (.displayName arg)) (assoc :displayName
+                                        (when (.isPresent (.displayName arg))
+                                          (.get (.displayName arg))))
+      (.isPresent (.httpOptions arg)) (assoc :httpOptions
+                                        (when (.isPresent (.httpOptions arg))
+                                          (HttpOptions/to-edn
+                                            (.get (.httpOptions arg)))))
+      (.isPresent (.mimeType arg)) (assoc :mimeType
+                                     (when (.isPresent (.mimeType arg))
+                                       (.get (.mimeType arg))))
+      (.isPresent (.shouldReturnHttpResponse arg))
+        (assoc :shouldReturnHttpResponse
+          (when (.isPresent (.shouldReturnHttpResponse arg))
+            (.get (.shouldReturnHttpResponse arg)))))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc "Optional parameters for uploading a file to a FileSearchStore.",
+    :gcp/category :accessor-with-builder,
+    :gcp/key :gcp.genai.types/UploadToFileSearchStoreConfig}
+   [:chunkingConfig
+    {:optional true,
+     :getter-doc "Config for telling the service how to chunk the file.",
+     :setter-doc
+       "Setter for chunkingConfig.\n\n<p>chunkingConfig: Config for telling the service how to chunk the file."}
+    :gcp.genai.types/ChunkingConfig]
+   [:customMetadata
+    {:optional true,
+     :getter-doc
+       "User provided custom metadata stored as key-value pairs used for querying.",
+     :setter-doc
+       "Setter for customMetadata.\n\n<p>customMetadata: User provided custom metadata stored as key-value pairs used for querying."}
+    [:sequential {:min 1, :gen/max 2} :gcp.genai.types/CustomMetadata]]
+   [:displayName
+    {:optional true,
+     :getter-doc "Display name of the created document.",
+     :setter-doc
+       "Setter for displayName.\n\n<p>displayName: Display name of the created document."}
+    [:string {:min 1, :gen/max 1}]]
+   [:httpOptions
+    {:optional true,
+     :getter-doc "Used to override HTTP request options.",
+     :setter-doc
+       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+    :gcp.genai.types/HttpOptions]
+   [:mimeType
+    {:optional true,
+     :getter-doc
+       "MIME type of the file to be uploaded. If not provided, it will be inferred from the file\nextension.",
+     :setter-doc
+       "Setter for mimeType.\n\n<p>mimeType: MIME type of the file to be uploaded. If not provided, it will be inferred from\nthe file extension."}
+    [:string {:min 1, :gen/max 1}]]
+   [:shouldReturnHttpResponse
+    {:optional true,
+     :getter-doc
+       "If true, the raw HTTP response will be returned in the 'sdk_http_response' field.",
+     :setter-doc
+       "Setter for shouldReturnHttpResponse.\n\n<p>shouldReturnHttpResponse: If true, the raw HTTP response will be returned in the\n'sdk_http_response' field."}
+    :boolean]])
+
+(global/include-registry! "gcp.genai.types.UploadToFileSearchStoreConfig"
+                          {:gcp.genai.types/UploadToFileSearchStoreConfig
+                             schema})

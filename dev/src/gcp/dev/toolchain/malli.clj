@@ -28,7 +28,7 @@
 (defn scalar-type [t]
   (case t
     (void java.lang.Void) :nil
-    (? Object) :any
+    (? Object java.lang.Object) :any
     (java.lang.Char char) :char
     java.lang.String [:string {:min 1 :gen/max 1}]
     (java.lang.Byte byte) :byte
@@ -124,7 +124,7 @@
                 java.util.OptionalInt    :i32
                 java.util.OptionalDouble :f64
                 (list 'gcp.global/instance-schema (symbol (name t))))
-      [(:or :iterable :list :array) :native] (list 'gcp.global/instance-schema (symbol (str (name (second t)) "/1")))
+      [(:or :iterable :list) :native] [:sequential {:min 1 :gen/max 2} (list 'gcp.global/instance-schema (symbol (name (second t))))]
       [:array :native] (list 'gcp.global/instance-schema (symbol (str (name (second t)) "/1")))
       #!>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
       [:map :scalar
@@ -132,6 +132,9 @@
       [:map :scalar :scalar]         (let [[_ K V] t] [:map-of (map-key-schema K) (scalar-type V)])
       [:map :scalar :enum]           (let [[_ K V] t] [:map-of (map-key-schema K) (into [:enum {:closed true}] (u/enum-values V))])
       [:map :scalar [:list :peer]]   (let [[_ K [_ E]] t] [:map-of (map-key-schema K) [:sequential {:min 1 :gen/max 2} (u/fqcn->gcp-key E)]])
+      [:map :native :scalar]         (let [[_ K V] t] [:map-of (list 'gcp.global/instance-schema (symbol (name K))) (scalar-type V)])
+      [:list [:array :scalar]]       (let [[_ [_ E]] t] [:sequential {:min 1 :gen/max 2} [:sequential {:min 1 :gen/max 2} (scalar-type E)]])
+      [:list [:map :scalar :scalar]] (let [[_ [_ K V]] t] [:sequential {:min 1 :gen/max 2} [:map-of (map-key-schema K) (scalar-type V)]])
       #!>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
       [(:or :iterable :list :array) :enum] [:sequential {:min 1 :gen/max 2} (into [:enum {:closed true}] (u/enum-values (second t)))]
       [(:or :iterable :list :array)

@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.AuthConfigOidcConfig"
    :gcp.dev/certification
-     {:base-seed 1797517229462
+     {:base-seed 1797534215672
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797517229462 :standard 1797517229463 :stress 1797517229464}
+        {:smoke 1797534215672 :standard 1797534215673 :stress 1797534215674}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T14:20:30.251880321Z"}}
+      :timestamp "2026-12-17T19:03:36.571983010Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AuthConfigOidcConfig
             AuthConfigOidcConfig$Builder]))
@@ -31,9 +31,14 @@
   [^AuthConfigOidcConfig arg]
   {:post [(global/strict! :gcp.genai.types/AuthConfigOidcConfig % :to-edn)]}
   (when arg
-    (cond-> {:idToken (when (.isPresent (.idToken arg)) (.get (.idToken arg))),
-             :serviceAccount (when (.isPresent (.serviceAccount arg))
-                               (.get (.serviceAccount arg)))})))
+    (cond-> {}
+      (.isPresent (.idToken arg)) (assoc :idToken
+                                    (when (.isPresent (.idToken arg))
+                                      (.get (.idToken arg))))
+      (.isPresent (.serviceAccount arg)) (assoc :serviceAccount
+                                           (when (.isPresent (.serviceAccount
+                                                               arg))
+                                             (.get (.serviceAccount arg)))))))
 
 (def schema
   [:map
@@ -43,13 +48,15 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/AuthConfigOidcConfig}
    [:idToken
-    {:getter-doc
+    {:optional true,
+     :getter-doc
        "OpenID Connect formatted ID token for extension endpoint. Only used to propagate token from\n[[ExecuteExtensionRequest.runtime_auth_config]] at request time.",
      :setter-doc
        "Setter for idToken.\n\n<p>idToken: OpenID Connect formatted ID token for extension endpoint. Only used to propagate\ntoken from [[ExecuteExtensionRequest.runtime_auth_config]] at request time."}
     [:string {:min 1, :gen/max 1}]]
    [:serviceAccount
-    {:getter-doc
+    {:optional true,
+     :getter-doc
        "The service account used to generate an OpenID Connect (OIDC)-compatible JWT token signed by\nthe Google OIDC Provider (accounts.google.com) for extension endpoint\n(https://cloud.google.com/iam/docs/create-short-lived-credentials-direct#sa-credentials-oidc).\n- The audience for the token will be set to the URL in the server url defined in the OpenApi\nspec. - If the service account is provided, the service account should grant\n`iam.serviceAccounts.getOpenIdToken` permission to Vertex AI Extension Service Agent\n(https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents).",
      :setter-doc
        "Setter for serviceAccount.\n\n<p>serviceAccount: The service account used to generate an OpenID Connect (OIDC)-compatible\nJWT token signed by the Google OIDC Provider (accounts.google.com) for extension endpoint\n(https://cloud.google.com/iam/docs/create-short-lived-credentials-direct#sa-credentials-oidc).\n- The audience for the token will be set to the URL in the server url defined in the OpenApi\nspec. - If the service account is provided, the service account should grant\n`iam.serviceAccounts.getOpenIdToken` permission to Vertex AI Extension Service Agent\n(https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents)."}

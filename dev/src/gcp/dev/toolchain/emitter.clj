@@ -295,6 +295,7 @@
     (char java.lang.Char)   (list 'char arg)
     java.math.BigInteger    (list 'biginteger arg)
     java.math.BigDecimal    (list 'bigdec arg)
+    java.time.Instant       (list 'if (list 'instance? 'java.time.Instant arg) arg (list '.toInstant arg))
     arg))
 
 (defn convert-param-type-from-edn [deps parameter-type arg]
@@ -317,6 +318,14 @@
                                     (list 'mapv from-edn arg))
 
       [(:or :iterable :list) (:or :generic :scalar :generic/scalar :native)] (list 'seq arg)
+      [:array :scalar]
+      (if (= 'byte (second parameter-type))
+        (list 'byte-array arg)
+        arg)
+      [:list [:array :scalar]]
+      (if (= 'byte (get-in parameter-type [1 1]))
+        (list 'mapv 'byte-array arg)
+        (list 'seq arg))
       [(:or :array :set :iterator :optional) (:or :generic :scalar :native)] arg
 
       [:iterable :generic/peer] (let [[_ [generic extends-key element-type]] parameter-type
@@ -368,6 +377,11 @@
                                  (if (= K 'java.lang.String)
                                    `(~'into {} (~'map (~'fn [[~'k ~'v]] [(~'name ~'k) ~'v])) ~arg)
                                    arg))
+      [:map :native :scalar] arg
+      [:list [:map :scalar :scalar]]
+      (if (= 'java.lang.String (get-in parameter-type [1 1]))
+        `(~'mapv (~'fn [~'m] (~'into {} (~'map (~'fn [[~'k ~'v]] [(~'name ~'k) ~'v])) ~'m)) ~arg)
+        (list 'seq arg))
 
       [:map :scalar (:or :peer :foreign :custom :support :self :nested :sibling)] (let [[_ key-type element-type] parameter-type
                                                                                         [_ _ element-category] type-category
@@ -488,7 +502,8 @@
                                     to-edn (resolve-to-edn-var deps :nested nested)]
                                 (list 'mapv to-edn extraction))
 
-      [(:or :list :array :iterable) (:or :generic :scalar)] (list 'seq extraction)
+      [(:or :list :array :iterable) (:or :generic :scalar :native)] (list 'seq extraction)
+      [:list [:array :scalar]] (list 'mapv 'seq extraction)
       [(:or :set) (:or :generic :scalar)] extraction
       [:foreign :generic] (let [binding-ns (get (:foreign-mappings deps) (first returnType))]
                             (invoke-foreign-to-edn binding-ns (first returnType) extraction))
@@ -511,6 +526,11 @@
       [:map :scalar (:or :scalar :generic)] (if (= (second returnType) 'java.lang.String)
                                               `(~'into {} (~'map (~'fn [[~'k ~'v]] [(~'keyword ~'k) ~'v])) ~extraction)
                                               ~extraction)
+      [:map :native :scalar] extraction
+      [:list [:map :scalar :scalar]]
+      (if (= 'java.lang.String (get-in returnType [1 1]))
+        `(~'mapv (~'fn [~'m] (~'into {} (~'map (~'fn [[~'k ~'v]] [(~'keyword ~'k) ~'v])) ~'m)) ~extraction)
+        (list 'seq extraction))
 
       [:map :scalar
        (:or :custom :support :peer :foreign :nested :sibling :self)] (let [[_ key-type element-type] returnType
@@ -1030,6 +1050,7 @@
     (if (vector? cat)
       (case (first cat)
         (:map :list) (list 'seq invocation)
+        :optional (list '.isPresent invocation)
         (do
           (println "WARN cond-test collection type TODO -> " cat " :: " returnType)
           invocation))

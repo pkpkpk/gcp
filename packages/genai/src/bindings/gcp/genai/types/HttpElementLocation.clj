@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.HttpElementLocation"
    :gcp.dev/certification
-     {:base-seed 1797517235170
+     {:base-seed 1797534230660
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797517235170 :standard 1797517235171 :stress 1797517235172}
+        {:smoke 1797534230660 :standard 1797534230661 :stress 1797534230662}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T14:20:35.962944484Z"}}
+      :timestamp "2026-12-17T19:03:51.582920541Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types HttpElementLocation
             HttpElementLocation$Known]))

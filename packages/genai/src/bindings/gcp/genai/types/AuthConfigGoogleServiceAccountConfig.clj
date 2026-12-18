@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.AuthConfigGoogleServiceAccountConfig"
    :gcp.dev/certification
-     {:base-seed 1797517238002
+     {:base-seed 1797534233699
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797517238002 :standard 1797517238003 :stress 1797517238004}
+        {:smoke 1797534233699 :standard 1797534233700 :stress 1797534233701}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T14:20:38.884981113Z"}}
+      :timestamp "2026-12-17T19:03:54.588565976Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AuthConfigGoogleServiceAccountConfig
             AuthConfigGoogleServiceAccountConfig$Builder]))
@@ -34,8 +34,11 @@
                           %
                           :to-edn)]}
   (when arg
-    (cond-> {:serviceAccount (when (.isPresent (.serviceAccount arg))
-                               (.get (.serviceAccount arg)))})))
+    (cond-> {}
+      (.isPresent (.serviceAccount arg)) (assoc :serviceAccount
+                                           (when (.isPresent (.serviceAccount
+                                                               arg))
+                                             (.get (.serviceAccount arg)))))))
 
 (def schema
   [:map
@@ -45,7 +48,8 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/AuthConfigGoogleServiceAccountConfig}
    [:serviceAccount
-    {:getter-doc
+    {:optional true,
+     :getter-doc
        "Optional. The service account that the extension execution service runs as. - If the service\naccount is specified, the `iam.serviceAccounts.getAccessToken` permission should be granted to\nVertex AI Extension Service Agent\n(https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) on the\nspecified service account. - If not specified, the Vertex AI Extension Service Agent will be\nused to execute the Extension.",
      :setter-doc
        "Setter for serviceAccount.\n\n<p>serviceAccount: Optional. The service account that the extension execution service runs\nas. - If the service account is specified, the `iam.serviceAccounts.getAccessToken`\npermission should be granted to Vertex AI Extension Service Agent\n(https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) on the\nspecified service account. - If not specified, the Vertex AI Extension Service Agent will be\nused to execute the Extension."}

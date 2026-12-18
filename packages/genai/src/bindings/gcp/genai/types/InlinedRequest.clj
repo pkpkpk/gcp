@@ -1,0 +1,89 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.genai.types.InlinedRequest
+  {:doc "Config for inlined request."
+   :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
+   :fqcn "com.google.genai.types.InlinedRequest"
+   :gcp.dev/certification
+     {:base-seed 1797534457787
+      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+      :passed-stages
+        {:smoke 1797534457787 :standard 1797534457788 :stress 1797534457789}
+      :protocol-hash
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-17T19:07:40.012107556Z"}}
+  (:require [gcp.genai.types.Content :as Content]
+            [gcp.genai.types.GenerateContentConfig :as GenerateContentConfig]
+            [gcp.global :as global])
+  (:import [com.google.genai.types InlinedRequest InlinedRequest$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^InlinedRequest from-edn
+  [arg]
+  (global/strict! :gcp.genai.types/InlinedRequest arg :from-edn)
+  (let [builder (InlinedRequest/builder)]
+    (when (some? (get arg :config))
+      (.config builder (GenerateContentConfig/from-edn (get arg :config))))
+    (when (seq (get arg :contents))
+      (.contents builder (mapv Content/from-edn (get arg :contents))))
+    (when (seq (get arg :metadata))
+      (.metadata builder
+                 (into {} (map (fn [[k v]] [(name k) v])) (get arg :metadata))))
+    (when (some? (get arg :model)) (.model builder (get arg :model)))
+    (.build builder)))
+
+(defn to-edn
+  [^InlinedRequest arg]
+  {:post [(global/strict! :gcp.genai.types/InlinedRequest % :to-edn)]}
+  (when arg
+    (cond-> {}
+      (.isPresent (.config arg)) (assoc :config
+                                   (when (.isPresent (.config arg))
+                                     (GenerateContentConfig/to-edn
+                                       (.get (.config arg)))))
+      (.isPresent (.contents arg)) (assoc :contents
+                                     (when (.isPresent (.contents arg))
+                                       (mapv Content/to-edn
+                                         (.get (.contents arg)))))
+      (.isPresent (.metadata arg)) (assoc :metadata
+                                     (when (.isPresent (.metadata arg))
+                                       (into {}
+                                             (map (fn [[k v]] [(keyword k) v]))
+                                             (.get (.metadata arg)))))
+      (.isPresent (.model arg))
+        (assoc :model (when (.isPresent (.model arg)) (.get (.model arg)))))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc "Config for inlined request.",
+    :gcp/category :accessor-with-builder,
+    :gcp/key :gcp.genai.types/InlinedRequest}
+   [:config
+    {:optional true,
+     :getter-doc "Configuration that contains optional model parameters.",
+     :setter-doc
+       "Setter for config.\n\n<p>config: Configuration that contains optional model parameters."}
+    :gcp.genai.types/GenerateContentConfig]
+   [:contents
+    {:optional true,
+     :getter-doc "Content of the request.",
+     :setter-doc "Setter for contents.\n\n<p>contents: Content of the request."}
+    [:sequential {:min 1, :gen/max 2} :gcp.genai.types/Content]]
+   [:metadata
+    {:optional true,
+     :getter-doc "The metadata to be associated with the request.",
+     :setter-doc
+       "Setter for metadata.\n\n<p>metadata: The metadata to be associated with the request."}
+    [:map-of [:or simple-keyword? [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]]
+   [:model
+    {:optional true,
+     :getter-doc
+       "ID of the model to use. For a list of models, see `Google models\n&lt;https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models&gt;`_.",
+     :setter-doc
+       "Setter for model.\n\n<p>model: ID of the model to use. For a list of models, see `Google models\n&lt;https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models&gt;`_."}
+    [:string {:min 1, :gen/max 1}]]])
+
+(global/include-registry! "gcp.genai.types.InlinedRequest"
+                          {:gcp.genai.types/InlinedRequest schema})

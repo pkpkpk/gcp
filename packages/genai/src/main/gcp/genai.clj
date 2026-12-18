@@ -1,13 +1,7 @@
 (ns gcp.genai
   "Idiomatic Clojure facade for Google GenAI (com.google.genai)."
   (:require
-   [gcp.dwim :as dwim]
-   [gcp.genai.core :as core]
-   [gcp.genai.types.ComputeTokensConfig :as ComputeTokensConfig]
-   [gcp.genai.types.Content :as Content]
-   [gcp.genai.types.CountTokensConfig :as CountTokensConfig]
-   [gcp.genai.types.EmbedContentConfig :as EmbedContentConfig]
-   [gcp.genai.types.GenerateContentConfig :as GenerateContentConfig])
+   [gcp.genai.core :as core])
   (:import
    [com.google.genai Client]))
 
@@ -16,72 +10,172 @@
   ([] (core/client))
   ([arg] (core/client arg)))
 
-(def ^:private contents-schema
-  [:or :string :gcp.genai.types/Content [:sequential :gcp.genai.types/Content]])
-
-(dwim/defdwim generate-content
+(defn generate-content
   "Generates model content for a model, contents (string, Content, or seq of Content), and optional config."
-  {:client   core/client
-   :execute! (fn [{:keys [client model contents config]}]
-               (core/generate-content client model contents config))}
-  [:altn
-   [:cmd [:catn [:cmd [:map
-                       [:model :string]
-                       [:contents contents-schema]
-                       [:config {:optional true} :gcp.genai.types/GenerateContentConfig]]]]]
-   [:pos-2 [:catn [:model :string] [:contents contents-schema]]]
-   [:pos-3 [:catn [:model :string] [:contents contents-schema] [:config :gcp.genai.types/GenerateContentConfig]]]
-   [:cli-cmd [:catn [:client [:fn #(instance? Client %)]]
-              [:cmd [:map
-                     [:model :string]
-                     [:contents contents-schema]
-                     [:config {:optional true} :gcp.genai.types/GenerateContentConfig]]]]]
-   [:cli-pos-2 [:catn [:client [:fn #(instance? Client %)]] [:model :string] [:contents contents-schema]]]
-   [:cli-pos-3 [:catn [:client [:fn #(instance? Client %)]] [:model :string] [:contents contents-schema] [:config :gcp.genai.types/GenerateContentConfig]]]])
+  ([arg]
+   (let [{:keys [client model contents config]} arg]
+     (core/generate-content (or client (core/client)) model contents config)))
+  ([a b]
+   (if (instance? Client a)
+     (let [{:keys [model contents config]} b]
+       (core/generate-content a model contents config))
+     (core/generate-content (core/client) a b nil)))
+  ([a b c]
+   (if (instance? Client a)
+     (core/generate-content a b c nil)
+     (core/generate-content (core/client) a b c)))
+  ([^Client cli model contents config]
+   (core/generate-content cli model contents config)))
 
-(dwim/defdwim generate-content-stream
+(defn generate-content-stream
   "Streams model content as a lazy eduction of GenerateContentResponse EDN maps."
-  {:client   core/client
-   :execute! (fn [{:keys [client model contents config]}]
-               (core/generate-content-stream client model contents config))}
-  [:altn
-   [:pos-2 [:catn [:model :string] [:contents contents-schema]]]
-   [:pos-3 [:catn [:model :string] [:contents contents-schema] [:config :gcp.genai.types/GenerateContentConfig]]]
-   [:cli-pos-2 [:catn [:client [:fn #(instance? Client %)]] [:model :string] [:contents contents-schema]]]
-   [:cli-pos-3 [:catn [:client [:fn #(instance? Client %)]] [:model :string] [:contents contents-schema] [:config :gcp.genai.types/GenerateContentConfig]]]])
+  ([model contents]
+   (core/generate-content-stream (core/client) model contents nil))
+  ([a b c]
+   (if (instance? Client a)
+     (core/generate-content-stream a b c nil)
+     (core/generate-content-stream (core/client) a b c)))
+  ([^Client cli model contents config]
+   (core/generate-content-stream cli model contents config)))
 
-(dwim/defdwim embed-content
+(defn embed-content
   "Generates embeddings for a model and contents."
-  {:client   core/client
-   :execute! (fn [{:keys [client model contents config]}]
-               (core/embed-content client model contents config))}
-  [:altn
-   [:pos-2 [:catn [:model :string] [:contents contents-schema]]]
-   [:pos-3 [:catn [:model :string] [:contents contents-schema] [:config :gcp.genai.types/EmbedContentConfig]]]
-   [:cli-pos-2 [:catn [:client [:fn #(instance? Client %)]] [:model :string] [:contents contents-schema]]]
-   [:cli-pos-3 [:catn [:client [:fn #(instance? Client %)]] [:model :string] [:contents contents-schema] [:config :gcp.genai.types/EmbedContentConfig]]]])
+  ([model contents]
+   (core/embed-content (core/client) model contents nil))
+  ([a b c]
+   (if (instance? Client a)
+     (core/embed-content a b c nil)
+     (core/embed-content (core/client) a b c)))
+  ([^Client cli model contents config]
+   (core/embed-content cli model contents config)))
 
-(dwim/defdwim count-tokens
+(defn count-tokens
   "Counts tokens for a model and contents."
-  {:client   core/client
-   :execute! (fn [{:keys [client model contents config]}]
-               (core/count-tokens client model contents config))}
-  [:altn
-   [:pos-2 [:catn [:model :string] [:contents contents-schema]]]
-   [:pos-3 [:catn [:model :string] [:contents contents-schema] [:config :gcp.genai.types/CountTokensConfig]]]
-   [:cli-pos-2 [:catn [:client [:fn #(instance? Client %)]] [:model :string] [:contents contents-schema]]]
-   [:cli-pos-3 [:catn [:client [:fn #(instance? Client %)]] [:model :string] [:contents contents-schema] [:config :gcp.genai.types/CountTokensConfig]]]])
+  ([model contents]
+   (core/count-tokens (core/client) model contents nil))
+  ([a b c]
+   (if (instance? Client a)
+     (core/count-tokens a b c nil)
+     (core/count-tokens (core/client) a b c)))
+  ([^Client cli model contents config]
+   (core/count-tokens cli model contents config)))
 
-(dwim/defdwim compute-tokens
+(defn compute-tokens
   "Computes tokens for a model and contents."
-  {:client   core/client
-   :execute! (fn [{:keys [client model contents config]}]
-               (core/compute-tokens client model contents config))}
-  [:altn
-   [:pos-2 [:catn [:model :string] [:contents contents-schema]]]
-   [:pos-3 [:catn [:model :string] [:contents contents-schema] [:config :gcp.genai.types/ComputeTokensConfig]]]
-   [:cli-pos-2 [:catn [:client [:fn #(instance? Client %)]] [:model :string] [:contents contents-schema]]]
-   [:cli-pos-3 [:catn [:client [:fn #(instance? Client %)]] [:model :string] [:contents contents-schema] [:config :gcp.genai.types/ComputeTokensConfig]]]])
+  ([model contents]
+   (core/compute-tokens (core/client) model contents nil))
+  ([a b c]
+   (if (instance? Client a)
+     (core/compute-tokens a b c nil)
+     (core/compute-tokens (core/client) a b c)))
+  ([^Client cli model contents config]
+   (core/compute-tokens cli model contents config)))
+
+(defn generate-videos
+  "Generates videos for a model, GenerateVideosSource, and optional config."
+  ([model source]
+   (core/generate-videos (core/client) model source nil))
+  ([a b c]
+   (if (instance? Client a)
+     (core/generate-videos a b c nil)
+     (core/generate-videos (core/client) a b c)))
+  ([^Client cli model source config]
+   (core/generate-videos cli model source config)))
+
+(defn upscale-image
+  "Upscales an image by upscale-factor."
+  ([model image upscale-factor]
+   (core/upscale-image (core/client) model image upscale-factor nil))
+  ([a b c d]
+   (if (instance? Client a)
+     (core/upscale-image a b c d nil)
+     (core/upscale-image (core/client) a b c d)))
+  ([^Client cli model image upscale-factor config]
+   (core/upscale-image cli model image upscale-factor config)))
+
+(defn recontext-image
+  "Recontextualizes an image."
+  ([model source]
+   (core/recontext-image (core/client) model source nil))
+  ([a b c]
+   (if (instance? Client a)
+     (core/recontext-image a b c nil)
+     (core/recontext-image (core/client) a b c)))
+  ([^Client cli model source config]
+   (core/recontext-image cli model source config)))
+
+(defn segment-image
+  "Segments an image."
+  ([model source]
+   (core/segment-image (core/client) model source nil))
+  ([a b c]
+   (if (instance? Client a)
+     (core/segment-image a b c nil)
+     (core/segment-image (core/client) a b c)))
+  ([^Client cli model source config]
+   (core/segment-image cli model source config)))
+
+(defn get-model
+  "Gets a model by name."
+  ([model]
+   (core/get-model (core/client) model nil))
+  ([a b]
+   (if (instance? Client a)
+     (core/get-model a b nil)
+     (core/get-model (core/client) a b)))
+  ([^Client cli model config]
+   (core/get-model cli model config)))
+
+(defn update-model
+  "Updates a model."
+  ([model config]
+   (core/update-model (core/client) model config))
+  ([^Client cli model config]
+   (core/update-model cli model config)))
+
+(defn delete-model
+  "Deletes a model."
+  ([model]
+   (core/delete-model (core/client) model nil))
+  ([a b]
+   (if (instance? Client a)
+     (core/delete-model a b nil)
+     (core/delete-model (core/client) a b)))
+  ([^Client cli model config]
+   (core/delete-model cli model config)))
+
+(defn list-models
+  "Lists models."
+  ([]
+   (core/list-models (core/client) nil))
+  ([arg]
+   (if (instance? Client arg)
+     (core/list-models arg nil)
+     (core/list-models (core/client) arg)))
+  ([^Client cli config]
+   (core/list-models cli config)))
+
+(defn generate-images
+  "Generates images for a model and prompt."
+  ([model prompt]
+   (core/generate-images (core/client) model prompt nil))
+  ([a b c]
+   (if (instance? Client a)
+     (core/generate-images a b c nil)
+     (core/generate-images (core/client) a b c)))
+  ([^Client cli model prompt config]
+   (core/generate-images cli model prompt config)))
+
+(defn edit-image
+  "Edits an image with reference images."
+  ([model prompt reference-images]
+   (core/edit-image (core/client) model prompt reference-images nil))
+  ([a b c d]
+   (if (instance? Client a)
+     (core/edit-image a b c d nil)
+     (core/edit-image (core/client) a b c d)))
+  ([^Client cli model prompt reference-images config]
+   (core/edit-image cli model prompt reference-images config)))
 
 (defn discovery
   "Returns discovery metadata for gcp.genai."

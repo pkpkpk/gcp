@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.AuthConfigHttpBasicAuthConfig"
    :gcp.dev/certification
-     {:base-seed 1797517239607
+     {:base-seed 1797534235187
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797517239607 :standard 1797517239608 :stress 1797517239609}
+        {:smoke 1797534235187 :standard 1797534235188 :stress 1797534235189}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T14:20:40.399797486Z"}}
+      :timestamp "2026-12-17T19:03:56.087322117Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AuthConfigHttpBasicAuthConfig
             AuthConfigHttpBasicAuthConfig$Builder]))
@@ -32,8 +32,11 @@
                           %
                           :to-edn)]}
   (when arg
-    (cond-> {:credentialSecret (when (.isPresent (.credentialSecret arg))
-                                 (.get (.credentialSecret arg)))})))
+    (cond-> {}
+      (.isPresent (.credentialSecret arg))
+        (assoc :credentialSecret
+          (when (.isPresent (.credentialSecret arg))
+            (.get (.credentialSecret arg)))))))
 
 (def schema
   [:map
@@ -43,7 +46,8 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/AuthConfigHttpBasicAuthConfig}
    [:credentialSecret
-    {:getter-doc
+    {:optional true,
+     :getter-doc
        "Required. The name of the SecretManager secret version resource storing the base64 encoded\ncredentials. Format: `projects/{project}/secrets/{secrete}/versions/{version}` - If specified,\nthe `secretmanager.versions.access` permission should be granted to Vertex AI Extension Service\nAgent (https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) on the\nspecified resource.",
      :setter-doc
        "Setter for credentialSecret.\n\n<p>credentialSecret: Required. The name of the SecretManager secret version resource storing\nthe base64 encoded credentials. Format:\n`projects/{project}/secrets/{secrete}/versions/{version}` - If specified, the\n`secretmanager.versions.access` permission should be granted to Vertex AI Extension Service\nAgent (https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) on the\nspecified resource."}

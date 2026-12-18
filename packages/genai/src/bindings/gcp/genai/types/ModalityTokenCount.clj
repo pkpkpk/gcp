@@ -5,13 +5,13 @@
    :file-git-sha "df1288b41fb885186781caa62321085034cac6eb"
    :fqcn "com.google.genai.types.ModalityTokenCount"
    :gcp.dev/certification
-     {:base-seed 1797517267308
+     {:base-seed 1797534263561
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797517267308 :standard 1797517267309 :stress 1797517267310}
+        {:smoke 1797534263561 :standard 1797534263562 :stress 1797534263563}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T14:21:08.159164289Z"}}
+      :timestamp "2026-12-17T19:04:24.423905508Z"}}
   (:require [gcp.genai.types.MediaModality :as MediaModality]
             [gcp.global :as global])
   (:import [com.google.genai.types ModalityTokenCount
@@ -33,10 +33,14 @@
   [^ModalityTokenCount arg]
   {:post [(global/strict! :gcp.genai.types/ModalityTokenCount % :to-edn)]}
   (when arg
-    (cond-> {:modality (when (.isPresent (.modality arg))
-                         (MediaModality/to-edn (.get (.modality arg)))),
-             :tokenCount (when (.isPresent (.tokenCount arg))
-                           (.get (.tokenCount arg)))})))
+    (cond-> {}
+      (.isPresent (.modality arg)) (assoc :modality
+                                     (when (.isPresent (.modality arg))
+                                       (MediaModality/to-edn (.get (.modality
+                                                                     arg)))))
+      (.isPresent (.tokenCount arg)) (assoc :tokenCount
+                                       (when (.isPresent (.tokenCount arg))
+                                         (.get (.tokenCount arg)))))))
 
 (def schema
   [:map
@@ -46,12 +50,14 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/ModalityTokenCount}
    [:modality
-    {:getter-doc "The modality that this token count applies to.",
+    {:optional true,
+     :getter-doc "The modality that this token count applies to.",
      :setter-doc
        "Setter for modality.\n\n<p>modality: The modality that this token count applies to."}
     :gcp.genai.types/MediaModality]
    [:tokenCount
-    {:getter-doc "The number of tokens counted for this modality.",
+    {:optional true,
+     :getter-doc "The number of tokens counted for this modality.",
      :setter-doc
        "Setter for tokenCount.\n\n<p>tokenCount: The number of tokens counted for this modality."}
     :i32]])

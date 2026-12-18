@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ApiAuthApiKeyConfig"
    :gcp.dev/certification
-     {:base-seed 1797517230864
+     {:base-seed 1797534226155
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797517230864 :standard 1797517230865 :stress 1797517230866}
+        {:smoke 1797534226155 :standard 1797534226156 :stress 1797534226157}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T14:20:31.745119080Z"}}
+      :timestamp "2026-12-17T19:03:47.097222918Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ApiAuthApiKeyConfig
             ApiAuthApiKeyConfig$Builder]))
@@ -31,10 +31,14 @@
   [^ApiAuthApiKeyConfig arg]
   {:post [(global/strict! :gcp.genai.types/ApiAuthApiKeyConfig % :to-edn)]}
   (when arg
-    (cond-> {:apiKeySecretVersion (when (.isPresent (.apiKeySecretVersion arg))
-                                    (.get (.apiKeySecretVersion arg))),
-             :apiKeyString (when (.isPresent (.apiKeyString arg))
-                             (.get (.apiKeyString arg)))})))
+    (cond-> {}
+      (.isPresent (.apiKeySecretVersion arg))
+        (assoc :apiKeySecretVersion
+          (when (.isPresent (.apiKeySecretVersion arg))
+            (.get (.apiKeySecretVersion arg))))
+      (.isPresent (.apiKeyString arg)) (assoc :apiKeyString
+                                         (when (.isPresent (.apiKeyString arg))
+                                           (.get (.apiKeyString arg)))))))
 
 (def schema
   [:map
@@ -43,13 +47,15 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/ApiAuthApiKeyConfig}
    [:apiKeySecretVersion
-    {:getter-doc
+    {:optional true,
+     :getter-doc
        "Required. The SecretManager secret version resource name storing API key. e.g.\nprojects/{project}/secrets/{secret}/versions/{version}",
      :setter-doc
        "Setter for apiKeySecretVersion.\n\n<p>apiKeySecretVersion: Required. The SecretManager secret version resource name storing API\nkey. e.g. projects/{project}/secrets/{secret}/versions/{version}"}
     [:string {:min 1, :gen/max 1}]]
    [:apiKeyString
-    {:getter-doc
+    {:optional true,
+     :getter-doc
        "The API key string. Either this or `api_key_secret_version` must be set.",
      :setter-doc
        "Setter for apiKeyString.\n\n<p>apiKeyString: The API key string. Either this or `api_key_secret_version` must be set."}

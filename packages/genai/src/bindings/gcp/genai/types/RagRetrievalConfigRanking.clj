@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfigRanking"
    :gcp.dev/certification
-     {:base-seed 1797517258352
+     {:base-seed 1797534254741
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797517258352 :standard 1797517258353 :stress 1797517258354}
+        {:smoke 1797534254741 :standard 1797534254742 :stress 1797534254743}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T14:20:59.098248179Z"}}
+      :timestamp "2026-12-17T19:04:15.608209062Z"}}
   (:require [gcp.genai.types.RagRetrievalConfigRankingLlmRanker :as
              RagRetrievalConfigRankingLlmRanker]
             [gcp.genai.types.RagRetrievalConfigRankingRankService :as
@@ -41,12 +41,17 @@
   {:post
      [(global/strict! :gcp.genai.types/RagRetrievalConfigRanking % :to-edn)]}
   (when arg
-    (cond-> {:llmRanker (when (.isPresent (.llmRanker arg))
-                          (RagRetrievalConfigRankingLlmRanker/to-edn
-                            (.get (.llmRanker arg)))),
-             :rankService (when (.isPresent (.rankService arg))
-                            (RagRetrievalConfigRankingRankService/to-edn
-                              (.get (.rankService arg))))})))
+    (cond-> {}
+      (.isPresent (.llmRanker arg))
+        (assoc :llmRanker
+          (when (.isPresent (.llmRanker arg))
+            (RagRetrievalConfigRankingLlmRanker/to-edn (.get (.llmRanker
+                                                               arg)))))
+      (.isPresent (.rankService arg))
+        (assoc :rankService
+          (when (.isPresent (.rankService arg))
+            (RagRetrievalConfigRankingRankService/to-edn (.get (.rankService
+                                                                 arg))))))))
 
 (def schema
   [:map
@@ -56,12 +61,14 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/RagRetrievalConfigRanking}
    [:llmRanker
-    {:getter-doc "Optional. Config for LlmRanker.",
+    {:optional true,
+     :getter-doc "Optional. Config for LlmRanker.",
      :setter-doc
        "Setter for llmRanker.\n\n<p>llmRanker: Optional. Config for LlmRanker."}
     :gcp.genai.types/RagRetrievalConfigRankingLlmRanker]
    [:rankService
-    {:getter-doc "Optional. Config for Rank Service.",
+    {:optional true,
+     :getter-doc "Optional. Config for Rank Service.",
      :setter-doc
        "Setter for rankService.\n\n<p>rankService: Optional. Config for Rank Service."}
     :gcp.genai.types/RagRetrievalConfigRankingRankService]])

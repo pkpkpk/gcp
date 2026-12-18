@@ -1,0 +1,90 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.genai.types.ListModelsConfig
+  {:doc ""
+   :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
+   :fqcn "com.google.genai.types.ListModelsConfig"
+   :gcp.dev/certification
+     {:base-seed 1797534756323
+      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+      :passed-stages
+        {:smoke 1797534756323 :standard 1797534756324 :stress 1797534756325}
+      :protocol-hash
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-17T19:12:37.255385101Z"}}
+  (:require [gcp.genai.types.HttpOptions :as HttpOptions]
+            [gcp.global :as global])
+  (:import [com.google.genai.types ListModelsConfig ListModelsConfig$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^ListModelsConfig from-edn
+  [arg]
+  (global/strict! :gcp.genai.types/ListModelsConfig arg :from-edn)
+  (let [builder (ListModelsConfig/builder)]
+    (when (some? (get arg :filter)) (.filter builder (get arg :filter)))
+    (when (some? (get arg :httpOptions))
+      (.httpOptions builder (HttpOptions/from-edn (get arg :httpOptions))))
+    (when (some? (get arg :pageSize))
+      (.pageSize builder (int (get arg :pageSize))))
+    (when (some? (get arg :pageToken))
+      (.pageToken builder (get arg :pageToken)))
+    (when (some? (get arg :queryBase))
+      (.queryBase builder (get arg :queryBase)))
+    (.build builder)))
+
+(defn to-edn
+  [^ListModelsConfig arg]
+  {:post [(global/strict! :gcp.genai.types/ListModelsConfig % :to-edn)]}
+  (when arg
+    (cond-> {}
+      (.isPresent (.filter arg))
+        (assoc :filter (when (.isPresent (.filter arg)) (.get (.filter arg))))
+      (.isPresent (.httpOptions arg)) (assoc :httpOptions
+                                        (when (.isPresent (.httpOptions arg))
+                                          (HttpOptions/to-edn
+                                            (.get (.httpOptions arg)))))
+      (.isPresent (.pageSize arg)) (assoc :pageSize
+                                     (when (.isPresent (.pageSize arg))
+                                       (.get (.pageSize arg))))
+      (.isPresent (.pageToken arg)) (assoc :pageToken
+                                      (when (.isPresent (.pageToken arg))
+                                        (.get (.pageToken arg))))
+      (.isPresent (.queryBase arg)) (assoc :queryBase
+                                      (when (.isPresent (.queryBase arg))
+                                        (.get (.queryBase arg)))))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc "",
+    :gcp/category :accessor-with-builder,
+    :gcp/key :gcp.genai.types/ListModelsConfig}
+   [:filter
+    {:optional true,
+     :getter-doc "",
+     :setter-doc "Setter for filter.\n\n<p>filter:"}
+    [:string {:min 1, :gen/max 1}]]
+   [:httpOptions
+    {:optional true,
+     :getter-doc "Used to override HTTP request options.",
+     :setter-doc
+       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+    :gcp.genai.types/HttpOptions]
+   [:pageSize
+    {:optional true,
+     :getter-doc "",
+     :setter-doc "Setter for pageSize.\n\n<p>pageSize:"} :i32]
+   [:pageToken
+    {:optional true,
+     :getter-doc "",
+     :setter-doc "Setter for pageToken.\n\n<p>pageToken:"}
+    [:string {:min 1, :gen/max 1}]]
+   [:queryBase
+    {:optional true,
+     :getter-doc "Set true to list base models, false to list tuned models.",
+     :setter-doc
+       "Setter for queryBase.\n\n<p>queryBase: Set true to list base models, false to list tuned models."}
+    :boolean]])
+
+(global/include-registry! "gcp.genai.types.ListModelsConfig"
+                          {:gcp.genai.types/ListModelsConfig schema})

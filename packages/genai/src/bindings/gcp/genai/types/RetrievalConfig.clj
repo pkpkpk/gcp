@@ -4,13 +4,13 @@
    :file-git-sha "bf99a9215fe6035a702091263ab89bdea204f77e"
    :fqcn "com.google.genai.types.RetrievalConfig"
    :gcp.dev/certification
-     {:base-seed 1797517274776
+     {:base-seed 1797534270940
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797517274776 :standard 1797517274777 :stress 1797517274778}
+        {:smoke 1797534270940 :standard 1797534270941 :stress 1797534270942}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T14:21:15.599063225Z"}}
+      :timestamp "2026-12-17T19:04:31.867313577Z"}}
   (:require [gcp.genai.types.LatLng :as LatLng]
             [gcp.global :as global])
   (:import [com.google.genai.types RetrievalConfig RetrievalConfig$Builder]))
@@ -31,10 +31,13 @@
   [^RetrievalConfig arg]
   {:post [(global/strict! :gcp.genai.types/RetrievalConfig % :to-edn)]}
   (when arg
-    (cond-> {:languageCode (when (.isPresent (.languageCode arg))
-                             (.get (.languageCode arg))),
-             :latLng (when (.isPresent (.latLng arg))
-                       (LatLng/to-edn (.get (.latLng arg))))})))
+    (cond-> {}
+      (.isPresent (.languageCode arg)) (assoc :languageCode
+                                         (when (.isPresent (.languageCode arg))
+                                           (.get (.languageCode arg))))
+      (.isPresent (.latLng arg)) (assoc :latLng
+                                   (when (.isPresent (.latLng arg))
+                                     (LatLng/to-edn (.get (.latLng arg))))))))
 
 (def schema
   [:map
@@ -43,12 +46,14 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/RetrievalConfig}
    [:languageCode
-    {:getter-doc "The language code of the user.",
+    {:optional true,
+     :getter-doc "The language code of the user.",
      :setter-doc
        "Setter for languageCode.\n\n<p>languageCode: The language code of the user."}
     [:string {:min 1, :gen/max 1}]]
    [:latLng
-    {:getter-doc "The location of the user.",
+    {:optional true,
+     :getter-doc "The location of the user.",
      :setter-doc "Setter for latLng.\n\n<p>latLng: The location of the user."}
     :gcp.genai.types/LatLng]])
 

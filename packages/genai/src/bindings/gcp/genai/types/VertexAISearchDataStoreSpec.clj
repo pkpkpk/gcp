@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.VertexAISearchDataStoreSpec"
    :gcp.dev/certification
-     {:base-seed 1797517249897
+     {:base-seed 1797534245798
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797517249897 :standard 1797517249898 :stress 1797517249899}
+        {:smoke 1797534245798 :standard 1797534245799 :stress 1797534245800}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T14:20:50.653148652Z"}}
+      :timestamp "2026-12-17T19:04:06.676995099Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types VertexAISearchDataStoreSpec
             VertexAISearchDataStoreSpec$Builder]))
@@ -32,9 +32,13 @@
   {:post
      [(global/strict! :gcp.genai.types/VertexAISearchDataStoreSpec % :to-edn)]}
   (when arg
-    (cond-> {:dataStore (when (.isPresent (.dataStore arg))
-                          (.get (.dataStore arg))),
-             :filter (when (.isPresent (.filter arg)) (.get (.filter arg)))})))
+    (cond-> {}
+      (.isPresent (.dataStore arg)) (assoc :dataStore
+                                      (when (.isPresent (.dataStore arg))
+                                        (.get (.dataStore arg))))
+      (.isPresent (.filter arg)) (assoc :filter
+                                   (when (.isPresent (.filter arg))
+                                     (.get (.filter arg)))))))
 
 (def schema
   [:map
@@ -44,13 +48,15 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/VertexAISearchDataStoreSpec}
    [:dataStore
-    {:getter-doc
+    {:optional true,
+     :getter-doc
        "Full resource name of DataStore, such as Format:\n`projects/{project}/locations/{location}/collections/{collection}/dataStores/{dataStore}`",
      :setter-doc
        "Setter for dataStore.\n\n<p>dataStore: Full resource name of DataStore, such as Format:\n`projects/{project}/locations/{location}/collections/{collection}/dataStores/{dataStore}`"}
     [:string {:min 1, :gen/max 1}]]
    [:filter
-    {:getter-doc
+    {:optional true,
+     :getter-doc
        "Optional. Filter specification to filter documents in the data store specified by data_store\nfield. For more information on filtering, see\n[Filtering](https://cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata)",
      :setter-doc
        "Setter for filter.\n\n<p>filter: Optional. Filter specification to filter documents in the data store specified by\ndata_store field. For more information on filtering, see\n[Filtering](https://cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata)"}

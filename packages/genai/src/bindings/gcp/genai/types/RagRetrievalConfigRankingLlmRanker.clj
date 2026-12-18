@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfigRankingLlmRanker"
    :gcp.dev/certification
-     {:base-seed 1797517255602
+     {:base-seed 1797534251770
       :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
       :passed-stages
-        {:smoke 1797517255602 :standard 1797517255603 :stress 1797517255604}
+        {:smoke 1797534251770 :standard 1797534251771 :stress 1797534251772}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-17T14:20:56.351145092Z"}}
+      :timestamp "2026-12-17T19:04:12.772465096Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types RagRetrievalConfigRankingLlmRanker
             RagRetrievalConfigRankingLlmRanker$Builder]))
@@ -33,8 +33,10 @@
                           %
                           :to-edn)]}
   (when arg
-    (cond-> {:modelName (when (.isPresent (.modelName arg))
-                          (.get (.modelName arg)))})))
+    (cond-> {}
+      (.isPresent (.modelName arg)) (assoc :modelName
+                                      (when (.isPresent (.modelName arg))
+                                        (.get (.modelName arg)))))))
 
 (def schema
   [:map
@@ -43,7 +45,8 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/RagRetrievalConfigRankingLlmRanker}
    [:modelName
-    {:getter-doc
+    {:optional true,
+     :getter-doc
        "Optional. The model name used for ranking. See [Supported\nmodels](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference#supported-models).",
      :setter-doc
        "Setter for modelName.\n\n<p>modelName: Optional. The model name used for ranking. See [Supported\nmodels](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference#supported-models)."}

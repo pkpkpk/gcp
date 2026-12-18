@@ -75,6 +75,8 @@
 
           [:iterable :nested] acc
           [:iterable :scalar] acc
+          [:list [:array :scalar]] acc
+          [:list [:map :scalar :scalar]] acc
 
           [(:or :iterable :list :array) (:or :peer :custom :support :peer/nested)] (update acc :requires assoc (second t) (second cat))
 
@@ -782,10 +784,15 @@
         [required-keys
          builder-setters-by-key
          optional-keys]                   (if (:autovalue? node)
-                                            (let [settable-keys (set/union newBuilder-keys (set (keys setters-by-key)))
-                                                  required-keys (set/intersection settable-keys (into #{} (remove #(get-in getters-by-key [% :nullable?])) (keys getters-by-key)))
+                                            (let [optional-getter? (fn [k]
+                                                                     (let [g  (get getters-by-key k)
+                                                                           rt (:returnType g)]
+                                                                       (or (:nullable? g)
+                                                                           (and (vector? rt) (= 'java.util.Optional (first rt))))))
+                                                  settable-keys (set/union newBuilder-keys (set (keys setters-by-key)))
+                                                  required-keys (set/intersection settable-keys (into #{} (remove optional-getter?) (keys getters-by-key)))
                                                   builder-setters-by-key setters-by-key
-                                                  optional-keys (set/intersection settable-keys (into #{} (filter #(get-in getters-by-key [% :nullable?])) (keys getters-by-key)))]
+                                                  optional-keys (set/intersection settable-keys (into #{} (filter optional-getter?) (keys getters-by-key)))]
                                               [(into (sorted-set) required-keys) builder-setters-by-key optional-keys])
                                             (let [all-required-keys (into (sorted-set) (concat newBuilder-keys checked-required-keys))
                                                   ;; Exclude paired-option keys from 1-arg builder-setters so all primary overloads
