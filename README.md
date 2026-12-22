@@ -1,14 +1,14 @@
 
- lib | release |  notes
------|---------|---------|
-`gcp.bigquery` | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.bigquery.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.bigquery) | WIP :construction:
-`gcp.developer-knowledge`  | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.developer-knowledge.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.developer-knowledge) | WIP :construction:
-`gcp.genai`   | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.genai.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.genai) | WIP :construction:
-`gcp.logging`   | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.logging.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.logging) | WIP :construction:
-`gcp.pubsub`   | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.pubsub.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.pubsub) | WIP :construction:
-`gcp.storage`  | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.storage.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.storage) | WIP :construction:
-`gcp.storage-control`  | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.storage-control.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.storage-control) | WIP :construction:
-~gcp.vertexai~ | 💀 | 💀
+ lib | facades | release |  notes
+-----|---------|---------|---------
+`gcp.bigquery` | `gcp.bigquery` | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.bigquery.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.bigquery) | WIP :construction:
+`gcp.developer-knowledge` | `gcp.developer-knowledge` | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.developer-knowledge.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.developer-knowledge) | WIP :construction:
+`gcp.genai` | `gcp.genai`, `.async`, `.batches`, `.caches`, `.chats`, `.decisions`, `.files`, `.file-search-stores`, `.live`, `.local-tokenizer`, `.operations`, `.tokens`, `.tunings` | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.genai.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.genai) | WIP :construction:
+`gcp.logging` | `gcp.logging` | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.logging.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.logging) | WIP :construction:
+`gcp.pubsub` | `gcp.pubsub` | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.pubsub.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.pubsub) | WIP :construction:
+`gcp.storage` | `gcp.storage`, `.transfer-manager`, `.multipart-upload` | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.storage.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.storage) | WIP :construction:
+`gcp.storage-control` | `gcp.storage-control` | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.storage-control.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.storage-control) | WIP :construction:
+~gcp.vertexai~ | — | 💀 | 💀
 
 ### requirements
 
@@ -40,6 +40,33 @@ Every generated type has a Malli schema key discoverable through g/get-schema
 
 (g/valid? :gcp.bigquery/DatasetId {:dataset "foo"})
 (g/explain :gcp.bigquery/DatasetId {:dataset 42})
+```
+
+### discovery
+
+Every facade exposes a multi-arity `discover` function backed by `gcp.global.discovery` and an embedded `discovery.edn` resource, giving both humans and coding agents fast, offline progressive disclosure and dry-run argument validation:
+
+```clojure
+(bq/discover)                                       ;; package summary, groups, op/schema counts, :dk-filter
+(bq/discover :ops)                                  ;; merged discovery.edn + live dwim metadata for all ops
+(bq/discover :op 'get-table)                        ;; full metadata for a single operation
+(bq/discover :search "partition" {:limit 10})       ;; offline search across ops, schemas, keys, guides, examples
+(bq/discover :schemas "Table")                      ;; list/filter Malli schema keys for the package
+(bq/discover :schema :gcp.bigquery/TableInfo {:depth 2})       ;; bounded recursive schema expansion
+(bq/discover :schema :gcp.bigquery/TableGet {:template true})  ;; minimal EDN skeleton map
+(bq/discover :validate 'get-table "my_dataset" "my_table")     ;; dry-run DWIM arity validation (no cloud call)
+(bq/discover :links)                                ;; canonical docs URLs, REST discovery URL, and :dk-filter
+```
+
+Optional bundle slots (`:primer`, `:guides` / `:guide`, `:examples` / `:example`) return gracefully when not yet bundled for a package.
+
+**Optional Developer Knowledge API:** `gcp.developer-knowledge` is **optional** on your classpath — all `discover` queries work offline without it. Adding `com.github.pkpkpk/gcp.developer-knowledge` is useful when you (or an agent) want to query live Google Cloud documentation using the `:dk-filter` and keywords surfaced by `discover` and docstrings:
+
+```clojure
+(require '[gcp.developer-knowledge :as dk])
+(dk/search-document-chunks
+  {:request {:query  "BigQuery table metadata fields view"
+             :filter (:dk-filter (bq/discover))}})
 ```
 
 ### argument parse errors
