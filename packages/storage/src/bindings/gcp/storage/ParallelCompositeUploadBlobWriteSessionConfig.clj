@@ -6,12 +6,12 @@
    :fqcn "com.google.cloud.storage.ParallelCompositeUploadBlobWriteSessionConfig"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
       :reason :read-only
       :skipped true
-      :timestamp "2026-12-13T15:11:58.377282023Z"}}
+      :timestamp "2026-12-22T13:05:34.223466839Z"}}
   (:require [gcp.global :as global])
   (:import
     [com.google.cloud.storage ParallelCompositeUploadBlobWriteSessionConfig
@@ -54,7 +54,7 @@
     (int? arg)
       (ParallelCompositeUploadBlobWriteSessionConfig$BufferAllocationStrategy/simple
         (int arg))
-    (get arg :capacity)
+    (and (map? arg) (contains? arg :capacity) (int? (get arg :capacity)))
       (ParallelCompositeUploadBlobWriteSessionConfig$BufferAllocationStrategy/simple
         (int (get arg :capacity)))
     true
@@ -99,13 +99,13 @@
     (int? arg)
       (ParallelCompositeUploadBlobWriteSessionConfig$ExecutorSupplier/fixedPool
         (int arg))
-    (get arg :poolSize)
+    (and (map? arg) (contains? arg :poolSize) (int? (get arg :poolSize)))
       (ParallelCompositeUploadBlobWriteSessionConfig$ExecutorSupplier/fixedPool
         (int (get arg :poolSize)))
     (some? arg)
       (ParallelCompositeUploadBlobWriteSessionConfig$ExecutorSupplier/useExecutor
         arg)
-    (get arg :executor)
+    (and (map? arg) (contains? arg :executor) (some? (get arg :executor)))
       (ParallelCompositeUploadBlobWriteSessionConfig$ExecutorSupplier/useExecutor
         (get arg :executor))
     (or (nil? arg) (and (map? arg) (empty? arg)))
@@ -260,7 +260,9 @@
     (some? arg)
       (ParallelCompositeUploadBlobWriteSessionConfig$PartMetadataFieldDecorator/setCustomTimeInFuture
         arg)
-    (get arg :timeInFuture)
+    (and (map? arg)
+         (contains? arg :timeInFuture)
+         (some? (get arg :timeInFuture)))
       (ParallelCompositeUploadBlobWriteSessionConfig$PartMetadataFieldDecorator/setCustomTimeInFuture
         (get arg :timeInFuture))
     (or (nil? arg) (and (map? arg) (empty? arg)))

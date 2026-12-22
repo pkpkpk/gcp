@@ -29,6 +29,10 @@
    :googleapis/git-repo-root "java-storage"
    :main-namespaces         main-namespaces
    :client-fqcns            client-fqcns
+   :facades                 [{:facade-ns   'gcp.storage-control
+                              :core-ns     'gcp.storage-control.core
+                              :client-fqcn "com.google.storage.control.v2.StorageControlClient"
+                              :dk-filter   "uri = \"https://docs.cloud.google.com/storage/*\""}]
    :api-roots               ["com.google.storage.control.v2.StorageControlClient"
                              "com.google.storage.control.v2.StorageControlSettings"]
    :certify-roots           ["com.google.storage.control.v2.AnywhereCache"

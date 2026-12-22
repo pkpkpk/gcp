@@ -1,0 +1,13 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.pubsub,
+ :service "pubsub",
+ :version "v1",
+ :sdk-version "1.164.0",
+ :discovery-url
+ "https://pubsub.googleapis.com/$discovery/rest?version=v1",
+ :dk-filter "uri = \"https://docs.cloud.google.com/pubsub/*\"",
+ :ops {},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "01e838d5-e607-5766-aec8-bff5a5060294"}}

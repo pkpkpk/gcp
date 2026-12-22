@@ -26,6 +26,12 @@
    :googleapis/mvn-artifact "google-genai"
    :googleapis/git-repo     "java-genai"
    :main-namespaces         main-namespaces
+   :facades                 [{:facade-ns     'gcp.genai
+                              :generated?    false
+                              :service       "generativelanguage"
+                              :version       "v1beta"
+                              :discovery-url "https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta"
+                              :dk-filter     "uri = \"https://ai.google.dev/*\""}]
    :api-roots               ["com.google.genai.Client"]
    :include                 ["/src/main/java/com/google/genai"]
    :exclude                 ["/src/main/java/com/google/genai/gaos/operations"

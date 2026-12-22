@@ -2,6 +2,7 @@
   (:require
    [clojure.string :as string]
    [gcp.build.core :as core]
+   [gcp.build.gate :as gate]
    [gcp.build.global :as global]
    [gcp.build.util :as util]
    [gcp.dev.pkg.git :as git]
@@ -30,8 +31,7 @@
                         {:package (:name pkg)
                          :stale-count (count stale)
                          :stale-bindings stale}))))
-    ;; TODO: Enforce that unit tests and arity fuzzing have been run on the generated code (either by hash or as a bundled artifact) once more hermetic builds are in place.
-    ))
+    (gate/assert-tests-passed! pkg)))
 
 (defn deploy-global [snapshot?]
   (let [repo-root (dev-util/get-gcp-repo-root)

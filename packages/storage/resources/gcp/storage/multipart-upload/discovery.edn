@@ -1,0 +1,24 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.storage.multipart-upload,
+ :service "multipart-upload",
+ :sdk-version "2.82.0",
+ :discovery-url
+ "https://storage.googleapis.com/$discovery/rest?version=v1",
+ :dk-filter "uri = \"https://docs.cloud.google.com/storage/*\"",
+ :ops
+ {gcp.storage.multipart-upload/abort-multipart-upload
+  {:cmd :gcp.storage.multipart-upload.core/AbortMultipartUpload},
+  gcp.storage.multipart-upload/complete-multipart-upload
+  {:cmd :gcp.storage.multipart-upload.core/CompleteMultipartUpload},
+  gcp.storage.multipart-upload/create-multipart-upload
+  {:cmd :gcp.storage.multipart-upload.core/CreateMultipartUpload},
+  gcp.storage.multipart-upload/list-multipart-uploads
+  {:cmd :gcp.storage.multipart-upload.core/ListMultipartUploads},
+  gcp.storage.multipart-upload/list-parts
+  {:cmd :gcp.storage.multipart-upload.core/ListParts},
+  gcp.storage.multipart-upload/upload-part
+  {:cmd :gcp.storage.multipart-upload.core/UploadPart}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "1bc0ef73-44c2-57df-ad80-780d052b5da8"}}

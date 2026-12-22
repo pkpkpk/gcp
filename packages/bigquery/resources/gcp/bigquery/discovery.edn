@@ -1,0 +1,637 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.bigquery,
+ :service "bigquery",
+ :version "v2",
+ :sdk-version "2.80.0",
+ :discovery-url
+ "https://bigquery.googleapis.com/$discovery/rest?version=v2",
+ :dk-filter "uri = \"https://docs.cloud.google.com/bigquery/*\"",
+ :groups
+ [{:id :datasets,
+   :title "Datasets",
+   :doc "Manage BigQuery datasets and access metadata.",
+   :url "https://docs.cloud.google.com/bigquery/docs/datasets"}
+  {:id :tables,
+   :title "Tables",
+   :doc
+   "Manage tables, schemas, partitions, streaming inserts, and row reads.",
+   :url "https://docs.cloud.google.com/bigquery/docs/tables"}
+  {:id :jobs,
+   :title "Jobs & Queries",
+   :doc "Run SQL queries and manage asynchronous BigQuery jobs.",
+   :url "https://docs.cloud.google.com/bigquery/docs/jobs-overview"}
+  {:id :routines,
+   :title "Routines",
+   :doc "Manage SQL/JS UDFs, table functions, and stored procedures.",
+   :url "https://docs.cloud.google.com/bigquery/docs/routines"}
+  {:id :models,
+   :title "Models",
+   :doc "Inspect, update, and delete BigQuery ML models.",
+   :url
+   "https://docs.cloud.google.com/bigquery/docs/bqml-introduction"}
+  {:id :iam,
+   :title "IAM",
+   :doc
+   "Get/set IAM policies and test permissions on BigQuery tables.",
+   :url "https://docs.cloud.google.com/bigquery/docs/access-control"}
+  {:id :connections,
+   :title "Connections & Load Writers",
+   :doc "Create BigQuery connections and batch load write channels.",
+   :url "https://docs.cloud.google.com/bigquery/docs/loading-data"}],
+ :ops
+ {gcp.bigquery/cancel-job
+  {:cmd :gcp.bigquery/JobCancel,
+   :group :jobs,
+   :summary
+   "Requests cancellation of a running BigQuery job; returns true if cancelled.",
+   :related-ops
+   [gcp.bigquery/get-job
+    gcp.bigquery/wait-for
+    gcp.bigquery/delete-job],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/managing-jobs"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/cancel"],
+   :semantics #{:sync :destructive :blocking},
+   :returns {:schema :boolean},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "cancel"}},
+  gcp.bigquery/create-connection
+  {:cmd :gcp.bigquery/ConnectionCreate,
+   :group :connections,
+   :summary "Creates a BigQuery Connection for read/write sessions.",
+   :related-ops [gcp.bigquery/writer],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/connections-api-intro"],
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.bigquery/Connection},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "createConnection"}},
+  gcp.bigquery/create-dataset
+  {:cmd :gcp.bigquery/DatasetCreate,
+   :group :datasets,
+   :summary "Creates a new BigQuery dataset.",
+   :pitfalls
+   ["Map keys are camelCase (:datasetId, :location, :defaultTableExpirationMs)."],
+   :preferred
+   ["(gcp.bigquery/create-dataset \"my_dataset\")"
+    "(gcp.bigquery/create-dataset {:datasetId {:dataset \"my_dataset\"} :location \"US\"})"],
+   :related-ops
+   [gcp.bigquery/get-dataset
+    gcp.bigquery/update-dataset
+    gcp.bigquery/list-datasets],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/datasets"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert"],
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.bigquery/DatasetInfo},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "create"}},
+  gcp.bigquery/create-job
+  {:cmd :gcp.bigquery/JobCreate,
+   :group :jobs,
+   :summary
+   "Submits a new BigQuery job (query, load, copy, or extract).",
+   :pitfalls
+   ["Include :type discriminator on :configuration (e.g. \"QUERY\", \"LOAD\", \"COPY\", \"EXTRACT\")."],
+   :related-ops
+   [gcp.bigquery/get-job gcp.bigquery/wait-for gcp.bigquery/done?],
+   :dk-keywords ["BigQuery JobConfiguration" "jobs.insert"],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/jobs-overview"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert"],
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.bigquery/JobInfo},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "create"}},
+  gcp.bigquery/create-routine
+  {:cmd :gcp.bigquery/RoutineCreate,
+   :group :routines,
+   :summary "Creates a new BigQuery routine.",
+   :related-ops [gcp.bigquery/get-routine gcp.bigquery/update-routine],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/routines"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/insert"],
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.bigquery/RoutineInfo},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "create"}},
+  gcp.bigquery/create-table
+  {:cmd :gcp.bigquery/TableCreate,
+   :group :tables,
+   :summary "Creates a new BigQuery table.",
+   :pitfalls
+   ["Include :type discriminator inside :tableDefinition (e.g. \"TABLE\", \"VIEW\", \"EXTERNAL\")."
+    "Map keys are camelCase (:tableId, :tableDefinition, :timePartitioning)."],
+   :related-ops
+   [gcp.bigquery/get-table
+    gcp.bigquery/update-table
+    gcp.bigquery/list-tables],
+   :dk-keywords ["BigQuery TableDefinition" "tables.insert schema"],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/tables"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert"],
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.bigquery/TableInfo},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "create"}},
+  gcp.bigquery/delete-dataset
+  {:cmd :gcp.bigquery/DatasetDelete,
+   :group :datasets,
+   :summary
+   "Deletes a BigQuery dataset; returns true if deleted, false if not found.",
+   :pitfalls
+   ["Pass {:deleteContents true} in :opts to delete non-empty datasets."
+    "Destructive operation — deleted datasets cannot be recovered directly."],
+   :preferred
+   ["(gcp.bigquery/delete-dataset \"my_dataset\")"
+    "(gcp.bigquery/delete-dataset \"my_dataset\" {:deleteContents true})"],
+   :related-ops [gcp.bigquery/get-dataset gcp.bigquery/list-datasets],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/managing-datasets"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/delete"],
+   :semantics #{:sync :destructive :blocking},
+   :returns {:schema :boolean},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "delete"}},
+  gcp.bigquery/delete-job
+  {:cmd :gcp.bigquery/JobDelete,
+   :group :jobs,
+   :summary
+   "Deletes metadata for a completed BigQuery job; returns true if deleted.",
+   :related-ops [gcp.bigquery/get-job gcp.bigquery/cancel-job],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/delete"],
+   :semantics #{:sync :destructive :blocking},
+   :returns {:schema :boolean},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "delete"}},
+  gcp.bigquery/delete-model
+  {:cmd :gcp.bigquery/ModelDelete,
+   :group :models,
+   :summary
+   "Deletes a BigQuery ML model; returns true if deleted, false if not found.",
+   :related-ops [gcp.bigquery/get-model gcp.bigquery/list-models],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/delete"],
+   :semantics #{:sync :destructive :blocking},
+   :returns {:schema :boolean},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "delete"}},
+  gcp.bigquery/delete-routine
+  {:cmd :gcp.bigquery/RoutineDelete,
+   :group :routines,
+   :summary
+   "Deletes a BigQuery routine; returns true if deleted, false if not found.",
+   :related-ops [gcp.bigquery/get-routine gcp.bigquery/list-routines],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/delete"],
+   :semantics #{:sync :destructive :blocking},
+   :returns {:schema :boolean},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "delete"}},
+  gcp.bigquery/delete-table
+  {:cmd :gcp.bigquery/TableDelete,
+   :group :tables,
+   :summary
+   "Deletes a BigQuery table; returns true if deleted, false if not found.",
+   :pitfalls ["Destructive operation."],
+   :preferred
+   ["(gcp.bigquery/delete-table \"my_dataset\" \"my_table\")"],
+   :related-ops [gcp.bigquery/get-table gcp.bigquery/list-tables],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/managing-tables"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/delete"],
+   :semantics #{:sync :destructive :blocking},
+   :returns {:schema :boolean},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "delete"}},
+  gcp.bigquery/done?
+  {:cmd :gcp.bigquery/JobIsDone,
+   :group :jobs,
+   :summary
+   "Returns true if the specified BigQuery job has finished executing.",
+   :related-ops [gcp.bigquery/get-job gcp.bigquery/wait-for],
+   :urls ["https://docs.cloud.google.com/bigquery/docs/managing-jobs"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :boolean},
+   :java/method
+   {:class "com.google.cloud.bigquery.Job", :method "isDone"}},
+  gcp.bigquery/get-dataset
+  {:cmd :gcp.bigquery/DatasetGet,
+   :group :datasets,
+   :summary
+   "Fetches metadata for a BigQuery dataset, or nil if absent.",
+   :pitfalls
+   ["Returns nil when the dataset does not exist (does not throw 404)."
+    "Map keys are camelCase (:datasetId, :projectId)."],
+   :preferred
+   ["(gcp.bigquery/get-dataset \"my_dataset\")"
+    "(gcp.bigquery/get-dataset {:datasetId {:project \"my_project\" :dataset \"my_dataset\"}})"],
+   :related-ops
+   [gcp.bigquery/list-datasets
+    gcp.bigquery/create-dataset
+    gcp.bigquery/update-dataset
+    gcp.bigquery/delete-dataset],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/datasets"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/get"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.bigquery/DatasetInfo, :nullable? true},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "getDataset"}},
+  gcp.bigquery/get-iam-policy
+  {:cmd :gcp.bigquery/IamPolicyGet,
+   :group :iam,
+   :summary "Returns the IAM policy for a BigQuery table.",
+   :related-ops
+   [gcp.bigquery/set-iam-policy gcp.bigquery/test-iam-permissions],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/access-control"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/getIamPolicy"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloud/Policy},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "getIamPolicy"}},
+  gcp.bigquery/get-job
+  {:cmd :gcp.bigquery/JobGet,
+   :group :jobs,
+   :summary
+   "Fetches metadata and status for a BigQuery job, or nil if absent.",
+   :pitfalls
+   ["Returns nil when the job does not exist (does not throw 404)."],
+   :related-ops
+   [gcp.bigquery/list-jobs gcp.bigquery/wait-for gcp.bigquery/done?],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/managing-jobs"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/get"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.bigquery/JobInfo, :nullable? true},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "getJob"}},
+  gcp.bigquery/get-model
+  {:cmd :gcp.bigquery/ModelGet,
+   :group :models,
+   :summary
+   "Fetches metadata for a BigQuery ML model, or nil if absent.",
+   :related-ops
+   [gcp.bigquery/list-models
+    gcp.bigquery/update-model
+    gcp.bigquery/delete-model],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/get"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.bigquery/ModelInfo, :nullable? true},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "getModel"}},
+  gcp.bigquery/get-routine
+  {:cmd :gcp.bigquery/RoutineGet,
+   :group :routines,
+   :summary
+   "Fetches metadata for a BigQuery routine, or nil if absent.",
+   :related-ops
+   [gcp.bigquery/list-routines
+    gcp.bigquery/create-routine
+    gcp.bigquery/update-routine
+    gcp.bigquery/delete-routine],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/routines"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/get"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.bigquery/RoutineInfo, :nullable? true},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "getRoutine"}},
+  gcp.bigquery/get-table
+  {:cmd :gcp.bigquery/TableGet,
+   :group :tables,
+   :summary "Fetches metadata for a BigQuery table, or nil if absent.",
+   :pitfalls
+   ["Returns nil when the table does not exist (does not throw 404)."
+    "Map keys are camelCase (:tableId, :datasetId), not kebab-case."],
+   :preferred
+   ["(gcp.bigquery/get-table \"my_dataset\" \"my_table\")"
+    "(gcp.bigquery/get-table {:tableId {:project \"my_project\" :dataset \"my_dataset\" :table \"my_table\"}})"],
+   :related-ops
+   [gcp.bigquery/list-tables
+    gcp.bigquery/create-table
+    gcp.bigquery/update-table
+    gcp.bigquery/delete-table
+    gcp.bigquery/list-table-data],
+   :dk-keywords
+   ["BigQuery TableMetadataView"
+    "tables.get fields"
+    "BigQuery TableInfo"],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/tables"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.bigquery/TableInfo, :nullable? true},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "getTable"}},
+  gcp.bigquery/insert-all
+  {:cmd :gcp.bigquery/InsertAll,
+   :group :tables,
+   :summary
+   "Streams rows directly into a BigQuery table via the legacy tabledata.insertAll API.",
+   :pitfalls
+   ["Check :insertErrors on the returned map — partial failures do not throw."],
+   :related-ops [gcp.bigquery/writer gcp.bigquery/get-table],
+   :dk-keywords
+   ["BigQuery legacy streaming inserts" "InsertAllRequest"],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/streaming-data-into-bigquery"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/insertAll"],
+   :semantics #{:sync :write :blocking},
+   :returns {:schema :gcp.bigquery/InsertAllResponse},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "insertAll"}},
+  gcp.bigquery/list-datasets
+  {:cmd :gcp.bigquery/DatasetList,
+   :group :datasets,
+   :summary "Returns a lazy sequence of datasets in a project.",
+   :pitfalls
+   ["Returns a lazy paginated sequence; use (take n ...) to bound API calls."
+    "Map keys in :opts are camelCase (:pageSize, :all, :filter)."],
+   :preferred
+   ["(gcp.bigquery/list-datasets)"
+    "(gcp.bigquery/list-datasets \"my_project\" {:all true :pageSize 50})"],
+   :related-ops
+   [gcp.bigquery/get-dataset
+    gcp.bigquery/create-dataset
+    gcp.bigquery/delete-dataset],
+   :dk-keywords ["BigQuery list datasets" "datasets.list"],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/listing-datasets"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/list"],
+   :semantics #{:lazy :read-only},
+   :returns {:schema :gcp.bigquery/DatasetInfo, :collection :lazy-seq},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "listDatasets"}},
+  gcp.bigquery/list-jobs
+  {:cmd :gcp.bigquery/JobList,
+   :group :jobs,
+   :summary "Returns a lazy sequence of jobs in the project.",
+   :pitfalls
+   ["BigQuery retains job history for 6 months; in active projects this sequence can contain hundreds of thousands of entries. Use filters or (take n ...)."
+    "Listing jobs from all users (:allUsers true) requires IAM permission bigquery.jobs.listAll."],
+   :preferred
+   ["(gcp.bigquery/list-jobs {:maxResults 25 :stateFilter \"DONE\"})"],
+   :related-ops
+   [gcp.bigquery/get-job
+    gcp.bigquery/create-job
+    gcp.bigquery/cancel-job],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/managing-jobs"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/list"],
+   :semantics #{:lazy :read-only},
+   :returns {:schema :gcp.bigquery/JobInfo, :collection :lazy-seq},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "listJobs"}},
+  gcp.bigquery/list-models
+  {:cmd :gcp.bigquery/ModelList,
+   :group :models,
+   :summary
+   "Returns a lazy sequence of BigQuery ML models in a dataset.",
+   :related-ops
+   [gcp.bigquery/get-model
+    gcp.bigquery/update-model
+    gcp.bigquery/delete-model],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/bqml-introduction"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/list"],
+   :semantics #{:lazy :read-only},
+   :returns {:schema :gcp.bigquery/ModelInfo, :collection :lazy-seq},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "listModels"}},
+  gcp.bigquery/list-partitions
+  {:cmd :gcp.bigquery/TableListPartitions,
+   :group :tables,
+   :summary
+   "Returns a vector of partition IDs for a partitioned table.",
+   :preferred
+   ["(gcp.bigquery/list-partitions \"my_dataset\" \"my_table\")"],
+   :related-ops [gcp.bigquery/get-table gcp.bigquery/list-table-data],
+   :dk-keywords ["BigQuery partitioned tables" "listPartitions"],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/partitioned-tables"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :string, :collection :vector},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "listPartitions"}},
+  gcp.bigquery/list-routines
+  {:cmd :gcp.bigquery/RoutineList,
+   :group :routines,
+   :summary
+   "Returns a lazy sequence of routines (UDFs, TVFs, procedures) in a dataset.",
+   :related-ops
+   [gcp.bigquery/get-routine
+    gcp.bigquery/create-routine
+    gcp.bigquery/delete-routine],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/routines"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/list"],
+   :semantics #{:lazy :read-only},
+   :returns {:schema :gcp.bigquery/RoutineInfo, :collection :lazy-seq},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "listRoutines"}},
+  gcp.bigquery/list-table-data
+  {:cmd :gcp.bigquery/TableListData,
+   :group :tables,
+   :summary "Reads rows from a BigQuery table.",
+   :pitfalls
+   ["If you do not provide a schema, returns the raw TableResult instance instead of decoded EDN rows."],
+   :preferred
+   ["(gcp.bigquery/list-table-data \"my_dataset\" \"my_table\")"],
+   :related-ops [gcp.bigquery/get-table gcp.bigquery/list-partitions],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/list"],
+   :semantics #{:lazy :read-only},
+   :returns
+   {:schema :gcp.bigquery/TableResult,
+    :doc
+    "EDN rows when schema provided, or raw TableResult otherwise"},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "listTableData"}},
+  gcp.bigquery/list-tables
+  {:cmd :gcp.bigquery/TableList,
+   :group :tables,
+   :summary "Returns a lazy sequence of tables in a dataset.",
+   :pitfalls
+   ["Returns a lazy paginated sequence; bound with (take n ...)."],
+   :preferred
+   ["(gcp.bigquery/list-tables \"my_dataset\")"
+    "(gcp.bigquery/list-tables \"my_project\" \"my_dataset\")"],
+   :related-ops
+   [gcp.bigquery/get-table
+    gcp.bigquery/create-table
+    gcp.bigquery/delete-table],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/tables"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/list"],
+   :semantics #{:lazy :read-only},
+   :returns {:schema :gcp.bigquery/TableInfo, :collection :lazy-seq},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "listTables"}},
+  gcp.bigquery/query
+  {:cmd :gcp.bigquery/Query,
+   :group :jobs,
+   :summary "Runs a BigQuery SQL query and returns the result.",
+   :pitfalls
+   ["Use QueryJobConfiguration with :type \"QUERY\" when passing the :configuration map form."
+    "Alias: gcp.bigquery/q."],
+   :preferred
+   ["(gcp.bigquery/query \"SELECT 1 AS x\")"
+    "(gcp.bigquery/query {:configuration {:type \"QUERY\" :query \"SELECT 1 AS x\"}})"],
+   :related-ops
+   [gcp.bigquery/query-with-timeout
+    gcp.bigquery/create-job
+    gcp.bigquery/wait-for],
+   :dk-keywords ["BigQuery running queries" "QueryJobConfiguration"],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/running-queries"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.bigquery/TableResult},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "query"}},
+  gcp.bigquery/query-with-timeout
+  {:cmd :gcp.bigquery/QueryWithTimeout,
+   :group :jobs,
+   :summary
+   "Runs a BigQuery SQL query with an explicit timeout in milliseconds.",
+   :pitfalls
+   ["Prefer the 1-arg command map form over the 16 positional overload branches."
+    "Timeout unit is milliseconds (:timeoutMs)."],
+   :preferred
+   ["(gcp.bigquery/query-with-timeout \"SELECT 1 AS x\" 5000)"],
+   :related-ops [gcp.bigquery/query gcp.bigquery/create-job],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/running-queries"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.bigquery/TableResult},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "queryWithTimeoutMs"}},
+  gcp.bigquery/set-iam-policy
+  {:cmd :gcp.bigquery/IamPolicySet,
+   :group :iam,
+   :summary "Replaces the IAM policy on a BigQuery table.",
+   :pitfalls
+   ["Admin/IAM mutation — fetch the current policy with get-iam-policy first to avoid overwriting bindings."],
+   :related-ops
+   [gcp.bigquery/get-iam-policy gcp.bigquery/test-iam-permissions],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/access-control"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/setIamPolicy"],
+   :semantics #{:sync :blocking :admin-iam},
+   :returns {:schema :gcp.cloud/Policy},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "setIamPolicy"}},
+  gcp.bigquery/test-iam-permissions
+  {:cmd :gcp.bigquery/IamPermissionsTest,
+   :group :iam,
+   :summary
+   "Returns the subset of requested IAM permissions the caller holds on a table.",
+   :related-ops
+   [gcp.bigquery/get-iam-policy gcp.bigquery/set-iam-policy],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/access-control"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/testIamPermissions"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :string, :collection :vector},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery",
+    :method "testIamPermissions"}},
+  gcp.bigquery/update-dataset
+  {:cmd :gcp.bigquery/DatasetUpdate,
+   :group :datasets,
+   :summary "Updates metadata on an existing BigQuery dataset.",
+   :pitfalls
+   ["Map keys are camelCase (:datasetId, :friendlyName, :labels)."],
+   :related-ops [gcp.bigquery/get-dataset gcp.bigquery/create-dataset],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/managing-datasets"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/patch"],
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.bigquery/DatasetInfo},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "update"}},
+  gcp.bigquery/update-model
+  {:cmd :gcp.bigquery/ModelUpdate,
+   :group :models,
+   :summary "Updates metadata on an existing BigQuery ML model.",
+   :related-ops [gcp.bigquery/get-model gcp.bigquery/list-models],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/patch"],
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.bigquery/ModelInfo},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "update"}},
+  gcp.bigquery/update-routine
+  {:cmd :gcp.bigquery/RoutineUpdate,
+   :group :routines,
+   :summary "Updates an existing BigQuery routine.",
+   :related-ops [gcp.bigquery/get-routine gcp.bigquery/create-routine],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/routines"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/update"],
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.bigquery/RoutineInfo},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "update"}},
+  gcp.bigquery/update-table
+  {:cmd :gcp.bigquery/TableUpdate,
+   :group :tables,
+   :summary
+   "Updates metadata or schema on an existing BigQuery table.",
+   :pitfalls
+   ["Map keys are camelCase (:tableId, :tableDefinition, :labels)."],
+   :related-ops [gcp.bigquery/get-table gcp.bigquery/create-table],
+   :urls
+   ["https://docs.cloud.google.com/bigquery/docs/managing-tables"
+    "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch"],
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.bigquery/TableInfo},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "update"}},
+  gcp.bigquery/wait-for
+  {:cmd :gcp.bigquery/JobWaitFor,
+   :group :jobs,
+   :summary "Blocks until the specified BigQuery job completes.",
+   :pitfalls
+   ["Accepts :retryOptions and :bigQueryRetryConfig inside :opts."],
+   :related-ops
+   [gcp.bigquery/get-job gcp.bigquery/done? gcp.bigquery/cancel-job],
+   :urls ["https://docs.cloud.google.com/bigquery/docs/managing-jobs"],
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.bigquery/JobInfo, :nullable? true},
+   :java/method
+   {:class "com.google.cloud.bigquery.Job", :method "waitFor"}},
+  gcp.bigquery/writer
+  {:cmd :gcp.bigquery/Writer,
+   :group :connections,
+   :summary
+   "Opens a TableDataWriteChannel for streaming batch load jobs into BigQuery.",
+   :dk-keywords
+   ["BigQuery batch load jobs" "WriteChannelConfiguration"],
+   :related-ops
+   [gcp.bigquery/create-connection gcp.bigquery/insert-all],
+   :urls ["https://docs.cloud.google.com/bigquery/docs/loading-data"],
+   :semantics #{:write :streaming},
+   :returns {:doc "TableDataWriteChannel for streaming load writes"},
+   :java/method
+   {:class "com.google.cloud.bigquery.BigQuery", :method "writer"}}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "04622d6f-a1f6-572a-8107-a6d2a86da975"}}

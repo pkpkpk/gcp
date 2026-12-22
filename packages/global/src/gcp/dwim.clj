@@ -2569,7 +2569,7 @@
       (pr-str named)
       (describe-schema compiled))))
 
-(defn- hoist-shared-where
+(defn hoist-shared-where
   "Collects placeholder->schema bindings across multiple arity candidates when every
    shared placeholder label maps to the same schema string. Returns nil on conflict."
   [arities]
@@ -2658,9 +2658,16 @@
         shared-markers (when (= 1 (count marker-set)) (first marker-set))
         shared-where   (when-not unambiguous? (hoist-shared-where arities))
         schema-keys    (collect-suggested-schema-keys arity-candidates)
+        facade-ns      (when (and (symbol? facade) (namespace facade))
+                         (namespace facade))
+        discover-sym   (when facade-ns
+                         (symbol facade-ns "discover"))
         suggested      (cond-> []
                                (some? facade) (conj (list 'clojure.repl/doc facade))
-                               (seq schema-keys) (into (map #(list 'gcp.global/get-schema %)) schema-keys))]
+                               (some? discover-sym) (conj (list discover-sym :examples (list 'quote (symbol (name facade)))))
+                               (seq schema-keys) (into (map #(list 'gcp.global/get-schema %)) schema-keys)
+                               (and (some? discover-sym) (seq schema-keys))
+                               (into (map #(list discover-sym :schema % {:depth 2})) schema-keys))]
     (cond-> {:arity        (count argv)
              :unambiguous? unambiguous?
              :arities      arities}
@@ -2817,7 +2824,7 @@
                                 (format-branch-lines "            " false branch))))
                       (map-indexed vector branches)))))))
 
-(defn- format-aligned-where
+(defn format-aligned-where
   [first-prefix rest-prefix bindings]
   (let [max-len (apply max (map (comp count :label) bindings))]
     (map-indexed
@@ -3261,19 +3268,73 @@
       (catch Exception e
         {:error (internal-error call e)})))
 
+(defonce *commands* (atom {}))
+
+(def ^:private optional-command-meta-keys
+  [:returns :semantics :group :java/method :return-tag :aliases])
+
+(defn register-command!
+  "Registers a defdwim command map in the global *commands* registry keyed by :cmd."
+  [command]
+  (when-some [cmd (:cmd command)]
+    (swap! *commands* assoc cmd command))
+  command)
+
+(defn commands
+  "Returns all globally registered defdwim commands keyed by :cmd."
+  []
+  @*commands*)
+
+(defn command-by-cmd
+  "Looks up a globally registered defdwim command by its :cmd keyword."
+  [cmd-kw]
+  (get @*commands* cmd-kw))
+
+(defn command-by-facade
+  "Looks up a globally registered defdwim command by its :facade symbol (or string)."
+  [facade-sym]
+  (let [target (if (symbol? facade-sym)
+                 facade-sym
+                 (symbol (str facade-sym)))]
+    (some (fn [[_ cmd]]
+            (when (= target (:facade cmd))
+              cmd))
+          @*commands*)))
+
+(defn commands-for-ns
+  "Returns a sorted-map of {cmd-kw command} for commands whose :facade namespace matches ns-sym."
+  [ns-sym]
+  (let [target-ns (cond
+                    (string? ns-sym) ns-sym
+                    (symbol? ns-sym) (str ns-sym)
+                    (keyword? ns-sym) (name ns-sym)
+                    :else (str ns-sym))]
+    (into (sorted-map)
+          (filter (fn [[_ cmd]]
+                    (when-let [f (:facade cmd)]
+                      (= target-ns (namespace f)))))
+          @*commands*)))
+
 (defmacro defdwim
   [fn-name {:keys [facade cmd arities] :as command}]
   (let [arities# (if (symbol? arities)
                    (deref (resolve (symbol (str *ns*) (name arities))))
                    arities)
         command-sym (symbol (str (name cmd) "-command"))
-        command#    (assoc command
+        cleaned#    (reduce (fn [m k]
+                              (if (and (contains? m k) (nil? (get m k)))
+                                (dissoc m k)
+                                m))
+                            command
+                            optional-command-meta-keys)
+        command#    (assoc cleaned#
                       :arities arities
                       :facade `(quote ~facade)
                       :impl `(quote ~(symbol (str *ns*) (name fn-name)))
                       :compiled-arities (compile-arity-schemas arities#))]
     `(do
        (def ~(with-meta command-sym {:gcp.dwim/command true}) ~command#)
+       (register-command! ~command-sym)
        (defn ~fn-name [argv#]
          (let [call# (assoc ~command-sym :argv argv#)
                res#  (_match-arity call#)]

@@ -1,4 +1,4 @@
-{:paths ["src/bindings" "src/custom" "src/main"],
+{:paths ["src/bindings" "src/custom" "src/main" "resources"],
  :deps
  {gcp/global {:local/root "../global"},
-  com.google.genai/google-genai {:mvn/version "2.10.0"}}}
+  com.google.genai/google-genai {:mvn/version "2.12.0"}}}

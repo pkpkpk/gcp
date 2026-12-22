@@ -1,9 +1,15 @@
 (ns gcp.pubsub
   (:require
+   [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]
    [gcp.pubsub.SchemaService :as SchemaService]
    [gcp.pubsub.SubscriptionAdmin :as SubscriptionAdmin]
    [gcp.pubsub.TopicAdmin :as TopicAdmin]))
+
+(defn discover
+  "Unified discovery & validation entry point for gcp.pubsub."
+  ([] (discovery/discover 'gcp.pubsub))
+  ([action & args] (apply discovery/discover 'gcp.pubsub action args)))
 
 (def subscription-admin-client SubscriptionAdmin/client)
 

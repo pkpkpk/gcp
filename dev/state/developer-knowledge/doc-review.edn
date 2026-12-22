@@ -1,0 +1,51 @@
+[{:stage :triage,
+  :fqcn
+  "com.google.developers.knowledge.v1.SearchDocumentChunksRequest",
+  :method "getFilter",
+  :low-confidence
+  [:has_non_obvious_precondition :requires_llm_rewrite],
+  :answers
+  {:example_needs_prose
+   {:confidence 0.6691190312134329,
+    :noul 0.33088096878656714,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.7427322464635313,
+    :noul 0.2572677535364687,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.002129691625883978,
+     :admin_iam 1.48700183444529E-4,
+     :destructive 9.784377353315678E-5,
+     :read_only 0.997259968502319,
+     :update_or_mutate 3.63795914819445E-4},
+    :confidence 0.997259968502319,
+    :type "choice"},
+   :has_java_example {:confidence 0.99, :noul 0.01, :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.03872597928875369,
+     :adequate 0.11001032690949514,
+     :rich 0.8266487618343388,
+     :minimal 0.024614931967412445},
+    :confidence 0.8266487618343388,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.7236710777467503,
+    :noul 0.27632892225324973,
+    :type "noul"},
+   :has_java_only_caveats {:confidence 0.99, :noul 0.01, :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:pure_local 0.9561503486463389,
+     :async_future 4.5785351499910584E-4,
+     :sync_blocking 0.041964906987256516,
+     :lazy_paged 8.919447178077608E-4,
+     :streaming_channel 5.349461335978302E-4},
+    :confidence 0.9561503486463389,
+    :type "choice"}},
+  :recorded-at "2026-12-22T12:04:37.999141768Z"}]

@@ -15,7 +15,9 @@
    'gcp.storage.aux
    'gcp.storage
    'gcp.storage.transfer-manager.core
-   'gcp.storage.transfer-manager])
+   'gcp.storage.transfer-manager
+   'gcp.storage.multipart-upload.core
+   'gcp.storage.multipart-upload])
 
 (def package
   {:name                      'gcp.storage
@@ -32,6 +34,18 @@
    :googleapis/git-repo       "google-cloud-java"
    :googleapis/git-repo-root  "java-storage"
    :main-namespaces           main-namespaces
+   :facades                   [{:facade-ns   'gcp.storage
+                                :core-ns     'gcp.storage.core
+                                :client-fqcn "com.google.cloud.storage.Storage"
+                                :dk-filter   "uri = \"https://docs.cloud.google.com/storage/*\""}
+                               {:facade-ns   'gcp.storage.transfer-manager
+                                :core-ns     'gcp.storage.transfer-manager.core
+                                :client-fqcn "com.google.cloud.storage.transfermanager.TransferManager"
+                                :dk-filter   "uri = \"https://docs.cloud.google.com/storage/*\""}
+                               {:facade-ns   'gcp.storage.multipart-upload
+                                :core-ns     'gcp.storage.multipart-upload.core
+                                :client-fqcn "com.google.cloud.storage.MultipartUploadClient"
+                                :dk-filter   "uri = \"https://docs.cloud.google.com/storage/*\""}]
    :support-packages          [:storage-services]
    :api-roots                 ["com.google.cloud.storage.Storage"]
    :certify-roots             ["com.google.cloud.storage.BlobInfo"

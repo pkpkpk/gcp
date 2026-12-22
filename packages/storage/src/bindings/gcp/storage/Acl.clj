@@ -5,13 +5,13 @@
    :file-git-sha "980810b5903cc2ca741088979ea2ed75ed9362f1"
    :fqcn "com.google.cloud.storage.Acl"
    :gcp.dev/certification
-     {:base-seed 1796918232540
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+     {:base-seed 1797944721824
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1796918232540 :standard 1796918232541 :stress 1796918232542}
+        {:smoke 1797944721824 :standard 1797944721825 :stress 1797944721826}
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
-      :timestamp "2026-12-10T15:57:13.356664520Z"}}
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-22T13:05:24.087240551Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage Acl Acl$Builder Acl$Domain Acl$Entity
             Acl$Entity$Type Acl$Group Acl$Project Acl$Project$ProjectRole

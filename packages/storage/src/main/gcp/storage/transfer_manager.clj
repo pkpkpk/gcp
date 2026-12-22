@@ -1,15 +1,17 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.transfer-manager
+  {:gcp.dev/facade-hash "394f246a-5838-5b07-a033-091dece04374"}
   (:require
-   [gcp.global.manifest :as manifest]
-   [gcp.storage.transfer-manager.core :as core]))
+   [gcp.storage.transfer-manager.core :as core]
+   [gcp.global.discovery :as discovery]
+   [gcp.global.manifest :as manifest]))
 
 (def client core/client)
 
-(defn discovery
-  "Returns discovery metadata for gcp.storage.transfer-manager."
-  []
-  ;; TODO: implement discovery metadata
-  {:package 'gcp.storage.transfer-manager})
+(defn discover
+  "Unified discovery & validation entry point for gcp.storage.transfer-manager."
+  ([] (discovery/discover 'gcp.storage.transfer-manager))
+  ([action & args] (apply discovery/discover 'gcp.storage.transfer-manager action args)))
 
 (defn build-info
   "Returns build and SDK version metadata for gcp.storage.transfer-manager."
@@ -17,9 +19,66 @@
   (manifest/build-info 'gcp.storage.transfer-manager))
 
 #!----------------------------------------------------------------------------------------------------------------------
+#! OPERATIONS
 
-(defn download-blobs [& args]
+(defn download-blobs
+  "Invokes gcp.storage.transfer-manager/download-blobs.
+
+Arities:
+  1 arg:
+    (gcp.storage.transfer-manager/download-blobs <cmd>)
+  2 args:
+    (gcp.storage.transfer-manager/download-blobs <blobs> <config>)
+  3 args:
+    (gcp.storage.transfer-manager/download-blobs <client> <blobs> <config>)
+
+Parameters:
+  <blobs>  [:gcp.storage/BlobInfo ...]
+  <client> :gcp.storage.transfer-manager.core/client — A TransferManager instance, TransferManagerConfig map/instance, or nil for the default client.
+  <cmd>    :gcp.storage.transfer-manager.core/DownloadBlobs — {:blobs [:sequential :gcp.storage/BlobInfo] (req), :client :gcp.storage.transfer-manager.core/client (opt), :config :gcp.storage.transfermanager/ParallelDownloadConfig (req), :op {:= :gcp.storage.transfer-manager.core/DownloadBlobs} (opt)}
+  <config> :gcp.storage.transfermanager/ParallelDownloadConfig — Configuration for performing Parallel Downloads with TransferManager.
+
+See Also:
+  Validate:     (gcp.storage.transfer-manager/discover :validate 'download-blobs [...])
+  Schemas:      (gcp.storage.transfer-manager/discover :schema :gcp.storage.transfer-manager.core/DownloadBlobs {:depth 2})
+                (gcp.storage.transfer-manager/discover :schema :gcp.storage.transfer-manager.core/client {:depth 2})
+                (gcp.storage.transfer-manager/discover :schema :gcp.storage.transfermanager/ParallelDownloadConfig {:depth 2})
+                (gcp.global/get-schema :gcp.storage.transfer-manager.core/DownloadBlobs)
+                (gcp.global/explain :gcp.storage.transfer-manager.core/DownloadBlobs <args>)
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"download-blobs\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
+  [& args]
   (core/execute! (core/->DownloadBlobs (vec args))))
 
-(defn upload-files [& args]
+(defn upload-files
+  "Invokes gcp.storage.transfer-manager/upload-files.
+
+Arities:
+  1 arg:
+    (gcp.storage.transfer-manager/upload-files <cmd>)
+  2 args:
+    (gcp.storage.transfer-manager/upload-files <files> <config>)
+  3 args:
+    (gcp.storage.transfer-manager/upload-files <client> <files> <config>)
+
+Parameters:
+  <client> :gcp.storage.transfer-manager.core/client — A TransferManager instance, TransferManagerConfig map/instance, or nil for the default client.
+  <cmd>    :gcp.storage.transfer-manager.core/UploadFiles — {:client :gcp.storage.transfer-manager.core/client (opt), :config :gcp.storage.transfermanager/ParallelUploadConfig (req), :files [:sequential :gcp.storage.transfer-manager.core/file-path] (req), :op {:= :gcp.storage.transfer-manager.core/UploadFiles} (opt)}
+  <config> :gcp.storage.transfermanager/ParallelUploadConfig — Configuration for performing Parallel Uploads with TransferManager.
+  <files>  [:gcp.storage.transfer-manager.core/file-path ...]
+
+See Also:
+  Validate:     (gcp.storage.transfer-manager/discover :validate 'upload-files [...])
+  Schemas:      (gcp.storage.transfer-manager/discover :schema :gcp.storage.transfer-manager.core/UploadFiles {:depth 2})
+                (gcp.storage.transfer-manager/discover :schema :gcp.storage.transfer-manager.core/client {:depth 2})
+                (gcp.storage.transfer-manager/discover :schema :gcp.storage.transfermanager/ParallelUploadConfig {:depth 2})
+                (gcp.global/get-schema :gcp.storage.transfer-manager.core/UploadFiles)
+                (gcp.global/explain :gcp.storage.transfer-manager.core/UploadFiles <args>)
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"upload-files\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
+  [& args]
   (core/execute! (core/->UploadFiles (vec args))))

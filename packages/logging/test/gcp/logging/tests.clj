@@ -11,8 +11,9 @@
    [gcp.logging.custom.SinkInfo :as SinkInfo]))
 
 (deftest facade-metadata-test
-  (testing "discovery and build-info return expected maps"
-    (is (= {:service "logging" :version "v2"} (logging/discovery)))
+  (testing "discover and build-info return expected maps"
+    (is (= {:service "logging" :version "v2"}
+           (select-keys (logging/discover) [:service :version])))
     (is (map? (logging/build-info)))))
 
 (deftest custom-bindings-roundtrip-test
@@ -100,3 +101,9 @@
              (core/->Flush [])))
       (is (= {:op :gcp.logging/Flush :logging opts}
              (core/->Flush [opts]))))))
+
+(defn run-unit-tests []
+  (clojure.test/run-tests 'gcp.logging.tests))
+
+(defn run-tests []
+  (run-unit-tests))

@@ -4,13 +4,13 @@
    :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.HmacKey"
    :gcp.dev/certification
-     {:base-seed 1796918244647
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+     {:base-seed 1797944747770
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1796918244647 :standard 1796918244648 :stress 1796918244649}
+        {:smoke 1797944747770 :standard 1797944747771 :stress 1797944747772}
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
-      :timestamp "2026-12-10T15:57:25.533811388Z"}}
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-22T13:05:50.242367395Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.ServiceAccount :as ServiceAccount])
   (:import [com.google.cloud.storage HmacKey HmacKey$Builder
@@ -38,8 +38,7 @@
     (when (some? (get arg :accessId))
       (.setAccessId builder (get arg :accessId)))
     (when (some? (get arg :createTime))
-      (.setCreateTimeOffsetDateTime builder
-                                    (get arg :createTimeOffsetDateTime)))
+      (.setCreateTimeOffsetDateTime builder (get arg :createTime)))
     (when (some? (get arg :etag)) (.setEtag builder (get arg :etag)))
     (when (some? (get arg :id)) (.setId builder (get arg :id)))
     (when (some? (get arg :projectId))
@@ -47,8 +46,7 @@
     (when (some? (get arg :state))
       (.setState builder (HmacKey$HmacKeyState/valueOf (get arg :state))))
     (when (some? (get arg :updateTime))
-      (.setUpdateTimeOffsetDateTime builder
-                                    (get arg :updateTimeOffsetDateTime)))
+      (.setUpdateTimeOffsetDateTime builder (get arg :updateTime)))
     (.build builder)))
 
 (defn HmacKeyMetadata-to-edn

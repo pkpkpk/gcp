@@ -6,12 +6,12 @@
    :fqcn "com.google.cloud.storage.BlobWriteSessionConfigs"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
       :reason :write-only
       :skipped true
-      :timestamp "2026-12-13T15:11:58.729146688Z"}}
+      :timestamp "2026-12-22T13:05:38.181951575Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.ParallelCompositeUploadBlobWriteSessionConfig :as
              ParallelCompositeUploadBlobWriteSessionConfig])
@@ -23,39 +23,39 @@
   [arg]
   (global/strict! :gcp.storage/BlobWriteSessionConfigs arg :from-edn)
   (case (first (keys arg))
-    :getDefault (let [cfg76383 (:getDefault arg)]
+    :getDefault (let [cfg730555 (:getDefault arg)]
                   (cond-> (BlobWriteSessionConfigs/getDefault)
-                    (some? (:chunkSize cfg76383))
-                      (.withChunkSize (int (:chunkSize cfg76383)))))
-    :bidiWrite (let [cfg76384 (:bidiWrite arg)]
+                    (some? (:chunkSize cfg730555))
+                      (.withChunkSize (int (:chunkSize cfg730555)))))
+    :bidiWrite (let [cfg730556 (:bidiWrite arg)]
                  (cond-> (BlobWriteSessionConfigs/bidiWrite)
-                   (some? (:bufferSize cfg76384))
-                     (.withBufferSize (int (:bufferSize cfg76384)))))
+                   (some? (:bufferSize cfg730556))
+                     (.withBufferSize (int (:bufferSize cfg730556)))))
     :bufferToTempDirThenUpload
       (BlobWriteSessionConfigs/bufferToTempDirThenUpload)
     :parallelCompositeUpload
-      (let [cfg76385 (:parallelCompositeUpload arg)]
+      (let [cfg730557 (:parallelCompositeUpload arg)]
         (cond-> (BlobWriteSessionConfigs/parallelCompositeUpload)
-          (some? (:bufferAllocationStrategy cfg76385))
+          (some? (:bufferAllocationStrategy cfg730557))
             (.withBufferAllocationStrategy
               (ParallelCompositeUploadBlobWriteSessionConfig/BufferAllocationStrategy-from-edn
-                (:bufferAllocationStrategy cfg76385)))
-          (some? (:executorSupplier cfg76385))
+                (:bufferAllocationStrategy cfg730557)))
+          (some? (:executorSupplier cfg730557))
             (.withExecutorSupplier
               (ParallelCompositeUploadBlobWriteSessionConfig/ExecutorSupplier-from-edn
-                (:executorSupplier cfg76385)))
-          (some? (:partCleanupStrategy cfg76385))
+                (:executorSupplier cfg730557)))
+          (some? (:partCleanupStrategy cfg730557))
             (.withPartCleanupStrategy
               (ParallelCompositeUploadBlobWriteSessionConfig/PartCleanupStrategy-from-edn
-                (:partCleanupStrategy cfg76385)))
-          (some? (:partMetadataFieldDecorator cfg76385))
+                (:partCleanupStrategy cfg730557)))
+          (some? (:partMetadataFieldDecorator cfg730557))
             (.withPartMetadataFieldDecorator
               (ParallelCompositeUploadBlobWriteSessionConfig/PartMetadataFieldDecorator-from-edn
-                (:partMetadataFieldDecorator cfg76385)))
-          (some? (:partNamingStrategy cfg76385))
+                (:partMetadataFieldDecorator cfg730557)))
+          (some? (:partNamingStrategy cfg730557))
             (.withPartNamingStrategy
               (ParallelCompositeUploadBlobWriteSessionConfig/PartNamingStrategy-from-edn
-                (:partNamingStrategy cfg76385)))))
+                (:partNamingStrategy cfg730557)))))
     :bufferToDiskThenUpload (if (some? (get arg :bufferToDiskThenUpload))
                               (BlobWriteSessionConfigs/bufferToDiskThenUpload
                                 (get arg :bufferToDiskThenUpload))
@@ -114,12 +114,16 @@
     {:closed true,
      :doc
        "Create a new {@link BlobWriteSessionConfig} which will first buffer the content of the object\nto a temporary file under one of the specified {@code paths}.\n\n<p>Once the file on disk is closed, the entire file will then be uploaded to Cloud Storage.\n\n<p>The specifics of how the work is spread across multiple paths is undefined and subject to\nchange.\n\n@see Storage#blobWriteSession(BlobInfo, BlobWriteOption...)\n@see GrpcStorageOptions.Builder#setBlobWriteSessionConfig(BlobWriteSessionConfig)\n@since 2.26.0 This new api is in preview and is subject to breaking changes."}
-    [:bufferToDiskThenUpload (gcp.global/instance-schema java.nio.file.Path/1)]]
+    [:bufferToDiskThenUpload
+     [:sequential {:min 1, :gen/max 2}
+      (gcp.global/instance-schema java.nio.file.Path)]]]
    [:map
     {:closed true,
      :doc
        "Create a new {@link BlobWriteSessionConfig} which will journal writes to a temporary file under\none of the specified {@code paths} before transmitting the bytes to Cloud Storage.\n\n<p>The specifics of how the work is spread across multiple paths is undefined and subject to\nchange.\n\n@see Storage#blobWriteSession(BlobInfo, BlobWriteOption...)\n@see GrpcStorageOptions.Builder#setBlobWriteSessionConfig(BlobWriteSessionConfig)\n@since 2.27.0 This new api is in preview and is subject to breaking changes."}
-    [:journaling (gcp.global/instance-schema java.nio.file.Path/1)]]])
+    [:journaling
+     [:sequential {:min 1, :gen/max 2}
+      (gcp.global/instance-schema java.nio.file.Path)]]]])
 
 (global/include-registry! "gcp.storage.BlobWriteSessionConfigs"
                           {:gcp.storage/BlobWriteSessionConfigs schema})

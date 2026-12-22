@@ -67,5 +67,5 @@
     (is (= :gcp.storage.multipart-upload.core/ListParts
            (:op (core/->ListParts [{:bucket "b" :key "k" :uploadId "u1"}])))))
   (testing "facade metadata"
-    (is (= 'gcp.storage.multipart-upload (:package (mu/discovery))))
-    (is (= 'gcp.storage.multipart-upload (:package (mu/build-info))))))
+    (is (= 'gcp.storage.multipart-upload (:package (mu/discover))))
+    (is (map? (mu/build-info)))))

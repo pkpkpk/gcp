@@ -13,6 +13,7 @@
    [gcp.dev.pkg :as p]
    [gcp.dev.pkg.package :as pkg]
    [gcp.dev.pkg.sync :as sync]
+   [gcp.dev.toolchain.emit.facade :as facade]
    [gcp.dev.toolchain.fuzz :as fuzz]
    [gcp.dev.util :as u]
    [taoensso.telemere :as tel]))
@@ -165,17 +166,24 @@
                  order)]
      (doseq [ns-sym main-namespaces]
        (require :reload ns-sym))
-     {:package (:name pkg)
-      :status (if (and (empty? missing) (empty? stale)) :ok :stale)
-      :total (count order)
-      :missing missing
-      :stale stale
-      :reloaded (vec main-namespaces)})))
+     (let [stale-facades (when (seq (:facades pkg))
+                           (facade/package-facades-stale? pkg-key))]
+       (cond-> {:package  (:name pkg)
+                :status   (if (and (empty? missing) (empty? stale) (not stale-facades)) :ok :stale)
+                :total    (count order)
+                :missing  missing
+                :stale    stale
+                :reloaded (vec main-namespaces)}
+         stale-facades (assoc :stale-facades stale-facades))))))
 
 (defn release-status
   "Returns read-only release readiness, next version, and global status for pkg-key."
   [pkg-key]
-  (build-core/release-status (p/as-pkg pkg-key)))
+  (let [pkg    (p/as-pkg pkg-key)
+        status (build-core/release-status pkg)]
+    (if (seq (:facades pkg))
+      (assoc status :facades-stale? (facade/package-facades-stale? pkg-key))
+      status)))
 
 (defn remaining-by-category
   "Returns uncertified API types grouped by category for pkg-key."

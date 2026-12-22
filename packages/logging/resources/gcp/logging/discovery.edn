@@ -1,0 +1,43 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.logging,
+ :service "logging",
+ :version "v2",
+ :sdk-version "3.47.0",
+ :discovery-url
+ "https://logging.googleapis.com/$discovery/rest?version=v2",
+ :dk-filter "uri = \"https://docs.cloud.google.com/logging/*\"",
+ :ops
+ {gcp.logging/create-exclusion {:cmd :gcp.logging/ExclusionCreate},
+  gcp.logging/create-metric {:cmd :gcp.logging/MetricCreate},
+  gcp.logging/create-sink {:cmd :gcp.logging/SinkCreate},
+  gcp.logging/delete-exclusion {:cmd :gcp.logging/ExclusionDelete},
+  gcp.logging/delete-log {:cmd :gcp.logging/LogDelete},
+  gcp.logging/delete-metric {:cmd :gcp.logging/MetricDelete},
+  gcp.logging/delete-sink {:cmd :gcp.logging/SinkDelete},
+  gcp.logging/flush {:cmd :gcp.logging/Flush},
+  gcp.logging/get-exclusion {:cmd :gcp.logging/ExclusionGet},
+  gcp.logging/get-flush-severity {:cmd :gcp.logging/FlushSeverityGet},
+  gcp.logging/get-metric {:cmd :gcp.logging/MetricGet},
+  gcp.logging/get-sink {:cmd :gcp.logging/SinkGet},
+  gcp.logging/get-write-synchronicity
+  {:cmd :gcp.logging/WriteSynchronicityGet},
+  gcp.logging/list-MRDs
+  {:cmd :gcp.logging/MonitoredResourceDescriptorList},
+  gcp.logging/list-exclusions {:cmd :gcp.logging/ExclusionList},
+  gcp.logging/list-log-entries {:cmd :gcp.logging/LogEntryList},
+  gcp.logging/list-logs {:cmd :gcp.logging/LogList},
+  gcp.logging/list-metrics {:cmd :gcp.logging/MetricList},
+  gcp.logging/list-sinks {:cmd :gcp.logging/SinkList},
+  gcp.logging/populate-metadata {:cmd :gcp.logging/PopulateMetadata},
+  gcp.logging/set-flush-severity {:cmd :gcp.logging/FlushSeveritySet},
+  gcp.logging/set-write-synchronicity
+  {:cmd :gcp.logging/WriteSynchronicitySet},
+  gcp.logging/tail-log-entries {:cmd :gcp.logging/LogEntryTail},
+  gcp.logging/update-exclusion {:cmd :gcp.logging/ExclusionUpdate},
+  gcp.logging/update-metric {:cmd :gcp.logging/MetricUpdate},
+  gcp.logging/update-sink {:cmd :gcp.logging/SinkUpdate},
+  gcp.logging/write {:cmd :gcp.logging/LogEntryWrite}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "3c2cea79-7dd2-5616-878c-526b86813e15"}}

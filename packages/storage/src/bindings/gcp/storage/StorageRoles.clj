@@ -6,12 +6,12 @@
    :fqcn "com.google.cloud.storage.StorageRoles"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
       :reason :write-only
       :skipped true
-      :timestamp "2026-12-10T15:57:21.686208745Z"}}
+      :timestamp "2026-12-22T13:05:41.153551113Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage StorageRoles]))
 

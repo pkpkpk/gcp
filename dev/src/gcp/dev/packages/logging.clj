@@ -29,6 +29,12 @@
    :googleapis/git-repo      "google-cloud-java"
    :googleapis/git-repo-root "java-logging"
    :main-namespaces          main-namespaces
+   :facades                  [{:facade-ns   'gcp.logging
+                               :core-ns     'gcp.logging.core
+                               :service     "logging"
+                               :version     "v2"
+                               :client-fqcn "com.google.cloud.logging.Logging"
+                               :dk-filter   "uri = \"https://docs.cloud.google.com/logging/*\""}]
    :api-roots                ["com.google.cloud.logging.Logging"
                               "com.google.cloud.logging.LoggingOptions"]
    :certify-roots            ["com.google.cloud.logging.Exclusion"

@@ -4,13 +4,13 @@
    :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.NotificationInfo"
    :gcp.dev/certification
-     {:base-seed 1796918245840
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+     {:base-seed 1797944750877
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1796918245840 :standard 1796918245841 :stress 1796918245842}
+        {:smoke 1797944750877 :standard 1797944750878 :stress 1797944750879}
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
-      :timestamp "2026-12-10T15:57:26.758800030Z"}}
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-22T13:05:53.241212772Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage NotificationInfo NotificationInfo$Builder
             NotificationInfo$EventType NotificationInfo$PayloadFormat]))

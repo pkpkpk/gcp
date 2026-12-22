@@ -1,4 +1,4 @@
-{:paths ["src/main" "src/custom" "src/bindings"],
+{:paths ["src/main" "src/custom" "src/bindings" "resources"],
  :deps
- {com.google.cloud/google-cloud-bigquery {:mvn/version "2.78.0"},
+ {com.google.cloud/google-cloud-bigquery {:mvn/version "2.80.0"},
   gcp/global {:local/root "../global"}}}

@@ -32,6 +32,9 @@
    :googleapis/git-repo-root "java-developerknowledge"
    :main-namespaces          main-namespaces
    :client-fqcns             client-fqcns
+   :facades                  [{:facade-ns   'gcp.developer-knowledge
+                               :core-ns     'gcp.developer-knowledge.core
+                               :client-fqcn "com.google.developers.knowledge.v1.DeveloperKnowledgeClient"}]
    :api-roots                ["com.google.developers.knowledge.v1.DeveloperKnowledgeClient"
                               "com.google.developers.knowledge.v1.DeveloperKnowledgeSettings"]
    :certify-roots            ["com.google.developers.knowledge.v1.Answer"

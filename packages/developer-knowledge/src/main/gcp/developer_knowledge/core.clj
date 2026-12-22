@@ -82,14 +82,18 @@
       [:client-query [:catn [:client :gcp.developer-knowledge.core/client] [:query :string]]]]})
 
 (dwim/defdwim ->AnswerQuery
-  {:facade    gcp.developer-knowledge/answer-query
-   :cmd       :gcp.developer-knowledge.core/AnswerQuery
-   :arities   AnswerQuery-arities
-   :normalize (fn [{:keys [cmd client request query]}]
-                (or (some-> cmd (assoc :op :gcp.developer-knowledge.core/AnswerQuery))
-                    (cond-> {:op      :gcp.developer-knowledge.core/AnswerQuery
-                             :request (or request {:query query})}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.developer-knowledge/answer-query
+   :cmd         :gcp.developer-knowledge.core/AnswerQuery
+   :group       :query
+   :semantics   #{:sync :blocking :read-only}
+   :returns     {:schema :gcp.developer-knowledge.v1/AnswerQueryResponse}
+   :java/method {:class "com.google.developers.knowledge.v1.DeveloperKnowledgeClient" :method "answerQuery"}
+   :arities     AnswerQuery-arities
+   :normalize   (fn [{:keys [cmd client request query]}]
+                  (or (some-> cmd (assoc :op :gcp.developer-knowledge.core/AnswerQuery))
+                      (cond-> {:op      :gcp.developer-knowledge.core/AnswerQuery
+                               :request (or request {:query query})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.developer-knowledge.core/AnswerQuery [{c :client :keys [request]}]
   (let [cli (client c)
@@ -109,14 +113,18 @@
       [:client-names [:catn [:client :gcp.developer-knowledge.core/client] [:names [:sequential {:min 1} :string]]]]]})
 
 (dwim/defdwim ->BatchGetDocuments
-  {:facade    gcp.developer-knowledge/batch-get-documents
-   :cmd       :gcp.developer-knowledge.core/BatchGetDocuments
-   :arities   BatchGetDocuments-arities
-   :normalize (fn [{:keys [cmd client request names]}]
-                (or (some-> cmd (assoc :op :gcp.developer-knowledge.core/BatchGetDocuments))
-                    (cond-> {:op      :gcp.developer-knowledge.core/BatchGetDocuments
-                             :request (or request {:names (vec names)})}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.developer-knowledge/batch-get-documents
+   :cmd         :gcp.developer-knowledge.core/BatchGetDocuments
+   :group       :documents
+   :semantics   #{:sync :blocking :read-only}
+   :returns     {:schema :gcp.developer-knowledge.v1/BatchGetDocumentsResponse}
+   :java/method {:class "com.google.developers.knowledge.v1.DeveloperKnowledgeClient" :method "batchGetDocuments"}
+   :arities     BatchGetDocuments-arities
+   :normalize   (fn [{:keys [cmd client request names]}]
+                  (or (some-> cmd (assoc :op :gcp.developer-knowledge.core/BatchGetDocuments))
+                      (cond-> {:op      :gcp.developer-knowledge.core/BatchGetDocuments
+                               :request (or request {:names (vec names)})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.developer-knowledge.core/BatchGetDocuments [{c :client :keys [request]}]
   (let [cli (client c)
@@ -138,18 +146,22 @@
       [:client-name [:catn [:client :gcp.developer-knowledge.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->GetDocument
-  {:facade    gcp.developer-knowledge/get-document
-   :cmd       :gcp.developer-knowledge.core/GetDocument
-   :arities   GetDocument-arities
-   :normalize (fn [{:keys [cmd client request documentName name]}]
-                (or (some-> cmd (assoc :op :gcp.developer-knowledge.core/GetDocument))
-                    (let [resolved-req (or request
-                                           {:name (if documentName
-                                                    (str (DocumentName/from-edn documentName))
-                                                    name)})]
-                      (cond-> {:op      :gcp.developer-knowledge.core/GetDocument
-                               :request resolved-req}
-                        (some? client) (assoc :client client)))))})
+  {:facade      gcp.developer-knowledge/get-document
+   :cmd         :gcp.developer-knowledge.core/GetDocument
+   :group       :documents
+   :semantics   #{:sync :blocking :read-only}
+   :returns     {:schema :gcp.developer-knowledge.v1/Document}
+   :java/method {:class "com.google.developers.knowledge.v1.DeveloperKnowledgeClient" :method "getDocument"}
+   :arities     GetDocument-arities
+   :normalize   (fn [{:keys [cmd client request documentName name]}]
+                  (or (some-> cmd (assoc :op :gcp.developer-knowledge.core/GetDocument))
+                      (let [resolved-req (or request
+                                             {:name (if documentName
+                                                      (str (DocumentName/from-edn documentName))
+                                                      name)})]
+                        (cond-> {:op      :gcp.developer-knowledge.core/GetDocument
+                                 :request resolved-req}
+                          (some? client) (assoc :client client)))))})
 
 (defmethod execute! :gcp.developer-knowledge.core/GetDocument [{c :client :keys [request]}]
   (let [cli (client c)
@@ -169,14 +181,18 @@
       [:client-query [:catn [:client :gcp.developer-knowledge.core/client] [:query :string]]]]})
 
 (dwim/defdwim ->SearchDocumentChunks
-  {:facade    gcp.developer-knowledge/search-document-chunks
-   :cmd       :gcp.developer-knowledge.core/SearchDocumentChunks
-   :arities   SearchDocumentChunks-arities
-   :normalize (fn [{:keys [cmd client request query]}]
-                (or (some-> cmd (assoc :op :gcp.developer-knowledge.core/SearchDocumentChunks))
-                    (cond-> {:op      :gcp.developer-knowledge.core/SearchDocumentChunks
-                             :request (or request {:query query})}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.developer-knowledge/search-document-chunks
+   :cmd         :gcp.developer-knowledge.core/SearchDocumentChunks
+   :group       :search
+   :semantics   #{:lazy :read-only}
+   :returns     {:schema :gcp.developer-knowledge.v1/DocumentChunk :collection :lazy-seq}
+   :java/method {:class "com.google.developers.knowledge.v1.DeveloperKnowledgeClient" :method "searchDocumentChunks"}
+   :arities     SearchDocumentChunks-arities
+   :normalize   (fn [{:keys [cmd client request query]}]
+                  (or (some-> cmd (assoc :op :gcp.developer-knowledge.core/SearchDocumentChunks))
+                      (cond-> {:op      :gcp.developer-knowledge.core/SearchDocumentChunks
+                               :request (or request {:query query})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.developer-knowledge.core/SearchDocumentChunks [{c :client :keys [request]}]
   (let [cli (client c)

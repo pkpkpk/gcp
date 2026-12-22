@@ -41,6 +41,11 @@
    :googleapis/git-repo-root "java-pubsub"
    :main-namespaces         main-namespaces
    :client-fqcns            client-fqcns
+   :facades                 [{:facade-ns  'gcp.pubsub
+                              :generated? false
+                              :service    "pubsub"
+                              :version    "v1"
+                              :dk-filter  "uri = \"https://docs.cloud.google.com/pubsub/*\""}]
    :api-roots               ["com.google.cloud.pubsub.v1.TopicAdminClient"
                              "com.google.cloud.pubsub.v1.TopicAdminSettings"
                              "com.google.cloud.pubsub.v1.SubscriptionAdminClient"

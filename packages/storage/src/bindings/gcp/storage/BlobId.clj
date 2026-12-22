@@ -5,13 +5,13 @@
    :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.BlobId"
    :gcp.dev/certification
-     {:base-seed 1796918231221
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+     {:base-seed 1797944718105
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1796918231221 :standard 1796918231222 :stress 1796918231223}
+        {:smoke 1797944718105 :standard 1797944718106 :stress 1797944718107}
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
-      :timestamp "2026-12-10T15:57:12.217971904Z"}}
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-22T13:05:20.696958874Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage BlobId]))
 
@@ -20,16 +20,16 @@
 (defn ^BlobId from-edn
   [arg]
   (global/strict! :gcp.storage/BlobId arg :from-edn)
-  (cond (string? arg) (BlobId/fromGsUtilUri arg)
-        (get arg :gsUtilUri) (BlobId/fromGsUtilUri (get arg :gsUtilUri))
-        (and (get arg :bucket) (get arg :name) (get arg :generation))
-          (BlobId/of (get arg :bucket)
-                     (get arg :name)
-                     (long (get arg :generation)))
-        (and (get arg :bucket) (get arg :name)) (BlobId/of (get arg :bucket)
-                                                           (get arg :name))
-        true (ex-info "failed to match edn for static-factory cond body"
-                      {:arg arg, :key :gcp.storage/BlobId})))
+  (cond
+    (string? arg) (BlobId/fromGsUtilUri arg)
+    (and (map? arg) (contains? arg :gsUtilUri) (string? (get arg :gsUtilUri)))
+      (BlobId/fromGsUtilUri (get arg :gsUtilUri))
+    (and (get arg :bucket) (get arg :name) (get arg :generation))
+      (BlobId/of (get arg :bucket) (get arg :name) (long (get arg :generation)))
+    (and (get arg :bucket) (get arg :name)) (BlobId/of (get arg :bucket)
+                                                       (get arg :name))
+    true (ex-info "failed to match edn for static-factory cond body"
+                  {:arg arg, :key :gcp.storage/BlobId})))
 
 (defn to-edn
   [^BlobId arg]

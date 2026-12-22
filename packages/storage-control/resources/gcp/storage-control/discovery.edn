@@ -1,0 +1,93 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.storage-control,
+ :service "storage-control",
+ :sdk-version "2.82.0",
+ :dk-filter "uri = \"https://docs.cloud.google.com/storage/*\"",
+ :ops
+ {gcp.storage-control/create-anywhere-cache-async
+  {:cmd :gcp.storage-control.core/CreateAnywhereCacheAsync},
+  gcp.storage-control/create-folder
+  {:cmd :gcp.storage-control.core/CreateFolder},
+  gcp.storage-control/create-managed-folder
+  {:cmd :gcp.storage-control.core/CreateManagedFolder},
+  gcp.storage-control/create-rapid-cache-async
+  {:cmd :gcp.storage-control.core/CreateRapidCacheAsync},
+  gcp.storage-control/delete-folder
+  {:cmd :gcp.storage-control.core/DeleteFolder},
+  gcp.storage-control/delete-folder-recursive-async
+  {:cmd :gcp.storage-control.core/DeleteFolderRecursiveAsync},
+  gcp.storage-control/delete-managed-folder
+  {:cmd :gcp.storage-control.core/DeleteManagedFolder},
+  gcp.storage-control/disable-anywhere-cache
+  {:cmd :gcp.storage-control.core/DisableAnywhereCache},
+  gcp.storage-control/disable-rapid-cache-async
+  {:cmd :gcp.storage-control.core/DisableRapidCacheAsync},
+  gcp.storage-control/get-anywhere-cache
+  {:cmd :gcp.storage-control.core/GetAnywhereCache},
+  gcp.storage-control/get-folder
+  {:cmd :gcp.storage-control.core/GetFolder},
+  gcp.storage-control/get-folder-intelligence-config
+  {:cmd :gcp.storage-control.core/GetFolderIntelligenceConfig},
+  gcp.storage-control/get-http-json-operations-client
+  {:cmd :gcp.storage-control.core/GetHttpJsonOperationsClient},
+  gcp.storage-control/get-iam-policy
+  {:cmd :gcp.storage-control.core/GetIamPolicy},
+  gcp.storage-control/get-intelligence-finding
+  {:cmd :gcp.storage-control.core/GetIntelligenceFinding},
+  gcp.storage-control/get-intelligence-finding-revision
+  {:cmd :gcp.storage-control.core/GetIntelligenceFindingRevision},
+  gcp.storage-control/get-managed-folder
+  {:cmd :gcp.storage-control.core/GetManagedFolder},
+  gcp.storage-control/get-operations-client
+  {:cmd :gcp.storage-control.core/GetOperationsClient},
+  gcp.storage-control/get-organization-intelligence-config
+  {:cmd :gcp.storage-control.core/GetOrganizationIntelligenceConfig},
+  gcp.storage-control/get-project-intelligence-config
+  {:cmd :gcp.storage-control.core/GetProjectIntelligenceConfig},
+  gcp.storage-control/get-rapid-cache
+  {:cmd :gcp.storage-control.core/GetRapidCache},
+  gcp.storage-control/get-storage-layout
+  {:cmd :gcp.storage-control.core/GetStorageLayout},
+  gcp.storage-control/list-anywhere-caches
+  {:cmd :gcp.storage-control.core/ListAnywhereCaches},
+  gcp.storage-control/list-folders
+  {:cmd :gcp.storage-control.core/ListFolders},
+  gcp.storage-control/list-intelligence-finding-revisions
+  {:cmd :gcp.storage-control.core/ListIntelligenceFindingRevisions},
+  gcp.storage-control/list-intelligence-findings
+  {:cmd :gcp.storage-control.core/ListIntelligenceFindings},
+  gcp.storage-control/list-managed-folders
+  {:cmd :gcp.storage-control.core/ListManagedFolders},
+  gcp.storage-control/list-rapid-caches
+  {:cmd :gcp.storage-control.core/ListRapidCaches},
+  gcp.storage-control/pause-anywhere-cache
+  {:cmd :gcp.storage-control.core/PauseAnywhereCache},
+  gcp.storage-control/rename-folder-async
+  {:cmd :gcp.storage-control.core/RenameFolderAsync},
+  gcp.storage-control/resume-anywhere-cache
+  {:cmd :gcp.storage-control.core/ResumeAnywhereCache},
+  gcp.storage-control/set-iam-policy
+  {:cmd :gcp.storage-control.core/SetIamPolicy},
+  gcp.storage-control/summarize-intelligence-findings
+  {:cmd :gcp.storage-control.core/SummarizeIntelligenceFindings},
+  gcp.storage-control/test-iam-permissions
+  {:cmd :gcp.storage-control.core/TestIamPermissions},
+  gcp.storage-control/update-anywhere-cache-async
+  {:cmd :gcp.storage-control.core/UpdateAnywhereCacheAsync},
+  gcp.storage-control/update-folder-intelligence-config
+  {:cmd :gcp.storage-control.core/UpdateFolderIntelligenceConfig},
+  gcp.storage-control/update-managed-folder
+  {:cmd :gcp.storage-control.core/UpdateManagedFolder},
+  gcp.storage-control/update-organization-intelligence-config
+  {:cmd
+   :gcp.storage-control.core/UpdateOrganizationIntelligenceConfig},
+  gcp.storage-control/update-project-intelligence-config
+  {:cmd :gcp.storage-control.core/UpdateProjectIntelligenceConfig},
+  gcp.storage-control/update-rapid-cache-async
+  {:cmd :gcp.storage-control.core/UpdateRapidCacheAsync},
+  gcp.storage-control/view-object-full-context
+  {:cmd :gcp.storage-control.core/ViewObjectFullContext}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "22794490-9f8b-58e6-be23-94aeacfaf4a2"}}

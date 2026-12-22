@@ -1,8 +1,8 @@
 {:googleapis/mvn-org "com.google.cloud",
  :googleapis/mvn-artifact "google-cloud-storage-control",
- :googleapis/mvn-release "2.81.0",
+ :googleapis/mvn-release "2.82.0",
  :googleapis/repo "google-cloud-java",
  :googleapis/git-repo "google-cloud-java",
- :googleapis/git-tag "v1.99.0",
- :googleapis/git-sha "fd207fa5318e3b733910337cf9a5742fcb100381",
- :gcp/release "2.81.0-0"}
+ :googleapis/git-tag "v1.100.0",
+ :googleapis/git-sha "2b1994f3295aecf1d380edf9dd2e0d365291e05e",
+ :gcp/release "2.82.0-0"}

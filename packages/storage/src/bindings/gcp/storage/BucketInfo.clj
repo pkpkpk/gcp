@@ -5,13 +5,13 @@
    :file-git-sha "940aa9c72b3856739dbe472fa297382640c158be"
    :fqcn "com.google.cloud.storage.BucketInfo"
    :gcp.dev/certification
-     {:base-seed 1796918238589
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+     {:base-seed 1797944734891
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1796918238589 :standard 1796918238590 :stress 1796918238591}
+        {:smoke 1797944734891 :standard 1797944734892 :stress 1797944734893}
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
-      :timestamp "2026-12-10T15:57:19.909302400Z"}}
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-22T13:05:37.818644970Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.Acl :as Acl]
             [gcp.storage.custom.Cors :as Cors])
@@ -110,7 +110,7 @@
     (when (some? (get arg :uniformBucketLevelAccessEnabled))
       (.setIsUniformBucketLevelAccessEnabled
         builder
-        (get arg :isUniformBucketLevelAccessEnabled)))
+        (get arg :uniformBucketLevelAccessEnabled)))
     (.build builder)))
 
 (defn IamConfiguration-to-edn
@@ -214,8 +214,10 @@
     {:optional true,
      :setter-doc
        "When set to {@link StorageClass#NEARLINE}, Autoclass restricts transitions between Standard\nand Nearline storage classes only.\n\n<p>When set to {@link StorageClass#ARCHIVE}, Autoclass allows transitions to Coldline and\nArchive as well.\n\n<p>Only valid values are {@code NEARLINE} and {@code ARCHIVE}."}
-    [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE" "REGIONAL"
-     "MULTI_REGIONAL" "DURABLE_REDUCED_AVAILABILITY"]]
+    [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE"
+     "STANDARD_ENTERPRISE" "LR_STANDARD_ENTERPRISE"
+     "STANDARD_FLEXBACKUP_ENTERPRISE" "REGIONAL" "MULTI_REGIONAL"
+     "DURABLE_REDUCED_AVAILABILITY"]]
    [:terminalStorageClassUpdateTime {:optional true, :read-only? true}
     :OffsetDateTime]
    [:toggleTime {:optional true, :read-only? true} :OffsetDateTime]])
@@ -342,18 +344,15 @@
   (let [builder (BucketInfo$LifecycleRule$LifecycleCondition/newBuilder)]
     (when (some? (get arg :age)) (.setAge builder (int (get arg :age))))
     (when (some? (get arg :createdBefore))
-      (.setCreatedBeforeOffsetDateTime builder
-                                       (get arg :createdBeforeOffsetDateTime)))
+      (.setCreatedBeforeOffsetDateTime builder (get arg :createdBefore)))
     (when (some? (get arg :customTimeBefore))
-      (.setCustomTimeBeforeOffsetDateTime
-        builder
-        (get arg :customTimeBeforeOffsetDateTime)))
+      (.setCustomTimeBeforeOffsetDateTime builder (get arg :customTimeBefore)))
     (when (some? (get arg :daysSinceCustomTime))
       (.setDaysSinceCustomTime builder (int (get arg :daysSinceCustomTime))))
     (when (some? (get arg :daysSinceNoncurrentTime))
       (.setDaysSinceNoncurrentTime builder
                                    (int (get arg :daysSinceNoncurrentTime))))
-    (when (some? (get arg :live)) (.setIsLive builder (get arg :isLive)))
+    (when (some? (get arg :live)) (.setIsLive builder (get arg :live)))
     (when (seq (get arg :matchesPrefix))
       (.setMatchesPrefix builder (seq (get arg :matchesPrefix))))
     (when (seq (get arg :matchesStorageClass))
@@ -363,9 +362,8 @@
     (when (seq (get arg :matchesSuffix))
       (.setMatchesSuffix builder (seq (get arg :matchesSuffix))))
     (when (some? (get arg :noncurrentTimeBefore))
-      (.setNoncurrentTimeBeforeOffsetDateTime
-        builder
-        (get arg :noncurrentTimeBeforeOffsetDateTime)))
+      (.setNoncurrentTimeBeforeOffsetDateTime builder
+                                              (get arg :noncurrentTimeBefore)))
     (when (some? (get arg :numberOfNewerVersions))
       (.setNumberOfNewerVersions builder
                                  (int (get arg :numberOfNewerVersions))))
@@ -454,8 +452,10 @@
      :setter-doc
        "Sets a list of Storage Classes for a objects that satisfy the condition to execute the\nAction. *"}
     [:sequential {:min 1, :gen/max 2}
-     [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE" "REGIONAL"
-      "MULTI_REGIONAL" "DURABLE_REDUCED_AVAILABILITY"]]]
+     [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE"
+      "STANDARD_ENTERPRISE" "LR_STANDARD_ENTERPRISE"
+      "STANDARD_FLEXBACKUP_ENTERPRISE" "REGIONAL" "MULTI_REGIONAL"
+      "DURABLE_REDUCED_AVAILABILITY"]]]
    [:matchesSuffix
     {:optional true,
      :setter-doc
@@ -1268,8 +1268,10 @@
        "Returns the bucket's storage class. This defines how blobs in the bucket are stored and\ndetermines the SLA and the cost of storage.\n\n@see <a href=\"https://cloud.google.com/storage/docs/storage-classes\">Storage Classes</a>",
      :setter-doc
        "Sets the bucket's storage class. This defines how blobs in the bucket are stored and\ndetermines the SLA and the cost of storage. A list of supported values is available <a\nhref=\"https://cloud.google.com/storage/docs/storage-classes\">here</a>."}
-    [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE" "REGIONAL"
-     "MULTI_REGIONAL" "DURABLE_REDUCED_AVAILABILITY"]]
+    [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE"
+     "STANDARD_ENTERPRISE" "LR_STANDARD_ENTERPRISE"
+     "STANDARD_FLEXBACKUP_ENTERPRISE" "REGIONAL" "MULTI_REGIONAL"
+     "DURABLE_REDUCED_AVAILABILITY"]]
    [:unreachable
     {:optional true,
      :read-only? true,

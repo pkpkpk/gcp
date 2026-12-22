@@ -28,10 +28,10 @@
       (is (instance? StorageControlClient c)))))
 
 (deftest facade-metadata-test
-  (testing "discovery and build-info"
-    (is (fn? sc/discovery))
+  (testing "discover and build-info"
+    (is (fn? sc/discover))
     (is (fn? sc/build-info))
-    (is (map? (sc/discovery)))
+    (is (map? (sc/discover)))
     (is (map? (sc/build-info)))))
 
 (deftest model-round-trip-test

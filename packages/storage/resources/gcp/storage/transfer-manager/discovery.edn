@@ -1,0 +1,16 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.storage.transfer-manager,
+ :service "transfer-manager",
+ :sdk-version "2.82.0",
+ :discovery-url
+ "https://storage.googleapis.com/$discovery/rest?version=v1",
+ :dk-filter "uri = \"https://docs.cloud.google.com/storage/*\"",
+ :ops
+ {gcp.storage.transfer-manager/download-blobs
+  {:cmd :gcp.storage.transfer-manager.core/DownloadBlobs},
+  gcp.storage.transfer-manager/upload-files
+  {:cmd :gcp.storage.transfer-manager.core/UploadFiles}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "2f47fdd2-ad41-5c8b-bccc-850baf7895a6"}}

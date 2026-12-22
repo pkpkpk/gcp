@@ -243,7 +243,7 @@
   "Renders the standard 3-root packages/<name>/deps.edn string for a discovered spec."
   [{:keys [googleapis/mvn-org googleapis/mvn-artifact latest-version]}]
   (let [mvn-coord (symbol mvn-org mvn-artifact)
-        deps-map {:paths ["src/bindings" "src/custom" "src/main"]
+        deps-map {:paths ["src/bindings" "src/custom" "src/main" "resources"]
                   :deps {mvn-coord {:mvn/version (or latest-version "TODO")}
                          'gcp/global {:local/root "../global"}}}]
     (with-out-str
@@ -268,18 +268,18 @@
 
 (defn render-facade-clj
   "Renders a minimal packages/<name>/src/main/gcp/<ns>.clj facade skeleton,
-   including placeholder stubs for discovery and build-info."
+   including Design A discover wrapper and build-info stub."
   [{:keys [pkg-key]}]
   (let [ns-seg (pkg-key->ns-segment pkg-key)]
     (str "(ns gcp." ns-seg "\n"
          "  (:require\n"
-         "   [gcp." ns-seg ".core :as core]))\n\n"
+         "   [gcp." ns-seg ".core :as core]\n"
+         "   [gcp.global.discovery :as discovery]))\n\n"
          "(def client core/client)\n\n"
-         "(defn discovery\n"
-         "  \"Returns discovery metadata for gcp." ns-seg ".\"\n"
-         "  []\n"
-         "  ;; TODO: implement discovery metadata\n"
-         "  {:package 'gcp." ns-seg "})\n\n"
+         "(defn discover\n"
+         "  \"Unified discovery & validation entry point for gcp." ns-seg ".\"\n"
+         "  ([] (discovery/discover 'gcp." ns-seg "))\n"
+         "  ([action & args] (apply discovery/discover 'gcp." ns-seg " action args)))\n\n"
          "(defn build-info\n"
          "  \"Returns build and SDK version metadata for gcp." ns-seg ".\"\n"
          "  []\n"
@@ -814,7 +814,7 @@
 
 (defn render-facade-ops-clj
   "Renders an initial facade namespace delegating each discovered RPC operation to
-   its corresponding .core namespace, plus discovery and build-info stubs.
+   its corresponding .core namespace, plus Design A discover and build-info stubs.
 
    Options:
    - :sub-ns  optional sub-namespace segment for secondary clients (e.g. \"multipart-upload\")"
@@ -826,13 +826,13 @@
          rpc-map (client-rpc-methods pkg-key client-fqcn)]
      (str "(ns " facade-ns "\n"
           "  (:require\n"
-          "   [" facade-ns ".core :as core]))\n\n"
+          "   [" facade-ns ".core :as core]\n"
+          "   [gcp.global.discovery :as discovery]))\n\n"
           "(def client core/client)\n\n"
-          "(defn discovery\n"
-          "  \"Returns discovery metadata for " facade-ns ".\"\n"
-          "  []\n"
-          "  ;; TODO: implement discovery metadata\n"
-          "  {:package '" facade-ns "})\n\n"
+          "(defn discover\n"
+          "  \"Unified discovery & validation entry point for " facade-ns ".\"\n"
+          "  ([] (discovery/discover '" facade-ns "))\n"
+          "  ([action & args] (apply discovery/discover '" facade-ns " action args)))\n\n"
           "(defn build-info\n"
           "  \"Returns build and SDK version metadata for " facade-ns ".\"\n"
           "  []\n"

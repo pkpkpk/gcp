@@ -28,7 +28,7 @@
   (spit state-file (pr-str {:hash hash
                             :version version})))
 
-(defn- current-hash []
+(defn current-hash []
   (util/hash-dir [src-root (io/file package-root "deps.edn")]))
 
 (defn needs-deploy? []

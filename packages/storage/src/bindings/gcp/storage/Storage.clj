@@ -2,16 +2,16 @@
 (ns gcp.storage.Storage
   {:doc
      "An interface for Google Cloud Storage.\n\n@see <a href=\"https://cloud.google.com/storage/docs\">Google Cloud Storage</a>"
-   :file-git-sha "2cecd0caf4f15da2d894a70077ccb0d0fd69d296"
+   :file-git-sha "18db3aaee84c8b922684bf2ca776dc250d788591"
    :fqcn "com.google.cloud.storage.Storage"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
       :reason :client
       :skipped true
-      :timestamp "2026-12-10T15:57:17.662537552Z"}}
+      :timestamp "2026-12-22T13:05:33.662637728Z"}}
   (:require [gcp.foreign.com.google.auth :as auth]
             [gcp.global :as global]
             [gcp.storage.BlobId :as BlobId]
@@ -1814,7 +1814,7 @@
     [:withV2Signature
      {:optional true,
       :doc
-        "Use if signature version should be V2. This is the default if neither this or {@code\nwithV4Signature()} is called."}
+        "Use if signature version should be V2. This is the default if neither this or {@code\nwithV4Signature()} is called.\n\n<p>Warning: The legacy V2 signing process isn't considered secure and lacks the security\nprotections of V4 signing. For stronger security, use the <a\nhref=\"https://cloud.google.com/storage/docs/access-control/signed-urls\">V4 signing\nprocess</a> via {@link #withV4Signature()} instead and migrate any existing V2 signed URL\nworkflows to V4.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication/canonical-requests\">\n    Canonical Requests</a>\n@see <a href=\"https://cloud.google.com/storage/docs/access-control/signed-urls-v2\">V2 Signing\n    Process</a>"}
      :boolean]
     [:withV4Signature
      {:optional true,
@@ -1849,7 +1849,7 @@
     [:withQueryParams
      {:optional true,
       :doc
-        "Use if the URL should contain additional query parameters.\n\n<p>Warning: For V2 Signed URLs, it is possible for query parameters to be altered after the\nURL has been signed, as the parameters are not used to compute the signature. The V4 signing\nmethod should be preferred when supplying additional query parameters, as the parameters\ncannot be added, removed, or otherwise altered after a V4 signature is generated.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication/canonical-requests\">\n    Canonical Requests</a>\n@see <a href=\"https://cloud.google.com/storage/docs/access-control/signed-urls-v2\">V2 Signing\n    Process</a>"}
+        "Use if the URL should contain additional query parameters.\n\n<p>Warning: The legacy V2 signing process isn't considered secure and lacks the security\nprotections of V4 signing. For stronger security, use the <a\nhref=\"https://cloud.google.com/storage/docs/access-control/signed-urls\">V4 signing\nprocess</a> via {@link #withV4Signature()} instead and migrate any existing V2 signed URL\nworkflows to V4.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication/canonical-requests\">\n    Canonical Requests</a>\n@see <a href=\"https://cloud.google.com/storage/docs/access-control/signed-urls-v2\">V2 Signing\n    Process</a>"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 

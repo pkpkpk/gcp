@@ -1,5 +1,6 @@
 (ns gcp.bigquery.tests.field-tests
   (:require clojure.data
+            clojure.pprint
             clojure.set
             [clojure.string :as string]
             [clojure.test :refer :all]

@@ -9,6 +9,10 @@
 `gcp.storage-control`  | [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.storage-control.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.storage-control) | WIP :construction:
 ~gcp.vertexai~ | 💀 | 💀
 
+### requirements
+
+- **Clojure 1.12+** (generated bindings and custom wrappers use Clojure 1.12 Java interop syntax such as array class symbols `Class/1` and qualified method values like `Enum/valueOf`).
+
 ### usage
 
 All classes and operations are accessed via their map representation

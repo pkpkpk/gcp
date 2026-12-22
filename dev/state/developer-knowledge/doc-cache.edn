@@ -1,0 +1,263 @@
+{"03b3c661-e4da-51ed-a670-d3d32f9a224d"
+ {:answers
+  {:has_java_example {:confidence 0.99, :noul 0.01, :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:pure_local 0.9561503486463389,
+     :async_future 4.5785351499910584E-4,
+     :sync_blocking 0.041964906987256516,
+     :lazy_paged 8.919447178077608E-4,
+     :streaming_channel 5.349461335978302E-4},
+    :confidence 0.9561503486463389,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.6691190312134329,
+    :noul 0.33088096878656714,
+    :type "noul"},
+   :has_java_only_caveats {:confidence 0.99, :noul 0.01, :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7236710777467503,
+    :noul 0.27632892225324973,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.03872597928875369,
+     :adequate 0.11001032690949514,
+     :rich 0.8266487618343388,
+     :minimal 0.024614931967412445},
+    :confidence 0.8266487618343388,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7427322464635313,
+    :noul 0.2572677535364687,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.002129691625883978,
+     :admin_iam 1.48700183444529E-4,
+     :destructive 9.784377353315678E-5,
+     :read_only 0.997259968502319,
+     :update_or_mutate 3.63795914819445E-4},
+    :confidence 0.997259968502319,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 3076}],
+   :totalInputTokens 3076,
+   :totalOutputTokens 0,
+   :totalTokens 3076}},
+ "09919ee4-3ffe-5d0f-9612-43e69454df9f"
+ {:answers
+  {:has_java_example {:confidence 0.99, :noul 0.01, :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.0232230373283753,
+     :sync_blocking 0.892900366376151,
+     :streaming_channel 0.006105791773948062,
+     :pure_local 0.01053464056967772,
+     :async_future 0.06723616395184792},
+    :confidence 0.892900366376151,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9774794331569794,
+    :noul 0.022520566843020652,
+    :type "noul"},
+   :has_java_only_caveats {:confidence 0.99, :noul 0.01, :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9590225585126072,
+    :noul 0.040977441487392796,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.3076826452182281,
+     :stub_or_missing 0.6619056956930665,
+     :rich 0.006832835227277226,
+     :adequate 0.023578823861428313},
+    :confidence 0.6619056956930665,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9892932789849428,
+    :noul 0.010706721015057244,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.992909357423687,
+     :create_or_write 0.005519120341542087,
+     :update_or_mutate 9.871014547287841E-4,
+     :destructive 2.5239604960454687E-4,
+     :admin_iam 3.3202473043747715E-4},
+    :confidence 0.992909357423687,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1172}],
+   :totalInputTokens 1172,
+   :totalOutputTokens 0,
+   :totalTokens 1172}},
+ "0c1ee521-0bee-5245-a36d-dbd6fa2855ee"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9805300895605277,
+    :noul 0.01946991043947235,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:sync_blocking 0.3479674022211852,
+     :lazy_paged 0.5874047764765963,
+     :pure_local 0.017412096830914332,
+     :streaming_channel 0.009552221993396788,
+     :async_future 0.03766350247790738},
+    :confidence 0.5874047764765963,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.973771628065428,
+    :noul 0.0262283719345719,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9894444017891251,
+    :noul 0.0105555982108749,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9444723073729453,
+    :noul 0.05552769262705475,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.314397117339249,
+     :adequate 0.023523584132327094,
+     :rich 0.010159135714345154,
+     :stub_or_missing 0.6519201628140787},
+    :confidence 0.6519201628140787,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.99, :noul 0.01, :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.00738779446814573,
+     :destructive 8.580831374435802E-4,
+     :read_only 0.9901653929955762,
+     :admin_iam 4.32035398299226E-4,
+     :update_or_mutate 0.0011566940005351802},
+    :confidence 0.9901653929955762,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1172}],
+   :totalInputTokens 1172,
+   :totalOutputTokens 0,
+   :totalTokens 1172}},
+ "225130fd-d2da-5985-a5d2-15e228cc56eb"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9889037138305908,
+    :noul 0.011096286169409114,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.058750078019463865,
+     :async_future 0.09286153926561513,
+     :pure_local 0.012285286597474378,
+     :streaming_channel 0.02011188735526924,
+     :sync_blocking 0.8159912087621773},
+    :confidence 0.8159912087621773,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9742057668878515,
+    :noul 0.02579423311214849,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9789937325591874,
+    :noul 0.021006267440812618,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9234822815760202,
+    :noul 0.0765177184239798,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:adequate 0.022542770692802295,
+     :minimal 0.3332916922509593,
+     :stub_or_missing 0.6330159468354344,
+     :rich 0.011149590220804027},
+    :confidence 0.6330159468354344,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9815280574800654,
+    :noul 0.0184719425199346,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 0.002752233692231922,
+     :destructive 0.004342906459709655,
+     :update_or_mutate 0.021213058845534982,
+     :create_or_write 0.03670156840456291,
+     :read_only 0.9349902325979607},
+    :confidence 0.9349902325979607,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1166}],
+   :totalInputTokens 1166,
+   :totalOutputTokens 0,
+   :totalTokens 1166}},
+ "3c1d9902-b53c-57cc-830d-9bd3b6712ac3"
+ {:answers
+  {:has_java_example {:confidence 0.99, :noul 0.01, :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 0.00380867650446462,
+     :sync_blocking 0.9047033684439736,
+     :lazy_paged 0.004921165966772885,
+     :pure_local 0.006086410246986112,
+     :async_future 0.08048037883780282},
+    :confidence 0.9047033684439736,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9825366718663878,
+    :noul 0.017463328133612226,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9664945534545566,
+    :noul 0.03350544654544344,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9528310173887101,
+    :noul 0.04716898261128992,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:adequate 0.022928381141985445,
+     :stub_or_missing 0.6967884388285102,
+     :rich 0.01281911517245995,
+     :minimal 0.2674640648570445},
+    :confidence 0.6967884388285102,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9880715238697335,
+    :noul 0.0119284761302665,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9925656458655874,
+     :admin_iam 6.724639316729606E-4,
+     :update_or_mutate 0.0011885943240699012,
+     :destructive 4.4118508589551517E-4,
+     :create_or_write 0.005132110792774239},
+    :confidence 0.9925656458655874,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1165}],
+   :totalInputTokens 1165,
+   :totalOutputTokens 0,
+   :totalTokens 1165}}}

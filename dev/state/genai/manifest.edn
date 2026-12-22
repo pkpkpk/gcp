@@ -1,8 +1,8 @@
 {:googleapis/mvn-org "com.google.genai",
  :googleapis/mvn-artifact "google-genai",
- :googleapis/mvn-release "2.10.0",
+ :googleapis/mvn-release "2.12.0",
  :googleapis/repo "java-genai",
  :googleapis/git-repo "java-genai",
- :googleapis/git-tag "v2.10.0",
- :googleapis/git-sha "94a0e75709df0e186f21a0279562227610790c48",
- :gcp/release "2.10.0-0"}
+ :googleapis/git-tag "v2.12.0",
+ :googleapis/git-sha "ff512a7b3109dcbe8c2848cfe2b7b9815a8e56af",
+ :gcp/release "2.12.0-0"}

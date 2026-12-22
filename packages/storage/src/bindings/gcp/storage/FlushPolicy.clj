@@ -5,13 +5,13 @@
    :file-git-sha "c7058c73624d25e6963fe5f08aa53aa6160085a1"
    :fqcn "com.google.cloud.storage.FlushPolicy"
    :gcp.dev/certification
-     {:base-seed 1796918240532
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+     {:base-seed 1797944738537
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1796918240532 :standard 1796918240533 :stress 1796918240534}
+        {:smoke 1797944738537 :standard 1797944738538 :stress 1797944738539}
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
-      :timestamp "2026-12-10T15:57:21.398411335Z"}}
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-22T13:05:40.849458432Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage FlushPolicy
             FlushPolicy$MaxFlushSizeFlushPolicy

@@ -1,7 +1,8 @@
 (ns gcp.genai
   "Idiomatic Clojure facade for Google GenAI (com.google.genai)."
   (:require
-   [gcp.genai.core :as core])
+   [gcp.genai.core :as core]
+   [gcp.global.discovery :as discovery])
   (:import
    [com.google.genai Client]))
 
@@ -177,11 +178,10 @@
   ([^Client cli model prompt reference-images config]
    (core/edit-image cli model prompt reference-images config)))
 
-(defn discovery
-  "Returns discovery metadata for gcp.genai."
-  []
-  {:name 'gcp.genai
-   :discovery-url "https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta"})
+(defn discover
+  "Unified discovery & validation entry point for gcp.genai."
+  ([] (discovery/discover 'gcp.genai))
+  ([action & args] (apply discovery/discover 'gcp.genai action args)))
 
 (defn build-info
   "Returns build metadata for gcp.genai."

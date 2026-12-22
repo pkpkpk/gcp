@@ -385,9 +385,13 @@
       [:opts :gcp.bigquery/BigQuery.DatasetListOption]]})
 
 (dwim/defdwim ->DatasetList
-              {:facade    gcp.bigquery/list-datasets
-               :cmd       :gcp.bigquery/DatasetList
-               :arities   DatasetList-arities
+              {:facade      gcp.bigquery/list-datasets
+               :cmd         :gcp.bigquery/DatasetList
+               :group       :datasets
+               :semantics   #{:lazy :read-only}
+               :returns     {:schema :gcp.bigquery/DatasetInfo :collection :lazy-seq}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "listDatasets"}
+               :arities     DatasetList-arities
                :normalize (fn [{:keys [client projectId opts cmd] :as _parsed}]
                             (if cmd
                               (assoc cmd :op :gcp.bigquery/DatasetList)
@@ -419,9 +423,13 @@
       [:opts :gcp.bigquery/BigQuery.DatasetOption]]})
 
 (dwim/defdwim ->DatasetCreate
-              {:facade    gcp.bigquery/create-dataset
-               :cmd       :gcp.bigquery/DatasetCreate
-               :arities   DatasetCreate-arities
+              {:facade      gcp.bigquery/create-dataset
+               :cmd         :gcp.bigquery/DatasetCreate
+               :group       :datasets
+               :semantics   #{:sync :blocking :create}
+               :returns     {:schema :gcp.bigquery/DatasetInfo}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "create"}
+               :arities     DatasetCreate-arities
                :normalize (fn [{:keys [cmd client dataset opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/DatasetCreate))
                                 {:op          :gcp.bigquery/DatasetCreate
@@ -453,9 +461,13 @@
       [:opts :gcp.bigquery/BigQuery.DatasetOption]]})
 
 (dwim/defdwim ->DatasetUpdate
-              {:facade    gcp.bigquery/update-dataset
-               :cmd       :gcp.bigquery/DatasetUpdate
-               :arities   DatasetUpdate-arities
+              {:facade      gcp.bigquery/update-dataset
+               :cmd         :gcp.bigquery/DatasetUpdate
+               :group       :datasets
+               :semantics   #{:sync :blocking :update}
+               :returns     {:schema :gcp.bigquery/DatasetInfo}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "update"}
+               :arities     DatasetUpdate-arities
                :normalize (fn [{:keys [cmd client datasetInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/DatasetUpdate))
                                 {:op          :gcp.bigquery/DatasetUpdate
@@ -485,9 +497,13 @@
       [:opts :gcp.bigquery/BigQuery.DatasetOption]]})
 
 (dwim/defdwim ->DatasetGet
-              {:facade    gcp.bigquery/get-dataset
-               :cmd       :gcp.bigquery/DatasetGet
-               :arities   DatasetGet-arities
+              {:facade      gcp.bigquery/get-dataset
+               :cmd         :gcp.bigquery/DatasetGet
+               :group       :datasets
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :gcp.bigquery/DatasetInfo :nullable? true}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "getDataset"}
+               :arities     DatasetGet-arities
                :normalize (fn [{:keys [cmd client dataset opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/DatasetGet))
                                 (let [resolved-id (get dataset :datasetId (resolve-id dataset parsed))]
@@ -518,9 +534,14 @@
       [:opts :gcp.bigquery/BigQuery.DatasetDeleteOption]]})
 
 (dwim/defdwim ->DatasetDelete
-              {:facade    gcp.bigquery/delete-dataset
-               :cmd       :gcp.bigquery/DatasetDelete
-               :arities   DatasetDelete-arities
+              {:facade      gcp.bigquery/delete-dataset
+               :cmd         :gcp.bigquery/DatasetDelete
+               :group       :datasets
+               :semantics   #{:sync :blocking :destructive}
+               :returns     {:schema :boolean}
+               :return-tag  'boolean
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "delete"}
+               :arities     DatasetDelete-arities
                :normalize (fn [{:keys [cmd client dataset opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/DatasetDelete))
                                 (let [resolved-id (get dataset :datasetId (resolve-id dataset parsed))]
@@ -580,9 +601,13 @@
           (assoc :resourceTags (keywordize-map (.getResourceTags arg)))))
 
 (dwim/defdwim ->TableList
-              {:facade    gcp.bigquery/list-tables
-               :cmd       :gcp.bigquery/TableList
-               :arities   TableList-arities
+              {:facade      gcp.bigquery/list-tables
+               :cmd         :gcp.bigquery/TableList
+               :group       :tables
+               :semantics   #{:lazy :read-only}
+               :returns     {:schema :gcp.bigquery/TableInfo :collection :lazy-seq}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "listTables"}
+               :arities     TableList-arities
                :normalize (fn [{:keys [cmd client dataset opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableList))
                                 (let [resolved-id (get dataset :datasetId (resolve-id dataset parsed))]
@@ -618,9 +643,13 @@
       [:table :non-empty-string]]})
 
 (dwim/defdwim ->TableListPartitions
-              {:facade    gcp.bigquery/list-partitions
-               :cmd       :gcp.bigquery/TableListPartitions
-               :arities   TableListPartitions-arities
+              {:facade      gcp.bigquery/list-partitions
+               :cmd         :gcp.bigquery/TableListPartitions
+               :group       :tables
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :string :collection :vector}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "listPartitions"}
+               :arities     TableListPartitions-arities
                :normalize (fn [{:keys [cmd client table] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableListPartitions))
                                 (let [resolved-id (get table :tableId (resolve-id table parsed))]
@@ -649,9 +678,13 @@
       [:opts :gcp.bigquery/BigQuery.TableOption]]})
 
 (dwim/defdwim ->TableCreate
-              {:facade    gcp.bigquery/create-table
-               :cmd       :gcp.bigquery/TableCreate
-               :arities   TableCreate-arities
+              {:facade      gcp.bigquery/create-table
+               :cmd         :gcp.bigquery/TableCreate
+               :group       :tables
+               :semantics   #{:sync :blocking :create}
+               :returns     {:schema :gcp.bigquery/TableInfo}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "create"}
+               :arities     TableCreate-arities
                :normalize (fn [{:keys [cmd client tableInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableCreate))
                                 {:op        :gcp.bigquery/TableCreate
@@ -681,9 +714,13 @@
       [:opts :gcp.bigquery/BigQuery.TableOption]]})
 
 (dwim/defdwim ->TableUpdate
-              {:facade    gcp.bigquery/update-table
-               :cmd       :gcp.bigquery/TableUpdate
-               :arities   TableUpdate-arities
+              {:facade      gcp.bigquery/update-table
+               :cmd         :gcp.bigquery/TableUpdate
+               :group       :tables
+               :semantics   #{:sync :blocking :update}
+               :returns     {:schema :gcp.bigquery/TableInfo}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "update"}
+               :arities     TableUpdate-arities
                :normalize (fn [{:keys [cmd client tableInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableUpdate))
                                 {:op        :gcp.bigquery/TableUpdate
@@ -725,9 +762,13 @@
       [:opts :gcp.bigquery/BigQuery.TableOption]]})
 
 (dwim/defdwim ->TableGet
-              {:facade    gcp.bigquery/get-table
-               :cmd       :gcp.bigquery/TableGet
-               :arities   TableGet-arities
+              {:facade      gcp.bigquery/get-table
+               :cmd         :gcp.bigquery/TableGet
+               :group       :tables
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :gcp.bigquery/TableInfo :nullable? true}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "getTable"}
+               :arities     TableGet-arities
                :normalize (fn [{:keys [cmd client table opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableGet))
                                 (let [resolved-id (get table :tableId (resolve-id table parsed))]
@@ -762,9 +803,14 @@
       [:table :non-empty-string]]})
 
 (dwim/defdwim ->TableDelete
-              {:facade    gcp.bigquery/delete-table
-               :cmd       :gcp.bigquery/TableDelete
-               :arities   TableDelete-arities
+              {:facade      gcp.bigquery/delete-table
+               :cmd         :gcp.bigquery/TableDelete
+               :group       :tables
+               :semantics   #{:sync :blocking :destructive}
+               :returns     {:schema :boolean}
+               :return-tag  'boolean
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "delete"}
+               :arities     TableDelete-arities
                :normalize (fn [{:keys [cmd client table] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableDelete))
                                 (let [resolved-id (get table :tableId (resolve-id table parsed))]
@@ -819,9 +865,13 @@
       [:opts :gcp.bigquery/BigQuery.TableDataListOption]]})
 
 (dwim/defdwim ->TableListData
-              {:facade    gcp.bigquery/list-table-data
-               :cmd       :gcp.bigquery/TableListData
-               :arities   TableListData-arities
+              {:facade      gcp.bigquery/list-table-data
+               :cmd         :gcp.bigquery/TableListData
+               :group       :tables
+               :semantics   #{:lazy :read-only}
+               :returns     {:schema :gcp.bigquery/TableResult :doc "EDN rows when schema provided, or raw TableResult otherwise"}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "listTableData"}
+               :arities     TableListData-arities
                :normalize (fn [{:keys [cmd client table schema opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/TableListData))
                                 (let [resolved-id (get table :tableId (resolve-id table parsed))]
@@ -854,9 +904,13 @@
       [:opts :gcp.bigquery/BigQuery.JobListOption]]})
 
 (dwim/defdwim ->JobList
-              {:facade gcp.bigquery/list-jobs
-               :cmd :gcp.bigquery/JobList
-               :arities JobList-arities
+              {:facade      gcp.bigquery/list-jobs
+               :cmd         :gcp.bigquery/JobList
+               :group       :jobs
+               :semantics   #{:lazy :read-only}
+               :returns     {:schema :gcp.bigquery/JobInfo :collection :lazy-seq}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "listJobs"}
+               :arities     JobList-arities
                :normalize (fn [{:keys [cmd client opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/JobList))
                                 {:op :gcp.bigquery/JobList
@@ -891,9 +945,13 @@
       [:opts :gcp.bigquery/BigQuery.JobOption]]})
 
 (dwim/defdwim ->JobCreate
-              {:facade    gcp.bigquery/create-job
-               :cmd       :gcp.bigquery/JobCreate
-               :arities   JobCreate-arities
+              {:facade      gcp.bigquery/create-job
+               :cmd         :gcp.bigquery/JobCreate
+               :group       :jobs
+               :semantics   #{:sync :blocking :create}
+               :returns     {:schema :gcp.bigquery/JobInfo}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "create"}
+               :arities     JobCreate-arities
                :normalize (fn [{:keys [cmd client jobInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/JobCreate))
                                 {:op       :gcp.bigquery/JobCreate
@@ -923,9 +981,14 @@
       [:job :gcp.bigquery/job]]})
 
 (dwim/defdwim ->JobCancel
-              {:facade    gcp.bigquery/cancel-job
-               :cmd       :gcp.bigquery/JobCancel
-               :arities   JobCancel-arities
+              {:facade      gcp.bigquery/cancel-job
+               :cmd         :gcp.bigquery/JobCancel
+               :group       :jobs
+               :semantics   #{:sync :blocking :destructive}
+               :returns     {:schema :boolean}
+               :return-tag  'boolean
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "cancel"}
+               :arities     JobCancel-arities
                :normalize (fn [{:keys [cmd client job] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/JobCancel))
                                 {:op       :gcp.bigquery/JobCancel
@@ -953,9 +1016,13 @@
       [:opts :gcp.bigquery/BigQuery.JobOption]]})
 
 (dwim/defdwim ->JobGet
-              {:facade    gcp.bigquery/get-job
-               :cmd       :gcp.bigquery/JobGet
-               :arities   JobGet-arities
+              {:facade      gcp.bigquery/get-job
+               :cmd         :gcp.bigquery/JobGet
+               :group       :jobs
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :gcp.bigquery/JobInfo :nullable? true}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "getJob"}
+               :arities     JobGet-arities
                :normalize (fn [{:keys [cmd client job opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/JobGet))
                                 {:op      :gcp.bigquery/JobGet
@@ -981,9 +1048,14 @@
       [:job :gcp.bigquery/job]]})
 
 (dwim/defdwim ->JobDelete
-              {:facade    gcp.bigquery/delete-job
-               :cmd       :gcp.bigquery/JobDelete
-               :arities   JobDelete-arities
+              {:facade      gcp.bigquery/delete-job
+               :cmd         :gcp.bigquery/JobDelete
+               :group       :jobs
+               :semantics   #{:sync :blocking :destructive}
+               :returns     {:schema :boolean}
+               :return-tag  'boolean
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "delete"}
+               :arities     JobDelete-arities
                :normalize (fn [{:keys [cmd client job] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/JobDelete))
                                 {:op      :gcp.bigquery/JobDelete
@@ -1026,9 +1098,13 @@
    })
 
 (dwim/defdwim ->JobWaitFor
-              {:facade  gcp.bigquery/wait-for
-               :cmd     :gcp.bigquery/JobWaitFor
-               :arities JobWaitFor-arities
+              {:facade      gcp.bigquery/wait-for
+               :cmd         :gcp.bigquery/JobWaitFor
+               :group       :jobs
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :gcp.bigquery/JobInfo :nullable? true}
+               :java/method {:class "com.google.cloud.bigquery.Job" :method "waitFor"}
+               :arities     JobWaitFor-arities
                :normalize
                (fn [{:keys [cmd client job opts]}]
                  (or (some-> cmd (assoc :op :gcp.bigquery/JobWaitFor))
@@ -1091,9 +1167,14 @@
                :gcp.bigquery/BigQueryRetryConfig]]]]})
 
 (dwim/defdwim ->JobIsDone
-              {:facade gcp.bigquery/done?
-               :cmd :gcp.bigquery/JobIsDone
-               :arities is-done-job-args
+              {:facade      gcp.bigquery/done?
+               :cmd         :gcp.bigquery/JobIsDone
+               :group       :jobs
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :boolean}
+               :return-tag  'boolean
+               :java/method {:class "com.google.cloud.bigquery.Job" :method "isDone"}
+               :arities     is-done-job-args
                :normalize (fn [{:keys [cmd client job opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/JobIsDone))
                                 (cond-> {:op :gcp.bigquery/JobIsDone
@@ -1139,9 +1220,13 @@
       [:opts :gcp.bigquery/BigQuery.RoutineListOption]]})
 
 (dwim/defdwim ->RoutineList
-              {:facade gcp.bigquery/list-routines
-               :cmd :gcp.bigquery/RoutineList
-               :arities RoutineList-arities
+              {:facade      gcp.bigquery/list-routines
+               :cmd         :gcp.bigquery/RoutineList
+               :group       :routines
+               :semantics   #{:lazy :read-only}
+               :returns     {:schema :gcp.bigquery/RoutineInfo :collection :lazy-seq}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "listRoutines"}
+               :arities     RoutineList-arities
                :normalize (fn [{:keys [cmd client project dataset opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/RoutineList))
                                 {:op :gcp.bigquery/RoutineList
@@ -1174,9 +1259,13 @@
       [:opts :gcp.bigquery/BigQuery.RoutineOption]]})
 
 (dwim/defdwim ->RoutineCreate
-              {:facade gcp.bigquery/create-routine
-               :cmd :gcp.bigquery/RoutineCreate
-               :arities RoutineCreate-arities
+              {:facade      gcp.bigquery/create-routine
+               :cmd         :gcp.bigquery/RoutineCreate
+               :group       :routines
+               :semantics   #{:sync :blocking :create}
+               :returns     {:schema :gcp.bigquery/RoutineInfo}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "create"}
+               :arities     RoutineCreate-arities
                :normalize (fn [{:keys [cmd client routineInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/RoutineCreate))
                                 {:op :gcp.bigquery/RoutineCreate
@@ -1206,9 +1295,13 @@
       [:opts :gcp.bigquery/BigQuery.RoutineOption]]})
 
 (dwim/defdwim ->RoutineUpdate
-              {:facade gcp.bigquery/update-routine
-               :cmd :gcp.bigquery/RoutineUpdate
-               :arities RoutineUpdate-arities
+              {:facade      gcp.bigquery/update-routine
+               :cmd         :gcp.bigquery/RoutineUpdate
+               :group       :routines
+               :semantics   #{:sync :blocking :update}
+               :returns     {:schema :gcp.bigquery/RoutineInfo}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "update"}
+               :arities     RoutineUpdate-arities
                :normalize (fn [{:keys [cmd client routineInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/RoutineUpdate))
                                 {:op :gcp.bigquery/RoutineUpdate
@@ -1249,9 +1342,13 @@
       [:opts :gcp.bigquery/BigQuery.RoutineOption]]})
 
 (dwim/defdwim ->RoutineGet
-              {:facade gcp.bigquery/get-routine
-               :cmd :gcp.bigquery/RoutineGet
-               :arities RoutineGet-arities
+              {:facade      gcp.bigquery/get-routine
+               :cmd         :gcp.bigquery/RoutineGet
+               :group       :routines
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :gcp.bigquery/RoutineInfo :nullable? true}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "getRoutine"}
+               :arities     RoutineGet-arities
                :normalize (fn [{:keys [cmd client project dataset routine opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/RoutineGet))
                                 {:op :gcp.bigquery/RoutineGet
@@ -1287,9 +1384,14 @@
       [:routine :non-empty-string]]})
 
 (dwim/defdwim ->RoutineDelete
-              {:facade gcp.bigquery/delete-routine
-               :cmd :gcp.bigquery/RoutineDelete
-               :arities RoutineDelete-arities
+              {:facade      gcp.bigquery/delete-routine
+               :cmd         :gcp.bigquery/RoutineDelete
+               :group       :routines
+               :semantics   #{:sync :blocking :destructive}
+               :returns     {:schema :boolean}
+               :return-tag  'boolean
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "delete"}
+               :arities     RoutineDelete-arities
                :normalize (fn [{:keys [cmd client project dataset routine] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/RoutineDelete))
                                 {:op :gcp.bigquery/RoutineDelete
@@ -1325,9 +1427,13 @@
       [:opts :gcp.bigquery/BigQuery.ModelListOption]]})
 
 (dwim/defdwim ->ModelList
-              {:facade    gcp.bigquery/list-models
-               :cmd       :gcp.bigquery/ModelList
-               :arities   ModelList-arities
+              {:facade      gcp.bigquery/list-models
+               :cmd         :gcp.bigquery/ModelList
+               :group       :models
+               :semantics   #{:lazy :read-only}
+               :returns     {:schema :gcp.bigquery/ModelInfo :collection :lazy-seq}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "listModels"}
+               :arities     ModelList-arities
                :normalize (fn [{:keys [cmd client dataset opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/ModelList))
                                 {:op        :gcp.bigquery/ModelList
@@ -1358,9 +1464,13 @@
       [:opts :gcp.bigquery/BigQuery.ModelOption]]})
 
 (dwim/defdwim ->ModelUpdate
-              {:facade    gcp.bigquery/update-model
-               :cmd       :gcp.bigquery/ModelUpdate
-               :arities   ModelUpdate-arities
+              {:facade      gcp.bigquery/update-model
+               :cmd         :gcp.bigquery/ModelUpdate
+               :group       :models
+               :semantics   #{:sync :blocking :update}
+               :returns     {:schema :gcp.bigquery/ModelInfo}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "update"}
+               :arities     ModelUpdate-arities
                :normalize (fn [{:keys [cmd client modelInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/ModelUpdate))
                                 {:op        :gcp.bigquery/ModelUpdate
@@ -1401,9 +1511,13 @@
       [:opts :gcp.bigquery/BigQuery.ModelOption]]})
 
 (dwim/defdwim ->ModelGet
-              {:facade    gcp.bigquery/get-model
-               :cmd       :gcp.bigquery/ModelGet
-               :arities   ModelGet-arities
+              {:facade      gcp.bigquery/get-model
+               :cmd         :gcp.bigquery/ModelGet
+               :group       :models
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :gcp.bigquery/ModelInfo :nullable? true}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "getModel"}
+               :arities     ModelGet-arities
                :normalize (fn [{:keys [cmd client model opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/ModelGet))
                                 {:op       :gcp.bigquery/ModelGet
@@ -1437,9 +1551,14 @@
       [:model :non-empty-string]]})
 
 (dwim/defdwim ->ModelDelete
-              {:facade    gcp.bigquery/delete-model
-               :cmd       :gcp.bigquery/ModelDelete
-               :arities   ModelDelete-arities
+              {:facade      gcp.bigquery/delete-model
+               :cmd         :gcp.bigquery/ModelDelete
+               :group       :models
+               :semantics   #{:sync :blocking :destructive}
+               :returns     {:schema :boolean}
+               :return-tag  'boolean
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "delete"}
+               :arities     ModelDelete-arities
                :normalize (fn [{:keys [cmd client model] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/ModelDelete))
                                 {:op       :gcp.bigquery/ModelDelete
@@ -1478,9 +1597,13 @@
       [:opts :gcp.bigquery/BigQuery.IAMOption]]})
 
 (dwim/defdwim ->IamPolicyGet
-              {:facade    gcp.bigquery/get-iam-policy
-               :cmd       :gcp.bigquery/IamPolicyGet
-               :arities   IamPolicyGet-arities
+              {:facade      gcp.bigquery/get-iam-policy
+               :cmd         :gcp.bigquery/IamPolicyGet
+               :group       :iam
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :gcp.cloud/Policy}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "getIamPolicy"}
+               :arities     IamPolicyGet-arities
                :normalize (fn [{:keys [cmd client table opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/IamPolicyGet))
                                 {:op       :gcp.bigquery/IamPolicyGet
@@ -1523,9 +1646,13 @@
       [:opts :gcp.bigquery/BigQuery.IAMOption]]})
 
 (dwim/defdwim ->IamPolicySet
-              {:facade    gcp.bigquery/set-iam-policy
-               :cmd       :gcp.bigquery/IamPolicySet
-               :arities   IamPolicySet-arities
+              {:facade      gcp.bigquery/set-iam-policy
+               :cmd         :gcp.bigquery/IamPolicySet
+               :group       :iam
+               :semantics   #{:sync :blocking :admin-iam}
+               :returns     {:schema :gcp.cloud/Policy}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "setIamPolicy"}
+               :arities     IamPolicySet-arities
                :normalize (fn [{:keys [cmd client table policy opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/IamPolicySet))
                                 {:op       :gcp.bigquery/IamPolicySet
@@ -1571,9 +1698,13 @@
       [:opts :gcp.bigquery/BigQuery.IAMOption]]})
 
 (dwim/defdwim ->IamPermissionsTest
-              {:facade    gcp.bigquery/test-iam-permissions
-               :cmd       :gcp.bigquery/IamPermissionsTest
-               :arities   IamPermissionsTest-arities
+              {:facade      gcp.bigquery/test-iam-permissions
+               :cmd         :gcp.bigquery/IamPermissionsTest
+               :group       :iam
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :string :collection :vector}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "testIamPermissions"}
+               :arities     IamPermissionsTest-arities
                :normalize (fn [{:keys [cmd client table permissions opts] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/IamPermissionsTest))
                                 {:op          :gcp.bigquery/IamPermissionsTest
@@ -1629,9 +1760,13 @@
       [:rows :gcp.bigquery/insert-rows]]})
 
 (dwim/defdwim ->InsertAll
-              {:facade gcp.bigquery/insert-all
-               :cmd :gcp.bigquery/InsertAll
-               :arities InsertAll-arities
+              {:facade      gcp.bigquery/insert-all
+               :cmd         :gcp.bigquery/InsertAll
+               :group       :tables
+               :semantics   #{:sync :blocking :write}
+               :returns     {:schema :gcp.bigquery/InsertAllResponse}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "insertAll"}
+               :arities     InsertAll-arities
                :normalize (fn [{:keys [cmd client table rows insertAllRequest] :as parsed}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/InsertAll))
                                 (let [resolved-table-id (get table :tableId (resolve-id table parsed))
@@ -1754,9 +1889,14 @@
         [:opts :gcp.bigquery/BigQuery.JobOption]]]]})
 
 (dwim/defdwim ->Query
-              {:facade    gcp.bigquery/query
-               :cmd       :gcp.bigquery/Query
-               :arities   Query-arities
+              {:facade      gcp.bigquery/query
+               :cmd         :gcp.bigquery/Query
+               :group       :jobs
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :gcp.bigquery/TableResult}
+               :aliases     '[q]
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "query"}
+               :arities     Query-arities
                :normalize (fn [{:keys [cmd client configuration query positionalParameters namedParameters job opts]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/Query))
                                 (if query
@@ -1885,9 +2025,13 @@
         [:opts :gcp.bigquery/BigQuery.JobOption]]]]})
 
 (dwim/defdwim ->QueryWithTimeout
-              {:facade    gcp.bigquery/query-with-timeout
-               :cmd       :gcp.bigquery/QueryWithTimeout
-               :arities   QueryWithTimeout-arities
+              {:facade      gcp.bigquery/query-with-timeout
+               :cmd         :gcp.bigquery/QueryWithTimeout
+               :group       :jobs
+               :semantics   #{:sync :blocking :read-only}
+               :returns     {:schema :gcp.bigquery/TableResult}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "queryWithTimeoutMs"}
+               :arities     QueryWithTimeout-arities
                :normalize (fn [{:keys [cmd client configuration query
                                        positionalParameters namedParameters
                                        job timeoutMs opts]}]
@@ -1934,9 +2078,13 @@
       [:connectionSettings :gcp.bigquery/ConnectionSettings]]})
 
 (dwim/defdwim ->ConnectionCreate
-              {:facade    gcp.bigquery/create-connection
-               :cmd       :gcp.bigquery/ConnectionCreate
-               :arities   ConnectionCreate-arities
+              {:facade      gcp.bigquery/create-connection
+               :cmd         :gcp.bigquery/ConnectionCreate
+               :group       :connections
+               :semantics   #{:sync :blocking :create}
+               :returns     {:schema :gcp.bigquery/Connection}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "createConnection"}
+               :arities     ConnectionCreate-arities
                :normalize (fn [{:keys [cmd client connectionSettings]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/ConnectionCreate))
                                 (cond-> {:op       :gcp.bigquery/ConnectionCreate
@@ -1971,9 +2119,13 @@
       [:writeChannelConfiguration :gcp.bigquery/WriteChannelConfiguration]]})
 
 (dwim/defdwim ->Writer
-              {:facade    gcp.bigquery/writer
-               :cmd       :gcp.bigquery/Writer
-               :arities   Writer-arities
+              {:facade      gcp.bigquery/writer
+               :cmd         :gcp.bigquery/Writer
+               :group       :connections
+               :semantics   #{:streaming :write}
+               :returns     {:doc "TableDataWriteChannel for streaming load writes"}
+               :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "writer"}
+               :arities     Writer-arities
                :normalize (fn [{:keys [cmd client job writeChannelConfiguration]}]
                             (or (some-> cmd (assoc :op :gcp.bigquery/Writer))
                                 {:op                        :gcp.bigquery/Writer

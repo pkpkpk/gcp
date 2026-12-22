@@ -8,6 +8,15 @@
             gcp.bigquery.tests.iam-tests
             [gcp.global :as g]))
 
+(defn run-unit-tests []
+  (clojure.test/run-tests 'gcp.bigquery.tests.dwim-tests
+                          'gcp.bigquery.tests.qpv-tests
+                          'gcp.bigquery.tests.field-tests))
+
+(defn run-cloud-tests []
+  (clojure.test/run-tests 'gcp.bigquery.tests.crud-tests
+                          'gcp.bigquery.tests.iam-tests))
+
 (defn run-tests []
   (clojure.test/run-tests 'gcp.bigquery.tests.dwim-tests
                           'gcp.bigquery.tests.qpv-tests

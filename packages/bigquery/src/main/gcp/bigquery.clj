@@ -1,183 +1,1977 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery
+  {:gcp.dev/facade-hash "2b4eb5f9-d62b-555b-a8d0-4805c29a62a3"}
   (:require
-    [gcp.global.manifest :as manifest]
-    [gcp.bigquery.core :as bqc]))
+   [gcp.bigquery.core :as core]
+   [gcp.global.discovery :as discovery]
+   [gcp.global.manifest :as manifest]))
 
-(def client bqc/client)
+(def client core/client)
 
-#!-----------------------------------------------------------------------------
-#! DATASETS https://cloud.google.com/bigquery/docs/datasets
+(defn discover
+  "Unified discovery & validation entry point for gcp.bigquery."
+  ([] (discovery/discover 'gcp.bigquery))
+  ([action & args] (apply discovery/discover 'gcp.bigquery action args)))
 
-(defn list-datasets [& args]
-  (bqc/execute! (bqc/->DatasetList (vec args))))
+(defn build-info
+  "Returns build and SDK version metadata for gcp.bigquery."
+  []
+  (manifest/build-info 'gcp.bigquery))
 
-(defn create-dataset [& args]
-  (bqc/execute! (bqc/->DatasetCreate (vec args))))
+#!----------------------------------------------------------------------------------------------------------------------
+#! DATASETS https://docs.cloud.google.com/bigquery/docs/datasets
 
-(defn update-dataset [& args]
-  (bqc/execute! (bqc/->DatasetUpdate (vec args))))
+(defn create-dataset
+  "Creates a new BigQuery dataset.
 
-(defn get-dataset [& args]
-  (bqc/execute! (bqc/->DatasetGet (vec args))))
+Semantics: Sync/Blocking · Create/Write
 
-(defn ^boolean delete-dataset [& args]
-  (bqc/execute! (bqc/->DatasetDelete (vec args))))
+Preferred:
+  (gcp.bigquery/create-dataset \"my_dataset\")
+  (gcp.bigquery/create-dataset {:datasetId {:dataset \"my_dataset\"} :location \"US\"})
 
-#!-----------------------------------------------------------------------------
-#! TABLES https://cloud.google.com/bigquery/docs/tables
+Pitfalls:
+  - Map keys are camelCase (:datasetId, :location, :defaultTableExpirationMs).
 
-(defn list-tables [& args]
-  (bqc/execute! (bqc/->TableList (vec args))))
+Arities:
+  1 arg:
+    (gcp.bigquery/create-dataset <cmd>)
+    (gcp.bigquery/create-dataset <dataset>)
+  2 args:
+    (gcp.bigquery/create-dataset <dataset> <opts>)
+    (gcp.bigquery/create-dataset <client> <dataset>)
+  3 args:
+    (gcp.bigquery/create-dataset <client> <dataset> <opts>)
 
-(defn list-partitions
-  "@return {List<String>}"
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/DatasetCreate — {:bigquery :gcp.bigquery/client (opt), :datasetInfo :gcp.bigquery/DatasetInfo (req), :opts :gcp.bigquery/BigQuery.DatasetOption (opt)}
+  <dataset> :gcp.bigquery/dataset — A DatasetId (map or instance), or a map containing :datasetId.
+  <opts>    :gcp.bigquery/BigQuery.DatasetOption — Class for specifying dataset get, create and update options.
+              :accessPolicyVersion :int (opt) — Returns an option to specify the dataset's access policy version for conditional access.
+              :datasetView         enum \"DATASET_VIEW_UNSPECIFIED\" | \"FULL\" | \"METADATA\" | \"ACL\" (opt) — Returns an option to specify the view that determines which dataset information is returned.
+              :fields              [:sequential [\"ACCESS\" \"CREATION_TIME\" \"DATASET_REFERENCE\" \"DEFAULT_TABLE_EXPIRATION_MS\" \"DESCRIPTION\" \"ETAG\" \"FRIENDLY_NAME\" \"ID\" \"LABELS\" \"LAST_MODIFIED_TIME\" \"LOCATION\" \"SELF_LINK\"]] (opt) — Returns an option to specify the dataset's fields to be returned by the RPC call.
+              :updateMode          enum \"UPDATE_MODE_UNSPECIFIED\" | \"UPDATE_FULL\" | \"UPDATE_METADATA\" | \"UPDATE_ACL\" (opt) — Returns an option to specify the fields of dataset that update/patch operation is targeting.
+
+Returns:
+  :gcp.bigquery/DatasetInfo.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'create-dataset [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.DatasetOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/DatasetCreate {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/DatasetInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/dataset {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/DatasetCreate)
+                (gcp.global/explain :gcp.bigquery/DatasetCreate <args>)
+  Related ops:  get-dataset, update-dataset, list-datasets
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"create-dataset\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/datasets
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert"
   [& args]
-  (bqc/execute! (bqc/->TableListPartitions (vec args))))
+  (core/execute! (core/->DatasetCreate (vec args))))
 
-(defn create-table [& args]
-  (bqc/execute! (bqc/->TableCreate (vec args))))
+(defn ^boolean delete-dataset
+  "Deletes a BigQuery dataset; returns true if deleted, false if not found.
 
-(defn update-table [& args]
-  (bqc/execute! (bqc/->TableUpdate (vec args))))
+Semantics: Sync/Blocking · Destructive
+
+Preferred:
+  (gcp.bigquery/delete-dataset \"my_dataset\")
+  (gcp.bigquery/delete-dataset \"my_dataset\" {:deleteContents true})
+
+Pitfalls:
+  - Pass {:deleteContents true} in :opts to delete non-empty datasets.
+  - Destructive operation — deleted datasets cannot be recovered directly.
+
+Arities:
+  1 arg:
+    (gcp.bigquery/delete-dataset <cmd>)
+    (gcp.bigquery/delete-dataset <dataset>)
+  2 args:
+    (gcp.bigquery/delete-dataset <dataset> <opts>)
+    (gcp.bigquery/delete-dataset <client> <dataset>)
+  3 args:
+    (gcp.bigquery/delete-dataset <client> <dataset> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/DatasetDelete — {:bigquery :gcp.bigquery/client (opt), :datasetId :gcp.bigquery/DatasetId (req), :opts :gcp.bigquery/BigQuery.DatasetDeleteOption (opt)}
+  <dataset> :gcp.bigquery/dataset — A DatasetId (map or instance), or a map containing :datasetId.
+  <opts>    :gcp.bigquery/BigQuery.DatasetDeleteOption — Class for specifying dataset delete options.
+              :deleteContents :boolean (opt) — Returns an option to delete a dataset even if non-empty.
+
+Returns:
+  :boolean.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'delete-dataset [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.DatasetDeleteOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/DatasetDelete {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/dataset {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/DatasetDelete)
+                (gcp.global/explain :gcp.bigquery/DatasetDelete <args>)
+  Related ops:  get-dataset, list-datasets
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"delete-dataset\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/managing-datasets
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/delete"
+  [& args]
+  (core/execute! (core/->DatasetDelete (vec args))))
+
+(defn get-dataset
+  "Fetches metadata for a BigQuery dataset, or nil if absent.
+
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/get-dataset \"my_dataset\")
+  (gcp.bigquery/get-dataset {:datasetId {:project \"my_project\" :dataset \"my_dataset\"}})
+
+Pitfalls:
+  - Returns nil when the dataset does not exist (does not throw 404).
+  - Map keys are camelCase (:datasetId, :projectId).
+
+Arities:
+  1 arg:
+    (gcp.bigquery/get-dataset <cmd>)
+    (gcp.bigquery/get-dataset <dataset>)
+  2 args:
+    (gcp.bigquery/get-dataset <dataset> <opts>)
+    (gcp.bigquery/get-dataset <client> <dataset>)
+  3 args:
+    (gcp.bigquery/get-dataset <client> <dataset> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/DatasetGet — {:bigquery :gcp.bigquery/client (opt), :datasetId :gcp.bigquery/DatasetId (req), :opts :gcp.bigquery/BigQuery.DatasetOption (opt)}
+  <dataset> :gcp.bigquery/dataset — A DatasetId (map or instance), or a map containing :datasetId.
+  <opts>    :gcp.bigquery/BigQuery.DatasetOption — Class for specifying dataset get, create and update options.
+              :accessPolicyVersion :int (opt) — Returns an option to specify the dataset's access policy version for conditional access.
+              :datasetView         enum \"DATASET_VIEW_UNSPECIFIED\" | \"FULL\" | \"METADATA\" | \"ACL\" (opt) — Returns an option to specify the view that determines which dataset information is returned.
+              :fields              [:sequential [\"ACCESS\" \"CREATION_TIME\" \"DATASET_REFERENCE\" \"DEFAULT_TABLE_EXPIRATION_MS\" \"DESCRIPTION\" \"ETAG\" \"FRIENDLY_NAME\" \"ID\" \"LABELS\" \"LAST_MODIFIED_TIME\" \"LOCATION\" \"SELF_LINK\"]] (opt) — Returns an option to specify the dataset's fields to be returned by the RPC call.
+              :updateMode          enum \"UPDATE_MODE_UNSPECIFIED\" | \"UPDATE_FULL\" | \"UPDATE_METADATA\" | \"UPDATE_ACL\" (opt) — Returns an option to specify the fields of dataset that update/patch operation is targeting.
+
+Returns:
+  :gcp.bigquery/DatasetInfo or nil.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'get-dataset [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.DatasetOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/DatasetGet {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/DatasetInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/dataset {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/DatasetGet)
+                (gcp.global/explain :gcp.bigquery/DatasetGet <args>)
+  Related ops:  list-datasets, create-dataset, update-dataset, delete-dataset
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"get-dataset\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/datasets
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/get"
+  [& args]
+  (core/execute! (core/->DatasetGet (vec args))))
+
+(defn list-datasets
+  "Returns a lazy sequence of datasets in a project.
+
+Semantics: Lazy seq · Read-only
+
+Preferred:
+  (gcp.bigquery/list-datasets)
+  (gcp.bigquery/list-datasets \"my_project\" {:all true :pageSize 50})
+
+Pitfalls:
+  - Returns a lazy paginated sequence; use (take n ...) to bound API calls.
+  - Map keys in :opts are camelCase (:pageSize, :all, :filter).
+
+Arities:
+  0 args:
+    (gcp.bigquery/list-datasets)
+  1 arg:
+    (gcp.bigquery/list-datasets <cmd>)
+    (gcp.bigquery/list-datasets <projectId>)
+    (gcp.bigquery/list-datasets <opts>)
+    (gcp.bigquery/list-datasets <client>)
+  2 args:
+    (gcp.bigquery/list-datasets <projectId> <opts>)
+    (gcp.bigquery/list-datasets <client> <projectId>)
+    (gcp.bigquery/list-datasets <client> <opts>)
+  3 args:
+    (gcp.bigquery/list-datasets <client> <projectId> <opts>)
+
+Parameters:
+  <client>    :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>       :gcp.bigquery/DatasetList — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.DatasetListOption (opt), :projectId :string (opt)}
+  <opts>      :gcp.bigquery/BigQuery.DatasetListOption — Class for specifying dataset list options.
+                :all         :boolean (opt) — Returns an options to list all datasets, even hidden ones.
+                :labelFilter :string (opt) — Returns an option to specify a label filter.
+                :pageSize    :int (opt) — Returns an option to specify the maximum number of datasets returned per page.
+                :pageToken   :string (opt) — Returns an option to specify the page token from which to start listing datasets.
+  <projectId> :string
+
+Returns:
+  lazy-seq of :gcp.bigquery/DatasetInfo.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'list-datasets [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.DatasetListOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/DatasetInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/DatasetList {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/DatasetList)
+                (gcp.global/explain :gcp.bigquery/DatasetList <args>)
+  Related ops:  get-dataset, create-dataset, delete-dataset
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"list-datasets\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Keywords:     \"BigQuery list datasets\", \"datasets.list\"
+  Docs:         https://docs.cloud.google.com/bigquery/docs/listing-datasets
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/list"
+  [& args]
+  (core/execute! (core/->DatasetList (vec args))))
+
+(defn update-dataset
+  "Updates metadata on an existing BigQuery dataset.
+
+Semantics: Sync/Blocking · Update/Mutate
+
+Pitfalls:
+  - Map keys are camelCase (:datasetId, :friendlyName, :labels).
+
+Arities:
+  1 arg:
+    (gcp.bigquery/update-dataset <cmd>)
+    (gcp.bigquery/update-dataset <datasetInfo>)
+  2 args:
+    (gcp.bigquery/update-dataset <datasetInfo> <opts>)
+    (gcp.bigquery/update-dataset <client> <datasetInfo>)
+  3 args:
+    (gcp.bigquery/update-dataset <client> <datasetInfo> <opts>)
+
+Parameters:
+  <client>      :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>         :gcp.bigquery/DatasetUpdate — {:bigquery :gcp.bigquery/client (opt), :datasetInfo :gcp.bigquery/DatasetInfo (req), :opts :gcp.bigquery/BigQuery.DatasetOption (opt)}
+  <datasetInfo> :gcp.bigquery/DatasetInfo — Google BigQuery Dataset information.
+  <opts>        :gcp.bigquery/BigQuery.DatasetOption — Class for specifying dataset get, create and update options.
+                  :accessPolicyVersion :int (opt) — Returns an option to specify the dataset's access policy version for conditional access.
+                  :datasetView         enum \"DATASET_VIEW_UNSPECIFIED\" | \"FULL\" | \"METADATA\" | \"ACL\" (opt) — Returns an option to specify the view that determines which dataset information is returned.
+                  :fields              [:sequential [\"ACCESS\" \"CREATION_TIME\" \"DATASET_REFERENCE\" \"DEFAULT_TABLE_EXPIRATION_MS\" \"DESCRIPTION\" \"ETAG\" \"FRIENDLY_NAME\" \"ID\" \"LABELS\" \"LAST_MODIFIED_TIME\" \"LOCATION\" \"SELF_LINK\"]] (opt) — Returns an option to specify the dataset's fields to be returned by the RPC call.
+                  :updateMode          enum \"UPDATE_MODE_UNSPECIFIED\" | \"UPDATE_FULL\" | \"UPDATE_METADATA\" | \"UPDATE_ACL\" (opt) — Returns an option to specify the fields of dataset that update/patch operation is targeting.
+
+Returns:
+  :gcp.bigquery/DatasetInfo.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'update-dataset [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.DatasetOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/DatasetInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/DatasetUpdate {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/DatasetUpdate)
+                (gcp.global/explain :gcp.bigquery/DatasetUpdate <args>)
+  Related ops:  get-dataset, create-dataset
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"update-dataset\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/managing-datasets
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/patch"
+  [& args]
+  (core/execute! (core/->DatasetUpdate (vec args))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! TABLES https://docs.cloud.google.com/bigquery/docs/tables
+
+(defn create-table
+  "Creates a new BigQuery table.
+
+Semantics: Sync/Blocking · Create/Write
+
+Pitfalls:
+  - Include :type discriminator inside :tableDefinition (e.g. \"TABLE\", \"VIEW\", \"EXTERNAL\").
+  - Map keys are camelCase (:tableId, :tableDefinition, :timePartitioning).
+
+Arities:
+  1 arg:
+    (gcp.bigquery/create-table <cmd>)
+    (gcp.bigquery/create-table <tableInfo>)
+  2 args:
+    (gcp.bigquery/create-table <client> <tableInfo>)
+    (gcp.bigquery/create-table <tableInfo> <opts>)
+  3 args:
+    (gcp.bigquery/create-table <client> <tableInfo> <opts>)
+
+Parameters:
+  <client>    :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>       :gcp.bigquery/TableCreate — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.TableOption (opt), :tableInfo :gcp.bigquery/TableInfo (req)}
+  <opts>      :gcp.bigquery/BigQuery.TableOption — Class for specifying table get, create and update options.
+                :autodetectSchema  :boolean (opt) — Returns an option to specify the schema of the table (only applicable for external tables) should be autodetected when updating the table from the underlying source.
+                :fields            [:sequential [\"CREATION_TIME\" \"DESCRIPTION\" \"ETAG\" \"EXPIRATION_TIME\" \"EXTERNAL_DATA_CONFIGURATION\" \"FRIENDLY_NAME\" \"ID\" \"LABELS\" \"LAST_MODIFIED_TIME\" \"LOCATION\" \"NUM_BYTES\" \"NUM_LONG_TERM_BYTES\" \"NUM_ROWS\" \"SCHEMA\" \"SELF_LINK\" \"STREAMING_BUFFER\" \"TABLE_REFERENCE\" \"TIME_PARTITIONING\" \"RANGE_PARTITIONING\" \"TYPE\" \"VIEW\"]] (opt) — Returns an option to specify the table's fields to be returned by the RPC call.
+                :tableMetadataView enum \"BASIC\" | \"FULL\" | \"STORAGE_STATS\" | \"TABLE_METADATA_VIEW_UNSPECIFIED\" (opt) — Returns an option to specify the metadata of the table.
+  <tableInfo> :gcp.bigquery/TableInfo — Google BigQuery table information.
+
+Returns:
+  :gcp.bigquery/TableInfo.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'create-table [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.TableOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableCreate {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/TableCreate)
+                (gcp.global/explain :gcp.bigquery/TableCreate <args>)
+  Related ops:  get-table, update-table, list-tables
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"create-table\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Keywords:     \"BigQuery TableDefinition\", \"tables.insert schema\"
+  Docs:         https://docs.cloud.google.com/bigquery/docs/tables
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert"
+  [& args]
+  (core/execute! (core/->TableCreate (vec args))))
+
+(defn ^boolean delete-table
+  "Deletes a BigQuery table; returns true if deleted, false if not found.
+
+Semantics: Sync/Blocking · Destructive
+
+Preferred:
+  (gcp.bigquery/delete-table \"my_dataset\" \"my_table\")
+
+Pitfalls:
+  - Destructive operation.
+
+Arities:
+  1 arg:
+    (gcp.bigquery/delete-table <cmd>)
+    (gcp.bigquery/delete-table <table:table>)
+  2 args:
+    (gcp.bigquery/delete-table <client> <table:table>)
+    (gcp.bigquery/delete-table <dataset> <table>)
+  3 args:
+    (gcp.bigquery/delete-table <client> <dataset> <table>)
+    (gcp.bigquery/delete-table <project> <dataset> <table>)
+  4 args:
+    (gcp.bigquery/delete-table <client> <project> <dataset> <table>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/TableDelete — {:bigquery :gcp.bigquery/client (opt), :tableId :gcp.bigquery/TableId (req)}
+  <dataset> :non-empty-string — Non-empty string.
+  <project> :non-empty-string — Non-empty string.
+  <table>   :non-empty-string — Non-empty string.
+            (in branches marked <table:table>: :gcp.bigquery/table — A TableId (map or instance), or a map containing :tableId.)
+
+Returns:
+  :boolean.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'delete-table [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/TableDelete {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/table {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/TableDelete)
+                (gcp.global/explain :gcp.bigquery/TableDelete <args>)
+  Related ops:  get-table, list-tables
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"delete-table\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/managing-tables
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/delete"
+  [& args]
+  (core/execute! (core/->TableDelete (vec args))))
 
 (defn get-table
-  "1-arity: (tableId)
-   2-arity: (dataset table) | (TableId Opts) | (clientable TableId)
-   3-arity: (project dataset table) | (dataset table opts) | (clientable dataset table) | (clientable TableId opts)
-   4-arity: (clientable project dataset table) | (clientable dataset table opts)
-   5-arity: (clientable project dataset table opts)"
+  "Fetches metadata for a BigQuery table, or nil if absent.
+
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/get-table \"my_dataset\" \"my_table\")
+  (gcp.bigquery/get-table {:tableId {:project \"my_project\" :dataset \"my_dataset\" :table \"my_table\"}})
+
+Pitfalls:
+  - Returns nil when the table does not exist (does not throw 404).
+  - Map keys are camelCase (:tableId, :datasetId), not kebab-case.
+
+Arities:
+  1 arg:
+    (gcp.bigquery/get-table <cmd>)
+    (gcp.bigquery/get-table <table:table>)
+  2 args:
+    (gcp.bigquery/get-table <dataset:dataset> <table>)
+    (gcp.bigquery/get-table <table:table> <opts>)
+    (gcp.bigquery/get-table <client> <table:table>)
+  3 args:
+    (gcp.bigquery/get-table <project> <dataset> <table>)
+    (gcp.bigquery/get-table <dataset> <table> <opts>)
+    (gcp.bigquery/get-table <client> <dataset> <table>)
+    (gcp.bigquery/get-table <client> <table:table> <opts>)
+  4 args:
+    (gcp.bigquery/get-table <project> <dataset> <table> <opts>)
+    (gcp.bigquery/get-table <client> <project> <dataset> <table>)
+    (gcp.bigquery/get-table <client> <dataset> <table> <opts>)
+  5 args:
+    (gcp.bigquery/get-table <client> <project> <dataset> <table> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/TableGet — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.TableOption (opt), :tableId :gcp.bigquery/TableId (req)}
+  <dataset> :non-empty-string — Non-empty string.
+            (in branches marked <dataset:dataset>: :gcp.bigquery/dataset — A DatasetId (map or instance), or a map containing :datasetId.)
+  <opts>    :gcp.bigquery/BigQuery.TableOption — Class for specifying table get, create and update options.
+              :autodetectSchema  :boolean (opt) — Returns an option to specify the schema of the table (only applicable for external tables) should be autodetected when updating the table from the underlying source.
+              :fields            [:sequential [\"CREATION_TIME\" \"DESCRIPTION\" \"ETAG\" \"EXPIRATION_TIME\" \"EXTERNAL_DATA_CONFIGURATION\" \"FRIENDLY_NAME\" \"ID\" \"LABELS\" \"LAST_MODIFIED_TIME\" \"LOCATION\" \"NUM_BYTES\" \"NUM_LONG_TERM_BYTES\" \"NUM_ROWS\" \"SCHEMA\" \"SELF_LINK\" \"STREAMING_BUFFER\" \"TABLE_REFERENCE\" \"TIME_PARTITIONING\" \"RANGE_PARTITIONING\" \"TYPE\" \"VIEW\"]] (opt) — Returns an option to specify the table's fields to be returned by the RPC call.
+              :tableMetadataView enum \"BASIC\" | \"FULL\" | \"STORAGE_STATS\" | \"TABLE_METADATA_VIEW_UNSPECIFIED\" (opt) — Returns an option to specify the metadata of the table.
+  <project> :non-empty-string — Non-empty string.
+  <table>   :non-empty-string — Non-empty string.
+            (in branches marked <table:table>: :gcp.bigquery/table — A TableId (map or instance), or a map containing :tableId.)
+
+Returns:
+  :gcp.bigquery/TableInfo or nil.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'get-table [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.TableOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableGet {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/dataset {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/table {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/TableGet)
+                (gcp.global/explain :gcp.bigquery/TableGet <args>)
+  Related ops:  list-tables, create-table, update-table, delete-table, list-table-data
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"get-table\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Keywords:     \"BigQuery TableMetadataView\", \"tables.get fields\", \"BigQuery TableInfo\"
+  Docs:         https://docs.cloud.google.com/bigquery/docs/tables
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get"
   [& args]
-  (bqc/execute! (bqc/->TableGet (vec args))))
+  (core/execute! (core/->TableGet (vec args))))
 
-(defn ^boolean delete-table [& args]
-  (bqc/execute! (bqc/->TableDelete (vec args))))
+(defn insert-all
+  "Streams rows directly into a BigQuery table via the legacy tabledata.insertAll API.
 
-(defn insert-all [& args]
-  (bqc/execute! (bqc/->InsertAll (vec args))))
+Semantics: Sync/Blocking · Create/Write
+
+Pitfalls:
+  - Check :insertErrors on the returned map — partial failures do not throw.
+
+Arities:
+  1 arg:
+    (gcp.bigquery/insert-all <cmd>)
+    (gcp.bigquery/insert-all <insertAllRequest>)
+  2 args:
+    (gcp.bigquery/insert-all <client> <insertAllRequest>)
+    (gcp.bigquery/insert-all <table:table> <rows>)
+  3 args:
+    (gcp.bigquery/insert-all <client> <table:table> <rows>)
+    (gcp.bigquery/insert-all <dataset> <table> <rows>)
+  4 args:
+    (gcp.bigquery/insert-all <client> <dataset> <table> <rows>)
+    (gcp.bigquery/insert-all <project> <dataset> <table> <rows>)
+  5 args:
+    (gcp.bigquery/insert-all <client> <project> <dataset> <table> <rows>)
+
+Parameters:
+  <client>           :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>              :gcp.bigquery/InsertAll — {:bigquery :gcp.bigquery/client (opt), :insertAllRequest :gcp.bigquery/InsertAllRequest (req)}
+  <dataset>          :non-empty-string — Non-empty string.
+  <insertAllRequest> :gcp.bigquery/InsertAllRequest
+  <project>          :non-empty-string — Non-empty string.
+  <rows>             :gcp.bigquery/insert-rows — Non-empty sequence of InsertAllRequest$RowToInsert maps or instances.
+  <table>            :non-empty-string — Non-empty string.
+                     (in branches marked <table:table>: :gcp.bigquery/table — A TableId (map or instance), or a map containing :tableId.)
+
+Returns:
+  :gcp.bigquery/InsertAllResponse.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'insert-all [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/InsertAll {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/InsertAllRequest {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/InsertAllResponse {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/insert-rows {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/table {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/InsertAll)
+                (gcp.global/explain :gcp.bigquery/InsertAll <args>)
+  Related ops:  writer, get-table
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"insert-all\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Keywords:     \"BigQuery legacy streaming inserts\", \"InsertAllRequest\"
+  Docs:         https://docs.cloud.google.com/bigquery/docs/streaming-data-into-bigquery
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/insertAll"
+  [& args]
+  (core/execute! (core/->InsertAll (vec args))))
+
+(defn list-partitions
+  "Returns a vector of partition IDs for a partitioned table.
+
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/list-partitions \"my_dataset\" \"my_table\")
+
+Arities:
+  1 arg:
+    (gcp.bigquery/list-partitions <cmd>)
+    (gcp.bigquery/list-partitions <table:table>)
+  2 args:
+    (gcp.bigquery/list-partitions <client> <table:table>)
+    (gcp.bigquery/list-partitions <dataset> <table>)
+  3 args:
+    (gcp.bigquery/list-partitions <client> <dataset> <table>)
+    (gcp.bigquery/list-partitions <project> <dataset> <table>)
+  4 args:
+    (gcp.bigquery/list-partitions <client> <project> <dataset> <table>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/TableListPartitions — {:bigquery :gcp.bigquery/client (opt), :tableId :gcp.bigquery/TableId (req)}
+  <dataset> :non-empty-string — Non-empty string.
+  <project> :non-empty-string — Non-empty string.
+  <table>   :non-empty-string — Non-empty string.
+            (in branches marked <table:table>: :gcp.bigquery/table — A TableId (map or instance), or a map containing :tableId.)
+
+Returns:
+  vector of :string.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'list-partitions [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/TableListPartitions {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/table {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/TableListPartitions)
+                (gcp.global/explain :gcp.bigquery/TableListPartitions <args>)
+  Related ops:  get-table, list-table-data
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"list-partitions\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Keywords:     \"BigQuery partitioned tables\", \"listPartitions\"
+  Docs:         https://docs.cloud.google.com/bigquery/docs/partitioned-tables"
+  [& args]
+  (core/execute! (core/->TableListPartitions (vec args))))
 
 (defn list-table-data
-  "If you do not provide the schema, it will return the raw TableResult instance"
-  [& args]
-  (bqc/execute! (bqc/->TableListData (vec args))))
+  "Reads rows from a BigQuery table.
 
-#!-----------------------------------------------------------------------------
-#! JOBS https://cloud.google.com/bigquery/docs/jobs-overview
+Semantics: Lazy seq · Read-only
+
+Preferred:
+  (gcp.bigquery/list-table-data \"my_dataset\" \"my_table\")
+
+Pitfalls:
+  - If you do not provide a schema, returns the raw TableResult instance instead of decoded EDN rows.
+
+Arities:
+  1 arg:
+    (gcp.bigquery/list-table-data <cmd>)
+    (gcp.bigquery/list-table-data <table:table>)
+  2 args:
+    (gcp.bigquery/list-table-data <client> <table:table>)
+    (gcp.bigquery/list-table-data <dataset> <table>)
+    (gcp.bigquery/list-table-data <table:table> <schema>)
+    (gcp.bigquery/list-table-data <table:table> <opts>)
+  3 args:
+    (gcp.bigquery/list-table-data <client> <dataset> <table>)
+    (gcp.bigquery/list-table-data <client> <table:table> <schema>)
+    (gcp.bigquery/list-table-data <client> <table:table> <opts>)
+    (gcp.bigquery/list-table-data <project> <dataset> <table>)
+    (gcp.bigquery/list-table-data <dataset> <table> <schema>)
+    (gcp.bigquery/list-table-data <dataset> <table> <opts>)
+    (gcp.bigquery/list-table-data <table:table> <schema> <opts>)
+  4 args:
+    (gcp.bigquery/list-table-data <client> <project> <dataset> <table>)
+    (gcp.bigquery/list-table-data <client> <dataset> <table> <schema>)
+    (gcp.bigquery/list-table-data <client> <dataset> <table> <opts>)
+    (gcp.bigquery/list-table-data <client> <table:table> <schema> <opts>)
+    (gcp.bigquery/list-table-data <project> <dataset> <table> <schema>)
+    (gcp.bigquery/list-table-data <project> <dataset> <table> <opts>)
+    (gcp.bigquery/list-table-data <dataset> <table> <schema> <opts>)
+  5 args:
+    (gcp.bigquery/list-table-data <client> <project> <dataset> <table> <schema>)
+    (gcp.bigquery/list-table-data <client> <project> <dataset> <table> <opts>)
+    (gcp.bigquery/list-table-data <client> <dataset> <table> <schema> <opts>)
+    (gcp.bigquery/list-table-data <project> <dataset> <table> <schema> <opts>)
+  6 args:
+    (gcp.bigquery/list-table-data <client> <project> <dataset> <table> <schema> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/TableListData — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.TableDataListOption (opt), :schema :gcp.bigquery/Schema (opt), :tableId :gcp.bigquery/TableId (req)}
+  <dataset> :non-empty-string — Non-empty string.
+  <opts>    :gcp.bigquery/BigQuery.TableDataListOption — Class for specifying table data list options.
+              :pageSize   :int (opt) — Returns an option to specify the maximum number of rows returned per page.
+              :pageToken  :string (opt) — Returns an option to specify the page token from which to start listing table data.
+              :startIndex :int (opt) — Returns an option that sets the zero-based index of the row from which to start listing table data.
+  <project> :non-empty-string — Non-empty string.
+  <schema>  :gcp.bigquery/Schema — This class represents the schema for a Google BigQuery Table or data source.
+  <table>   :non-empty-string — Non-empty string.
+            (in branches marked <table:table>: :gcp.bigquery/table — A TableId (map or instance), or a map containing :tableId.)
+
+Returns:
+  :gcp.bigquery/TableResult — EDN rows when schema provided, or raw TableResult otherwise.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'list-table-data [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.TableDataListOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/Schema {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableListData {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableResult {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/table {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/TableListData)
+                (gcp.global/explain :gcp.bigquery/TableListData <args>)
+  Related ops:  get-table, list-partitions
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"list-table-data\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/list"
+  [& args]
+  (core/execute! (core/->TableListData (vec args))))
+
+(defn list-tables
+  "Returns a lazy sequence of tables in a dataset.
+
+Semantics: Lazy seq · Read-only
+
+Preferred:
+  (gcp.bigquery/list-tables \"my_dataset\")
+  (gcp.bigquery/list-tables \"my_project\" \"my_dataset\")
+
+Pitfalls:
+  - Returns a lazy paginated sequence; bound with (take n ...).
+
+Arities:
+  1 arg:
+    (gcp.bigquery/list-tables <cmd>)
+    (gcp.bigquery/list-tables <dataset>)
+  2 args:
+    (gcp.bigquery/list-tables <project> <dataset:string>)
+    (gcp.bigquery/list-tables <dataset> <opts>)
+    (gcp.bigquery/list-tables <client> <dataset>)
+  3 args:
+    (gcp.bigquery/list-tables <project> <dataset:string> <opts>)
+    (gcp.bigquery/list-tables <client> <project> <dataset:string>)
+    (gcp.bigquery/list-tables <client> <dataset> <opts>)
+  4 args:
+    (gcp.bigquery/list-tables <client> <project> <dataset:string> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/TableList — {:bigquery :gcp.bigquery/client (opt), :datasetId :gcp.bigquery/DatasetId (req), :opts :gcp.bigquery/BigQuery.TableListOption (opt)}
+  <dataset> :gcp.bigquery/dataset — A DatasetId (map or instance), or a map containing :datasetId.
+            (in branches marked <dataset:string>: :non-empty-string — Non-empty string.)
+  <opts>    :gcp.bigquery/BigQuery.TableListOption — Class for specifying table list options.
+              :pageSize  :int (opt) — Returns an option to specify the maximum number of tables returned per page.
+              :pageToken :string (opt) — Returns an option to specify the page token from which to start listing tables.
+  <project> :non-empty-string — Non-empty string.
+
+Returns:
+  lazy-seq of :gcp.bigquery/TableInfo.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'list-tables [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.TableListOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableList {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/dataset {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/TableList)
+                (gcp.global/explain :gcp.bigquery/TableList <args>)
+  Related ops:  get-table, create-table, delete-table
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"list-tables\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/tables
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/list"
+  [& args]
+  (core/execute! (core/->TableList (vec args))))
+
+(defn update-table
+  "Updates metadata or schema on an existing BigQuery table.
+
+Semantics: Sync/Blocking · Update/Mutate
+
+Pitfalls:
+  - Map keys are camelCase (:tableId, :tableDefinition, :labels).
+
+Arities:
+  1 arg:
+    (gcp.bigquery/update-table <cmd>)
+    (gcp.bigquery/update-table <tableInfo>)
+  2 args:
+    (gcp.bigquery/update-table <client> <tableInfo>)
+    (gcp.bigquery/update-table <tableInfo> <opts>)
+  3 args:
+    (gcp.bigquery/update-table <client> <tableInfo> <opts>)
+
+Parameters:
+  <client>    :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>       :gcp.bigquery/TableUpdate — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.TableOption (opt), :tableInfo :gcp.bigquery/TableInfo (req)}
+  <opts>      :gcp.bigquery/BigQuery.TableOption — Class for specifying table get, create and update options.
+                :autodetectSchema  :boolean (opt) — Returns an option to specify the schema of the table (only applicable for external tables) should be autodetected when updating the table from the underlying source.
+                :fields            [:sequential [\"CREATION_TIME\" \"DESCRIPTION\" \"ETAG\" \"EXPIRATION_TIME\" \"EXTERNAL_DATA_CONFIGURATION\" \"FRIENDLY_NAME\" \"ID\" \"LABELS\" \"LAST_MODIFIED_TIME\" \"LOCATION\" \"NUM_BYTES\" \"NUM_LONG_TERM_BYTES\" \"NUM_ROWS\" \"SCHEMA\" \"SELF_LINK\" \"STREAMING_BUFFER\" \"TABLE_REFERENCE\" \"TIME_PARTITIONING\" \"RANGE_PARTITIONING\" \"TYPE\" \"VIEW\"]] (opt) — Returns an option to specify the table's fields to be returned by the RPC call.
+                :tableMetadataView enum \"BASIC\" | \"FULL\" | \"STORAGE_STATS\" | \"TABLE_METADATA_VIEW_UNSPECIFIED\" (opt) — Returns an option to specify the metadata of the table.
+  <tableInfo> :gcp.bigquery/TableInfo — Google BigQuery table information.
+
+Returns:
+  :gcp.bigquery/TableInfo.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'update-table [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.TableOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableUpdate {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/TableUpdate)
+                (gcp.global/explain :gcp.bigquery/TableUpdate <args>)
+  Related ops:  get-table, create-table
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"update-table\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/managing-tables
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch"
+  [& args]
+  (core/execute! (core/->TableUpdate (vec args))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! JOBS https://docs.cloud.google.com/bigquery/docs/jobs-overview
+
+(defn ^boolean cancel-job
+  "Requests cancellation of a running BigQuery job; returns true if cancelled.
+
+Semantics: Sync/Blocking · Destructive
+
+Preferred:
+  (gcp.bigquery/cancel-job {:jobId {}})
+
+Arities:
+  1 arg:
+    (gcp.bigquery/cancel-job <cmd>)
+    (gcp.bigquery/cancel-job <job>)
+  2 args:
+    (gcp.bigquery/cancel-job <client> <job>)
+
+Parameters:
+  <client> :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>    :gcp.bigquery/JobCancel — {:bigquery :gcp.bigquery/client (opt), :jobId :gcp.bigquery/JobId (req)}
+  <job>    :gcp.bigquery/job — A job ID string, JobId (map or instance), or a map containing :jobId.
+
+Returns:
+  :boolean.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'cancel-job [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/JobCancel {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/job {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/JobCancel)
+                (gcp.global/explain :gcp.bigquery/JobCancel <args>)
+  Related ops:  get-job, wait-for, delete-job
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"cancel-job\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/managing-jobs
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/cancel"
+  [& args]
+  (core/execute! (core/->JobCancel (vec args))))
+
+(defn create-job
+  "Submits a new BigQuery job (query, load, copy, or extract).
+
+Semantics: Sync/Blocking · Create/Write
+
+Pitfalls:
+  - Include :type discriminator on :configuration (e.g. \"QUERY\", \"LOAD\", \"COPY\", \"EXTRACT\").
+
+Arities:
+  1 arg:
+    (gcp.bigquery/create-job <cmd>)
+    (gcp.bigquery/create-job <jobInfo>)
+  2 args:
+    (gcp.bigquery/create-job <client> <jobInfo>)
+    (gcp.bigquery/create-job <jobInfo> <opts>)
+  3 args:
+    (gcp.bigquery/create-job <client> <jobInfo> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/JobCreate — {:bigquery :gcp.bigquery/client (opt), :jobInfo :gcp.bigquery/JobInfo (req), :opts :gcp.bigquery/BigQuery.JobOption (opt)}
+  <jobInfo> :gcp.bigquery/JobInfo | :gcp.bigquery/JobConfiguration
+  <opts>    :gcp.bigquery/BigQuery.JobOption — Class for specifying job get, create, and query options.
+              :bigQueryRetryConfig :gcp.bigquery/BigQueryRetryConfig (opt) — Returns an option to specify the job's BigQuery retry configuration.
+              :fields              [:sequential [\"CONFIGURATION\" \"ETAG\" \"ID\" \"JOB_REFERENCE\" \"SELF_LINK\" \"STATISTICS\" \"STATUS\" \"USER_EMAIL\"]] (opt) — Returns an option to specify the job's fields to be returned by the RPC call.
+              :retryOptions        [:sequential :gcp.foreign.com.google.cloud/RetryOption] (opt) — Returns an option to specify the job's retry options.
+
+Returns:
+  :gcp.bigquery/JobInfo.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'create-job [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.JobOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/JobCreate {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/JobInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/JobCreate)
+                (gcp.global/explain :gcp.bigquery/JobCreate <args>)
+  Related ops:  get-job, wait-for, done?
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"create-job\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Keywords:     \"BigQuery JobConfiguration\", \"jobs.insert\"
+  Docs:         https://docs.cloud.google.com/bigquery/docs/jobs-overview
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert"
+  [& args]
+  (core/execute! (core/->JobCreate (vec args))))
+
+(defn ^boolean delete-job
+  "Deletes metadata for a completed BigQuery job; returns true if deleted.
+
+Semantics: Sync/Blocking · Destructive
+
+Preferred:
+  (gcp.bigquery/delete-job {:jobId {}})
+
+Arities:
+  1 arg:
+    (gcp.bigquery/delete-job <cmd>)
+    (gcp.bigquery/delete-job <job>)
+  2 args:
+    (gcp.bigquery/delete-job <client> <job>)
+
+Parameters:
+  <client> :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>    :gcp.bigquery/JobDelete — {:bigquery :gcp.bigquery/client (opt), :jobId :gcp.bigquery/JobId (req)}
+  <job>    :gcp.bigquery/job — A job ID string, JobId (map or instance), or a map containing :jobId.
+
+Returns:
+  :boolean.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'delete-job [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/JobDelete {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/job {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/JobDelete)
+                (gcp.global/explain :gcp.bigquery/JobDelete <args>)
+  Related ops:  get-job, cancel-job
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"delete-job\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/delete"
+  [& args]
+  (core/execute! (core/->JobDelete (vec args))))
+
+(defn ^boolean done?
+  "Returns true if the specified BigQuery job has finished executing.
+
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/done? {:jobId {}})
+
+Arities:
+  1 arg:
+    (gcp.bigquery/done? <cmd>)
+    (gcp.bigquery/done? <job>)
+  2 args:
+    (gcp.bigquery/done? <client> <job>)
+    (gcp.bigquery/done? <job> <opts>)
+  3 args:
+    (gcp.bigquery/done? <client> <job> <opts>)
+
+Parameters:
+  <client> :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>    :gcp.bigquery/JobIsDone — {:bigquery :gcp.bigquery/client (opt), :jobId :gcp.bigquery/JobId (req)}
+  <job>    :gcp.bigquery/job — A job ID string, JobId (map or instance), or a map containing :jobId.
+  <opts>   :map
+
+Returns:
+  :boolean.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'done? [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/JobIsDone {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/job {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/JobIsDone)
+                (gcp.global/explain :gcp.bigquery/JobIsDone <args>)
+  Related ops:  get-job, wait-for
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"done?\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/managing-jobs"
+  [& args]
+  (core/execute! (core/->JobIsDone (vec args))))
+
+(defn get-job
+  "Fetches metadata and status for a BigQuery job, or nil if absent.
+
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/get-job {:jobId {}})
+
+Pitfalls:
+  - Returns nil when the job does not exist (does not throw 404).
+
+Arities:
+  1 arg:
+    (gcp.bigquery/get-job <cmd>)
+    (gcp.bigquery/get-job <job>)
+  2 args:
+    (gcp.bigquery/get-job <job> <opts>)
+    (gcp.bigquery/get-job <client> <job>)
+  3 args:
+    (gcp.bigquery/get-job <client> <job> <opts>)
+
+Parameters:
+  <client> :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>    :gcp.bigquery/JobGet — {:bigquery :gcp.bigquery/client (opt), :jobId :gcp.bigquery/JobId (req), :opts :gcp.bigquery/BigQuery.JobOption (opt)}
+  <job>    :gcp.bigquery/job — A job ID string, JobId (map or instance), or a map containing :jobId.
+  <opts>   :gcp.bigquery/BigQuery.JobOption — Class for specifying job get, create, and query options.
+             :bigQueryRetryConfig :gcp.bigquery/BigQueryRetryConfig (opt) — Returns an option to specify the job's BigQuery retry configuration.
+             :fields              [:sequential [\"CONFIGURATION\" \"ETAG\" \"ID\" \"JOB_REFERENCE\" \"SELF_LINK\" \"STATISTICS\" \"STATUS\" \"USER_EMAIL\"]] (opt) — Returns an option to specify the job's fields to be returned by the RPC call.
+             :retryOptions        [:sequential :gcp.foreign.com.google.cloud/RetryOption] (opt) — Returns an option to specify the job's retry options.
+
+Returns:
+  :gcp.bigquery/JobInfo or nil.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'get-job [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.JobOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/JobGet {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/JobInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/job {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/JobGet)
+                (gcp.global/explain :gcp.bigquery/JobGet <args>)
+  Related ops:  list-jobs, wait-for, done?
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"get-job\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/managing-jobs
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/get"
+  [& args]
+  (core/execute! (core/->JobGet (vec args))))
 
 (defn list-jobs
-  "Returns a lazy sequence of all jobs in the project.
+  "Returns a lazy sequence of jobs in the project.
 
-   WARNING: BigQuery retains job history for 6 months. In active projects, this sequence
-   can contain hundreds of thousands of entries. Use pagination or filters to avoid
-   performance issues.
+Semantics: Lazy seq · Read-only
 
-   Arities:
-   1-arity: () | (opts) | (client)
-   2-arity: (client opts)
+Preferred:
+  (gcp.bigquery/list-jobs {:maxResults 25 :stateFilter \"DONE\"})
 
-   opts (:gcp.bigquery/BigQuery.JobListOption map):
-     :allUsers        - boolean, whether to list jobs from all users (requires IAM permission)
-     :maxResults      - long, maximum number of jobs to return per page
-     :pageToken       - string, for manual pagination
-     :stateFilter     - string/enum: \"DONE\", \"PENDING\", \"RUNNING\"
-     :minCreationTime - long (ms), filters jobs created after this time
-     :maxCreationTime - long (ms), filters jobs created before this time
+Pitfalls:
+  - BigQuery retains job history for 6 months; in active projects this sequence can contain hundreds of thousands of entries. Use filters or (take n ...).
+  - Listing jobs from all users (:allUsers true) requires IAM permission bigquery.jobs.listAll.
 
-   Returns: A lazy sequence of :gcp.bigquery/Job"
+Arities:
+  0 args:
+    (gcp.bigquery/list-jobs)
+  1 arg:
+    (gcp.bigquery/list-jobs <cmd>)
+    (gcp.bigquery/list-jobs <client>)
+    (gcp.bigquery/list-jobs <opts>)
+  2 args:
+    (gcp.bigquery/list-jobs <client> <opts>)
+
+Parameters:
+  <client> :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>    :gcp.bigquery/JobList — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.JobListOption (opt)}
+  <opts>   :gcp.bigquery/BigQuery.JobListOption — Class for specifying job list options.
+             :allUsers        :boolean (opt) — Returns an option to list all jobs, even the ones issued by other users.
+             :fields          [:sequential [\"CONFIGURATION\" \"ETAG\" \"ID\" \"JOB_REFERENCE\" \"SELF_LINK\" \"STATISTICS\" \"STATUS\" \"USER_EMAIL\"]] (opt) — Returns an option to specify the job's fields to be returned by the RPC call.
+             :maxCreationTime :int (opt) — Returns an option to filter out jobs after the given maximum creation time.
+             :minCreationTime :int (opt) — Returns an option to filter out jobs before the given minimum creation time.
+             :pageSize        :int (opt) — Returns an option to specify the maximum number of jobs returned per page.
+             :pageToken       :string (opt) — Returns an option to specify the page token from which to start listing jobs.
+             :parentJobId     :string (opt) — Returns an option to list only child job from specify parent job id.
+             :stateFilter     [:sequential [\"PENDING\" \"RUNNING\" \"DONE\"]] (opt) — Returns an option to list only jobs that match the provided state filters.
+
+Returns:
+  lazy-seq of :gcp.bigquery/JobInfo.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'list-jobs [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.JobListOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/JobInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/JobList {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/JobList)
+                (gcp.global/explain :gcp.bigquery/JobList <args>)
+  Related ops:  get-job, create-job, cancel-job
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"list-jobs\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/managing-jobs
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/list"
   [& args]
-  (bqc/execute! (bqc/->JobList (vec args))))
+  (core/execute! (core/->JobList (vec args))))
 
-(defn ^boolean cancel-job [& args]
-  (bqc/execute! (bqc/->JobCancel (vec args))))
+(defn query
+  "Runs a BigQuery SQL query and returns the result.
 
-(defn create-job [& args]
-  (bqc/execute! (bqc/->JobCreate (vec args))))
+Semantics: Sync/Blocking · Read-only
 
-(defn get-job [& args]
-  (bqc/execute! (bqc/->JobGet (vec args))))
+Preferred:
+  (gcp.bigquery/query \"SELECT 1 AS x\")
+  (gcp.bigquery/query {:configuration {:type \"QUERY\" :query \"SELECT 1 AS x\"}})
 
-(defn ^boolean delete-job [& args]
-  (bqc/execute! (bqc/->JobDelete (vec args))))
+Pitfalls:
+  - Use QueryJobConfiguration with :type \"QUERY\" when passing the :configuration map form.
+  - Alias: gcp.bigquery/q.
+
+Arities:
+  1 arg:
+    (gcp.bigquery/query <cmd>)
+    (gcp.bigquery/query <query>)
+    (gcp.bigquery/query <configuration>)
+  2 args:
+    (gcp.bigquery/query <configuration> <job>)
+    (gcp.bigquery/query <configuration> <opts>)
+    (gcp.bigquery/query <client> <configuration>)
+    (gcp.bigquery/query <client> <query>)
+    (gcp.bigquery/query <query> <positionalParameters>)
+    (gcp.bigquery/query <query> <namedParameters>)
+    (gcp.bigquery/query <query> <opts>)
+  3 args:
+    (gcp.bigquery/query <configuration> <job> <opts>)
+    (gcp.bigquery/query <client> <configuration> <job>)
+    (gcp.bigquery/query <client> <configuration> <opts>)
+    (gcp.bigquery/query <client> <query> <positionalParameters>)
+    (gcp.bigquery/query <client> <query> <namedParameters>)
+    (gcp.bigquery/query <client> <query> <opts>)
+    (gcp.bigquery/query <query> <positionalParameters> <opts>)
+    (gcp.bigquery/query <query> <namedParameters> <opts>)
+  4 args:
+    (gcp.bigquery/query <client> <configuration> <job> <opts>)
+    (gcp.bigquery/query <client> <query> <positionalParameters> <opts>)
+    (gcp.bigquery/query <client> <query> <namedParameters> <opts>)
+
+Parameters:
+  <client>               :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>                  :gcp.bigquery/Query — {:bigquery :gcp.bigquery/client (opt), :configuration :gcp.bigquery/QueryJobConfiguration (req), :jobId :gcp.bigquery/JobId (opt), :opts :gcp.bigquery/BigQuery.JobOption (opt)}
+  <configuration>        :gcp.bigquery/QueryJobConfiguration — Google BigQuery Query Job configuration.
+  <job>                  :gcp.bigquery/job — A job ID string, JobId (map or instance), or a map containing :jobId.
+  <namedParameters>      :gcp.bigquery/NamedParameters — Map of parameter names (keyword or non-empty string) to QueryParameterValue, referenced in SQL via @key.
+  <opts>                 :gcp.bigquery/BigQuery.JobOption — Class for specifying job get, create, and query options.
+                           :bigQueryRetryConfig :gcp.bigquery/BigQueryRetryConfig (opt) — Returns an option to specify the job's BigQuery retry configuration.
+                           :fields              [:sequential [\"CONFIGURATION\" \"ETAG\" \"ID\" \"JOB_REFERENCE\" \"SELF_LINK\" \"STATISTICS\" \"STATUS\" \"USER_EMAIL\"]] (opt) — Returns an option to specify the job's fields to be returned by the RPC call.
+                           :retryOptions        [:sequential :gcp.foreign.com.google.cloud/RetryOption] (opt) — Returns an option to specify the job's retry options.
+  <positionalParameters> :gcp.bigquery/PositionalParameters — Sequence of QueryParameterValue entries, referenced in SQL in order via ?.
+  <query>                :gcp.bigquery/query-string — Non-empty BigQuery SQL query string.
+
+Returns:
+  :gcp.bigquery/TableResult.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'query [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.JobOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/NamedParameters {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/PositionalParameters {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/Query {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/QueryJobConfiguration {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableResult {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/job {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/query-string {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/Query)
+                (gcp.global/explain :gcp.bigquery/Query <args>)
+  Related ops:  query-with-timeout, create-job, wait-for
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"query\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Keywords:     \"BigQuery running queries\", \"QueryJobConfiguration\"
+  Docs:         https://docs.cloud.google.com/bigquery/docs/running-queries
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query"
+  [& args]
+  (core/execute! (core/->Query (vec args))))
+
+(def q query)
+
+(defn query-with-timeout
+  "Runs a BigQuery SQL query with an explicit timeout in milliseconds.
+
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/query-with-timeout \"SELECT 1 AS x\" 5000)
+
+Pitfalls:
+  - Prefer the 1-arg command map form over the 16 positional overload branches.
+  - Timeout unit is milliseconds (:timeoutMs).
+
+Arities:
+  1 arg:
+    (gcp.bigquery/query-with-timeout <cmd>)
+  2 args:
+    (gcp.bigquery/query-with-timeout <query> <timeoutMs>)
+  3 args:
+    (gcp.bigquery/query-with-timeout <configuration> <job> <timeoutMs>)
+    (gcp.bigquery/query-with-timeout <query> <positionalParameters> <timeoutMs>)
+    (gcp.bigquery/query-with-timeout <query> <namedParameters> <timeoutMs>)
+    (gcp.bigquery/query-with-timeout <client> <query> <timeoutMs>)
+  4 args:
+    (gcp.bigquery/query-with-timeout <client> <configuration> <job> <timeoutMs>)
+    (gcp.bigquery/query-with-timeout <configuration> <job> <timeoutMs> <opts>)
+    (gcp.bigquery/query-with-timeout <query> <positionalParameters> <timeoutMs> <opts>)
+    (gcp.bigquery/query-with-timeout <query> <namedParameters> <timeoutMs> <opts>)
+    (gcp.bigquery/query-with-timeout <client> <query> <positionalParameters> <timeoutMs>)
+    (gcp.bigquery/query-with-timeout <client> <query> <namedParameters> <timeoutMs>)
+    (gcp.bigquery/query-with-timeout <client> <configuration> <timeoutMs> <opts>)
+  5 args:
+    (gcp.bigquery/query-with-timeout <client> <configuration> <job> <timeoutMs> <opts>)
+    (gcp.bigquery/query-with-timeout <client> <query> <positionalParameters> <timeoutMs> <opts>)
+    (gcp.bigquery/query-with-timeout <client> <query> <namedParameters> <timeoutMs> <opts>)
+
+Parameters:
+  <client>               :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>                  :gcp.bigquery/QueryWithTimeout — {:bigquery :gcp.bigquery/client (opt), :configuration :gcp.bigquery/QueryJobConfiguration (req), :jobId :gcp.bigquery/JobId (opt), :opts :gcp.bigquery/BigQuery.JobOption (opt), :timeoutMs :int (req)}
+  <configuration>        :gcp.bigquery/QueryJobConfiguration — Google BigQuery Query Job configuration.
+  <job>                  :gcp.bigquery/job — A job ID string, JobId (map or instance), or a map containing :jobId.
+  <namedParameters>      :gcp.bigquery/NamedParameters — Map of parameter names (keyword or non-empty string) to QueryParameterValue, referenced in SQL via @key.
+  <opts>                 :gcp.bigquery/BigQuery.JobOption — Class for specifying job get, create, and query options.
+                           :bigQueryRetryConfig :gcp.bigquery/BigQueryRetryConfig (opt) — Returns an option to specify the job's BigQuery retry configuration.
+                           :fields              [:sequential [\"CONFIGURATION\" \"ETAG\" \"ID\" \"JOB_REFERENCE\" \"SELF_LINK\" \"STATISTICS\" \"STATUS\" \"USER_EMAIL\"]] (opt) — Returns an option to specify the job's fields to be returned by the RPC call.
+                           :retryOptions        [:sequential :gcp.foreign.com.google.cloud/RetryOption] (opt) — Returns an option to specify the job's retry options.
+  <positionalParameters> :gcp.bigquery/PositionalParameters — Sequence of QueryParameterValue entries, referenced in SQL in order via ?.
+  <query>                :gcp.bigquery/query-string — Non-empty BigQuery SQL query string.
+  <timeoutMs>            :int
+
+Returns:
+  :gcp.bigquery/TableResult.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'query-with-timeout [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.JobOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/NamedParameters {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/PositionalParameters {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/QueryJobConfiguration {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/QueryWithTimeout {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/TableResult {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/job {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/query-string {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/QueryWithTimeout)
+                (gcp.global/explain :gcp.bigquery/QueryWithTimeout <args>)
+  Related ops:  query, create-job
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"query-with-timeout\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/running-queries"
+  [& args]
+  (core/execute! (core/->QueryWithTimeout (vec args))))
 
 (defn wait-for
-  "Blocks until the job completes.
-   1-arity: (jobId) | cmd
-   2-arity: (jobId opts) | (client jobId)
-   3-arity: (client jobId opts)
+  "Blocks until the specified BigQuery job completes.
 
-   opts is a map that can contain:
-     :retryOptions        - sequential list of RetryOption EDN maps
-     :bigQueryRetryConfig - BigQueryRetryConfig EDN map"
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/wait-for {:jobId {}})
+
+Pitfalls:
+  - Accepts :retryOptions and :bigQueryRetryConfig inside :opts.
+
+Arities:
+  1 arg:
+    (gcp.bigquery/wait-for <cmd>)
+    (gcp.bigquery/wait-for <job>)
+  2 args:
+    (gcp.bigquery/wait-for <job> <opts>)
+    (gcp.bigquery/wait-for <client> <job>)
+  3 args:
+    (gcp.bigquery/wait-for <client> <job> <opts>)
+
+Parameters:
+  <client> :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>    :gcp.bigquery/JobWaitFor — {:bigQueryRetryConfig :gcp.bigquery/BigQueryRetryConfig (opt), :bigquery :gcp.bigquery/client (opt), :jobId :gcp.bigquery/JobId (req), :retryOptions [:sequential :gcp.foreign.com.google.cloud/RetryOption] (opt)}
+  <job>    :gcp.bigquery/job — A job ID string, JobId (map or instance), or a map containing :jobId.
+  <opts>   :map
+
+Returns:
+  :gcp.bigquery/JobInfo or nil.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'wait-for [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/JobInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/JobWaitFor {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/job {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/JobWaitFor)
+                (gcp.global/explain :gcp.bigquery/JobWaitFor <args>)
+  Related ops:  get-job, done?, cancel-job
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"wait-for\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/managing-jobs"
   [& args]
-  (bqc/execute! (bqc/->JobWaitFor (vec args))))
+  (core/execute! (core/->JobWaitFor (vec args))))
 
-(defn ^boolean done? [& args]
-  (bqc/execute! (bqc/->JobIsDone (vec args))))
+#!----------------------------------------------------------------------------------------------------------------------
+#! ROUTINES https://docs.cloud.google.com/bigquery/docs/routines
 
-(defn query [& args]
-  (bqc/execute! (bqc/->Query (vec args))))
+(defn create-routine
+  "Creates a new BigQuery routine.
 
-(defn query-with-timeout [& args]
-  (bqc/execute! (bqc/->QueryWithTimeout (vec args))))
+Semantics: Sync/Blocking · Create/Write
 
-(defn q [& args] (bqc/execute! (bqc/->Query (vec args))))
+Arities:
+  1 arg:
+    (gcp.bigquery/create-routine <cmd>)
+    (gcp.bigquery/create-routine <routineInfo>)
+  2 args:
+    (gcp.bigquery/create-routine <client> <routineInfo>)
+    (gcp.bigquery/create-routine <routineInfo> <opts>)
+  3 args:
+    (gcp.bigquery/create-routine <client> <routineInfo> <opts>)
 
-#!-----------------------------------------------------------------------------
-#! ROUTINES https://cloud.google.com/bigquery/docs/routines
+Parameters:
+  <client>      :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>         :gcp.bigquery/RoutineCreate — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.RoutineOption (opt), :routineInfo :gcp.bigquery/RoutineInfo (req)}
+  <opts>        :gcp.bigquery/BigQuery.RoutineOption — Class for specifying routine get, create and update options.
+                  :fields [:sequential [\"ARGUMENTS\" \"CREATION_TIME\" \"DEFINITION_BODY\" \"ETAG\" \"IMPORTED_LIBRARIES\" \"LANGUAGE\" \"LAST_MODIFIED_TIME\" \"RETURN_TYPE\" \"ROUTINE_REFERENCE\" \"ROUTINE_TYPE\"]] (opt) — Returns an option to specify the routine's fields to be returned by the RPC call.
+  <routineInfo> :gcp.bigquery/RoutineInfo — Google BigQuery routine information.
 
-(defn list-routines [& args]
-  (bqc/execute! (bqc/->RoutineList (vec args))))
+Returns:
+  :gcp.bigquery/RoutineInfo.
 
-(defn create-routine [& args]
-  (bqc/execute! (bqc/->RoutineCreate (vec args))))
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'create-routine [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.RoutineOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/RoutineCreate {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/RoutineInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/RoutineCreate)
+                (gcp.global/explain :gcp.bigquery/RoutineCreate <args>)
+  Related ops:  get-routine, update-routine
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"create-routine\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/routines
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/insert"
+  [& args]
+  (core/execute! (core/->RoutineCreate (vec args))))
 
-(defn update-routine [& args]
-  (bqc/execute! (bqc/->RoutineUpdate (vec args))))
+(defn ^boolean delete-routine
+  "Deletes a BigQuery routine; returns true if deleted, false if not found.
+
+Semantics: Sync/Blocking · Destructive
+
+Preferred:
+  (gcp.bigquery/delete-routine {:routineId {:dataset \"example\", :routine \"example\"}})
+
+Arities:
+  1 arg:
+    (gcp.bigquery/delete-routine <cmd>)
+    (gcp.bigquery/delete-routine <routine:routine>)
+  2 args:
+    (gcp.bigquery/delete-routine <client> <routine:routine>)
+    (gcp.bigquery/delete-routine <dataset> <routine>)
+  3 args:
+    (gcp.bigquery/delete-routine <client> <dataset> <routine>)
+    (gcp.bigquery/delete-routine <project> <dataset> <routine>)
+  4 args:
+    (gcp.bigquery/delete-routine <client> <project> <dataset> <routine>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/RoutineDelete — {:bigquery :gcp.bigquery/client (opt), :routineId :gcp.bigquery/RoutineId (req)}
+  <dataset> :non-empty-string — Non-empty string.
+  <project> :non-empty-string — Non-empty string.
+  <routine> :non-empty-string — Non-empty string.
+            (in branches marked <routine:routine>: :gcp.bigquery/routine — A RoutineId (map or instance), or a map containing :routineId.)
+
+Returns:
+  :boolean.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'delete-routine [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/RoutineDelete {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/routine {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/RoutineDelete)
+                (gcp.global/explain :gcp.bigquery/RoutineDelete <args>)
+  Related ops:  get-routine, list-routines
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"delete-routine\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/delete"
+  [& args]
+  (core/execute! (core/->RoutineDelete (vec args))))
 
 (defn get-routine
-  "1-arity: (routineId)
-   2-arity: (client, routineId) | (routineId, opts) | (String dataset, String routine)
-   3-arity: (client, routineId, opts) | (client, String dataset, String routine) | (String dataset, String routine, opts)
-   4-arity: (client, String dataset, String routine, opts)"
+  "Fetches metadata for a BigQuery routine, or nil if absent.
+
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/get-routine {:routineId {:dataset \"example\", :routine \"example\"}})
+
+Arities:
+  1 arg:
+    (gcp.bigquery/get-routine <cmd>)
+    (gcp.bigquery/get-routine <routine:routine>)
+  2 args:
+    (gcp.bigquery/get-routine <client> <routine:routine>)
+    (gcp.bigquery/get-routine <dataset> <routine>)
+    (gcp.bigquery/get-routine <routine:routine> <opts>)
+  3 args:
+    (gcp.bigquery/get-routine <client> <dataset> <routine>)
+    (gcp.bigquery/get-routine <client> <routine:routine> <opts>)
+    (gcp.bigquery/get-routine <project> <dataset> <routine>)
+    (gcp.bigquery/get-routine <dataset> <routine> <opts>)
+  4 args:
+    (gcp.bigquery/get-routine <client> <project> <dataset> <routine>)
+    (gcp.bigquery/get-routine <client> <dataset> <routine> <opts>)
+  5 args:
+    (gcp.bigquery/get-routine <client> <project> <dataset> <routine> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/RoutineGet — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.RoutineOption (opt), :routineId :gcp.bigquery/RoutineId (req)}
+  <dataset> :non-empty-string — Non-empty string.
+  <opts>    :gcp.bigquery/BigQuery.RoutineOption — Class for specifying routine get, create and update options.
+              :fields [:sequential [\"ARGUMENTS\" \"CREATION_TIME\" \"DEFINITION_BODY\" \"ETAG\" \"IMPORTED_LIBRARIES\" \"LANGUAGE\" \"LAST_MODIFIED_TIME\" \"RETURN_TYPE\" \"ROUTINE_REFERENCE\" \"ROUTINE_TYPE\"]] (opt) — Returns an option to specify the routine's fields to be returned by the RPC call.
+  <project> :non-empty-string — Non-empty string.
+  <routine> :non-empty-string — Non-empty string.
+            (in branches marked <routine:routine>: :gcp.bigquery/routine — A RoutineId (map or instance), or a map containing :routineId.)
+
+Returns:
+  :gcp.bigquery/RoutineInfo or nil.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'get-routine [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.RoutineOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/RoutineGet {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/RoutineInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/routine {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/RoutineGet)
+                (gcp.global/explain :gcp.bigquery/RoutineGet <args>)
+  Related ops:  list-routines, create-routine, update-routine, delete-routine
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"get-routine\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/routines
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/get"
   [& args]
-  (bqc/execute! (bqc/->RoutineGet (vec args))))
+  (core/execute! (core/->RoutineGet (vec args))))
 
-(defn ^boolean delete-routine [& args]
-  (bqc/execute! (bqc/->RoutineDelete (vec args))))
+(defn list-routines
+  "Returns a lazy sequence of routines (UDFs, TVFs, procedures) in a dataset.
 
-#!-----------------------------------------------------------------------------
-#! MODELS https://cloud.google.com/bigquery/docs/bqml-introduction
+Semantics: Lazy seq · Read-only
 
-(defn list-models [& args]
-  (bqc/execute! (bqc/->ModelList (vec args))))
+Preferred:
+  (gcp.bigquery/list-routines {:datasetId \"example\"})
 
-(defn update-model [& args]
-  (bqc/execute! (bqc/->ModelUpdate (vec args))))
+Arities:
+  1 arg:
+    (gcp.bigquery/list-routines <cmd>)
+    (gcp.bigquery/list-routines <dataset>)
+  2 args:
+    (gcp.bigquery/list-routines <project> <dataset:string>)
+    (gcp.bigquery/list-routines <dataset> <opts>)
+    (gcp.bigquery/list-routines <client> <dataset>)
+  3 args:
+    (gcp.bigquery/list-routines <client> <project> <dataset:string>)
+    (gcp.bigquery/list-routines <client> <dataset> <opts>)
+    (gcp.bigquery/list-routines <project> <dataset:string> <opts>)
+  4 args:
+    (gcp.bigquery/list-routines <client> <project> <dataset:string> <opts>)
 
-(defn get-model [& args]
-  (bqc/execute! (bqc/->ModelGet (vec args))))
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/RoutineList — {:bigquery :gcp.bigquery/client (opt), :datasetId :gcp.bigquery/DatasetId (req), :opts :gcp.bigquery/BigQuery.RoutineListOption (opt)}
+  <dataset> :gcp.bigquery/dataset — A DatasetId (map or instance), or a map containing :datasetId.
+            (in branches marked <dataset:string>: :non-empty-string — Non-empty string.)
+  <opts>    :gcp.bigquery/BigQuery.RoutineListOption — Class for specifying routine list options.
+              :pageSize  :int (opt) — Returns an option to specify the maximum number of routines returned per page.
+              :pageToken :string (opt) — Returns an option to specify the page token from which to start listing routines.
+  <project> :non-empty-string — Non-empty string.
 
-(defn ^boolean delete-model [& args]
-  (bqc/execute! (bqc/->ModelDelete (vec args))))
+Returns:
+  lazy-seq of :gcp.bigquery/RoutineInfo.
 
-#!-----------------------------------------------------------------------------
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'list-routines [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.RoutineListOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/RoutineInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/RoutineList {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/dataset {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/RoutineList)
+                (gcp.global/explain :gcp.bigquery/RoutineList <args>)
+  Related ops:  get-routine, create-routine, delete-routine
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"list-routines\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/routines
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/list"
+  [& args]
+  (core/execute! (core/->RoutineList (vec args))))
 
-(defn get-iam-policy [& args]
-  (bqc/execute! (bqc/->IamPolicyGet (vec args))))
+(defn update-routine
+  "Updates an existing BigQuery routine.
 
-(defn set-iam-policy [& args]
-  (bqc/execute! (bqc/->IamPolicySet (vec args))))
+Semantics: Sync/Blocking · Update/Mutate
 
-(defn test-iam-permissions [& args]
-  (bqc/execute! (bqc/->IamPermissionsTest (vec args))))
+Arities:
+  1 arg:
+    (gcp.bigquery/update-routine <cmd>)
+    (gcp.bigquery/update-routine <routineInfo>)
+  2 args:
+    (gcp.bigquery/update-routine <client> <routineInfo>)
+    (gcp.bigquery/update-routine <routineInfo> <opts>)
+  3 args:
+    (gcp.bigquery/update-routine <client> <routineInfo> <opts>)
 
-#!-----------------------------------------------------------------------------
+Parameters:
+  <client>      :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>         :gcp.bigquery/RoutineUpdate — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.RoutineOption (opt), :routineInfo :gcp.bigquery/RoutineInfo (req)}
+  <opts>        :gcp.bigquery/BigQuery.RoutineOption — Class for specifying routine get, create and update options.
+                  :fields [:sequential [\"ARGUMENTS\" \"CREATION_TIME\" \"DEFINITION_BODY\" \"ETAG\" \"IMPORTED_LIBRARIES\" \"LANGUAGE\" \"LAST_MODIFIED_TIME\" \"RETURN_TYPE\" \"ROUTINE_REFERENCE\" \"ROUTINE_TYPE\"]] (opt) — Returns an option to specify the routine's fields to be returned by the RPC call.
+  <routineInfo> :gcp.bigquery/RoutineInfo — Google BigQuery routine information.
 
-(defn create-connection [& args]
-  (bqc/execute! (bqc/->ConnectionCreate (vec args))))
+Returns:
+  :gcp.bigquery/RoutineInfo.
 
-(defn writer [& args]
-  (bqc/execute! (bqc/->Writer (vec args))))
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'update-routine [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.RoutineOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/RoutineInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/RoutineUpdate {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/RoutineUpdate)
+                (gcp.global/explain :gcp.bigquery/RoutineUpdate <args>)
+  Related ops:  get-routine, create-routine
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"update-routine\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/routines
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/update"
+  [& args]
+  (core/execute! (core/->RoutineUpdate (vec args))))
 
-#!-----------------------------------------------------------------------------
+#!----------------------------------------------------------------------------------------------------------------------
+#! MODELS https://docs.cloud.google.com/bigquery/docs/bqml-introduction
 
-(defn build-info [] (manifest/build-info 'gcp.bigquery))
+(defn ^boolean delete-model
+  "Deletes a BigQuery ML model; returns true if deleted, false if not found.
+
+Semantics: Sync/Blocking · Destructive
+
+Preferred:
+  (gcp.bigquery/delete-model {:modelId {:dataset \"example\", :model \"example\"}})
+
+Arities:
+  1 arg:
+    (gcp.bigquery/delete-model <cmd>)
+    (gcp.bigquery/delete-model <model:model>)
+  2 args:
+    (gcp.bigquery/delete-model <client> <model:model>)
+    (gcp.bigquery/delete-model <dataset> <model>)
+  3 args:
+    (gcp.bigquery/delete-model <client> <dataset> <model>)
+    (gcp.bigquery/delete-model <project> <dataset> <model>)
+  4 args:
+    (gcp.bigquery/delete-model <client> <project> <dataset> <model>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/ModelDelete — {:bigquery :gcp.bigquery/client (opt), :modelId :gcp.bigquery/ModelId (req)}
+  <dataset> :non-empty-string — Non-empty string.
+  <model>   :non-empty-string — Non-empty string.
+            (in branches marked <model:model>: :gcp.bigquery/model — A ModelId (map or instance), or a map containing :modelId.)
+  <project> :non-empty-string — Non-empty string.
+
+Returns:
+  :boolean.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'delete-model [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/ModelDelete {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/model {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/ModelDelete)
+                (gcp.global/explain :gcp.bigquery/ModelDelete <args>)
+  Related ops:  get-model, list-models
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"delete-model\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/delete"
+  [& args]
+  (core/execute! (core/->ModelDelete (vec args))))
+
+(defn get-model
+  "Fetches metadata for a BigQuery ML model, or nil if absent.
+
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/get-model {:modelId {:dataset \"example\", :model \"example\"}})
+
+Arities:
+  1 arg:
+    (gcp.bigquery/get-model <cmd>)
+    (gcp.bigquery/get-model <model:model>)
+  2 args:
+    (gcp.bigquery/get-model <client> <model:model>)
+    (gcp.bigquery/get-model <dataset> <model>)
+    (gcp.bigquery/get-model <model:model> <opts>)
+  3 args:
+    (gcp.bigquery/get-model <client> <dataset> <model>)
+    (gcp.bigquery/get-model <client> <model:model> <opts>)
+    (gcp.bigquery/get-model <project> <dataset> <model>)
+    (gcp.bigquery/get-model <dataset> <model> <opts>)
+  4 args:
+    (gcp.bigquery/get-model <client> <project> <dataset> <model>)
+    (gcp.bigquery/get-model <client> <dataset> <model> <opts>)
+  5 args:
+    (gcp.bigquery/get-model <client> <project> <dataset> <model> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/ModelGet — {:bigquery :gcp.bigquery/client (opt), :modelId :gcp.bigquery/ModelId (req), :opts :gcp.bigquery/BigQuery.ModelOption (opt)}
+  <dataset> :non-empty-string — Non-empty string.
+  <model>   :non-empty-string — Non-empty string.
+            (in branches marked <model:model>: :gcp.bigquery/model — A ModelId (map or instance), or a map containing :modelId.)
+  <opts>    :gcp.bigquery/BigQuery.ModelOption — Class for specifying model get, create and update options.
+              :fields [:sequential [\"CREATION_TIME\" \"DESCRIPTION\" \"ETAG\" \"EXPIRATION_TIME\" \"FRIENDLY_NAME\" \"LABELS\" \"LAST_MODIFIED_TIME\" \"LOCATION\" \"MODEL_REFERENCE\" \"TRAINING_RUNS\" \"LABEL_COLUMNS\" \"FEATURE_COLUMNS\" \"TYPE\"]] (opt) — Returns an option to specify the model's fields to be returned by the RPC call.
+  <project> :non-empty-string — Non-empty string.
+
+Returns:
+  :gcp.bigquery/ModelInfo or nil.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'get-model [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.ModelOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/ModelGet {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/ModelInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/model {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/ModelGet)
+                (gcp.global/explain :gcp.bigquery/ModelGet <args>)
+  Related ops:  list-models, update-model, delete-model
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"get-model\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/get"
+  [& args]
+  (core/execute! (core/->ModelGet (vec args))))
+
+(defn list-models
+  "Returns a lazy sequence of BigQuery ML models in a dataset.
+
+Semantics: Lazy seq · Read-only
+
+Preferred:
+  (gcp.bigquery/list-models {:datasetId \"example\"})
+
+Arities:
+  1 arg:
+    (gcp.bigquery/list-models <cmd>)
+    (gcp.bigquery/list-models <dataset>)
+  2 args:
+    (gcp.bigquery/list-models <project> <dataset>)
+    (gcp.bigquery/list-models <client> <dataset>)
+    (gcp.bigquery/list-models <dataset> <opts>)
+  3 args:
+    (gcp.bigquery/list-models <client> <project> <dataset>)
+    (gcp.bigquery/list-models <client> <dataset> <opts>)
+    (gcp.bigquery/list-models <project> <dataset> <opts>)
+  4 args:
+    (gcp.bigquery/list-models <client> <project> <dataset:string> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/ModelList — {:bigquery :gcp.bigquery/client (opt), :datasetId :gcp.bigquery/DatasetId (req), :opts :gcp.bigquery/BigQuery.ModelListOption (opt)}
+  <dataset> :gcp.bigquery/dataset — A DatasetId (map or instance), or a map containing :datasetId.
+            (in branches marked <dataset:string>: :non-empty-string — Non-empty string.)
+  <opts>    :gcp.bigquery/BigQuery.ModelListOption — Class for specifying model list options.
+              :pageSize  :int (opt) — Returns an option to specify the maximum number of models returned per page.
+              :pageToken :string (opt) — Returns an option to specify the page token from which to start listing models.
+  <project> :non-empty-string — Non-empty string.
+
+Returns:
+  lazy-seq of :gcp.bigquery/ModelInfo.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'list-models [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.ModelListOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/ModelInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/ModelList {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/dataset {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/ModelList)
+                (gcp.global/explain :gcp.bigquery/ModelList <args>)
+  Related ops:  get-model, update-model, delete-model
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"list-models\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/bqml-introduction
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/list"
+  [& args]
+  (core/execute! (core/->ModelList (vec args))))
+
+(defn update-model
+  "Updates metadata on an existing BigQuery ML model.
+
+Semantics: Sync/Blocking · Update/Mutate
+
+Arities:
+  1 arg:
+    (gcp.bigquery/update-model <cmd>)
+    (gcp.bigquery/update-model <modelInfo>)
+  2 args:
+    (gcp.bigquery/update-model <client> <modelInfo>)
+    (gcp.bigquery/update-model <modelInfo> <opts>)
+  3 args:
+    (gcp.bigquery/update-model <client> <modelInfo> <opts>)
+
+Parameters:
+  <client>    :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>       :gcp.bigquery/ModelUpdate — {:bigquery :gcp.bigquery/client (opt), :modelInfo :gcp.bigquery/ModelInfo (req), :opts :gcp.bigquery/BigQuery.ModelOption (opt)}
+  <modelInfo> :gcp.bigquery/ModelInfo — Google BigQuery ML model information.
+  <opts>      :gcp.bigquery/BigQuery.ModelOption — Class for specifying model get, create and update options.
+                :fields [:sequential [\"CREATION_TIME\" \"DESCRIPTION\" \"ETAG\" \"EXPIRATION_TIME\" \"FRIENDLY_NAME\" \"LABELS\" \"LAST_MODIFIED_TIME\" \"LOCATION\" \"MODEL_REFERENCE\" \"TRAINING_RUNS\" \"LABEL_COLUMNS\" \"FEATURE_COLUMNS\" \"TYPE\"]] (opt) — Returns an option to specify the model's fields to be returned by the RPC call.
+
+Returns:
+  :gcp.bigquery/ModelInfo.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'update-model [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.ModelOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/ModelInfo {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/ModelUpdate {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/ModelUpdate)
+                (gcp.global/explain :gcp.bigquery/ModelUpdate <args>)
+  Related ops:  get-model, list-models
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"update-model\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/patch"
+  [& args]
+  (core/execute! (core/->ModelUpdate (vec args))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! IAM https://docs.cloud.google.com/bigquery/docs/access-control
+
+(defn get-iam-policy
+  "Returns the IAM policy for a BigQuery table.
+
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/get-iam-policy {:tableId {:dataset \"example\", :table \"example\"}})
+
+Arities:
+  1 arg:
+    (gcp.bigquery/get-iam-policy <cmd>)
+    (gcp.bigquery/get-iam-policy <table:table>)
+  2 args:
+    (gcp.bigquery/get-iam-policy <client> <table:table>)
+    (gcp.bigquery/get-iam-policy <dataset> <table>)
+    (gcp.bigquery/get-iam-policy <table:table> <opts>)
+  3 args:
+    (gcp.bigquery/get-iam-policy <client> <dataset> <table>)
+    (gcp.bigquery/get-iam-policy <client> <table:table> <opts>)
+    (gcp.bigquery/get-iam-policy <project> <dataset> <table>)
+    (gcp.bigquery/get-iam-policy <dataset> <table> <opts>)
+  4 args:
+    (gcp.bigquery/get-iam-policy <client> <project> <dataset> <table>)
+    (gcp.bigquery/get-iam-policy <client> <dataset> <table> <opts>)
+  5 args:
+    (gcp.bigquery/get-iam-policy <client> <project> <dataset> <table> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/IamPolicyGet — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.IAMOption (opt), :tableId :gcp.bigquery/TableId (req)}
+  <dataset> :non-empty-string — Non-empty string.
+  <opts>    :gcp.bigquery/BigQuery.IAMOption
+              :requestedPolicyVersion :int (opt)
+  <project> :non-empty-string — Non-empty string.
+  <table>   :non-empty-string — Non-empty string.
+            (in branches marked <table:table>: :gcp.bigquery/table — A TableId (map or instance), or a map containing :tableId.)
+
+Returns:
+  :gcp.cloud/Policy.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'get-iam-policy [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.IAMOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/IamPolicyGet {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/table {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.cloud/Policy {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/IamPolicyGet)
+                (gcp.global/explain :gcp.bigquery/IamPolicyGet <args>)
+  Related ops:  set-iam-policy, test-iam-permissions
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"get-iam-policy\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/access-control
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/getIamPolicy"
+  [& args]
+  (core/execute! (core/->IamPolicyGet (vec args))))
+
+(defn set-iam-policy
+  "Replaces the IAM policy on a BigQuery table.
+
+Semantics: Sync/Blocking · Admin/IAM
+
+Preferred:
+  (gcp.bigquery/set-iam-policy {:tableId {:dataset \"example\", :table \"example\"}, :policy {:version 0}})
+
+Pitfalls:
+  - Admin/IAM mutation — fetch the current policy with get-iam-policy first to avoid overwriting bindings.
+
+Arities:
+  1 arg:
+    (gcp.bigquery/set-iam-policy <cmd>)
+  2 args:
+    (gcp.bigquery/set-iam-policy <table:table> <policy>)
+  3 args:
+    (gcp.bigquery/set-iam-policy <client> <table:table> <policy>)
+    (gcp.bigquery/set-iam-policy <dataset> <table> <policy>)
+    (gcp.bigquery/set-iam-policy <table:table> <policy> <opts>)
+  4 args:
+    (gcp.bigquery/set-iam-policy <client> <dataset> <table> <policy>)
+    (gcp.bigquery/set-iam-policy <project> <dataset> <table> <policy>)
+    (gcp.bigquery/set-iam-policy <client> <table:table> <policy> <opts>)
+  5 args:
+    (gcp.bigquery/set-iam-policy <client> <project> <dataset> <table> <policy>)
+    (gcp.bigquery/set-iam-policy <client> <dataset> <table> <policy> <opts>)
+    (gcp.bigquery/set-iam-policy <project> <dataset> <table> <policy> <opts>)
+  6 args:
+    (gcp.bigquery/set-iam-policy <client> <project> <dataset> <table> <policy> <opts>)
+
+Parameters:
+  <client>  :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>     :gcp.bigquery/IamPolicySet — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.IAMOption (opt), :policy :gcp.foreign.com.google.cloud/Policy (req), :tableId :gcp.bigquery/TableId (req)}
+  <dataset> :non-empty-string — Non-empty string.
+  <opts>    :gcp.bigquery/BigQuery.IAMOption
+              :requestedPolicyVersion :int (opt)
+  <policy>  :gcp.foreign.com.google.cloud/Policy — Class for Identity and Access Management (IAM) policies.
+  <project> :non-empty-string — Non-empty string.
+  <table>   :non-empty-string — Non-empty string.
+            (in branches marked <table:table>: :gcp.bigquery/table — A TableId (map or instance), or a map containing :tableId.)
+
+Returns:
+  :gcp.cloud/Policy.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'set-iam-policy [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.IAMOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/IamPolicySet {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/table {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.cloud/Policy {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.foreign.com.google.cloud/Policy {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/IamPolicySet)
+                (gcp.global/explain :gcp.bigquery/IamPolicySet <args>)
+  Related ops:  get-iam-policy, test-iam-permissions
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"set-iam-policy\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/access-control
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/setIamPolicy"
+  [& args]
+  (core/execute! (core/->IamPolicySet (vec args))))
+
+(defn test-iam-permissions
+  "Returns the subset of requested IAM permissions the caller holds on a table.
+
+Semantics: Sync/Blocking · Read-only
+
+Preferred:
+  (gcp.bigquery/test-iam-permissions {:tableId {:dataset \"example\", :table \"example\"}, :permissions [\"example\"]})
+
+Arities:
+  1 arg:
+    (gcp.bigquery/test-iam-permissions <cmd>)
+  2 args:
+    (gcp.bigquery/test-iam-permissions <table:table> <permissions>)
+  3 args:
+    (gcp.bigquery/test-iam-permissions <client> <table:table> <permissions>)
+    (gcp.bigquery/test-iam-permissions <dataset> <table> <permissions>)
+    (gcp.bigquery/test-iam-permissions <table:table> <permissions> <opts>)
+  4 args:
+    (gcp.bigquery/test-iam-permissions <client> <dataset> <table> <permissions>)
+    (gcp.bigquery/test-iam-permissions <project> <dataset> <table> <permissions>)
+    (gcp.bigquery/test-iam-permissions <client> <table:table> <permissions> <opts>)
+    (gcp.bigquery/test-iam-permissions <dataset> <table> <permissions> <opts>)
+  5 args:
+    (gcp.bigquery/test-iam-permissions <client> <project> <dataset> <table> <permissions>)
+    (gcp.bigquery/test-iam-permissions <client> <dataset> <table> <permissions> <opts>)
+    (gcp.bigquery/test-iam-permissions <project> <dataset> <table> <permissions> <opts>)
+  6 args:
+    (gcp.bigquery/test-iam-permissions <client> <project> <dataset> <table> <permissions> <opts>)
+
+Parameters:
+  <client>      :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>         :gcp.bigquery/IamPermissionsTest — {:bigquery :gcp.bigquery/client (opt), :opts :gcp.bigquery/BigQuery.IAMOption (opt), :permissions [:sequential :string] (req), :tableId :gcp.bigquery/TableId (req)}
+  <dataset>     :non-empty-string — Non-empty string.
+  <opts>        :gcp.bigquery/BigQuery.IAMOption
+                  :requestedPolicyVersion :int (opt)
+  <permissions> [:string ...]
+  <project>     :non-empty-string — Non-empty string.
+  <table>       :non-empty-string — Non-empty string.
+                (in branches marked <table:table>: :gcp.bigquery/table — A TableId (map or instance), or a map containing :tableId.)
+
+Returns:
+  vector of :string.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'test-iam-permissions [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.IAMOption {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/IamPermissionsTest {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/table {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/IamPermissionsTest)
+                (gcp.global/explain :gcp.bigquery/IamPermissionsTest <args>)
+  Related ops:  get-iam-policy, set-iam-policy
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"test-iam-permissions\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/access-control
+                https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/testIamPermissions"
+  [& args]
+  (core/execute! (core/->IamPermissionsTest (vec args))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! CONNECTIONS https://docs.cloud.google.com/bigquery/docs/loading-data
+
+(defn create-connection
+  "Creates a BigQuery Connection for read/write sessions.
+
+Semantics: Sync/Blocking · Create/Write
+
+Preferred:
+  (gcp.bigquery/create-connection {})
+
+Arities:
+  0 args:
+    (gcp.bigquery/create-connection)
+  1 arg:
+    (gcp.bigquery/create-connection <cmd>)
+    (gcp.bigquery/create-connection <client>)
+    (gcp.bigquery/create-connection <connectionSettings>)
+  2 args:
+    (gcp.bigquery/create-connection <client> <connectionSettings>)
+
+Parameters:
+  <client>             :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>                :gcp.bigquery/ConnectionCreate — {:bigquery :gcp.bigquery/client (opt), :connectionSettings :gcp.bigquery/ConnectionSettings (opt)}
+  <connectionSettings> :gcp.bigquery/ConnectionSettings — ConnectionSettings for setting up a BigQuery query connection.
+
+Returns:
+  :gcp.bigquery/Connection.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'create-connection [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/Connection {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/ConnectionCreate {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/ConnectionSettings {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/ConnectionCreate)
+                (gcp.global/explain :gcp.bigquery/ConnectionCreate <args>)
+  Related ops:  writer
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"create-connection\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/bigquery/docs/connections-api-intro"
+  [& args]
+  (core/execute! (core/->ConnectionCreate (vec args))))
+
+(defn writer
+  "Opens a TableDataWriteChannel for streaming batch load jobs into BigQuery.
+
+Semantics: Streaming · Create/Write
+
+Arities:
+  1 arg:
+    (gcp.bigquery/writer <cmd>)
+    (gcp.bigquery/writer <writeChannelConfiguration>)
+  2 args:
+    (gcp.bigquery/writer <job> <writeChannelConfiguration>)
+    (gcp.bigquery/writer <client> <writeChannelConfiguration>)
+  3 args:
+    (gcp.bigquery/writer <client> <job> <writeChannelConfiguration>)
+
+Parameters:
+  <client>                    :gcp.bigquery/client — A BigQuery client instance, BigQueryOptions map/instance, or nil for the default client.
+  <cmd>                       :gcp.bigquery/Writer — {:bigquery :gcp.bigquery/client (opt), :jobId :gcp.bigquery/JobId (opt), :writeChannelConfiguration :gcp.bigquery/WriteChannelConfiguration (req)}
+  <job>                       :gcp.bigquery/job — A job ID string, JobId (map or instance), or a map containing :jobId.
+  <writeChannelConfiguration> :gcp.bigquery/WriteChannelConfiguration — Google BigQuery Configuration for a load operation.
+
+Returns:
+  any — TableDataWriteChannel for streaming load writes.
+
+See Also:
+  Validate:     (gcp.bigquery/discover :validate 'writer [...])
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/WriteChannelConfiguration {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/Writer {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.bigquery/job {:depth 2})
+                (gcp.global/get-schema :gcp.bigquery/Writer)
+                (gcp.global/explain :gcp.bigquery/Writer <args>)
+  Related ops:  create-connection, insert-all
+  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
+                (gcp.developer-knowledge/search-document-chunks
+                  {:query \"writer\"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
+  Keywords:     \"BigQuery batch load jobs\", \"WriteChannelConfiguration\"
+  Docs:         https://docs.cloud.google.com/bigquery/docs/loading-data"
+  [& args]
+  (core/execute! (core/->Writer (vec args))))

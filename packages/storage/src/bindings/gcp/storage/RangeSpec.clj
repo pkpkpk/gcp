@@ -5,13 +5,13 @@
    :file-git-sha "4c0c5cae89d470b6f1304b1b386867d51f5a3ca1"
    :fqcn "com.google.cloud.storage.RangeSpec"
    :gcp.dev/certification
-     {:base-seed 1796918242005
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+     {:base-seed 1797944742080
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1796918242005 :standard 1796918242006 :stress 1796918242007}
+        {:smoke 1797944742080 :standard 1797944742081 :stress 1797944742082}
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
-      :timestamp "2026-12-10T15:57:22.863553689Z"}}
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-22T13:05:44.387736210Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage RangeSpec RangeSpec$RangeSpecWithMaxLength
             RangeSpec$RangeSpecWithoutLimit]))
@@ -77,7 +77,8 @@
   (cond (and (get arg :begin) (get arg :maxLength))
           (RangeSpec/of (long (get arg :begin)) (long (get arg :maxLength)))
         (int? arg) (RangeSpec/beginAt (long arg))
-        (get arg :begin) (RangeSpec/beginAt (long (get arg :begin)))
+        (and (map? arg) (contains? arg :begin) (int? (get arg :begin)))
+          (RangeSpec/beginAt (long (get arg :begin)))
         (or (nil? arg) (and (map? arg) (empty? arg))) (RangeSpec/all)
         true (ex-info "failed to match edn for static-factory cond body"
                       {:arg arg, :key :gcp.storage/RangeSpec})))
@@ -108,7 +109,7 @@
      {:closed true,
       :doc
         "A RangeSpec that represents to read from {@code 0} to {@code EOF}\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}]]
-   :i64
+   [:int {:min 0}]
    [:map
     {:closed true,
      :doc
@@ -116,7 +117,7 @@
     [:begin
      {:doc
         "The beginning of the range.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
-     :i64]]
+     [:int {:min 0}]]]
    [:map
     {:closed true,
      :doc
@@ -124,11 +125,11 @@
     [:begin
      {:doc
         "The beginning of the range.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
-     :i64]
+     [:int {:min 0}]]
     [:maxLength
      {:doc
         "The max length of the range if defined.\n\n@see RangeSpecWithMaxLength\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
-     :i64]]])
+     [:int {:min 0}]]]])
 
 (global/include-registry!
   "gcp.storage.RangeSpec"

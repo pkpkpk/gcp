@@ -31,6 +31,9 @@
    :googleapis/git-repo       "google-cloud-java"
    :googleapis/git-repo-root  "java-bigquery"
    :main-namespaces           main-namespaces
+   :facades                   [{:facade-ns   'gcp.bigquery
+                                :core-ns     'gcp.bigquery.core
+                                :client-fqcn "com.google.cloud.bigquery.BigQuery"}]
    :api-roots                 ["com.google.cloud.bigquery.BigQuery"
                                "com.google.cloud.bigquery.BigQueryOptions"
                                "com.google.cloud.bigquery.JobStatistics"]

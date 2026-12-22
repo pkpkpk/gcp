@@ -5,13 +5,13 @@
    :file-git-sha "ea3067e8ff721dec38528af2a8da1c7d5ce32932"
    :fqcn "com.google.cloud.storage.BlobInfo"
    :gcp.dev/certification
-     {:base-seed 1796918233817
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+     {:base-seed 1797944724832
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1796918233817 :standard 1796918233818 :stress 1796918233819}
+        {:smoke 1797944724832 :standard 1797944724833 :stress 1797944724834}
       :protocol-hash
-        "c203bb5ad506eb800543d93449aefbce48ad92d722593b8c473bc25d97842772"
-      :timestamp "2026-12-10T15:57:15.068408683Z"}}
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-22T13:05:27.755469210Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.Acl :as Acl]
             [gcp.storage.BlobId :as BlobId])
@@ -503,8 +503,10 @@
     {:optional true,
      :getter-doc "Returns the storage class of the blob.",
      :setter-doc "Sets the blob's storage class."}
-    [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE" "REGIONAL"
-     "MULTI_REGIONAL" "DURABLE_REDUCED_AVAILABILITY"]]
+    [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE"
+     "STANDARD_ENTERPRISE" "LR_STANDARD_ENTERPRISE"
+     "STANDARD_FLEXBACKUP_ENTERPRISE" "REGIONAL" "MULTI_REGIONAL"
+     "DURABLE_REDUCED_AVAILABILITY"]]
    [:temporaryHold
     {:optional true,
      :getter-doc
