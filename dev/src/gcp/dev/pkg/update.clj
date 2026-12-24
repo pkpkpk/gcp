@@ -149,7 +149,9 @@
    (let [pkg (p/as-pkg pkg-key)
          _ (sync/assert-runtime-sdk! pkg)
          _ (sync/assert-worktree-ready! pkg)
-         roots (or (seq (:certify-roots pkg)) (:api-roots pkg))
+         roots (or (seq (:certify-roots pkg))
+                   (seq (mapcat #(:certify-roots (p/as-pkg %)) (:support-packages pkg)))
+                   (:api-roots pkg))
          order (if (seq roots) (p/topological-order-many roots) [])
          {:keys [missing stale]}
          (reduce (fn [acc fqcn]

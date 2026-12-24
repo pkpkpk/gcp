@@ -336,6 +336,12 @@
                                       from-edn (resolve-from-edn-var deps element-category element-type)]
                                   (list 'mapv from-edn arg))
 
+      [:iterable :generic/enum] (let [[_ [generic extends-key element-type]] parameter-type
+                                      _ (assert (= '? generic))
+                                      _ (assert (= :extends extends-key))
+                                      from-edn (resolve-from-edn-var deps :enum element-type)]
+                                  (list 'mapv from-edn arg))
+
       :custom (let [binding-ns (get (:custom-mappings deps) parameter-type)]
                 (invoke-custom-from-edn binding-ns parameter-type arg))
       :support (let [binding-ns (get (:support-mappings deps) parameter-type)]
@@ -1178,9 +1184,7 @@
   [{:keys [deps newBuilder builder-adders-by-key paired-option-setters-by-key] :as node}]
   (let [class-sym       (class-sym node)
         setter-branches (map (fn [[k method]]
-                               [k (list 'when (if (contains? (:keys/required node) k)
-                                                (list 'some? (list 'get 'arg k))
-                                                (from-edn-key-branch-test deps method k 'arg))
+                               [k (list 'when (from-edn-key-branch-test deps method k 'arg)
                                     (invoke-instance-method-from-edn deps method 'builder k))])
                              (or (:builder-setters-by-key node) (:setters-by-key node)))
         paired-branches (map (fn [[k spec]]

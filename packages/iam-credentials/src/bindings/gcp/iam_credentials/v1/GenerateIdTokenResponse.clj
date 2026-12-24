@@ -1,0 +1,55 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.iam-credentials.v1.GenerateIdTokenResponse
+  {:doc "Protobuf type {@code google.iam.credentials.v1.GenerateIdTokenResponse}"
+   :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
+   :fqcn "com.google.cloud.iam.credentials.v1.GenerateIdTokenResponse"
+   :gcp.dev/certification
+     {:base-seed 1798113309018
+      :manifest "21899321-1b05-5410-81cc-6cf12d289606"
+      :passed-stages
+        {:smoke 1798113309018 :standard 1798113309019 :stress 1798113309020}
+      :protocol-hash
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-24T11:55:10.182103855Z"}}
+  (:require [gcp.global :as global])
+  (:import [com.google.cloud.iam.credentials.v1 GenerateIdTokenResponse
+            GenerateIdTokenResponse$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^GenerateIdTokenResponse from-edn
+  [arg]
+  (global/strict! :gcp.iam-credentials.v1/GenerateIdTokenResponse arg :from-edn)
+  (let [builder (GenerateIdTokenResponse/newBuilder)]
+    (when (some? (get arg :token)) (.setToken builder (get arg :token)))
+    (.build builder)))
+
+(defn to-edn
+  [^GenerateIdTokenResponse arg]
+  {:post [(global/strict! :gcp.iam-credentials.v1/GenerateIdTokenResponse
+                          %
+                          :to-edn)]}
+  (when arg
+    (cond-> {}
+      (some->> (.getToken arg)
+               (not= ""))
+        (assoc :token (.getToken arg)))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc
+      "Protobuf type {@code google.iam.credentials.v1.GenerateIdTokenResponse}",
+    :gcp/category :protobuf-message,
+    :gcp/key :gcp.iam-credentials.v1/GenerateIdTokenResponse}
+   [:token
+    {:optional true,
+     :getter-doc
+       "<pre>\nThe OpenId Connect ID token.\n</pre>\n\n<code>string token = 1;</code>\n\n@return The token.",
+     :setter-doc
+       "<pre>\nThe OpenId Connect ID token.\n</pre>\n\n<code>string token = 1;</code>\n\n@param value The token to set.\n@return This builder for chaining."}
+    [:string {:min 1, :gen/max 1}]]])
+
+(global/include-registry! "gcp.iam-credentials.v1.GenerateIdTokenResponse"
+                          {:gcp.iam-credentials.v1/GenerateIdTokenResponse
+                             schema})

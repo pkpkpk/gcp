@@ -29,6 +29,9 @@
          gcp/bigquery-services                 {:local/root "../packages/bigquery-services"}
          gcp/developer-knowledge               {:local/root "../packages/developer-knowledge"}
          gcp/genai                             {:local/root "../packages/genai"}
+         gcp/iam-admin                         {:local/root "../packages/iam-admin"}
+         gcp/iam-credentials                   {:local/root "../packages/iam-credentials"}
+         gcp/iam-policy                        {:local/root "../packages/iam-policy"}
          gcp/logging                           {:local/root "../packages/logging"}
          ;gcp/monitoring                        {:local/root "../packages/monitoring"}
          gcp/pubsub                            {:local/root "../packages/pubsub"}

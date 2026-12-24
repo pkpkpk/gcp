@@ -1,7 +1,7 @@
 (ns gcp.foreign.com.google.protobuf
   (:require [gcp.global :as g])
   (:import
-    (com.google.protobuf Any ByteString Duration ListValue NullValue ProtocolStringList Struct Timestamp Value LazyStringArrayList)
+    (com.google.protobuf Any ByteString Duration FieldMask ListValue NullValue ProtocolStringList Struct Timestamp Value LazyStringArrayList)
     (java.nio ByteBuffer)))
 
 
@@ -47,6 +47,12 @@
                                                 :string
                                                 'bytes?
                                                 (g/instance-schema java.nio.ByteBuffer)]
+
+   :gcp.foreign.com.google.protobuf/FieldMask  [:map
+                                                {:closed true
+                                                 :gcp/category :protobuf-message
+                                                 :gcp.foreign/fqcn "com.google.protobuf.FieldMask"}
+                                                [:paths [:vector :string]]]
 
    :gcp.foreign.com.google.protobuf/ProtocolStringList [:sequential {:class 'com.google.protobuf.ProtocolStringList
                                                                      :doc "schema for com.google.protobuf.ProtocolStringList"
@@ -197,5 +203,17 @@
   ;{:post [(g/strict! ::Duration %)]}
   {:seconds (.getSeconds arg)
    :nanos   (.getNanos arg)})
+
+(defn ^FieldMask FieldMask-from-edn [arg]
+  (if (instance? FieldMask arg)
+    arg
+    (let [builder (FieldMask/newBuilder)]
+      (when (seq (:paths arg))
+        (.addAllPaths builder (:paths arg)))
+      (.build builder))))
+
+(defn FieldMask-to-edn [^FieldMask arg]
+  (when arg
+    {:paths (vec (.getPathsList arg))}))
 
 (g/include-registry! "gcp.foreign.com.google.protobuf" registry)

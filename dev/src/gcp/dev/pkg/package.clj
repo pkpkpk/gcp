@@ -415,7 +415,7 @@
                      com.google.rpc.Status.Builder
                      #!---------------------------------------
                      com.google.type.CalendarPeriod
-                     com.google.type.Expr
+                     com.google.type.Expr.Builder
                      com.google.type.LatLng.Builder
                      com.google.type.TimeOfDay
                      com.google.type.Date.Builder
@@ -435,7 +435,6 @@
                      com.google.protobuf.Extension
                      com.google.protobuf.ExtensionLite
                      com.google.protobuf.ExtensionRegistryLite
-                     com.google.protobuf.FieldMask
                      com.google.protobuf.FieldMask.Builder
                      com.google.protobuf.FieldSet
                      com.google.protobuf.GeneratedMessageV3

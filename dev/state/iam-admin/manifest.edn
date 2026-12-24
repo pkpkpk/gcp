@@ -1,0 +1,8 @@
+{:googleapis/mvn-org "com.google.cloud",
+ :googleapis/mvn-artifact "google-iam-admin",
+ :googleapis/mvn-release "3.101.0",
+ :googleapis/repo "google-cloud-java",
+ :googleapis/git-repo "google-cloud-java",
+ :googleapis/git-tag "v1.100.0",
+ :googleapis/git-sha "2b1994f3295aecf1d380edf9dd2e0d365291e05e",
+ :gcp/release "3.101.0-0"}

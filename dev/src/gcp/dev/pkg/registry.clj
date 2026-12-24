@@ -47,6 +47,8 @@
                    com.google.cloud.spi.ServiceRpcFactory                              gcp.foreign.com.google.cloud.spi
                    com.google.gson.JsonObject                                          gcp.foreign.com.google.gson
                    com.google.type.Date                                                gcp.foreign.com.google.type
+                   com.google.type.Expr                                                gcp.foreign.com.google.type
+                   com.google.type.Expr.Builder                                        gcp.foreign.com.google.type
                    com.google.type.Interval                                            gcp.foreign.com.google.type
                    com.google.type.Interval.Builder                                    gcp.foreign.com.google.type
                    com.google.type.LatLng                                              gcp.foreign.com.google.type
@@ -107,6 +109,8 @@
                    com.google.protobuf.Duration                                        gcp.foreign.com.google.protobuf
                    com.google.protobuf.BoolValue                                       gcp.foreign.com.google.protobuf
                    com.google.protobuf.Empty                                           gcp.foreign.com.google.protobuf
+                   com.google.protobuf.FieldMask                                       gcp.foreign.com.google.protobuf
+                   com.google.protobuf.FieldMask.Builder                               gcp.foreign.com.google.protobuf
                    com.google.protobuf.LazyStringArrayList                             gcp.foreign.com.google.protobuf
                    com.google.protobuf.ListValue                                       gcp.foreign.com.google.protobuf
 

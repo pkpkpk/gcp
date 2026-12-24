@@ -89,6 +89,9 @@
           #! enums
           :enum (update acc :imports conj (symbol (u/fqcn->java-name t)))
           [(:or :array :iterable :list) :enum] (update acc :imports conj (symbol (u/fqcn->java-name (second t))))
+          [(:or :array :iterable :list) :generic/enum]
+          (let [[_ [_ _ enum-type]] t]
+            (update acc :imports conj (symbol (u/fqcn->java-name enum-type))))
           [:map :scalar :enum] (update acc :imports conj (symbol (u/fqcn->java-name (nth t 2))))
           #!-------------------------------------------------------------
           #! :foreign
@@ -1253,10 +1256,13 @@
 
 (defn- protobuf-value-method? [m all-method-names]
   (let [n (:name m)]
-    (and (string/ends-with? n "Value")
-         (not= n "getValue")
-         (let [base (subs n 0 (- (count n) 5))]
-           (contains? all-method-names base)))))
+    (or (and (string/ends-with? n "Value")
+             (not= n "getValue")
+             (let [base (subs n 0 (- (count n) 5))]
+               (contains? all-method-names base)))
+        (and (string/ends-with? n "ValueList")
+             (let [base (str (subs n 0 (- (count n) 9)) "List")]
+               (contains? all-method-names base))))))
 
 (defn- protobuf-bytes-method? [m all-method-names]
   (let [n (:name m)]

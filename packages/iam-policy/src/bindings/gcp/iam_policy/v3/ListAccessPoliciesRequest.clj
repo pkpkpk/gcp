@@ -1,0 +1,72 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.iam-policy.v3.ListAccessPoliciesRequest
+  {:doc
+     "<pre>\nRequest message for ListAccessPolicies method.\n</pre>\n\nProtobuf type {@code google.iam.v3.ListAccessPoliciesRequest}"
+   :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
+   :fqcn "com.google.iam.v3.ListAccessPoliciesRequest"
+   :gcp.dev/certification
+     {:base-seed 1798113793054
+      :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
+      :passed-stages
+        {:smoke 1798113793054 :standard 1798113793055 :stress 1798113793056}
+      :protocol-hash
+        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+      :timestamp "2026-12-24T12:03:13.911636547Z"}}
+  (:require [gcp.global :as global])
+  (:import [com.google.iam.v3 ListAccessPoliciesRequest
+            ListAccessPoliciesRequest$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^ListAccessPoliciesRequest from-edn
+  [arg]
+  (global/strict! :gcp.iam-policy.v3/ListAccessPoliciesRequest arg :from-edn)
+  (let [builder (ListAccessPoliciesRequest/newBuilder)]
+    (when (some? (get arg :pageSize))
+      (.setPageSize builder (int (get arg :pageSize))))
+    (when (some? (get arg :pageToken))
+      (.setPageToken builder (get arg :pageToken)))
+    (when (some? (get arg :parent)) (.setParent builder (get arg :parent)))
+    (.build builder)))
+
+(defn to-edn
+  [^ListAccessPoliciesRequest arg]
+  {:post
+     [(global/strict! :gcp.iam-policy.v3/ListAccessPoliciesRequest % :to-edn)]}
+  (when arg
+    (cond-> {:parent (.getParent arg)}
+      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+      (some->> (.getPageToken arg)
+               (not= ""))
+        (assoc :pageToken (.getPageToken arg)))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc
+      "<pre>\nRequest message for ListAccessPolicies method.\n</pre>\n\nProtobuf type {@code google.iam.v3.ListAccessPoliciesRequest}",
+    :gcp/category :protobuf-message,
+    :gcp/key :gcp.iam-policy.v3/ListAccessPoliciesRequest}
+   [:pageSize
+    {:optional true,
+     :getter-doc
+       "<pre>\nOptional. The maximum number of access policies to return. The\nservice may return fewer than this value.\n\nIf unspecified, at most 50 access policies will be returned. Valid value\nranges from 1 to 1000; values above 1000 will be coerced to 1000.\n</pre>\n\n<code>int32 page_size = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The pageSize.",
+     :setter-doc
+       "<pre>\nOptional. The maximum number of access policies to return. The\nservice may return fewer than this value.\n\nIf unspecified, at most 50 access policies will be returned. Valid value\nranges from 1 to 1000; values above 1000 will be coerced to 1000.\n</pre>\n\n<code>int32 page_size = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The pageSize to set.\n@return This builder for chaining."}
+    :i32]
+   [:pageToken
+    {:optional true,
+     :getter-doc
+       "<pre>\nOptional. A page token, received from a previous\n`ListAccessPolicies` call. Provide this to retrieve the\nsubsequent page.\n\nWhen paginating, all other parameters provided to\n`ListAccessPolicies` must match the call that provided the\npage token.\n</pre>\n\n<code>string page_token = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The pageToken.",
+     :setter-doc
+       "<pre>\nOptional. A page token, received from a previous\n`ListAccessPolicies` call. Provide this to retrieve the\nsubsequent page.\n\nWhen paginating, all other parameters provided to\n`ListAccessPolicies` must match the call that provided the\npage token.\n</pre>\n\n<code>string page_token = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The pageToken to set.\n@return This builder for chaining."}
+    [:string {:min 1, :gen/max 1}]]
+   [:parent
+    {:getter-doc
+       "<pre>\nRequired. The parent resource, which owns the collection of access policy\nresources.\n\nFormat:\n`projects/{project_id}/locations/{location}`\n`projects/{project_number}/locations/{location}`\n`folders/{folder_id}/locations/{location}`\n`organizations/{organization_id}/locations/{location}`\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The parent.",
+     :setter-doc
+       "<pre>\nRequired. The parent resource, which owns the collection of access policy\nresources.\n\nFormat:\n`projects/{project_id}/locations/{location}`\n`projects/{project_number}/locations/{location}`\n`folders/{folder_id}/locations/{location}`\n`organizations/{organization_id}/locations/{location}`\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+    [:string {:min 1, :gen/max 1}]]])
+
+(global/include-registry! "gcp.iam-policy.v3.ListAccessPoliciesRequest"
+                          {:gcp.iam-policy.v3/ListAccessPoliciesRequest schema})

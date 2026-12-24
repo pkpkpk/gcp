@@ -177,7 +177,12 @@
                                      "com.google.api.services.storage"]))))
 
 (def ^:private prefix-rewrites
-  [["com.google.developers.knowledge" "gcp.developer-knowledge"]])
+  [["com.google.developers.knowledge" "gcp.developer-knowledge"]
+   ["com.google.cloud.iam.credentials" "gcp.iam-credentials"]
+   ["com.google.cloud.iam.admin" "gcp.iam-admin"]
+   ["com.google.iam.admin" "gcp.iam-admin"]
+   ["com.google.iam.v2" "gcp.iam-policy.v2"]
+   ["com.google.iam.v3" "gcp.iam-policy.v3"]])
 
 (defn- fqcn->gcp-prefix [fqcn]
   (let [{:keys [package]} (split-fqcn fqcn)

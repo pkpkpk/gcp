@@ -582,8 +582,11 @@
    [java.util.List T]) into {:schema ..., :requires [[ns alias] ...], :to-java-fn (fn [expr] ...)}."
   [pkg-key t]
   (let [pkg (p/as-pkg pkg-key)
+        all-prefixes (into (set (:package-prefixes pkg))
+                           (mapcat #(:package-prefixes (p/as-pkg %)))
+                           (:support-packages pkg))
         in-pkg? (fn [fqcn-str]
-                  (some #(string/starts-with? fqcn-str %) (:package-prefixes pkg)))]
+                  (some #(string/starts-with? fqcn-str %) all-prefixes))]
     (cond
       (vector? t)
       (let [[outer inner] t]
@@ -614,6 +617,14 @@
             {:schema (pr-str key-kw)
              :requires [[ns-sym alias-sym]]
              :to-java (fn [expr] (str "(" alias-sym "/from-edn " expr ")"))})
+          (get (:mappings p/foreign) (symbol s))
+          (let [foreign-ns (get (:mappings p/foreign) (symbol s))
+                alias-sym (symbol (last (string/split (name foreign-ns) #"\.")))
+                simple (fqcn->simple-class s)
+                key-kw (keyword (name foreign-ns) (str simple))]
+            {:schema (pr-str key-kw)
+             :requires [[foreign-ns alias-sym]]
+             :to-java (fn [expr] (str "(" alias-sym "/" simple "-from-edn " expr ")"))})
           :else
           {:schema (str "(g/instance-schema " s ")")
            :requires []
@@ -665,10 +676,15 @@
                          ret-fqcn (str (:returnType primary))
                          paged? (paged-response-type? ret-fqcn)
                          ret-node (when-not (or paged? (= "void" ret-fqcn))
-                                    (p/lookup-class pkg-key ret-fqcn))
+                                    (some #(p/lookup-class % ret-fqcn)
+                                          (cons pkg-key (:support-packages pkg))))
                          ret-binding? (and ret-node
                                            (contains? #{:accessor-with-builder :protobuf-message :sentinel :enum}
                                                       (:category ret-node)))
+                         ret-foreign-ns (when-not (or paged? (= "void" ret-fqcn) ret-binding?)
+                                          (get (:mappings p/foreign) (symbol ret-fqcn)))
+                         ret-foreign-alias (when ret-foreign-ns
+                                             (symbol (last (string/split (name ret-foreign-ns) #"\."))))
                          ret-ns (when ret-binding? (u/fqcn->gcp-ns ret-fqcn))
                          ret-simple (fqcn->simple-class ret-fqcn)
                          op-name (camel->pascal meth-name)
@@ -680,14 +696,18 @@
                 :params params
                 :ret-fqcn ret-fqcn
                 :ret-ns ret-ns
+                :ret-foreign-ns ret-foreign-ns
+                :ret-foreign-alias ret-foreign-alias
                 :ret-simple ret-simple
                 :ret-binding? ret-binding?
                 :paged? paged?
                 :overloads overloads})
          binding-requires (->> (concat (when settings-ns [[settings-ns settings-simple]])
                                        (mapcat (fn [{:keys [params]}] (mapcat :requires params)) ops)
-                                       (keep (fn [{:keys [ret-ns ret-simple]}]
-                                               (when ret-ns [ret-ns ret-simple]))
+                                       (keep (fn [{:keys [ret-ns ret-simple ret-foreign-ns ret-foreign-alias]}]
+                                               (cond
+                                                 ret-ns [ret-ns ret-simple]
+                                                 ret-foreign-ns [ret-foreign-ns ret-foreign-alias]))
                                              ops))
                                distinct
                                (sort-by (comp str first)))]
@@ -745,7 +765,7 @@
           "(defmulti execute! :op)\n\n"
           (string/join
             "\n"
-            (for [{:keys [op-name kebab-name cmd-key method-name params ret-simple ret-binding? ret-fqcn paged?]} ops
+            (for [{:keys [op-name kebab-name cmd-key method-name params ret-simple ret-binding? ret-foreign-alias ret-fqcn paged?]} ops
                   :let [n (count params)
                         param-syms (map :name params)
                         catn-entries (string/join " " (for [{:keys [kw schema]} params]
@@ -807,6 +827,9 @@
 
                      ret-binding?
                      (str "    (" ret-simple "/to-edn response)))\n")
+
+                     ret-foreign-alias
+                     (str "    (" ret-foreign-alias "/" ret-simple "-to-edn response)))\n")
 
                      :else
                      (str "    ;; Returns " ret-fqcn " handle directly (refine if unwrapping/to-edn is desired)\n"

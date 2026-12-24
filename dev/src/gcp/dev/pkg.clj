@@ -179,14 +179,19 @@
     (throw (ex-info "Invalid argument to parse" {:arg pkg-like}))))
 
 (defn lookup-pkg-key [class-like]
-  (let [fqcn (if (map? class-like)
-               (:fqcn class-like)
-               class-like)]
-    (loop [pkgs (packages)]
-      (when-let [[pkg-key {:keys [package-prefixes]}] (first pkgs)]
-        (if (some #(string/starts-with? (str fqcn) %) package-prefixes)
-          pkg-key
-          (recur (rest pkgs)))))))
+  (let [fqcn (str (if (map? class-like)
+                    (:fqcn class-like)
+                    class-like))]
+    (->> (packages)
+         (keep (fn [[pkg-key {:keys [package-prefixes]}]]
+                 (when-let [best (->> package-prefixes
+                                      (filter #(string/starts-with? fqcn %))
+                                      (sort-by count >)
+                                      first)]
+                   [(count best) pkg-key])))
+         (sort-by first >)
+         first
+         second)))
 
 (defn lookup-class
   ([class-like]
@@ -221,14 +226,13 @@
                                    (or (string/starts-with? path (.getPath (layout/package-bindings-root pkg)))
                                        (string/starts-with? path (.getPath (:package-root pkg))))))
                          (sort-by (fn [[_ pkg]] (- (count (.getPath (layout/package-bindings-root pkg)))))))
-         pkg-key (or (some (fn [[k _]]
-                             (when (= services? (string/ends-with? (name k) "-services"))
-                               k))
-                           candidates)
-                     (ffirst candidates)
-                     (throw (ex-info (str "Could not determine package for target file: " path)
-                                     {:path path})))]
-     (target-file->fqcn pkg-key file)))
+         preferred (filter (fn [[k _]] (= services? (string/ends-with? (name k) "-services"))) candidates)
+         fallback  (remove (fn [[k _]] (= services? (string/ends-with? (name k) "-services"))) candidates)
+         ordered-keys (map first (concat preferred fallback))]
+     (when-not (seq ordered-keys)
+       (throw (ex-info (str "Could not determine package for target file: " path)
+                       {:path path})))
+     (some #(target-file->fqcn % file) ordered-keys)))
   ([pkg-like file]
    (let [pkg (parse pkg-like)]
      (pkg/target-file->fqcn pkg file))))

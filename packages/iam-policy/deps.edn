@@ -1,0 +1,5 @@
+{:paths ["src/bindings" "src/custom" "src/main" "resources"],
+ :deps
+ {com.google.cloud/google-iam-policy {:mvn/version "1.103.0"},
+  gcp/global {:local/root "../global"},
+  com.google.api.grpc/proto-google-iam-v3 {:mvn/version "1.80.0"}}}

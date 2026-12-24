@@ -70,6 +70,11 @@
     (match type-category
       :scalar (scalar-type t)
       :enum (into [:enum {:closed true}] (u/enum-values t))
+      [(:or :iterable :list) :generic/enum]
+      (let [[A B C] (second t)]
+        (assert (= '? A))
+        (assert (= :extends B))
+        [:sequential {:min 1 :gen/max 2} (into [:enum {:closed true}] (u/enum-values C))])
       :peer (u/fqcn->gcp-key t)
       :peer/nested (u/fqcn->gcp-key t)
       #!>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
