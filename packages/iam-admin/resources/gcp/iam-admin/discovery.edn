@@ -1,0 +1,244 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.iam-admin,
+ :service "iam-admin",
+ :sdk-version "3.101.0",
+ :ops
+ {gcp.iam-admin/create-role
+  {:cmd :gcp.iam-admin.core/CreateRole,
+   :group :roles,
+   :semantics #{:create :sync :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/Role},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "createRole"}},
+  gcp.iam-admin/create-service-account
+  {:cmd :gcp.iam-admin.core/CreateServiceAccount,
+   :group :service-accounts,
+   :semantics #{:create :sync :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/ServiceAccount},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "createServiceAccount"}},
+  gcp.iam-admin/create-service-account-key
+  {:cmd :gcp.iam-admin.core/CreateServiceAccountKey,
+   :group :keys,
+   :semantics #{:create :sync :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/ServiceAccountKey},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "createServiceAccountKey"}},
+  gcp.iam-admin/delete-role
+  {:cmd :gcp.iam-admin.core/DeleteRole,
+   :group :roles,
+   :semantics #{:sync :destructive :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/Role},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "deleteRole"}},
+  gcp.iam-admin/delete-service-account
+  {:cmd :gcp.iam-admin.core/DeleteServiceAccount,
+   :group :service-accounts,
+   :semantics #{:sync :destructive :blocking :admin-iam},
+   :returns {:doc "nil"},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "deleteServiceAccount"}},
+  gcp.iam-admin/delete-service-account-key
+  {:cmd :gcp.iam-admin.core/DeleteServiceAccountKey,
+   :group :keys,
+   :semantics #{:sync :destructive :blocking :admin-iam},
+   :returns {:doc "nil"},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "deleteServiceAccountKey"}},
+  gcp.iam-admin/disable-service-account
+  {:cmd :gcp.iam-admin.core/DisableServiceAccount,
+   :group :service-accounts,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:doc "nil"},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "disableServiceAccount"}},
+  gcp.iam-admin/disable-service-account-key
+  {:cmd :gcp.iam-admin.core/DisableServiceAccountKey,
+   :group :keys,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:doc "nil"},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "disableServiceAccountKey"}},
+  gcp.iam-admin/enable-service-account
+  {:cmd :gcp.iam-admin.core/EnableServiceAccount,
+   :group :service-accounts,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:doc "nil"},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "enableServiceAccount"}},
+  gcp.iam-admin/enable-service-account-key
+  {:cmd :gcp.iam-admin.core/EnableServiceAccountKey,
+   :group :keys,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:doc "nil"},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "enableServiceAccountKey"}},
+  gcp.iam-admin/get-iam-policy
+  {:cmd :gcp.iam-admin.core/GetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "getIamPolicy"}},
+  gcp.iam-admin/get-role
+  {:cmd :gcp.iam-admin.core/GetRole,
+   :group :roles,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.iam-admin.v1/Role},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "getRole"}},
+  gcp.iam-admin/get-service-account
+  {:cmd :gcp.iam-admin.core/GetServiceAccount,
+   :group :service-accounts,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.iam-admin.v1/ServiceAccount},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "getServiceAccount"}},
+  gcp.iam-admin/get-service-account-key
+  {:cmd :gcp.iam-admin.core/GetServiceAccountKey,
+   :group :keys,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.iam-admin.v1/ServiceAccountKey},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "getServiceAccountKey"}},
+  gcp.iam-admin/lint-policy
+  {:cmd :gcp.iam-admin.core/LintPolicy,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/LintPolicyResponse},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "lintPolicy"}},
+  gcp.iam-admin/list-roles
+  {:cmd :gcp.iam-admin.core/ListRoles,
+   :group :roles,
+   :semantics #{:lazy :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.iam-admin.v1/Role},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "listRoles"}},
+  gcp.iam-admin/list-service-account-keys
+  {:cmd :gcp.iam-admin.core/ListServiceAccountKeys,
+   :group :keys,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.iam-admin.v1/ListServiceAccountKeysResponse},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "listServiceAccountKeys"}},
+  gcp.iam-admin/list-service-accounts
+  {:cmd :gcp.iam-admin.core/ListServiceAccounts,
+   :group :service-accounts,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.iam-admin.v1/ServiceAccount},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "listServiceAccounts"}},
+  gcp.iam-admin/patch-service-account
+  {:cmd :gcp.iam-admin.core/PatchServiceAccount,
+   :group :service-accounts,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/ServiceAccount},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "patchServiceAccount"}},
+  gcp.iam-admin/query-auditable-services
+  {:cmd :gcp.iam-admin.core/QueryAuditableServices,
+   :group :query,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.iam-admin.v1/QueryAuditableServicesResponse},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "queryAuditableServices"}},
+  gcp.iam-admin/query-grantable-roles
+  {:cmd :gcp.iam-admin.core/QueryGrantableRoles,
+   :group :query,
+   :semantics #{:lazy :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.iam-admin.v1/Role},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "queryGrantableRoles"}},
+  gcp.iam-admin/query-testable-permissions
+  {:cmd :gcp.iam-admin.core/QueryTestablePermissions,
+   :group :query,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.iam-admin.v1/Permission},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "queryTestablePermissions"}},
+  gcp.iam-admin/set-iam-policy
+  {:cmd :gcp.iam-admin.core/SetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "setIamPolicy"}},
+  gcp.iam-admin/test-iam-permissions
+  {:cmd :gcp.iam-admin.core/TestIamPermissions,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns
+   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "testIamPermissions"}},
+  gcp.iam-admin/undelete-role
+  {:cmd :gcp.iam-admin.core/UndeleteRole,
+   :group :roles,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/Role},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "undeleteRole"}},
+  gcp.iam-admin/undelete-service-account
+  {:cmd :gcp.iam-admin.core/UndeleteServiceAccount,
+   :group :service-accounts,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/UndeleteServiceAccountResponse},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "undeleteServiceAccount"}},
+  gcp.iam-admin/update-role
+  {:cmd :gcp.iam-admin.core/UpdateRole,
+   :group :roles,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/Role},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "updateRole"}},
+  gcp.iam-admin/update-service-account
+  {:cmd :gcp.iam-admin.core/UpdateServiceAccount,
+   :group :service-accounts,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/ServiceAccount},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "updateServiceAccount"}},
+  gcp.iam-admin/upload-service-account-key
+  {:cmd :gcp.iam-admin.core/UploadServiceAccountKey,
+   :group :keys,
+   :semantics #{:create :sync :blocking :admin-iam},
+   :returns {:schema :gcp.iam-admin.v1/ServiceAccountKey},
+   :java/method
+   {:class "com.google.cloud.iam.admin.v1.IAMClient",
+    :method "uploadServiceAccountKey"}}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "2a701ad6-8f99-5878-afdc-9e357bbdc7dc"}}

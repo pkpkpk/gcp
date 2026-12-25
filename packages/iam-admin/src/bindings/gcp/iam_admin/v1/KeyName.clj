@@ -4,13 +4,13 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.iam.admin.v1.KeyName"
    :gcp.dev/certification
-     {:base-seed 1798113641446
+     {:base-seed 1798145847328
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798113641446 :standard 1798113641447 :stress 1798113641448}
+        {:smoke 1798145847328 :standard 1798145847329 :stress 1798145847330}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T12:00:42.295960890Z"}}
+      :timestamp "2026-12-24T20:57:28.574649462Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 KeyName KeyName$Builder]))
 

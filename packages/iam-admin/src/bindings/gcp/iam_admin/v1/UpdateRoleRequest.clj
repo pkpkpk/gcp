@@ -5,17 +5,18 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.UpdateRoleRequest"
    :gcp.dev/certification
-     {:base-seed 1798113629248
+     {:base-seed 1798147430807
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798113629248 :standard 1798113629249 :stress 1798113629250}
+        {:smoke 1798147430807 :standard 1798147430808 :stress 1798147430809}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T12:00:30.132379114Z"}}
-  (:require [gcp.global :as global]
+      :timestamp "2026-12-24T21:23:52.008009795Z"}}
+  (:require [gcp.foreign.com.google.protobuf :as protobuf]
+            [gcp.global :as global]
             [gcp.iam-admin.v1.Role :as Role])
-  (:import [com.google.iam.admin.v1 UpdateRoleRequest
-            UpdateRoleRequest$Builder]))
+  (:import [com.google.iam.admin.v1 UpdateRoleRequest UpdateRoleRequest$Builder]
+           [com.google.protobuf FieldMask]))
 
 (declare from-edn to-edn)
 
@@ -26,6 +27,9 @@
     (when (some? (get arg :name)) (.setName builder (get arg :name)))
     (when (some? (get arg :role))
       (.setRole builder (Role/from-edn (get arg :role))))
+    (when (some? (get arg :updateMask))
+      (.setUpdateMask builder
+                      (protobuf/FieldMask-from-edn (get arg :updateMask))))
     (.build builder)))
 
 (defn to-edn
@@ -36,7 +40,9 @@
       (some->> (.getName arg)
                (not= ""))
         (assoc :name (.getName arg))
-      (.hasRole arg) (assoc :role (Role/to-edn (.getRole arg))))))
+      (.hasRole arg) (assoc :role (Role/to-edn (.getRole arg)))
+      (.hasUpdateMask arg)
+        (assoc :updateMask (protobuf/FieldMask-to-edn (.getUpdateMask arg))))))
 
 (def schema
   [:map
@@ -58,7 +64,14 @@
        "<pre>\nThe updated role.\n</pre>\n\n<code>.google.iam.admin.v1.Role role = 2;</code>\n\n@return The role.",
      :setter-doc
        "<pre>\nThe updated role.\n</pre>\n\n<code>.google.iam.admin.v1.Role role = 2;</code>"}
-    :gcp.iam-admin.v1/Role]])
+    :gcp.iam-admin.v1/Role]
+   [:updateMask
+    {:optional true,
+     :getter-doc
+       "<pre>\nA mask describing which fields in the Role have changed.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 3;</code>\n\n@return The updateMask.",
+     :setter-doc
+       "<pre>\nA mask describing which fields in the Role have changed.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 3;</code>"}
+    :gcp.foreign.com.google.protobuf/FieldMask]])
 
 (global/include-registry! "gcp.iam-admin.v1.UpdateRoleRequest"
                           {:gcp.iam-admin.v1/UpdateRoleRequest schema})

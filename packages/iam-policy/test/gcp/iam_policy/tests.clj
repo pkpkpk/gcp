@@ -14,6 +14,7 @@
    [gcp.iam-policy.principal-access-boundary-policies :as pab]
    [gcp.iam-policy.principal-access-boundary-policies.core :as pab-core])
   (:import
+   (com.google.api.gax.rpc NotFoundException)
    (com.google.cloud ServiceOptions)))
 
 (defn test-project []
@@ -52,14 +53,30 @@
            (policy-bindings-core/->ListPolicyBindings [{:parent proj-loc}])))
     (is (= {:op :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies
             :request {:parent proj-loc}}
-           (pab-core/->ListPrincipalAccessBoundaryPolicies [{:parent proj-loc}])))))
+           (pab-core/->ListPrincipalAccessBoundaryPolicies [{:parent proj-loc}])))
+    (testing "shorthand string arities"
+      (is (= {:op :gcp.iam-policy.policies.core/ListPolicies :request {:parent deny-parent}}
+             (policies-core/->ListPolicies [deny-parent])))
+      (is (= {:op :gcp.iam-policy.policies.core/GetPolicy :request {:name (str deny-parent "/p1")}}
+             (policies-core/->GetPolicy [(str deny-parent "/p1")])))
+      (is (= {:op :gcp.iam-policy.access-policies.core/ListAccessPolicies :request {:parent proj-loc}}
+             (access-policies-core/->ListAccessPolicies [proj-loc])))
+      (is (= {:op :gcp.iam-policy.policy-bindings.core/ListPolicyBindings :request {:parent proj-loc}}
+             (policy-bindings-core/->ListPolicyBindings [proj-loc])))
+      (is (= {:op :gcp.iam-policy.policy-bindings.core/SearchTargetPolicyBindings
+              :request {:parent proj-loc :target "//cloudresourcemanager.googleapis.com/projects/my-proj"}}
+             (policy-bindings-core/->SearchTargetPolicyBindings
+               [proj-loc "//cloudresourcemanager.googleapis.com/projects/my-proj"])))
+      (is (= {:op :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies
+              :request {:parent proj-loc}}
+             (pab-core/->ListPrincipalAccessBoundaryPolicies [proj-loc]))))))
 
 (deftest live-cloud-test
   (let [project (test-project)
         proj-loc (str "projects/" project "/locations/global")
         deny-parent (str "policies/cloudresourcemanager.googleapis.com%2Fprojects%2F" project "/denypolicies")]
-    (testing "policies/list-policies (v2 deny policies)"
-      (is (sequential? (doall (take 5 (policies/list-policies {:parent deny-parent}))))))
+    (testing "policies/list-policies (v2 deny policies, shorthand)"
+      (is (sequential? (doall (take 5 (policies/list-policies deny-parent))))))
 
     (testing "access-policies/list-access-policies (v3)"
       (is (sequential? (doall (take 5 (access-policies/list-access-policies {:parent proj-loc}))))))
@@ -67,8 +84,56 @@
     (testing "policy-bindings/list-policy-bindings (v3)"
       (is (sequential? (doall (take 5 (policy-bindings/list-policy-bindings {:parent proj-loc}))))))
 
+    (testing "policy-bindings/search-target-policy-bindings (v3)"
+      (let [target (str "//cloudresourcemanager.googleapis.com/projects/" project)]
+        (is (sequential? (doall (take 5 (policy-bindings/search-target-policy-bindings
+                                          {:parent proj-loc
+                                           :target target})))))))
+
     (testing "principal-access-boundary-policies/list-principal-access-boundary-policies (v3)"
-      (is (sequential? (doall (take 5 (pab/list-principal-access-boundary-policies {:parent proj-loc}))))))))
+      (is (sequential? (doall (take 5 (pab/list-principal-access-boundary-policies {:parent proj-loc}))))))
+
+    (testing "non-destructive get-* requests return NotFoundException on nonexistent IDs"
+      (is (thrown? NotFoundException
+                   (policies/get-policy {:name (str deny-parent "/nonexistent-gcp-iam-test")})))
+      (is (thrown? NotFoundException
+                   (access-policies/get-access-policy {:name (str proj-loc "/accessPolicies/nonexistent-gcp-iam-test")})))
+      (is (thrown? NotFoundException
+                   (policy-bindings/get-policy-binding {:name (str proj-loc "/policyBindings/nonexistent-gcp-iam-test")}))))))
+
+(defn test-user []
+  (or (System/getenv "GCP_IAM_TEST_USER")
+      "pat.killean@gmail.com"))
+
+(defn test-org-id []
+  (System/getenv "GCP_TEST_ORG_ID"))
+
+(deftest ephemeral-deny-policy-lifecycle-test
+  (let [project (test-project)
+        user (test-user)
+        deny-parent (str "policies/cloudresourcemanager.googleapis.com%2Fprojects%2F" project "/denypolicies")
+        policy-id (str "gcp-iam-test-deny-" (mod (System/currentTimeMillis) 1000000))
+        created (.get (policies/create-policy-async
+                        {:parent deny-parent
+                         :policyId policy-id
+                         :policy {:displayName "gcp-iam-test deny"
+                                  :rules [{:denyRule {:deniedPrincipals [(str "principal://goog/subject/" user)]
+                                                      :deniedPermissions ["iam.googleapis.com/roles.delete"]
+                                                      :denialCondition {:expression "resource.matchTag('123456789012/gcp-iam-test', 'never-matches')"
+                                                                        :title "never-matches"}}}]}}))
+        pname (.getName created)]
+    (try
+      (let [got (policies/get-policy pname)]
+        (is (= "gcp-iam-test deny" (:displayName got)))
+        (let [updated (.get (policies/update-policy-async
+                              {:policy (assoc got :displayName "gcp-iam-test deny updated")}))]
+          (is (= "gcp-iam-test deny updated" (.getDisplayName updated)))))
+      (finally
+        (try (.get (policies/delete-policy-async {:name pname :etag (.getEtag created)}))
+             (catch Throwable _
+               (try (let [g (policies/get-policy pname)]
+                      (.get (policies/delete-policy-async {:name pname :etag (:etag g)})))
+                    (catch Throwable _ nil))))))))
 
 (defn run-tests []
   (clojure.test/run-tests 'gcp.iam-policy.tests))

@@ -1349,8 +1349,7 @@
             beta? (assoc :beta? beta?))))
 
 (def protobuf-types
-  '#{com.google.protobuf.Descriptors.FieldDescriptor
-     com.google.protobuf.FieldMask})
+  '#{com.google.protobuf.Descriptors.FieldDescriptor})
 
 (defn extract-methods
   "Extracts method details (name, modifiers, return type, parameters, doc, annotations) from a type declaration."
@@ -1371,7 +1370,7 @@
                               "mergeFrom" "buildPartial"
                               "getClass" "wait" "notify" "notifyAll"
                               "mergeReadMask" "getReadMask" "setReadMask" "hasReadMask"
-                              "mergeUpdateMask" "getUpdateMask" "setUpdateMask" "hasUpdateMask"
+                              "mergeUpdateMask"
                               "getDescriptorForType" "getDescriptor" "setRepeatedField" "getDefaultInstanceForType"
                               "addRepeatedField" "mergeUnknownFields" "setUnknownFields"
                               "getParserForType" "parser" "parseDelimitedFrom" "writeTo"

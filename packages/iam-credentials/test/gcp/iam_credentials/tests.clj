@@ -36,7 +36,17 @@
            (core/->SignBlob [{:name name-str :payload "hello"}])))
     (is (= {:op :gcp.iam-credentials.core/SignJwt
             :request {:name name-str :payload "{\"sub\":\"test\"}"}}
-           (core/->SignJwt [{:name name-str :payload "{\"sub\":\"test\"}"}])))))
+           (core/->SignJwt [{:name name-str :payload "{\"sub\":\"test\"}"}])))
+    (testing "shorthand arities"
+      (is (= {:op :gcp.iam-credentials.core/GenerateAccessToken
+              :request {:name name-str :scope ["https://www.googleapis.com/auth/cloud-platform"]}}
+             (core/->GenerateAccessToken [name-str ["https://www.googleapis.com/auth/cloud-platform"]])))
+      (is (= {:op :gcp.iam-credentials.core/GenerateIdToken
+              :request {:name name-str :audience "https://example.com"}}
+             (core/->GenerateIdToken [name-str "https://example.com"])))
+      (is (= {:op :gcp.iam-credentials.core/SignJwt
+              :request {:name name-str :payload "{\"sub\":\"test\"}"}}
+             (core/->SignJwt [name-str "{\"sub\":\"test\"}"]))))))
 
 (deftest live-cloud-test
   (let [sa (sa-resource)]
@@ -48,10 +58,8 @@
         (is (string? (:accessToken resp)))
         (is (map? (:expireTime resp)))))
 
-    (testing "generate-id-token"
-      (let [resp (creds/generate-id-token
-                   {:name sa
-                    :audience "https://example.com"})]
+    (testing "generate-id-token (shorthand)"
+      (let [resp (creds/generate-id-token sa "https://example.com")]
         (is (g/valid? :gcp.iam-credentials.v1/GenerateIdTokenResponse resp))
         (is (string? (:token resp)))))
 

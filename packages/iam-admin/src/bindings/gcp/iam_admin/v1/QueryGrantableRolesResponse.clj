@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.QueryGrantableRolesResponse"
    :gcp.dev/certification
-     {:base-seed 1798113653649
+     {:base-seed 1798145864521
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798113653649 :standard 1798113653650 :stress 1798113653651}
+        {:smoke 1798145864521 :standard 1798145864522 :stress 1798145864523}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T12:00:54.577192015Z"}}
+      :timestamp "2026-12-24T20:57:45.795093Z"}}
   (:require [gcp.global :as global]
             [gcp.iam-admin.v1.Role :as Role])
   (:import [com.google.iam.admin.v1 QueryGrantableRolesResponse

@@ -24,6 +24,7 @@
    [gcp.iam-admin.v1.ListServiceAccountKeysResponse :as ListServiceAccountKeysResponse]
    [gcp.iam-admin.v1.ListServiceAccountsRequest :as ListServiceAccountsRequest]
    [gcp.iam-admin.v1.PatchServiceAccountRequest :as PatchServiceAccountRequest]
+   [gcp.iam-admin.v1.Permission :as Permission]
    [gcp.iam-admin.v1.QueryAuditableServicesRequest :as QueryAuditableServicesRequest]
    [gcp.iam-admin.v1.QueryAuditableServicesResponse :as QueryAuditableServicesResponse]
    [gcp.iam-admin.v1.QueryGrantableRolesRequest :as QueryGrantableRolesRequest]
@@ -254,14 +255,18 @@
       [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/CreateRoleRequest]]]]})
 
 (dwim/defdwim ->CreateRole
-  {:facade    gcp.iam-admin/create-role
-   :cmd       :gcp.iam-admin.core/CreateRole
-   :arities   CreateRole-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/CreateRole))
-                    (cond-> {:op :gcp.iam-admin.core/CreateRole
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/create-role
+   :cmd         :gcp.iam-admin.core/CreateRole
+   :group       :roles
+   :semantics   #{:sync :blocking :create :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/Role}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "createRole"}
+   :arities     CreateRole-arities
+   :normalize   (fn [{:keys [cmd client request]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/CreateRole))
+                      (cond-> {:op      :gcp.iam-admin.core/CreateRole
+                               :request request}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/CreateRole [{c :client :keys [request]}]
   (let [cli (client c)
@@ -276,17 +281,24 @@
       [:cmd [:catn [:cmd :gcp.iam-admin.core/CreateServiceAccount]]]
       [:request [:catn [:request :gcp.iam-admin.v1/CreateServiceAccountRequest]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/CreateServiceAccountRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/CreateServiceAccountRequest]]]
+      [:name-accountId [:catn [:name :string] [:accountId :string]]]]
+   3 [:altn
+      [:client-name-accountId [:catn [:client :gcp.iam-admin.core/client] [:name :string] [:accountId :string]]]]})
 
 (dwim/defdwim ->CreateServiceAccount
-  {:facade    gcp.iam-admin/create-service-account
-   :cmd       :gcp.iam-admin.core/CreateServiceAccount
-   :arities   CreateServiceAccount-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/CreateServiceAccount))
-                    (cond-> {:op :gcp.iam-admin.core/CreateServiceAccount
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/create-service-account
+   :cmd         :gcp.iam-admin.core/CreateServiceAccount
+   :group       :service-accounts
+   :semantics   #{:sync :blocking :create :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/ServiceAccount}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "createServiceAccount"}
+   :arities     CreateServiceAccount-arities
+   :normalize   (fn [{:keys [cmd client request name accountId]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/CreateServiceAccount))
+                      (cond-> {:op      :gcp.iam-admin.core/CreateServiceAccount
+                               :request (or request {:name name :accountId accountId})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/CreateServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
@@ -299,19 +311,25 @@
 (def ^:private CreateServiceAccountKey-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/CreateServiceAccountKey]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/CreateServiceAccountKeyRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/CreateServiceAccountKeyRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/CreateServiceAccountKeyRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/CreateServiceAccountKeyRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->CreateServiceAccountKey
-  {:facade    gcp.iam-admin/create-service-account-key
-   :cmd       :gcp.iam-admin.core/CreateServiceAccountKey
-   :arities   CreateServiceAccountKey-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/CreateServiceAccountKey))
-                    (cond-> {:op :gcp.iam-admin.core/CreateServiceAccountKey
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/create-service-account-key
+   :cmd         :gcp.iam-admin.core/CreateServiceAccountKey
+   :group       :keys
+   :semantics   #{:sync :blocking :create :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/ServiceAccountKey}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "createServiceAccountKey"}
+   :arities     CreateServiceAccountKey-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/CreateServiceAccountKey))
+                      (cond-> {:op      :gcp.iam-admin.core/CreateServiceAccountKey
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/CreateServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
@@ -324,19 +342,25 @@
 (def ^:private DeleteRole-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/DeleteRole]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/DeleteRoleRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/DeleteRoleRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/DeleteRoleRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/DeleteRoleRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->DeleteRole
-  {:facade    gcp.iam-admin/delete-role
-   :cmd       :gcp.iam-admin.core/DeleteRole
-   :arities   DeleteRole-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/DeleteRole))
-                    (cond-> {:op :gcp.iam-admin.core/DeleteRole
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/delete-role
+   :cmd         :gcp.iam-admin.core/DeleteRole
+   :group       :roles
+   :semantics   #{:sync :blocking :destructive :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/Role}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "deleteRole"}
+   :arities     DeleteRole-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/DeleteRole))
+                      (cond-> {:op      :gcp.iam-admin.core/DeleteRole
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/DeleteRole [{c :client :keys [request]}]
   (let [cli (client c)
@@ -349,19 +373,25 @@
 (def ^:private DeleteServiceAccount-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/DeleteServiceAccount]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/DeleteServiceAccountRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/DeleteServiceAccountRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/DeleteServiceAccountRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/DeleteServiceAccountRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->DeleteServiceAccount
-  {:facade    gcp.iam-admin/delete-service-account
-   :cmd       :gcp.iam-admin.core/DeleteServiceAccount
-   :arities   DeleteServiceAccount-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/DeleteServiceAccount))
-                    (cond-> {:op :gcp.iam-admin.core/DeleteServiceAccount
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/delete-service-account
+   :cmd         :gcp.iam-admin.core/DeleteServiceAccount
+   :group       :service-accounts
+   :semantics   #{:sync :blocking :destructive :admin-iam}
+   :returns     {:doc "nil"}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "deleteServiceAccount"}
+   :arities     DeleteServiceAccount-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/DeleteServiceAccount))
+                      (cond-> {:op      :gcp.iam-admin.core/DeleteServiceAccount
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/DeleteServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
@@ -374,19 +404,25 @@
 (def ^:private DeleteServiceAccountKey-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/DeleteServiceAccountKey]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/DeleteServiceAccountKeyRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/DeleteServiceAccountKeyRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/DeleteServiceAccountKeyRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/DeleteServiceAccountKeyRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->DeleteServiceAccountKey
-  {:facade    gcp.iam-admin/delete-service-account-key
-   :cmd       :gcp.iam-admin.core/DeleteServiceAccountKey
-   :arities   DeleteServiceAccountKey-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/DeleteServiceAccountKey))
-                    (cond-> {:op :gcp.iam-admin.core/DeleteServiceAccountKey
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/delete-service-account-key
+   :cmd         :gcp.iam-admin.core/DeleteServiceAccountKey
+   :group       :keys
+   :semantics   #{:sync :blocking :destructive :admin-iam}
+   :returns     {:doc "nil"}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "deleteServiceAccountKey"}
+   :arities     DeleteServiceAccountKey-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/DeleteServiceAccountKey))
+                      (cond-> {:op      :gcp.iam-admin.core/DeleteServiceAccountKey
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/DeleteServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
@@ -399,19 +435,25 @@
 (def ^:private DisableServiceAccount-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/DisableServiceAccount]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/DisableServiceAccountRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/DisableServiceAccountRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/DisableServiceAccountRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/DisableServiceAccountRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->DisableServiceAccount
-  {:facade    gcp.iam-admin/disable-service-account
-   :cmd       :gcp.iam-admin.core/DisableServiceAccount
-   :arities   DisableServiceAccount-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/DisableServiceAccount))
-                    (cond-> {:op :gcp.iam-admin.core/DisableServiceAccount
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/disable-service-account
+   :cmd         :gcp.iam-admin.core/DisableServiceAccount
+   :group       :service-accounts
+   :semantics   #{:sync :blocking :update :admin-iam}
+   :returns     {:doc "nil"}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "disableServiceAccount"}
+   :arities     DisableServiceAccount-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/DisableServiceAccount))
+                      (cond-> {:op      :gcp.iam-admin.core/DisableServiceAccount
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/DisableServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
@@ -424,19 +466,25 @@
 (def ^:private DisableServiceAccountKey-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/DisableServiceAccountKey]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/DisableServiceAccountKeyRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/DisableServiceAccountKeyRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/DisableServiceAccountKeyRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/DisableServiceAccountKeyRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->DisableServiceAccountKey
-  {:facade    gcp.iam-admin/disable-service-account-key
-   :cmd       :gcp.iam-admin.core/DisableServiceAccountKey
-   :arities   DisableServiceAccountKey-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/DisableServiceAccountKey))
-                    (cond-> {:op :gcp.iam-admin.core/DisableServiceAccountKey
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/disable-service-account-key
+   :cmd         :gcp.iam-admin.core/DisableServiceAccountKey
+   :group       :keys
+   :semantics   #{:sync :blocking :update :admin-iam}
+   :returns     {:doc "nil"}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "disableServiceAccountKey"}
+   :arities     DisableServiceAccountKey-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/DisableServiceAccountKey))
+                      (cond-> {:op      :gcp.iam-admin.core/DisableServiceAccountKey
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/DisableServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
@@ -449,19 +497,25 @@
 (def ^:private EnableServiceAccount-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/EnableServiceAccount]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/EnableServiceAccountRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/EnableServiceAccountRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/EnableServiceAccountRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/EnableServiceAccountRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->EnableServiceAccount
-  {:facade    gcp.iam-admin/enable-service-account
-   :cmd       :gcp.iam-admin.core/EnableServiceAccount
-   :arities   EnableServiceAccount-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/EnableServiceAccount))
-                    (cond-> {:op :gcp.iam-admin.core/EnableServiceAccount
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/enable-service-account
+   :cmd         :gcp.iam-admin.core/EnableServiceAccount
+   :group       :service-accounts
+   :semantics   #{:sync :blocking :update :admin-iam}
+   :returns     {:doc "nil"}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "enableServiceAccount"}
+   :arities     EnableServiceAccount-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/EnableServiceAccount))
+                      (cond-> {:op      :gcp.iam-admin.core/EnableServiceAccount
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/EnableServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
@@ -474,19 +528,25 @@
 (def ^:private EnableServiceAccountKey-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/EnableServiceAccountKey]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/EnableServiceAccountKeyRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/EnableServiceAccountKeyRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/EnableServiceAccountKeyRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/EnableServiceAccountKeyRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->EnableServiceAccountKey
-  {:facade    gcp.iam-admin/enable-service-account-key
-   :cmd       :gcp.iam-admin.core/EnableServiceAccountKey
-   :arities   EnableServiceAccountKey-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/EnableServiceAccountKey))
-                    (cond-> {:op :gcp.iam-admin.core/EnableServiceAccountKey
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/enable-service-account-key
+   :cmd         :gcp.iam-admin.core/EnableServiceAccountKey
+   :group       :keys
+   :semantics   #{:sync :blocking :update :admin-iam}
+   :returns     {:doc "nil"}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "enableServiceAccountKey"}
+   :arities     EnableServiceAccountKey-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/EnableServiceAccountKey))
+                      (cond-> {:op      :gcp.iam-admin.core/EnableServiceAccountKey
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/EnableServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
@@ -499,19 +559,25 @@
 (def ^:private GetIamPolicy-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/GetIamPolicy]]]
-      [:request [:catn [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]]
+      [:request [:catn [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+      [:resource [:catn [:resource :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+      [:client-resource [:catn [:client :gcp.iam-admin.core/client] [:resource :string]]]]})
 
 (dwim/defdwim ->GetIamPolicy
-  {:facade    gcp.iam-admin/get-iam-policy
-   :cmd       :gcp.iam-admin.core/GetIamPolicy
-   :arities   GetIamPolicy-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/GetIamPolicy))
-                    (cond-> {:op :gcp.iam-admin.core/GetIamPolicy
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/get-iam-policy
+   :cmd         :gcp.iam-admin.core/GetIamPolicy
+   :group       :iam-policy
+   :semantics   #{:sync :blocking :read-only :admin-iam}
+   :returns     {:schema :gcp.foreign.com.google.iam.v1/Policy}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "getIamPolicy"}
+   :arities     GetIamPolicy-arities
+   :normalize   (fn [{:keys [cmd client request resource]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/GetIamPolicy))
+                      (cond-> {:op      :gcp.iam-admin.core/GetIamPolicy
+                               :request (or request {:resource resource})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/GetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
@@ -524,19 +590,25 @@
 (def ^:private GetRole-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/GetRole]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/GetRoleRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/GetRoleRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/GetRoleRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/GetRoleRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->GetRole
-  {:facade    gcp.iam-admin/get-role
-   :cmd       :gcp.iam-admin.core/GetRole
-   :arities   GetRole-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/GetRole))
-                    (cond-> {:op :gcp.iam-admin.core/GetRole
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/get-role
+   :cmd         :gcp.iam-admin.core/GetRole
+   :group       :roles
+   :semantics   #{:sync :blocking :read-only}
+   :returns     {:schema :gcp.iam-admin.v1/Role}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "getRole"}
+   :arities     GetRole-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/GetRole))
+                      (cond-> {:op      :gcp.iam-admin.core/GetRole
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/GetRole [{c :client :keys [request]}]
   (let [cli (client c)
@@ -549,19 +621,25 @@
 (def ^:private GetServiceAccount-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/GetServiceAccount]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/GetServiceAccountRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/GetServiceAccountRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/GetServiceAccountRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/GetServiceAccountRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->GetServiceAccount
-  {:facade    gcp.iam-admin/get-service-account
-   :cmd       :gcp.iam-admin.core/GetServiceAccount
-   :arities   GetServiceAccount-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/GetServiceAccount))
-                    (cond-> {:op :gcp.iam-admin.core/GetServiceAccount
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/get-service-account
+   :cmd         :gcp.iam-admin.core/GetServiceAccount
+   :group       :service-accounts
+   :semantics   #{:sync :blocking :read-only}
+   :returns     {:schema :gcp.iam-admin.v1/ServiceAccount}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "getServiceAccount"}
+   :arities     GetServiceAccount-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/GetServiceAccount))
+                      (cond-> {:op      :gcp.iam-admin.core/GetServiceAccount
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/GetServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
@@ -574,19 +652,25 @@
 (def ^:private GetServiceAccountKey-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/GetServiceAccountKey]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/GetServiceAccountKeyRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/GetServiceAccountKeyRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/GetServiceAccountKeyRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/GetServiceAccountKeyRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->GetServiceAccountKey
-  {:facade    gcp.iam-admin/get-service-account-key
-   :cmd       :gcp.iam-admin.core/GetServiceAccountKey
-   :arities   GetServiceAccountKey-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/GetServiceAccountKey))
-                    (cond-> {:op :gcp.iam-admin.core/GetServiceAccountKey
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/get-service-account-key
+   :cmd         :gcp.iam-admin.core/GetServiceAccountKey
+   :group       :keys
+   :semantics   #{:sync :blocking :read-only}
+   :returns     {:schema :gcp.iam-admin.v1/ServiceAccountKey}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "getServiceAccountKey"}
+   :arities     GetServiceAccountKey-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/GetServiceAccountKey))
+                      (cond-> {:op      :gcp.iam-admin.core/GetServiceAccountKey
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/GetServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
@@ -604,14 +688,18 @@
       [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/LintPolicyRequest]]]]})
 
 (dwim/defdwim ->LintPolicy
-  {:facade    gcp.iam-admin/lint-policy
-   :cmd       :gcp.iam-admin.core/LintPolicy
-   :arities   LintPolicy-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/LintPolicy))
-                    (cond-> {:op :gcp.iam-admin.core/LintPolicy
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/lint-policy
+   :cmd         :gcp.iam-admin.core/LintPolicy
+   :group       :iam-policy
+   :semantics   #{:sync :blocking :read-only :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/LintPolicyResponse}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "lintPolicy"}
+   :arities     LintPolicy-arities
+   :normalize   (fn [{:keys [cmd client request]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/LintPolicy))
+                      (cond-> {:op      :gcp.iam-admin.core/LintPolicy
+                               :request request}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/LintPolicy [{c :client :keys [request]}]
   (let [cli (client c)
@@ -624,25 +712,30 @@
 (def ^:private ListRoles-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/ListRoles]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/ListRolesRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/ListRolesRequest]]]
+      [:parent [:catn [:parent :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/ListRolesRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/ListRolesRequest]]]
+      [:client-parent [:catn [:client :gcp.iam-admin.core/client] [:parent :string]]]]})
 
 (dwim/defdwim ->ListRoles
-  {:facade    gcp.iam-admin/list-roles
-   :cmd       :gcp.iam-admin.core/ListRoles
-   :arities   ListRoles-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/ListRoles))
-                    (cond-> {:op :gcp.iam-admin.core/ListRoles
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/list-roles
+   :cmd         :gcp.iam-admin.core/ListRoles
+   :group       :roles
+   :semantics   #{:lazy :read-only}
+   :returns     {:collection :lazy-seq :schema :gcp.iam-admin.v1/Role}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "listRoles"}
+   :arities     ListRoles-arities
+   :normalize   (fn [{:keys [cmd client request parent]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/ListRoles))
+                      (cond-> {:op      :gcp.iam-admin.core/ListRoles
+                               :request (or request {:parent parent})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/ListRoles [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listRoles cli (ListRolesRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map Role/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ListServiceAccountKeys
@@ -650,19 +743,25 @@
 (def ^:private ListServiceAccountKeys-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/ListServiceAccountKeys]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/ListServiceAccountKeysRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/ListServiceAccountKeysRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/ListServiceAccountKeysRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/ListServiceAccountKeysRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->ListServiceAccountKeys
-  {:facade    gcp.iam-admin/list-service-account-keys
-   :cmd       :gcp.iam-admin.core/ListServiceAccountKeys
-   :arities   ListServiceAccountKeys-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/ListServiceAccountKeys))
-                    (cond-> {:op :gcp.iam-admin.core/ListServiceAccountKeys
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/list-service-account-keys
+   :cmd         :gcp.iam-admin.core/ListServiceAccountKeys
+   :group       :keys
+   :semantics   #{:sync :blocking :read-only}
+   :returns     {:schema :gcp.iam-admin.v1/ListServiceAccountKeysResponse}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "listServiceAccountKeys"}
+   :arities     ListServiceAccountKeys-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/ListServiceAccountKeys))
+                      (cond-> {:op      :gcp.iam-admin.core/ListServiceAccountKeys
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/ListServiceAccountKeys [{c :client :keys [request]}]
   (let [cli (client c)
@@ -675,25 +774,30 @@
 (def ^:private ListServiceAccounts-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/ListServiceAccounts]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/ListServiceAccountsRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/ListServiceAccountsRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/ListServiceAccountsRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/ListServiceAccountsRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->ListServiceAccounts
-  {:facade    gcp.iam-admin/list-service-accounts
-   :cmd       :gcp.iam-admin.core/ListServiceAccounts
-   :arities   ListServiceAccounts-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/ListServiceAccounts))
-                    (cond-> {:op :gcp.iam-admin.core/ListServiceAccounts
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/list-service-accounts
+   :cmd         :gcp.iam-admin.core/ListServiceAccounts
+   :group       :service-accounts
+   :semantics   #{:lazy :read-only}
+   :returns     {:collection :lazy-seq :schema :gcp.iam-admin.v1/ServiceAccount}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "listServiceAccounts"}
+   :arities     ListServiceAccounts-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/ListServiceAccounts))
+                      (cond-> {:op      :gcp.iam-admin.core/ListServiceAccounts
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/ListServiceAccounts [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listServiceAccounts cli (ListServiceAccountsRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map ServiceAccount/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! PatchServiceAccount
@@ -706,14 +810,18 @@
       [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/PatchServiceAccountRequest]]]]})
 
 (dwim/defdwim ->PatchServiceAccount
-  {:facade    gcp.iam-admin/patch-service-account
-   :cmd       :gcp.iam-admin.core/PatchServiceAccount
-   :arities   PatchServiceAccount-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/PatchServiceAccount))
-                    (cond-> {:op :gcp.iam-admin.core/PatchServiceAccount
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/patch-service-account
+   :cmd         :gcp.iam-admin.core/PatchServiceAccount
+   :group       :service-accounts
+   :semantics   #{:sync :blocking :update :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/ServiceAccount}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "patchServiceAccount"}
+   :arities     PatchServiceAccount-arities
+   :normalize   (fn [{:keys [cmd client request]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/PatchServiceAccount))
+                      (cond-> {:op      :gcp.iam-admin.core/PatchServiceAccount
+                               :request request}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/PatchServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
@@ -726,19 +834,25 @@
 (def ^:private QueryAuditableServices-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/QueryAuditableServices]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/QueryAuditableServicesRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/QueryAuditableServicesRequest]]]
+      [:fullResourceName [:catn [:fullResourceName :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/QueryAuditableServicesRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/QueryAuditableServicesRequest]]]
+      [:client-fullResourceName [:catn [:client :gcp.iam-admin.core/client] [:fullResourceName :string]]]]})
 
 (dwim/defdwim ->QueryAuditableServices
-  {:facade    gcp.iam-admin/query-auditable-services
-   :cmd       :gcp.iam-admin.core/QueryAuditableServices
-   :arities   QueryAuditableServices-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/QueryAuditableServices))
-                    (cond-> {:op :gcp.iam-admin.core/QueryAuditableServices
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/query-auditable-services
+   :cmd         :gcp.iam-admin.core/QueryAuditableServices
+   :group       :query
+   :semantics   #{:sync :blocking :read-only}
+   :returns     {:schema :gcp.iam-admin.v1/QueryAuditableServicesResponse}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "queryAuditableServices"}
+   :arities     QueryAuditableServices-arities
+   :normalize   (fn [{:keys [cmd client request fullResourceName]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/QueryAuditableServices))
+                      (cond-> {:op      :gcp.iam-admin.core/QueryAuditableServices
+                               :request (or request {:fullResourceName fullResourceName})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/QueryAuditableServices [{c :client :keys [request]}]
   (let [cli (client c)
@@ -751,25 +865,30 @@
 (def ^:private QueryGrantableRoles-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/QueryGrantableRoles]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/QueryGrantableRolesRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/QueryGrantableRolesRequest]]]
+      [:fullResourceName [:catn [:fullResourceName :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/QueryGrantableRolesRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/QueryGrantableRolesRequest]]]
+      [:client-fullResourceName [:catn [:client :gcp.iam-admin.core/client] [:fullResourceName :string]]]]})
 
 (dwim/defdwim ->QueryGrantableRoles
-  {:facade    gcp.iam-admin/query-grantable-roles
-   :cmd       :gcp.iam-admin.core/QueryGrantableRoles
-   :arities   QueryGrantableRoles-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/QueryGrantableRoles))
-                    (cond-> {:op :gcp.iam-admin.core/QueryGrantableRoles
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/query-grantable-roles
+   :cmd         :gcp.iam-admin.core/QueryGrantableRoles
+   :group       :query
+   :semantics   #{:lazy :read-only}
+   :returns     {:collection :lazy-seq :schema :gcp.iam-admin.v1/Role}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "queryGrantableRoles"}
+   :arities     QueryGrantableRoles-arities
+   :normalize   (fn [{:keys [cmd client request fullResourceName]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/QueryGrantableRoles))
+                      (cond-> {:op      :gcp.iam-admin.core/QueryGrantableRoles
+                               :request (or request {:fullResourceName fullResourceName})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/QueryGrantableRoles [{c :client :keys [request]}]
   (let [cli (client c)
         response (.queryGrantableRoles cli (QueryGrantableRolesRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map Role/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! QueryTestablePermissions
@@ -777,25 +896,30 @@
 (def ^:private QueryTestablePermissions-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/QueryTestablePermissions]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/QueryTestablePermissionsRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/QueryTestablePermissionsRequest]]]
+      [:fullResourceName [:catn [:fullResourceName :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/QueryTestablePermissionsRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/QueryTestablePermissionsRequest]]]
+      [:client-fullResourceName [:catn [:client :gcp.iam-admin.core/client] [:fullResourceName :string]]]]})
 
 (dwim/defdwim ->QueryTestablePermissions
-  {:facade    gcp.iam-admin/query-testable-permissions
-   :cmd       :gcp.iam-admin.core/QueryTestablePermissions
-   :arities   QueryTestablePermissions-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/QueryTestablePermissions))
-                    (cond-> {:op :gcp.iam-admin.core/QueryTestablePermissions
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/query-testable-permissions
+   :cmd         :gcp.iam-admin.core/QueryTestablePermissions
+   :group       :query
+   :semantics   #{:lazy :read-only}
+   :returns     {:collection :lazy-seq :schema :gcp.iam-admin.v1/Permission}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "queryTestablePermissions"}
+   :arities     QueryTestablePermissions-arities
+   :normalize   (fn [{:keys [cmd client request fullResourceName]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/QueryTestablePermissions))
+                      (cond-> {:op      :gcp.iam-admin.core/QueryTestablePermissions
+                               :request (or request {:fullResourceName fullResourceName})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/QueryTestablePermissions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.queryTestablePermissions cli (QueryTestablePermissionsRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map Permission/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SetIamPolicy
@@ -805,17 +929,24 @@
       [:cmd [:catn [:cmd :gcp.iam-admin.core/SetIamPolicy]]]
       [:request [:catn [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]
+      [:resource-policy [:catn [:resource :string] [:policy :gcp.foreign.com.google.iam.v1/Policy]]]]
+   3 [:altn
+      [:client-resource-policy [:catn [:client :gcp.iam-admin.core/client] [:resource :string] [:policy :gcp.foreign.com.google.iam.v1/Policy]]]]})
 
 (dwim/defdwim ->SetIamPolicy
-  {:facade    gcp.iam-admin/set-iam-policy
-   :cmd       :gcp.iam-admin.core/SetIamPolicy
-   :arities   SetIamPolicy-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/SetIamPolicy))
-                    (cond-> {:op :gcp.iam-admin.core/SetIamPolicy
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/set-iam-policy
+   :cmd         :gcp.iam-admin.core/SetIamPolicy
+   :group       :iam-policy
+   :semantics   #{:sync :blocking :update :admin-iam}
+   :returns     {:schema :gcp.foreign.com.google.iam.v1/Policy}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "setIamPolicy"}
+   :arities     SetIamPolicy-arities
+   :normalize   (fn [{:keys [cmd client request resource policy]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/SetIamPolicy))
+                      (cond-> {:op      :gcp.iam-admin.core/SetIamPolicy
+                               :request (or request {:resource resource :policy policy})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/SetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
@@ -830,17 +961,24 @@
       [:cmd [:catn [:cmd :gcp.iam-admin.core/TestIamPermissions]]]
       [:request [:catn [:request :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]
+      [:resource-permissions [:catn [:resource :string] [:permissions [:sequential :string]]]]]
+   3 [:altn
+      [:client-resource-permissions [:catn [:client :gcp.iam-admin.core/client] [:resource :string] [:permissions [:sequential :string]]]]]})
 
 (dwim/defdwim ->TestIamPermissions
-  {:facade    gcp.iam-admin/test-iam-permissions
-   :cmd       :gcp.iam-admin.core/TestIamPermissions
-   :arities   TestIamPermissions-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/TestIamPermissions))
-                    (cond-> {:op :gcp.iam-admin.core/TestIamPermissions
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/test-iam-permissions
+   :cmd         :gcp.iam-admin.core/TestIamPermissions
+   :group       :iam-policy
+   :semantics   #{:sync :blocking :read-only :admin-iam}
+   :returns     {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "testIamPermissions"}
+   :arities     TestIamPermissions-arities
+   :normalize   (fn [{:keys [cmd client request resource permissions]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/TestIamPermissions))
+                      (cond-> {:op      :gcp.iam-admin.core/TestIamPermissions
+                               :request (or request {:resource resource :permissions permissions})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/TestIamPermissions [{c :client :keys [request]}]
   (let [cli (client c)
@@ -853,19 +991,25 @@
 (def ^:private UndeleteRole-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/UndeleteRole]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/UndeleteRoleRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/UndeleteRoleRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/UndeleteRoleRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/UndeleteRoleRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->UndeleteRole
-  {:facade    gcp.iam-admin/undelete-role
-   :cmd       :gcp.iam-admin.core/UndeleteRole
-   :arities   UndeleteRole-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/UndeleteRole))
-                    (cond-> {:op :gcp.iam-admin.core/UndeleteRole
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/undelete-role
+   :cmd         :gcp.iam-admin.core/UndeleteRole
+   :group       :roles
+   :semantics   #{:sync :blocking :update :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/Role}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "undeleteRole"}
+   :arities     UndeleteRole-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/UndeleteRole))
+                      (cond-> {:op      :gcp.iam-admin.core/UndeleteRole
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/UndeleteRole [{c :client :keys [request]}]
   (let [cli (client c)
@@ -878,19 +1022,25 @@
 (def ^:private UndeleteServiceAccount-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-admin.core/UndeleteServiceAccount]]]
-      [:request [:catn [:request :gcp.iam-admin.v1/UndeleteServiceAccountRequest]]]]
+      [:request [:catn [:request :gcp.iam-admin.v1/UndeleteServiceAccountRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/UndeleteServiceAccountRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/UndeleteServiceAccountRequest]]]
+      [:client-name [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->UndeleteServiceAccount
-  {:facade    gcp.iam-admin/undelete-service-account
-   :cmd       :gcp.iam-admin.core/UndeleteServiceAccount
-   :arities   UndeleteServiceAccount-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/UndeleteServiceAccount))
-                    (cond-> {:op :gcp.iam-admin.core/UndeleteServiceAccount
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/undelete-service-account
+   :cmd         :gcp.iam-admin.core/UndeleteServiceAccount
+   :group       :service-accounts
+   :semantics   #{:sync :blocking :update :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/UndeleteServiceAccountResponse}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "undeleteServiceAccount"}
+   :arities     UndeleteServiceAccount-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/UndeleteServiceAccount))
+                      (cond-> {:op      :gcp.iam-admin.core/UndeleteServiceAccount
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/UndeleteServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
@@ -908,14 +1058,18 @@
       [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/UpdateRoleRequest]]]]})
 
 (dwim/defdwim ->UpdateRole
-  {:facade    gcp.iam-admin/update-role
-   :cmd       :gcp.iam-admin.core/UpdateRole
-   :arities   UpdateRole-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/UpdateRole))
-                    (cond-> {:op :gcp.iam-admin.core/UpdateRole
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/update-role
+   :cmd         :gcp.iam-admin.core/UpdateRole
+   :group       :roles
+   :semantics   #{:sync :blocking :update :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/Role}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "updateRole"}
+   :arities     UpdateRole-arities
+   :normalize   (fn [{:keys [cmd client request]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/UpdateRole))
+                      (cond-> {:op      :gcp.iam-admin.core/UpdateRole
+                               :request request}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/UpdateRole [{c :client :keys [request]}]
   (let [cli (client c)
@@ -933,14 +1087,18 @@
       [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/ServiceAccount]]]]})
 
 (dwim/defdwim ->UpdateServiceAccount
-  {:facade    gcp.iam-admin/update-service-account
-   :cmd       :gcp.iam-admin.core/UpdateServiceAccount
-   :arities   UpdateServiceAccount-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/UpdateServiceAccount))
-                    (cond-> {:op :gcp.iam-admin.core/UpdateServiceAccount
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/update-service-account
+   :cmd         :gcp.iam-admin.core/UpdateServiceAccount
+   :group       :service-accounts
+   :semantics   #{:sync :blocking :update :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/ServiceAccount}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "updateServiceAccount"}
+   :arities     UpdateServiceAccount-arities
+   :normalize   (fn [{:keys [cmd client request]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/UpdateServiceAccount))
+                      (cond-> {:op      :gcp.iam-admin.core/UpdateServiceAccount
+                               :request request}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/UpdateServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
@@ -958,14 +1116,18 @@
       [:client-request [:catn [:client :gcp.iam-admin.core/client] [:request :gcp.iam-admin.v1/UploadServiceAccountKeyRequest]]]]})
 
 (dwim/defdwim ->UploadServiceAccountKey
-  {:facade    gcp.iam-admin/upload-service-account-key
-   :cmd       :gcp.iam-admin.core/UploadServiceAccountKey
-   :arities   UploadServiceAccountKey-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-admin.core/UploadServiceAccountKey))
-                    (cond-> {:op :gcp.iam-admin.core/UploadServiceAccountKey
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-admin/upload-service-account-key
+   :cmd         :gcp.iam-admin.core/UploadServiceAccountKey
+   :group       :keys
+   :semantics   #{:sync :blocking :create :admin-iam}
+   :returns     {:schema :gcp.iam-admin.v1/ServiceAccountKey}
+   :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "uploadServiceAccountKey"}
+   :arities     UploadServiceAccountKey-arities
+   :normalize   (fn [{:keys [cmd client request]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-admin.core/UploadServiceAccountKey))
+                      (cond-> {:op      :gcp.iam-admin.core/UploadServiceAccountKey
+                               :request request}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-admin.core/UploadServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)

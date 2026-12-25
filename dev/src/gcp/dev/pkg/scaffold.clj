@@ -527,7 +527,8 @@
 (def ^:private lifecycle-methods
   "GAPIC client lifecycle and boilerplate methods excluded from RPC scaffolding."
   #{"create" "getSettings" "getStub" "close" "shutdown" "isShutdown"
-    "isTerminated" "shutdownNow" "awaitTermination"})
+    "isTerminated" "shutdownNow" "awaitTermination"
+    "getOperationsClient" "getHttpJsonOperationsClient"})
 
 (defn- camel->kebab
   "Converts a camelCase Java method name (e.g. \"searchDocumentChunks\")

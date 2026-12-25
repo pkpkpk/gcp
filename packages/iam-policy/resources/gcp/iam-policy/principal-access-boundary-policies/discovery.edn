@@ -1,0 +1,76 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.iam-policy.principal-access-boundary-policies,
+ :service "principal-access-boundary-policies",
+ :sdk-version "1.103.0",
+ :ops
+ {gcp.iam-policy.principal-access-boundary-policies/create-principal-access-boundary-policy-async
+  {:cmd
+   :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync,
+   :group :pab-policies,
+   :semantics #{:async :create :admin-iam},
+   :returns
+   {:doc
+    "OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
+    :method "createPrincipalAccessBoundaryPolicyAsync"}},
+  gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async
+  {:cmd
+   :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync,
+   :group :pab-policies,
+   :semantics #{:async :destructive :admin-iam},
+   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
+    :method "deletePrincipalAccessBoundaryPolicyAsync"}},
+  gcp.iam-policy.principal-access-boundary-policies/get-http-json-operations-client
+  {:cmd
+   :gcp.iam-policy.principal-access-boundary-policies.core/GetHttpJsonOperationsClient},
+  gcp.iam-policy.principal-access-boundary-policies/get-operations-client
+  {:cmd
+   :gcp.iam-policy.principal-access-boundary-policies.core/GetOperationsClient},
+  gcp.iam-policy.principal-access-boundary-policies/get-principal-access-boundary-policy
+  {:cmd
+   :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy,
+   :group :pab-policies,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy},
+   :java/method
+   {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
+    :method "getPrincipalAccessBoundaryPolicy"}},
+  gcp.iam-policy.principal-access-boundary-policies/list-principal-access-boundary-policies
+  {:cmd
+   :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies,
+   :group :pab-policies,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy},
+   :java/method
+   {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
+    :method "listPrincipalAccessBoundaryPolicies"}},
+  gcp.iam-policy.principal-access-boundary-policies/search-principal-access-boundary-policy-bindings
+  {:cmd
+   :gcp.iam-policy.principal-access-boundary-policies.core/SearchPrincipalAccessBoundaryPolicyBindings,
+   :group :pab-policies,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.iam-policy.v3/PolicyBinding},
+   :java/method
+   {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
+    :method "searchPrincipalAccessBoundaryPolicyBindings"}},
+  gcp.iam-policy.principal-access-boundary-policies/update-principal-access-boundary-policy-async
+  {:cmd
+   :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync,
+   :group :pab-policies,
+   :semantics #{:async :update :admin-iam},
+   :returns
+   {:doc
+    "OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
+    :method "updatePrincipalAccessBoundaryPolicyAsync"}}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "357dcbf2-596f-5f33-8f26-24208826df8d"}}

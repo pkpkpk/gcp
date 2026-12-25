@@ -2,7 +2,6 @@
   (:require
    [gcp.dwim :as dwim]
    [gcp.global :as g]
-   [gcp.foreign.com.google.api.gax.httpjson.longrunning :as longrunning]
    [gcp.iam-policy.PoliciesSettings :as PoliciesSettings]
    [gcp.iam-policy.v2.CreatePolicyRequest :as CreatePolicyRequest]
    [gcp.iam-policy.v2.DeletePolicyRequest :as DeletePolicyRequest]
@@ -51,16 +50,6 @@
     [:client {:optional true} [:ref :gcp.iam-policy.policies.core/client]]
     [:request :gcp.iam-policy.v2/DeletePolicyRequest]]
 
-   :gcp.iam-policy.policies.core/GetHttpJsonOperationsClient
-   [:map {:closed true :doc "cmd definition for PoliciesClient.getHttpJsonOperationsClient"}
-    [:op {:optional true} [:= :gcp.iam-policy.policies.core/GetHttpJsonOperationsClient]]
-    [:client {:optional true} [:ref :gcp.iam-policy.policies.core/client]]]
-
-   :gcp.iam-policy.policies.core/GetOperationsClient
-   [:map {:closed true :doc "cmd definition for PoliciesClient.getOperationsClient"}
-    [:op {:optional true} [:= :gcp.iam-policy.policies.core/GetOperationsClient]]
-    [:client {:optional true} [:ref :gcp.iam-policy.policies.core/client]]]
-
    :gcp.iam-policy.policies.core/GetPolicy
    [:map {:closed true :doc "cmd definition for PoliciesClient.getPolicy"}
     [:op {:optional true} [:= :gcp.iam-policy.policies.core/GetPolicy]]
@@ -94,14 +83,18 @@
       [:client-request [:catn [:client :gcp.iam-policy.policies.core/client] [:request :gcp.iam-policy.v2/CreatePolicyRequest]]]]})
 
 (dwim/defdwim ->CreatePolicyAsync
-  {:facade    gcp.iam-policy.policies/create-policy-async
-   :cmd       :gcp.iam-policy.policies.core/CreatePolicyAsync
-   :arities   CreatePolicyAsync-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/CreatePolicyAsync))
-                    (cond-> {:op :gcp.iam-policy.policies.core/CreatePolicyAsync
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-policy.policies/create-policy-async
+   :cmd         :gcp.iam-policy.policies.core/CreatePolicyAsync
+   :group       :policies
+   :semantics   #{:async :create :admin-iam}
+   :returns     {:doc "OperationFuture<Policy, PolicyOperationMetadata>"}
+   :java/method {:class "com.google.iam.v2.PoliciesClient" :method "createPolicyAsync"}
+   :arities     CreatePolicyAsync-arities
+   :normalize   (fn [{:keys [cmd client request]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/CreatePolicyAsync))
+                      (cond-> {:op      :gcp.iam-policy.policies.core/CreatePolicyAsync
+                               :request request}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policies.core/CreatePolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)
@@ -115,19 +108,25 @@
 (def ^:private DeletePolicyAsync-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-policy.policies.core/DeletePolicyAsync]]]
-      [:request [:catn [:request :gcp.iam-policy.v2/DeletePolicyRequest]]]]
+      [:request [:catn [:request :gcp.iam-policy.v2/DeletePolicyRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-policy.policies.core/client] [:request :gcp.iam-policy.v2/DeletePolicyRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-policy.policies.core/client] [:request :gcp.iam-policy.v2/DeletePolicyRequest]]]
+      [:client-name [:catn [:client :gcp.iam-policy.policies.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->DeletePolicyAsync
-  {:facade    gcp.iam-policy.policies/delete-policy-async
-   :cmd       :gcp.iam-policy.policies.core/DeletePolicyAsync
-   :arities   DeletePolicyAsync-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/DeletePolicyAsync))
-                    (cond-> {:op :gcp.iam-policy.policies.core/DeletePolicyAsync
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-policy.policies/delete-policy-async
+   :cmd         :gcp.iam-policy.policies.core/DeletePolicyAsync
+   :group       :policies
+   :semantics   #{:async :destructive :admin-iam}
+   :returns     {:doc "OperationFuture<Policy, PolicyOperationMetadata>"}
+   :java/method {:class "com.google.iam.v2.PoliciesClient" :method "deletePolicyAsync"}
+   :arities     DeletePolicyAsync-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/DeletePolicyAsync))
+                      (cond-> {:op      :gcp.iam-policy.policies.core/DeletePolicyAsync
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policies.core/DeletePolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)
@@ -136,71 +135,30 @@
     response))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! GetHttpJsonOperationsClient
-
-(def ^:private GetHttpJsonOperationsClient-arities
-  {0 [:catn]
-   1 [:altn
-      [:cmd [:catn [:cmd :gcp.iam-policy.policies.core/GetHttpJsonOperationsClient]]]
-      [:client [:catn [:client :gcp.iam-policy.policies.core/client]]]]})
-
-(dwim/defdwim ->GetHttpJsonOperationsClient
-  {:facade    gcp.iam-policy.policies/get-http-json-operations-client
-   :cmd       :gcp.iam-policy.policies.core/GetHttpJsonOperationsClient
-   :arities   GetHttpJsonOperationsClient-arities
-   :normalize (fn [{:keys [cmd client]}]
-                (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/GetHttpJsonOperationsClient))
-                    (cond-> {:op :gcp.iam-policy.policies.core/GetHttpJsonOperationsClient}
-                      (some? client) (assoc :client client))))})
-
-(defmethod execute! :gcp.iam-policy.policies.core/GetHttpJsonOperationsClient [{c :client}]
-  (let [cli (client c)
-        response (.getHttpJsonOperationsClient cli)]
-    (longrunning/OperationsClient-to-edn response)))
-
-#!----------------------------------------------------------------------------------------------------------------------
-#! GetOperationsClient
-
-(def ^:private GetOperationsClient-arities
-  {0 [:catn]
-   1 [:altn
-      [:cmd [:catn [:cmd :gcp.iam-policy.policies.core/GetOperationsClient]]]
-      [:client [:catn [:client :gcp.iam-policy.policies.core/client]]]]})
-
-(dwim/defdwim ->GetOperationsClient
-  {:facade    gcp.iam-policy.policies/get-operations-client
-   :cmd       :gcp.iam-policy.policies.core/GetOperationsClient
-   :arities   GetOperationsClient-arities
-   :normalize (fn [{:keys [cmd client]}]
-                (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/GetOperationsClient))
-                    (cond-> {:op :gcp.iam-policy.policies.core/GetOperationsClient}
-                      (some? client) (assoc :client client))))})
-
-(defmethod execute! :gcp.iam-policy.policies.core/GetOperationsClient [{c :client}]
-  (let [cli (client c)
-        response (.getOperationsClient cli)]
-    ;; Returns com.google.longrunning.OperationsClient handle directly (refine if unwrapping/to-edn is desired)
-    response))
-
-#!----------------------------------------------------------------------------------------------------------------------
 #! GetPolicy
 
 (def ^:private GetPolicy-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-policy.policies.core/GetPolicy]]]
-      [:request [:catn [:request :gcp.iam-policy.v2/GetPolicyRequest]]]]
+      [:request [:catn [:request :gcp.iam-policy.v2/GetPolicyRequest]]]
+      [:name [:catn [:name :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-policy.policies.core/client] [:request :gcp.iam-policy.v2/GetPolicyRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-policy.policies.core/client] [:request :gcp.iam-policy.v2/GetPolicyRequest]]]
+      [:client-name [:catn [:client :gcp.iam-policy.policies.core/client] [:name :string]]]]})
 
 (dwim/defdwim ->GetPolicy
-  {:facade    gcp.iam-policy.policies/get-policy
-   :cmd       :gcp.iam-policy.policies.core/GetPolicy
-   :arities   GetPolicy-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/GetPolicy))
-                    (cond-> {:op :gcp.iam-policy.policies.core/GetPolicy
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-policy.policies/get-policy
+   :cmd         :gcp.iam-policy.policies.core/GetPolicy
+   :group       :policies
+   :semantics   #{:sync :blocking :read-only}
+   :returns     {:schema :gcp.iam-policy.v2/Policy}
+   :java/method {:class "com.google.iam.v2.PoliciesClient" :method "getPolicy"}
+   :arities     GetPolicy-arities
+   :normalize   (fn [{:keys [cmd client request name]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/GetPolicy))
+                      (cond-> {:op      :gcp.iam-policy.policies.core/GetPolicy
+                               :request (or request {:name name})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policies.core/GetPolicy [{c :client :keys [request]}]
   (let [cli (client c)
@@ -213,25 +171,30 @@
 (def ^:private ListPolicies-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.iam-policy.policies.core/ListPolicies]]]
-      [:request [:catn [:request :gcp.iam-policy.v2/ListPoliciesRequest]]]]
+      [:request [:catn [:request :gcp.iam-policy.v2/ListPoliciesRequest]]]
+      [:parent [:catn [:parent :string]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-policy.policies.core/client] [:request :gcp.iam-policy.v2/ListPoliciesRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-policy.policies.core/client] [:request :gcp.iam-policy.v2/ListPoliciesRequest]]]
+      [:client-parent [:catn [:client :gcp.iam-policy.policies.core/client] [:parent :string]]]]})
 
 (dwim/defdwim ->ListPolicies
-  {:facade    gcp.iam-policy.policies/list-policies
-   :cmd       :gcp.iam-policy.policies.core/ListPolicies
-   :arities   ListPolicies-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/ListPolicies))
-                    (cond-> {:op :gcp.iam-policy.policies.core/ListPolicies
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-policy.policies/list-policies
+   :cmd         :gcp.iam-policy.policies.core/ListPolicies
+   :group       :policies
+   :semantics   #{:lazy :read-only}
+   :returns     {:collection :lazy-seq :schema :gcp.iam-policy.v2/Policy}
+   :java/method {:class "com.google.iam.v2.PoliciesClient" :method "listPolicies"}
+   :arities     ListPolicies-arities
+   :normalize   (fn [{:keys [cmd client request parent]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/ListPolicies))
+                      (cond-> {:op      :gcp.iam-policy.policies.core/ListPolicies
+                               :request (or request {:parent parent})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policies.core/ListPolicies [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listPolicies cli (ListPoliciesRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map Policy/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! UpdatePolicyAsync
@@ -244,14 +207,18 @@
       [:client-request [:catn [:client :gcp.iam-policy.policies.core/client] [:request :gcp.iam-policy.v2/UpdatePolicyRequest]]]]})
 
 (dwim/defdwim ->UpdatePolicyAsync
-  {:facade    gcp.iam-policy.policies/update-policy-async
-   :cmd       :gcp.iam-policy.policies.core/UpdatePolicyAsync
-   :arities   UpdatePolicyAsync-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/UpdatePolicyAsync))
-                    (cond-> {:op :gcp.iam-policy.policies.core/UpdatePolicyAsync
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-policy.policies/update-policy-async
+   :cmd         :gcp.iam-policy.policies.core/UpdatePolicyAsync
+   :group       :policies
+   :semantics   #{:async :update :admin-iam}
+   :returns     {:doc "OperationFuture<Policy, PolicyOperationMetadata>"}
+   :java/method {:class "com.google.iam.v2.PoliciesClient" :method "updatePolicyAsync"}
+   :arities     UpdatePolicyAsync-arities
+   :normalize   (fn [{:keys [cmd client request]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-policy.policies.core/UpdatePolicyAsync))
+                      (cond-> {:op      :gcp.iam-policy.policies.core/UpdatePolicyAsync
+                               :request request}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policies.core/UpdatePolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)

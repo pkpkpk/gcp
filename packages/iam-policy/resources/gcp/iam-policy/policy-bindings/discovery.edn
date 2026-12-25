@@ -1,0 +1,65 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.iam-policy.policy-bindings,
+ :service "policy-bindings",
+ :sdk-version "1.103.0",
+ :ops
+ {gcp.iam-policy.policy-bindings/create-policy-binding-async
+  {:cmd :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync,
+   :group :policy-bindings,
+   :semantics #{:async :create :admin-iam},
+   :returns {:doc "OperationFuture<PolicyBinding, OperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v3.PolicyBindingsClient",
+    :method "createPolicyBindingAsync"}},
+  gcp.iam-policy.policy-bindings/delete-policy-binding-async
+  {:cmd :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync,
+   :group :policy-bindings,
+   :semantics #{:async :destructive :admin-iam},
+   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v3.PolicyBindingsClient",
+    :method "deletePolicyBindingAsync"}},
+  gcp.iam-policy.policy-bindings/get-http-json-operations-client
+  {:cmd
+   :gcp.iam-policy.policy-bindings.core/GetHttpJsonOperationsClient},
+  gcp.iam-policy.policy-bindings/get-operations-client
+  {:cmd :gcp.iam-policy.policy-bindings.core/GetOperationsClient},
+  gcp.iam-policy.policy-bindings/get-policy-binding
+  {:cmd :gcp.iam-policy.policy-bindings.core/GetPolicyBinding,
+   :group :policy-bindings,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.iam-policy.v3/PolicyBinding},
+   :java/method
+   {:class "com.google.iam.v3.PolicyBindingsClient",
+    :method "getPolicyBinding"}},
+  gcp.iam-policy.policy-bindings/list-policy-bindings
+  {:cmd :gcp.iam-policy.policy-bindings.core/ListPolicyBindings,
+   :group :policy-bindings,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.iam-policy.v3/PolicyBinding},
+   :java/method
+   {:class "com.google.iam.v3.PolicyBindingsClient",
+    :method "listPolicyBindings"}},
+  gcp.iam-policy.policy-bindings/search-target-policy-bindings
+  {:cmd
+   :gcp.iam-policy.policy-bindings.core/SearchTargetPolicyBindings,
+   :group :policy-bindings,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.iam-policy.v3/PolicyBinding},
+   :java/method
+   {:class "com.google.iam.v3.PolicyBindingsClient",
+    :method "searchTargetPolicyBindings"}},
+  gcp.iam-policy.policy-bindings/update-policy-binding-async
+  {:cmd :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync,
+   :group :policy-bindings,
+   :semantics #{:async :update :admin-iam},
+   :returns {:doc "OperationFuture<PolicyBinding, OperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v3.PolicyBindingsClient",
+    :method "updatePolicyBindingAsync"}}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "10af02c8-4092-5be7-ba1b-5a1e9d627ca0"}}

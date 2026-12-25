@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.ServiceAccount"
    :gcp.dev/certification
-     {:base-seed 1798113626013
+     {:base-seed 1798145828683
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798113626013 :standard 1798113626014 :stress 1798113626015}
+        {:smoke 1798145828683 :standard 1798145828684 :stress 1798145828685}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T12:00:26.804336834Z"}}
+      :timestamp "2026-12-24T20:57:09.950200222Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 ServiceAccount ServiceAccount$Builder]))
 

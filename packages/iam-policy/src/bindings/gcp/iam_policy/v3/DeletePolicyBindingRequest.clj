@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.DeletePolicyBindingRequest"
    :gcp.dev/certification
-     {:base-seed 1798113770687
+     {:base-seed 1798145906984
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798113770687 :standard 1798113770688 :stress 1798113770689}
+        {:smoke 1798145906984 :standard 1798145906985 :stress 1798145906986}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T12:02:51.506276816Z"}}
+      :timestamp "2026-12-24T20:58:28.125581785Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.iam.v3 DeletePolicyBindingRequest
             DeletePolicyBindingRequest$Builder]))

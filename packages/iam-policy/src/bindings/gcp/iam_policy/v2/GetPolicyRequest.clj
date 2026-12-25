@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v2.GetPolicyRequest"
    :gcp.dev/certification
-     {:base-seed 1798113795146
+     {:base-seed 1798145935756
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798113795146 :standard 1798113795147 :stress 1798113795148}
+        {:smoke 1798145935756 :standard 1798145935757 :stress 1798145935758}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T12:03:16.023676456Z"}}
+      :timestamp "2026-12-24T20:58:56.880799799Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.iam.v2 GetPolicyRequest GetPolicyRequest$Builder]))
 

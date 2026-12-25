@@ -1,0 +1,52 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.iam-policy.policies,
+ :service "policies",
+ :sdk-version "1.103.0",
+ :ops
+ {gcp.iam-policy.policies/create-policy-async
+  {:cmd :gcp.iam-policy.policies.core/CreatePolicyAsync,
+   :group :policies,
+   :semantics #{:async :create :admin-iam},
+   :returns {:doc "OperationFuture<Policy, PolicyOperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v2.PoliciesClient",
+    :method "createPolicyAsync"}},
+  gcp.iam-policy.policies/delete-policy-async
+  {:cmd :gcp.iam-policy.policies.core/DeletePolicyAsync,
+   :group :policies,
+   :semantics #{:async :destructive :admin-iam},
+   :returns {:doc "OperationFuture<Policy, PolicyOperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v2.PoliciesClient",
+    :method "deletePolicyAsync"}},
+  gcp.iam-policy.policies/get-http-json-operations-client
+  {:cmd :gcp.iam-policy.policies.core/GetHttpJsonOperationsClient},
+  gcp.iam-policy.policies/get-operations-client
+  {:cmd :gcp.iam-policy.policies.core/GetOperationsClient},
+  gcp.iam-policy.policies/get-policy
+  {:cmd :gcp.iam-policy.policies.core/GetPolicy,
+   :group :policies,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.iam-policy.v2/Policy},
+   :java/method
+   {:class "com.google.iam.v2.PoliciesClient", :method "getPolicy"}},
+  gcp.iam-policy.policies/list-policies
+  {:cmd :gcp.iam-policy.policies.core/ListPolicies,
+   :group :policies,
+   :semantics #{:lazy :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.iam-policy.v2/Policy},
+   :java/method
+   {:class "com.google.iam.v2.PoliciesClient",
+    :method "listPolicies"}},
+  gcp.iam-policy.policies/update-policy-async
+  {:cmd :gcp.iam-policy.policies.core/UpdatePolicyAsync,
+   :group :policies,
+   :semantics #{:async :update :admin-iam},
+   :returns {:doc "OperationFuture<Policy, PolicyOperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v2.PoliciesClient",
+    :method "updatePolicyAsync"}}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "3dd88731-149b-53e7-8f28-e780edc283d7"}}

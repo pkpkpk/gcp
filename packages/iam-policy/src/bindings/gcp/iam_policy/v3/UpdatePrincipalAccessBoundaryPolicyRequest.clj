@@ -5,18 +5,20 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.UpdatePrincipalAccessBoundaryPolicyRequest"
    :gcp.dev/certification
-     {:base-seed 1798113815875
+     {:base-seed 1798147433790
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798113815875 :standard 1798113815876 :stress 1798113815877}
+        {:smoke 1798147433790 :standard 1798147433791 :stress 1798147433792}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T12:03:36.826718698Z"}}
-  (:require [gcp.global :as global]
+      :timestamp "2026-12-24T21:23:54.868126747Z"}}
+  (:require [gcp.foreign.com.google.protobuf :as protobuf]
+            [gcp.global :as global]
             [gcp.iam-policy.v3.PrincipalAccessBoundaryPolicy :as
              PrincipalAccessBoundaryPolicy])
   (:import [com.google.iam.v3 UpdatePrincipalAccessBoundaryPolicyRequest
-            UpdatePrincipalAccessBoundaryPolicyRequest$Builder]))
+            UpdatePrincipalAccessBoundaryPolicyRequest$Builder]
+           [com.google.protobuf FieldMask]))
 
 (declare from-edn to-edn)
 
@@ -31,6 +33,9 @@
         builder
         (PrincipalAccessBoundaryPolicy/from-edn
           (get arg :principalAccessBoundaryPolicy))))
+    (when (some? (get arg :updateMask))
+      (.setUpdateMask builder
+                      (protobuf/FieldMask-from-edn (get arg :updateMask))))
     (when (some? (get arg :validateOnly))
       (.setValidateOnly builder (get arg :validateOnly)))
     (.build builder)))
@@ -45,6 +50,8 @@
     (cond-> {:principalAccessBoundaryPolicy
                (PrincipalAccessBoundaryPolicy/to-edn
                  (.getPrincipalAccessBoundaryPolicy arg))}
+      (.hasUpdateMask arg) (assoc :updateMask
+                             (protobuf/FieldMask-to-edn (.getUpdateMask arg)))
       (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
 
 (def schema
@@ -60,6 +67,13 @@
      :setter-doc
        "<pre>\nRequired. The principal access boundary policy to update.\n\nThe principal access boundary policy's `name` field is used to identify the\npolicy to update.\n</pre>\n\n<code>\n.google.iam.v3.PrincipalAccessBoundaryPolicy principal_access_boundary_policy = 1 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
     :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy]
+   [:updateMask
+    {:optional true,
+     :getter-doc
+       "<pre>\nOptional. The list of fields to update\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 3 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The updateMask.",
+     :setter-doc
+       "<pre>\nOptional. The list of fields to update\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 3 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+    :gcp.foreign.com.google.protobuf/FieldMask]
    [:validateOnly
     {:optional true,
      :getter-doc

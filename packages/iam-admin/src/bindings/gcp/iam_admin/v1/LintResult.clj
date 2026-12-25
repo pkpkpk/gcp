@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.LintResult"
    :gcp.dev/certification
-     {:base-seed 1798113617893
+     {:base-seed 1798145821651
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798113617893 :standard 1798113617894 :stress 1798113617895}
+        {:smoke 1798145821651 :standard 1798145821652 :stress 1798145821653}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T12:00:18.661579871Z"}}
+      :timestamp "2026-12-24T20:57:02.870971966Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 LintResult LintResult$Builder
             LintResult$Level LintResult$Severity]))

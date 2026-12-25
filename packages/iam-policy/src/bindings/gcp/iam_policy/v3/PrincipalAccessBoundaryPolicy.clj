@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.PrincipalAccessBoundaryPolicy"
    :gcp.dev/certification
-     {:base-seed 1798113766384
+     {:base-seed 1798145901248
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798113766384 :standard 1798113766385 :stress 1798113766386}
+        {:smoke 1798145901248 :standard 1798145901249 :stress 1798145901250}
       :protocol-hash
         "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T12:02:47.286627511Z"}}
+      :timestamp "2026-12-24T20:58:22.430566524Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.iam-policy.v3.PrincipalAccessBoundaryPolicyDetails :as

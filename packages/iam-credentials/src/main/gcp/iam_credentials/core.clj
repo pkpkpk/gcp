@@ -76,17 +76,24 @@
       [:cmd [:catn [:cmd :gcp.iam-credentials.core/GenerateAccessToken]]]
       [:request [:catn [:request :gcp.iam-credentials.v1/GenerateAccessTokenRequest]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-credentials.core/client] [:request :gcp.iam-credentials.v1/GenerateAccessTokenRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-credentials.core/client] [:request :gcp.iam-credentials.v1/GenerateAccessTokenRequest]]]
+      [:name-scope [:catn [:name :string] [:scope [:sequential :string]]]]]
+   3 [:altn
+      [:client-name-scope [:catn [:client :gcp.iam-credentials.core/client] [:name :string] [:scope [:sequential :string]]]]]})
 
 (dwim/defdwim ->GenerateAccessToken
-  {:facade    gcp.iam-credentials/generate-access-token
-   :cmd       :gcp.iam-credentials.core/GenerateAccessToken
-   :arities   GenerateAccessToken-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-credentials.core/GenerateAccessToken))
-                    (cond-> {:op :gcp.iam-credentials.core/GenerateAccessToken
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-credentials/generate-access-token
+   :cmd         :gcp.iam-credentials.core/GenerateAccessToken
+   :group       :tokens
+   :semantics   #{:sync :blocking}
+   :returns     {:schema :gcp.iam-credentials.v1/GenerateAccessTokenResponse}
+   :java/method {:class "com.google.cloud.iam.credentials.v1.IamCredentialsClient" :method "generateAccessToken"}
+   :arities     GenerateAccessToken-arities
+   :normalize   (fn [{:keys [cmd client request name scope]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-credentials.core/GenerateAccessToken))
+                      (cond-> {:op      :gcp.iam-credentials.core/GenerateAccessToken
+                               :request (or request {:name name :scope scope})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-credentials.core/GenerateAccessToken [{c :client :keys [request]}]
   (let [cli (client c)
@@ -101,17 +108,24 @@
       [:cmd [:catn [:cmd :gcp.iam-credentials.core/GenerateIdToken]]]
       [:request [:catn [:request :gcp.iam-credentials.v1/GenerateIdTokenRequest]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-credentials.core/client] [:request :gcp.iam-credentials.v1/GenerateIdTokenRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-credentials.core/client] [:request :gcp.iam-credentials.v1/GenerateIdTokenRequest]]]
+      [:name-audience [:catn [:name :string] [:audience :string]]]]
+   3 [:altn
+      [:client-name-audience [:catn [:client :gcp.iam-credentials.core/client] [:name :string] [:audience :string]]]]})
 
 (dwim/defdwim ->GenerateIdToken
-  {:facade    gcp.iam-credentials/generate-id-token
-   :cmd       :gcp.iam-credentials.core/GenerateIdToken
-   :arities   GenerateIdToken-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-credentials.core/GenerateIdToken))
-                    (cond-> {:op :gcp.iam-credentials.core/GenerateIdToken
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-credentials/generate-id-token
+   :cmd         :gcp.iam-credentials.core/GenerateIdToken
+   :group       :tokens
+   :semantics   #{:sync :blocking}
+   :returns     {:schema :gcp.iam-credentials.v1/GenerateIdTokenResponse}
+   :java/method {:class "com.google.cloud.iam.credentials.v1.IamCredentialsClient" :method "generateIdToken"}
+   :arities     GenerateIdToken-arities
+   :normalize   (fn [{:keys [cmd client request name audience]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-credentials.core/GenerateIdToken))
+                      (cond-> {:op      :gcp.iam-credentials.core/GenerateIdToken
+                               :request (or request {:name name :audience audience})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-credentials.core/GenerateIdToken [{c :client :keys [request]}]
   (let [cli (client c)
@@ -126,17 +140,24 @@
       [:cmd [:catn [:cmd :gcp.iam-credentials.core/SignBlob]]]
       [:request [:catn [:request :gcp.iam-credentials.v1/SignBlobRequest]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-credentials.core/client] [:request :gcp.iam-credentials.v1/SignBlobRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-credentials.core/client] [:request :gcp.iam-credentials.v1/SignBlobRequest]]]
+      [:name-payload [:catn [:name :string] [:payload :gcp.foreign.com.google.protobuf/ByteString]]]]
+   3 [:altn
+      [:client-name-payload [:catn [:client :gcp.iam-credentials.core/client] [:name :string] [:payload :gcp.foreign.com.google.protobuf/ByteString]]]]})
 
 (dwim/defdwim ->SignBlob
-  {:facade    gcp.iam-credentials/sign-blob
-   :cmd       :gcp.iam-credentials.core/SignBlob
-   :arities   SignBlob-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-credentials.core/SignBlob))
-                    (cond-> {:op :gcp.iam-credentials.core/SignBlob
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-credentials/sign-blob
+   :cmd         :gcp.iam-credentials.core/SignBlob
+   :group       :signing
+   :semantics   #{:sync :blocking}
+   :returns     {:schema :gcp.iam-credentials.v1/SignBlobResponse}
+   :java/method {:class "com.google.cloud.iam.credentials.v1.IamCredentialsClient" :method "signBlob"}
+   :arities     SignBlob-arities
+   :normalize   (fn [{:keys [cmd client request name payload]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-credentials.core/SignBlob))
+                      (cond-> {:op      :gcp.iam-credentials.core/SignBlob
+                               :request (or request {:name name :payload payload})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-credentials.core/SignBlob [{c :client :keys [request]}]
   (let [cli (client c)
@@ -151,17 +172,24 @@
       [:cmd [:catn [:cmd :gcp.iam-credentials.core/SignJwt]]]
       [:request [:catn [:request :gcp.iam-credentials.v1/SignJwtRequest]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.iam-credentials.core/client] [:request :gcp.iam-credentials.v1/SignJwtRequest]]]]})
+      [:client-request [:catn [:client :gcp.iam-credentials.core/client] [:request :gcp.iam-credentials.v1/SignJwtRequest]]]
+      [:name-payload [:catn [:name :string] [:payload :string]]]]
+   3 [:altn
+      [:client-name-payload [:catn [:client :gcp.iam-credentials.core/client] [:name :string] [:payload :string]]]]})
 
 (dwim/defdwim ->SignJwt
-  {:facade    gcp.iam-credentials/sign-jwt
-   :cmd       :gcp.iam-credentials.core/SignJwt
-   :arities   SignJwt-arities
-   :normalize (fn [{:keys [cmd client request]}]
-                (or (some-> cmd (assoc :op :gcp.iam-credentials.core/SignJwt))
-                    (cond-> {:op :gcp.iam-credentials.core/SignJwt
-                             :request request}
-                      (some? client) (assoc :client client))))})
+  {:facade      gcp.iam-credentials/sign-jwt
+   :cmd         :gcp.iam-credentials.core/SignJwt
+   :group       :signing
+   :semantics   #{:sync :blocking}
+   :returns     {:schema :gcp.iam-credentials.v1/SignJwtResponse}
+   :java/method {:class "com.google.cloud.iam.credentials.v1.IamCredentialsClient" :method "signJwt"}
+   :arities     SignJwt-arities
+   :normalize   (fn [{:keys [cmd client request name payload]}]
+                  (or (some-> cmd (assoc :op :gcp.iam-credentials.core/SignJwt))
+                      (cond-> {:op      :gcp.iam-credentials.core/SignJwt
+                               :request (or request {:name name :payload payload})}
+                        (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-credentials.core/SignJwt [{c :client :keys [request]}]
   (let [cli (client c)

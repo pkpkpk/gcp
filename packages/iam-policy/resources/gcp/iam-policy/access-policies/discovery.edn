@@ -1,0 +1,65 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.iam-policy.access-policies,
+ :service "access-policies",
+ :sdk-version "1.103.0",
+ :ops
+ {gcp.iam-policy.access-policies/create-access-policy-async
+  {:cmd :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync,
+   :group :access-policies,
+   :semantics #{:async :create :admin-iam},
+   :returns {:doc "OperationFuture<AccessPolicy, OperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v3.AccessPoliciesClient",
+    :method "createAccessPolicyAsync"}},
+  gcp.iam-policy.access-policies/delete-access-policy-async
+  {:cmd :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync,
+   :group :access-policies,
+   :semantics #{:async :destructive :admin-iam},
+   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v3.AccessPoliciesClient",
+    :method "deleteAccessPolicyAsync"}},
+  gcp.iam-policy.access-policies/get-access-policy
+  {:cmd :gcp.iam-policy.access-policies.core/GetAccessPolicy,
+   :group :access-policies,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.iam-policy.v3/AccessPolicy},
+   :java/method
+   {:class "com.google.iam.v3.AccessPoliciesClient",
+    :method "getAccessPolicy"}},
+  gcp.iam-policy.access-policies/get-http-json-operations-client
+  {:cmd
+   :gcp.iam-policy.access-policies.core/GetHttpJsonOperationsClient},
+  gcp.iam-policy.access-policies/get-operations-client
+  {:cmd :gcp.iam-policy.access-policies.core/GetOperationsClient},
+  gcp.iam-policy.access-policies/list-access-policies
+  {:cmd :gcp.iam-policy.access-policies.core/ListAccessPolicies,
+   :group :access-policies,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.iam-policy.v3/AccessPolicy},
+   :java/method
+   {:class "com.google.iam.v3.AccessPoliciesClient",
+    :method "listAccessPolicies"}},
+  gcp.iam-policy.access-policies/search-access-policy-bindings
+  {:cmd
+   :gcp.iam-policy.access-policies.core/SearchAccessPolicyBindings,
+   :group :access-policies,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.iam-policy.v3/PolicyBinding},
+   :java/method
+   {:class "com.google.iam.v3.AccessPoliciesClient",
+    :method "searchAccessPolicyBindings"}},
+  gcp.iam-policy.access-policies/update-access-policy-async
+  {:cmd :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync,
+   :group :access-policies,
+   :semantics #{:async :update :admin-iam},
+   :returns {:doc "OperationFuture<AccessPolicy, OperationMetadata>"},
+   :java/method
+   {:class "com.google.iam.v3.AccessPoliciesClient",
+    :method "updateAccessPolicyAsync"}}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "2349a6b3-d124-52d5-8f60-ef17ffbdff47"}}

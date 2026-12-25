@@ -48,11 +48,11 @@
                                                 'bytes?
                                                 (g/instance-schema java.nio.ByteBuffer)]
 
-   :gcp.foreign.com.google.protobuf/FieldMask  [:map
-                                                {:closed true
-                                                 :gcp/category :protobuf-message
-                                                 :gcp.foreign/fqcn "com.google.protobuf.FieldMask"}
-                                                [:paths [:vector :string]]]
+   :gcp.foreign.com.google.protobuf/FieldMask  [:vector
+                                                {:class 'com.google.protobuf.FieldMask
+                                                 :doc "schema for com.google.protobuf.FieldMask"
+                                                 :gen/max 2}
+                                                :string]
 
    :gcp.foreign.com.google.protobuf/ProtocolStringList [:sequential {:class 'com.google.protobuf.ProtocolStringList
                                                                      :doc "schema for com.google.protobuf.ProtocolStringList"
@@ -208,12 +208,12 @@
   (if (instance? FieldMask arg)
     arg
     (let [builder (FieldMask/newBuilder)]
-      (when (seq (:paths arg))
-        (.addAllPaths builder (:paths arg)))
+      (when (seq arg)
+        (.addAllPaths builder arg))
       (.build builder))))
 
 (defn FieldMask-to-edn [^FieldMask arg]
   (when arg
-    {:paths (vec (.getPathsList arg))}))
+    (vec (.getPathsList arg))))
 
 (g/include-registry! "gcp.foreign.com.google.protobuf" registry)

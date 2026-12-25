@@ -1,0 +1,42 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.iam-credentials,
+ :service "iam-credentials",
+ :sdk-version "2.106.0",
+ :ops
+ {gcp.iam-credentials/generate-access-token
+  {:cmd :gcp.iam-credentials.core/GenerateAccessToken,
+   :group :tokens,
+   :semantics #{:sync :blocking},
+   :returns
+   {:schema :gcp.iam-credentials.v1/GenerateAccessTokenResponse},
+   :java/method
+   {:class "com.google.cloud.iam.credentials.v1.IamCredentialsClient",
+    :method "generateAccessToken"}},
+  gcp.iam-credentials/generate-id-token
+  {:cmd :gcp.iam-credentials.core/GenerateIdToken,
+   :group :tokens,
+   :semantics #{:sync :blocking},
+   :returns {:schema :gcp.iam-credentials.v1/GenerateIdTokenResponse},
+   :java/method
+   {:class "com.google.cloud.iam.credentials.v1.IamCredentialsClient",
+    :method "generateIdToken"}},
+  gcp.iam-credentials/sign-blob
+  {:cmd :gcp.iam-credentials.core/SignBlob,
+   :group :signing,
+   :semantics #{:sync :blocking},
+   :returns {:schema :gcp.iam-credentials.v1/SignBlobResponse},
+   :java/method
+   {:class "com.google.cloud.iam.credentials.v1.IamCredentialsClient",
+    :method "signBlob"}},
+  gcp.iam-credentials/sign-jwt
+  {:cmd :gcp.iam-credentials.core/SignJwt,
+   :group :signing,
+   :semantics #{:sync :blocking},
+   :returns {:schema :gcp.iam-credentials.v1/SignJwtResponse},
+   :java/method
+   {:class "com.google.cloud.iam.credentials.v1.IamCredentialsClient",
+    :method "signJwt"}}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "00facaec-41d4-5a3c-912f-f035ffd2605e"}}

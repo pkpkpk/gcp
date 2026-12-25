@@ -46,19 +46,38 @@
        :source-hash
          "5df0912764ea4d2ff97ac579081ba530ff9e60020105271d5d9201cc69e61424"}}}
   (:require [gcp.global :as global]
-            [gcp.foreign.com.google.protobuf :as protobuf])
-  (:import (com.google.iam.v1 Policy GetIamPolicyRequest SetIamPolicyRequest TestIamPermissionsRequest TestIamPermissionsResponse)))
+            [gcp.foreign.com.google.protobuf :as protobuf]
+            [gcp.foreign.com.google.type :as gtype])
+  (:import (com.google.iam.v1 Binding Policy GetIamPolicyRequest SetIamPolicyRequest TestIamPermissionsRequest TestIamPermissionsResponse)))
+
+;; Binding
+(defn Binding-from-edn [arg]
+  (if (instance? Binding arg)
+    arg
+    (let [builder (Binding/newBuilder)]
+      (when-some [v (:role arg)] (.setRole builder v))
+      (when (seq (:members arg)) (.addAllMembers builder (:members arg)))
+      (when-some [v (:condition arg)] (.setCondition builder (gtype/Expr-from-edn v)))
+      (.build builder))))
+
+(defn Binding-to-edn [^Binding arg]
+  (when arg
+    (cond-> {:role (.getRole arg)
+             :members (into [] (.getMembersList arg))}
+      (.hasCondition arg) (assoc :condition (gtype/Expr-to-edn (.getCondition arg))))))
 
 ;; Policy
 (defn Policy-from-edn [arg]
   (let [builder (Policy/newBuilder)]
     (when-some [v (:version arg)] (.setVersion builder v))
     (when-some [v (:etag arg)] (.setEtag builder (protobuf/ByteString-from-edn v)))
+    (when (seq (:bindings arg)) (.addAllBindings builder (mapv Binding-from-edn (:bindings arg))))
     (.build builder)))
 
 (defn Policy-to-edn [^Policy arg]
-  {:version (.getVersion arg)
-   :etag (protobuf/ByteString-to-edn (.getEtag arg))})
+  (cond-> {:version (.getVersion arg)
+           :etag (protobuf/ByteString-to-edn (.getEtag arg))}
+    (pos? (.getBindingsCount arg)) (assoc :bindings (mapv Binding-to-edn (.getBindingsList arg)))))
 
 ;; GetIamPolicyRequest
 (defn GetIamPolicyRequest-from-edn [arg]
@@ -102,9 +121,14 @@
 
 (global/include-registry!
  "gcp.foreign.com.google.iam.v1"
- {::Policy [:map
+ {::Binding [:map
+             [:role :string]
+             [:members [:sequential :string]]
+             [:condition {:optional true} :gcp.foreign.com.google.type/Expr]]
+  ::Policy [:map
             [:version [:int {:min 0 :max 3}]]
-            [:etag :gcp.foreign.com.google.protobuf/ByteString]]
+            [:etag :gcp.foreign.com.google.protobuf/ByteString]
+            [:bindings {:optional true} [:sequential ::Binding]]]
   ::GetIamPolicyRequest [:map
                          [:resource :string]]
   ::SetIamPolicyRequest [:map
