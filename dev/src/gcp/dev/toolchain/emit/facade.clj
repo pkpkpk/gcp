@@ -662,6 +662,7 @@
                       (for [{:keys [facade-ns core-ns generated?] :or {generated? true}} facades
                             :when generated?
                             :let [_         (require core-ns)
+                                  _         (try (require facade-ns :reload) (catch Throwable _ nil))
                                   cmds      (dwim-commands core-ns)
                                   disc-meta (read-discovery-edn (facade-discovery-file pkg facade-ns))
                                   expected  (facade-hash {:facade-ns facade-ns

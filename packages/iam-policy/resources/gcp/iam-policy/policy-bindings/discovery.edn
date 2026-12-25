@@ -19,11 +19,6 @@
    :java/method
    {:class "com.google.iam.v3.PolicyBindingsClient",
     :method "deletePolicyBindingAsync"}},
-  gcp.iam-policy.policy-bindings/get-http-json-operations-client
-  {:cmd
-   :gcp.iam-policy.policy-bindings.core/GetHttpJsonOperationsClient},
-  gcp.iam-policy.policy-bindings/get-operations-client
-  {:cmd :gcp.iam-policy.policy-bindings.core/GetOperationsClient},
   gcp.iam-policy.policy-bindings/get-policy-binding
   {:cmd :gcp.iam-policy.policy-bindings.core/GetPolicyBinding,
    :group :policy-bindings,
@@ -62,4 +57,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "10af02c8-4092-5be7-ba1b-5a1e9d627ca0"}}
+  :hash "0445bc9f-67b2-5f02-a5a6-6cbca134b7be"}}

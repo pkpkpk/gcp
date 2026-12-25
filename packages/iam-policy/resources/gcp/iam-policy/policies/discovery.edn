@@ -19,10 +19,6 @@
    :java/method
    {:class "com.google.iam.v2.PoliciesClient",
     :method "deletePolicyAsync"}},
-  gcp.iam-policy.policies/get-http-json-operations-client
-  {:cmd :gcp.iam-policy.policies.core/GetHttpJsonOperationsClient},
-  gcp.iam-policy.policies/get-operations-client
-  {:cmd :gcp.iam-policy.policies.core/GetOperationsClient},
   gcp.iam-policy.policies/get-policy
   {:cmd :gcp.iam-policy.policies.core/GetPolicy,
    :group :policies,
@@ -49,4 +45,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "3dd88731-149b-53e7-8f28-e780edc283d7"}}
+  :hash "1fa72238-2823-5ff9-aeed-12d659161e36"}}

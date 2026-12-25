@@ -27,11 +27,6 @@
    :java/method
    {:class "com.google.iam.v3.AccessPoliciesClient",
     :method "getAccessPolicy"}},
-  gcp.iam-policy.access-policies/get-http-json-operations-client
-  {:cmd
-   :gcp.iam-policy.access-policies.core/GetHttpJsonOperationsClient},
-  gcp.iam-policy.access-policies/get-operations-client
-  {:cmd :gcp.iam-policy.access-policies.core/GetOperationsClient},
   gcp.iam-policy.access-policies/list-access-policies
   {:cmd :gcp.iam-policy.access-policies.core/ListAccessPolicies,
    :group :access-policies,
@@ -62,4 +57,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2349a6b3-d124-52d5-8f60-ef17ffbdff47"}}
+  :hash "0b88b65b-1191-5a55-8996-35e275dad96f"}}

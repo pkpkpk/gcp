@@ -15,13 +15,19 @@
    [gcp.iam-policy.principal-access-boundary-policies.core :as pab-core])
   (:import
    (com.google.api.gax.rpc NotFoundException)
-   (com.google.cloud ServiceOptions)))
+   (com.google.auth.oauth2 GoogleCredentials ServiceAccountCredentials)))
 
 (defn test-project []
   (or (System/getenv "GOOGLE_CLOUD_PROJECT")
       (System/getenv "GCP_PROJECT")
       (System/getenv "GCLOUD_PROJECT")
-      (ServiceOptions/getDefaultProjectId)))
+      (try
+        (let [creds (GoogleCredentials/getApplicationDefault)]
+          (or (when (instance? ServiceAccountCredentials creds)
+                (.getProjectId ^ServiceAccountCredentials creds))
+              (.getQuotaProjectId creds)))
+        (catch Throwable _ nil))
+      (throw (ex-info "Set GOOGLE_CLOUD_PROJECT (or GCP_PROJECT / GCLOUD_PROJECT)" {}))))
 
 (deftest facade-metadata-test
   (testing "all 4 facades expose discover and build-info"

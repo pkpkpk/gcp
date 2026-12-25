@@ -1,0 +1,12 @@
+{:unit
+ {:hash "1e6e3d4a-9bc1-55bb-9995-841b4a59384f",
+  :pkg-hash
+  "e8c42512e65ded919af03583773594c411e94a3ab72d1d4c29a5129b9bf18755",
+  :global-hash
+  "5926f9581477de2efffb4c66e9b2a1f8e10d6b1faa11482e8264ea4a62403191",
+  :sdk-version "2.106.0",
+  :test-ns gcp.iam-credentials.tests,
+  :passed? true,
+  :exit 0,
+  :timestamp "2026-12-25T11:41:35.385681825Z",
+  :summary {:test 3, :pass 22, :fail 0, :error 0, :type :summary}}}

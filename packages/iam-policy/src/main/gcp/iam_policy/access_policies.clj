@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.access-policies
-  {:gcp.dev/facade-hash "309e3e81-de47-568b-a776-7ae39994cd28"}
+  {:gcp.dev/facade-hash "06b8174d-89ce-54ce-80cb-efa10755ae92"}
   (:require
    [gcp.iam-policy.access-policies.core :as core]
    [gcp.global.discovery :as discovery]
@@ -227,58 +227,3 @@ See Also:
                 (gcp.global/explain :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync <args>)"
   [& args]
   (core/execute! (core/->UpdateAccessPolicyAsync (vec args))))
-
-#!----------------------------------------------------------------------------------------------------------------------
-#! OPERATIONS
-
-(defn get-http-json-operations-client
-  "Invokes gcp.iam-policy.access-policies/get-http-json-operations-client.
-
-Preferred:
-  (gcp.iam-policy.access-policies/get-http-json-operations-client {})
-
-Arities:
-  0 args:
-    (gcp.iam-policy.access-policies/get-http-json-operations-client)
-  1 arg:
-    (gcp.iam-policy.access-policies/get-http-json-operations-client <cmd>)
-    (gcp.iam-policy.access-policies/get-http-json-operations-client <client>)
-
-Parameters:
-  <client> :gcp.iam-policy.access-policies.core/client — A AccessPoliciesClient instance, AccessPoliciesSettings map/instance, or nil for the default client.
-  <cmd>    :gcp.iam-policy.access-policies.core/GetHttpJsonOperationsClient — {:client :gcp.iam-policy.access-policies.core/client (opt), :op {:= :gcp.iam-policy.access-policies.core/GetHttpJsonOperationsClient} (opt)}
-
-See Also:
-  Validate:     (gcp.iam-policy.access-policies/discover :validate 'get-http-json-operations-client [...])
-  Schemas:      (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/GetHttpJsonOperationsClient {:depth 2})
-                (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/client {:depth 2})
-                (gcp.global/get-schema :gcp.iam-policy.access-policies.core/GetHttpJsonOperationsClient)
-                (gcp.global/explain :gcp.iam-policy.access-policies.core/GetHttpJsonOperationsClient <args>)"
-  [& args]
-  (core/execute! (core/->GetHttpJsonOperationsClient (vec args))))
-
-(defn get-operations-client
-  "Invokes gcp.iam-policy.access-policies/get-operations-client.
-
-Preferred:
-  (gcp.iam-policy.access-policies/get-operations-client {})
-
-Arities:
-  0 args:
-    (gcp.iam-policy.access-policies/get-operations-client)
-  1 arg:
-    (gcp.iam-policy.access-policies/get-operations-client <cmd>)
-    (gcp.iam-policy.access-policies/get-operations-client <client>)
-
-Parameters:
-  <client> :gcp.iam-policy.access-policies.core/client — A AccessPoliciesClient instance, AccessPoliciesSettings map/instance, or nil for the default client.
-  <cmd>    :gcp.iam-policy.access-policies.core/GetOperationsClient — {:client :gcp.iam-policy.access-policies.core/client (opt), :op {:= :gcp.iam-policy.access-policies.core/GetOperationsClient} (opt)}
-
-See Also:
-  Validate:     (gcp.iam-policy.access-policies/discover :validate 'get-operations-client [...])
-  Schemas:      (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/GetOperationsClient {:depth 2})
-                (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/client {:depth 2})
-                (gcp.global/get-schema :gcp.iam-policy.access-policies.core/GetOperationsClient)
-                (gcp.global/explain :gcp.iam-policy.access-policies.core/GetOperationsClient <args>)"
-  [& args]
-  (core/execute! (core/->GetOperationsClient (vec args))))

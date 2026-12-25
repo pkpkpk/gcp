@@ -9,8 +9,7 @@
    [gcp.iam-admin.core :as core])
   (:import
    (com.google.api.gax.rpc FailedPreconditionException NotFoundException PermissionDeniedException)
-   (com.google.auth.oauth2 GoogleCredentials)
-   (com.google.cloud ServiceOptions)
+   (com.google.auth.oauth2 GoogleCredentials ServiceAccountCredentials)
    (java.security KeyPairGenerator)
    (java.util Base64)))
 
@@ -18,7 +17,13 @@
   (or (System/getenv "GOOGLE_CLOUD_PROJECT")
       (System/getenv "GCP_PROJECT")
       (System/getenv "GCLOUD_PROJECT")
-      (ServiceOptions/getDefaultProjectId)))
+      (try
+        (let [creds (GoogleCredentials/getApplicationDefault)]
+          (or (when (instance? ServiceAccountCredentials creds)
+                (.getProjectId ^ServiceAccountCredentials creds))
+              (.getQuotaProjectId creds)))
+        (catch Throwable _ nil))
+      (throw (ex-info "Set GOOGLE_CLOUD_PROJECT (or GCP_PROJECT / GCLOUD_PROJECT)" {}))))
 
 (defn test-principal []
   (or (System/getenv "GCP_BIGQUERY_TEST_PRINCIPAL")

@@ -23,12 +23,6 @@
    :java/method
    {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
     :method "deletePrincipalAccessBoundaryPolicyAsync"}},
-  gcp.iam-policy.principal-access-boundary-policies/get-http-json-operations-client
-  {:cmd
-   :gcp.iam-policy.principal-access-boundary-policies.core/GetHttpJsonOperationsClient},
-  gcp.iam-policy.principal-access-boundary-policies/get-operations-client
-  {:cmd
-   :gcp.iam-policy.principal-access-boundary-policies.core/GetOperationsClient},
   gcp.iam-policy.principal-access-boundary-policies/get-principal-access-boundary-policy
   {:cmd
    :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy,
@@ -73,4 +67,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "357dcbf2-596f-5f33-8f26-24208826df8d"}}
+  :hash "1afcfabf-566e-5186-b287-076f1d56432c"}}
