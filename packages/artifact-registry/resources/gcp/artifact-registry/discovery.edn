@@ -1,0 +1,1059 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.artifact-registry,
+ :service "artifact-registry",
+ :sdk-version "1.105.0",
+ :discovery-url
+ "https://artifactregistry.googleapis.com/$discovery/rest?version=v1",
+ :ops
+ {gcp.artifact-registry/batch-delete-versions-async
+  {:cmd :gcp.artifact-registry.core/BatchDeleteVersionsAsync,
+   :group :versions,
+   :semantics #{:async :destructive},
+   :returns
+   {:doc "OperationFuture<Empty, BatchDeleteVersionsMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "batchDeleteVersionsAsync"},
+   :summary
+   "Deletes multiple artifact versions across a repository asynchronously and returns a long-running operation future.",
+   :pitfalls
+   ["Destructive operation: permanently deletes specified package versions unless validateOnly is set to true."
+    "Returns a long-running OperationFuture; calling .get() blocks until the operation completes on GCP."],
+   :preferred
+   ["(gcp.artifact-registry/batch-delete-versions-async {:names [\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\"]})"
+    "(gcp.artifact-registry/batch-delete-versions-async nil {:parent \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\" :names [\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\"]})"],
+   :examples-code
+   [";; Perform a dry-run validation before batch deleting artifact versions\n(gcp.artifact-registry/batch-delete-versions-async\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\"\n   :names [\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\"]\n   :validateOnly true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/create-attachment-async
+  {:cmd :gcp.artifact-registry.core/CreateAttachmentAsync,
+   :group :attachments,
+   :semantics #{:async :create},
+   :returns {:doc "OperationFuture<Attachment, OperationMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "createAttachmentAsync"},
+   :summary
+   "Creates an attachment for an Artifact Registry resource asynchronously. Returns an OperationFuture that resolves to the created attachment once completed.",
+   :pitfalls
+   ["Returns a long-running OperationFuture; call `.get` to wait for completion and retrieve the created attachment."
+    "Map keys must use exact camelCase keywords (e.g. `:attachmentId`, `:attachmentNamespace`)."],
+   :preferred
+   ["(gcp.artifact-registry/create-attachment-async {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :attachmentId \"my-attachment\" :attachment {:target \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\" :files [\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\"]}})"
+    "(gcp.artifact-registry/create-attachment-async {:request {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :attachmentId \"my-attachment\" :attachment {:target \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\" :files [\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\"]}}})"],
+   :examples-code
+   [";; Asynchronously create an attachment and block until completed\n(-> (gcp.artifact-registry/create-attachment-async\n      {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n       :attachmentId \"sbom-attachment\"\n       :attachment {:target \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\"\n                    :files [\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\"]\n                    :type \"application/vnd.spdx+json\"}})\n    .get)"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/create-repository-async
+  {:cmd :gcp.artifact-registry.core/CreateRepositoryAsync,
+   :group :repositories,
+   :semantics #{:async :create},
+   :returns {:doc "OperationFuture<Repository, OperationMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "createRepositoryAsync"},
+   :summary
+   "Asynchronously creates a repository in the specified project and location, returning an OperationFuture that resolves once creation is complete.",
+   :pitfalls
+   ["Returns an OperationFuture for a long-running operation; call `.get` on the result to block for completion."
+    "Request maps require camelCase keys (`:parent`, `:repositoryId`, `:repository`)."],
+   :preferred
+   ["(gcp.artifact-registry/create-repository-async {:parent \"projects/my-project/locations/us-central1\" :repositoryId \"my-repo\" :repository {:format \"DOCKER\"}})"
+    "(gcp.artifact-registry/create-repository-async nil {:parent \"projects/my-project/locations/us-central1\" :repositoryId \"my-repo\" :repository {:format \"DOCKER\"}})"],
+   :examples-code
+   [";; Asynchronously create a Docker repository and wait for completion\n(-> (gcp.artifact-registry/create-repository-async\n      {:parent \"projects/my-project/locations/us-central1\"\n       :repositoryId \"my-docker-repo\"\n       :repository {:format \"DOCKER\"\n                    :description \"My Docker repository\"}})\n    .get)"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/create-rule
+  {:cmd :gcp.artifact-registry.core/CreateRule,
+   :group :rules,
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Rule},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "createRule"},
+   :summary "Creates a rule for an Artifact Registry repository.",
+   :preferred
+   ["(gcp.artifact-registry/create-rule {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :ruleId \"rule-1\" :rule {:action \"ALLOW\" :operation \"DOWNLOAD\"}})"
+    "(gcp.artifact-registry/create-rule {:request {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :ruleId \"rule-1\" :rule {:action \"ALLOW\" :operation \"DOWNLOAD\"}}})"],
+   :examples-code
+   [";; Create a download rule for a repository\n(gcp.artifact-registry/create-rule {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :ruleId \"rule-1\" :rule {:action \"ALLOW\" :operation \"DOWNLOAD\"}})\n;; => {:name \"projects/my-project/locations/us-central1/repositories/my-repo/rules/rule-1\", :action \"ALLOW\", :operation \"DOWNLOAD\"}"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/create-tag
+  {:cmd :gcp.artifact-registry.core/CreateTag,
+   :group :tags,
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Tag},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "createTag"},
+   :summary
+   "Creates a tag in Artifact Registry associated with a package version.",
+   :pitfalls
+   ["Tag IDs and package names with special characters outside [a-zA-Z0-9\\-._~:@] must be URL-encoded."],
+   :preferred
+   ["(gcp.artifact-registry/create-tag {:parent \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\", :tagId \"v1.0.0\", :tag {:version \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0.0\"}})"
+    "(gcp.artifact-registry/create-tag {:request {:parent \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\", :tagId \"v1.0.0\", :tag {:version \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0.0\"}}})"],
+   :examples-code
+   [";; Create a tag pointing to a package version\n(gcp.artifact-registry/create-tag {:parent \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\", :tagId \"v1.0.0\", :tag {:version \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0.0\"}})\n;; => {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/v1.0.0\", :version \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0.0\"}"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/delete-attachment-async
+  {:cmd :gcp.artifact-registry.core/DeleteAttachmentAsync,
+   :group :attachments,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "deleteAttachmentAsync"},
+   :summary
+   "Deletes an attachment asynchronously, returning an OperationFuture that finishes when the attachment is deleted.",
+   :preferred
+   ["(gcp.artifact-registry/delete-attachment-async {:request {:name \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\"}})"
+    "(gcp.artifact-registry/delete-attachment-async \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\")"],
+   :examples-code
+   [";; Delete an attachment by name asynchronously\n(gcp.artifact-registry/delete-attachment-async \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/delete-file-async
+  {:cmd :gcp.artifact-registry.core/DeleteFileAsync,
+   :group :files,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "deleteFileAsync"},
+   :summary
+   "Deletes a file and all of its content asynchronously. Only allowed on generic repositories.",
+   :preferred
+   ["(gcp.artifact-registry/delete-file-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\"})"
+    "(gcp.artifact-registry/delete-file-async nil {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\"})"],
+   :examples-code
+   [";; Delete a file asynchronously using a request map\n(gcp.artifact-registry/delete-file-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/delete-package-async
+  {:cmd :gcp.artifact-registry.core/DeletePackageAsync,
+   :group :packages,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "deletePackageAsync"},
+   :summary
+   "Deletes a package and all of its versions and tags. Returns a long-running operation future that completes once the package has been deleted.",
+   :pitfalls
+   ["Destructive operation: permanently deletes the package along with all contained versions and tags."
+    "Returns a GAX OperationFuture object; call .get to block until the operation completes."],
+   :preferred
+   ["(gcp.artifact-registry/delete-package-async \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\")"
+    "(gcp.artifact-registry/delete-package-async {:request {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\"}})"],
+   :examples-code
+   [";; Delete a package by name string\n(gcp.artifact-registry/delete-package-async \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\")"
+    ";; Delete a package via request map\n(gcp.artifact-registry/delete-package-async {:request {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\"}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/delete-repository-async
+  {:cmd :gcp.artifact-registry.core/DeleteRepositoryAsync,
+   :group :repositories,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "deleteRepositoryAsync"},
+   :summary
+   "Deletes a repository and all of its contents asynchronously, returning an operation that finishes when complete.",
+   :preferred
+   ["(gcp.artifact-registry/delete-repository-async \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/delete-repository-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo\"})"],
+   :examples-code
+   [";; Delete a repository by its resource name\n(gcp.artifact-registry/delete-repository-async \"projects/my-project/locations/us-central1/repositories/my-repo\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/delete-rule
+  {:cmd :gcp.artifact-registry.core/DeleteRule,
+   :group :rules,
+   :semantics #{:sync :destructive :blocking},
+   :returns {:doc "nil"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "deleteRule"},
+   :summary "Deletes a rule.",
+   :preferred
+   ["(gcp.artifact-registry/delete-rule \"projects/my-project/locations/us-central1/repositories/my-repo/rules/my-rule\")"
+    "(gcp.artifact-registry/delete-rule nil {:name \"projects/my-project/locations/us-central1/repositories/my-repo/rules/my-rule\"})"],
+   :examples-code
+   [";; Delete an artifact registry rule by name\n(gcp.artifact-registry/delete-rule \"projects/my-project/locations/us-central1/repositories/my-repo/rules/my-rule\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/delete-tag
+  {:cmd :gcp.artifact-registry.core/DeleteTag,
+   :group :tags,
+   :semantics #{:sync :destructive :blocking},
+   :returns {:doc "nil"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "deleteTag"},
+   :summary "Deletes a tag from a package in Artifact Registry.",
+   :pitfalls
+   ["Destructive operation: permanently deletes the specified tag."
+    "Requires artifactregistry.tags.delete IAM permission."],
+   :preferred
+   ["(gcp.artifact-registry/delete-tag \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/v1.0.0\")"
+    "(gcp.artifact-registry/delete-tag {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/v1.0.0\"})"],
+   :examples-code
+   [";; Delete a tag by tag resource name\n(gcp.artifact-registry/delete-tag\n  \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/v1.0.0\")"
+    ";; Delete a tag using a request map\n(gcp.artifact-registry/delete-tag\n  {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/v1.0.0\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/delete-version-async
+  {:cmd :gcp.artifact-registry.core/DeleteVersionAsync,
+   :group :versions,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "deleteVersionAsync"},
+   :summary
+   "Deletes a version and all of its content asynchronously, returning an OperationFuture.",
+   :pitfalls
+   ["A version that is tagged may not be deleted by default unless force is set to true."],
+   :preferred
+   ["(gcp.artifact-registry/delete-version-async \"projects/p/locations/l/repositories/r/packages/pk/versions/v\")"
+    "(gcp.artifact-registry/delete-version-async {:name \"projects/p/locations/l/repositories/r/packages/pk/versions/v\" :force true})"],
+   :examples-code
+   [";; Delete a version by name asynchronously\n(gcp.artifact-registry/delete-version-async \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\")"
+    ";; Delete a version with force enabled via a request map\n(gcp.artifact-registry/delete-version-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\" :force true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/export-artifact-async
+  {:cmd :gcp.artifact-registry.core/ExportArtifactAsync,
+   :group :artifacts,
+   :semantics #{:async},
+   :returns
+   {:doc
+    "OperationFuture<ExportArtifactResponse, ExportArtifactMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "exportArtifactAsync"},
+   :summary
+   "Exports an artifact to a Cloud Storage bucket asynchronously, returning an OperationFuture.",
+   :pitfalls
+   ["Only one of :gcsPath may be present."
+    "Only one of :sourceTag or :sourceVersion may be present."
+    "Requires a valid :repository in the format projects/{project}/locations/{location}/repositories/{repository}."],
+   :preferred
+   ["(gcp.artifact-registry/export-artifact-async {:request {:repository \"projects/my-project/locations/us-central1/repositories/my-repo\"}})"],
+   :examples-code
+   [";; Export an artifact using a source version\n(gcp.artifact-registry/export-artifact-async {:request {:repository \"projects/my-project/locations/us-central1/repositories/my-repo\" :sourceVersion \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\"}})"
+    ";; Export an artifact with an explicit client and GCS destination path\n(gcp.artifact-registry/export-artifact-async nil {:repository \"projects/my-project/locations/us-central1/repositories/my-repo\" :sourceTag \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/latest\" :gcsPath \"my-bucket/path\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-attachment
+  {:cmd :gcp.artifact-registry.core/GetAttachment,
+   :group :attachments,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Attachment},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getAttachment"},
+   :summary "Gets an attachment.",
+   :preferred
+   ["(gcp.artifact-registry/get-attachment \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-attachment\")"
+    "(gcp.artifact-registry/get-attachment {:name \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-attachment\"})"],
+   :examples-code
+   [";; Get an attachment by its resource name\n(gcp.artifact-registry/get-attachment \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-attachment\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-docker-image
+  {:cmd :gcp.artifact-registry.core/GetDockerImage,
+   :group :docker-images,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/DockerImage},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getDockerImage"},
+   :summary "Gets a docker image.",
+   :preferred
+   ["(gcp.artifact-registry/get-docker-image \"projects/my-project/locations/us-central1/repositories/my-repo/dockerImages/my-image:latest\")"
+    "(gcp.artifact-registry/get-docker-image {:name \"projects/my-project/locations/us-central1/repositories/my-repo/dockerImages/my-image:latest\"})"],
+   :examples-code
+   [";; Get a docker image by its resource name\n(gcp.artifact-registry/get-docker-image \"projects/my-project/locations/us-central1/repositories/my-repo/dockerImages/my-image:latest\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-file
+  {:cmd :gcp.artifact-registry.core/GetFile,
+   :group :files,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/File},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getFile"},
+   :summary "Gets a file from Artifact Registry.",
+   :preferred
+   ["(gcp.artifact-registry/get-file \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\")"
+    "(gcp.artifact-registry/get-file {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\"})"],
+   :examples-code
+   [";; Retrieve a file by its resource name\n(gcp.artifact-registry/get-file \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-iam-policy
+  {:cmd :gcp.artifact-registry.core/GetIamPolicy,
+   :group :iam,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getIamPolicy"},
+   :summary "Gets the IAM policy for a given resource.",
+   :preferred
+   ["(gcp.artifact-registry/get-iam-policy \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/get-iam-policy nil {:resource \"projects/my-project/locations/us-central1/repositories/my-repo\"})"],
+   :examples-code
+   ["(gcp.artifact-registry/get-iam-policy \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/get-iam-policy {:request {:resource \"projects/my-project/locations/us-central1/repositories/my-repo\"}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-location
+  {:cmd :gcp.artifact-registry.core/GetLocation,
+   :group :locations,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.foreign.com.google.cloud.location/Location},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getLocation"},
+   :summary "Gets information about a location in Artifact Registry.",
+   :preferred
+   ["(gcp.artifact-registry/get-location {:name \"projects/my-project/locations/us-central1\"})"
+    "(gcp.artifact-registry/get-location nil {:name \"projects/my-project/locations/us-central1\"})"],
+   :examples-code
+   [";; Get location details\n(gcp.artifact-registry/get-location {:name \"projects/my-project/locations/us-central1\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-maven-artifact
+  {:cmd :gcp.artifact-registry.core/GetMavenArtifact,
+   :group :maven-artifacts,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/MavenArtifact},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getMavenArtifact"},
+   :summary "Gets a maven artifact.",
+   :preferred
+   ["(gcp.artifact-registry/get-maven-artifact \"projects/my-project/locations/us-central1/repositories/my-repo/mavenArtifacts/my-artifact\")"
+    "(gcp.artifact-registry/get-maven-artifact {:name \"projects/my-project/locations/us-central1/repositories/my-repo/mavenArtifacts/my-artifact\"})"],
+   :examples-code
+   [";; Get a maven artifact by its resource name\n(gcp.artifact-registry/get-maven-artifact \"projects/my-project/locations/us-central1/repositories/my-repo/mavenArtifacts/my-artifact\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-npm-package
+  {:cmd :gcp.artifact-registry.core/GetNpmPackage,
+   :group :npm-packages,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/NpmPackage},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getNpmPackage"},
+   :summary "Gets an npm package from Artifact Registry.",
+   :preferred
+   ["(gcp.artifact-registry/get-npm-package \"projects/my-project/locations/us-central1/repositories/my-repo/npmPackages/my-package\")"
+    "(gcp.artifact-registry/get-npm-package {:name \"projects/my-project/locations/us-central1/repositories/my-repo/npmPackages/my-package\"})"],
+   :examples-code
+   [";; Get an npm package by resource name string\n(gcp.artifact-registry/get-npm-package \"projects/my-project/locations/us-central1/repositories/my-repo/npmPackages/my-package\")"
+    ";; Get an npm package using a request map\n(gcp.artifact-registry/get-npm-package {:name \"projects/my-project/locations/us-central1/repositories/my-repo/npmPackages/my-package\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-package
+  {:cmd :gcp.artifact-registry.core/GetPackage,
+   :group :packages,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Package},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getPackage"},
+   :summary "Gets a package from Artifact Registry.",
+   :preferred
+   ["(gcp.artifact-registry/get-package \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\")"
+    "(gcp.artifact-registry/get-package {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\"})"],
+   :examples-code
+   [";; Get a package by its resource name\n(gcp.artifact-registry/get-package \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-project-settings
+  {:cmd :gcp.artifact-registry.core/GetProjectSettings,
+   :group :settings,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/ProjectSettings},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getProjectSettings"},
+   :summary
+   "Retrieves the project settings for an Artifact Registry project.",
+   :preferred
+   ["(gcp.artifact-registry/get-project-settings {:name \"projects/my-project/projectSettings\"})"
+    "(gcp.artifact-registry/get-project-settings {:client nil :request {:name \"projects/my-project/projectSettings\"}})"],
+   :examples-code
+   [";; Get project settings using the project settings resource name\n(gcp.artifact-registry/get-project-settings \"projects/my-project/projectSettings\")"
+    ";; Get project settings using a request map and explicit client configuration\n(gcp.artifact-registry/get-project-settings nil {:name \"projects/my-project/projectSettings\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-python-package
+  {:cmd :gcp.artifact-registry.core/GetPythonPackage,
+   :group :python-packages,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/PythonPackage},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getPythonPackage"},
+   :summary "Gets a python package.",
+   :preferred
+   ["(gcp.artifact-registry/get-python-package {:request {:name \"projects/my-project/locations/us-central1/repositories/my-repo/pythonPackages/my-package\"}})"
+    "(gcp.artifact-registry/get-python-package \"projects/my-project/locations/us-central1/repositories/my-repo/pythonPackages/my-package\")"],
+   :examples-code
+   [";; Get a Python package by its resource name\n(gcp.artifact-registry/get-python-package \"projects/my-project/locations/us-central1/repositories/my-repo/pythonPackages/my-package\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-repository
+  {:cmd :gcp.artifact-registry.core/GetRepository,
+   :group :repositories,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Repository},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getRepository"},
+   :summary "Retrieves a repository from Artifact Registry.",
+   :preferred
+   ["(gcp.artifact-registry/get-repository \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/get-repository {:name \"projects/my-project/locations/us-central1/repositories/my-repo\"})"],
+   :examples-code
+   [";; Get a repository by its resource name string\n(gcp.artifact-registry/get-repository \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    ";; Get a repository using a request map\n(gcp.artifact-registry/get-repository {:name \"projects/my-project/locations/us-central1/repositories/my-repo\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-rule
+  {:cmd :gcp.artifact-registry.core/GetRule,
+   :group :rules,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Rule},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getRule"},
+   :summary "Gets a rule.",
+   :preferred
+   ["(gcp.artifact-registry/get-rule \"projects/my-project/locations/us-central1/repositories/my-repo/rules/my-rule\")"
+    "(gcp.artifact-registry/get-rule nil {:name \"projects/my-project/locations/us-central1/repositories/my-repo/rules/my-rule\"})"],
+   :examples-code
+   [";; Retrieve a rule by its resource name\n(gcp.artifact-registry/get-rule \"projects/my-project/locations/us-central1/repositories/my-repo/rules/my-rule\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-tag
+  {:cmd :gcp.artifact-registry.core/GetTag,
+   :group :tags,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Tag},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getTag"},
+   :summary "Gets a tag by its resource name.",
+   :preferred
+   ["(gcp.artifact-registry/get-tag \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/my-tag\")"
+    "(gcp.artifact-registry/get-tag {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/my-tag\"})"],
+   :examples-code
+   ["(gcp.artifact-registry/get-tag \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/my-tag\")"
+    "(gcp.artifact-registry/get-tag {:request {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/my-tag\"}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-version
+  {:cmd :gcp.artifact-registry.core/GetVersion,
+   :group :versions,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Version},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getVersion"},
+   :summary
+   "Retrieves a specified version of an artifact in Artifact Registry.",
+   :preferred
+   ["(gcp.artifact-registry/get-version \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/my-version\")"
+    "(gcp.artifact-registry/get-version {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/my-version\" :view \"BASIC\"})"],
+   :examples-code
+   [";; Retrieve a version by name\n(gcp.artifact-registry/get-version \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\")"
+    ";; Retrieve a version using a request map with view\n(gcp.artifact-registry/get-version {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\" :view \"FULL\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/get-vpcsc-config
+  {:cmd :gcp.artifact-registry.core/GetVPCSCConfig,
+   :group :vpcsc,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/VPCSCConfig},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "getVPCSCConfig"},
+   :summary "Retrieves the VPC Service Controls config for a project.",
+   :preferred
+   ["(gcp.artifact-registry/get-vpcsc-config {:request {:name \"projects/my-project/locations/my-location/vpcscConfig\"}})"
+    "(gcp.artifact-registry/get-vpcsc-config \"projects/my-project/locations/my-location/vpcscConfig\")"],
+   :examples-code
+   [";; Get the VPCSC config using a request map\n(gcp.artifact-registry/get-vpcsc-config {:request {:name \"projects/my-project/locations/us-central1/vpcscConfig\"}})"
+    ";; Get the VPCSC config by resource name string\n(gcp.artifact-registry/get-vpcsc-config \"projects/my-project/locations/us-central1/vpcscConfig\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/import-apt-artifacts-async
+  {:cmd :gcp.artifact-registry.core/ImportAptArtifactsAsync,
+   :group :apt,
+   :semantics #{:async :create},
+   :returns
+   {:doc
+    "OperationFuture<ImportAptArtifactsResponse, ImportAptArtifactsMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "importAptArtifactsAsync"},
+   :summary
+   "Imports Apt artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.",
+   :pitfalls
+   ["Returns an OperationFuture; call `.get` to block until completion or inspect the operation status."
+    "Imported artifacts that conflict with existing resources in the repository are silently ignored."],
+   :preferred
+   ["(gcp.artifact-registry/import-apt-artifacts-async {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :gcsSource {:uris [\"gs://my-bucket/package.deb\"]}})"
+    "(gcp.artifact-registry/import-apt-artifacts-async nil {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :gcsSource {:uris [\"gs://my-bucket/package.deb\"]}})"],
+   :examples-code
+   [";; Import Apt package files from GCS into an Artifact Registry repository\n(gcp.artifact-registry/import-apt-artifacts-async\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n   :gcsSource {:uris [\"gs://my-bucket/package.deb\"]}})"
+    ";; Import Apt packages using explicit client config\n(gcp.artifact-registry/import-apt-artifacts-async\n  nil\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n   :gcsSource {:uris [\"gs://my-bucket/package.deb\"] :useWildcards false}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/import-yum-artifacts-async
+  {:cmd :gcp.artifact-registry.core/ImportYumArtifactsAsync,
+   :group :yum,
+   :semantics #{:async :create},
+   :returns
+   {:doc
+    "OperationFuture<ImportYumArtifactsResponse, ImportYumArtifactsMetadata>"},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "importYumArtifactsAsync"},
+   :summary
+   "Imports Yum (RPM) artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.",
+   :pitfalls
+   ["Returns an OperationFuture; calling .get() or dereferencing blocks until completion and throws ExecutionException on failure."
+    "Requires both Artifact Registry write permissions on the parent repository and Storage Object Viewer permissions on the source GCS bucket."],
+   :preferred
+   ["(gcp.artifact-registry/import-yum-artifacts-async {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :gcsSource {:uris [\"gs://my-bucket/package.rpm\"]}})"
+    "(gcp.artifact-registry/import-yum-artifacts-async nil {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :gcsSource {:uris [\"gs://my-bucket/package.rpm\"]}})"],
+   :examples-code
+   [";; Asynchronously import RPM packages from GCS using wildcards\n(gcp.artifact-registry/import-yum-artifacts-async\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n   :gcsSource {:uris [\"gs://my-bucket/packages/*.rpm\"]\n               :useWildcards true}})"
+    "edge"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-attachments
+  {:cmd :gcp.artifact-registry.core/ListAttachments,
+   :group :attachments,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/Attachment},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listAttachments"},
+   :summary "Lists attachments.",
+   :preferred
+   ["(gcp.artifact-registry/list-attachments \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/list-attachments {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :pageSize 50})"],
+   :examples-code
+   [";; List attachments for a repository\n(gcp.artifact-registry/list-attachments \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    ";; List attachments with filter and page size\n(gcp.artifact-registry/list-attachments {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :filter \"type=VULNERABILITY\" :pageSize 100})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-docker-images
+  {:cmd :gcp.artifact-registry.core/ListDockerImages,
+   :group :docker-images,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/DockerImage},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listDockerImages"},
+   :summary "Lists docker images in the Artifact Registry.",
+   :preferred
+   ["(gcp.artifact-registry/list-docker-images \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/list-docker-images {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :pageSize 50})"],
+   :examples-code
+   [";; List docker images by parent path string\n(gcp.artifact-registry/list-docker-images \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    ";; List docker images with a request map\n(gcp.artifact-registry/list-docker-images {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :pageSize 10})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-files
+  {:cmd :gcp.artifact-registry.core/ListFiles,
+   :group :files,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/File},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listFiles"},
+   :summary "Lists files within an Artifact Registry repository.",
+   :pitfalls
+   ["Returns a lazy sequence or iterable wrapper; pagination may be required for large result sets via pageToken."
+    "The parent string must follow the format projects/{project}/locations/{location}/repositories/{repository}."],
+   :preferred
+   ["(gcp.artifact-registry/list-files \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/list-files {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"})"],
+   :examples-code
+   [";; List files in a repository with a filter\n(gcp.artifact-registry/list-files {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :filter \"name=\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file.txt\\\"\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-locations
+  {:cmd :gcp.artifact-registry.core/ListLocations,
+   :group :locations,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:lazy-seq :gcp.foreign.com.google.cloud.location/Location},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listLocations"},
+   :summary
+   "Lists information about the supported locations for an Artifact Registry service.",
+   :pitfalls
+   ["Returns a lazy sequence or pager object; ensure iteration handles pagination tokens correctly."
+    "Java camelCase keys are required in the request map (:pageSize, :pageToken)."
+    "Fails if the parent resource name is malformed or unauthorized."],
+   :preferred
+   ["(gcp.artifact-registry/list-locations {:name \"projects/my-project\" :filter \"\" :pageSize 50 :pageToken \"\"})"
+    "(gcp.artifact-registry/list-locations nil {:name \"projects/my-project\" :filter \"\" :pageSize 50 :pageToken \"\"})"],
+   :examples-code
+   [";; List locations for a specific project\n(gcp.artifact-registry/list-locations {:name \"projects/my-project\" :filter \"\" :pageSize 10 :pageToken \"\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-maven-artifacts
+  {:cmd :gcp.artifact-registry.core/ListMavenArtifacts,
+   :group :maven-artifacts,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/MavenArtifact},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listMavenArtifacts"},
+   :summary "Lists maven artifacts.",
+   :preferred
+   ["(gcp.artifact-registry/list-maven-artifacts \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/list-maven-artifacts {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"})"
+    "(gcp.artifact-registry/list-maven-artifacts nil {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"})"],
+   :examples-code
+   ["(gcp.artifact-registry/list-maven-artifacts \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/list-maven-artifacts {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :pageSize 50})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-npm-packages
+  {:cmd :gcp.artifact-registry.core/ListNpmPackages,
+   :group :npm-packages,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/NpmPackage},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listNpmPackages"},
+   :summary "Lists npm packages.",
+   :pitfalls
+   ["Returns a lazy sequence or pager that may make remote network calls upon iteration."
+    "Ensure parent resource name is fully qualified (e.g., projects/.../locations/.../repositories/...)"],
+   :preferred
+   ["(gcp.artifact-registry/list-npm-packages \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/list-npm-packages {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :pageSize 50})"],
+   :examples-code
+   ["(let [packages (gcp.artifact-registry/list-npm-packages \"projects/my-project/locations/us-central1/repositories/my-repo\")]\n  (vec packages))"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-packages
+  {:cmd :gcp.artifact-registry.core/ListPackages,
+   :group :packages,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/Package},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listPackages"},
+   :summary "Lists packages in an Artifact Registry repository.",
+   :preferred
+   ["(gcp.artifact-registry/list-packages \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/list-packages nil {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"})"],
+   :examples-code
+   [";; List packages in a repository\n(gcp.artifact-registry/list-packages \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    ";; List packages with a filter and page size\n(gcp.artifact-registry/list-packages {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :pageSize 50 :filter \"name=\\\"my-package\\\"\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-python-packages
+  {:cmd :gcp.artifact-registry.core/ListPythonPackages,
+   :group :python-packages,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/PythonPackage},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listPythonPackages"},
+   :summary
+   "Lists python packages in an Artifact Registry repository.",
+   :pitfalls
+   ["Returns a lazy sequence or paged response; ensure network I/O exceptions are handled appropriately."],
+   :preferred
+   ["(gcp.artifact-registry/list-python-packages \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    "(gcp.artifact-registry/list-python-packages {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"})"],
+   :examples-code
+   [";; List python packages by parent resource name string\n(gcp.artifact-registry/list-python-packages \"projects/my-project/locations/us-central1/repositories/my-repo\")"
+    ";; List python packages using a request map with pagination\n(gcp.artifact-registry/list-python-packages {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :pageSize 50})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-repositories
+  {:cmd :gcp.artifact-registry.core/ListRepositories,
+   :group :repositories,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/Repository},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listRepositories"},
+   :summary "Lists repositories under a parent resource.",
+   :preferred
+   ["(gcp.artifact-registry/list-repositories \"projects/my-project/locations/us-central1\")"
+    "(gcp.artifact-registry/list-repositories {:parent \"projects/my-project/locations/us-central1\" :pageSize 50})"],
+   :examples-code
+   [";; List repositories in a region with a page size limit\n(gcp.artifact-registry/list-repositories {:parent \"projects/my-project/locations/us-central1\" :pageSize 50})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-rules
+  {:cmd :gcp.artifact-registry.core/ListRules,
+   :group :rules,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/Rule},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listRules"},
+   :summary "Lists rules for a given repository parent.",
+   :preferred
+   ["(gcp.artifact-registry/list-rules \"projects/p1/locations/us-central1/repositories/repo1\")"
+    "(gcp.artifact-registry/list-rules {:parent \"projects/p1/locations/us-central1/repositories/repo1\"})"],
+   :examples-code
+   ["(gcp.artifact-registry/list-rules \"projects/p1/locations/us-central1/repositories/repo1\")"
+    "(gcp.artifact-registry/list-rules {:parent \"projects/p1/locations/us-central1/repositories/repo1\" :pageSize 50})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-tags
+  {:cmd :gcp.artifact-registry.core/ListTags,
+   :group :tags,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/Tag},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listTags"},
+   :summary "Lists tags for a package in Artifact Registry.",
+   :pitfalls
+   ["Returns a lazy sequence or paged response; network IO occurs during iteration."
+    "Java interop types and camelCase keys are required in request maps."],
+   :preferred
+   ["(gcp.artifact-registry/list-tags \"projects/p1/locations/us-central1/repositories/repo1/packages/pkg1\")"
+    "(gcp.artifact-registry/list-tags {:parent \"projects/p1/locations/us-central1/repositories/repo1/packages/pkg1\" :pageSize 100})"],
+   :examples-code
+   [";; List tags by parent resource name string\n(gcp.artifact-registry/list-tags \"projects/p1/locations/us-central1/repositories/repo1/packages/pkg1\")"
+    ";; List tags using a request map with filtering and pagination\n(gcp.artifact-registry/list-tags {:parent \"projects/p1/locations/us-central1/repositories/repo1/packages/pkg1\" :filter \"name=\\\"*tag*\\\"\" :pageSize 50})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/list-versions
+  {:cmd :gcp.artifact-registry.core/ListVersions,
+   :group :versions,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.artifact-registry.v1/Version},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "listVersions"},
+   :summary "Lists versions.",
+   :preferred
+   ["(gcp.artifact-registry/list-versions \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\")"
+    "(gcp.artifact-registry/list-versions {:parent \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\" :pageSize 50})"],
+   :examples-code
+   [";; List versions for a given parent resource\n(gcp.artifact-registry/list-versions \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\")"
+    ";; List versions with options\n(gcp.artifact-registry/list-versions {:parent \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\" :pageSize 10 :view \"BASIC\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/set-iam-policy
+  {:cmd :gcp.artifact-registry.core/SetIamPolicy,
+   :group :iam,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "setIamPolicy"},
+   :summary
+   "Updates the IAM policy for a specified Artifact Registry resource, replacing the existing policy.",
+   :pitfalls
+   ["Updating an IAM policy replaces the existing policy entirely; any bindings omitted from the request policy will be removed."
+    "Concurrency control relies on the policy :etag; an outdated etag may result in overwriting concurrent updates or rejection by GCP."
+    ":resource must be a fully qualified resource string, such as \"projects/my-project/locations/us-central1/repositories/my-repo\"."],
+   :preferred
+   ["(gcp.artifact-registry/set-iam-policy {:request {:resource \"projects/my-project/locations/us-central1/repositories/my-repo\" :policy {:bindings [{:role \"roles/artifactregistry.reader\" :members [\"user:alice@example.com\"]}] :etag (com.google.protobuf.ByteString/copyFromUtf8 \"\") :version 1}}})"
+    "(gcp.artifact-registry/set-iam-policy nil {:resource \"projects/my-project/locations/us-central1/repositories/my-repo\" :policy {:bindings [{:role \"roles/artifactregistry.reader\" :members [\"user:alice@example.com\"]}] :etag (com.google.protobuf.ByteString/copyFromUtf8 \"\") :version 1}})"],
+   :examples-code
+   [";; Update the IAM policy for a repository using the 1-arg command map\n(gcp.artifact-registry/set-iam-policy {:request {:resource \"projects/my-project/locations/us-central1/repositories/my-repo\" :policy {:bindings [{:role \"roles/artifactregistry.reader\" :members [\"user:alice@example.com\"]}] :etag (com.google.protobuf.ByteString/copyFromUtf8 \"\") :version 1}}})"
+    ";; Update the IAM policy for a repository using the default client (2-arg form)\n(gcp.artifact-registry/set-iam-policy nil {:resource \"projects/my-project/locations/us-central1/repositories/my-repo\" :policy {:bindings [{:role \"roles/artifactregistry.reader\" :members [\"user:alice@example.com\"]}] :etag (com.google.protobuf.ByteString/copyFromUtf8 \"\") :version 1}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/test-iam-permissions
+  {:cmd :gcp.artifact-registry.core/TestIamPermissions,
+   :group :iam,
+   :semantics #{:sync :read-only :blocking},
+   :returns
+   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "testIamPermissions"},
+   :summary
+   "Tests whether the caller holds the specified IAM permissions on an Artifact Registry resource.",
+   :pitfalls
+   ["Resource strings must be fully qualified GCP resource names (e.g., 'projects/PROJECT/locations/LOCATION/repositories/REPOSITORY')."
+    "Returns only the subset of requested permissions that the caller actually possesses; ungranted permissions are omitted from the response."],
+   :preferred
+   ["(gcp.artifact-registry/test-iam-permissions {:resource \"projects/my-project/locations/us-central1/repositories/my-repo\" :permissions [\"artifactregistry.repositories.get\"]})"
+    "(gcp.artifact-registry/test-iam-permissions nil {:resource \"projects/my-project/locations/us-central1/repositories/my-repo\" :permissions [\"artifactregistry.repositories.get\"]})"],
+   :examples-code
+   [";; Test IAM permissions on an Artifact Registry repository\n(gcp.artifact-registry/test-iam-permissions\n {:resource \"projects/my-project/locations/us-central1/repositories/my-repo\"\n  :permissions [\"artifactregistry.repositories.get\"]})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/update-file
+  {:cmd :gcp.artifact-registry.core/UpdateFile,
+   :group :files,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/File},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "updateFile"},
+   :summary
+   "Updates a file in Artifact Registry using an update mask to specify which fields to replace.",
+   :pitfalls
+   ["Both `:file` and `:updateMask` are required in the request map."
+    "`:updateMask` must be a vector of field path strings (e.g., `[\"annotations\"]`)."],
+   :preferred
+   ["(gcp.artifact-registry/update-file {:file {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file.txt\" :annotations {\"env\" \"prod\"}} :updateMask [\"annotations\"]})"
+    "(gcp.artifact-registry/update-file nil {:file {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file.txt\" :annotations {\"env\" \"prod\"}} :updateMask [\"annotations\"]})"],
+   :examples-code
+   [";; Update a file's annotations in Artifact Registry\n(gcp.artifact-registry/update-file\n {:file {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file.txt\"\n        :annotations {\"env\" \"prod\"}}\n  :updateMask [\"annotations\"]})"],
+   :urls
+   ["https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/update-package
+  {:cmd :gcp.artifact-registry.core/UpdatePackage,
+   :group :packages,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Package},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "updatePackage"},
+   :summary "Updates a package's metadata in Artifact Registry.",
+   :pitfalls
+   ["Must specify an `:updateMask` vector (e.g., `[\"displayName\"]`) to indicate which fields should be updated."
+    "Map keys must be camelCase keywords (e.g. `:displayName`, `:updateMask`)."],
+   :preferred
+   ["(gcp.artifact-registry/update-package {:package {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\" :displayName \"Updated Package Name\"} :updateMask [\"displayName\"]})"
+    "(gcp.artifact-registry/update-package nil {:package {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\" :displayName \"Updated Package Name\"} :updateMask [\"displayName\"]})"],
+   :examples-code
+   [";; Update package display name using request map\n(gcp.artifact-registry/update-package {:package {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\" :displayName \"Updated Package Name\"} :updateMask [\"displayName\"]})\n;; => {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\", :displayName \"Updated Package Name\"}"],
+   :urls
+   ["https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/update-project-settings
+  {:cmd :gcp.artifact-registry.core/UpdateProjectSettings,
+   :group :settings,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/ProjectSettings},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "updateProjectSettings"},
+   :summary
+   "Updates Artifact Registry settings for a GCP project, such as legacy GCR redirection state.",
+   :pitfalls
+   ["Use updateMask (e.g. [\"legacyRedirectionState\"]) to ensure only specified fields are updated."
+    "In 2-arg calls, pass the request map directly as the second argument rather than wrapping it in a :request key."],
+   :preferred
+   ["(gcp.artifact-registry/update-project-settings {:projectSettings {:name \"projects/my-project/projectSettings\" :legacyRedirectionState \"REDIRECTION_FROM_GCR_IO_ENABLED\"} :updateMask [\"legacyRedirectionState\"]})"
+    "(gcp.artifact-registry/update-project-settings {:endpoint \"artifactregistry.googleapis.com:443\"} {:projectSettings {:name \"projects/my-project/projectSettings\" :legacyRedirectionState \"REDIRECTION_FROM_GCR_IO_ENABLED\"} :updateMask [\"legacyRedirectionState\"]})"],
+   :examples-code
+   [";; Update project settings to enable GCR redirection\n(gcp.artifact-registry/update-project-settings\n  {:projectSettings {:name \"projects/my-project/projectSettings\"\n                    :legacyRedirectionState \"REDIRECTION_FROM_GCR_IO_ENABLED\"}\n   :updateMask [\"legacyRedirectionState\"]})"
+    ";; Update project settings using explicit client configuration\n(gcp.artifact-registry/update-project-settings\n  {:endpoint \"artifactregistry.googleapis.com:443\"}\n  {:projectSettings {:name \"projects/my-project/projectSettings\"\n                    :legacyRedirectionState \"REDIRECTION_FROM_GCR_IO_DISABLED\"}\n   :updateMask [\"legacyRedirectionState\"]})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/update-repository
+  {:cmd :gcp.artifact-registry.core/UpdateRepository,
+   :group :repositories,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Repository},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "updateRepository"},
+   :summary
+   "Updates an existing Artifact Registry repository according to the provided update mask.",
+   :pitfalls
+   ["An updateMask (e.g., [\"description\"]) is required to specify which repository fields are modified."
+    "Throws an exception if the specified repository does not exist."],
+   :preferred
+   ["(gcp.artifact-registry/update-repository {:request {:repository {:name \"projects/my-project/locations/us-central1/repositories/my-repo\", :description \"Updated description\"}, :updateMask [\"description\"]}})"
+    "(gcp.artifact-registry/update-repository nil {:repository {:name \"projects/my-project/locations/us-central1/repositories/my-repo\", :description \"Updated description\"}, :updateMask [\"description\"]})"],
+   :examples-code
+   [";; Update the description of an existing repository\n(gcp.artifact-registry/update-repository\n {:request {:repository {:name \"projects/my-project/locations/us-central1/repositories/my-repo\"\n                         :description \"Updated repository description\"}\n            :updateMask [\"description\"]}})"],
+   :urls
+   ["https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/update-rule
+  {:cmd :gcp.artifact-registry.core/UpdateRule,
+   :group :rules,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Rule},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "updateRule"},
+   :summary "Updates a rule.",
+   :preferred
+   ["(gcp.artifact-registry/update-rule {:request {:rule {:name \"projects/p1/locations/us-central1/repositories/repo1/rules/rule1\" :action \"ALLOW\"}}})"],
+   :examples-code
+   [";; Update a rule with an update mask\n(gcp.artifact-registry/update-rule {:request {:rule {:name \"projects/p1/locations/us-central1/repositories/repo1/rules/rule1\" :action \"DENY\"} :updateMask [\"action\"]}})"],
+   :urls
+   ["https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/update-tag
+  {:cmd :gcp.artifact-registry.core/UpdateTag,
+   :group :tags,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Tag},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "updateTag"},
+   :summary "Updates a tag.",
+   :preferred
+   ["(gcp.artifact-registry/update-tag {:request {:tag {:name \"projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/tags/tag1\"}}})"],
+   :examples-code
+   [";; Update an existing tag\n(gcp.artifact-registry/update-tag {:request {:tag {:name \"projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/tags/tag1\" :version \"projects/p1/locations/us-central1/repositories/repo1/packages/pkg1/versions/sha256:5243811\"}}})"],
+   :urls
+   ["https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/update-version
+  {:cmd :gcp.artifact-registry.core/UpdateVersion,
+   :group :versions,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/Version},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "updateVersion"},
+   :summary "Updates a package version resource in Artifact Registry.",
+   :pitfalls
+   ["An updateMask should be supplied to specify which fields to update; unmasked fields are left unmodified."
+    "Requires the `artifactregistry.versions.update` IAM permission."],
+   :preferred
+   ["(gcp.artifact-registry/update-version {:version {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\"}})"
+    "(gcp.artifact-registry/update-version nil {:version {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\"}})"],
+   :examples-code
+   [";; Update a package version's description\n(gcp.artifact-registry/update-version {:updateMask [\"description\"], :version {:description \"Updated description\", :name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\"}})"
+    "\\n"
+    ";; Update a version using default client\n(gcp.artifact-registry/update-version nil {:version {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\"}})"],
+   :urls
+   ["https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.artifact-registry/update-vpcsc-config
+  {:cmd :gcp.artifact-registry.core/UpdateVPCSCConfig,
+   :group :vpcsc,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.artifact-registry.v1/VPCSCConfig},
+   :java/method
+   {:class
+    "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+    :method "updateVPCSCConfig"},
+   :summary
+   "Updates the VPC Service Controls (VPC SC) configuration for a project in Artifact Registry.",
+   :pitfalls
+   ["Keys in request maps must use camelCase."
+    "The vpcscConfig.name field should not be set in update requests."
+    "Field names inside updateMask must use snake_case protobuf field paths (e.g. \"vpcsc_policy\")."],
+   :preferred
+   ["(gcp.artifact-registry/update-vpcsc-config {:request {:vpcscConfig {:vpcscPolicy \"ALLOW\"} :updateMask [\"vpcsc_policy\"]}})"
+    "(gcp.artifact-registry/update-vpcsc-config nil {:vpcscConfig {:vpcscPolicy \"ALLOW\"} :updateMask [\"vpcsc_policy\"]})"],
+   :examples-code
+   [";; Update VPCSC policy for a project using command map\n(gcp.artifact-registry/update-vpcsc-config\n  {:request {:vpcscConfig {:vpcscPolicy \"ALLOW\"}\n             :updateMask [\"vpcsc_policy\"]}})"
+    ";; Update VPCSC policy using explicit client argument (nil for default client)\n(gcp.artifact-registry/update-vpcsc-config\n  nil\n  {:vpcscConfig {:vpcscPolicy \"DENY\"}\n   :updateMask [\"vpcsc_policy\"]})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "3b7798c5-f493-509b-acdf-a8dfebda14e4"}}

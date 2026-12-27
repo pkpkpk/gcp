@@ -14,7 +14,7 @@
 
 (defn Status-from-edn [arg]
   (let [builder (Status/newBuilder)]
-    (when-some [v (:code arg)] (.setCode builder v))
+    (when-some [v (:code arg)] (.setCode builder (int v)))
     (when-some [v (:message arg)] (.setMessage builder v))
     (when-some [v (:details arg)]
       (doseq [d v]
@@ -31,7 +31,7 @@
   (with-meta
     {:gcp.foreign.com.google.rpc/Status
      [:map
-      [:code [:int {:min 0 :max 20}]]
+      [:code [:int {:min -2147483648 :max 2147483647}]]
       [:message :string]
       [:details {:optional true} [:sequential [:ref :gcp.foreign.com.google.protobuf/Any]]]]}
     {:gcp.global/name :gcp.foreign.com.google.rpc/registry}))

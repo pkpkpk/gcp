@@ -5,13 +5,13 @@
    :file-git-sha "5b3f3a813d3f20bf6cc0ba922a11a1a151d08270"
    :fqcn "com.google.cloud.logging.SourceLocation"
    :gcp.dev/certification
-     {:base-seed 1797183031786
-      :manifest "3e352ed5-b3b9-5482-9bad-029de901ecdd"
+     {:base-seed 1798407470254
+      :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :passed-stages
-        {:smoke 1797183031786 :standard 1797183031787 :stress 1797183031788}
+        {:smoke 1798407470254 :standard 1798407470255 :stress 1798407470256}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T17:30:32.555566142Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:37:52.744335890Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.logging SourceLocation SourceLocation$Builder]))
 

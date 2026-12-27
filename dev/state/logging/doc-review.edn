@@ -1,0 +1,654 @@
+[{:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "create",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9387981595799132,
+    :noul 0.9387981595799132,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.001368183609176369,
+     :async_future 0.00966294955250488,
+     :pure_local 0.0016229711088034593,
+     :streaming_channel 2.6845211743414625E-4,
+     :sync_blocking 0.9870774436120812},
+    :confidence 0.9870774436120812,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8259162430397498,
+    :noul 0.17408375696025027,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7624235721447085,
+    :noul 0.23757642785529157,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9437574425122791,
+    :noul 0.9437574425122791,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.29195053098958634,
+     :adequate 0.46724447558305227,
+     :stub_or_missing 0.042910284714712324,
+     :rich 0.1978947087126492},
+    :confidence 0.46724447558305227,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7145383183098191,
+    :noul 0.2854616816901809,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:read_only 5.549294757472179E-4,
+     :update_or_mutate 0.02639672637036564,
+     :destructive 0.002882959979377009,
+     :create_or_write 0.9674163223296256,
+     :admin_iam 0.0027490618448843297},
+    :confidence 0.9674163223296256,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:56.102103666Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "flush",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9810134893040788,
+    :noul 0.018986510695921124,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9107789390891754,
+     :async_future 0.04536352365071566,
+     :streaming_channel 0.0031721610988443027,
+     :pure_local 0.037994784226411955,
+     :lazy_paged 0.0026905919348525907},
+    :confidence 0.9107789390891754,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9674568650647937,
+    :noul 0.03254313493520635,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8171198767414084,
+    :noul 0.18288012325859157,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6556362655893271,
+    :noul 0.3443637344106729,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.01234991372057787,
+     :adequate 0.565807079346654,
+     :minimal 0.32150166244195916,
+     :rich 0.10034134449080888},
+    :confidence 0.565807079346654,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9620164794664848,
+    :noul 0.03798352053351517,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:read_only 0.03042465238430141,
+     :destructive 0.010477160287133554,
+     :admin_iam 0.0038019365046656904,
+     :create_or_write 0.785803336833253,
+     :update_or_mutate 0.16949291399064628},
+    :confidence 0.785803336833253,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:56.214498291Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "getExclusion",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9419328652017718,
+    :noul 0.9419328652017718,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 0.0029323218932867452,
+     :lazy_paged 0.0010666064639604773,
+     :streaming_channel 1.7853780943671846E-4,
+     :async_future 0.004336568302280955,
+     :sync_blocking 0.9914859655310352},
+    :confidence 0.9914859655310352,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9859471410572462,
+    :noul 0.014052858942753788,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5211928484573709,
+    :noul 0.47880715154262904,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6180285055158915,
+    :noul 0.6180285055158915,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.05487446293482715,
+     :adequate 0.37935698818717345,
+     :stub_or_missing 0.02420342518511396,
+     :rich 0.5415651236928855},
+    :confidence 0.5415651236928855,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9469772079424876,
+    :noul 0.05302279205751239,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 5.859826938997086E-5,
+     :admin_iam 3.857957773011014E-5,
+     :read_only 0.9995141675250555,
+     :destructive 4.3721475446811624E-5,
+     :create_or_write 3.449331523775521E-4},
+    :confidence 0.9995141675250555,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:56.324791548Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "getMetric",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9528334971405802,
+    :noul 0.9528334971405802,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 2.0122334968133775E-4,
+     :pure_local 6.871987478877609E-4,
+     :async_future 0.0012213126867355434,
+     :sync_blocking 0.9973253789545855,
+     :lazy_paged 5.648862611099608E-4},
+    :confidence 0.9973253789545855,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9858514541537508,
+    :noul 0.014148545846249264,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5244956370971681,
+    :noul 0.475504362902832,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7942582619832824,
+    :noul 0.7942582619832824,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.07213900485662329,
+     :adequate 0.32459097830043326,
+     :stub_or_missing 0.02824486794141402,
+     :rich 0.5750251489015294},
+    :confidence 0.5750251489015294,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8955052885619834,
+    :noul 0.10449471143801657,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 4.831709506666437E-5,
+     :read_only 0.9996224361678706,
+     :admin_iam 6.986092230395493E-5,
+     :destructive 6.008757078737165E-5,
+     :create_or_write 1.992982439713245E-4},
+    :confidence 0.9996224361678706,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:56.432246058Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "getSink",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9597961815648379,
+    :noul 0.9597961815648379,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 8.299970511559591E-4,
+     :streaming_channel 3.264549248766423E-4,
+     :pure_local 0.002050258025498518,
+     :sync_blocking 0.9945742411489362,
+     :async_future 0.002219048849532726},
+    :confidence 0.9945742411489362,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9787513084459447,
+    :noul 0.02124869155405532,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7233915982619467,
+    :noul 0.7233915982619467,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8938650065437551,
+    :noul 0.8938650065437551,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.30938448736636653,
+     :minimal 0.1124054750157146,
+     :rich 0.5348927908886346,
+     :stub_or_missing 0.04331724672928428},
+    :confidence 0.5348927908886346,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9365765523473706,
+    :noul 0.06342344765262944,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9995432595071025,
+     :destructive 6.096486424069151E-5,
+     :create_or_write 2.588723271124261E-4,
+     :admin_iam 5.636994863825364E-5,
+     :update_or_mutate 8.053335290605942E-5},
+    :confidence 0.9995432595071025,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:56.541246563Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "listExclusions",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9229900451070303,
+    :noul 0.9229900451070303,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 0.0010940517795218886,
+     :pure_local 0.001883661091493458,
+     :lazy_paged 0.8563411017799311,
+     :async_future 0.004437595692195506,
+     :sync_blocking 0.13624358965685812},
+    :confidence 0.8563411017799311,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7316792523680874,
+    :noul 0.2683207476319126,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6148981002356904,
+    :noul 0.6148981002356904,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9778347829671533,
+    :noul 0.9778347829671533,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.13325818293592273,
+     :minimal 0.26151019536479925,
+     :rich 0.25358816462282696,
+     :adequate 0.35164345707645117},
+    :confidence 0.35164345707645117,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9836459723194393,
+    :noul 0.01635402768056071,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 1.5281764415255185E-4,
+     :update_or_mutate 6.115064289360325E-4,
+     :admin_iam 2.1378669294068312E-4,
+     :create_or_write 9.703866229659852E-4,
+     :read_only 0.9980515026110046},
+    :confidence 0.9980515026110046,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:56.649044969Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "listLogs",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.8997288720697504,
+    :noul 0.8997288720697504,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 0.0017561146552830906,
+     :async_future 0.00514040464799633,
+     :sync_blocking 0.08038752888677433,
+     :lazy_paged 0.9119936571019144,
+     :pure_local 7.222947080319272E-4},
+    :confidence 0.9119936571019144,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8726006644157583,
+    :noul 0.12739933558424163,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.725622208614953,
+    :noul 0.27437779138504703,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9390569378037831,
+    :noul 0.9390569378037831,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.043964251745415725,
+     :minimal 0.14430866252547228,
+     :adequate 0.4481634732096026,
+     :rich 0.36356361251950964},
+    :confidence 0.4481634732096026,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9812178979333251,
+    :noul 0.018782102066674876,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 8.829831340822769E-4,
+     :read_only 0.998954505549469,
+     :destructive 5.036652460827662E-5,
+     :update_or_mutate 6.815773312953233E-5,
+     :admin_iam 4.398705871089531E-5},
+    :confidence 0.998954505549469,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:56.758607203Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "listSinks",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9362081195077667,
+    :noul 0.9362081195077667,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:pure_local 7.005385030233318E-4,
+     :sync_blocking 0.08127668162590936,
+     :lazy_paged 0.9141029831466935,
+     :async_future 0.003498252667602286,
+     :streaming_channel 4.215440567715043E-4},
+    :confidence 0.9141029831466935,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9155332244417809,
+    :noul 0.08446677555821916,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7360509055251928,
+    :noul 0.2639490944748072,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.963686221022231,
+    :noul 0.963686221022231,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.3862080316394292,
+     :stub_or_missing 0.01244244418505021,
+     :rich 0.5755031646762091,
+     :minimal 0.025846359499311508},
+    :confidence 0.5755031646762091,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9840140471315633,
+    :noul 0.015985952868436702,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 7.106950275541394E-5,
+     :create_or_write 2.469800707218282E-4,
+     :destructive 3.982632546742612E-5,
+     :update_or_mutate 4.943097894884918E-5,
+     :read_only 0.9995926931221064},
+    :confidence 0.9995926931221064,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:56.867377234Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "populateMetadata",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.982676362136354,
+    :noul 0.017323637863646005,
+    :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:pure_local 0.9142752997943774,
+     :lazy_paged 0.004602463152910079,
+     :async_future 0.0061944961358350896,
+     :sync_blocking 0.07402117346694634,
+     :streaming_channel 9.065674499310934E-4},
+    :confidence 0.9142752997943774,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9257002831498029,
+    :noul 0.07429971685019705,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5591158105322063,
+    :noul 0.4408841894677937,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5348201222091705,
+    :noul 0.5348201222091705,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.4184389628674454,
+     :stub_or_missing 0.04133879728422959,
+     :minimal 0.4504015104257642,
+     :rich 0.08982072942256068},
+    :confidence 0.4504015104257642,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8989584852817138,
+    :noul 0.10104151471828612,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.6932878622351374,
+     :destructive 8.565933071485699E-4,
+     :admin_iam 0.0012325489173332412,
+     :create_or_write 0.11465795778111228,
+     :update_or_mutate 0.18996503775926854},
+    :confidence 0.6932878622351374,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:56.971936287Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "setFlushSeverity",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9744196649244267,
+    :noul 0.025580335075573293,
+    :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:sync_blocking 0.09993597030747996,
+     :streaming_channel 0.0032219784975859823,
+     :async_future 0.044996669508066835,
+     :pure_local 0.8489213341882343,
+     :lazy_paged 0.0029240474986329916},
+    :confidence 0.8489213341882343,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.87913622472303,
+    :noul 0.12086377527697004,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7177869772210868,
+    :noul 0.2822130227789132,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7491780664664117,
+    :noul 0.2508219335335883,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.2090186372063836,
+     :stub_or_missing 0.012369206221023272,
+     :adequate 0.6555300079736371,
+     :rich 0.12308214859895591},
+    :confidence 0.6555300079736371,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8669643851255128,
+    :noul 0.8669643851255128,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 0.001891368043314929,
+     :destructive 0.0031396327032621233,
+     :create_or_write 0.11834468672055969,
+     :update_or_mutate 0.8669787635208731,
+     :read_only 0.009645549011990178},
+    :confidence 0.8669787635208731,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:57.081355697Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.logging.Logging",
+  :method "tailLogEntries",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9214012535276022,
+    :noul 0.9214012535276022,
+    :type "noul"},
+   :execution_semantics
+   {:choice "streaming_channel",
+    :probabilities
+    {:lazy_paged 0.06378744071449065,
+     :streaming_channel 0.910253638499008,
+     :async_future 0.009017850396504302,
+     :pure_local 9.860718567803206E-4,
+     :sync_blocking 0.015954998533216615},
+    :confidence 0.910253638499008,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8493590655319885,
+    :noul 0.15064093446801152,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5171769103620623,
+    :noul 0.5171769103620623,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9417334382577277,
+    :noul 0.9417334382577277,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.5321345816542203,
+     :stub_or_missing 0.010781784777630272,
+     :minimal 0.07557745865905344,
+     :rich 0.381506174909096},
+    :confidence 0.5321345816542203,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9569105829363906,
+    :noul 0.043089417063609345,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9333784550030398,
+     :admin_iam 0.0011054442719527012,
+     :destructive 0.005077881105015325,
+     :create_or_write 0.05208117394694892,
+     :update_or_mutate 0.008357045673043162},
+    :confidence 0.9333784550030398,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:57.188162225Z"}
+ {:stage :enrich,
+  :facade gcp.logging/write,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.logging/write [{:payload \\\"hello\\\"}])\", :errors [{:stage :arity, :symbol gcp.logging/write, :args [[{:payload \"hello\"}]], :message \"Invalid arguments to gcp.logging/write (arity 1):\\n\\n  (gcp.logging/write ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.logging/write <entries>)\\n    where <entries> is sequence of :gcp.logging/LogEntry\\n\\n    ❌ <entries>\\n        expected: sequence of :gcp.logging/LogEntry\\n        matched:\\n          - recognized keys at 0:\\n              - :payload ❌ — not an instance of com.google.cloud.logging.Payload (expected instance of com.google.cloud.logging.Payload, got \\\"hello\\\")\\n              - :payload ❌ — invalid type (expected closed map (:type, :data), got \\\"hello\\\")\\n              - :payload ❌ — invalid type (expected closed map (:type, :data), got \\\"hello\\\")\\n              - :payload ❌ — invalid type (expected closed map (:type, :data), got \\\"hello\\\")\\n        errors:\\n          - 0 — not an instance of com.google.cloud.logging.LogEntry (expected instance of com.google.cloud.logging.LogEntry, got {:payload \\\"hello\\\"})\\n        implicated: [{:payload \\\"hello\\\"}]\\n\\nMore Info:\\n  (clojure.repl/doc gcp.logging/write)\\n  (gcp.logging/discover :examples (quote write))\"}]} {:stage :preferred, :snippet \"(gcp.logging/write [{:payload \\\"hello\\\"}] {:logName \\\"my-log\\\"})\", :errors [{:stage :arity, :symbol gcp.logging/write, :args [[{:payload \"hello\"}] {:logName \"my-log\"}], :message \"Invalid arguments to gcp.logging/write (arity 2):\\n\\n  (gcp.logging/write ❌ ✅)\\n\\nClosest matching signature:\\n\\n  (gcp.logging/write <entries> <opts>)\\n    where <entries> is sequence of :gcp.logging/LogEntry\\n          <opts>    is :gcp.logging/Logging.WriteOption\\n\\n    ❌ <entries>\\n        expected: sequence of :gcp.logging/LogEntry\\n        matched:\\n          - recognized keys at 0:\\n              - :payload ❌ — not an instance of com.google.cloud.logging.Payload (expected instance of com.google.cloud.logging.Payload, got \\\"hello\\\")\\n              - :payload ❌ — invalid type (expected closed map (:type, :data), got \\\"hello\\\")\\n              - :payload ❌ — invalid type (expected closed map (:type, :data), got \\\"hello\\\")\\n              - :payload ❌ — invalid type (expected closed map (:type, :data), got \\\"hello\\\")\\n        errors:\\n          - 0 — not an instance of com.google.cloud.logging.LogEntry (expected instance of com.google.cloud.logging.LogEntry, got {:payload \\\"hello\\\"})\\n        implicated: [{:payload \\\"hello\\\"}]\\n    ✅ <opts>\\n\\nMore Info:\\n  (clojure.repl/doc gcp.logging/write)\\n  (gcp.logging/discover :examples (quote write))\\n  (gcp.global/get-schema :gcp.logging/Logging.WriteOption)\\n  (gcp.logging/discover :schema :gcp.logging/Logging.WriteOption {:depth 2})\"}]} {:stage :examples-code, :snippet \";; Write a single log entry with a default log name and monitored resource\\n(gcp.logging/write [{:payload \\\"Entry payload\\\"}] {:logName \\\"my_log_name\\\" :resource {:type \\\"global\\\"}})\", :errors [{:stage :arity, :symbol gcp.logging/write, :args [[{:payload \"Entry payload\"}] {:logName \"my_log_name\", :resource {:type \"global\"}}], :message \"Invalid arguments to gcp.logging/write (arity 2):\\n\\n  (gcp.logging/write ❌ ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.logging/write <entries> <opts>)\\n    where <entries> is sequence of :gcp.logging/LogEntry\\n          <opts>    is :gcp.logging/Logging.WriteOption\\n\\n    ❌ <entries>\\n        expected: sequence of :gcp.logging/LogEntry\\n        matched:\\n          - recognized keys at 0:\\n              - :payload ❌ — not an instance of com.google.cloud.logging.Payload (expected instance of com.google.cloud.logging.Payload, got \\\"Entry payload\\\")\\n              - :payload ❌ — invalid type (expected closed map (:type, :data), got \\\"Entry payload\\\")\\n              - :payload ❌ — invalid type (expected closed map (:type, :data), got \\\"Entry payload\\\")\\n              - :payload ❌ — invalid type (expected closed map (:type, :data), got \\\"Entry payload\\\")\\n        errors:\\n          - 0 — not an instance of com.google.cloud.logging.LogEntry (expected instance of com.google.cloud.logging.LogEntry, got {:payload \\\"Entry payload\\\"})\\n        implicated: [{:payload \\\"Entry payload\\\"}]\\n    ❌ <opts>\\n        expected: :gcp.logging/Logging.WriteOption\\n        matched:\\n          - recognized keys:\\n              - :logName ✅\\n              - :resource\\n          - recognized keys at :resource:\\n              - :type ✅\\n        errors:\\n          - [:resource :labels] — missing required key (expected map of string to string)\\n\\nMore Info:\\n  (clojure.repl/doc gcp.logging/write)\\n  (gcp.logging/discover :examples (quote write))\\n  (gcp.global/get-schema :gcp.logging/Logging.WriteOption)\\n  (gcp.logging/discover :schema :gcp.logging/Logging.WriteOption {:depth 2})\"}]}]}",
+  :second-error
+  {:stage :verify,
+   :errors
+   [{:stage :preferred,
+     :snippet "(gcp.logging/write [{:logName \"my-log\"}])",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.logging/write,
+       :args [[{:logName "my-log"}]],
+       :message
+       "Invalid arguments to gcp.logging/write (arity 1):\n\n  (gcp.logging/write ❌)\n\nClosest matching signature:\n\n  (gcp.logging/write <entries>)\n    where <entries> is sequence of :gcp.logging/LogEntry\n\n    ❌ <entries>\n        expected: sequence of :gcp.logging/LogEntry\n        matched:\n          - recognized keys at 0:\n              - :logName ✅\n        errors:\n          - 0 — not an instance of com.google.cloud.logging.LogEntry (expected instance of com.google.cloud.logging.LogEntry, got {:logName \"my-log\"})\n          - [0 :payload] — missing required key (expected instance of com.google.cloud.logging.Payload or closed map (:type, :data))\n        implicated: [{:logName \"my-log\"}]\n\nMore Info:\n  (clojure.repl/doc gcp.logging/write)\n  (gcp.logging/discover :examples (quote write))"}]}
+    {:stage :preferred,
+     :snippet
+     "(gcp.logging/write [{:labels {\"env\" \"prod\"}}] {:logName \"my-log\", :labels {\"service\" \"api\"}})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.logging/write,
+       :args
+       [[{:labels {"env" "prod"}}]
+        {:logName "my-log", :labels {"service" "api"}}],
+       :message
+       "Invalid arguments to gcp.logging/write (arity 2):\n\n  (gcp.logging/write ❌ ✅)\n\nClosest matching signature:\n\n  (gcp.logging/write <entries> <opts>)\n    where <entries> is sequence of :gcp.logging/LogEntry\n          <opts>    is :gcp.logging/Logging.WriteOption\n\n    ❌ <entries>\n        expected: sequence of :gcp.logging/LogEntry\n        matched:\n          - recognized keys at 0:\n              - :labels ✅\n        errors:\n          - 0 — not an instance of com.google.cloud.logging.LogEntry (expected instance of com.google.cloud.logging.LogEntry, got {:labels {\"env\" \"prod\"}})\n          - [0 :payload] — missing required key (expected instance of com.google.cloud.logging.Payload or closed map (:type, :data))\n        implicated: [{:labels {\"env\" \"prod\"}}]\n    ✅ <opts>\n\nMore Info:\n  (clojure.repl/doc gcp.logging/write)\n  (gcp.logging/discover :examples (quote write))\n  (gcp.global/get-schema :gcp.logging/Logging.WriteOption)\n  (gcp.logging/discover :schema :gcp.logging/Logging.WriteOption {:depth 2})"}]}
+    {:stage :examples-code,
+     :snippet
+     ";; Write log entries with default log name and common labels\n(gcp.logging/write [{:labels {\"env\" \"prod\"}}] {:logName \"my-log\", :labels {\"service\" \"api\"}})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.logging/write,
+       :args
+       [[{:labels {"env" "prod"}}]
+        {:logName "my-log", :labels {"service" "api"}}],
+       :message
+       "Invalid arguments to gcp.logging/write (arity 2):\n\n  (gcp.logging/write ❌ ✅)\n\nClosest matching signature:\n\n  (gcp.logging/write <entries> <opts>)\n    where <entries> is sequence of :gcp.logging/LogEntry\n          <opts>    is :gcp.logging/Logging.WriteOption\n\n    ❌ <entries>\n        expected: sequence of :gcp.logging/LogEntry\n        matched:\n          - recognized keys at 0:\n              - :labels ✅\n        errors:\n          - 0 — not an instance of com.google.cloud.logging.LogEntry (expected instance of com.google.cloud.logging.LogEntry, got {:labels {\"env\" \"prod\"}})\n          - [0 :payload] — missing required key (expected instance of com.google.cloud.logging.Payload or closed map (:type, :data))\n        implicated: [{:labels {\"env\" \"prod\"}}]\n    ✅ <opts>\n\nMore Info:\n  (clojure.repl/doc gcp.logging/write)\n  (gcp.logging/discover :examples (quote write))\n  (gcp.global/get-schema :gcp.logging/Logging.WriteOption)\n  (gcp.logging/discover :schema :gcp.logging/Logging.WriteOption {:depth 2})"}]}
+    {:stage :examples-code,
+     :snippet
+     ";; Write log entries specifying a default global monitored resource\n(gcp.logging/write [{:labels {\"component\" \"db\"}}] {:logName \"my-log\", :resource {:type \"global\", :labels {}}})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.logging/write,
+       :args
+       [[{:labels {"component" "db"}}]
+        {:logName "my-log", :resource {:type "global", :labels {}}}],
+       :message
+       "Invalid arguments to gcp.logging/write (arity 2):\n\n  (gcp.logging/write ❌ ✅)\n\nClosest matching signature:\n\n  (gcp.logging/write <entries> <opts>)\n    where <entries> is sequence of :gcp.logging/LogEntry\n          <opts>    is :gcp.logging/Logging.WriteOption\n\n    ❌ <entries>\n        expected: sequence of :gcp.logging/LogEntry\n        matched:\n          - recognized keys at 0:\n              - :labels ✅\n        errors:\n          - 0 — not an instance of com.google.cloud.logging.LogEntry (expected instance of com.google.cloud.logging.LogEntry, got {:labels {\"component\" \"db\"}})\n          - [0 :payload] — missing required key (expected instance of com.google.cloud.logging.Payload or closed map (:type, :data))\n        implicated: [{:labels {\"component\" \"db\"}}]\n    ✅ <opts>\n\nMore Info:\n  (clojure.repl/doc gcp.logging/write)\n  (gcp.logging/discover :examples (quote write))\n  (gcp.global/get-schema :gcp.logging/Logging.WriteOption)\n  (gcp.logging/discover :schema :gcp.logging/Logging.WriteOption {:depth 2})"}]}]},
+  :recorded-at "2026-12-27T21:37:57.599742896Z"}]

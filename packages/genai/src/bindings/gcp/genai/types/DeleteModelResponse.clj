@@ -4,13 +4,13 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.DeleteModelResponse"
    :gcp.dev/certification
-     {:base-seed 1797600196420
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406417104
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797600196420 :standard 1797600196421 :stress 1797600196422}
+        {:smoke 1798406417104 :standard 1798406417105 :stress 1798406417106}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:23:17.367611639Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:20:19.498488113Z"}}
   (:require [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.global :as global])
   (:import [com.google.genai.types DeleteModelResponse

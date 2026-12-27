@@ -4,13 +4,13 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.TextContent"
    :gcp.dev/certification
-     {:base-seed 1797598501731
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406089536
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598501731 :standard 1797598501732 :stress 1797598501733}
+        {:smoke 1798406089536 :standard 1798406089537 :stress 1798406089538}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:55:02.603044614Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:14:51.915755858Z"}}
   (:require [gcp.genai.gaos.models.interactions.Annotation :as Annotation]
             [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions TextContent

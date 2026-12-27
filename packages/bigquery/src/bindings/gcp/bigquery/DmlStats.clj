@@ -4,13 +4,13 @@
    :file-git-sha "19b3f01f6e68bb1a5f53ccb18989e9db8c28a475"
    :fqcn "com.google.cloud.bigquery.DmlStats"
    :gcp.dev/certification
-     {:base-seed 1796747398125
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404869201
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796747398125 :standard 1796747398126 :stress 1796747398127}
+        {:smoke 1798404869201 :standard 1798404869202 :stress 1798404869203}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:29:59.668331334Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:54:30.834028960Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery DmlStats DmlStats$Builder]))
 

@@ -1,0 +1,165 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.run.worker-pools,
+ :service "worker-pools",
+ :sdk-version "0.106.0",
+ :ops
+ {gcp.run.worker-pools/create-worker-pool-async
+  {:cmd :gcp.run.worker-pools.core/CreateWorkerPoolAsync,
+   :group :worker-pools,
+   :semantics #{:async :create},
+   :returns {:doc "OperationFuture<WorkerPool, WorkerPool>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.WorkerPoolsClient",
+    :method "createWorkerPoolAsync"},
+   :summary
+   "Creates a new Cloud Run WorkerPool asynchronously, returning a long-running operation future.",
+   :pitfalls
+   ["Returns a long-running operation future; server-side creation continues asynchronously even if local polling is cancelled."
+    "The `:workerPool` map requires a `:template` key defining the worker pool revision specification."],
+   :preferred
+   ["(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \"projects/my-project/locations/us-central1\" :workerPoolId \"my-worker-pool\" :workerPool {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}}})"
+    "(gcp.run.worker-pools/create-worker-pool-async nil {:parent \"projects/my-project/locations/us-central1\" :workerPoolId \"my-worker-pool\" :workerPool {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}})"],
+   :examples-code
+   [";; Create a Cloud Run worker pool asynchronously using a command map\n(gcp.run.worker-pools/create-worker-pool-async\n  {:request {:parent \"projects/my-project/locations/us-central1\"\n             :workerPoolId \"my-worker-pool\"\n             :workerPool {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.worker-pools/delete-worker-pool-async
+  {:cmd :gcp.run.worker-pools.core/DeleteWorkerPoolAsync,
+   :group :worker-pools,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<WorkerPool, WorkerPool>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.WorkerPoolsClient",
+    :method "deleteWorkerPoolAsync"},
+   :summary
+   "Deletes a WorkerPool asynchronously, returning an operation future.",
+   :preferred
+   ["(gcp.run.worker-pools/delete-worker-pool-async \"projects/my-project/locations/us-central1/workerPools/my-pool\")"
+    "(gcp.run.worker-pools/delete-worker-pool-async {:name \"projects/my-project/locations/us-central1/workerPools/my-pool\"})"],
+   :examples-code
+   [";; Delete a worker pool by its full resource name\n(gcp.run.worker-pools/delete-worker-pool-async \"projects/my-project/locations/us-central1/workerPools/my-pool\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.worker-pools/get-iam-policy
+  {:cmd :gcp.run.worker-pools.core/GetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.run.v2.WorkerPoolsClient",
+    :method "getIamPolicy"},
+   :summary
+   "Gets the IAM Access Control policy currently in effect for the given Cloud Run WorkerPool.",
+   :pitfalls ["Does not include any inherited policies."],
+   :preferred
+   ["(gcp.run.worker-pools/get-iam-policy \"projects/my-project/locations/my-location/workerPools/my-worker-pool\")"
+    "(gcp.run.worker-pools/get-iam-policy {:resource \"projects/my-project/locations/my-location/workerPools/my-worker-pool\"})"],
+   :examples-code
+   ["(gcp.run.worker-pools/get-iam-policy \"projects/my-project/locations/my-location/workerPools/my-worker-pool\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.worker-pools/get-worker-pool
+  {:cmd :gcp.run.worker-pools.core/GetWorkerPool,
+   :group :worker-pools,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.run.v2/WorkerPool},
+   :java/method
+   {:class "com.google.cloud.run.v2.WorkerPoolsClient",
+    :method "getWorkerPool"},
+   :summary "Gets information about a WorkerPool.",
+   :preferred
+   ["(gcp.run.worker-pools/get-worker-pool \"projects/my-project/locations/my-location/workerPools/my-worker-pool\")"
+    "(gcp.run.worker-pools/get-worker-pool {:name \"projects/my-project/locations/my-location/workerPools/my-worker-pool\"})"],
+   :examples-code
+   [";; Get a worker pool by its full resource name\n(gcp.run.worker-pools/get-worker-pool \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.worker-pools/list-worker-pools
+  {:cmd :gcp.run.worker-pools.core/ListWorkerPools,
+   :group :worker-pools,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.run.v2/WorkerPool},
+   :java/method
+   {:class "com.google.cloud.run.v2.WorkerPoolsClient",
+    :method "listWorkerPools"},
+   :summary "Lists WorkerPools, sorted by creation time descending.",
+   :preferred
+   ["(gcp.run.worker-pools/list-worker-pools \"projects/my-project/locations/us-central1\")"
+    "(gcp.run.worker-pools/list-worker-pools nil {:parent \"projects/my-project/locations/us-central1\"})"],
+   :examples-code
+   [";; List worker pools by parent location string\n(gcp.run.worker-pools/list-worker-pools \"projects/my-project/locations/us-central1\")"
+    ";; List worker pools using a request map\n(gcp.run.worker-pools/list-worker-pools {:parent \"projects/my-project/locations/us-central1\" :pageSize 50})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.worker-pools/set-iam-policy
+  {:cmd :gcp.run.worker-pools.core/SetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.run.v2.WorkerPoolsClient",
+    :method "setIamPolicy"},
+   :summary
+   "Sets the IAM access control policy for the specified WorkerPool, overwriting any existing policy.",
+   :pitfalls
+   ["Overwrites existing IAM policies completely; preserve existing bindings if additive changes are required."
+    "Resource names must follow the format 'projects/{project}/locations/{location}/workerPools/{workerPool}'."],
+   :preferred
+   ["(gcp.run.worker-pools/set-iam-policy {:resource \"projects/my-project/locations/us-central1/workerPools/my-pool\" :policy {:version 1 :etag \"\" :bindings []}})"
+    "(gcp.run.worker-pools/set-iam-policy {:request {:resource \"projects/my-project/locations/us-central1/workerPools/my-pool\" :policy {:version 1 :etag \"\" :bindings []}}})"],
+   :examples-code
+   [";; Set the IAM access control policy for a worker pool\n(gcp.run.worker-pools/set-iam-policy\n  {:resource \"projects/my-project/locations/us-central1/workerPools/my-pool\"\n   :policy {:version 1\n            :etag \"\"\n            :bindings []}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.worker-pools/test-iam-permissions
+  {:cmd :gcp.run.worker-pools.core/TestIamPermissions,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns
+   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse},
+   :java/method
+   {:class "com.google.cloud.run.v2.WorkerPoolsClient",
+    :method "testIamPermissions"},
+   :summary
+   "Tests caller permissions for a Cloud Run worker pool resource.",
+   :preferred
+   ["(gcp.run.worker-pools/test-iam-permissions {:resource \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\" :permissions [\"run.workerPools.get\"]})"
+    "(gcp.run.worker-pools/test-iam-permissions nil {:resource \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\" :permissions [\"run.workerPools.get\"]})"],
+   :examples-code
+   [";; Test permissions on a worker pool resource using request map\n(gcp.run.worker-pools/test-iam-permissions\n  {:resource \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\"\n   :permissions [\"run.workerPools.get\" \"run.workerPools.delete\"]})\n;; => {:permissions [\"run.workerPools.get\"]}"
+    ";; Test permissions using 2-arg arity with default client\n(gcp.run.worker-pools/test-iam-permissions\n  nil\n  {:resource \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\"\n   :permissions [\"run.workerPools.get\"]})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.worker-pools/update-worker-pool-async
+  {:cmd :gcp.run.worker-pools.core/UpdateWorkerPoolAsync,
+   :group :worker-pools,
+   :semantics #{:async :update},
+   :returns {:doc "OperationFuture<WorkerPool, WorkerPool>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.WorkerPoolsClient",
+    :method "updateWorkerPoolAsync"},
+   :summary
+   "Updates a Cloud Run worker pool asynchronously and returns an OperationFuture.",
+   :pitfalls
+   ["Asynchronous long-running operation: returns an OperationFuture that must be dereferenced or waited on via .get for completion."
+    "Setting allowMissing to true requires 'run.workerpools.create' IAM permission if the target worker pool does not exist."],
+   :preferred
+   ["(gcp.run.worker-pools/update-worker-pool-async {:workerPool {:name \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\" :template {:containers [{:image \"gcr.io/my-project/my-worker:latest\"}]}}})"
+    "(gcp.run.worker-pools/update-worker-pool-async nil {:workerPool {:name \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\" :template {:containers [{:image \"gcr.io/my-project/my-worker:latest\"}]}}})"],
+   :examples-code
+   [";; Asynchronously update a Cloud Run worker pool image\n(gcp.run.worker-pools/update-worker-pool-async\n {:workerPool {:name \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\"\n              :template {:containers [{:image \"gcr.io/my-project/my-worker:v2\"}]}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "16771d64-0ed8-523c-b4b7-9c53f126ee6d"}}

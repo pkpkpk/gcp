@@ -4,13 +4,13 @@
    :file-git-sha "237e9a307db588cbf40d4051fdc717970b6165be"
    :fqcn "com.google.genai.gaos.models.decisions.DecisionInputContent"
    :gcp.dev/certification
-     {:base-seed 1797598569442
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406232243
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598569442 :standard 1797598569443 :stress 1797598569444}
+        {:smoke 1798406232243 :standard 1798406232244 :stress 1798406232245}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:56:10.374366280Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:17:14.742275921Z"}}
   (:require [gcp.genai.gaos.models.interactions.AudioContent :as AudioContent]
             [gcp.genai.gaos.models.interactions.DocumentContent :as
              DocumentContent]

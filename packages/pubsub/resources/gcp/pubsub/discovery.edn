@@ -6,8 +6,790 @@
  :discovery-url
  "https://pubsub.googleapis.com/$discovery/rest?version=v1",
  :dk-filter "uri = \"https://docs.cloud.google.com/pubsub/*\"",
- :ops {},
+ :groups
+ [{:id :topic-administration,
+   :title "Topic Administration",
+   :doc
+   "Create, inspect, update, delete, publish to, and manage IAM on Pub/Sub topics.",
+   :url "https://docs.cloud.google.com/pubsub/docs/admin"}
+  {:id :subscription-administration,
+   :title "Subscription Administration",
+   :doc
+   "Create, pull, acknowledge, seek, manage snapshots, and configure IAM on subscriptions.",
+   :url "https://docs.cloud.google.com/pubsub/docs/subscriber"}
+  {:id :schema-administration,
+   :title "Schema Administration",
+   :doc
+   "Create, validate, version, and manage IAM on Avro/Protobuf Pub/Sub schemas.",
+   :url "https://docs.cloud.google.com/pubsub/docs/schemas"}],
+ :ops
+ {gcp.pubsub/acknowledge
+  {:summary
+   "Acknowledges messages associated with ack IDs for a Pub/Sub subscription.",
+   :preferred
+   ["(gcp.pubsub/acknowledge \"projects/my-project/subscriptions/my-sub\" [\"ack-id-1\"])"],
+   :examples-code
+   [";; Acknowledge messages using a subscription reference and ack IDs\n(gcp.pubsub/acknowledge \"projects/my-project/subscriptions/my-sub\" [\"ack-id-1\" \"ack-id-2\"])"],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "acknowledge"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionAcknowledge,
+   :group :subscription-administration},
+  gcp.pubsub/commit-schema
+  {:summary "Commits a new schema revision to an existing schema.",
+   :pitfalls
+   ["The schema resource map passed as argument requires the :name field formatted as 'projects/{project}/schemas/{schema}'."],
+   :preferred
+   ["(gcp.pubsub/commit-schema \"projects/my-project/schemas/my-schema\" {:name \"projects/my-project/schemas/my-schema\" :type \"AVRO\" :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"User\\\",\\\"fields\\\":[{\\\"name\\\":\\\"name\\\",\\\"type\\\":\\\"string\\\"}]}\"})"
+    "(gcp.pubsub/commit-schema \"my-project\" \"my-schema\" {:name \"projects/my-project/schemas/my-schema\" :type \"AVRO\" :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"User\\\",\\\"fields\\\":[{\\\"name\\\":\\\"name\\\",\\\"type\\\":\\\"string\\\"}]}\"})"],
+   :examples-code
+   [";; Commit a new revision for a schema using a schema path reference\n(gcp.pubsub/commit-schema\n  \"projects/my-project/schemas/my-schema\"\n  {:name \"projects/my-project/schemas/my-schema\"\n   :type \"AVRO\"\n   :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"User\\\",\\\"fields\\\":[{\\\"name\\\":\\\"name\\\",\\\"type\\\":\\\"string\\\"}]}\"})"
+    ";; Commit a new schema revision specifying project ID and schema ID\n(gcp.pubsub/commit-schema\n  \"my-project\"\n  \"my-schema\"\n  {:name \"projects/my-project/schemas/my-schema\"\n   :type \"AVRO\"\n   :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"User\\\",\\\"fields\\\":[{\\\"name\\\":\\\"name\\\",\\\"type\\\":\\\"string\\\"}]}\"})"],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "commitSchema"},
+   :cmd :gcp.pubsub.SchemaService/SchemaCommit,
+   :group :schema-administration},
+  gcp.pubsub/create-schema
+  {:summary "Creates a Pub/Sub schema within the specified project.",
+   :pitfalls
+   [":schemaId becomes the final component of the resource name and must adhere to Pub/Sub naming constraints."
+    "The schema's own 'name' field in the schema map is ignored; the name is derived from parent and schemaId."],
+   :preferred
+   ["(str \"(gcp.pubsub/create-schema nil {:parent \\\"projects/my-project\\\" \" \":schema {:type \\\"AVRO\\\" :definition \\\"...\\\"} \" \":schemaId \\\"my-schema-id\\\"})\")"],
+   :semantics #{:create :sync :blocking},
+   :urls
+   ["https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "createSchema"},
+   :cmd :gcp.pubsub.SchemaService/SchemaCreate,
+   :group :schema-administration},
+  gcp.pubsub/create-snapshot
+  {:summary
+   "Creates a snapshot from an existing Pub/Sub subscription to retain its backlog state for bulk message acknowledgment and replay operations.",
+   :pitfalls
+   ["Throws ALREADY_EXISTS if the snapshot name already exists, or NOT_FOUND if the subscription does not exist."
+    "Throws FAILED_PRECONDITION if the subscription backlog is too old and the resulting snapshot would expire in less than 1 hour."
+    "Requires pubsub.snapshots.create IAM permission on the project."],
+   :preferred
+   ["(gcp.pubsub/create-snapshot \"projects/my-project/snapshots/my-snapshot\" \"projects/my-project/subscriptions/my-sub\")"
+    "(gcp.pubsub/create-snapshot {:name \"projects/my-project/snapshots/my-snapshot\" :subscription \"projects/my-project/subscriptions/my-sub\"})"],
+   :examples-code
+   [";; Create a snapshot given snapshot and subscription reference strings\n(gcp.pubsub/create-snapshot \"projects/my-project/snapshots/my-snapshot\" \"projects/my-project/subscriptions/my-sub\")"
+    ";; Create a snapshot by project, snapshot ID, and subscription ID\n(gcp.pubsub/create-snapshot \"my-project\" \"my-snapshot\" \"my-sub\")"],
+   :semantics #{:create :sync :blocking},
+   :urls
+   ["https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names"
+    "https://cloud.google.com/pubsub/docs/replay-overview"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "createSnapshot"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SnapshotCreate,
+   :group :subscription-administration},
+  gcp.pubsub/create-subscription
+  {:summary
+   "Creates a Pub/Sub subscription to a given topic. See the resource name rules.",
+   :preferred
+   ["(gcp.pubsub/create-subscription \"projects/my-project/subscriptions/my-sub\" \"projects/my-project/topics/my-topic\")"
+    "(gcp.pubsub/create-subscription \"my-project\" \"my-sub\" \"projects/my-project/topics/my-topic\")"],
+   :examples-code
+   [";; Create a subscription with default settings\n(gcp.pubsub/create-subscription \"projects/my-project/subscriptions/my-sub\" \"projects/my-project/topics/my-topic\")"
+    ";; Create a subscription using separate project and subscription IDs\n(gcp.pubsub/create-subscription \"my-project\" \"my-sub\" \"projects/my-project/topics/my-topic\" {:pushEndpoint \"https://example.com/push\"} 30)"],
+   :semantics #{:create :sync :blocking},
+   :urls
+   ["https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "createSubscription"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate,
+   :group :subscription-administration},
+  gcp.pubsub/create-topic
+  {:summary "Creates the given topic with the given name.",
+   :preferred
+   ["(gcp.pubsub/create-topic \"projects/my-project/topics/my-topic\")"
+    "(gcp.pubsub/create-topic {:request {:name \"projects/my-project/topics/my-topic\"}})"
+    "(gcp.pubsub/create-topic \"my-project\" \"my-topic\")"],
+   :examples-code
+   [";; Create a topic by its resource name string\n(gcp.pubsub/create-topic \"projects/my-project/topics/my-topic\")"
+    ";; Create a topic using a request map with labels\n(gcp.pubsub/create-topic {:request {:name \"projects/my-project/topics/my-topic\" :labels {\"env\" \"dev\"}}})"],
+   :semantics #{:create :sync :blocking},
+   :urls
+   ["https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "createTopic"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicCreate,
+   :group :topic-administration},
+  gcp.pubsub/delete-schema
+  {:summary "Deletes a Pub/Sub schema by name or resource reference.",
+   :preferred
+   ["(gcp.pubsub/delete-schema \"projects/my-project/schemas/my-schema\")"
+    "(gcp.pubsub/delete-schema \"my-project\" \"my-schema\")"],
+   :examples-code
+   [";; Delete a schema by its full resource path string\n(gcp.pubsub/delete-schema \"projects/my-project/schemas/my-schema\")"
+    ";; Delete a schema using separate project and schema identifiers\n(gcp.pubsub/delete-schema \"my-project\" \"my-schema\")"],
+   :semantics #{:sync :destructive :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "deleteSchema"},
+   :cmd :gcp.pubsub.SchemaService/SchemaDelete,
+   :group :schema-administration},
+  gcp.pubsub/delete-schema-revision
+  {:summary "Deletes a specific schema revision.",
+   :preferred
+   ["(gcp.pubsub/delete-schema-revision \"projects/my-project/schemas/my-schema\" \"c7cfa2a8\")"
+    "(gcp.pubsub/delete-schema-revision \"my-project\" \"my-schema\" \"c7cfa2a8\")"],
+   :examples-code
+   [";; Delete a specific schema revision using schema reference and revision ID\n(gcp.pubsub/delete-schema-revision \"projects/my-project/schemas/my-schema\" \"c7cfa2a8\")"],
+   :semantics #{:sync :destructive :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "deleteSchemaRevision"},
+   :cmd :gcp.pubsub.SchemaService/SchemaDeleteRevision,
+   :group :schema-administration},
+  gcp.pubsub/delete-snapshot
+  {:summary
+   "Removes an existing Pub/Sub snapshot. All messages retained in the snapshot are immediately dropped.",
+   :pitfalls
+   ["Deleting a snapshot is destructive and cannot be undone; retained messages are immediately dropped."],
+   :preferred
+   ["(gcp.pubsub/delete-snapshot \"projects/my-project/snapshots/my-snapshot\")"
+    "(gcp.pubsub/delete-snapshot \"my-project\" \"my-snapshot\")"],
+   :examples-code
+   [";; Delete a snapshot using a fully-qualified snapshot reference\n(gcp.pubsub/delete-snapshot \"projects/my-project/snapshots/my-snapshot\")"
+    ";; Delete a snapshot using project and snapshot name components\n(gcp.pubsub/delete-snapshot \"my-project\" \"my-snapshot\")"],
+   :semantics #{:sync :destructive :blocking},
+   :urls
+   ["https://cloud.google.com/pubsub/docs/replay-overview"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "deleteSnapshot"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SnapshotDelete,
+   :group :subscription-administration},
+  gcp.pubsub/delete-subscription
+  {:summary
+   "Deletes an existing Pub/Sub subscription, immediately dropping all retained messages.",
+   :pitfalls
+   ["All messages retained in the subscription are immediately dropped and calls to Pull after deletion will return NOT_FOUND."],
+   :preferred
+   ["(gcp.pubsub/delete-subscription \"projects/my-project/subscriptions/my-sub\")"
+    "(gcp.pubsub/delete-subscription \"my-project\" \"my-sub\")"],
+   :examples-code
+   [";; Delete a subscription by its fully qualified reference string\n(gcp.pubsub/delete-subscription \"projects/my-project/subscriptions/my-sub\")"
+    ";; Delete a subscription using separate project and subscription strings\n(gcp.pubsub/delete-subscription \"my-project\" \"my-sub\")"],
+   :semantics #{:sync :destructive :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "deleteSubscription"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete,
+   :group :subscription-administration},
+  gcp.pubsub/delete-topic
+  {:summary
+   "Deletes the specified Pub/Sub topic. Returns `NOT_FOUND` if the topic does not exist.",
+   :pitfalls
+   ["Existing subscriptions are not deleted, but their `topic` field is set to `_deleted-topic_`."
+    "Once deleted, a new topic can be created with the same name, but it will have no old configuration or subscriptions."],
+   :preferred
+   ["(gcp.pubsub/delete-topic \"projects/my-project/topics/my-topic\")"
+    "(gcp.pubsub/delete-topic nil \"projects/my-project/topics/my-topic\")"],
+   :examples-code
+   [";; Delete a topic using its full resource reference string\n(gcp.pubsub/delete-topic \"projects/my-project/topics/my-topic\")"
+    ";; Delete a topic using project and topic strings with an explicit client\n(gcp.pubsub/delete-topic nil \"my-project\" \"my-topic\")"],
+   :semantics #{:sync :destructive :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "deleteTopic"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicDelete,
+   :group :topic-administration},
+  gcp.pubsub/detach-subscription
+  {:summary
+   "Detaches a subscription from its topic. All retained messages in the subscription are dropped.",
+   :pitfalls
+   ["Subsequent pull requests on the detached subscription will fail with FAILED_PRECONDITION."
+    "If the subscription is a push subscription, endpoint deliveries will stop immediately."],
+   :preferred
+   ["(gcp.pubsub/detach-subscription \"projects/my-project/subscriptions/my-sub\")"
+    "(gcp.pubsub/detach-subscription \"my-project\" \"my-sub\")"],
+   :examples-code
+   [";; Detach a subscription using its full path reference\n(gcp.pubsub/detach-subscription \"projects/my-project/subscriptions/my-sub\")"],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "detachSubscription"},
+   :cmd :gcp.pubsub.TopicAdmin/SubscriptionDetach,
+   :group :topic-administration},
+  gcp.pubsub/get-schema
+  {:summary "Gets a Pub/Sub schema by name or resource reference.",
+   :preferred
+   ["(gcp.pubsub/get-schema \"projects/my-project/schemas/my-schema\")"
+    "(gcp.pubsub/get-schema \"my-project\" \"my-schema\")"],
+   :examples-code
+   [";; Get schema with default settings\n(gcp.pubsub/get-schema \"projects/my-project/schemas/my-schema\")"
+    ";; Get schema with specific view and client\n(gcp.pubsub/get-schema nil {:name \"projects/my-project/schemas/my-schema\" :view \"BASIC\"})"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "getSchema"},
+   :cmd :gcp.pubsub.SchemaService/SchemaGet,
+   :group :schema-administration},
+  gcp.pubsub/get-schema-iam-policy
+  {:summary
+   "Gets the access control policy for a Pub/Sub schema. Returns an empty policy if the resource exists and has no policy set.",
+   :preferred
+   ["(gcp.pubsub/get-schema-iam-policy \"projects/my-project/schemas/my-schema\")"
+    "(gcp.pubsub/get-schema-iam-policy \"my-project\" \"my-schema\")"],
+   :examples-code
+   [";; Get IAM policy using a schema reference string\n(gcp.pubsub/get-schema-iam-policy \"projects/my-project/schemas/my-schema\")"
+    ";; Get IAM policy using project and schema strings with a client\n(gcp.pubsub/get-schema-iam-policy nil \"my-project\" \"my-schema\")"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "getIamPolicy"},
+   :cmd :gcp.pubsub.SchemaService/SchemaGetIamPolicy,
+   :group :schema-administration},
+  gcp.pubsub/get-snapshot
+  {:summary
+   "Gets the configuration details of a Pub/Sub snapshot used in bulk message acknowledgment and seek operations.",
+   :preferred
+   ["(gcp.pubsub/get-snapshot \"projects/my-project/snapshots/my-snapshot\")"
+    "(gcp.pubsub/get-snapshot \"my-project\" \"my-snapshot\")"],
+   :examples-code
+   [";; Get snapshot details by snapshot reference\n(gcp.pubsub/get-snapshot \"projects/my-project/snapshots/my-snapshot\")"
+    "(gcp.pubsub/get-snapshot \\\" my-project \\\" \\\" my-snapshot \\\")"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://cloud.google.com/pubsub/docs/replay-overview"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "getSnapshot"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SnapshotGet,
+   :group :subscription-administration},
+  gcp.pubsub/get-subscription
+  {:summary
+   "Gets the configuration details of a Pub/Sub subscription.",
+   :preferred
+   ["(gcp.pubsub/get-subscription \"projects/my-project/subscriptions/my-sub\")"
+    "(gcp.pubsub/get-subscription \"my-project\" \"my-sub\")"],
+   :examples-code
+   [";; Get a subscription by its full path reference\n(gcp.pubsub/get-subscription \"projects/my-project/subscriptions/my-sub\")"
+    ";; Get a subscription using project and subscription ID strings\n(gcp.pubsub/get-subscription \"my-project\" \"my-sub\")"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "getSubscription"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionGet,
+   :group :subscription-administration},
+  gcp.pubsub/get-subscription-iam-policy
+  {:summary
+   "Gets the access control policy for a Pub/Sub subscription. Returns an empty policy if the resource exists and does not have a policy set.",
+   :preferred
+   ["(gcp.pubsub/get-subscription-iam-policy \"my-project\" \"my-subscription\")"
+    "(gcp.pubsub/get-subscription-iam-policy {:request {:resource \"projects/my-project/subscriptions/my-subscription\"}})"
+    "(gcp.pubsub/get-subscription-iam-policy nil \"projects/my-project/subscriptions/my-subscription\")"],
+   :examples-code
+   [";; Get IAM policy for a subscription using project and subscription names\n(gcp.pubsub/get-subscription-iam-policy \"my-project\" \"my-subscription\")"
+    ";; Get IAM policy using a resource reference string\n(gcp.pubsub/get-subscription-iam-policy {:request {:resource \"projects/my-project/subscriptions/my-subscription\"}})"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "getIamPolicy"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionGetIamPolicy,
+   :group :subscription-administration},
+  gcp.pubsub/get-topic
+  {:summary "Gets the configuration of a Pub/Sub topic.",
+   :preferred
+   ["(gcp.pubsub/get-topic \"projects/my-project/topics/my-topic\")"
+    "(gcp.pubsub/get-topic \"my-project\" \"my-topic\")"],
+   :examples-code
+   [";; Get topic configuration by full topic reference\n(gcp.pubsub/get-topic \"projects/my-project/topics/my-topic\")"
+    ";; Get topic configuration using separate project and topic strings\n(gcp.pubsub/get-topic \"my-project\" \"my-topic\")"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "getTopic"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicGet,
+   :group :topic-administration},
+  gcp.pubsub/get-topic-iam-policy
+  {:summary
+   "Gets the access control policy for a Pub/Sub topic, returning an empty policy if none is set.",
+   :preferred
+   ["(gcp.pubsub/get-topic-iam-policy \"projects/my-project/topics/my-topic\")"
+    "(gcp.pubsub/get-topic-iam-policy \"my-project\" \"my-topic\")"],
+   :examples-code
+   [";; Get IAM policy for a topic using its resource reference\n(gcp.pubsub/get-topic-iam-policy \"projects/my-project/topics/my-topic\")"
+    ";; Get IAM policy for a topic using project and topic parameters\n(gcp.pubsub/get-topic-iam-policy \"my-project\" \"my-topic\")"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "getIamPolicy"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicGetIamPolicy,
+   :group :topic-administration},
+  gcp.pubsub/list-schema-revisions
+  {:summary "Lists all schema revisions for the named schema.",
+   :preferred
+   ["(gcp.pubsub/list-schema-revisions \"projects/my-project/schemas/my-schema\")"
+    "(gcp.pubsub/list-schema-revisions \"my-project\" \"my-schema\")"],
+   :examples-code
+   [";; List all schema revisions for a schema reference\n(gcp.pubsub/list-schema-revisions \"projects/my-project/schemas/my-schema\")"
+    ";; List schema revisions with a request map\n(gcp.pubsub/list-schema-revisions {:name \"projects/my-project/schemas/my-schema\" :view \"FULL\"})"],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "listSchemaRevisions"},
+   :cmd :gcp.pubsub.SchemaService/SchemaListRevisions,
+   :group :schema-administration},
+  gcp.pubsub/list-schemas
+  {:summary "Lists schemas in a specified GCP project.",
+   :pitfalls
+   ["The default BASIC view returns only schema name and type; set :view to \"FULL\" to include schema definitions."
+    "Returns a paged iterable response rather than a standard Clojure vector or seq."],
+   :preferred
+   ["(gcp.pubsub/list-schemas \"projects/my-project-id\")"
+    "(gcp.pubsub/list-schemas {:parent \"projects/my-project-id\", :view \"FULL\"})"],
+   :examples-code
+   [";; List schemas in a project using a project path string\n(gcp.pubsub/list-schemas \"projects/my-project-id\")"
+    ";; List schemas with complete definitions using a request map\n(gcp.pubsub/list-schemas {:parent \"projects/my-project-id\", :view \"FULL\", :pageSize 50})"],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "listSchemas"},
+   :cmd :gcp.pubsub.SchemaService/SchemaList,
+   :group :schema-administration},
+  gcp.pubsub/list-snapshots
+  {:summary
+   "Lists existing snapshots in a GCP project, which are used in Seek operations to manage message acknowledgments in bulk.",
+   :pitfalls
+   ["When passing a request map, :project must be formatted as 'projects/{project-id}'."
+    "2-arity takes <client> <request>, where <request> is {:project \"projects/...\"}, not {:request {:project ...}}."],
+   :preferred
+   ["(gcp.pubsub/list-snapshots \"projects/my-project\")"
+    "(gcp.pubsub/list-snapshots nil {:project \"projects/my-project\"})"],
+   :examples-code
+   [";; List snapshots by project resource path\n(gcp.pubsub/list-snapshots \"projects/my-project\")"
+    ";; List snapshots with page size using default client (nil)\n(gcp.pubsub/list-snapshots nil {:project \"projects/my-project\" :pageSize 10})"],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://cloud.google.com/pubsub/docs/replay-overview"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "listSnapshots"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SnapshotList,
+   :group :subscription-administration},
+  gcp.pubsub/list-subscriptions
+  {:summary "Lists matching subscriptions within a project.",
+   :pitfalls
+   ["Returns a lazy sequence of subscriptions; ensure collection is fully realized within the client scope if required."],
+   :preferred
+   ["(gcp.pubsub/list-subscriptions {:project \"projects/my-project\"})"
+    "(gcp.pubsub/list-subscriptions nil {:project \"projects/my-project\"})"],
+   :examples-code
+   [";; List subscriptions in a project with pagination parameters\n(gcp.pubsub/list-subscriptions {:project \"projects/my-project\" :pageSize 10})"],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "listSubscriptions"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionList,
+   :group :subscription-administration},
+  gcp.pubsub/list-topic-snapshots
+  {:summary
+   "Lists the names of the snapshots attached to a Pub/Sub topic.",
+   :pitfalls
+   ["Returns a lazy sequence or iterable of snapshot name strings; ensure proper consumption if dealing with large pagination streams."
+    "Fails if the topic does not exist or if permissions are insufficient."],
+   :preferred
+   ["(gcp.pubsub/list-topic-snapshots \"projects/my-project/topics/my-topic\")"
+    "(gcp.pubsub/list-topic-snapshots \"my-project\" \"my-topic\")"],
+   :examples-code
+   [";; List all snapshot names for a given topic\n(gcp.pubsub/list-topic-snapshots \"projects/my-project/topics/my-topic\")\n\n;; List snapshots using project and topic strings with a custom client\n(gcp.pubsub/list-topic-snapshots nil \"my-project\" \"my-topic\")"],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://cloud.google.com/pubsub/docs/replay-overview"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "listTopicSnapshots"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicListSnapshots,
+   :group :topic-administration},
+  gcp.pubsub/list-topic-subscriptions
+  {:summary
+   "Lists the names of the attached subscriptions on this topic.",
+   :preferred
+   ["(gcp.pubsub/list-topic-subscriptions \"projects/my-project/topics/my-topic\")"
+    "(gcp.pubsub/list-topic-subscriptions {:topic \"projects/my-project/topics/my-topic\" :pageSize 10})"],
+   :examples-code
+   [";; List subscriptions for a topic using a topic reference string\n(gcp.pubsub/list-topic-subscriptions \"projects/my-project/topics/my-topic\")"
+    ";; List subscriptions with pagination options\n(gcp.pubsub/list-topic-subscriptions {:topic \"projects/my-project/topics/my-topic\" :pageSize 50})"],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "listTopicSubscriptions"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicListSubscriptions,
+   :group :topic-administration},
+  gcp.pubsub/list-topics
+  {:summary "Lists matching topics for a given project.",
+   :pitfalls
+   ["Returns a lazy sequence or iterable; network calls happen during iteration."],
+   :preferred
+   ["(gcp.pubsub/list-topics {:request {:project \"projects/my-project\"}})"
+    "(gcp.pubsub/list-topics \"projects/my-project\")"],
+   :examples-code
+   [";; List topics in a project\n(gcp.pubsub/list-topics \"projects/my-project\")"],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "listTopics"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicList,
+   :group :topic-administration},
+  gcp.pubsub/modify-ack-deadline
+  {:summary
+   "Modifies the acknowledgement deadline for a specific set of messages on a Pub/Sub subscription.",
+   :preferred
+   ["(gcp.pubsub/modify-ack-deadline \"my-project\" \"my-sub\" [\"ack-id-1\"] 30)"
+    "(gcp.pubsub/modify-ack-deadline \"projects/my-project/subscriptions/my-sub\" [\"ack-id-1\"] 30)"],
+   :examples-code
+   [";; Modify ack deadline for messages with explicit project and subscription\n(gcp.pubsub/modify-ack-deadline \"my-project\" \"my-sub\" [\"ack-id-1\" \"ack-id-2\"] 60)"
+    ";; Modify ack deadline using a request map\n(gcp.pubsub/modify-ack-deadline {:request {:subscription \"projects/my-project/subscriptions/my-sub\" :ackIds [\"ack-id-1\"] :ackDeadlineSeconds 30}})"],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "modifyAckDeadline"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyAckDeadline,
+   :group :subscription-administration},
+  gcp.pubsub/modify-push-config
+  {:summary
+   "Modifies the PushConfig for a specified subscription, allowing toggling between push and pull delivery or updating endpoint attributes.",
+   :preferred
+   ["(gcp.pubsub/modify-push-config \"projects/my-project/subscriptions/my-sub\" {:pushEndpoint \"https://example.com/push\"})"
+    "(gcp.pubsub/modify-push-config \"my-project\" \"my-sub\" {:pushEndpoint \"https://example.com/push\"})"],
+   :examples-code
+   [";; Pause a push subscription by setting an empty pushConfig\n(gcp.pubsub/modify-push-config \"projects/my-project/subscriptions/my-sub\" {})"
+    ";; Modify push config with OIDC token authentication\n(gcp.pubsub/modify-push-config \"projects/my-project/subscriptions/my-sub\" {:pushEndpoint \"https://example.com/push\" :oidcToken {:serviceAccountEmail \"sa@my-project.iam.gserviceaccount.com\"}})"],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "modifyPushConfig"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyPushConfig,
+   :group :subscription-administration},
+  gcp.pubsub/publish
+  {:summary "Adds one or more messages to a Pub/Sub topic.",
+   :pitfalls
+   ["Throws NOT_FOUND if the specified topic does not exist."
+    "Requires pubsub.topics.publish IAM permission on the target topic."
+    "All messages with ordering keys in a single Publish call must specify the same orderingKey value."],
+   :preferred
+   ["(gcp.pubsub/publish \"projects/my-project/topics/my-topic\" [{:data \"hello world\"}])"
+    "(gcp.pubsub/publish \"my-project\" \"my-topic\" [{:data \"hello world\", :attributes {\"env\" \"prod\"}}])"],
+   :examples-code
+   [";; Publish messages to a topic by project ID and topic name\n(gcp.pubsub/publish \"my-project\" \"my-topic\" [{:data \"hello world\", :attributes {\"event\" \"created\"}}])"],
+   :semantics #{:create :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "publish"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicPublish,
+   :group :topic-administration},
+  gcp.pubsub/pull
+  {:summary
+   "Pulls messages from the server for a Pub/Sub subscription.",
+   :pitfalls
+   ["Setting `returnImmediately` to true is discouraged by GCP as it adversely impacts pull performance."],
+   :preferred
+   ["(gcp.pubsub/pull \"projects/my-project/subscriptions/my-sub\" 10)"
+    "(gcp.pubsub/pull \"my-project\" \"my-sub\" true 10)"],
+   :examples-code
+   [";; Pull up to 10 messages from a subscription\n(gcp.pubsub/pull \"projects/my-project/subscriptions/my-sub\" 10)"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "pull"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionPull,
+   :group :subscription-administration},
+  gcp.pubsub/rollback-schema
+  {:summary
+   "Creates a new schema revision that is a copy of the provided revision ID.",
+   :preferred
+   ["(gcp.pubsub/rollback-schema \"projects/my-project/schemas/my-schema\" \"c7cfa2a8\")"
+    "(gcp.pubsub/rollback-schema {:name \"projects/my-project/schemas/my-schema\" :revisionId \"c7cfa2a8\"})"],
+   :examples-code
+   [";; Roll back a schema to a specific revision using schema reference and revision ID\n(gcp.pubsub/rollback-schema \"projects/my-project/schemas/my-schema\" \"c7cfa2a8\")"
+    ";; Roll back using an explicit request map\n(gcp.pubsub/rollback-schema {:name \"projects/my-project/schemas/my-schema\" :revisionId \"c7cfa2a8\"})"],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "rollbackSchema"},
+   :cmd :gcp.pubsub.SchemaService/SchemaRollback,
+   :group :schema-administration},
+  gcp.pubsub/seek
+  {:summary
+   "Seeks an existing subscription to a point in time or to a given snapshot.",
+   :pitfalls
+   ["Only one of :time or :snapshot may be specified in the request, not both."
+    "Both the subscription and the snapshot must belong to the same topic."],
+   :preferred
+   ["(gcp.pubsub/seek \"projects/my-project/subscriptions/my-sub\" \"projects/my-project/snapshots/my-snap\")"
+    "(gcp.pubsub/seek nil {:subscription \"projects/my-project/subscriptions/my-sub\" :snapshot \"projects/my-project/snapshots/my-snap\"})"],
+   :examples-code
+   [";; Seek a subscription to a specific snapshot\n(gcp.pubsub/seek \"projects/my-project/subscriptions/my-sub\" \"projects/my-project/snapshots/my-snap\")"
+    ";; Seek a subscription to a specific timestamp\n(gcp.pubsub/seek nil {:subscription \"projects/my-project/subscriptions/my-sub\" :time {:seconds 1600000000 :nanos 0}})"],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://cloud.google.com/pubsub/docs/replay-overview"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "seek"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionSeek,
+   :group :subscription-administration},
+  gcp.pubsub/set-schema-iam-policy
+  {:summary
+   "Sets the IAM access control policy on a Pub/Sub schema resource, replacing any existing policy.",
+   :pitfalls
+   ["Destructive operation: replaces the entire existing IAM policy for the target schema."
+    "Include the current :etag in the policy to prevent concurrent update conflicts."],
+   :preferred
+   ["(gcp.pubsub/set-schema-iam-policy \"projects/my-project/schemas/my-schema\" {:version 1, :etag \"etag\"})"
+    "(gcp.pubsub/set-schema-iam-policy \"my-project\" \"my-schema\" {:version 1, :etag \"etag\"})"],
+   :examples-code
+   [";; Set IAM policy on a schema using a schema reference string\n(gcp.pubsub/set-schema-iam-policy \"projects/my-project/schemas/my-schema\" {:version 1, :etag \"etag\", :bindings [{:role \"roles/viewer\", :members [\"user:alice@example.com\"]}]})"
+    ";; Set IAM policy on a schema using project ID and schema name\n(gcp.pubsub/set-schema-iam-policy \"my-project\" \"my-schema\" {:version 1, :etag \"etag\"})"],
+   :semantics #{:sync :blocking :admin-iam},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "setIamPolicy"},
+   :cmd :gcp.pubsub.SchemaService/SchemaSetIamPolicy,
+   :group :schema-administration},
+  gcp.pubsub/set-subscription-iam-policy
+  {:summary
+   "Sets the IAM access control policy on a Pub/Sub subscription, replacing any existing policy.",
+   :pitfalls
+   ["Replaces the entire existing IAM policy on the subscription; does not perform a patch or merge."
+    "Requires `pubsub.subscriptions.setIamPolicy` permission on the target subscription."],
+   :preferred
+   ["(gcp.pubsub/set-subscription-iam-policy \"my-project\" \"my-sub\" {:etag \"BwWWAh82660=\", :version 1, :bindings [{:role \"roles/pubsub.subscriber\", :members [\"serviceAccount:my-app@my-project.iam.gserviceaccount.com\"]}]})"
+    "(gcp.pubsub/set-subscription-iam-policy \"projects/my-project/subscriptions/my-sub\" {:etag \"BwWWAh82660=\", :version 1})"],
+   :examples-code
+   [";; Set IAM policy on a subscription by project ID and subscription ID\n(gcp.pubsub/set-subscription-iam-policy \"my-project\" \"my-sub\"\n  {:version 1\n   :etag \"BwWWAh82660=\"\n   :bindings [{:role \"roles/pubsub.subscriber\"\n               :members [\"serviceAccount:my-app@my-project.iam.gserviceaccount.com\"]}]})\n;; => {:version 1, :etag \"BwWWAh82660=\", :bindings [{:role \"roles/pubsub.subscriber\", :members [\"serviceAccount:my-app@my-project.iam.gserviceaccount.com\"]}]}"],
+   :semantics #{:sync :blocking :admin-iam},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "setIamPolicy"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionSetIamPolicy,
+   :group :subscription-administration},
+  gcp.pubsub/set-topic-iam-policy
+  {:summary
+   "Sets the IAM access control policy on a Pub/Sub topic, replacing any existing policy.",
+   :pitfalls
+   ["Replaces the existing IAM policy entirely; bindings omitted from the new policy will be removed."
+    "Requires `pubsub.topics.setIamPolicy` permission on the target topic resource."],
+   :preferred
+   ["(gcp.pubsub/set-topic-iam-policy \"my-project\" \"my-topic\" {:etag \"\" :version 1 :bindings [{:role \"roles/pubsub.publisher\" :members [\"allUsers\"]}]})"
+    "(gcp.pubsub/set-topic-iam-policy \"projects/my-project/topics/my-topic\" {:etag \"\" :version 1})"],
+   :examples-code
+   [";; Set IAM policy on a Pub/Sub topic using project ID and topic name\n(gcp.pubsub/set-topic-iam-policy \"my-project\" \"my-topic\" {:etag \"\" :version 1 :bindings [{:role \"roles/pubsub.publisher\" :members [\"serviceAccount:my-sa@my-project.iam.gserviceaccount.com\"]}]})\n;; => {:version 1, :etag \"...\", :bindings [{:role \"roles/pubsub.publisher\", :members [\"serviceAccount:my-sa@my-project.iam.gserviceaccount.com\"]}]}"],
+   :semantics #{:sync :blocking :admin-iam},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "setIamPolicy"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicSetIamPolicy,
+   :group :topic-administration},
+  gcp.pubsub/test-schema-iam-permissions
+  {:summary
+   "Tests whether the caller has the specified IAM permissions on a Pub/Sub schema.",
+   :pitfalls
+   ["Returns an empty set of permissions rather than a NOT_FOUND error if the resource does not exist."],
+   :preferred
+   ["(gcp.pubsub/test-schema-iam-permissions \"projects/my-project/schemas/my-schema\" [\"pubsub.schemas.get\"])"],
+   :examples-code
+   [";; Test IAM permissions for a schema reference\n(gcp.pubsub/test-schema-iam-permissions \"projects/my-project/schemas/my-schema\" [\"pubsub.schemas.get\"])"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "testIamPermissions"},
+   :cmd :gcp.pubsub.SchemaService/SchemaTestIamPermissions,
+   :group :schema-administration},
+  gcp.pubsub/test-subscription-iam-permissions
+  {:summary
+   "Returns the IAM permissions that a caller has on the specified subscription. Returns an empty set if the subscription does not exist.",
+   :pitfalls
+   ["Returns an empty set of permissions instead of a NOT_FOUND error if the subscription does not exist."],
+   :preferred
+   ["(gcp.pubsub/test-subscription-iam-permissions \"projects/my-project/subscriptions/my-sub\" [\"pubsub.subscriptions.get\"])"],
+   :examples-code
+   [";; Test IAM permissions for a subscription\n(gcp.pubsub/test-subscription-iam-permissions \"projects/my-project/subscriptions/my-sub\" [\"pubsub.subscriptions.get\"])"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "testIamPermissions"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionTestIamPermissions,
+   :group :subscription-administration},
+  gcp.pubsub/test-topic-iam-permissions
+  {:summary
+   "Returns permissions that a caller has on the specified topic. Returns an empty set if the topic does not exist rather than raising a NOT_FOUND error.",
+   :pitfalls
+   ["Fails open without warning; designed for building permission-aware UIs and CLI tools, not for backend authorization checks."],
+   :preferred
+   ["(gcp.pubsub/test-topic-iam-permissions \"projects/my-project/topics/my-topic\" [\"pubsub.topics.get\"])"],
+   :examples-code
+   [";; Test IAM permissions on a topic using shorthand reference\n(gcp.pubsub/test-topic-iam-permissions \"my-project.my-topic\" [\"pubsub.topics.get\"])"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "testIamPermissions"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicTestIamPermissions,
+   :group :topic-administration},
+  gcp.pubsub/update-snapshot
+  {:summary
+   "Updates an existing Pub/Sub snapshot using the specified update mask.",
+   :preferred
+   ["(gcp.pubsub/update-snapshot {:snapshot {:name \"projects/my-project/snapshots/my-snapshot\"} :updateMask [\"expire_time\"]})"
+    "(gcp.pubsub/update-snapshot nil {:snapshot {:name \"projects/my-project/snapshots/my-snapshot\"} :updateMask [\"expire_time\"]})"],
+   :examples-code
+   ["(gcp.pubsub/update-snapshot\n  {:snapshot {:name \"projects/my-project/snapshots/my-snapshot\"\n              :labels {\"env\" \"prod\"}}\n   :updateMask [\"labels\"]})\n;; => {:name \"projects/my-project/snapshots/my-snapshot\", :labels {\"env\" \"prod\"}}"],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://cloud.google.com/pubsub/docs/replay-overview"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "updateSnapshot"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SnapshotUpdate,
+   :group :subscription-administration},
+  gcp.pubsub/update-subscription
+  {:summary
+   "Updates specified mutable fields of an existing Pub/Sub subscription using an update mask.",
+   :pitfalls
+   ["Certain subscription properties, such as its topic, cannot be modified after creation."
+    "The updateMask entries must use protobuf field names in snake_case (e.g., \"ack_deadline_seconds\")."
+    "The subscription map requires both :name and :topic even when updating other fields."],
+   :preferred
+   ["(gcp.pubsub/update-subscription {:subscription {:name \"projects/my-project/subscriptions/my-sub\" :topic \"projects/my-project/topics/my-topic\" :ackDeadlineSeconds 20} :updateMask [\"ack_deadline_seconds\"]})"
+    "(gcp.pubsub/update-subscription {:name \"projects/my-project/subscriptions/my-sub\" :topic \"projects/my-project/topics/my-topic\" :ackDeadlineSeconds 20} [\"ack_deadline_seconds\"])"],
+   :examples-code
+   [";; Update the acknowledgment deadline of a subscription\n(gcp.pubsub/update-subscription\n  {:subscription {:name \"projects/my-project/subscriptions/my-sub\"\n                  :topic \"projects/my-project/topics/my-topic\"\n                  :ackDeadlineSeconds 30}\n   :updateMask [\"ack_deadline_seconds\"]})\n;; => {:name \"projects/my-project/subscriptions/my-sub\", :topic \"projects/my-project/topics/my-topic\", :ackDeadlineSeconds 30}"],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+    :method "updateSubscription"},
+   :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionUpdate,
+   :group :subscription-administration},
+  gcp.pubsub/update-topic
+  {:summary
+   "Updates an existing Pub/Sub topic using the specified topic resource and update mask. Note that certain topic properties are not modifiable.",
+   :pitfalls
+   ["The updateMask is required and must be non-empty; if 'message_storage_policy' is in the mask but omitted from the topic, the project/organization default policy is applied."],
+   :preferred
+   ["(gcp.pubsub/update-topic {:topic {:name \"projects/my-project/id\"} :updateMask [\"messageStoragePolicy\"]})"
+    "(gcp.pubsub/update-topic nil {:topic {:name \"projects/my-project/id\"} :updateMask [\"messageStoragePolicy\"]})"],
+   :examples-code
+   [";; Update a topic's storage policy with an explicit update mask\n(gcp.pubsub/update-topic {:name \"projects/my-project/topics/my-topic\"} [\"messageStoragePolicy\"])"],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
+    :method "updateTopic"},
+   :cmd :gcp.pubsub.TopicAdmin/TopicUpdate,
+   :group :topic-administration},
+  gcp.pubsub/validate-message
+  {:summary "Validates a message against a Pub/Sub schema.",
+   :preferred
+   ["(gcp.pubsub/validate-message {:parent \"projects/my-project\" :message \"test-message\" :name \"projects/my-project/schemas/my-schema\"})"
+    "(gcp.pubsub/validate-message nil {:parent \"projects/my-project\" :message \"test-message\" :name \"projects/my-project/schemas/my-schema\"})"],
+   :examples-code
+   [";; Validate a message against an existing schema by name\n(gcp.pubsub/validate-message {:parent \"projects/my-project\" :message \"test-message\" :name \"projects/my-project/schemas/my-schema\"})"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "validateMessage"},
+   :cmd :gcp.pubsub.SchemaService/MessageValidate,
+   :group :schema-administration},
+  gcp.pubsub/validate-schema
+  {:summary "Validates a Pub/Sub schema within the specified project.",
+   :preferred
+   ["(gcp.pubsub/validate-schema \"projects/my-project-id\" {:name \"projects/my-project-id/schemas/my-schema\" :type \"AVRO\" :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"Valid\\\",\\\"fields\\\":[]}\"})"
+    "(gcp.pubsub/validate-schema nil {:parent \"projects/my-project-id\" :schema {:name \"projects/my-project-id/schemas/my-schema\" :type \"AVRO\" :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"Valid\\\",\\\"fields\\\":[]}\"}})"],
+   :examples-code
+   [";; Validate an Avro schema in a project\n(gcp.pubsub/validate-schema \"projects/my-project-id\" {:name \"projects/my-project-id/schemas/my-schema\" :type \"AVRO\" :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"Valid\\\",\\\"fields\\\":[]}\"})"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
+    :method "validateSchema"},
+   :cmd :gcp.pubsub.SchemaService/SchemaValidate,
+   :group :schema-administration}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "01e838d5-e607-5766-aec8-bff5a5060294"}}
+  :hash "0bda714a-e539-54b1-bca9-dcd320658c8f"}}

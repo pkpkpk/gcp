@@ -4,13 +4,13 @@
    :file-git-sha "f9171e5e8fc559f5900cb7ce007945230911d8c4"
    :fqcn "com.google.cloud.bigquery.MaterializedViewDefinition"
    :gcp.dev/certification
-     {:base-seed 1796746128468
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404817833
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796746128468 :standard 1796746128469 :stress 1796746128470}
+        {:smoke 1798404817833 :standard 1798404817834 :stress 1798404817835}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:08:50.771604477Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:53:40.020328227Z"}}
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.RangePartitioning :as RangePartitioning]
             [gcp.bigquery.Schema :as Schema]

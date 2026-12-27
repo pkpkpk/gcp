@@ -31,7 +31,219 @@
                               :service       "generativelanguage"
                               :version       "v1beta"
                               :discovery-url "https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta"
-                              :dk-filter     "uri = \"https://ai.google.dev/*\""}]
+                              :dk-filter     "uri = \"https://ai.google.dev/*\""
+                              :groups        [{:id    :models
+                                               :title "Models & Content Generation"
+                                               :doc   "Generate content, streams, embeddings, images, videos, and manage models."
+                                               :url   "https://ai.google.dev/api/generate-content"}
+                                              {:id    :decisions
+                                               :title "Decisions (/v1beta)"
+                                               :doc   "Evaluate structured noul/choice/score questions (0 output tokens)."
+                                               :url   "https://ai.google.dev/api"}
+                                              {:id    :batches
+                                               :title "Batch Jobs"
+                                               :doc   "Submit and manage asynchronous inline/JSONL/GCS batch generation jobs (50% discount)."
+                                               :url   "https://ai.google.dev/api/batch-api"}
+                                              {:id    :caches
+                                               :title "Context Caching"
+                                               :doc   "Cache large prompt prefixes server-side."
+                                               :url   "https://ai.google.dev/api/caching"}
+                                              {:id    :chats
+                                               :title "Stateful Chats"
+                                               :doc   "Multi-turn stateful chat sessions."
+                                               :url   "https://ai.google.dev/api/generate-content"}
+                                              {:id    :files
+                                               :title "Files & File Search Stores"
+                                               :doc   "Upload/manage files and RAG file search stores."
+                                               :url   "https://ai.google.dev/api/files"}
+                                              {:id    :live
+                                               :title "Live WebSocket & Ephemeral Tokens"
+                                               :doc   "Bidirectional WebSocket streaming sessions and ephemeral auth tokens."
+                                               :url   "https://ai.google.dev/api/live"}
+                                              {:id    :async
+                                               :title "Async Sub-Clients"
+                                               :doc   "CompletableFuture-returning async wrappers."
+                                               :url   "https://ai.google.dev/api"}
+                                              {:id    :tunings
+                                               :title "Tunings, Operations & Local Tokenizer"
+                                               :doc   "Supervised fine-tuning, LRO polling, and offline tokenization."
+                                               :url   "https://ai.google.dev/api/tuning"}]
+                              :ops-overrides
+                              {'gcp.genai/generate-content
+                               {:group    :models
+                                :summary  "Generates model content for a model, contents (String/Content/seq), and optional GenerateContentConfig."
+                                :semantics #{:sync :blocking}
+                                :pitfalls ["Gemma 4 models emit {:thought true} parts; filter them when extracting answer text."
+                                           "gemini-2.5-flash and gemini-2.5-flash-lite return 404 for new users; use gemini-3.5-flash-lite or gemini-3.5-flash."]}
+                               'gcp.genai/generate-content-stream
+                               {:group     :models
+                                :summary   "Streams model content as a lazy eduction of GenerateContentResponse EDN maps."
+                                :semantics #{:streaming}}
+                               'gcp.genai/embed-content
+                               {:group     :models
+                                :summary   "Generates vector embeddings for a model and contents."
+                                :semantics #{:sync :blocking}}
+                               'gcp.genai/count-tokens
+                               {:group     :models
+                                :summary   "Counts tokens remotely for a model and contents."
+                                :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai/compute-tokens
+                               {:group     :models
+                                :summary   "Computes token IDs and pieces for a model and contents."
+                                :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai/generate-videos
+                               {:group     :models
+                                :summary   "Starts an asynchronous video generation long-running operation."
+                                :semantics #{:async}}
+                               'gcp.genai/generate-images
+                               {:group     :models
+                                :summary   "Generates images from a text prompt using an Imagen model."
+                                :semantics #{:sync :blocking}}
+                               'gcp.genai/edit-image
+                               {:group     :models
+                                :summary   "Edits an image with a prompt and reference images."
+                                :semantics #{:sync :blocking}}
+                               'gcp.genai/upscale-image
+                               {:group     :models
+                                :summary   "Upscales an image by upscale-factor."
+                                :semantics #{:sync :blocking}}
+                               'gcp.genai/recontext-image
+                               {:group     :models
+                                :summary   "Recontextualizes an image."
+                                :semantics #{:sync :blocking}}
+                               'gcp.genai/segment-image
+                               {:group     :models
+                                :summary   "Segments objects/regions inside an image."
+                                :semantics #{:sync :blocking}}
+                               'gcp.genai/get-model
+                               {:group     :models
+                                :summary   "Retrieves metadata for a model by name."
+                                :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai/update-model
+                               {:group     :models
+                                :summary   "Updates mutable metadata fields on a tuned model."
+                                :semantics #{:sync :update :blocking}}
+                               'gcp.genai/delete-model
+                               {:group     :models
+                                :summary   "Deletes a tuned model by name."
+                                :semantics #{:sync :destructive :blocking}}
+                               'gcp.genai/list-models
+                               {:group     :models
+                                :summary   "Lists available GenAI models as a lazy eduction."
+                                :semantics #{:lazy :read-only}}
+                               'gcp.genai.decisions/create
+                               {:group     :decisions
+                                :summary   "Evaluates structured noul/choice/score decision questions against a shared context (0 output tokens)."
+                                :semantics #{:sync :read-only :blocking}
+                                :pitfalls  ["Use \"gemini-decision-1\" or \"gemini-decision-2\" — chat models return 404."
+                                            ":model lives inside request, :instructions inside each question map, and :type is required (\"noul\"/\"choice\"/\"score\")."
+                                            "Pass {:api-version \"v1beta\"} as opts."]}
+                               'gcp.genai.batches/create
+                               {:group     :batches
+                                :summary   "Creates a batch generation job (50% discount vs synchronous generate-content)."
+                                :semantics #{:async :create}
+                                :pitfalls  ["gemini-2.5-flash-lite is retired for new users (404); use \"gemini-3.5-flash-lite\"."
+                                            "gemma-4-26b-a4b-it and gemma-4-31b-it do NOT support batches/create."
+                                            "In :inlinedRequests, :contents must be [{:role \"user\" :parts [{:text prompt}]}], not a bare string."
+                                            "Responses may contain :thoughtSignature Byte vectors; strip before Fressian/konserve caching."]}
+                               'gcp.genai.batches/create-embeddings
+                               {:group     :batches
+                                :summary   "Creates an embeddings batch job."
+                                :semantics #{:async :create}}
+                               'gcp.genai.batches/get
+                               {:group     :batches
+                                :summary   "Retrieves a batch job status and results by name."
+                                :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai.batches/cancel
+                               {:group     :batches
+                                :summary   "Cancels an in-flight batch job by name."
+                                :semantics #{:sync :destructive :blocking}}
+                               'gcp.genai.batches/delete
+                               {:group     :batches
+                                :summary   "Deletes a batch job by name."
+                                :semantics #{:sync :destructive :blocking}}
+                               'gcp.genai.batches/list
+                               {:group     :batches
+                                :summary   "Lists batch jobs as a lazy eduction."
+                                :semantics #{:lazy :read-only}}
+                               'gcp.genai.caches/create
+                               {:group :caches :summary "Creates a server-side context cache." :semantics #{:sync :create :blocking}}
+                               'gcp.genai.caches/get
+                               {:group :caches :summary "Retrieves a context cache by name." :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai.caches/update
+                               {:group :caches :summary "Updates TTL/expiration on a context cache." :semantics #{:sync :update :blocking}}
+                               'gcp.genai.caches/delete
+                               {:group :caches :summary "Deletes a context cache by name." :semantics #{:sync :destructive :blocking}}
+                               'gcp.genai.caches/list
+                               {:group :caches :summary "Lists context caches as a lazy eduction." :semantics #{:lazy :read-only}}
+                               'gcp.genai.chats/create
+                               {:group :chats :summary "Creates a stateful multi-turn Chat session." :semantics #{:pure-local}}
+                               'gcp.genai.chats/send-message
+                               {:group :chats :summary "Sends a message on a Chat session." :semantics #{:sync :blocking}}
+                               'gcp.genai.chats/send-message-stream
+                               {:group :chats :summary "Streams a reply on a Chat session." :semantics #{:streaming}}
+                               'gcp.genai.chats/get-history
+                               {:group :chats :summary "Returns Chat history as a vector of Content EDN maps." :semantics #{:pure-local :read-only}}
+                               'gcp.genai.files/upload
+                               {:group :files :summary "Uploads a file to the Gemini Files API." :semantics #{:sync :create :blocking}}
+                               'gcp.genai.files/download
+                               {:group :files :summary "Downloads a file/video to local disk." :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai.files/register-files
+                               {:group :files :summary "Registers GCS URIs with GoogleCredentials." :semantics #{:sync :create :blocking}}
+                               'gcp.genai.files/get
+                               {:group :files :summary "Retrieves file metadata by name." :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai.files/delete
+                               {:group :files :summary "Deletes an uploaded file by name." :semantics #{:sync :destructive :blocking}}
+                               'gcp.genai.files/list
+                               {:group :files :summary "Lists uploaded files as a lazy eduction." :semantics #{:lazy :read-only}}
+                               'gcp.genai.file-search-stores/create
+                               {:group :files :summary "Creates a RAG file search store." :semantics #{:sync :create :blocking}}
+                               'gcp.genai.file-search-stores/get
+                               {:group :files :summary "Retrieves a file search store by name." :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai.file-search-stores/delete
+                               {:group :files :summary "Deletes a file search store by name." :semantics #{:sync :destructive :blocking}}
+                               'gcp.genai.file-search-stores/list
+                               {:group :files :summary "Lists file search stores as a lazy eduction." :semantics #{:lazy :read-only}}
+                               'gcp.genai.file-search-stores/import-file
+                               {:group :files :summary "Imports a GenAI file into a file search store." :semantics #{:async :create}}
+                               'gcp.genai.file-search-stores/upload-to-file-search-store
+                               {:group :files :summary "Uploads a file directly into a file search store." :semantics #{:async :create}}
+                               'gcp.genai.file-search-stores/download-media
+                               {:group :files :summary "Downloads raw media bytes from a file search store." :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai.file-search-stores/get-document
+                               {:group :files :summary "Gets a document in a file search store." :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai.file-search-stores/delete-document
+                               {:group :files :summary "Deletes a document in a file search store." :semantics #{:sync :destructive :blocking}}
+                               'gcp.genai.file-search-stores/list-documents
+                               {:group :files :summary "Lists documents in a file search store." :semantics #{:lazy :read-only}}
+                               'gcp.genai.live/connect
+                               {:group :live :summary "Opens a bidirectional Live API WebSocket session." :semantics #{:async :streaming}}
+                               'gcp.genai.tokens/create
+                               {:group :live :summary "Creates an ephemeral auth token." :semantics #{:sync :create :blocking}}
+                               'gcp.genai.operations/get
+                               {:group :tunings :summary "Polls a long-running operation." :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai.operations/get-videos-operation
+                               {:group :tunings :summary "Polls a GenerateVideosOperation." :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai.local-tokenizer/tokenizer
+                               {:group :tunings :summary "Constructs an offline LocalTokenizer." :semantics #{:pure-local}}
+                               'gcp.genai.local-tokenizer/count-tokens
+                               {:group :tunings :summary "Counts tokens locally with zero network calls." :semantics #{:pure-local :read-only}}
+                               'gcp.genai.local-tokenizer/compute-tokens
+                               {:group :tunings :summary "Computes token IDs locally with zero network calls." :semantics #{:pure-local :read-only}}
+                               'gcp.genai.tunings/tune
+                               {:group :tunings :summary "Creates a supervised fine-tuning job." :semantics #{:async :create}}
+                               'gcp.genai.tunings/get
+                               {:group :tunings :summary "Retrieves a tuning job by name." :semantics #{:sync :read-only :blocking}}
+                               'gcp.genai.tunings/cancel
+                               {:group :tunings :summary "Cancels a running tuning job." :semantics #{:sync :destructive :blocking}}
+                               'gcp.genai.tunings/list
+                               {:group :tunings :summary "Lists tuning jobs as a lazy eduction." :semantics #{:lazy :read-only}}
+                               'gcp.genai.async/generate-content
+                               {:group :async :summary "Async CompletableFuture wrapper for generate-content." :semantics #{:async}}
+                               'gcp.genai.async/create-batch
+                               {:group :async :summary "Async CompletableFuture wrapper for batches/create." :semantics #{:async :create}}
+                               'gcp.genai.async/create-decision
+                               {:group :async :summary "Async CompletableFuture wrapper for decisions/create." :semantics #{:async :read-only}}}}]
    :api-roots               ["com.google.genai.Client"]
    :include                 ["/src/main/java/com/google/genai"]
    :exclude                 ["/src/main/java/com/google/genai/gaos/operations"

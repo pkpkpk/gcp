@@ -5,13 +5,13 @@
    :file-git-sha "b14f81385c9cf9aadd7e94c8478ae3a2dad1e65b"
    :fqcn "com.google.cloud.storage.BlobAppendableUploadConfig"
    :gcp.dev/certification
-     {:base-seed 1797944745023
+     {:base-seed 1798410562560
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1797944745023 :standard 1797944745024 :stress 1797944745025}
+        {:smoke 1798410562560 :standard 1798410562561 :stress 1798410562562}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-22T13:05:47.402375979Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:29:25.832923950Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.FlushPolicy :as FlushPolicy])
   (:import [com.google.cloud.storage BlobAppendableUploadConfig

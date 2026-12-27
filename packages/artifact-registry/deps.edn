@@ -1,0 +1,5 @@
+{:paths ["src/bindings" "src/custom" "src/main" "resources"],
+ :deps
+ {com.google.cloud/google-cloud-artifact-registry
+  {:mvn/version "1.105.0"},
+  gcp/global {:local/root "../global"}}}

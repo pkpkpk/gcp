@@ -4,13 +4,13 @@
    :file-git-sha "f3f34812e99d678f9dfa3e54931fb7e760c195ba"
    :fqcn "com.google.genai.gaos.models.decisions.ChoiceAnswer"
    :gcp.dev/certification
-     {:base-seed 1797598496405
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406067592
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598496405 :standard 1797598496406 :stress 1797598496407}
+        {:smoke 1798406067592 :standard 1798406067593 :stress 1798406067594}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:54:57.252556854Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:14:29.968940159Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.decisions ChoiceAnswer
             ChoiceAnswer$Builder]))
@@ -24,7 +24,7 @@
     (when (some? (get arg :choice)) (.choice builder (get arg :choice)))
     (when (some? (get arg :confidence))
       (.confidence builder (double (get arg :confidence))))
-    (when (some? (get arg :probabilities))
+    (when (seq (get arg :probabilities))
       (.probabilities
         builder
         (into {} (map (fn [[k v]] [(name k) v])) (get arg :probabilities))))

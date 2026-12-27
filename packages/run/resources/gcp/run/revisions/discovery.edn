@@ -1,0 +1,65 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.run.revisions,
+ :service "revisions",
+ :sdk-version "0.106.0",
+ :ops
+ {gcp.run.revisions/delete-revision-async
+  {:cmd :gcp.run.revisions.core/DeleteRevisionAsync,
+   :group :revisions,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Revision, Revision>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.RevisionsClient",
+    :method "deleteRevisionAsync"},
+   :summary
+   "Deletes a Revision asynchronously, returning an OperationFuture.",
+   :preferred
+   ["(gcp.run.revisions/delete-revision-async \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\")"
+    "(gcp.run.revisions/delete-revision-async {:name \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\" :validateOnly true})"],
+   :examples-code
+   [";; Delete a retired revision by name\n(gcp.run.revisions/delete-revision-async \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\")"
+    ";; Delete a revision using a request map with validation\n(gcp.run.revisions/delete-revision-async {:name \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\" :validateOnly true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.revisions/get-revision
+  {:cmd :gcp.run.revisions.core/GetRevision,
+   :group :revisions,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.run.v2/Revision},
+   :java/method
+   {:class "com.google.cloud.run.v2.RevisionsClient",
+    :method "getRevision"},
+   :summary "Gets information about a Cloud Run revision.",
+   :preferred
+   ["(gcp.run.revisions/get-revision \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\")"
+    "(gcp.run.revisions/get-revision {:name \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\"})"],
+   :examples-code
+   [";; Get revision by its full resource name string\n(gcp.run.revisions/get-revision \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\")"
+    ";; Get revision using a request map\n(gcp.run.revisions/get-revision {:name \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.revisions/list-revisions
+  {:cmd :gcp.run.revisions.core/ListRevisions,
+   :group :revisions,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.run.v2/Revision},
+   :java/method
+   {:class "com.google.cloud.run.v2.RevisionsClient",
+    :method "listRevisions"},
+   :summary
+   "Lists Revisions from a given Service or location, sorted by creation time descending.",
+   :preferred
+   ["(gcp.run.revisions/list-revisions \"projects/my-project/locations/us-central1/services/my-service\")"
+    "(gcp.run.revisions/list-revisions {:parent \"projects/my-project/locations/us-central1/services/my-service\" :pageSize 50})"],
+   :examples-code
+   [";; List revisions for a service\n(gcp.run.revisions/list-revisions \"projects/my-project/locations/us-central1/services/my-service\")"
+    ";; List revisions with options\n(gcp.run.revisions/list-revisions {:parent \"projects/my-project/locations/us-central1/services/my-service\" :pageSize 10 :showDeleted true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "1f18db1f-3531-53de-b3b9-5c4da67ab01c"}}

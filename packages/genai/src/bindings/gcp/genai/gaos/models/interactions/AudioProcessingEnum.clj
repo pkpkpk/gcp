@@ -5,13 +5,13 @@
    :file-git-sha "80058fb2628f9767221b35433aff585e2a98685e"
    :fqcn "com.google.genai.gaos.models.interactions.AudioProcessingEnum"
    :gcp.dev/certification
-     {:base-seed 1797598534151
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406183381
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598534151 :standard 1797598534152 :stress 1797598534153}
+        {:smoke 1798406183381 :standard 1798406183382 :stress 1798406183383}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:55:35.004249551Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:16:26.282268364Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions AudioProcessingEnum
             AudioProcessingEnum$AudioProcessingEnumEnum]))

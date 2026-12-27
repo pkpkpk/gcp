@@ -5,13 +5,13 @@
    :file-git-sha "ea3067e8ff721dec38528af2a8da1c7d5ce32932"
    :fqcn "com.google.cloud.storage.BlobInfo"
    :gcp.dev/certification
-     {:base-seed 1797944724832
+     {:base-seed 1798410534480
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1797944724832 :standard 1797944724833 :stress 1797944724834}
+        {:smoke 1798410534480 :standard 1798410534481 :stress 1798410534482}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-22T13:05:27.755469210Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:28:58.189611699Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.Acl :as Acl]
             [gcp.storage.BlobId :as BlobId])

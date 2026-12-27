@@ -4,13 +4,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.EmbedContentMetadata"
    :gcp.dev/certification
-     {:base-seed 1797600190595
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406405931
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797600190595 :standard 1797600190596 :stress 1797600190597}
+        {:smoke 1798406405931 :standard 1798406405932 :stress 1798406405933}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:23:11.543119298Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:20:08.327096524Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types EmbedContentMetadata
             EmbedContentMetadata$Builder]))

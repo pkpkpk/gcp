@@ -23,80 +23,84 @@
    "https://developers.google.com/knowledge/reference/rest/v1/documents/get"}],
  :ops
  {gcp.developer-knowledge/answer-query
-  {:cmd :gcp.developer-knowledge.core/AnswerQuery,
-   :group :query,
-   :summary
+  {:summary
    "Answers a developer question grounded in indexed Google developer documentation.",
-   :semantics #{:sync :read-only :blocking},
-   :pitfalls
-   ["Query must not exceed 2,000 Unicode characters."
-    "Filter uses AIP-160 syntax and must not exceed 500 characters."
-    "Map keys are camelCase (:query, :filter), not kebab-case."],
    :preferred
    ["(gcp.developer-knowledge/answer-query \"How do BigQuery partitioned tables work?\")"
     "(gcp.developer-knowledge/answer-query {:request {:query \"How do BigQuery partitioned tables work?\" :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"}})"],
-   :returns {:schema :gcp.developer-knowledge.v1/AnswerQueryResponse},
+   :examples-code
+   [";; Answer a developer query with an optional search filter\n(gcp.developer-knowledge/answer-query {:query \"How do I query tables?\" :filter \"data_source = \\\"docs.cloud.google.com\\\"\"})"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://developers.google.com/knowledge/reference/rest/v1/TopLevel/answerQuery"],
    :java/method
    {:class
     "com.google.developers.knowledge.v1.DeveloperKnowledgeClient",
     :method "answerQuery"},
+   :cmd :gcp.developer-knowledge.core/AnswerQuery,
+   :group :query,
+   :pitfalls
+   ["Query must not exceed 2,000 Unicode characters."
+    "Filter uses AIP-160 syntax and must not exceed 500 characters."
+    "Map keys are camelCase (:query, :filter), not kebab-case."],
+   :returns {:schema :gcp.developer-knowledge.v1/AnswerQueryResponse},
    :related-ops
    [gcp.developer-knowledge/search-document-chunks
     gcp.developer-knowledge/get-document
     gcp.developer-knowledge/batch-get-documents],
-   :dk-keywords ["Developer Knowledge answerQuery" "AIP-160 filter"],
-   :urls
-   ["https://developers.google.com/knowledge/reference/rest/v1/TopLevel/answerQuery"]},
+   :dk-keywords ["Developer Knowledge answerQuery" "AIP-160 filter"]},
   gcp.developer-knowledge/batch-get-documents
-  {:cmd :gcp.developer-knowledge.core/BatchGetDocuments,
-   :group :documents,
-   :summary
+  {:summary
    "Retrieves up to 20 developer documentation pages in a single request.",
-   :semantics #{:sync :read-only :blocking},
    :pitfalls
    ["Each name must follow documents/{uri_without_scheme}."
     "Accepts a sequence of strings directly or a {:request {:names [...]}} command map."],
    :preferred
    ["(gcp.developer-knowledge/batch-get-documents [\"documents/docs.cloud.google.com/bigquery/docs/tables\"])"
     "(gcp.developer-knowledge/batch-get-documents {:request {:names [\"documents/docs.cloud.google.com/bigquery/docs/tables\"]}})"],
-   :returns
-   {:schema :gcp.developer-knowledge.v1/BatchGetDocumentsResponse},
+   :examples-code
+   [";; Batch get documents by their resource names\n(gcp.developer-knowledge/batch-get-documents [\"documents/docs.cloud.google.com/storage/docs/creating-buckets\"])"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://developers.google.com/knowledge/reference/rest/v1/documents/batchGet"],
    :java/method
    {:class
     "com.google.developers.knowledge.v1.DeveloperKnowledgeClient",
     :method "batchGetDocuments"},
+   :cmd :gcp.developer-knowledge.core/BatchGetDocuments,
+   :group :documents,
+   :returns
+   {:schema :gcp.developer-knowledge.v1/BatchGetDocumentsResponse},
    :related-ops
    [gcp.developer-knowledge/get-document
-    gcp.developer-knowledge/search-document-chunks],
-   :urls
-   ["https://developers.google.com/knowledge/reference/rest/v1/documents/batchGet"]},
+    gcp.developer-knowledge/search-document-chunks]},
   gcp.developer-knowledge/get-document
-  {:cmd :gcp.developer-knowledge.core/GetDocument,
-   :group :documents,
-   :summary
+  {:summary
    "Retrieves a single developer documentation page by resource name.",
-   :semantics #{:sync :read-only :blocking},
-   :pitfalls
-   ["Document resource name must follow documents/{uri_without_scheme}."],
    :preferred
    ["(gcp.developer-knowledge/get-document \"documents/docs.cloud.google.com/bigquery/docs/tables\")"
     "(gcp.developer-knowledge/get-document {:request {:name \"documents/docs.cloud.google.com/bigquery/docs/tables\"}})"],
-   :returns {:schema :gcp.developer-knowledge.v1/Document},
+   :examples-code
+   [";; Retrieve a document by name using default client\n(gcp.developer-knowledge/get-document \"documents/docs.cloud.google.com/storage/docs/creating-buckets\")"
+    ";; Retrieve a document with an explicit view setting\n(gcp.developer-knowledge/get-document {:name \"documents/docs.cloud.google.com/storage/docs/creating-buckets\" :view \"DOCUMENT_VIEW_FULL\"})"],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://developers.google.com/knowledge/reference/rest/v1/documents/get"],
    :java/method
    {:class
     "com.google.developers.knowledge.v1.DeveloperKnowledgeClient",
     :method "getDocument"},
+   :cmd :gcp.developer-knowledge.core/GetDocument,
+   :group :documents,
+   :pitfalls
+   ["Document resource name must follow documents/{uri_without_scheme}."],
+   :returns {:schema :gcp.developer-knowledge.v1/Document},
    :related-ops
    [gcp.developer-knowledge/batch-get-documents
-    gcp.developer-knowledge/search-document-chunks],
-   :urls
-   ["https://developers.google.com/knowledge/reference/rest/v1/documents/get"]},
+    gcp.developer-knowledge/search-document-chunks]},
   gcp.developer-knowledge/search-document-chunks
-  {:cmd :gcp.developer-knowledge.core/SearchDocumentChunks,
-   :group :search,
-   :summary
+  {:summary
    "Searches indexed Google developer documentation and returns a lazy sequence of matching chunks.",
-   :semantics #{:lazy :read-only},
    :pitfalls
    ["Filter uses AIP-160 syntax (not regex) and must not exceed 500 characters."
     "Returns a lazy sequence over paginated responses; use (take n ...) to bound consumption."
@@ -104,23 +108,29 @@
    :preferred
    ["(gcp.developer-knowledge/search-document-chunks \"BigQuery table metadata fields\")"
     "(gcp.developer-knowledge/search-document-chunks {:request {:query \"BigQuery table metadata fields\" :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"}})"],
-   :returns
-   {:schema :gcp.developer-knowledge.v1/DocumentChunk,
-    :collection :lazy-seq},
+   :examples-code
+   [";; Search document chunks using a simple query string\n(gcp.developer-knowledge/search-document-chunks \"bigquery architecture\")"
+    ";; Search document chunks with a request map specifying page size\n(gcp.developer-knowledge/search-document-chunks {:request {:query \"bigquery\" :pageSize 5}})"],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://developers.google.com/knowledge/reference/rest/v1/TopLevel/searchDocumentChunks"
+    "https://google.aip.dev/160"],
    :java/method
    {:class
     "com.google.developers.knowledge.v1.DeveloperKnowledgeClient",
     :method "searchDocumentChunks"},
+   :cmd :gcp.developer-knowledge.core/SearchDocumentChunks,
+   :group :search,
+   :returns
+   {:schema :gcp.developer-knowledge.v1/DocumentChunk,
+    :collection :lazy-seq},
    :related-ops
    [gcp.developer-knowledge/answer-query
     gcp.developer-knowledge/get-document
     gcp.developer-knowledge/batch-get-documents],
    :dk-keywords
-   ["Developer Knowledge searchDocumentChunks" "AIP-160 uri filter"],
-   :urls
-   ["https://developers.google.com/knowledge/reference/rest/v1/TopLevel/searchDocumentChunks"
-    "https://google.aip.dev/160"]}},
+   ["Developer Knowledge searchDocumentChunks" "AIP-160 uri filter"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0a6fb686-f787-59b8-8611-ac517ef0c2e6"}}
+  :hash "2d3a4c0b-7062-5980-a35d-bc4c7f4b1b7d"}}

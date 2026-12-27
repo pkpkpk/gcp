@@ -1,0 +1,73 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.artifact-registry.v1.ListRepositoriesResponse
+  {:doc
+     "<pre>\nThe response from listing repositories.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ListRepositoriesResponse}"
+   :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
+   :fqcn "com.google.devtools.artifactregistry.v1.ListRepositoriesResponse"
+   :gcp.dev/certification
+     {:base-seed 1798404353299
+      :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
+      :passed-stages
+        {:smoke 1798404353299 :standard 1798404353300 :stress 1798404353301}
+      :protocol-hash
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:45:54.893524261Z"}}
+  (:require [gcp.artifact-registry.v1.Repository :as Repository]
+            [gcp.global :as global])
+  (:import [com.google.devtools.artifactregistry.v1 ListRepositoriesResponse
+            ListRepositoriesResponse$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^ListRepositoriesResponse from-edn
+  [arg]
+  (global/strict! :gcp.artifact-registry.v1/ListRepositoriesResponse
+                  arg
+                  :from-edn)
+  (let [builder (ListRepositoriesResponse/newBuilder)]
+    (when (some? (get arg :nextPageToken))
+      (.setNextPageToken builder (get arg :nextPageToken)))
+    (when (seq (get arg :repositories))
+      (.addAllRepositories builder
+                           (mapv Repository/from-edn (get arg :repositories))))
+    (.build builder)))
+
+(defn to-edn
+  [^ListRepositoriesResponse arg]
+  {:post [(global/strict! :gcp.artifact-registry.v1/ListRepositoriesResponse
+                          %
+                          :to-edn)]}
+  (when arg
+    (cond-> {}
+      (some->> (.getNextPageToken arg)
+               (not= ""))
+        (assoc :nextPageToken (.getNextPageToken arg))
+      (seq (.getRepositoriesList arg)) (assoc :repositories
+                                         (mapv Repository/to-edn
+                                           (.getRepositoriesList arg))))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc
+      "<pre>\nThe response from listing repositories.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ListRepositoriesResponse}",
+    :gcp/category :protobuf-message,
+    :gcp/key :gcp.artifact-registry.v1/ListRepositoriesResponse}
+   [:nextPageToken
+    {:optional true,
+     :getter-doc
+       "<pre>\nThe token to retrieve the next page of repositories, or empty if there are\nno more repositories to return.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@return The nextPageToken.",
+     :setter-doc
+       "<pre>\nThe token to retrieve the next page of repositories, or empty if there are\nno more repositories to return.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@param value The nextPageToken to set.\n@return This builder for chaining."}
+    [:string {:min 1, :gen/max 1}]]
+   [:repositories
+    {:optional true,
+     :getter-doc
+       "<pre>\nThe repositories returned.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.Repository repositories = 1;</code>",
+     :setter-doc
+       "<pre>\nThe repositories returned.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.Repository repositories = 1;</code>"}
+    [:sequential {:min 1, :gen/max 2} :gcp.artifact-registry.v1/Repository]]])
+
+(global/include-registry! "gcp.artifact-registry.v1.ListRepositoriesResponse"
+                          {:gcp.artifact-registry.v1/ListRepositoriesResponse
+                             schema})

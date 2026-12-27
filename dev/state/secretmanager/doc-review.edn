@@ -1,0 +1,840 @@
+[{:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "accessSecretVersion",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.7355482787916864,
+    :noul 0.7355482787916864,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8158623138875098,
+    :noul 0.18413768611249012,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 0.004364430614182733,
+     :admin_iam 5.699088380068087E-4,
+     :read_only 0.9891904341552444,
+     :create_or_write 0.005260954824682394,
+     :destructive 6.142715678837251E-4},
+    :confidence 0.9891904341552444,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.6735144313973496,
+    :noul 0.6735144313973496,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9584771005959957,
+    :noul 0.9584771005959957,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0010217999675036621,
+     :lazy_paged 6.580735323272192E-4,
+     :streaming_channel 4.760726363612118E-5,
+     :pure_local 3.077803904216584E-5,
+     :sync_blocking 0.9982417411974908},
+    :confidence 0.9982417411974908,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9662382901098284,
+    :noul 0.03376170989017154,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.559882831096067,
+     :stub_or_missing 0.02281203250341081,
+     :minimal 0.0515055600881321,
+     :adequate 0.36579957631239024},
+    :confidence 0.559882831096067,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:03:24.762073450Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "addSecretVersion",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.940863123477751,
+    :noul 0.940863123477751,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 4.4500402246898046E-5,
+     :sync_blocking 0.9983415411814517,
+     :lazy_paged 2.659787236242954E-4,
+     :async_future 0.0012945651528152074,
+     :pure_local 5.341453986182251E-5},
+    :confidence 0.9983415411814517,
+    :type "choice"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:create_or_write 0.93574848009591,
+     :admin_iam 0.001773363453892924,
+     :read_only 0.0022136770625323255,
+     :update_or_mutate 0.057883118603223024,
+     :destructive 0.0023813607844417497},
+    :confidence 0.93574848009591,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9654604945487718,
+    :noul 0.03453950545122817,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.842604199069959,
+    :noul 0.157395800930041,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5601258717891513,
+    :noul 0.5601258717891513,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.01890337180638543,
+     :minimal 0.10781715738112858,
+     :rich 0.3345893888428017,
+     :adequate 0.5386900819696843},
+    :confidence 0.5386900819696843,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9538415797738043,
+    :noul 0.9538415797738043,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:25.169951084Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "createSecret",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.5795064721162659,
+    :noul 0.420493527883734,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9906888203725603,
+     :lazy_paged 0.0014607349816603396,
+     :pure_local 2.097371820082562E-4,
+     :streaming_channel 2.697175740594296E-4,
+     :async_future 0.007370989889711645},
+    :confidence 0.9906888203725603,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8488984473987489,
+    :noul 0.1511015526012511,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:create_or_write 0.9893304900983639,
+     :update_or_mutate 0.009803527158568219,
+     :destructive 1.7927041087411843E-4,
+     :admin_iam 4.605777550743426E-4,
+     :read_only 2.261345771192844E-4},
+    :confidence 0.9893304900983639,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9781408257213509,
+    :noul 0.9781408257213509,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.03901535785808409,
+     :adequate 0.3980454580425959,
+     :minimal 0.19847523749750562,
+     :rich 0.3644639466018144},
+    :confidence 0.3980454580425959,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.7191214004848031,
+    :noul 0.7191214004848031,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9325837633166983,
+    :noul 0.0674162366833017,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:25.619524140Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "deleteSecret",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.627685027097925,
+    :noul 0.627685027097925,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 4.540576889517215E-4,
+     :async_future 0.003125659527525126,
+     :pure_local 4.7014492586991543E-4,
+     :sync_blocking 0.9958549077200907,
+     :streaming_channel 9.523013756253493E-5},
+    :confidence 0.9958549077200907,
+    :type "choice"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:create_or_write 4.2622784458752903E-4,
+     :destructive 0.9934751442238128,
+     :read_only 1.5310516516187588E-4,
+     :admin_iam 2.485388624407681E-4,
+     :update_or_mutate 0.0056969839039971715},
+    :confidence 0.9934751442238128,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.6398514272548439,
+    :noul 0.6398514272548439,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.3436762623966566,
+     :adequate 0.17586778044022472,
+     :stub_or_missing 0.37342296953685067,
+     :rich 0.10703298762626796},
+    :confidence 0.37342296953685067,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9701562573239408,
+    :noul 0.9701562573239408,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8522783881812819,
+    :noul 0.1477216118187181,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9451938729686903,
+    :noul 0.054806127031309715,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:25.984443537Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "destroySecretVersion",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:create_or_write 0.008395062130777182,
+     :admin_iam 0.0011017681572253423,
+     :read_only 0.0013169899207641337,
+     :destructive 0.852249376348589,
+     :update_or_mutate 0.13693680344264444},
+    :confidence 0.852249376348589,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.6259769293846202,
+    :noul 0.3740230706153798,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.8829339741940185,
+    :noul 0.11706602580598141,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.5739292936595783,
+     :minimal 0.11654277686035888,
+     :stub_or_missing 0.01780188686346211,
+     :rich 0.29172604261660073},
+    :confidence 0.5739292936595783,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9602297923011512,
+    :noul 0.9602297923011512,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9994200712203215,
+     :lazy_paged 1.8067420014899143E-4,
+     :streaming_channel 1.697616124003628E-5,
+     :pure_local 1.6972729364433737E-5,
+     :async_future 3.653056889250799E-4},
+    :confidence 0.9994200712203215,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.9008293001531965,
+    :noul 0.9008293001531965,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8745753095995734,
+    :noul 0.12542469040042653,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:26.390872924Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "disableSecretVersion",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:example_needs_prose
+   {:confidence 0.8736667746041482,
+    :noul 0.1263332253958518,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9589447880992387,
+    :noul 0.9589447880992387,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 0.026095884401865607,
+     :read_only 0.002191553135203824,
+     :admin_iam 5.668829583317978E-4,
+     :create_or_write 0.005024827199724596,
+     :update_or_mutate 0.9661208523048741},
+    :confidence 0.9661208523048741,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.5622048585552754,
+    :noul 0.5622048585552754,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7665169027612037,
+    :noul 0.7665169027612037,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 2.039319008703749E-5,
+     :sync_blocking 0.9990854513418956,
+     :lazy_paged 1.8848436072639073E-4,
+     :streaming_channel 1.389377049130083E-5,
+     :async_future 6.917773367996621E-4},
+    :confidence 0.9990854513418956,
+    :type "choice"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.023187273290144427,
+     :rich 0.3487004061095948,
+     :adequate 0.5128952606675313,
+     :minimal 0.11521705993272947},
+    :confidence 0.5128952606675313,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9753617984727397,
+    :noul 0.02463820152726029,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:26.902523720Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "enableManagedRotation",
+  :low-confidence
+  [:has_java_only_caveats
+   :has_non_obvious_precondition
+   :requires_llm_rewrite],
+  :answers
+  {:side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 0.00220912922561483,
+     :update_or_mutate 0.7403550936842961,
+     :create_or_write 0.2507130591879307,
+     :read_only 0.0021059484449102877,
+     :destructive 0.004616769457248065},
+    :confidence 0.7403550936842961,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.964507562255389,
+    :noul 0.964507562255389,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.10992672567305745,
+     :adequate 0.5266313106581988,
+     :stub_or_missing 0.021878840038619563,
+     :rich 0.3415631236301241},
+    :confidence 0.5266313106581988,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8041600791562704,
+    :noul 0.19583992084372956,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.6455599717027172,
+    :noul 0.35444002829728277,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7415201706295079,
+    :noul 0.2584798293704921,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.988131238350406,
+     :pure_local 1.4464225839897708E-4,
+     :lazy_paged 0.001326603343983129,
+     :streaming_channel 2.193754362540595E-4,
+     :async_future 0.010178140610957924},
+    :confidence 0.988131238350406,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.7096208904838279,
+    :noul 0.290379109516172,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:27.410925683Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "enableSecretVersion",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:requires_llm_rewrite
+   {:confidence 0.5296470392083205,
+    :noul 0.5296470392083205,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.5290398159810764,
+     :rich 0.3643795744644342,
+     :minimal 0.09091652941883376,
+     :stub_or_missing 0.015664080135655616},
+    :confidence 0.5290398159810764,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9701053984495289,
+    :noul 0.029894601550471127,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9638783388856297,
+    :noul 0.9638783388856297,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8679450228084162,
+    :noul 0.13205497719158377,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 0.0010637717215624329,
+     :admin_iam 3.8547913400550774E-4,
+     :create_or_write 0.007669828263325726,
+     :read_only 8.017756501801042E-4,
+     :update_or_mutate 0.9900791452309262},
+    :confidence 0.9900791452309262,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 2.1441031370312225E-5,
+     :lazy_paged 1.999870942824466E-4,
+     :async_future 8.44079910712323E-4,
+     :streaming_channel 1.0164156470330461E-5,
+     :sync_blocking 0.9989243278071646},
+    :confidence 0.9989243278071646,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.7899210737063143,
+    :noul 0.7899210737063143,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:27.821086845Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "getIamPolicy",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.8358219685023088,
+    :noul 0.16417803149769114,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9101711122049096,
+    :noul 0.08982888779509039,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0015922766924577132,
+     :streaming_channel 1.143642560104847E-4,
+     :pure_local 6.284670766810574E-5,
+     :sync_blocking 0.9974781273017013,
+     :lazy_paged 7.523850421624799E-4},
+    :confidence 0.9974781273017013,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9637179213948269,
+    :noul 0.9637179213948269,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.0967340557492873,
+     :adequate 0.3117704177681762,
+     :minimal 0.4948164377699715,
+     :rich 0.09667908871256521},
+    :confidence 0.4948164377699715,
+    :type "choice"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 3.589055487092825E-4,
+     :create_or_write 7.583754750013891E-4,
+     :read_only 0.9262662190785784,
+     :admin_iam 0.07052331676493104,
+     :update_or_mutate 0.0020931831327798247},
+    :confidence 0.9262662190785784,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.5534477242940475,
+    :noul 0.5534477242940475,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8161565589923364,
+    :noul 0.18384344100766362,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:28.333851672Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "getSecret",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.411588862016329,
+     :stub_or_missing 0.08949409812839297,
+     :rich 0.28518790579804343,
+     :minimal 0.21372913405723468},
+    :confidence 0.411588862016329,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9700716634309545,
+    :noul 0.02992833656904545,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7057790082086339,
+    :noul 0.294220991791366,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 4.836495874980935E-5,
+     :lazy_paged 4.009972705321322E-4,
+     :sync_blocking 0.997765143427701,
+     :async_future 0.00170806778020178,
+     :streaming_channel 7.742656281524798E-5},
+    :confidence 0.997765143427701,
+    :type "choice"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 6.488488555656789E-4,
+     :read_only 0.9989596211987583,
+     :create_or_write 2.5424957207468587E-4,
+     :destructive 4.107400852304434E-5,
+     :admin_iam 9.620636507846676E-5},
+    :confidence 0.9989596211987583,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9663959715068409,
+    :noul 0.9663959715068409,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8490506454120993,
+    :noul 0.15094935458790074,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8341629531038299,
+    :noul 0.8341629531038299,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:28.850720884Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "getSecretVersion",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_non_obvious_precondition
+   {:confidence 0.9570622926744923,
+    :noul 0.042937707325507724,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.3545519461149347,
+     :stub_or_missing 0.023696615031512713,
+     :rich 0.5758448765734222,
+     :minimal 0.045906562280130445},
+    :confidence 0.5758448765734222,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.8361666171088545,
+    :noul 0.8361666171088545,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 2.238565422485726E-5,
+     :lazy_paged 2.15863059918612E-4,
+     :sync_blocking 0.9994182649688163,
+     :streaming_channel 2.4044305893114558E-5,
+     :async_future 3.194420111471988E-4},
+    :confidence 0.9994182649688163,
+    :type "choice"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 5.7713488259866973E-5,
+     :destructive 3.219028974853664E-5,
+     :create_or_write 3.8193099910328437E-4,
+     :update_or_mutate 4.286661552014015E-4,
+     :read_only 0.9990994990676869},
+    :confidence 0.9990994990676869,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8261359892007126,
+    :noul 0.1738640107992874,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5021490594388962,
+    :noul 0.49785094056110385,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.964282365303527,
+    :noul 0.964282365303527,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:29.358037911Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "listSecretVersions",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 3.917141939729013E-5,
+     :update_or_mutate 3.0783158681140996E-4,
+     :read_only 0.9991887806999667,
+     :admin_iam 6.051824818569344E-5,
+     :create_or_write 4.036980456387638E-4},
+    :confidence 0.9991887806999667,
+    :type "choice"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:sync_blocking 0.025435980194350314,
+     :async_future 0.0013933696568378237,
+     :pure_local 6.567785535000006E-5,
+     :lazy_paged 0.9726633658425017,
+     :streaming_channel 4.41606450960189E-4},
+    :confidence 0.9726633658425017,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.7495030052070117,
+    :noul 0.2504969947929883,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.9053840917000909,
+    :noul 0.09461590829990905,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9518614311292488,
+    :noul 0.048138568870751165,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.3401591408180806,
+     :stub_or_missing 0.12188928577152017,
+     :minimal 0.3903307205995185,
+     :rich 0.14762085281088083},
+    :confidence 0.3903307205995185,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9697531064336172,
+    :noul 0.9697531064336172,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7715517181247481,
+    :noul 0.22844828187525187,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:29.891972375Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "rotateSecret",
+  :low-confidence
+  [:has_java_only_caveats
+   :has_non_obvious_precondition
+   :requires_llm_rewrite],
+  :answers
+  {:execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0035071818261226285,
+     :lazy_paged 1.8376370245708415E-4,
+     :sync_blocking 0.9962327404861684,
+     :pure_local 3.25331249586009E-5,
+     :streaming_channel 4.378086029331327E-5},
+    :confidence 0.9962327404861684,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9573070833314896,
+    :noul 0.9573070833314896,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:update_or_mutate 0.7814225035857935,
+     :create_or_write 0.20377783017528658,
+     :read_only 0.0020040297998539422,
+     :destructive 0.011536333258642766,
+     :admin_iam 0.0012593031804232874},
+    :confidence 0.7814225035857935,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.5286746786674423,
+    :noul 0.5286746786674423,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.7196673099889557,
+    :noul 0.28033269001104427,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.02230011518462681,
+     :rich 0.2504178420607858,
+     :minimal 0.17588842933771007,
+     :adequate 0.5513936134168773},
+    :confidence 0.5513936134168773,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7471416350200331,
+    :noul 0.252858364979967,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.698235138492793,
+    :noul 0.698235138492793,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:30.892222582Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "setIamPolicy",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:requires_llm_rewrite
+   {:confidence 0.8808191757154779,
+    :noul 0.8808191757154779,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 2.2858282416141494E-4,
+     :async_future 0.0010405384233167494,
+     :sync_blocking 0.9985611994357019,
+     :pure_local 9.859918958413113E-5,
+     :streaming_channel 7.108012723594702E-5},
+    :confidence 0.9985611994357019,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9595878044814513,
+    :noul 0.9595878044814513,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.940532495949053,
+    :noul 0.940532495949053,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.7866392957825118,
+    :noul 0.21336070421748818,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.7265320378847138,
+    :noul 0.2734679621152862,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:read_only 3.0147426626560075E-4,
+     :update_or_mutate 0.013526514046847295,
+     :admin_iam 0.9849666737655477,
+     :destructive 4.8514508042112135E-4,
+     :create_or_write 7.201928409182952E-4},
+    :confidence 0.9849666737655477,
+    :type "choice"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.3058934540989328,
+     :stub_or_missing 0.036744811976004654,
+     :adequate 0.44723468740298195,
+     :minimal 0.21012704652208056},
+    :confidence 0.44723468740298195,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:03:31.304065088Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+  :method "updateSecret",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.3680619096053979,
+     :rich 0.0958264319464454,
+     :adequate 0.38337699504502176,
+     :stub_or_missing 0.15273466340313482},
+    :confidence 0.38337699504502176,
+    :type "choice"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:update_or_mutate 0.9767108554820547,
+     :read_only 3.964610723840748E-4,
+     :destructive 5.305366928456971E-4,
+     :create_or_write 0.021994382662478322,
+     :admin_iam 3.677640902371789E-4},
+    :confidence 0.9767108554820547,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9522846574768833,
+    :noul 0.04771534252311668,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5581785437217435,
+    :noul 0.4418214562782565,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 5.92224904745328E-4,
+     :sync_blocking 0.9969847644575005,
+     :async_future 0.0021646826496122804,
+     :streaming_channel 6.395482860254463E-5,
+     :pure_local 1.9437315953944157E-4},
+    :confidence 0.9969847644575005,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8917844218556147,
+    :noul 0.10821557814438536,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9740436586075946,
+    :noul 0.9740436586075946,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.548627349680511,
+    :noul 0.451372650319489,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:03:32.225695945Z"}
+ {:stage :enrich,
+  :facade gcp.secretmanager/set-iam-policy,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"...\\\" :version 1 :bindings []}}})\", :errors [{:stage :parse, :message \"Unrecognized date/time syntax: ...\"}]} {:stage :preferred, :snippet \"(gcp.secretmanager/set-iam-policy nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"...\\\" :version 1 :bindings []}})\", :errors [{:stage :parse, :message \"Unrecognized date/time syntax: ...\"}]}]}",
+  :second-error
+  {:stage :parse,
+   :error
+   "The map literal starting with :examples-code contains 9 form(s). Map literals must contain an even number of forms."},
+  :recorded-at "2026-12-27T22:06:50.573510854Z"}]

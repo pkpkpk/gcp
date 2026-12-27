@@ -6,65 +6,762 @@
  "https://storage.googleapis.com/$discovery/rest?version=v1",
  :dk-filter "uri = \"https://docs.cloud.google.com/storage/*\"",
  :ops
- {gcp.storage/batch {:cmd :gcp.storage/Batch},
+ {gcp.storage/batch
+  {:cmd :gcp.storage/Batch,
+   :summary
+   "Group and execute multiple Storage operations (get, update, delete) in a single RPC batch request.",
+   :pitfalls
+   ["Batch operations require blobId maps containing both :bucket and :name keys."],
+   :semantics #{:update :pure-local},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "batch"},
+   :preferred
+   ["(gcp.storage/batch [{:op :delete :blobId {:bucket \"my-bucket\" :name \"file.txt\"}}])"
+    "(gcp.storage/batch {:projectId \"my-project-id\"} [{:op :get :blobId {:bucket \"my-bucket\" :name \"data.json\"}}])"],
+   :examples-code
+   [";; Batch delete and get operations in a single RPC request\n(gcp.storage/batch [{:op :delete :blobId {:bucket \"my-bucket\" :name \"old.json\"}} {:op :get :blobId {:bucket \"my-bucket\" :name \"new.json\"}}])"]},
   gcp.storage/blob-appendable-upload
-  {:cmd :gcp.storage/BlobAppendableUpload},
-  gcp.storage/blob-read-session {:cmd :gcp.storage/BlobReadSession},
-  gcp.storage/blob-write-session {:cmd :gcp.storage/BlobWriteSession},
-  gcp.storage/compose-blobs {:cmd :gcp.storage/BlobCompose},
-  gcp.storage/copy-blob {:cmd :gcp.storage/BlobCopy},
-  gcp.storage/create-acl {:cmd :gcp.storage/AclCreate},
-  gcp.storage/create-blob {:cmd :gcp.storage/BlobCreate},
-  gcp.storage/create-bucket {:cmd :gcp.storage/BucketCreate},
-  gcp.storage/create-default-acl {:cmd :gcp.storage/DefaultAclCreate},
-  gcp.storage/create-hmac-key {:cmd :gcp.storage/HmacKeyCreate},
+  {:cmd :gcp.storage/BlobAppendableUpload,
+   :summary
+   "Creates a new appendable upload session (`BlobAppendableUpload`) for the specified blob metadata and options.",
+   :pitfalls
+   ["This API is in preview and subject to breaking changes."
+    "Each returned session writes an individual version; a new session must be created for each subsequent version."
+    "If the object exists and is in an appendable state, specify its generation in `:blobId` (`:generation`) to enable takeover."],
+   :semantics #{:create :streaming},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "blobAppendableUpload"},
+   :preferred
+   ["(gcp.storage/blob-appendable-upload {:blobId {:bucket \"my-bucket\" :name \"my-blob\"}})"
+    "(gcp.storage/blob-appendable-upload {:blobInfo {:blobId {:bucket \"my-bucket\" :name \"my-blob\"}} :opts {:doesNotExist true}})"],
+   :examples-code
+   [";; Create an appendable upload session for a blob info map\n(gcp.storage/blob-appendable-upload\n  {:blobId {:bucket \"my-bucket\" :name \"my-blob\"}})"
+    ";; Create an appendable upload using a command map with write options\n(gcp.storage/blob-appendable-upload\n  {:blobInfo {:blobId {:bucket \"my-bucket\" :name \"my-blob\"}}\n   :opts {:doesNotExist true}})"]},
+  gcp.storage/blob-read-session
+  {:cmd :gcp.storage/BlobReadSession,
+   :summary
+   "Asynchronously sets up a new blob read session for the specified object and options, returning a session that can be used to read multiple times from a single object generation.",
+   :pitfalls
+   ["The returned BlobReadSession is a preview API as of v2.51.0 and is subject to breaking changes."
+    "A new session must be created for each object generation."],
+   :semantics #{:async :read-only},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "blobReadSession"},
+   :preferred
+   ["(gcp.storage/blob-read-session \"my-bucket\" \"my-blob\")"
+    "(gcp.storage/blob-read-session nil {:bucket \"my-bucket\" :name \"my-blob\"} {:generationMatch true})"],
+   :examples-code
+   [";; Read a blob read session using bucket and name strings\n(gcp.storage/blob-read-session \"my-bucket\" \"my-object.txt\")"
+    ";; Read a session using a blob ID map and source options\n(gcp.storage/blob-read-session {:bucket \"my-bucket\" :name \"my-object.txt\"} {:userProject \"my-project-id\"})"]},
+  gcp.storage/blob-write-session
+  {:cmd :gcp.storage/BlobWriteSession,
+   :summary
+   "Creates a new BlobWriteSession to write a single object version to Google Cloud Storage.",
+   :pitfalls
+   ["A BlobWriteSession can only be used to write a single version; a new session must be created for each subsequent write."
+    "MD5 and CRC32C checksums in blobInfo are ignored by default unless explicitly matched using write options such as :crc32cMatch."],
+   :semantics #{:create :streaming},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "blobWriteSession"},
+   :preferred
+   ["(gcp.storage/blob-write-session {:blobId {:bucket \"my-bucket\" :name \"my-file.txt\"}})"
+    "(gcp.storage/blob-write-session {:blobId {:bucket \"my-bucket\" :name \"my-file.txt\"}} {:doesNotExist true})"],
+   :examples-code
+   [";; Create a write session for a blob with a precondition that it does not exist\n(gcp.storage/blob-write-session\n {:blobId {:bucket \"my-bucket\" :name \"path/to/file.txt\"}}\n {:doesNotExist true})"]},
+  gcp.storage/compose-blobs
+  {:cmd :gcp.storage/BlobCompose,
+   :summary
+   "Composes multiple source blobs in Google Cloud Storage into a single target blob.",
+   :pitfalls
+   ["All source blobs must reside in the same bucket as the target blob."
+    "A single compose request can accept at most 32 source blobs."],
+   :semantics #{:create :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "compose"},
+   :preferred
+   ["(gcp.storage/compose-blobs \"my-bucket\" [\"source1.txt\" \"source2.txt\"] \"combined.txt\")"
+    "(gcp.storage/compose-blobs \"my-bucket\" [\"source1.txt\" \"source2.txt\"] \"combined.txt\" {:detectContentType true})"],
+   :examples-code
+   [";; Compose two blobs into a single destination blob within the same bucket\n(gcp.storage/compose-blobs \"my-bucket\" [\"part-1.txt\" \"part-2.txt\"] \"merged.txt\")"]},
+  gcp.storage/copy-blob
+  {:cmd :gcp.storage/BlobCopy,
+   :summary
+   "Sends a copy request to duplicate blob data and metadata within Cloud Storage. Returns a CopyWriter instance to perform or complete the operation.",
+   :pitfalls
+   ["Returns a CopyWriter instance rather than a Blob directly; call `.getResult` or iterate `.copyChunk` on the returned object to finalize the copy."],
+   :semantics #{:create :sync :blocking},
+   :urls
+   ["https://cloud.google.com/storage/docs/json_api/v1/objects/rewrite"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "copy"},
+   :preferred
+   ["(gcp.storage/copy-blob {:bucket \"my-bucket\" :name \"source.txt\"} {:bucket \"my-bucket\" :name \"copy.txt\"})"
+    "(gcp.storage/copy-blob \"my-bucket\" \"source.txt\" \"my-bucket\" \"copy.txt\")"],
+   :examples-code
+   [";; Copy a blob within the same bucket using BlobId maps\n(gcp.storage/copy-blob {:bucket \"my-bucket\" :name \"source.txt\"} {:bucket \"my-bucket\" :name \"copy.txt\"})"
+    ";; Copy a blob with target options\n(gcp.storage/copy-blob {:bucket \"src-bucket\" :name \"file.txt\"} {:bucket \"dst-bucket\" :name \"file.txt\"} {:doesNotExist true})"]},
+  gcp.storage/create-acl
+  {:cmd :gcp.storage/AclCreate,
+   :summary
+   "Creates a new Access Control List (ACL) entry on a specified bucket or blob.",
+   :pitfalls
+   ["Throws an exception if the specified bucket or blob does not exist."
+    "Requires appropriate storage permissions to modify bucket or blob ACL entries."],
+   :semantics #{:sync :blocking :admin-iam},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "createAcl"}},
+  gcp.storage/create-blob
+  {:cmd :gcp.storage/BlobCreate,
+   :summary
+   "Creates a blob in Google Cloud Storage from a BlobInfo specification, command map, or byte content.",
+   :pitfalls
+   ["Passing a String directly as content will fail validation; content must be a byte array (e.g. byte-array), java.io.InputStream, or java.nio.file.Path."
+    "MD5 and CRC32C checksums in BlobInfo are ignored by default unless write options like md5Match or crc32cMatch are explicitly provided."
+    "Non-editable metadata fields (such as generation or metageneration) in BlobInfo are ignored."],
+   :semantics #{:create :sync :blocking},
+   :urls
+   ["https://cloud.google.com/storage/docs/hashes-etags"
+    "https://cloud.google.com/storage/docs/metadata#fixed"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "create"},
+   :preferred
+   ["(gcp.storage/create-blob {:blobId {:bucket \"my-bucket\" :name \"my-blob\"}})"
+    "(gcp.storage/create-blob {:blobInfo {:blobId {:bucket \"my-bucket\" :name \"my-blob\"}}})"],
+   :examples-code
+   [";; Create an empty blob with content-type metadata\n(gcp.storage/create-blob {:blobId {:bucket \"my-bucket\" :name \"my-blob\"} :contentType \"text/plain\"})"
+    ";; Create a blob with byte array content\n(gcp.storage/create-blob {:blobId {:bucket \"my-bucket\" :name \"my-blob\"}} (byte-array [72 101 108 108 111]))"]},
+  gcp.storage/create-bucket
+  {:cmd :gcp.storage/BucketCreate,
+   :summary
+   "Creates a new Google Cloud Storage bucket with optional target options.",
+   :semantics #{:create :sync :blocking},
+   :urls
+   ["http://g.co/cloud/storage/docs/bucket-locations#location-mr"
+    "http://g.co/cloud/storage/docs/storage-classes"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "create"},
+   :preferred
+   ["(gcp.storage/create-bucket {:bucketInfo {:name \"my-unique-bucket\"}})"
+    "(gcp.storage/create-bucket {:bucketInfo {:name \"my-unique-bucket\"} :opts {:userProject \"my-billing-project\"}})"],
+   :examples-code
+   [";; Create a basic bucket\n(gcp.storage/create-bucket {:bucketInfo {:name \"my-unique-bucket\"}})"
+    ";; Create a bucket with specific location and storage class options\n(gcp.storage/create-bucket {:bucketInfo {:name \"my-unique-bucket\" :location \"asia\"} :opts {:userProject \"my-billing-project\"}})"]},
+  gcp.storage/create-default-acl
+  {:cmd :gcp.storage/DefaultAclCreate,
+   :summary
+   "Creates a new default blob ACL entry on the specified bucket.",
+   :semantics #{:sync :blocking :admin-iam},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "createDefaultAcl"},
+   :preferred
+   ["(gcp.storage/create-default-acl \"my-unique-bucket\" {:entity {:type \"USER\", :email \"user@example.com\"}, :role \"READER\"})"
+    "(gcp.storage/create-default-acl nil \"my-unique-bucket\" {:entity {:type \"USER\", :email \"user@example.com\"}, :role \"READER\"})"],
+   :examples-code
+   [";; Create a new default ACL entry on a bucket\n(gcp.storage/create-default-acl \"my-unique-bucket\" {:entity {:type \"USER\", :email \"user@example.com\"}, :role \"READER\"})"]},
+  gcp.storage/create-hmac-key
+  {:cmd :gcp.storage/HmacKeyCreate,
+   :summary
+   "Creates a new HMAC key for the provided service account, returning both the key metadata and the secret key (which is only returned upon creation).",
+   :semantics #{:create :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "createHmacKey"},
+   :preferred
+   ["(gcp.storage/create-hmac-key \"my-service-account@google.com\")"
+    "(gcp.storage/create-hmac-key \"my-service-account@google.com\" {:projectId \"my-project-id\"})"],
+   :examples-code
+   [";; Create an HMAC key for a service account\n(gcp.storage/create-hmac-key \"my-service-account@google.com\")"]},
   gcp.storage/create-notification
-  {:cmd :gcp.storage/NotificationCreate},
-  gcp.storage/delete-acl {:cmd :gcp.storage/AclDelete},
-  gcp.storage/delete-blob {:cmd :gcp.storage/BlobDelete},
-  gcp.storage/delete-bucket {:cmd :gcp.storage/BucketDelete},
-  gcp.storage/delete-default-acl {:cmd :gcp.storage/DefaultAclDelete},
-  gcp.storage/delete-hmac-key {:cmd :gcp.storage/HmacKeyDelete},
-  gcp.storage/delete-many-blobs {:cmd :gcp.storage/BlobDeleteMany},
+  {:cmd :gcp.storage/NotificationCreate,
+   :summary
+   "Creates a Pub/Sub notification configuration for a Cloud Storage bucket.",
+   :pitfalls
+   ["The target Pub/Sub topic must exist prior to creating the notification."
+    "The Cloud Storage service account for your project requires pubsub.topics.publish IAM permissions on the specified topic."],
+   :semantics #{:create :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "createNotification"},
+   :preferred
+   ["(gcp.storage/create-notification {:bucket \"my-bucket\" :notificationInfo {:topic \"projects/my-project/topics/my-topic\" :eventTypes [\"OBJECT_FINALIZE\"] :payloadFormat \"JSON_API_V1\"}})"
+    "(gcp.storage/create-notification \"my-bucket\" {:topic \"projects/my-project/topics/my-topic\" :eventTypes [\"OBJECT_FINALIZE\"]})"],
+   :examples-code
+   [";; Create a notification configuration on a bucket using a command map\n(gcp.storage/create-notification\n  {:bucket \"my-bucket\"\n   :notificationInfo {:topic \"projects/my-project/topics/my-topic\"\n                      :eventTypes [\"OBJECT_FINALIZE\"]\n                      :payloadFormat \"JSON_API_V1\"\n                      :customAttributes {\"env\" \"production\"}}})"]},
+  gcp.storage/delete-acl
+  {:cmd :gcp.storage/AclDelete,
+   :summary
+   "Deletes the ACL entry for the specified entity on a Cloud Storage bucket or blob.",
+   :semantics #{:sync :blocking :admin-iam},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "deleteAcl"},
+   :preferred
+   ["(gcp.storage/delete-acl \"my-unique-bucket\" {:email \"user@example.com\" :type \"USER\"})"
+    "(gcp.storage/delete-acl nil \"my-unique-bucket\" {:email \"user@example.com\" :type \"USER\"} {:userProject \"myProject\"})"],
+   :examples-code
+   [";; Delete an ACL entry for all authenticated users on a bucket\n(gcp.storage/delete-acl \"my-unique-bucket\" {:email \"allAuthenticatedUsers\" :type \"GROUP\"})"
+    ";; Delete an ACL entry for a user on a blob with generation\n(gcp.storage/delete-acl {:bucket \"my-unique-bucket\" :name \"my-blob-name\" :generation 42} {:email \"user@example.com\" :type \"USER\"})"]},
+  gcp.storage/delete-blob
+  {:cmd :gcp.storage/BlobDelete,
+   :summary
+   "Deletes the specified Cloud Storage blob. Returns true if deleted, or false if the blob was not found.",
+   :pitfalls
+   ["Returns false instead of throwing an exception when the specified blob does not exist."
+    "Conditional options like :generationMatch throw a StorageException if the generation condition is not met."],
+   :semantics #{:sync :destructive :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "delete"},
+   :preferred
+   ["(gcp.storage/delete-blob \"my-bucket\" \"path/to/file.txt\")"
+    "(gcp.storage/delete-blob {:bucket \"my-bucket\", :name \"path/to/file.txt\"} {:generationMatch true})"],
+   :examples-code
+   [";; Delete a blob by bucket and object name\n(gcp.storage/delete-blob \"my-bucket\" \"path/to/file.txt\")\n;; => true"
+    ";; Delete a specific blob generation conditionally\n(gcp.storage/delete-blob {:bucket \"my-bucket\", :name \"path/to/file.txt\", :generation 1600000000000000} {:generationMatch true})\n;; => true"]},
+  gcp.storage/delete-bucket
+  {:cmd :gcp.storage/BucketDelete,
+   :summary "Deletes the requested Google Cloud Storage bucket.",
+   :pitfalls
+   [":bucket must be a non-empty string without '/'."
+    "Returns false if the bucket was not found."],
+   :semantics #{:sync :destructive :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "delete"},
+   :preferred
+   ["(gcp.storage/delete-bucket \"my-unique-bucket\")"
+    "(gcp.storage/delete-bucket \"my-unique-bucket\" {:metagenerationMatch 42})"],
+   :examples-code
+   [";; Delete a bucket by name\n(gcp.storage/delete-bucket \"my-unique-bucket\")"]},
+  gcp.storage/delete-default-acl
+  {:cmd :gcp.storage/DefaultAclDelete,
+   :summary
+   "Deletes the default object ACL entry for the specified entity on a bucket.",
+   :semantics #{:sync :blocking :admin-iam},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "deleteDefaultAcl"},
+   :preferred
+   ["(gcp.storage/delete-default-acl \"my-bucket\" {:type \"USER\" :email \"user@example.com\"})"
+    "(gcp.storage/delete-default-acl nil \"my-bucket\" {:type \"USER\" :email \"user@example.com\"})"],
+   :examples-code
+   [";; Delete a default object ACL entry for a user email on a bucket\n(gcp.storage/delete-default-acl \"my-unique-bucket\" {:type \"USER\" :email \"user@example.com\"})"]},
+  gcp.storage/delete-hmac-key
+  {:cmd :gcp.storage/HmacKeyDelete,
+   :summary
+   "Deletes an HMAC key. Note that only an INACTIVE key can be deleted.",
+   :pitfalls
+   ["Only an INACTIVE HMAC key can be deleted; attempting to delete an ACTIVE or DELETED key will fail."
+    "The hmacKeyMetadata argument requires at least the serviceAccount field, and usually an accessId."],
+   :semantics #{:sync :destructive :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "deleteHmacKey"},
+   :preferred
+   ["(gcp.storage/delete-hmac-key {:hmacKeyMetadata {:serviceAccount \"service-account@my-project.iam.gserviceaccount.com\" :accessId \"GOOG1234567890\"}})"
+    "(gcp.storage/delete-hmac-key {:serviceAccount \"service-account@my-project.iam.gserviceaccount.com\" :accessId \"GOOG1234567890\"} {:userProject \"my-billing-project\"})"],
+   :examples-code
+   [";; Delete an inactive HMAC key\n(gcp.storage/delete-hmac-key {:hmacKeyMetadata {:serviceAccount \"service-account@my-project.iam.gserviceaccount.com\" :accessId \"GOOG1234567890\"}})"
+    ";; Delete an HMAC key specifying a user project for billing\n(gcp.storage/delete-hmac-key {:serviceAccount \"service-account@my-project.iam.gserviceaccount.com\" :accessId \"GOOG1234567890\"} {:userProject \"my-billing-project\"})"]},
+  gcp.storage/delete-many-blobs
+  {:cmd :gcp.storage/BlobDeleteMany,
+   :summary
+   "Deletes multiple requested blobs in a single batch request, returning a list of booleans indicating success per blob.",
+   :pitfalls
+   ["Individual blob deletion failures (e.g., blob not found or access denied) return false for that item rather than throwing an exception."],
+   :semantics #{:sync :destructive :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "delete"},
+   :preferred
+   ["(gcp.storage/delete-many-blobs [{:bucket \"my-unique-bucket\" :name \"my-blob-name1\"} {:bucket \"my-unique-bucket\" :name \"my-blob-name2\"}])"
+    "(gcp.storage/delete-many-blobs nil [{:bucket \"my-unique-bucket\" :name \"my-blob-name1\"}])"],
+   :examples-code
+   [";; Delete multiple blobs using a batch request via default client\n(gcp.storage/delete-many-blobs [{:bucket \"my-unique-bucket\" :name \"my-blob-name1\"}\n                                {:bucket \"my-unique-bucket\" :name \"my-blob-name2\"}])\n;; => [true true]"]},
   gcp.storage/delete-notification
-  {:cmd :gcp.storage/NotificationDelete},
-  gcp.storage/download-blob {:cmd :gcp.storage/BlobDownload},
-  gcp.storage/get-acl {:cmd :gcp.storage/AclGet},
-  gcp.storage/get-blob {:cmd :gcp.storage/BlobGet},
-  gcp.storage/get-bucket {:cmd :gcp.storage/BucketGet},
-  gcp.storage/get-default-acl {:cmd :gcp.storage/DefaultAclGet},
-  gcp.storage/get-hmac-key {:cmd :gcp.storage/HmacKeyGet},
-  gcp.storage/get-iam-policy {:cmd :gcp.storage/IamPolicyGet},
-  gcp.storage/get-many-blobs {:cmd :gcp.storage/BlobGetMany},
-  gcp.storage/get-notification {:cmd :gcp.storage/NotificationGet},
+  {:cmd :gcp.storage/NotificationDelete,
+   :summary
+   "Deletes the Cloud Storage bucket notification with the specified ID. Returns true if deleted, or false if the notification was not found.",
+   :semantics #{:sync :destructive :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "deleteNotification"},
+   :preferred
+   ["(gcp.storage/delete-notification \"my-unique-bucket\" \"my-unique-notification-id\")"
+    "(gcp.storage/delete-notification {:bucket \"my-unique-bucket\" :notificationId \"my-unique-notification-id\"})"],
+   :examples-code
+   [";; Delete a notification by bucket and notification ID\n(gcp.storage/delete-notification \"my-unique-bucket\" \"my-unique-notification-id\")\n;; => true"]},
+  gcp.storage/download-blob
+  {:cmd :gcp.storage/BlobDownload,
+   :summary
+   "Downloads the specified storage blob to a local file path or output stream.",
+   :semantics #{:sync :read-only :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "downloadTo"},
+   :preferred
+   ["(gcp.storage/download-blob {:blobId {:bucket \"my-bucket\" :name \"my-blob.txt\"} :destination (java.nio.file.Paths/get \"local-file.txt\" (into-array String []))})"
+    "(gcp.storage/download-blob {:bucket \"my-bucket\" :name \"my-blob.txt\"} (java.nio.file.Paths/get \"local-file.txt\" (into-array String [])))"],
+   :examples-code
+   ["(let [dest (java.nio.file.Paths/get \"downloaded.txt\" (into-array String []))]\n   (gcp.storage/download-blob {:bucket \"my-bucket\" :name \"my-blob.txt\"} dest))\n ;; => nil"]},
+  gcp.storage/get-acl
+  {:cmd :gcp.storage/AclGet,
+   :summary
+   "Returns the Access Control List (ACL) entry for the specified entity on a bucket or blob, or nil if not found.",
+   :pitfalls
+   ["Returns nil if the ACL entry is not found."
+    "Uniform bucket-level access enabled on buckets results in different behaviors depending on the transport used (HTTP 400 vs empty/nil response)."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://cloud.google.com/storage/docs/uniform-bucket-level-access"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "getAcl"},
+   :preferred
+   ["(gcp.storage/get-acl \"my-bucket\" {:type \"USER\" :email \"user@example.com\"})"
+    "(gcp.storage/get-acl {:bucket \"my-bucket\" :name \"my-blob\"} {:type \"USER\" :email \"user@example.com\"})"],
+   :examples-code
+   [";; Get the ACL entry for all authenticated users on a bucket\n(gcp.storage/get-acl \"my-unique-bucket\" {:type \"DOMAIN\" :domain \"example.com\"})\n;; => {:entity ...}"
+    ";; Get the ACL entry for a specific user on a bucket with user project option\n(gcp.storage/get-acl \"my-unique-bucket\" {:type \"USER\" :email \"user@example.com\"} {:userProject \"myProject\"})\n;; => {:entity ...}"]},
+  gcp.storage/get-blob
+  {:cmd :gcp.storage/BlobGet,
+   :summary
+   "Returns the requested blob, or nil if not found, with optional get options.",
+   :pitfalls
+   ["Returns nil if the blob is not found rather than throwing an exception."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://cloud.google.com/storage/docs/encryption/customer-supplied-keys#encrypted-elements"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "get"},
+   :preferred
+   ["(gcp.storage/get-blob \"my-bucket\" \"my-blob\")"
+    "(gcp.storage/get-blob \"my-bucket\" \"my-blob\" {:generationMatch true})"],
+   :examples-code
+   [";; Get a blob by bucket and name\n(gcp.storage/get-blob \"my-unique-bucket\" \"my-blob-name\")"
+    ";; Get a blob with metageneration match option\n(gcp.storage/get-blob \"my-unique-bucket\" \"my-blob-name\" {:metagenerationMatch 42})"]},
+  gcp.storage/get-bucket
+  {:cmd :gcp.storage/BucketGet,
+   :summary
+   "Returns the requested bucket or nil if not found, accepting optional get options like metageneration matching or user project billing.",
+   :pitfalls
+   ["Returns nil if the bucket does not exist rather than throwing an exception (unless preconditions fail)."],
+   :semantics #{:sync :read-only :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "get"},
+   :preferred
+   ["(gcp.storage/get-bucket \"my-unique-bucket\")"
+    "(gcp.storage/get-bucket \"my-unique-bucket\" {:metagenerationMatch 42})"],
+   :examples-code
+   [";; Get a bucket by name\n(gcp.storage/get-bucket \"my-unique-bucket\")"
+    ";; Get a bucket with metageneration match condition\n(gcp.storage/get-bucket \"my-unique-bucket\" {:metagenerationMatch 42})"]},
+  gcp.storage/get-default-acl
+  {:cmd :gcp.storage/DefaultAclGet,
+   :summary
+   "Returns the default object ACL entry for the specified entity on the given bucket, or nil if not found.",
+   :pitfalls
+   ["Calling this method on a bucket with uniform bucket-level access enabled throws an HTTP 400 Bad Request error for JSON transport, or returns an empty list/nil for gRPC."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://cloud.google.com/storage/docs/uniform-bucket-level-access"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "getDefaultAcl"},
+   :preferred
+   ["(gcp.storage/get-default-acl \"my-bucket\" {:type \"USER\" :email \"user@example.com\"})"
+    "(gcp.storage/get-default-acl nil \"my-bucket\" {:type \"USER\" :email \"user@example.com\"})"],
+   :examples-code
+   [";; Get default ACL entry for a specific user on a bucket\n(gcp.storage/get-default-acl \"my-unique-bucket\" {:type \"USER\" :email \"user@example.com\"})"]},
+  gcp.storage/get-hmac-key
+  {:cmd :gcp.storage/HmacKeyGet,
+   :summary
+   "Gets an HMAC key metadata object given its access ID (does not return the secret key).",
+   :semantics #{:sync :read-only :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "getHmacKey"},
+   :preferred
+   ["(gcp.storage/get-hmac-key \"GOOG1EEXAMPLEACCESSID\")"
+    "(gcp.storage/get-hmac-key \"GOOG1EEXAMPLEACCESSID\" {:projectId \"my-project-id\"})"],
+   :examples-code
+   [";; Get HMAC key metadata by access ID\n(gcp.storage/get-hmac-key \"GOOG1EEXAMPLEACCESSID\")"
+    ";; Get HMAC key with project override\n(gcp.storage/get-hmac-key \"GOOG1EEXAMPLEACCESSID\" {:projectId \"my-project-id\"})"]},
+  gcp.storage/get-iam-policy
+  {:cmd :gcp.storage/IamPolicyGet,
+   :summary
+   "Gets the IAM policy for the provided Cloud Storage bucket.",
+   :semantics #{:sync :read-only :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "getIamPolicy"},
+   :preferred
+   ["(gcp.storage/get-iam-policy \"my-bucket\")"
+    "(str \"(gcp.storage/get-iam-policy \\\"my-bucket\\\" \" \"{:requestedPolicyVersion 3})\")"],
+   :examples-code
+   [";; Get the IAM policy for a bucket\n(gcp.storage/get-iam-policy \"my-unique-bucket\")"
+    ";; Get the IAM policy using an explicit client and options\n(gcp.storage/get-iam-policy nil \"my-unique-bucket\" {:requestedPolicyVersion 3})"]},
+  gcp.storage/get-many-blobs
+  {:cmd :gcp.storage/BlobGetMany,
+   :summary "Gets the requested blobs using a batch request.",
+   :pitfalls
+   ["Returns a list containing null for any blob that does not exist or access is denied."],
+   :semantics #{:sync :read-only :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "get"},
+   :preferred
+   ["(gcp.storage/get-many-blobs [{:bucket \"my-bucket\" :name \"blob1\"} {:bucket \"my-bucket\" :name \"blob2\"}])"
+    "(gcp.storage/get-many-blobs nil [{:bucket \"my-bucket\" :name \"blob1\"}])"],
+   :examples-code
+   [";; Get multiple blobs via batch request\n(gcp.storage/get-many-blobs [{:bucket \"my-unique-bucket\" :name \"my-blob-name1\"}\n                              {:bucket \"my-unique-bucket\" :name \"my-blob-name2\"}])"]},
+  gcp.storage/get-notification
+  {:cmd :gcp.storage/NotificationGet,
+   :summary
+   "Gets the notification configuration with the specified ID from a Cloud Storage bucket.",
+   :semantics #{:sync :read-only :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "getNotification"},
+   :preferred
+   ["(gcp.storage/get-notification \"my-unique-bucket\" \"my-unique-notification-id\")"
+    "(gcp.storage/get-notification {:bucket \"my-unique-bucket\" :notificationId \"my-unique-notification-id\"})"],
+   :examples-code
+   [";; Get a bucket notification configuration by its ID\n(gcp.storage/get-notification \"my-unique-bucket\" \"my-unique-notification-id\")"]},
   gcp.storage/get-service-account
-  {:cmd :gcp.storage/ServiceAccountGet},
-  gcp.storage/list-acls {:cmd :gcp.storage/AclList},
-  gcp.storage/list-blobs {:cmd :gcp.storage/BlobList},
-  gcp.storage/list-buckets {:cmd :gcp.storage/BucketList},
-  gcp.storage/list-default-acls {:cmd :gcp.storage/DefaultAclList},
-  gcp.storage/list-hmac-keys {:cmd :gcp.storage/HmacKeysList},
-  gcp.storage/list-notifications {:cmd :gcp.storage/NotificationsList},
+  {:cmd :gcp.storage/ServiceAccountGet,
+   :summary
+   "Returns the service account associated with the given project.",
+   :semantics #{:sync :read-only :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "getServiceAccount"},
+   :preferred
+   ["(gcp.storage/get-service-account \"my-project-id\")"
+    "(gcp.storage/get-service-account {:projectId \"my-project-id\"})"],
+   :examples-code
+   [";; Get service account by project ID string\n(gcp.storage/get-service-account \"my-project-id\")"
+    ";; Get service account using client instance or options and project ID\n(gcp.storage/get-service-account nil \"my-project-id\")"]},
+  gcp.storage/list-acls
+  {:cmd :gcp.storage/AclList,
+   :summary
+   "Lists the Access Control List (ACL) entries for a specified Cloud Storage bucket or blob.",
+   :pitfalls
+   ["Calling this method on a bucket with Uniform Bucket-Level Access enabled returns an HTTP 400 Bad Request via JSON transport, but an empty list via gRPC transport."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://cloud.google.com/storage/docs/uniform-bucket-level-access"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "listAcls"},
+   :preferred
+   ["(gcp.storage/list-acls \"my-unique-bucket\")"
+    "(gcp.storage/list-acls \"my-unique-bucket\" {:userProject \"myProject\"})"],
+   :examples-code
+   [";; List ACL entries for a bucket\n(gcp.storage/list-acls \"my-unique-bucket\")"
+    ";; List ACL entries with a user project option\n(gcp.storage/list-acls \"my-unique-bucket\" {:userProject \"myProject\"})"]},
+  gcp.storage/list-blobs
+  {:cmd :gcp.storage/BlobList,
+   :summary
+   "Lists blobs in a Cloud Storage bucket, supporting optional filtering, pagination, and directory-like grouping.",
+   :pitfalls
+   ["Returns a lazy page/iterable of blobs rather than an immediate vector; iteration behavior depends on the client and network."],
+   :semantics #{:lazy :read-only},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "list"},
+   :preferred
+   ["(gcp.storage/list-blobs \"my-bucket\")"
+    "(gcp.storage/list-blobs \"my-bucket\" {:prefix \"images/\" :pageSize 50})"],
+   :examples-code
+   [";; List all blobs in a bucket\n(gcp.storage/list-blobs \"my-unique-bucket\")"
+    ";; List blobs with a prefix and directory mode\n(gcp.storage/list-blobs \"my-unique-bucket\" {:currentDirectory true :prefix \"my_directory/\"})"]},
+  gcp.storage/list-buckets
+  {:cmd :gcp.storage/BucketList,
+   :summary
+   "Lists the project's buckets, returning a Page of bucket resources.",
+   :pitfalls
+   ["Returns a Page object (or iterable/lazy structure depending on facade implementation), not a raw Clojure vector."
+    "Some fields may be omitted unless explicitly requested via the :fields option."],
+   :semantics #{:lazy :read-only},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "list"},
+   :preferred
+   ["(gcp.storage/list-buckets)"
+    "(gcp.storage/list-buckets {:pageSize 100 :prefix \"bucket-\"})"],
+   :examples-code
+   [";; List all buckets in the default project\n(gcp.storage/list-buckets)"
+    ";; List buckets with a prefix and page size limit\n(gcp.storage/list-buckets {:pageSize 50 :prefix \"prod-\"})"]},
+  gcp.storage/list-default-acls
+  {:cmd :gcp.storage/DefaultAclList,
+   :summary
+   "Lists the default blob ACL entries for the provided Cloud Storage bucket.",
+   :pitfalls
+   ["Calling this method on a bucket with uniform bucket-level access enabled throws an HTTP 400 error under the HTTP transport, but returns an empty list under gRPC."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://cloud.google.com/storage/docs/uniform-bucket-level-access"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "listDefaultAcls"},
+   :preferred
+   ["(gcp.storage/list-default-acls \"my-unique-bucket\")"
+    "(gcp.storage/list-default-acls nil \"my-unique-bucket\")"],
+   :examples-code
+   [";; List default ACL entries for a bucket\n(gcp.storage/list-default-acls \"my-unique-bucket\")"]},
+  gcp.storage/list-hmac-keys
+  {:cmd :gcp.storage/HmacKeysList,
+   :summary
+   "Lists HMAC key metadata for Google Cloud Storage. Returns a page of metadata objects which do not contain secret keys.",
+   :pitfalls
+   ["Returns HMAC key metadata objects only; secret keys are not included in list results."
+    "Use :maxResults and :pageToken options to navigate paginated results."],
+   :semantics #{:lazy :read-only},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "listHmacKeys"},
+   :preferred
+   ["(gcp.storage/list-hmac-keys {:projectId \"my-project-id\", :maxResults 10})"
+    "(gcp.storage/list-hmac-keys nil {:showDeletedKeys true})"],
+   :examples-code
+   [";; List HMAC keys for a project, including deleted keys\n(gcp.storage/list-hmac-keys {:projectId \"my-project-id\", :showDeletedKeys true})"
+    ";; List HMAC key metadata using default client with max results per page\n(gcp.storage/list-hmac-keys {:maxResults 20})"]},
+  gcp.storage/list-notifications
+  {:cmd :gcp.storage/NotificationsList,
+   :summary
+   "Retrieves the list of Pub/Sub notifications associated with a Cloud Storage bucket.",
+   :pitfalls
+   ["Requires appropriate IAM permissions on the bucket (e.g., storage.buckets.get)."],
+   :semantics #{:sync :read-only :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "listNotifications"},
+   :preferred
+   ["(gcp.storage/list-notifications \"my-unique-bucket\")"
+    "(gcp.storage/list-notifications {:bucket \"my-unique-bucket\"})"],
+   :examples-code
+   [";; List notifications for a bucket by name\n(gcp.storage/list-notifications \"my-unique-bucket\")"
+    ";; List notifications using a command map\n(gcp.storage/list-notifications {:bucket \"my-unique-bucket\"})"]},
   gcp.storage/lock-retention-policy
-  {:cmd :gcp.storage/BucketLockRetentionPolicy},
-  gcp.storage/move-blob {:cmd :gcp.storage/BlobMove},
-  gcp.storage/read-blob {:cmd :gcp.storage/BlobRead},
-  gcp.storage/reader {:cmd :gcp.storage/BlobReader},
-  gcp.storage/restore-blob {:cmd :gcp.storage/BlobRestore},
-  gcp.storage/set-iam-policy {:cmd :gcp.storage/IamPolicySet},
-  gcp.storage/sign-blob-url {:cmd :gcp.storage/BlobSignUrl},
+  {:cmd :gcp.storage/BucketLockRetentionPolicy,
+   :summary
+   "Locks a Google Cloud Storage bucket retention policy. Once locked, the policy cannot be unlocked, removed, or shortened.",
+   :pitfalls
+   ["Once a retention policy is locked, it cannot be unlocked, removed, or shortened."
+    "Requires a local metageneration value in the request; otherwise a StorageException is thrown if it does not match."],
+   :semantics #{:update :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "lockRetentionPolicy"},
+   :preferred
+   ["(gcp.storage/lock-retention-policy {:name \"my-bucket\" :metageneration 1})"],
+   :examples-code
+   [";; Lock a retention policy on a bucket using metageneration matching\n(gcp.storage/lock-retention-policy {:name \"my-bucket\" :metageneration 1} {:metagenerationMatch true})"]},
+  gcp.storage/move-blob
+  {:cmd :gcp.storage/BlobMove,
+   :summary
+   "Atomically moves a Google Cloud Storage object from a source blob ID to a target blob ID.",
+   :pitfalls
+   ["Atomic move does not support modifying object metadata during the move operation."],
+   :semantics #{:update :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "moveBlob"},
+   :preferred
+   ["(gcp.storage/move-blob {:source {:bucket \"my-bucket\" :name \"old-file.txt\"} :target {:bucket \"my-bucket\" :name \"new-file.txt\"}})"
+    "(gcp.storage/move-blob nil {:source {:bucket \"my-bucket\" :name \"old-file.txt\"} :target {:bucket \"my-bucket\" :name \"new-file.txt\"}})"],
+   :examples-code
+   [";; Atomically move a blob to a new path within a bucket using the default client\n(gcp.storage/move-blob {:source {:bucket \"my-bucket\" :name \"drafts/doc.txt\"}\n                        :target {:bucket \"my-bucket\" :name \"published/doc.txt\"}})"]},
+  gcp.storage/read-blob
+  {:cmd :gcp.storage/BlobRead,
+   :summary "Reads all the bytes from a storage blob.",
+   :semantics #{:sync :read-only :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "readAllBytes"},
+   :preferred
+   ["(gcp.storage/read-blob \"my-bucket\" \"my-blob\")"
+    "(gcp.storage/read-blob {:bucket \"my-bucket\" :name \"my-blob\"} {:generationMatch true})"],
+   :examples-code
+   [";; Read all bytes from a blob using bucket and name\n(gcp.storage/read-blob \"my-unique-bucket\" \"my-blob-name\")"
+    "(gcp.storage/read-blob {:bucket \"my-unique-bucket\" :name \"my-blob-name\" :generation 42} {:generationMatch true})"]},
+  gcp.storage/reader
+  {:cmd :gcp.storage/BlobReader,
+   :summary
+   "Returns a ReadChannel for reading the blob's content. If generation is set, reads that version; otherwise reads the latest generation.",
+   :pitfalls
+   ["Subsequent reads may throw StorageException if the underlying blob changes (e.g. ETag changes) during consumption."
+    "Caller is responsible for closing the returned ReadChannel to release underlying resources."],
+   :semantics #{:read-only :streaming},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "reader"},
+   :preferred
+   ["(gcp.storage/reader \"my-bucket\" \"my-blob\")"
+    "(gcp.storage/reader {:bucket \"my-bucket\" :name \"my-blob\"})"],
+   :examples-code
+   [";; Read blob content using bucket and name\n(let [reader (gcp.storage/reader \"my-unique-bucket\" \"my-blob-name\")]\n  (.close reader))"]},
+  gcp.storage/restore-blob
+  {:cmd :gcp.storage/BlobRestore,
+   :summary
+   "Restores a soft-deleted object to full object status, returning the restored blob. Requires specifying a generation.",
+   :pitfalls
+   ["Must specify a generation in the BlobId; calling this without a generation will fail."],
+   :semantics #{:update :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "restore"},
+   :preferred
+   ["(gcp.storage/restore-blob {:blobId {:bucket \"my-bucket\" :name \"my-blob\" :generation 1234567890}})"],
+   :examples-code
+   [";; Restore a soft-deleted blob specifying generation\n(gcp.storage/restore-blob {:blobId {:bucket \"my-unique-bucket\" :name \"my-blob-name\" :generation 1640995200000}})"]},
+  gcp.storage/set-iam-policy
+  {:cmd :gcp.storage/IamPolicySet,
+   :summary
+   "Updates the IAM policy on a Cloud Storage bucket using optimistic concurrency control with the policy's etag.",
+   :pitfalls
+   ["Omitting :etag in the policy map overwrites the existing policy blindly, which can cause race conditions and overwrite concurrent updates."
+    "The :version field is required in the policy map and must be 0, 1, or 3."],
+   :semantics #{:sync :blocking :admin-iam},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "setIamPolicy"},
+   :preferred
+   ["(gcp.storage/set-iam-policy \"my-bucket\" {:version 3, :etag \"CAE=\", :bindings [{:role \"roles/storage.objectViewer\", :members [\"allUsers\"]}]})"
+    "(gcp.storage/set-iam-policy {:bucket \"my-bucket\", :policy {:version 3, :etag \"CAE=\", :bindings [{:role \"roles/storage.objectViewer\", :members [\"allUsers\"]}]}})"],
+   :examples-code
+   [";; Update bucket IAM policy with optimistic concurrency control using etag\n(gcp.storage/set-iam-policy\n  \"my-bucket\"\n  {:version 3\n   :etag \"CAE=\"\n   :bindings [{:role \"roles/storage.objectViewer\"\n               :members [\"allUsers\"]}]})"
+    ";; Update IAM policy for a requester-pays bucket specifying userProject option\n(gcp.storage/set-iam-policy\n  \"my-bucket\"\n  {:version 3\n   :etag \"CAE=\"\n   :bindings [{:role \"roles/storage.objectAdmin\"\n               :members [\"user:admin@example.com\"]}]}\n  {:userProject \"billing-project-id\"})"]},
+  gcp.storage/sign-blob-url
+  {:cmd :gcp.storage/BlobSignUrl,
+   :summary
+   "Generates a signed URL for a blob, allowing temporary access without requiring authentication.",
+   :pitfalls
+   ["By default, signUrl uses V2 signing. For stronger security, use :withV4Signature."
+    "Requires a ServiceAccountSigner; throws IllegalStateException if credentials do not support it and no signer is provided."],
+   :semantics #{:pure-local :read-only},
+   :urls
+   ["https://cloud.google.com/storage/docs/access-control#Signed-URLs"
+    "https://cloud.google.com/storage/docs/access-control/signed-urls"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "signUrl"},
+   :preferred
+   ["(gcp.storage/sign-blob-url {:blobInfo {:blobId {:bucket \"my-bucket\" :name \"my-blob\"}} :duration 7 :unit java.util.concurrent.TimeUnit/DAYS})"
+    "(gcp.storage/sign-blob-url {:blobId {:bucket \"my-bucket\" :name \"my-blob\"}} 7 java.util.concurrent.TimeUnit/DAYS {:withV4Signature true})"],
+   :examples-code
+   [";; Generate a V4 signed URL valid for 7 days\n(gcp.storage/sign-blob-url\n  {:blobId {:bucket \"my-bucket\" :name \"my-blob\"}}\n  7\n  java.util.concurrent.TimeUnit/DAYS\n  {:withV4Signature true})"]},
   gcp.storage/sign-post-policy-v4
-  {:cmd :gcp.storage/BlobSignPostPolicyV4},
+  {:cmd :gcp.storage/BlobSignPostPolicyV4,
+   :summary
+   "Generates a signed V4 POST policy URL and form fields for HTTP POST uploads to Google Cloud Storage.",
+   :pitfalls
+   ["Requires Service Account credentials capable of signing; standard user or SDK credentials throw IllegalStateException unless :signWith is provided in options."],
+   :semantics #{:pure-local :read-only},
+   :urls
+   ["https://cloud.google.com/storage/docs/xml-api/post-object#usage_and_examples"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "generateSignedPostPolicyV4"},
+   :preferred
+   ["(gcp.storage/sign-post-policy-v4 {:blobId {:bucket \"my-bucket\" :name \"my-object\"}} 7 java.util.concurrent.TimeUnit/DAYS)"
+    "(gcp.storage/sign-post-policy-v4 {:blobInfo {:blobId {:bucket \"my-bucket\" :name \"my-object\"}} :duration 7 :unit java.util.concurrent.TimeUnit/DAYS})"],
+   :examples-code
+   [";; Generate a signed V4 POST policy valid for 7 days\n(gcp.storage/sign-post-policy-v4\n  {:blobId {:bucket \"my-bucket\" :name \"uploads/file.txt\"}}\n  7\n  java.util.concurrent.TimeUnit/DAYS)"]},
   gcp.storage/test-iam-permissions
-  {:cmd :gcp.storage/IamPermissionsTest},
-  gcp.storage/update-acl {:cmd :gcp.storage/AclUpdate},
-  gcp.storage/update-blob {:cmd :gcp.storage/BlobUpdate},
-  gcp.storage/update-bucket {:cmd :gcp.storage/BucketUpdate},
-  gcp.storage/update-default-acl {:cmd :gcp.storage/DefaultAclUpdate},
-  gcp.storage/update-hmac-key {:cmd :gcp.storage/HmacKeyUpdate},
-  gcp.storage/update-many-blobs {:cmd :gcp.storage/BlobUpdateMany},
-  gcp.storage/writer {:cmd :gcp.storage/BlobWriter}},
+  {:cmd :gcp.storage/IamPermissionsTest,
+   :summary
+   "Tests whether the caller holds the specified IAM permissions on a bucket, returning a list of booleans corresponding to each permission's order.",
+   :semantics #{:sync :read-only :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "testIamPermissions"},
+   :preferred
+   ["(gcp.storage/test-iam-permissions \"my-bucket\" [\"storage.buckets.get\" \"storage.buckets.getIamPolicy\"])"],
+   :examples-code
+   [";; Test IAM permissions on a bucket\n(gcp.storage/test-iam-permissions \"my-bucket\" [\"storage.buckets.get\"])"]},
+  gcp.storage/update-acl
+  {:cmd :gcp.storage/AclUpdate,
+   :summary
+   "Updates an Access Control List (ACL) entry on a specified Cloud Storage bucket or object.",
+   :pitfalls
+   ["ACL updates overwrite existing permissions for the given entity; ensure exact role (\"OWNER\", \"READER\", \"WRITER\") and entity specifications."],
+   :semantics #{:sync :blocking :admin-iam},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "updateAcl"}},
+  gcp.storage/update-blob
+  {:cmd :gcp.storage/BlobUpdate,
+   :summary
+   "Updates properties of a Google Cloud Storage blob, optionally enforcing precondition options.",
+   :pitfalls
+   ["Throws StorageException (HTTP 412) if precondition options such as :metagenerationMatch fail."],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://cloud.google.com/storage/docs/json_api/v1/objects/update"
+    "https://cloud.google.com/storage/docs/json_api/v1/objects/update</a"],
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "update"},
+   :preferred
+   ["(gcp.storage/update-blob {:blobId {:bucket \"my-bucket\" :name \"my-file.txt\"} :contentType \"text/plain\"})"
+    "(gcp.storage/update-blob {:blobId {:bucket \"my-bucket\" :name \"my-file.txt\"} :contentType \"application/json\"} {:metagenerationMatch true})"],
+   :examples-code
+   [";; Update the content type of an existing blob\n(gcp.storage/update-blob\n  {:blobId {:bucket \"my-bucket\" :name \"my-file.txt\"}\n   :contentType \"application/json\"})"
+    ";; Update blob properties with preconditions using a command map\n(gcp.storage/update-blob\n  {:blobInfo {:blobId {:bucket \"my-bucket\" :name \"my-file.txt\"}\n              :contentType \"text/plain\"}\n   :opts {:metagenerationMatch true}})"]},
+  gcp.storage/update-bucket
+  {:cmd :gcp.storage/BucketUpdate,
+   :summary
+   "Updates configuration and metadata for an existing Google Cloud Storage bucket.",
+   :pitfalls
+   ["Metageneration options (:metagenerationMatch, :metagenerationNotMatch) can be used to avoid race conditions during updates."
+    "Requires storage.buckets.update IAM permission on the target bucket."],
+   :semantics #{:update :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "update"},
+   :preferred
+   ["(gcp.storage/update-bucket {:name \"my-bucket\" :versioningEnabled true})"
+    "(gcp.storage/update-bucket {:name \"my-bucket\" :versioningEnabled true} {:userProject \"my-project\"})"],
+   :examples-code
+   [";; Enable versioning on a bucket\n(gcp.storage/update-bucket {:name \"my-bucket\" :versioningEnabled true})"]},
+  gcp.storage/update-default-acl
+  {:cmd :gcp.storage/DefaultAclUpdate,
+   :summary
+   "Updates a default blob ACL entry on the specified Cloud Storage bucket.",
+   :semantics #{:sync :blocking :admin-iam},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "updateDefaultAcl"},
+   :preferred
+   ["(gcp.storage/update-default-acl \"my-unique-bucket\" {:entity {:type \"USER\", :email \"user@example.com\"}, :role \"OWNER\"})"
+    "(gcp.storage/update-default-acl nil \"my-unique-bucket\" {:entity {:type \"USER\", :email \"user@example.com\"}, :role \"OWNER\"})"],
+   :examples-code
+   ["[;; Update a default ACL entry on a bucket\n  (gcp.storage/update-default-acl \"my-unique-bucket\" {:entity {:type \"USER\", :email \"user@example.com\"}, :role \"OWNER\"})]"]},
+  gcp.storage/update-hmac-key
+  {:cmd :gcp.storage/HmacKeyUpdate,
+   :summary
+   "Updates the state of an HMAC key and returns the updated metadata.",
+   :semantics #{:update :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage",
+    :method "updateHmacKeyState"},
+   :preferred
+   ["(gcp.storage/update-hmac-key {:hmacKeyMetadata {:serviceAccount {:email \"service-account@my-project.iam.gserviceaccount.com\"} :state \"ACTIVE\"} :state \"INACTIVE\"})"
+    "(gcp.storage/update-hmac-key {:hmacKeyMetadata {:serviceAccount {:email \"service-account@my-project.iam.gserviceaccount.com\"}} :state \"INACTIVE\"})"],
+   :examples-code
+   [";; Update the state of an HMAC key to INACTIVE\n(gcp.storage/update-hmac-key\n  {:hmacKeyMetadata {:serviceAccount {:email \"service-account@my-project.iam.gserviceaccount.com\"}\n                     :accessId \"GOOG1234567890EXAMPLE\"}\n   :state \"INACTIVE\"})"]},
+  gcp.storage/update-many-blobs
+  {:cmd :gcp.storage/BlobUpdateMany,
+   :summary
+   "Updates multiple blobs in a single batch request, merging original properties with the provided BlobInfo objects.",
+   :semantics #{:update :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "update"},
+   :preferred
+   ["(gcp.storage/update-many-blobs [{:blobId {:bucket \"my-unique-bucket\" :name \"my-blob-name1\"} :contentType \"text/plain\"}])"
+    "(gcp.storage/update-many-blobs nil [{:blobId {:bucket \"my-unique-bucket\" :name \"my-blob-name1\"} :contentType \"text/plain\"}])"],
+   :examples-code
+   [";; Update content type for multiple blobs in bucket my-unique-bucket\n(gcp.storage/update-many-blobs [{:blobId {:bucket \"my-unique-bucket\" :name \"blob1\"} :contentType \"text/plain\"} {:blobId {:bucket \"my-unique-bucket\" :name \"blob2\"} :contentType \"text/plain\"}])"]},
+  gcp.storage/writer
+  {:cmd :gcp.storage/BlobWriter,
+   :summary
+   "Creates a write channel for uploading content to a Google Cloud Storage blob or via a signed URL.",
+   :pitfalls
+   ["Returns a com.google.cloud.WriteChannel which must be flushed and closed after writing to finalize blob creation."
+    "MD5 and CRC32C checksums specified in blobInfo are ignored by default unless explicitly enabled via option maps like :crc32cMatch."],
+   :semantics #{:create :streaming},
+   :java/method
+   {:class "com.google.cloud.storage.Storage", :method "writer"},
+   :preferred
+   ["(gcp.storage/writer {:blobId {:bucket \"my-bucket\", :name \"my-file.txt\"}, :contentType \"text/plain\"})"
+    "(gcp.storage/writer {:blobId {:bucket \"my-bucket\", :name \"my-file.txt\"}} {:doesNotExist true, :predefinedAcl \"PRIVATE\"})"],
+   :examples-code
+   [";; Obtain a write channel for creating a new text blob\n(gcp.storage/writer {:blobId {:bucket \"my-bucket\", :name \"logs/app.log\"}, :contentType \"text/plain\"})"
+    ";; Obtain a write channel ensuring the object does not already exist\n(gcp.storage/writer {:blobId {:bucket \"my-bucket\", :name \"data.csv\"}} {:doesNotExist true, :predefinedAcl \"PRIVATE\"})"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "218ec4ff-b0b6-569b-9322-c2ac5b6533ab"}}
+  :hash "18d4219b-9bba-5e40-a478-af83c53f8151"}}

@@ -7,10 +7,38 @@
  :dk-filter "uri = \"https://docs.cloud.google.com/storage/*\"",
  :ops
  {gcp.storage.transfer-manager/download-blobs
-  {:cmd :gcp.storage.transfer-manager.core/DownloadBlobs},
+  {:cmd :gcp.storage.transfer-manager.core/DownloadBlobs,
+   :summary
+   "Downloads a list of blobs in parallel asynchronously, returning a DownloadJob without blocking the calling thread.",
+   :pitfalls
+   ["The returned DownloadJob must be awaited to obtain the final status and results of individual blob downloads."
+    "The :config map (ParallelDownloadConfig) requires both :bucketName and :downloadDirectory."],
+   :semantics #{:async :read-only},
+   :java/method
+   {:class "com.google.cloud.storage.transfermanager.TransferManager",
+    :method "downloadBlobs"},
+   :preferred
+   ["(gcp.storage.transfer-manager/download-blobs {:blobs [{:blobId {:bucket \"my-bucket\" :name \"file.txt\"}}] :config {:bucketName \"my-bucket\" :downloadDirectory \"/tmp/downloads\"}})"
+    "(gcp.storage.transfer-manager/download-blobs [{:blobId {:bucket \"my-bucket\" :name \"file.txt\"}}] {:bucketName \"my-bucket\" :downloadDirectory \"/tmp/downloads\"})"],
+   :examples-code
+   [";; Download multiple blobs in parallel using a command map\n(gcp.storage.transfer-manager/download-blobs\n  {:blobs [{:blobId {:bucket \"my-bucket\" :name \"file1.txt\"}}\n           {:blobId {:bucket \"my-bucket\" :name \"file2.txt\"}}]\n   :config {:bucketName \"my-bucket\"\n            :downloadDirectory \"/tmp/downloads\"}})\n;; => #object[com.google.cloud.storage.transfermanager.DownloadJob ...]"]},
   gcp.storage.transfer-manager/upload-files
-  {:cmd :gcp.storage.transfer-manager.core/UploadFiles}},
+  {:cmd :gcp.storage.transfer-manager.core/UploadFiles,
+   :summary
+   "Uploads a list of files in parallel to Google Cloud Storage, returning an asynchronous UploadJob.",
+   :pitfalls
+   ["Operation does not block the invoking thread; you must await results on the returned UploadJob."
+    "Files can be specified as java.nio.file.Path, java.io.File, or string paths."],
+   :semantics #{:async :create},
+   :java/method
+   {:class "com.google.cloud.storage.transfermanager.TransferManager",
+    :method "uploadFiles"},
+   :preferred
+   ["(gcp.storage.transfer-manager/upload-files {:files [\"/path/to/file.txt\"] :config {:bucketName \"my-bucket\"}})"
+    "(gcp.storage.transfer-manager/upload-files [\"/path/to/file.txt\"] {:bucketName \"my-bucket\"})"],
+   :examples-code
+   [";; Upload a list of files in parallel using default TransferManager settings\n(gcp.storage.transfer-manager/upload-files [\"/path/to/file.txt\"] {:bucketName \"my-bucket\"})"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2f47fdd2-ad41-5c8b-bccc-850baf7895a6"}}
+  :hash "0c3c2b48-dd68-5cec-84fc-dbc26e9433d2"}}

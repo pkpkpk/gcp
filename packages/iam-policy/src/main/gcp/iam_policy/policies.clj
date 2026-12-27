@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.policies
-  {:gcp.dev/facade-hash "0d080bcb-e3e7-58a6-b58c-1acfda79ec01"}
+  {:gcp.dev/facade-hash "25c1da20-5d43-57f8-aca4-0fe153375a80"}
   (:require
    [gcp.iam-policy.policies.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,9 +22,16 @@
 #! POLICIES
 
 (defn create-policy-async
-  "Invokes gcp.iam-policy.policies/create-policy-async.
+  "Creates a policy asynchronously, returning an OperationFuture that polls for completion.
 
 Semantics: Async · Create/Write · Admin/IAM
+
+Preferred:
+  (gcp.iam-policy.policies/create-policy-async {:request {:parent \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies\" :policy {:displayName \"my-policy\"}}})
+
+Pitfalls:
+  - Operation failures surface through `get()` as an `ExecutionException` wrapping an `ApiException`.
+  - Polling timeouts throw `CancellationException`.
 
 Arities:
   1 arg:
@@ -41,23 +48,38 @@ Parameters:
 Returns:
   any — OperationFuture<Policy, PolicyOperationMetadata>.
 
+Examples:
+  ;; Create a policy asynchronously using default client settings
+  (gcp.iam-policy.policies/create-policy-async {:request {:parent \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies\" :policy {:displayName \"my-policy\"}}})
+
 See Also:
   Validate:     (gcp.iam-policy.policies/discover :validate 'create-policy-async [...])
   Schemas:      (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/CreatePolicyAsync {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/client {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/CreatePolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/CreatePolicyAsync)
-                (gcp.global/explain :gcp.iam-policy.policies.core/CreatePolicyAsync <args>)"
+                (gcp.global/explain :gcp.iam-policy.policies.core/CreatePolicyAsync <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->CreatePolicyAsync (vec args))))
 
 (defn delete-policy-async
-  "Invokes gcp.iam-policy.policies/delete-policy-async.
+  "Deletes an IAM policy asynchronously. Deletion is permanent.
 
 Semantics: Async · Destructive · Admin/IAM
 
 Preferred:
-  (gcp.iam-policy.policies/delete-policy-async {:request {:name \"example\"}})
+  (gcp.iam-policy.policies/delete-policy-async \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy\")
+  (gcp.iam-policy.policies/delete-policy-async {:name \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy\" :etag \"12345678\"})
+
+Pitfalls:
+  - Deletion is permanent and cannot be undone.
+  - The resource name format requires URL-encoded forward slashes in the attachment point, e.g. `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy`.
+  - If an etag is specified in the request and does not match the server's current etag, the request fails with a 409 ABORTED status.
+  - Returns a long-running operation Future; call `@` or `.get` to await completion.
 
 Arities:
   1 arg:
@@ -77,23 +99,37 @@ Parameters:
 Returns:
   any — OperationFuture<Policy, PolicyOperationMetadata>.
 
+Examples:
+  ;; Delete an IAM policy asynchronously by resource name
+  (gcp.iam-policy.policies/delete-policy-async \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy\")
+  ;; Delete an IAM policy with optimistic concurrency control using etag
+  (gcp.iam-policy.policies/delete-policy-async {:name \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy\" :etag \"12345678\"})
+
 See Also:
   Validate:     (gcp.iam-policy.policies/discover :validate 'delete-policy-async [...])
   Schemas:      (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/DeletePolicyAsync {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/client {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/DeletePolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/DeletePolicyAsync)
-                (gcp.global/explain :gcp.iam-policy.policies.core/DeletePolicyAsync <args>)"
+                (gcp.global/explain :gcp.iam-policy.policies.core/DeletePolicyAsync <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->DeletePolicyAsync (vec args))))
 
 (defn get-policy
-  "Invokes gcp.iam-policy.policies/get-policy.
+  "Gets a policy.
 
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.iam-policy.policies/get-policy {:request {:name \"example\"}})
+  (gcp.iam-policy.policies/get-policy \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy\")
+  (gcp.iam-policy.policies/get-policy {:name \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy\"})
+
+Pitfalls:
+  - Ensure the policy name is URL-encoded, replacing forward slashes with '%2F'.
 
 Arities:
   1 arg:
@@ -113,6 +149,10 @@ Parameters:
 Returns:
   :gcp.iam-policy.v2/Policy.
 
+Examples:
+  ;; Get a policy by its URL-encoded resource name
+  (gcp.iam-policy.policies/get-policy \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy\")
+
 See Also:
   Validate:     (gcp.iam-policy.policies/discover :validate 'get-policy [...])
   Schemas:      (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/GetPolicy {:depth 2})
@@ -120,17 +160,24 @@ See Also:
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/GetPolicyRequest {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/Policy {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/GetPolicy)
-                (gcp.global/explain :gcp.iam-policy.policies.core/GetPolicy <args>)"
+                (gcp.global/explain :gcp.iam-policy.policies.core/GetPolicy <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->GetPolicy (vec args))))
 
 (defn list-policies
-  "Invokes gcp.iam-policy.policies/list-policies.
+  "Retrieves the policies of the specified kind that are attached to a resource, returning only policy metadata.
 
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.iam-policy.policies/list-policies {:request {:parent \"example\"}})
+  (gcp.iam-policy.policies/list-policies \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies\")
+  (gcp.iam-policy.policies/list-policies {:parent \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies\" :pageSize 1000})
+
+Pitfalls:
+  - IAM ignores `pageSize` and defaults to 1000.
+  - The `parent` string must use URL-encoded full resource names (e.g., `/` as `%2F`).
+  - Policy rules are omitted from the response; only metadata is returned.
 
 Arities:
   1 arg:
@@ -150,6 +197,12 @@ Parameters:
 Returns:
   lazy-seq of :gcp.iam-policy.v2/Policy.
 
+Examples:
+  ;; List policies attached to a project deny-policies resource
+  (gcp.iam-policy.policies/list-policies \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies\")
+  ;; List policies with explicit request options
+  (gcp.iam-policy.policies/list-policies {:parent \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies\" :pageSize 1000 :pageToken \"token123\"})
+
 See Also:
   Validate:     (gcp.iam-policy.policies/discover :validate 'list-policies [...])
   Schemas:      (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/ListPolicies {:depth 2})
@@ -157,14 +210,24 @@ See Also:
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/ListPoliciesRequest {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/Policy {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/ListPolicies)
-                (gcp.global/explain :gcp.iam-policy.policies.core/ListPolicies <args>)"
+                (gcp.global/explain :gcp.iam-policy.policies.core/ListPolicies <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->ListPolicies (vec args))))
 
 (defn update-policy-async
-  "Invokes gcp.iam-policy.policies/update-policy-async.
+  "Asynchronously updates a policy's rules and display name, returning an OperationFuture that resolves to the updated policy.
 
 Semantics: Async · Update/Mutate · Admin/IAM
+
+Preferred:
+  (gcp.iam-policy.policies/update-policy-async {:policy {:name \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy\" :etag \"12345678\" :displayName \"Updated Policy\"}})
+  (gcp.iam-policy.policies/update-policy-async nil {:policy {:name \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy\" :etag \"12345678\" :displayName \"Updated Policy\"}})
+
+Pitfalls:
+  - Only the `rules` and `displayName` fields can be updated on an existing policy.
+  - To prevent conflicting concurrent updates, `etag` must match the current etag in IAM; fetch the existing policy via `get-policy` first.
+  - Returns an OperationFuture; call `.get` on the result to await completion.
 
 Arities:
   1 arg:
@@ -181,12 +244,34 @@ Parameters:
 Returns:
   any — OperationFuture<Policy, PolicyOperationMetadata>.
 
+Examples:
+  ;; Asynchronously update a policy with new display name and etag
+  (gcp.iam-policy.policies/update-policy-async
+    {:policy {:name \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy\"
+              :etag \"12345678\"
+              :displayName \"Updated Policy\"}})
+  ;; Update using explicit client argument (nil uses default client)
+  (gcp.iam-policy.policies/update-policy-async
+    nil
+    {:policy {:name \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy\"
+              :etag \"12345678\"
+              :displayName \"Updated Policy\"}})
+  ;; Update via command map wrapper
+  (gcp.iam-policy.policies/update-policy-async
+    {:request {:policy {:name \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy\"
+                        :etag \"12345678\"
+                        :displayName \"Updated Policy\"}}})
+
 See Also:
   Validate:     (gcp.iam-policy.policies/discover :validate 'update-policy-async [...])
   Schemas:      (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/UpdatePolicyAsync {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/client {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/UpdatePolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/UpdatePolicyAsync)
-                (gcp.global/explain :gcp.iam-policy.policies.core/UpdatePolicyAsync <args>)"
+                (gcp.global/explain :gcp.iam-policy.policies.core/UpdatePolicyAsync <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->UpdatePolicyAsync (vec args))))

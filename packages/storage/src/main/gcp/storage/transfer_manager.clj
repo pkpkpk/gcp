@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.transfer-manager
-  {:gcp.dev/facade-hash "394f246a-5838-5b07-a033-091dece04374"}
+  {:gcp.dev/facade-hash "39b3fcc5-79b6-54a4-8577-8dc7d21e7af1"}
   (:require
    [gcp.storage.transfer-manager.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,7 +22,17 @@
 #! OPERATIONS
 
 (defn download-blobs
-  "Invokes gcp.storage.transfer-manager/download-blobs.
+  "Downloads a list of blobs in parallel asynchronously, returning a DownloadJob without blocking the calling thread.
+
+Semantics: Async · Read-only
+
+Preferred:
+  (gcp.storage.transfer-manager/download-blobs {:blobs [{:blobId {:bucket \"my-bucket\" :name \"file.txt\"}}] :config {:bucketName \"my-bucket\" :downloadDirectory \"/tmp/downloads\"}})
+  (gcp.storage.transfer-manager/download-blobs [{:blobId {:bucket \"my-bucket\" :name \"file.txt\"}}] {:bucketName \"my-bucket\" :downloadDirectory \"/tmp/downloads\"})
+
+Pitfalls:
+  - The returned DownloadJob must be awaited to obtain the final status and results of individual blob downloads.
+  - The :config map (ParallelDownloadConfig) requires both :bucketName and :downloadDirectory.
 
 Arities:
   1 arg:
@@ -37,6 +47,15 @@ Parameters:
   <client> :gcp.storage.transfer-manager.core/client — A TransferManager instance, TransferManagerConfig map/instance, or nil for the default client.
   <cmd>    :gcp.storage.transfer-manager.core/DownloadBlobs — {:blobs [:sequential :gcp.storage/BlobInfo] (req), :client :gcp.storage.transfer-manager.core/client (opt), :config :gcp.storage.transfermanager/ParallelDownloadConfig (req), :op {:= :gcp.storage.transfer-manager.core/DownloadBlobs} (opt)}
   <config> :gcp.storage.transfermanager/ParallelDownloadConfig — Configuration for performing Parallel Downloads with TransferManager.
+
+Examples:
+  ;; Download multiple blobs in parallel using a command map
+  (gcp.storage.transfer-manager/download-blobs
+    {:blobs [{:blobId {:bucket \"my-bucket\" :name \"file1.txt\"}}
+             {:blobId {:bucket \"my-bucket\" :name \"file2.txt\"}}]
+     :config {:bucketName \"my-bucket\"
+              :downloadDirectory \"/tmp/downloads\"}})
+  ;; => #object[com.google.cloud.storage.transfermanager.DownloadJob ...]
 
 See Also:
   Validate:     (gcp.storage.transfer-manager/discover :validate 'download-blobs [...])
@@ -53,7 +72,17 @@ See Also:
   (core/execute! (core/->DownloadBlobs (vec args))))
 
 (defn upload-files
-  "Invokes gcp.storage.transfer-manager/upload-files.
+  "Uploads a list of files in parallel to Google Cloud Storage, returning an asynchronous UploadJob.
+
+Semantics: Async · Create/Write
+
+Preferred:
+  (gcp.storage.transfer-manager/upload-files {:files [\"/path/to/file.txt\"] :config {:bucketName \"my-bucket\"}})
+  (gcp.storage.transfer-manager/upload-files [\"/path/to/file.txt\"] {:bucketName \"my-bucket\"})
+
+Pitfalls:
+  - Operation does not block the invoking thread; you must await results on the returned UploadJob.
+  - Files can be specified as java.nio.file.Path, java.io.File, or string paths.
 
 Arities:
   1 arg:
@@ -68,6 +97,10 @@ Parameters:
   <cmd>    :gcp.storage.transfer-manager.core/UploadFiles — {:client :gcp.storage.transfer-manager.core/client (opt), :config :gcp.storage.transfermanager/ParallelUploadConfig (req), :files [:sequential :gcp.storage.transfer-manager.core/file-path] (req), :op {:= :gcp.storage.transfer-manager.core/UploadFiles} (opt)}
   <config> :gcp.storage.transfermanager/ParallelUploadConfig — Configuration for performing Parallel Uploads with TransferManager.
   <files>  [:gcp.storage.transfer-manager.core/file-path ...]
+
+Examples:
+  ;; Upload a list of files in parallel using default TransferManager settings
+  (gcp.storage.transfer-manager/upload-files [\"/path/to/file.txt\"] {:bucketName \"my-bucket\"})
 
 See Also:
   Validate:     (gcp.storage.transfer-manager/discover :validate 'upload-files [...])

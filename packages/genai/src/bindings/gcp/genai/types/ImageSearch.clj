@@ -4,13 +4,13 @@
    :file-git-sha "0daefbc3ea09a341162ff95b68bf7f2e25fa41ea"
    :fqcn "com.google.genai.types.ImageSearch"
    :gcp.dev/certification
-     {:base-seed 1797599759514
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405535751
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797599759514 :standard 1797599759515 :stress 1797599759516}
+        {:smoke 1798405535751 :standard 1798405535752 :stress 1798405535753}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:16:00.405582468Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:05:37.935869350Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ImageSearch ImageSearch$Builder]))
 

@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.DeletePrincipalAccessBoundaryPolicyRequest"
    :gcp.dev/certification
-     {:base-seed 1798145942317
+     {:base-seed 1798407375783
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798145942317 :standard 1798145942318 :stress 1798145942319}
+        {:smoke 1798407375783 :standard 1798407375784 :stress 1798407375785}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T20:59:03.378531976Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:36:18.527417673Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.iam.v3 DeletePrincipalAccessBoundaryPolicyRequest
             DeletePrincipalAccessBoundaryPolicyRequest$Builder]))

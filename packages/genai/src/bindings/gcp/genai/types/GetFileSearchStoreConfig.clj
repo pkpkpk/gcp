@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GetFileSearchStoreConfig"
    :gcp.dev/certification
-     {:base-seed 1797598484444
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405235998
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598484444 :standard 1797598484445 :stress 1797598484446}
+        {:smoke 1798405235998 :standard 1798405235999 :stress 1798405236000}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:54:45.348433333Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:00:38.331805361Z"}}
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types GetFileSearchStoreConfig

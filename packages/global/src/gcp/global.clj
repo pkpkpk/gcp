@@ -3,7 +3,6 @@
   (:require
     [clojure.string :as string]
     [malli.core :as m]
-    [malli.edn]
     [malli.error :as me]
     [malli.registry :as mr]
     [malli.util :as mu]
@@ -130,6 +129,18 @@
       :off)))
 
 (defonce ^:dynamic *strict-mode* (resolve-strict-mode-env))
+
+(defn resolve-verify-schemas-env
+  "Resolves whether include-registry! should run EDN roundtrip verification on load
+   from -Dgcp.verify.schemas or GCP_VERIFY_SCHEMAS. Defaults to false (dev/verify-time only)."
+  []
+  (let [raw (some-> (or (System/getProperty "gcp.verify.schemas")
+                        (System/getenv "GCP_VERIFY_SCHEMAS"))
+                    string/trim
+                    string/lower-case)]
+    (contains? #{"true" "1" "yes" "on"} raw)))
+
+(defonce ^:dynamic *verify-schemas* (resolve-verify-schemas-env))
 (defonce ^:dynamic *dbg* false)
 (defonce ^:dynamic *registry* (mr/composite-registry
                                 built-in-schemas
@@ -166,7 +177,7 @@
   (and (keyword? k)
        (some? (namespace k))
        (some? (name k))
-       (pos? (count (re-seq #"\." (namespace k))))))
+       (string/includes? (namespace k) ".")))
 
 (defn- assert-schema-key!
   "Throws a helpful error when a schema registry key is not a qualified keyword.
@@ -229,13 +240,15 @@
 
 (defn- written-res [schema opts]
   (try
-    [nil (malli.edn/write-string schema opts)]
+    (let [write-string (requiring-resolve 'malli.edn/write-string)]
+      [nil (write-string schema opts)])
     (catch Exception err
       [err])))
 
 (defn- read-res [written opts]
   (try
-    [nil (malli.edn/read-string written opts)]
+    (let [read-string (requiring-resolve 'malli.edn/read-string)]
+      [nil (read-string written opts)])
     (catch Exception e
       [e])))
 
@@ -276,30 +289,79 @@
             [key (into [(first schema) props'] (rest schema))]
             [key (assoc-in schema [1] props')]))))))
 
+(defn- verify-entries!
+  [entries opts keyable]
+  (when-let [bad-pairs (not-empty
+                         (reduce
+                           (fn [acc [k schema]]
+                             (if (ref-schema? schema)
+                               acc
+                               (let [[err same?] (safety-check-schema schema opts)]
+                                 (if (or err (false? same?))
+                                   (assoc acc k {:schema schema :err err :same? same?})
+                                   acc))))
+                           (sorted-map)
+                           (into (sorted-map) entries)))]
+    (throw (ex-info (str "edn-unsafe schema entries in " keyable)
+                    {:unsafe        bad-pairs
+                     :registry-name keyable})))
+  {:verified (count entries)
+   :registry-name keyable})
+
+(defn verify-registry!
+  "Validates that schema entries are EDN-roundtrip-safe via Malli EDN + double-compile.
+   - 0-arity: verifies all gcp.* entries currently in *registry*.
+   - 1-arity: accepts either a schema map or a package/namespace prefix (string, symbol, keyword).
+   - 2-arity: verifies a candidate registry map against (*registry* merged with registry)."
+  ([]
+   (let [entries (into {}
+                       (filter (fn [[k _]]
+                                 (and (keyword? k)
+                                      (some-> (namespace k) (string/starts-with? "gcp.")))))
+                       (mr/schemas *registry*))]
+     (verify-entries! entries (mopts *registry*) "*registry*")))
+  ([target]
+   (cond
+     (map? target)
+     (verify-registry! "<anonymous>" target)
+
+     (or (string? target) (symbol? target) (keyword? target))
+     (let [prefix (if (keyword? target)
+                    (if-let [ns-part (namespace target)]
+                      (str ns-part "." (name target))
+                      (name target))
+                    (str target))
+           prefix-dot (str prefix ".")
+           entries (into {}
+                         (filter (fn [[k _]]
+                                   (and (keyword? k)
+                                        (when-let [kns (namespace k)]
+                                          (or (= kns prefix)
+                                              (string/starts-with? kns prefix-dot))))))
+                         (mr/schemas *registry*))]
+       (verify-entries! entries (mopts *registry*) prefix))
+
+     :else
+     (throw (ex-info (str "invalid verify-registry! target: " (pr-str target))
+                     {:target target}))))
+  ([keyable registry]
+   (assert-registry-keys! registry keyable)
+   (let [candidate     (into (mr/schemas *registry*) (map ensure-gcp-key) registry)
+         candidate-reg (mr/simple-registry candidate)]
+     (verify-entries! registry (mopts candidate-reg) keyable))))
+
 (defn include-registry!
   [keyable registry]
   (assert-registry-keys! registry keyable)
-  (let [candidate       (into (mr/schemas *registry*) (map ensure-gcp-key) registry)
-        candidate-reg   (mr/simple-registry candidate)]
-    (when-let [bad-pairs (not-empty
-                           (reduce
-                             (fn [acc [k schema]]
-                               (if (ref-schema? schema)
-                                 acc
-                                 (let [opts (mopts candidate-reg)
-                                       [err same?] (safety-check-schema schema opts)]
-                                   (if (or err (false? same?))
-                                     (assoc acc k {:schema schema :err err :same? same?})
-                                     acc))))
-                             (sorted-map)
-                             (into (sorted-map) registry)))]
-      (throw (ex-info (str "edn-unsafe schema entries in " keyable)
-                      {:unsafe        bad-pairs
-                       :registry-name keyable})))
-    (alter-var-root #'*registry* (fn [_extant]
-                                   (when (or *dbg* (System/getenv "GCP_DEBUG"))
-                                     (println "successfully merged registry " keyable))
-                                   candidate-reg))))
+  (when *verify-schemas*
+    (verify-registry! keyable registry))
+  (let [entries (into {} (map ensure-gcp-key) registry)
+        updated (alter-var-root #'*registry*
+                                (fn [extant]
+                                  (mr/simple-registry (into (mr/schemas extant) entries))))]
+    (when (or *dbg* (System/getenv "GCP_DEBUG"))
+      (println "successfully merged registry " keyable))
+    updated))
 
 (defn register-schema!
   [key schema]

@@ -5,13 +5,13 @@
    :file-git-sha "4c0c5cae89d470b6f1304b1b386867d51f5a3ca1"
    :fqcn "com.google.cloud.storage.RangeSpec"
    :gcp.dev/certification
-     {:base-seed 1797944742080
+     {:base-seed 1798410558134
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1797944742080 :standard 1797944742081 :stress 1797944742082}
+        {:smoke 1798410558134 :standard 1798410558135 :stress 1798410558136}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-22T13:05:44.387736210Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:29:21.842779812Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage RangeSpec RangeSpec$RangeSpecWithMaxLength
             RangeSpec$RangeSpecWithoutLimit]))

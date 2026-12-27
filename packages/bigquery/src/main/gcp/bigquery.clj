@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery
-  {:gcp.dev/facade-hash "2b4eb5f9-d62b-555b-a8d0-4805c29a62a3"}
+  {:gcp.dev/facade-hash "0849bf8e-9e0c-5e58-a924-c9e3fd56e632"}
   (:require
    [gcp.bigquery.core :as core]
    [gcp.global.discovery :as discovery]
@@ -56,6 +56,12 @@ Parameters:
 Returns:
   :gcp.bigquery/DatasetInfo.
 
+Examples:
+  ;; Create a new dataset with default settings
+  (gcp.bigquery/create-dataset {:datasetInfo {:datasetId \"my_dataset\"}})
+  ;; Create a dataset using a specific client and options
+  (gcp.bigquery/create-dataset client {:datasetId \"my_dataset\"} {:datasetView \"FULL\"})
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'create-dataset [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.DatasetOption {:depth 2})
@@ -107,6 +113,12 @@ Parameters:
 
 Returns:
   :boolean.
+
+Examples:
+  (gcp.bigquery/delete-dataset \"my_dataset\")
+  ;; => true
+  (gcp.bigquery/delete-dataset {:datasetId \"my_dataset\" :project \"my_project\"} {:deleteContents true})
+  ;; => true
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'delete-dataset [...])
@@ -161,6 +173,11 @@ Parameters:
 
 Returns:
   :gcp.bigquery/DatasetInfo or nil.
+
+Examples:
+  ;; Get a dataset by ID string
+  (gcp.bigquery/get-dataset {:datasetId \"my_dataset_name\"})
+  ;; => #object[com.google.cloud.bigquery.Dataset ...]
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'get-dataset [...])
@@ -222,6 +239,10 @@ Parameters:
 Returns:
   lazy-seq of :gcp.bigquery/DatasetInfo.
 
+Examples:
+  ;; List datasets in a specified project with a page size option
+  (gcp.bigquery/list-datasets \"my-project-id\" {:pageSize 100})
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'list-datasets [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.DatasetListOption {:depth 2})
@@ -245,6 +266,10 @@ See Also:
   "Updates metadata on an existing BigQuery dataset.
 
 Semantics: Sync/Blocking · Update/Mutate
+
+Preferred:
+  (gcp.bigquery/update-dataset {:datasetInfo {:datasetId {:dataset \"my_dataset_name\"} :description \"new_description\"}})
+  (gcp.bigquery/update-dataset {:datasetId {:dataset \"my_dataset_name\"}} {:updateMode \"UPDATE_METADATA\"})
 
 Pitfalls:
   - Map keys are camelCase (:datasetId, :friendlyName, :labels).
@@ -272,6 +297,11 @@ Parameters:
 Returns:
   :gcp.bigquery/DatasetInfo.
 
+Examples:
+  (let [dataset-info {:datasetId {:dataset \"my_dataset_name\"} :description \"new_description\"}]
+      (gcp.bigquery/update-dataset dataset-info))
+    ;; => #object[com.google.cloud.bigquery.Dataset ...]
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'update-dataset [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.DatasetOption {:depth 2})
@@ -298,6 +328,10 @@ See Also:
 
 Semantics: Sync/Blocking · Create/Write
 
+Preferred:
+  (gcp.bigquery/create-table {:tableInfo {:tableId {:dataset \"my_dataset\" :table \"my_table\"} :definition {:type \"TABLE\" :schema {:fields [{:name \"id\" :type \"STRING\"}]}}}})
+  (gcp.bigquery/create-table {:tableId {:dataset \"my_dataset\" :table \"my_table\"} :definition {:type \"TABLE\" :schema {:fields [{:name \"id\" :type \"STRING\"}]}}} {:tableMetadataView \"FULL\"})
+
 Pitfalls:
   - Include :type discriminator inside :tableDefinition (e.g. \"TABLE\", \"VIEW\", \"EXTERNAL\").
   - Map keys are camelCase (:tableId, :tableDefinition, :timePartitioning).
@@ -323,6 +357,16 @@ Parameters:
 
 Returns:
   :gcp.bigquery/TableInfo.
+
+Examples:
+  ;; Create a standard BigQuery table with a schema using a command map
+  (gcp.bigquery/create-table
+    {:tableInfo
+     {:tableId {:dataset \"my_dataset\" :table \"my_table\"}
+      :definition
+      {:type \"TABLE\"
+       :schema {:fields [{:name \"id\" :type \"STRING\"}]}}}})
+  ;; => com.google.cloud.bigquery.Table instance
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'create-table [...])
@@ -377,6 +421,14 @@ Parameters:
 
 Returns:
   :boolean.
+
+Examples:
+  ;; Delete a table by dataset and table name
+  (gcp.bigquery/delete-table \"my_dataset\" \"my_table\")
+  ;; => true
+  ;; Delete a table using a command map with explicit client options
+  (gcp.bigquery/delete-table {:bigquery nil :tableId {:project \"my-project\" :dataset \"my-dataset\" :table \"my_table\"}})
+  ;; => false
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'delete-table [...])
@@ -444,6 +496,10 @@ Parameters:
 Returns:
   :gcp.bigquery/TableInfo or nil.
 
+Examples:
+  ;; Get a table using a TableId map
+  (gcp.bigquery/get-table {:tableId {:project \"my_project_id\" :dataset \"my_dataset_name\" :table \"my_table_name\"}})
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'get-table [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.TableOption {:depth 2})
@@ -469,6 +525,10 @@ See Also:
   "Streams rows directly into a BigQuery table via the legacy tabledata.insertAll API.
 
 Semantics: Sync/Blocking · Create/Write
+
+Preferred:
+  (gcp.bigquery/insert-all \"my_dataset\" \"my_table\" [{\"booleanField\" true}])
+  (gcp.bigquery/insert-all \"my_project\" \"my_dataset\" \"my_table\" [{\"booleanField\" true}])
 
 Pitfalls:
   - Check :insertErrors on the returned map — partial failures do not throw.
@@ -501,6 +561,10 @@ Parameters:
 
 Returns:
   :gcp.bigquery/InsertAllResponse.
+
+Examples:
+  ;; Insert rows into a table by specifying project, dataset, table, and rows
+  (gcp.bigquery/insert-all \"my_project\" \"my_dataset\" \"my_table\" [{\"booleanField\" true \"bytesField\" \"Cg0NDg0=\"}])
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'insert-all [...])
@@ -554,6 +618,11 @@ Parameters:
 
 Returns:
   vector of :string.
+
+Examples:
+  ;; List partitions for a table using dataset and table names
+  (gcp.bigquery/list-partitions \"my_dataset\" \"my_table\")
+  (gcp.bigquery/list-partitions nil {:dataset \"my_dataset\" :table \"my_table\"})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'list-partitions [...])
@@ -632,6 +701,10 @@ Parameters:
 Returns:
   :gcp.bigquery/TableResult — EDN rows when schema provided, or raw TableResult otherwise.
 
+Examples:
+  ;; List table data with page size option
+  (gcp.bigquery/list-table-data \"my_dataset\" \"my_table\" {:pageSize 100})
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'list-table-data [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.TableDataListOption {:depth 2})
@@ -691,6 +764,10 @@ Parameters:
 Returns:
   lazy-seq of :gcp.bigquery/TableInfo.
 
+Examples:
+  ;; List tables in a dataset with a page size option
+  (gcp.bigquery/list-tables \"my_dataset\" {:pageSize 100})
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'list-tables [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.TableListOption {:depth 2})
@@ -714,6 +791,10 @@ See Also:
   "Updates metadata or schema on an existing BigQuery table.
 
 Semantics: Sync/Blocking · Update/Mutate
+
+Preferred:
+  (gcp.bigquery/update-table {:tableId {:dataset \"my_dataset\" :table \"my_table\"} :definition {:type \"TABLE\"} :description \"Updated description\"})
+  (gcp.bigquery/update-table nil {:tableId {:dataset \"my_dataset\" :table \"my_table\"} :definition {:type \"TABLE\"} :description \"Updated description\"})
 
 Pitfalls:
   - Map keys are camelCase (:tableId, :tableDefinition, :labels).
@@ -739,6 +820,10 @@ Parameters:
 
 Returns:
   :gcp.bigquery/TableInfo.
+
+Examples:
+  ;; Update a table's description using the default client
+  (gcp.bigquery/update-table {:tableId {:dataset \"my_dataset\" :table \"my_table\"} :definition {:type \"TABLE\"} :description \"Updated description\"})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'update-table [...])
@@ -767,7 +852,11 @@ See Also:
 Semantics: Sync/Blocking · Destructive
 
 Preferred:
-  (gcp.bigquery/cancel-job {:jobId {}})
+  (gcp.bigquery/cancel-job \"my_job_id\")
+  (gcp.bigquery/cancel-job nil {:jobId {:job \"my_job_id\"}})
+  (gcp.bigquery/cancel-job {:jobId {:job \"my_job_id\"}})
+  (gcp.bigquery/cancel-job client {:jobId {:job \"my_job_id\"}})
+  (gcp.bigquery/cancel-job client \"my_job_id\")
 
 Arities:
   1 arg:
@@ -783,6 +872,20 @@ Parameters:
 
 Returns:
   :boolean.
+
+Examples:
+  (ns example.core
+      (:require [gcp.bigquery :as bq]))
+
+    ;; Cancel a BigQuery job by ID string
+    (bq/cancel-job \"my_job_name\")
+    ;; => true
+  (ns example.core
+      (:require [gcp.bigquery :as bq]))
+
+    ;; Cancel a job specifying location and client
+    (bq/cancel-job nil {:jobId {:job \"my_job_name\" :location \"US\"}})
+    ;; => false
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'cancel-job [...])
@@ -805,6 +908,10 @@ See Also:
   "Submits a new BigQuery job (query, load, copy, or extract).
 
 Semantics: Sync/Blocking · Create/Write
+
+Preferred:
+  (gcp.bigquery/create-job {:jobInfo {:configuration {:type \"QUERY\" :query \"SELECT 1\"}}})
+  (gcp.bigquery/create-job nil {:configuration {:type \"QUERY\" :query \"SELECT 1\"}} {:fields [\"ID\" \"STATUS\"]})
 
 Pitfalls:
   - Include :type discriminator on :configuration (e.g. \"QUERY\", \"LOAD\", \"COPY\", \"EXTRACT\").
@@ -830,6 +937,12 @@ Parameters:
 
 Returns:
   :gcp.bigquery/JobInfo.
+
+Examples:
+  ;; Submit a BigQuery query job using map wrapper
+  (gcp.bigquery/create-job {:jobInfo {:configuration {:type \"QUERY\" :query \"SELECT 1 AS result\"}}})
+  ;; Create a job specifying returned job fields
+  (gcp.bigquery/create-job nil {:configuration {:type \"QUERY\" :query \"SELECT 1\"}} {:fields [\"ID\" \"STATUS\"]})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'create-job [...])
@@ -895,7 +1008,8 @@ See Also:
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.bigquery/done? {:jobId {}})
+  (gcp.bigquery/done? \"my-job-id\")
+  (gcp.bigquery/done? nil \"my-job-id\" {})
 
 Arities:
   1 arg:
@@ -915,6 +1029,11 @@ Parameters:
 
 Returns:
   :boolean.
+
+Examples:
+  ;; Check if a job is done by ID string
+  (gcp.bigquery/done? \"job_123\")
+  ;; => true
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'done? [...])
@@ -938,7 +1057,8 @@ See Also:
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.bigquery/get-job {:jobId {}})
+  (gcp.bigquery/get-job \"my_job_name\")
+  (gcp.bigquery/get-job {:jobId {:job \"my_job_name\" :location \"US\"}} {:fields [\"CONFIGURATION\" \"STATUS\"]})
 
 Pitfalls:
   - Returns nil when the job does not exist (does not throw 404).
@@ -964,6 +1084,12 @@ Parameters:
 
 Returns:
   :gcp.bigquery/JobInfo or nil.
+
+Examples:
+  ;; Get a job by string ID
+  (gcp.bigquery/get-job \"my_job_name\")
+  ;; Get a job with specific options and location
+  (gcp.bigquery/get-job {:jobId {:job \"my_job_name\" :location \"US\"} :opts {:fields [\"STATUS\"]}})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'get-job [...])
@@ -1021,6 +1147,10 @@ Parameters:
 
 Returns:
   lazy-seq of :gcp.bigquery/JobInfo.
+
+Examples:
+  ;; List up to 100 jobs across all users
+  (gcp.bigquery/list-jobs {:allUsers true :pageSize 100})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'list-jobs [...])
@@ -1095,6 +1225,12 @@ Parameters:
 
 Returns:
   :gcp.bigquery/TableResult.
+
+Examples:
+  ;; Execute a simple BigQuery SQL query string
+  (gcp.bigquery/query \"SELECT 1 AS count\")
+  ;; Execute a query configuration with options
+  (gcp.bigquery/query {:query \"SELECT 1 AS count\" :type \"QUERY\"} {:fields [\"CONFIGURATION\"]})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'query [...])
@@ -1174,6 +1310,12 @@ Parameters:
 Returns:
   :gcp.bigquery/TableResult.
 
+Examples:
+  ;; Run a query with a 30-second timeout using default client
+  (gcp.bigquery/query-with-timeout \"SELECT 1 AS val\" 30000)
+  ;; Run a query with explicit client (or nil for default) and timeout
+  (gcp.bigquery/query-with-timeout nil \"SELECT 1 AS val\" 30000)
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'query-with-timeout [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.JobOption {:depth 2})
@@ -1202,7 +1344,8 @@ See Also:
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.bigquery/wait-for {:jobId {}})
+  (gcp.bigquery/wait-for \"my-job-id\")
+  (gcp.bigquery/wait-for nil \"my-job-id\")
 
 Pitfalls:
   - Accepts :retryOptions and :bigQueryRetryConfig inside :opts.
@@ -1225,6 +1368,10 @@ Parameters:
 
 Returns:
   :gcp.bigquery/JobInfo or nil.
+
+Examples:
+  ;; Wait for a job to complete using default options
+  (gcp.bigquery/wait-for \"my-job-id\")
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'wait-for [...])
@@ -1251,6 +1398,14 @@ See Also:
 
 Semantics: Sync/Blocking · Create/Write
 
+Preferred:
+  (gcp.bigquery/create-routine {:routineInfo {:routineId {:dataset \"my_dataset\" :routine \"my_routine\"} :language \"SQL\" :body \"CREATE FUNCTION my_dataset.add(x INT64, y INT64) RETURNS INT64 AS (x + y);\"}})
+  (gcp.bigquery/create-routine {:routineId {:dataset \"my_dataset\" :routine \"my_routine\"} :language \"SQL\" :body \"SELECT 1;\"} {:fields [\"ROUTINE_REFERENCE\"]})
+
+Pitfalls:
+  - RoutineId map requires :dataset and :routine keys (not :datasetId or :routineId).
+  - Throws BigQueryException if the routine already exists or if the query/definition syntax is invalid.
+
 Arities:
   1 arg:
     (gcp.bigquery/create-routine <cmd>)
@@ -1270,6 +1425,12 @@ Parameters:
 
 Returns:
   :gcp.bigquery/RoutineInfo.
+
+Examples:
+  ;; Create a SQL function routine using a command map
+  (gcp.bigquery/create-routine {:routineInfo {:routineId {:dataset \"my_dataset\" :routine \"my_routine\"} :language \"SQL\" :body \"CREATE FUNCTION my_dataset.add(x INT64, y INT64) RETURNS INT64 AS (x + y);\"}})
+  ;; Create a routine specifying return field options
+  (gcp.bigquery/create-routine {:routineId {:dataset \"my_dataset\" :routine \"my_routine\"} :language \"SQL\" :body \"SELECT 1;\"} {:fields [\"ROUTINE_REFERENCE\"]})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'create-routine [...])
@@ -1295,7 +1456,8 @@ See Also:
 Semantics: Sync/Blocking · Destructive
 
 Preferred:
-  (gcp.bigquery/delete-routine {:routineId {:dataset \"example\", :routine \"example\"}})
+  (gcp.bigquery/delete-routine {:routineId {:dataset \"my_dataset\" :routine \"my_routine\"}})
+  (gcp.bigquery/delete-routine \"my_dataset\" \"my_routine\")
 
 Arities:
   1 arg:
@@ -1321,6 +1483,10 @@ Parameters:
 Returns:
   :boolean.
 
+Examples:
+  ;; Delete a routine using dataset and routine names
+  (gcp.bigquery/delete-routine \"my_dataset\" \"my_routine\")
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'delete-routine [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/RoutineDelete {:depth 2})
@@ -1343,7 +1509,11 @@ See Also:
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.bigquery/get-routine {:routineId {:dataset \"example\", :routine \"example\"}})
+  (gcp.bigquery/get-routine \"my_dataset\" \"my_routine\")
+  (gcp.bigquery/get-routine \"my_project\" \"my_dataset\" \"my_routine\")
+
+Pitfalls:
+  - Returns nil if the routine is not found rather than throwing an exception.
 
 Arities:
   1 arg:
@@ -1377,6 +1547,10 @@ Parameters:
 Returns:
   :gcp.bigquery/RoutineInfo or nil.
 
+Examples:
+  ;; Get a routine by dataset and routine name
+  (gcp.bigquery/get-routine \"my_dataset\" \"my_routine\")
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'get-routine [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.RoutineOption {:depth 2})
@@ -1402,7 +1576,8 @@ See Also:
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.bigquery/list-routines {:datasetId \"example\"})
+  (gcp.bigquery/list-routines \"my-dataset\" {:pageSize 50})
+  (gcp.bigquery/list-routines \\\" my-project \\\" \\\" my-dataset \\\")
 
 Arities:
   1 arg:
@@ -1432,6 +1607,11 @@ Parameters:
 Returns:
   lazy-seq of :gcp.bigquery/RoutineInfo.
 
+Examples:
+  ;; List routines in a dataset with options
+  (gcp.bigquery/list-routines \"my-dataset\" {:pageSize 10})
+  (gcp.bigquery/list-routines \\\" my-project \\\" \\\" my-dataset \\\")
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'list-routines [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.RoutineListOption {:depth 2})
@@ -1456,6 +1636,14 @@ See Also:
 
 Semantics: Sync/Blocking · Update/Mutate
 
+Preferred:
+  (gcp.bigquery/update-routine {:routineInfo {:routineId {:dataset \"my_dataset\" :routine \"my_routine\"} :body \"SELECT 1\"}})
+  (gcp.bigquery/update-routine {:routineId {:dataset \"my_dataset\" :routine \"my_routine\"} :body \"SELECT 1\"} {:fields [\"ROUTINE_REFERENCE\" \"DEFINITION_BODY\"]})
+
+Pitfalls:
+  - Requires bigquery.routines.update IAM permission on the target dataset and routine.
+  - Map keys must use camelCase formatting (e.g. :routineId, :routineType).
+
 Arities:
   1 arg:
     (gcp.bigquery/update-routine <cmd>)
@@ -1475,6 +1663,12 @@ Parameters:
 
 Returns:
   :gcp.bigquery/RoutineInfo.
+
+Examples:
+  ;; Update routine definition using a single command map
+  (gcp.bigquery/update-routine {:routineInfo {:routineId {:dataset \"my_dataset\" :routine \"my_routine\"} :body \"SELECT 1\"}})
+  ;; Update routine definition and specify which fields to return in the response
+  (gcp.bigquery/update-routine {:routineId {:dataset \"my_dataset\" :routine \"my_routine\"} :body \"SELECT 1\"} {:fields [\"ROUTINE_REFERENCE\" \"DEFINITION_BODY\"]})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'update-routine [...])
@@ -1503,7 +1697,8 @@ See Also:
 Semantics: Sync/Blocking · Destructive
 
 Preferred:
-  (gcp.bigquery/delete-model {:modelId {:dataset \"example\", :model \"example\"}})
+  (gcp.bigquery/delete-model {:modelId {:dataset \"my_dataset\" :model \"my_model\"}})
+  (gcp.bigquery/delete-model \"my_dataset\" \"my_model\")
 
 Arities:
   1 arg:
@@ -1529,6 +1724,12 @@ Parameters:
 Returns:
   :boolean.
 
+Examples:
+  ;; Delete a model using dataset and model names
+  (gcp.bigquery/delete-model \"my_dataset\" \"my_model\")
+  ;; Delete a model using a model command map with an explicit project ID
+  (gcp.bigquery/delete-model {:modelId {:project \"my_project\" :dataset \"my_dataset\" :model \"my_model\"}})
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'delete-model [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/ModelDelete {:depth 2})
@@ -1551,7 +1752,11 @@ See Also:
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.bigquery/get-model {:modelId {:dataset \"example\", :model \"example\"}})
+  (gcp.bigquery/get-model \"my_dataset\" \"my_model\")
+  (gcp.bigquery/get-model \"my_project\" \"my_dataset\" \"my_model\")
+
+Pitfalls:
+  - Returns nil when the model is not found rather than throwing a 404 exception.
 
 Arities:
   1 arg:
@@ -1585,6 +1790,10 @@ Parameters:
 Returns:
   :gcp.bigquery/ModelInfo or nil.
 
+Examples:
+  ;; Fetch model metadata specifying restricted return fields
+  (gcp.bigquery/get-model \"my_dataset\" \"my_model\" {:fields [\"FRIENDLY_NAME\" \"DESCRIPTION\"]})
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'get-model [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.ModelOption {:depth 2})
@@ -1609,7 +1818,8 @@ See Also:
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.bigquery/list-models {:datasetId \"example\"})
+  (gcp.bigquery/list-models \"my_dataset\")
+  (gcp.bigquery/list-models \"my_project\" \"my_dataset\" {:pageSize 50})
 
 Arities:
   1 arg:
@@ -1639,6 +1849,10 @@ Parameters:
 Returns:
   lazy-seq of :gcp.bigquery/ModelInfo.
 
+Examples:
+  ;; List models in a dataset with a page size limit
+  (gcp.bigquery/list-models \"my_project\" \"my_dataset\" {:pageSize 10})
+
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'list-models [...])
   Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.ModelListOption {:depth 2})
@@ -1663,6 +1877,14 @@ See Also:
 
 Semantics: Sync/Blocking · Update/Mutate
 
+Preferred:
+  (gcp.bigquery/update-model {:modelInfo {:modelId {:dataset \"my_dataset\", :model \"my_model\"}, :description \"Updated model description\"}})
+  (gcp.bigquery/update-model {:modelId {:dataset \"my_dataset\", :model \"my_model\"}, :description \"Updated description\"} {:fields [\"DESCRIPTION\"]})
+
+Pitfalls:
+  - :modelId with :dataset and :model is required in modelInfo.
+  - Map options use exact camelCase keys (e.g., :modelId, :friendlyName, :expirationTime).
+
 Arities:
   1 arg:
     (gcp.bigquery/update-model <cmd>)
@@ -1682,6 +1904,19 @@ Parameters:
 
 Returns:
   :gcp.bigquery/ModelInfo.
+
+Examples:
+  ;; Update model description and friendly name
+  (gcp.bigquery/update-model
+    {:modelId {:dataset \"my_dataset\", :model \"my_model\"}
+     :description \"Updated ML model description\"
+     :friendlyName \"My Updated Model\"})
+  ;; Update model expiration time specifying return fields
+  (gcp.bigquery/update-model
+    nil
+    {:modelId {:dataset \"my_dataset\", :model \"my_model\"}
+     :expirationTime 1735689600000}
+    {:fields [\"EXPIRATION_TIME\"]})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'update-model [...])
@@ -1768,7 +2003,8 @@ See Also:
 Semantics: Sync/Blocking · Admin/IAM
 
 Preferred:
-  (gcp.bigquery/set-iam-policy {:tableId {:dataset \"example\", :table \"example\"}, :policy {:version 0}})
+  (gcp.bigquery/set-iam-policy {:tableId {:dataset \"my_dataset\" :table \"my_table\"} :policy {:version 0}})
+  (gcp.bigquery/set-iam-policy \"my_dataset\" \"my_table\" {:version 0})
 
 Pitfalls:
   - Admin/IAM mutation — fetch the current policy with get-iam-policy first to avoid overwriting bindings.
@@ -1806,6 +2042,10 @@ Parameters:
 
 Returns:
   :gcp.cloud/Policy.
+
+Examples:
+  (gcp.bigquery/set-iam-policy \"my_dataset\" \"my_table\" {:version 0})
+  ;; => #object[com.google.cloud.Policy ...]
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'set-iam-policy [...])
@@ -1897,7 +2137,8 @@ See Also:
 Semantics: Sync/Blocking · Create/Write
 
 Preferred:
-  (gcp.bigquery/create-connection {})
+  (gcp.bigquery/create-connection)
+  (gcp.bigquery/create-connection {:maxResults 100 :useQueryCache true})
 
 Arities:
   0 args:
@@ -1916,6 +2157,9 @@ Parameters:
 
 Returns:
   :gcp.bigquery/Connection.
+
+Examples:
+  (gcp.bigquery/create-connection {:requestTimeout 10000 :maxResults 100 :useQueryCache true})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'create-connection [...])
@@ -1939,6 +2183,10 @@ See Also:
 
 Semantics: Streaming · Create/Write
 
+Preferred:
+  (gcp.bigquery/writer {:writeChannelConfiguration {:destinationTable {:dataset \"my_dataset\" :table \"my_table\"}}})
+  (gcp.bigquery/writer {:jobId {:location \"US\"} :writeChannelConfiguration {:destinationTable {:dataset \"my_dataset\" :table \"my_table\"}}})
+
 Arities:
   1 arg:
     (gcp.bigquery/writer <cmd>)
@@ -1957,6 +2205,14 @@ Parameters:
 
 Returns:
   any — TableDataWriteChannel for streaming load writes.
+
+Examples:
+  ; Write CSV data to a BigQuery table channel
+  (let [writer (gcp.bigquery/writer {:writeChannelConfiguration {:destinationTable {:dataset \"my_dataset\" :table \"my_table\"}
+                                                                 :formatOptions {:type \"CSV\"}}})]
+    (.write writer (java.nio.ByteBuffer/wrap (.getBytes \"val1,val2\\n\" \"UTF-8\")))
+    (.close writer)
+    (-> writer .getJob .waitFor .getStatistics))
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'writer [...])

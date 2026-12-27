@@ -5,13 +5,13 @@
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.Acl"
    :gcp.dev/certification
-     {:base-seed 1796747499289
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404927394
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796747499289 :standard 1796747499290 :stress 1796747499291}
+        {:smoke 1798404927394 :standard 1798404927395 :stress 1798404927396}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:31:40.930432248Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:55:28.892717180Z"}}
   (:require [gcp.bigquery.DatasetId :as DatasetId]
             [gcp.bigquery.RoutineId :as RoutineId]
             [gcp.bigquery.TableId :as TableId]
@@ -317,14 +317,23 @@
   (global/strict! :gcp.bigquery/Acl arg :from-edn)
   (cond (gcp.global/valid? :gcp.bigquery/Acl.DatasetAclEntity arg)
           (Acl/of (DatasetAclEntity-from-edn arg))
-        (get arg :datasetAclEntity) (Acl/of (DatasetAclEntity-from-edn
-                                              (get arg :datasetAclEntity)))
+        (and (map? arg)
+             (contains? arg :datasetAclEntity)
+             (gcp.global/valid? :gcp.bigquery/Acl.DatasetAclEntity
+                                (get arg :datasetAclEntity)))
+          (Acl/of (DatasetAclEntity-from-edn (get arg :datasetAclEntity)))
         (gcp.global/valid? :gcp.bigquery/Acl.View arg) (Acl/of (View-from-edn
                                                                  arg))
-        (get arg :view) (Acl/of (View-from-edn (get arg :view)))
+        (and (map? arg)
+             (contains? arg :view)
+             (gcp.global/valid? :gcp.bigquery/Acl.View (get arg :view)))
+          (Acl/of (View-from-edn (get arg :view)))
         (gcp.global/valid? :gcp.bigquery/Acl.Routine arg)
           (Acl/of (Routine-from-edn arg))
-        (get arg :routine) (Acl/of (Routine-from-edn (get arg :routine)))
+        (and (map? arg)
+             (contains? arg :routine)
+             (gcp.global/valid? :gcp.bigquery/Acl.Routine (get arg :routine)))
+          (Acl/of (Routine-from-edn (get arg :routine)))
         (and (get arg :entity) (get arg :role) (get arg :condition))
           (Acl/of (Entity-from-edn (get arg :entity))
                   (Acl$Role/valueOf (get arg :role))

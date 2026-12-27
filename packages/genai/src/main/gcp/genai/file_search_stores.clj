@@ -8,7 +8,18 @@
    [com.google.genai Client]))
 
 (defn create
-  "Creates a file search store."
+  "Creates a RAG file search store for indexing and querying documents.
+
+  Arities:
+    []
+    [config]
+    [cli]
+    [cli config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/CreateFileSearchStoreConfig` EDN map (`:displayName`)
+
+  Returns: `:gcp.genai.types/FileSearchStore` EDN map."
   ([]
    (core/create (genai-core/client) nil))
   ([arg]
@@ -19,7 +30,18 @@
    (core/create cli config)))
 
 (defn get
-  "Gets a file search store by name."
+  "Retrieves a file search store by resource name.
+
+  Arities:
+    [name]
+    [name config]
+    [cli name]
+    [cli name config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/GetFileSearchStoreConfig` EDN map
+
+  Returns: `:gcp.genai.types/FileSearchStore` EDN map."
   ([name]
    (core/get-store (genai-core/client) name nil))
   ([a b]
@@ -30,7 +52,16 @@
    (core/get-store cli name config)))
 
 (defn delete
-  "Deletes a file search store by name."
+  "Deletes a file search store by resource name (destructive operation).
+
+  Arities:
+    [name]
+    [name config]
+    [cli name]
+    [cli name config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/DeleteFileSearchStoreConfig` EDN map (`:force`)"
   ([name]
    (core/delete (genai-core/client) name nil))
   ([a b]
@@ -41,7 +72,19 @@
    (core/delete cli name config)))
 
 (defn list
-  "Lists file search stores."
+  "Lists file search stores as a lazy eduction of `:gcp.genai.types/FileSearchStore` EDN maps.
+
+  Arities:
+    []
+    [config]
+    [cli]
+    [cli config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/ListFileSearchStoresConfig` EDN map (`:pageSize`, `:pageToken`)
+
+  Pitfalls:
+    - Returns a lazy eduction over a `Pager`; bound with `(take n ...)`."
   ([]
    (core/list-stores (genai-core/client) nil))
   ([arg]
@@ -52,7 +95,18 @@
    (core/list-stores cli config)))
 
 (defn import-file
-  "Imports a file into a file search store."
+  "Imports an already-uploaded GenAI file into a file search store (long-running operation).
+
+  Arities:
+    [store-name file-name]
+    [store-name file-name config]
+    [cli store-name file-name]
+    [cli store-name file-name config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/ImportFileConfig` EDN map
+
+  Returns: `:gcp.genai.types/ImportFileOperation` EDN map."
   ([store-name file-name]
    (core/import-file (genai-core/client) store-name file-name nil))
   ([a b c]
@@ -63,7 +117,20 @@
    (core/import-file cli store-name file-name config)))
 
 (defn upload-to-file-search-store
-  "Uploads a file (String path, File, byte[], or InputStream + size) to a file search store."
+  "Uploads a file (`String` path, `File`, `byte[]`, or `InputStream` + `size`) directly into a file search store.
+
+  Arities:
+    [store-name source]
+    [store-name source config]
+    [cli store-name source]
+    [cli store-name source config]
+    [store-name stream size config]
+    [cli store-name stream size config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/UploadToFileSearchStoreConfig` EDN map
+
+  Returns: `:gcp.genai.types/UploadToFileSearchStoreOperation` EDN map."
   ([store-name source]
    (core/upload-to-file-search-store (genai-core/client) store-name source nil))
   ([a b c]
@@ -79,7 +146,18 @@
    (core/upload-to-file-search-store cli store-name stream size config)))
 
 (defn download-media
-  "Downloads media bytes from a file search store."
+  "Downloads raw media bytes from a file search store resource.
+
+  Arities:
+    [name]
+    [name config]
+    [cli name]
+    [cli name config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/DownloadMediaConfig` EDN map
+
+  Returns: `byte[]`."
   ([name]
    (core/download-media (genai-core/client) name nil))
   ([a b]
@@ -90,7 +168,18 @@
    (core/download-media cli name config)))
 
 (defn get-document
-  "Gets a document by name."
+  "Retrieves metadata for a document inside a file search store by resource name.
+
+  Arities:
+    [name]
+    [name config]
+    [cli name]
+    [cli name config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/GetDocumentConfig` EDN map
+
+  Returns: `:gcp.genai.types/Document` EDN map."
   ([name]
    (core/get-document (genai-core/client) name nil))
   ([a b]
@@ -101,7 +190,16 @@
    (core/get-document cli name config)))
 
 (defn delete-document
-  "Deletes a document by name."
+  "Deletes a document inside a file search store by resource name (destructive operation).
+
+  Arities:
+    [name]
+    [name config]
+    [cli name]
+    [cli name config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/DeleteDocumentConfig` EDN map (`:force`)"
   ([name]
    (core/delete-document (genai-core/client) name nil))
   ([a b]
@@ -112,7 +210,19 @@
    (core/delete-document cli name config)))
 
 (defn list-documents
-  "Lists documents in a file search store."
+  "Lists documents in a file search store as a lazy eduction of `:gcp.genai.types/Document` EDN maps.
+
+  Arities:
+    [parent]
+    [parent config]
+    [cli parent]
+    [cli parent config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/ListDocumentsConfig` EDN map (`:pageSize`, `:pageToken`)
+
+  Pitfalls:
+    - Returns a lazy eduction over a `Pager`; bound with `(take n ...)`."
   ([parent]
    (core/list-documents (genai-core/client) parent nil))
   ([a b]

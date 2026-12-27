@@ -5,13 +5,13 @@
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ModelInfo"
    :gcp.dev/certification
-     {:base-seed 1796747497083
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404925580
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796747497083 :standard 1796747497084 :stress 1796747497085}
+        {:smoke 1798404925580 :standard 1798404925581 :stress 1798404925582}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:31:38.859663344Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:55:27.071347211Z"}}
   (:require [gcp.api.services.bigquery.model.TrainingRun :as TrainingRun]
             [gcp.bigquery.EncryptionConfiguration :as EncryptionConfiguration]
             [gcp.bigquery.ModelId :as ModelId]

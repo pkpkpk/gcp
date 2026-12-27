@@ -1,0 +1,57 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.run.v2.UploadSourceResponse
+  {:doc
+     "<pre>\nThe response message for the UploadSource method.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.UploadSourceResponse}"
+   :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
+   :fqcn "com.google.cloud.run.v2.UploadSourceResponse"
+   :gcp.dev/certification
+     {:base-seed 1798408552556
+      :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
+      :passed-stages
+        {:smoke 1798408552556 :standard 1798408552557 :stress 1798408552558}
+      :protocol-hash
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:55:55.323378038Z"}}
+  (:require [gcp.global :as global]
+            [gcp.run.v2.SourceCode :as SourceCode])
+  (:import [com.google.cloud.run.v2 UploadSourceResponse
+            UploadSourceResponse$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^UploadSourceResponse from-edn
+  [arg]
+  (global/strict! :gcp.run.v2/UploadSourceResponse arg :from-edn)
+  (let [builder (UploadSourceResponse/newBuilder)]
+    (when (some? (get arg :cloudStorageSource))
+      (.setCloudStorageSource builder
+                              (SourceCode/CloudStorageSource-from-edn
+                                (get arg :cloudStorageSource))))
+    (.build builder)))
+
+(defn to-edn
+  [^UploadSourceResponse arg]
+  {:post [(global/strict! :gcp.run.v2/UploadSourceResponse % :to-edn)]}
+  (when arg
+    (cond-> {}
+      (.hasCloudStorageSource arg) (assoc :cloudStorageSource
+                                     (SourceCode/CloudStorageSource-to-edn
+                                       (.getCloudStorageSource arg))))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc
+      "<pre>\nThe response message for the UploadSource method.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.UploadSourceResponse}",
+    :gcp/category :protobuf-message,
+    :gcp/key :gcp.run.v2/UploadSourceResponse}
+   [:cloudStorageSource
+    {:optional true,
+     :getter-doc
+       "<pre>\nThe Cloud Storage object path the source archive is uploaded to.\n</pre>\n\n<code>.google.cloud.run.v2.SourceCode.CloudStorageSource cloud_storage_source = 3;</code>\n\n@return The cloudStorageSource.",
+     :setter-doc
+       "<pre>\nThe Cloud Storage object path the source archive is uploaded to.\n</pre>\n\n<code>.google.cloud.run.v2.SourceCode.CloudStorageSource cloud_storage_source = 3;</code>"}
+    :gcp.run.v2/SourceCode.CloudStorageSource]])
+
+(global/include-registry! "gcp.run.v2.UploadSourceResponse"
+                          {:gcp.run.v2/UploadSourceResponse schema})

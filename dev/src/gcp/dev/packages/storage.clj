@@ -61,7 +61,8 @@
                                "com.google.cloud.storage.Storage"
                                "com.google.cloud.storage.transfermanager.BucketNameMismatchException"
                                "com.google.cloud.storage.transfermanager.PathTraversalBlockedException"
-                               "com.google.cloud.storage.transfermanager.TransferManager"]
+                               "com.google.cloud.storage.transfermanager.TransferManager"
+                               "com.google.cloud.storage.multipartupload.model.MultipartUpload"]
    :include                   ["/google-cloud-storage/src/main/java/com/google/cloud/storage"
                                "/google-cloud-storage/src/main/java/com/google/cloud/storage/multipartupload/model"
                                "/google-cloud-storage/src/main/java/com/google/cloud/storage/transfermanager"]

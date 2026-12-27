@@ -5,13 +5,13 @@
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ViewDefinition"
    :gcp.dev/certification
-     {:base-seed 1796746174860
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404831556
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796746174860 :standard 1796746174861 :stress 1796746174862}
+        {:smoke 1798404831556 :standard 1798404831557 :stress 1798404831558}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:09:37.133300052Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:53:53.844494054Z"}}
   (:require [gcp.bigquery.Schema :as Schema]
             [gcp.bigquery.UserDefinedFunction :as UserDefinedFunction]
             [gcp.global :as global])

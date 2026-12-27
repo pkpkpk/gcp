@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.RenameFolderMetadata"
    :gcp.dev/certification
-     {:base-seed 1797180023853
-      :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
+     {:base-seed 1798410914342
+      :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1797180023853 :standard 1797180023854 :stress 1797180023855}
+        {:smoke 1798410914342 :standard 1798410914343 :stress 1798410914344}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T16:40:25.061164323Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:35:17.930197536Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.control.v2.CommonLongRunningOperationMetadata :as
              CommonLongRunningOperationMetadata])

@@ -24,7 +24,7 @@
          ;org.ow2.asm/asm                       {:mvn/version "9.10.1"}
          ;;-------------------------------------------------------------------------------
          gcp/global                            {:local/root "../packages/global"}
-         ;gcp/artifact-registry                 {:local/root "../packages/artifact-registry"}
+         gcp/artifact-registry                 {:local/root "../packages/artifact-registry"}
          gcp/bigquery                          {:local/root "../packages/bigquery"}
          gcp/bigquery-services                 {:local/root "../packages/bigquery-services"}
          gcp/developer-knowledge               {:local/root "../packages/developer-knowledge"}
@@ -35,8 +35,12 @@
          gcp/logging                           {:local/root "../packages/logging"}
          ;gcp/monitoring                        {:local/root "../packages/monitoring"}
          gcp/pubsub                            {:local/root "../packages/pubsub"}
+         gcp/run                               {:local/root "../packages/run"}
+         gcp/scheduler                         {:local/root "../packages/scheduler"}
+         gcp/secretmanager                     {:local/root "../packages/secretmanager"}
          gcp/storage                           {:local/root "../packages/storage"}
          gcp/storage-services                  {:local/root "../packages/storage-services"}
          gcp/storage-control                   {:local/root "../packages/storage-control"}
+         gcp/tasks                             {:local/root "../packages/tasks"}
          ;gcp/vertexai                          {:local/root "../packages/vertexai"}
          }}

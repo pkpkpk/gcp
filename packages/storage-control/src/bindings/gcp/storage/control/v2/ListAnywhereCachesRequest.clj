@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.ListAnywhereCachesRequest"
    :gcp.dev/certification
-     {:base-seed 1797180001063
-      :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
+     {:base-seed 1798410881337
+      :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1797180001063 :standard 1797180001064 :stress 1797180001065}
+        {:smoke 1798410881337 :standard 1798410881338 :stress 1798410881339}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T16:40:02.239452213Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:34:45.584032421Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 ListAnywhereCachesRequest
             ListAnywhereCachesRequest$Builder]))

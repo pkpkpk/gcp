@@ -5,13 +5,13 @@
    :file-git-sha "80058fb2628f9767221b35433aff585e2a98685e"
    :fqcn "com.google.genai.gaos.models.interactions.DocumentProcessingEnum"
    :gcp.dev/certification
-     {:base-seed 1797598528806
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406176093
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598528806 :standard 1797598528807 :stress 1797598528808}
+        {:smoke 1798406176093 :standard 1798406176094 :stress 1798406176095}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:55:29.684568373Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:16:18.517756928Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions DocumentProcessingEnum
             DocumentProcessingEnum$DocumentProcessingEnumEnum]))

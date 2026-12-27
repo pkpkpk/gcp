@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ComputeTokensConfig"
    :gcp.dev/certification
-     {:base-seed 1797600252551
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406526416
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797600252551 :standard 1797600252552 :stress 1797600252553}
+        {:smoke 1798406526416 :standard 1798406526417 :stress 1798406526418}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:24:13.551689858Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:22:08.881106740Z"}}
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types ComputeTokensConfig

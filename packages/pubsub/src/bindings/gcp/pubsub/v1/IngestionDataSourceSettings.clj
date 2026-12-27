@@ -5,13 +5,13 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.IngestionDataSourceSettings"
    :gcp.dev/certification
-     {:base-seed 1797003913746
-      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
+     {:base-seed 1798407563968
+      :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1797003913746 :standard 1797003913747 :stress 1797003913748}
+        {:smoke 1798407563968 :standard 1798407563969 :stress 1798407563970}
       :protocol-hash
-        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
-      :timestamp "2026-12-11T15:45:14.852410586Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:39:26.657781169Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.pubsub.v1.PlatformLogsSettings :as PlatformLogsSettings])

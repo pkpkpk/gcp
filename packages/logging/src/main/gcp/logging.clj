@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.logging
-  {:gcp.dev/facade-hash "044c0f28-ce18-5be7-8623-6516cc1aab58"}
+  {:gcp.dev/facade-hash "3e258afb-1ff7-5582-be32-91db8b511631"}
   (:refer-clojure :exclude [flush])
   (:require
    [gcp.logging.core :as core]
@@ -23,10 +23,13 @@
 #! OPERATIONS
 
 (defn create-exclusion
-  "Invokes gcp.logging/create-exclusion.
+  "Creates a new log exclusion in a specified parent resource.
+
+Semantics: Sync/Blocking · Create/Write
 
 Preferred:
-  (gcp.logging/create-exclusion {:exclusion {:filter \"example\", :name \"example\"}})
+  (gcp.logging/create-exclusion {:exclusion {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket severity<ERROR\"}})
+  (gcp.logging/create-exclusion nil {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket severity<ERROR\"})
 
 Arities:
   1 arg:
@@ -39,6 +42,12 @@ Parameters:
   <client>    :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>       :gcp.logging/ExclusionCreate — {:exclusion :gcp.logging/Exclusion (req), :logging :gcp.logging/client (opt), :op {:= :gcp.logging/ExclusionCreate} (opt)}
   <exclusion> :gcp.logging/Exclusion — Specifies a set of log entries that are not to be stored in Logging.
+
+Examples:
+  ;; Create an exclusion using the default logging client
+  (gcp.logging/create-exclusion {:exclusion {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket severity<ERROR\"}})
+  ;; Create an exclusion with an explicit client
+  (gcp.logging/create-exclusion nil {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket severity<ERROR\"})
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'create-exclusion [...])
@@ -55,10 +64,13 @@ See Also:
   (core/execute! (core/->ExclusionCreate (vec args))))
 
 (defn create-metric
-  "Invokes gcp.logging/create-metric.
+  "Creates a new logs-based metric in Cloud Logging.
+
+Semantics: Sync/Blocking · Create/Write
 
 Preferred:
-  (gcp.logging/create-metric {:metric {:filter \"example\", :name \"example\"}})
+  (gcp.logging/create-metric {:metric {:name \"severe-errors\" :filter \"severity>=ERROR\"}})
+  (gcp.logging/create-metric nil {:name \"severe-errors\" :filter \"severity>=ERROR\"})
 
 Arities:
   1 arg:
@@ -71,6 +83,12 @@ Parameters:
   <client> :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>    :gcp.logging/MetricCreate — {:logging :gcp.logging/client (opt), :metric :gcp.logging/MetricInfo (req), :op {:= :gcp.logging/MetricCreate} (opt)}
   <metric> :gcp.logging/MetricInfo — Cloud Logging metrics describe logs-based metric.
+
+Examples:
+  ;; Create a new logs-based metric with a filter for severity >= ERROR
+  (gcp.logging/create-metric {:metric {:name \"severe-errors\" :filter \"severity>=ERROR\"}})
+  ;; Create a metric using an explicit client
+  (gcp.logging/create-metric nil {:name \"severe-errors\" :filter \"severity>=ERROR\"})
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'create-metric [...])
@@ -87,7 +105,17 @@ See Also:
   (core/execute! (core/->MetricCreate (vec args))))
 
 (defn create-sink
-  "Invokes gcp.logging/create-sink.
+  "Creates a new Cloud Logging sink to export log entries to a designated destination such as a BigQuery dataset, Cloud Storage bucket, or Pub/Sub topic.
+
+Semantics: Sync/Blocking · Create/Write
+
+Preferred:
+  (gcp.logging/create-sink {:name \"my-sink\" :destination {:type \"DATASET\" :dataset \"my_dataset\"}})
+  (gcp.logging/create-sink nil {:name \"my-sink\" :destination {:type \"DATASET\" :dataset \"my_dataset\"}})
+
+Pitfalls:
+  - Destination maps require an explicit discriminator type (\"DATASET\", \"BUCKET\", \"LOGGING_BUCKET\", or \"TOPIC\") along with their specific target keys.
+  - The destination resource must exist before sink creation, and proper writer identity permissions must be granted to the sink after creation.
 
 Arities:
   1 arg:
@@ -100,6 +128,10 @@ Parameters:
   <client> :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>    :gcp.logging/SinkCreate — {:logging :gcp.logging/client (opt), :op {:= :gcp.logging/SinkCreate} (opt), :sink :gcp.logging/SinkInfo (req)}
   <sink>   :gcp.logging/SinkInfo
+
+Examples:
+  ;; Create a logging sink exporting ERROR logs to a BigQuery dataset
+  (gcp.logging/create-sink {:name \"error-logs-sink\" :destination {:type \"DATASET\" :dataset \"error_logs\"} :filter \"severity >= ERROR\"})
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'create-sink [...])
@@ -116,10 +148,13 @@ See Also:
   (core/execute! (core/->SinkCreate (vec args))))
 
 (defn delete-exclusion
-  "Invokes gcp.logging/delete-exclusion.
+  "Deletes the requested exclusion by name.
+
+Semantics: Sync/Blocking · Destructive
 
 Preferred:
-  (gcp.logging/delete-exclusion {:name \"example\"})
+  (gcp.logging/delete-exclusion \"my_exclusion_name\")
+  (gcp.logging/delete-exclusion nil \"my_exclusion_name\")
 
 Arities:
   1 arg:
@@ -132,6 +167,9 @@ Parameters:
   <client> :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>    :gcp.logging/ExclusionDelete — {:logging :gcp.logging/client (opt), :name :string (req), :op {:= :gcp.logging/ExclusionDelete} (opt)}
   <name>   :non-empty-string — Non-empty string.
+
+Examples:
+  (gcp.logging/delete-exclusion \"my_exclusion_name\") ;; => true
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'delete-exclusion [...])
@@ -147,10 +185,13 @@ See Also:
   (core/execute! (core/->ExclusionDelete (vec args))))
 
 (defn delete-log
-  "Invokes gcp.logging/delete-log.
+  "Deletes a log and all its log entries for the specified log name and optional destination.
+
+Semantics: Sync/Blocking · Destructive
 
 Preferred:
-  (gcp.logging/delete-log {:log \"example\"})
+  (gcp.logging/delete-log \"my_log_name\")
+  (gcp.logging/delete-log \\\" my_log_name \\\" \\\" projects/my_project \\\")
 
 Arities:
   1 arg:
@@ -168,6 +209,10 @@ Parameters:
   <destination> :gcp.logging/LogDestinationName
   <log>         :non-empty-string — Non-empty string.
 
+Examples:
+  (gcp.logging/delete-log \"my_log_name\")
+  (gcp.logging/delete-log \"my_log_name\" {:folder \"my_folder\" :log \"my_log_name\"})
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'delete-log [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/LogDelete {:depth 2})
@@ -178,15 +223,19 @@ See Also:
   Dev Knowledge API (if gcp/developer-knowledge is on classpath):
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"delete-log\"
-                   :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})
+  Docs:         https://cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry"
   [& args]
   (core/execute! (core/->LogDelete (vec args))))
 
 (defn delete-metric
-  "Invokes gcp.logging/delete-metric.
+  "Deletes the requested logs metric.
+
+Semantics: Sync/Blocking · Destructive
 
 Preferred:
-  (gcp.logging/delete-metric {:name \"example\"})
+  (gcp.logging/delete-metric \"my_metric_name\")
+  (gcp.logging/delete-metric {:name \"my_metric_name\"})
 
 Arities:
   1 arg:
@@ -199,6 +248,9 @@ Parameters:
   <client> :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>    :gcp.logging/MetricDelete — {:logging :gcp.logging/client (opt), :name :string (req), :op {:= :gcp.logging/MetricDelete} (opt)}
   <name>   :non-empty-string — Non-empty string.
+
+Examples:
+  (gcp.logging/delete-metric \"my_metric_name\") ;; => true
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'delete-metric [...])
@@ -214,10 +266,13 @@ See Also:
   (core/execute! (core/->MetricDelete (vec args))))
 
 (defn delete-sink
-  "Invokes gcp.logging/delete-sink.
+  "Deletes the requested logging sink by name, returning true if deleted or false if not found.
+
+Semantics: Sync/Blocking · Destructive
 
 Preferred:
-  (gcp.logging/delete-sink {:name \"example\"})
+  (gcp.logging/delete-sink \"my-sink\")
+  (gcp.logging/delete-sink nil \"my-sink\")
 
 Arities:
   1 arg:
@@ -230,6 +285,11 @@ Parameters:
   <client> :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>    :gcp.logging/SinkDelete — {:logging :gcp.logging/client (opt), :name :string (req), :op {:= :gcp.logging/SinkDelete} (opt)}
   <name>   :non-empty-string — Non-empty string.
+
+Examples:
+  ;; Delete a logging sink by name
+  (gcp.logging/delete-sink \"my-sink\")
+  ;; => true
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'delete-sink [...])
@@ -245,10 +305,13 @@ See Also:
   (core/execute! (core/->SinkDelete (vec args))))
 
 (defn flush
-  "Invokes gcp.logging/flush.
+  "Flushes any pending asynchronous logging writes.
+
+Semantics: Sync/Blocking · Create/Write
 
 Preferred:
-  (gcp.logging/flush {})
+  (gcp.logging/flush)
+  (gcp.logging/flush {:logging nil})
 
 Arities:
   0 args:
@@ -260,6 +323,12 @@ Arities:
 Parameters:
   <client> :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>    :gcp.logging/Flush — {:logging :gcp.logging/client (opt), :op {:= :gcp.logging/Flush} (opt)}
+
+Examples:
+  ;; Flush pending asynchronous log writes using the default client
+  (gcp.logging/flush)
+  ;; Flush using an explicit client configuration map
+  (gcp.logging/flush {:logging {:projectId \"my-gcp-project\"}})
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'flush [...])
@@ -275,10 +344,13 @@ See Also:
   (core/execute! (core/->Flush (vec args))))
 
 (defn get-exclusion
-  "Invokes gcp.logging/get-exclusion.
+  "Gets the description of an exclusion, or nil if not found.
+
+Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.logging/get-exclusion {:name \"example\"})
+  (gcp.logging/get-exclusion \"my_exclusion_name\")
+  (gcp.logging/get-exclusion nil \"my_exclusion_name\")
 
 Arities:
   1 arg:
@@ -291,6 +363,9 @@ Parameters:
   <client> :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>    :gcp.logging/ExclusionGet — {:logging :gcp.logging/client (opt), :name :string (req), :op {:= :gcp.logging/ExclusionGet} (opt)}
   <name>   :non-empty-string — Non-empty string.
+
+Examples:
+  (gcp.logging/get-exclusion \"my_exclusion_name\") ;; => exclusion map or nil
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'get-exclusion [...])
@@ -306,9 +381,12 @@ See Also:
   (core/execute! (core/->ExclusionGet (vec args))))
 
 (defn get-flush-severity
-  "Invokes gcp.logging/get-flush-severity.
+  "Gets the severity threshold that triggers automatic flushing of log entries.
+
+Semantics: Sync/Blocking · Read-only
 
 Preferred:
+  (gcp.logging/get-flush-severity)
   (gcp.logging/get-flush-severity {})
 
 Arities:
@@ -321,6 +399,11 @@ Arities:
 Parameters:
   <client> :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>    :gcp.logging/FlushSeverityGet — {:logging :gcp.logging/client (opt), :op {:= :gcp.logging/FlushSeverityGet} (opt)}
+
+Examples:
+  ;; Get the flush severity using the default logging client
+  (gcp.logging/get-flush-severity)
+  ;; => #object[com.google.cloud.logging.Severity ...]
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'get-flush-severity [...])
@@ -336,10 +419,13 @@ See Also:
   (core/execute! (core/->FlushSeverityGet (vec args))))
 
 (defn get-metric
-  "Invokes gcp.logging/get-metric.
+  "Retrieves a logging metric by name, returning the metric object or nil if not found.
+
+Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.logging/get-metric {:name \"example\"})
+  (gcp.logging/get-metric \"my_metric_name\")
+  (gcp.logging/get-metric {:name \"my_metric_name\"})
 
 Arities:
   1 arg:
@@ -352,6 +438,10 @@ Parameters:
   <client> :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>    :gcp.logging/MetricGet — {:logging :gcp.logging/client (opt), :name :string (req), :op {:= :gcp.logging/MetricGet} (opt)}
   <name>   :non-empty-string — Non-empty string.
+
+Examples:
+  (gcp.logging/get-metric \"my_metric_name\") ;; => #object[com.google.cloud.logging.Metric ...]
+  (gcp.logging/get-metric {:name \"my_metric_name\"}) ;; => #object[com.google.cloud.logging.Metric ...]
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'get-metric [...])
@@ -367,10 +457,16 @@ See Also:
   (core/execute! (core/->MetricGet (vec args))))
 
 (defn get-sink
-  "Invokes gcp.logging/get-sink.
+  "Returns the requested logging sink, or nil if not found.
+
+Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.logging/get-sink {:name \"example\"})
+  (gcp.logging/get-sink \"my-sink\")
+  (gcp.logging/get-sink {:name \"my-sink\"})
+
+Pitfalls:
+  - Returns nil if the sink does not exist rather than throwing an exception.
 
 Arities:
   1 arg:
@@ -383,6 +479,9 @@ Parameters:
   <client> :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>    :gcp.logging/SinkGet — {:logging :gcp.logging/client (opt), :name :string (req), :op {:= :gcp.logging/SinkGet} (opt)}
   <name>   :non-empty-string — Non-empty string.
+
+Examples:
+  (gcp.logging/get-sink \"my-sink\") ;; => #com.google.cloud.logging.Sink{...}
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'get-sink [...])
@@ -398,7 +497,9 @@ See Also:
   (core/execute! (core/->SinkGet (vec args))))
 
 (defn get-write-synchronicity
-  "Invokes gcp.logging/get-write-synchronicity.
+  "Retrieves current set synchronicity `Synchronicity` of logging writes.
+
+Semantics: Pure local · Read-only
 
 Preferred:
   (gcp.logging/get-write-synchronicity {})
@@ -428,10 +529,13 @@ See Also:
   (core/execute! (core/->WriteSynchronicityGet (vec args))))
 
 (defn list-MRDs
-  "Invokes gcp.logging/list-MRDs.
+  "Lists the monitored resource descriptors used by Cloud Logging, returning a paginated Page object.
+
+Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.logging/list-MRDs {})
+  (gcp.logging/list-MRDs)
+  (gcp.logging/list-MRDs {:pageSize 100})
 
 Arities:
   0 args:
@@ -450,6 +554,10 @@ Parameters:
              :pageSize  :int (opt) — Returns an option to specify the maximum number of resources returned per page.
              :pageToken :string (opt) — Returns an option to specify the page token from which to start listing resources.
 
+Examples:
+  (gcp.logging/list-MRDs {:pageSize 100})
+  ; => #object[com.google.cloud.PageImpl ...]
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'list-MRDs [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/Logging.ListOption {:depth 2})
@@ -465,10 +573,13 @@ See Also:
   (core/execute! (core/->MonitoredResourceDescriptorList (vec args))))
 
 (defn list-exclusions
-  "Invokes gcp.logging/list-exclusions.
+  "Lists logging exclusions with optional pagination support.
+
+Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.logging/list-exclusions {})
+  (gcp.logging/list-exclusions)
+  (gcp.logging/list-exclusions {:pageSize 100})
 
 Arities:
   0 args:
@@ -487,6 +598,10 @@ Parameters:
              :pageSize  :int (opt) — Returns an option to specify the maximum number of resources returned per page.
              :pageToken :string (opt) — Returns an option to specify the page token from which to start listing resources.
 
+Examples:
+  ;; List exclusions with a specified page size
+  (gcp.logging/list-exclusions {:pageSize 100})
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'list-exclusions [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/ExclusionList {:depth 2})
@@ -502,10 +617,17 @@ See Also:
   (core/execute! (core/->ExclusionList (vec args))))
 
 (defn list-log-entries
-  "Invokes gcp.logging/list-log-entries.
+  "Lists log entries across projects, folders, or organizations, returning a Page object for consuming paginated results.
+
+Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.logging/list-log-entries {})
+  (gcp.logging/list-log-entries)
+  (gcp.logging/list-log-entries {:filter \"logName=projects/my-project/logs/my-log\" :pageSize 50})
+
+Pitfalls:
+  - By default, a 24-hour filter is applied if no custom filter is specified.
+  - Returns a paginated Page object; consuming all entries may require iteration.
 
 Arities:
   0 args:
@@ -529,6 +651,10 @@ Parameters:
              :pageToken      :string (opt) — Returns an option to specify the page token from which to start listing log entries.
              :sortOrder      :tuple (opt) — Returns an option to sort log entries.
 
+Examples:
+  ;; List log entries with a custom filter and page size
+  (gcp.logging/list-log-entries {:filter \"severity>=ERROR\" :pageSize 10})
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'list-log-entries [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/LogEntryList {:depth 2})
@@ -544,10 +670,16 @@ See Also:
   (core/execute! (core/->LogEntryList (vec args))))
 
 (defn list-logs
-  "Invokes gcp.logging/list-logs.
+  "Lists the log names from GCP Cloud Logging, returning a paginated Page object.
+
+Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.logging/list-logs {})
+  (gcp.logging/list-logs)
+  (gcp.logging/list-logs {:pageSize 100})
+
+Pitfalls:
+  - Returns a Page object; iterating or consuming all results may make remote network calls for subsequent pages.
 
 Arities:
   0 args:
@@ -566,6 +698,10 @@ Parameters:
              :pageSize  :int (opt) — Returns an option to specify the maximum number of resources returned per page.
              :pageToken :string (opt) — Returns an option to specify the page token from which to start listing resources.
 
+Examples:
+  ;; List log names with a specified page size
+  (gcp.logging/list-logs {:pageSize 100})
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'list-logs [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/LogList {:depth 2})
@@ -581,10 +717,17 @@ See Also:
   (core/execute! (core/->LogList (vec args))))
 
 (defn list-metrics
-  "Invokes gcp.logging/list-metrics.
+  "Lists the metrics with optional pagination support, returning a Page object.
+
+Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.logging/list-metrics {})
+  (gcp.logging/list-metrics {:pageSize 100})
+  (gcp.logging/list-metrics nil {:pageSize 50})
+
+Pitfalls:
+  - Returns a Page object; consumers must iterate or fetch pages to process items.
+  - Large metric lists require pagination via pageToken and pageSize options.
 
 Arities:
   0 args:
@@ -603,6 +746,10 @@ Parameters:
              :pageSize  :int (opt) — Returns an option to specify the maximum number of resources returned per page.
              :pageToken :string (opt) — Returns an option to specify the page token from which to start listing resources.
 
+Examples:
+  (-> (gcp.logging/list-metrics {:pageSize 100}) .iterateAll seq)
+  (gcp.logging/list-metrics nil {:pageSize 10 :pageToken \"token-abc\"})
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'list-metrics [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/Logging.ListOption {:depth 2})
@@ -618,10 +765,16 @@ See Also:
   (core/execute! (core/->MetricList (vec args))))
 
 (defn list-sinks
-  "Invokes gcp.logging/list-sinks.
+  "Lists Cloud Logging sinks for a project. Returns a paginated result set of sinks.
+
+Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.logging/list-sinks {})
+  (gcp.logging/list-sinks)
+  (gcp.logging/list-sinks {:pageSize 100})
+
+Pitfalls:
+  - :opts map keys must use camelCase keywords (e.g. :pageSize, :pageToken).
 
 Arities:
   0 args:
@@ -640,6 +793,12 @@ Parameters:
              :pageSize  :int (opt) — Returns an option to specify the maximum number of resources returned per page.
              :pageToken :string (opt) — Returns an option to specify the page token from which to start listing resources.
 
+Examples:
+  ;; List sinks with default options
+  (gcp.logging/list-sinks)
+  ;; List sinks with pagination size specified
+  (gcp.logging/list-sinks {:pageSize 100})
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'list-sinks [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/Logging.ListOption {:depth 2})
@@ -655,7 +814,13 @@ See Also:
   (core/execute! (core/->SinkList (vec args))))
 
 (defn populate-metadata
-  "Invokes gcp.logging/populate-metadata.
+  "Populates empty metadata fields (such as HTTP request, trace, span, and source location) on a collection of log entries.
+
+Semantics: Pure local · Read-only
+
+Preferred:
+  (gcp.logging/populate-metadata {:entries [] :exclusionPaths [\"com.example.Exclude\"] :resource {:type \"global\" :labels {}}})
+  (gcp.logging/populate-metadata [] {:type \"global\" :labels {}} [\"com.example.Exclude\"])
 
 Arities:
   1 arg:
@@ -672,6 +837,10 @@ Parameters:
   <exclusionPaths> [:string ...]
   <resource>       :gcp.foreign.com.google.cloud/MonitoredResource
 
+Examples:
+  ;; Populate metadata for log entries using a map command
+  (gcp.logging/populate-metadata {:entries [] :exclusionPaths [\"com.example.Exclude\"] :resource {:type \"global\" :labels {}}})
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'populate-metadata [...])
   Schemas:      (gcp.logging/discover :schema :gcp.foreign.com.google.cloud/MonitoredResource {:depth 2})
@@ -687,10 +856,17 @@ See Also:
   (core/execute! (core/->PopulateMetadata (vec args))))
 
 (defn set-flush-severity
-  "Invokes gcp.logging/set-flush-severity.
+  "Sets the minimum severity level that triggers an immediate asynchronous log flush.
+
+Semantics: Pure local · Update/Mutate
 
 Preferred:
-  (gcp.logging/set-flush-severity {:severity \"NONE\"})
+  (gcp.logging/set-flush-severity \"WARNING\")
+  (gcp.logging/set-flush-severity nil \"ERROR\")
+  (gcp.logging/set-flush-severity {:severity \"ERROR\"})
+
+Pitfalls:
+  - Enabling this can cause leaking and hanging threads (see BUG(2796), BUG(3880)); explicit calls to flush may be required.
 
 Arities:
   1 arg:
@@ -703,6 +879,12 @@ Parameters:
   <client>   :gcp.logging/client — A Logging client instance, LoggingOptions map/instance, or nil for the default client.
   <cmd>      :gcp.logging/FlushSeveritySet — {:logging :gcp.logging/client (opt), :op {:= :gcp.logging/FlushSeveritySet} (opt), :severity :gcp.logging/Severity (req)}
   <severity> :gcp.logging/Severity
+
+Examples:
+  ;; Set flush severity to ERROR for the default client
+  (gcp.logging/set-flush-severity \"ERROR\")
+  ;; Set flush severity using a command map with a specific client
+  (gcp.logging/set-flush-severity {:logging nil :severity \"WARNING\"})
 
 See Also:
   Validate:     (gcp.logging/discover :validate 'set-flush-severity [...])
@@ -719,7 +901,9 @@ See Also:
   (core/execute! (core/->FlushSeveritySet (vec args))))
 
 (defn set-write-synchronicity
-  "Invokes gcp.logging/set-write-synchronicity.
+  "Sets synchronicity `Synchronicity` of logging writes, defaults to asynchronous.
+
+Semantics: Pure local · Update/Mutate
 
 Preferred:
   (gcp.logging/set-write-synchronicity {:synchronicity \"SYNC\"})
@@ -751,10 +935,17 @@ See Also:
   (core/execute! (core/->WriteSynchronicitySet (vec args))))
 
 (defn tail-log-entries
-  "Invokes gcp.logging/tail-log-entries.
+  "Sends a request to stream fresh log entries, returning a stream object to iterate through the results.
+
+Semantics: Streaming · Read-only
 
 Preferred:
-  (gcp.logging/tail-log-entries {})
+  (gcp.logging/tail-log-entries {:project \"my_project_id\"})
+  (gcp.logging/tail-log-entries nil {:filter \"severity >= ERROR\"})
+
+Pitfalls:
+  - Returns a LogEntryServerStream; call .cancel() on the stream object to stop streaming when iterating.
+  - Buffer window values must be between 0-60000 ms (default 2000 ms).
 
 Arities:
   0 args:
@@ -777,6 +968,11 @@ Parameters:
              :organization   :string (opt) — Returns an option to specify an organization for the log entries to be tailed.
              :project        :string (opt) — Returns an option to specify a project for the log entries to be tailed.
 
+Examples:
+  (let [stream (gcp.logging/tail-log-entries {:project \"my_project_id\"})]
+     ;; iterate through the LogEntryServerStream
+     (.iterator stream))
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'tail-log-entries [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/LogEntryTail {:depth 2})
@@ -792,10 +988,17 @@ See Also:
   (core/execute! (core/->LogEntryTail (vec args))))
 
 (defn update-exclusion
-  "Invokes gcp.logging/update-exclusion.
+  "Updates one or more properties of an existing log exclusion.
+
+Semantics: Sync/Blocking · Update/Mutate
 
 Preferred:
-  (gcp.logging/update-exclusion {:exclusion {:filter \"example\", :name \"example\"}})
+  (gcp.logging/update-exclusion {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket\" :description \"Updated description\"})
+  (gcp.logging/update-exclusion nil {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket\" :description \"Updated description\"})
+
+Pitfalls:
+  - The name and filter properties are required when updating an exclusion.
+  - Requires roles/logging.admin or equivalent IAM permissions.
 
 Arities:
   1 arg:
@@ -809,6 +1012,12 @@ Parameters:
   <cmd>       :gcp.logging/ExclusionUpdate — {:exclusion :gcp.logging/Exclusion (req), :logging :gcp.logging/client (opt), :op {:= :gcp.logging/ExclusionUpdate} (opt)}
   <exclusion> :gcp.logging/Exclusion — Specifies a set of log entries that are not to be stored in Logging.
 
+Examples:
+  ;; Update an existing log exclusion filter and description
+  (gcp.logging/update-exclusion {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket\" :description \"Updated description\"})
+  ;; Update an exclusion using an explicit client (or nil for default)
+  (gcp.logging/update-exclusion nil {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket\" :description \"Updated description\"})
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'update-exclusion [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/Exclusion {:depth 2})
@@ -819,15 +1028,19 @@ See Also:
   Dev Knowledge API (if gcp/developer-knowledge is on classpath):
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"update-exclusion\"
-                   :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.exclusions/patch"
   [& args]
   (core/execute! (core/->ExclusionUpdate (vec args))))
 
 (defn update-metric
-  "Invokes gcp.logging/update-metric.
+  "Updates a logs-based metric or creates one if it does not exist.
+
+Semantics: Sync/Blocking · Update/Mutate
 
 Preferred:
-  (gcp.logging/update-metric {:metric {:filter \"example\", :name \"example\"}})
+  (gcp.logging/update-metric {:metric {:name \"my-metric\" :filter \"severity>=ERROR\"}})
+  (gcp.logging/update-metric nil {:name \"my-metric\" :filter \"severity>=ERROR\"})
 
 Arities:
   1 arg:
@@ -841,6 +1054,10 @@ Parameters:
   <cmd>    :gcp.logging/MetricUpdate — {:logging :gcp.logging/client (opt), :metric :gcp.logging/MetricInfo (req), :op {:= :gcp.logging/MetricUpdate} (opt)}
   <metric> :gcp.logging/MetricInfo — Cloud Logging metrics describe logs-based metric.
 
+Examples:
+  ;; Update or create a logs-based metric
+  (gcp.logging/update-metric {:metric {:name \"severe-errors\" :filter \"severity>=ERROR\" :description \"Updated description\"}})
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'update-metric [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/MetricInfo {:depth 2})
@@ -851,12 +1068,23 @@ See Also:
   Dev Knowledge API (if gcp/developer-knowledge is on classpath):
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"update-metric\"
-                   :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.metrics/update"
   [& args]
   (core/execute! (core/->MetricUpdate (vec args))))
 
 (defn update-sink
-  "Invokes gcp.logging/update-sink.
+  "Updates an existing Cloud Logging sink with new destination or filter settings. Throws a LoggingException if the sink does not exist.
+
+Semantics: Sync/Blocking · Update/Mutate
+
+Preferred:
+  (gcp.logging/update-sink {:name \"my-sink\", :destination {:type \"DATASET\", :dataset \"my_dataset\"}, :filter \"severity>=ERROR\"})
+  (gcp.logging/update-sink {:projectId \"my-project-id\"} {:name \"my-sink\", :destination {:type \"DATASET\", :dataset \"my_dataset\"}, :filter \"severity>=ERROR\"})
+
+Pitfalls:
+  - Does not create the sink if it does not exist; throws a LoggingException instead of creating it.
+  - Destination requires explicit camelCase keys and a discriminator :type (\"BUCKET\", \"DATASET\", \"LOGGING_BUCKET\", or \"TOPIC\").
 
 Arities:
   1 arg:
@@ -870,6 +1098,19 @@ Parameters:
   <cmd>    :gcp.logging/SinkUpdate — {:logging :gcp.logging/client (opt), :op {:= :gcp.logging/SinkUpdate} (opt), :sink :gcp.logging/SinkInfo (req)}
   <sink>   :gcp.logging/SinkInfo
 
+Examples:
+  ;; Update an existing sink filter and destination
+  (gcp.logging/update-sink
+   {:name \"my-sink\"
+    :destination {:type \"DATASET\", :dataset \"my_dataset\"}
+    :filter \"severity>=ERROR\"})
+  ;; Update a sink using explicit client options
+  (gcp.logging/update-sink
+   {:projectId \"my-project-id\"}
+   {:name \"my-sink\"
+    :destination {:type \"TOPIC\", :topic \"my-topic\"}
+    :filter \"severity>=WARNING\"})
+
 See Also:
   Validate:     (gcp.logging/discover :validate 'update-sink [...])
   Schemas:      (gcp.logging/discover :schema :gcp.logging/SinkInfo {:depth 2})
@@ -880,12 +1121,15 @@ See Also:
   Dev Knowledge API (if gcp/developer-knowledge is on classpath):
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"update-sink\"
-                   :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
+                   :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})
+  Docs:         https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.sinks/update"
   [& args]
   (core/execute! (core/->SinkUpdate (vec args))))
 
 (defn write
-  "Invokes gcp.logging/write.
+  "Sends one or more log entries to Cloud Logging, optionally specifying a client, write options, or log name.
+
+Semantics: Sync/Blocking · Create/Write
 
 Arities:
   1 arg:

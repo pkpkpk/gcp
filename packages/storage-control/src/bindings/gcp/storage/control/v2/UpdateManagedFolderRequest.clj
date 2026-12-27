@@ -5,16 +5,18 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.UpdateManagedFolderRequest"
    :gcp.dev/certification
-     {:base-seed 1797254195687
-      :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
+     {:base-seed 1798410667759
+      :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1797254195687 :standard 1797254195688 :stress 1797254195689}
+        {:smoke 1798410667759 :standard 1798410667760 :stress 1798410667761}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-14T13:16:36.472243946Z"}}
-  (:require [gcp.global :as global]
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:31:11.550238528Z"}}
+  (:require [gcp.foreign.com.google.protobuf :as protobuf]
+            [gcp.global :as global]
             [gcp.storage.control.v2.ManagedFolder :as ManagedFolder])
-  (:import [com.google.storage.control.v2 UpdateManagedFolderRequest
+  (:import [com.google.protobuf FieldMask]
+           [com.google.storage.control.v2 UpdateManagedFolderRequest
             UpdateManagedFolderRequest$Builder]))
 
 (declare from-edn to-edn)
@@ -36,6 +38,9 @@
                          (ManagedFolder/from-edn (get arg :managedFolder))))
     (when (some? (get arg :requestId))
       (.setRequestId builder (get arg :requestId)))
+    (when (some? (get arg :updateMask))
+      (.setUpdateMask builder
+                      (protobuf/FieldMask-from-edn (get arg :updateMask))))
     (.build builder)))
 
 (defn to-edn
@@ -51,7 +56,9 @@
                                            (.getIfMetagenerationNotMatch arg))
       (some->> (.getRequestId arg)
                (not= ""))
-        (assoc :requestId (.getRequestId arg)))))
+        (assoc :requestId (.getRequestId arg))
+      (.hasUpdateMask arg)
+        (assoc :updateMask (protobuf/FieldMask-to-edn (.getUpdateMask arg))))))
 
 (def schema
   [:map
@@ -86,7 +93,14 @@
        "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 5 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@return The requestId.",
      :setter-doc
        "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 5 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@param value The requestId to set.\n@return This builder for chaining."}
-    [:string {:min 1, :gen/max 1}]]])
+    [:string {:min 1, :gen/max 1}]]
+   [:updateMask
+    {:optional true,
+     :getter-doc
+       "<pre>\nOptional. Update mask for managed_folder.\nCurrently, this RPC only supports updating the `rapid_cache_config`\nfield in `managed_folder`. This field also supports update mask for the\nsubfields in the map of `rapid_cache_config`. The user can specify the\nupdate mask for `rapid_cache_config.policies` and\n`rapid_cache_config.policies.&lt;key&gt;`, but patching is not supported for\na field within `RapidCachePolicy.policies.&lt;key&gt;`, like\nrapid_cache_config.policies.[key].ingest_on_write.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The updateMask.",
+     :setter-doc
+       "<pre>\nOptional. Update mask for managed_folder.\nCurrently, this RPC only supports updating the `rapid_cache_config`\nfield in `managed_folder`. This field also supports update mask for the\nsubfields in the map of `rapid_cache_config`. The user can specify the\nupdate mask for `rapid_cache_config.policies` and\n`rapid_cache_config.policies.&lt;key&gt;`, but patching is not supported for\na field within `RapidCachePolicy.policies.&lt;key&gt;`, like\nrapid_cache_config.policies.[key].ingest_on_write.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+    :gcp.foreign.com.google.protobuf/FieldMask]])
 
 (global/include-registry! "gcp.storage.control.v2.UpdateManagedFolderRequest"
                           {:gcp.storage.control.v2/UpdateManagedFolderRequest

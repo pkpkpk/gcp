@@ -5,13 +5,13 @@
    :file-git-sha "3b352c7a088e27d6f0df1976f663bce0185c40f8"
    :fqcn "com.google.cloud.logging.Exclusion"
    :gcp.dev/certification
-     {:base-seed 1797183032849
-      :manifest "3e352ed5-b3b9-5482-9bad-029de901ecdd"
+     {:base-seed 1798407473087
+      :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :passed-stages
-        {:smoke 1797183032849 :standard 1797183032850 :stress 1797183032851}
+        {:smoke 1798407473087 :standard 1798407473088 :stress 1798407473089}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T17:30:33.630152079Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:37:55.549681961Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.logging Exclusion Exclusion$Builder]

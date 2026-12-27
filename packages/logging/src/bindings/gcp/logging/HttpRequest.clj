@@ -5,13 +5,13 @@
    :file-git-sha "fc7006b1e9e1325ebb21077c7e310bc31b1a9ba6"
    :fqcn "com.google.cloud.logging.HttpRequest"
    :gcp.dev/certification
-     {:base-seed 1797183030668
-      :manifest "3e352ed5-b3b9-5482-9bad-029de901ecdd"
+     {:base-seed 1798407467150
+      :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :passed-stages
-        {:smoke 1797183030668 :standard 1797183030669 :stress 1797183030670}
+        {:smoke 1798407467150 :standard 1798407467151 :stress 1798407467152}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T17:30:31.493163390Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:37:49.885315699Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.logging HttpRequest HttpRequest$Builder
             HttpRequest$RequestMethod]))

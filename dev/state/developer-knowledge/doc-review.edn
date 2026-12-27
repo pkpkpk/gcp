@@ -48,4 +48,170 @@
      :streaming_channel 5.349461335978302E-4},
     :confidence 0.9561503486463389,
     :type "choice"}},
-  :recorded-at "2026-12-22T12:04:37.999141768Z"}]
+  :recorded-at "2026-12-22T12:04:37.999141768Z"}
+ {:stage :triage,
+  :fqcn "com.google.developers.knowledge.v1.DeveloperKnowledgeClient",
+  :method "answerQuery",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9739223453079852,
+    :noul 0.9739223453079852,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 9.163386643954613E-4,
+     :async_future 0.0026181097605574404,
+     :pure_local 2.0860763428384634E-4,
+     :sync_blocking 0.9959403255640257,
+     :streaming_channel 3.166183767376349E-4},
+    :confidence 0.9959403255640257,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8513465387181772,
+    :noul 0.1486534612818228,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.508331226322003,
+    :noul 0.508331226322003,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8871688951306125,
+    :noul 0.11283110486938747,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.16769045088179163,
+     :rich 0.058533707698995796,
+     :stub_or_missing 0.18990694129250724,
+     :minimal 0.5838689001267054},
+    :confidence 0.5838689001267054,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9790028635562227,
+    :noul 0.0209971364437773,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 9.215418565166495E-4,
+     :admin_iam 5.881657165185795E-4,
+     :create_or_write 0.018761456458908785,
+     :read_only 0.9748877604360784,
+     :update_or_mutate 0.004841075531977754},
+    :confidence 0.9748877604360784,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:57:52.438091323Z"}
+ {:stage :triage,
+  :fqcn "com.google.developers.knowledge.v1.DeveloperKnowledgeClient",
+  :method "getDocument",
+  :low-confidence
+  [:has_non_obvious_precondition :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9671848615285811,
+    :noul 0.9671848615285811,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 7.073509010125817E-5,
+     :async_future 0.0012099536072831618,
+     :streaming_channel 5.825483472879927E-5,
+     :lazy_paged 2.0161162574467605E-4,
+     :sync_blocking 0.9984594448421422},
+    :confidence 0.9984594448421422,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8335274314586603,
+    :noul 0.1664725685413397,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8184604762487108,
+    :noul 0.8184604762487108,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6012536706679474,
+    :noul 0.3987463293320525,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.041772736644871716,
+     :adequate 0.4314161477087537,
+     :minimal 0.12890318214970606,
+     :rich 0.3979079334966685},
+    :confidence 0.4314161477087537,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6896329794992857,
+    :noul 0.31036702050071435,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.0010890589108755253,
+     :destructive 7.813391648680856E-5,
+     :admin_iam 1.7241022055122313E-4,
+     :update_or_mutate 5.22156586974021E-4,
+     :read_only 0.9981382403651123},
+    :confidence 0.9981382403651123,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:57:52.454588173Z"}
+ {:stage :triage,
+  :fqcn "com.google.developers.knowledge.v1.DeveloperKnowledgeClient",
+  :method "searchDocumentChunks",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9794606172036063,
+    :noul 0.9794606172036063,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.0032666801572366674,
+     :pure_local 1.2340190058729807E-4,
+     :streaming_channel 3.1220190064097924E-4,
+     :lazy_paged 0.9656415470762785,
+     :sync_blocking 0.03065616896525649},
+    :confidence 0.9656415470762785,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8687803242363856,
+    :noul 0.1312196757636144,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8657723203911708,
+    :noul 0.13422767960882917,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6993793282461406,
+    :noul 0.3006206717538594,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.11411900443658758,
+     :adequate 0.5478156242221016,
+     :rich 0.31412656287479096,
+     :stub_or_missing 0.023938808466519867},
+    :confidence 0.5478156242221016,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9786212611324431,
+    :noul 0.02137873886755694,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9956231794232543,
+     :update_or_mutate 5.833052948467568E-4,
+     :create_or_write 0.0035751005600996584,
+     :destructive 9.318929699934819E-5,
+     :admin_iam 1.2522542480006223E-4},
+    :confidence 0.9956231794232543,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:57:52.470412958Z"}]

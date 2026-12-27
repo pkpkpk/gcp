@@ -1,0 +1,4 @@
+{:paths ["src/bindings" "src/custom" "src/main" "resources"],
+ :deps
+ {com.google.cloud/google-cloud-run {:mvn/version "0.106.0"},
+  gcp/global {:local/root "../global"}}}

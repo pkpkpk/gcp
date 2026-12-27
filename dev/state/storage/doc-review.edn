@@ -1,0 +1,1120 @@
+[{:stage :enrich,
+  :facade gcp.storage/delete-blob,
+  :first-error
+  "{:stage :qa, :errors [{:metric :preserves_behavior, :value 0.3476142144830216}]}",
+  :second-error
+  {:stage :qa,
+   :errors
+   [{:metric :preserves_behavior, :value 0.18881993633551256}]},
+  :recorded-at "2026-12-26T14:08:30.263194975Z"}
+ {:stage :enrich,
+  :facade gcp.storage/set-iam-policy,
+  :first-error
+  "{:stage :qa, :errors [{:metric :preserves_behavior, :value 0.4534055996665052}]}",
+  :second-error
+  {:stage :parse,
+   :error "Unmatched delimiter: }, expected: ] to match [ at [13 2]"},
+  :recorded-at "2026-12-26T14:09:27.311075808Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "batch",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9503595762637278,
+    :noul 0.9503595762637278,
+    :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:sync_blocking 0.06106634440137323,
+     :async_future 0.04268601885206458,
+     :lazy_paged 0.0026703548061274432,
+     :pure_local 0.8919011954446809,
+     :streaming_channel 0.001676086495753513},
+    :confidence 0.8919011954446809,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9272308527422107,
+    :noul 0.07276914725778923,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5476004103304992,
+    :noul 0.5476004103304992,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9368606228230562,
+    :noul 0.9368606228230562,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.6041618593745165,
+     :stub_or_missing 0.0213175230665349,
+     :adequate 0.32368566258527814,
+     :minimal 0.05083495497367037},
+    :confidence 0.6041618593745165,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.959869036026842,
+    :noul 0.040130963973158,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:create_or_write 0.06849466572149955,
+     :read_only 0.02783989736150607,
+     :admin_iam 0.005343603472416187,
+     :update_or_mutate 0.5593894361913997,
+     :destructive 0.3389323972531785},
+    :confidence 0.5593894361913997,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:33.999178500Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "blobAppendableUpload",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9587377863030305,
+    :noul 0.9587377863030305,
+    :type "noul"},
+   :execution_semantics
+   {:choice "streaming_channel",
+    :probabilities
+    {:streaming_channel 0.49124214514371156,
+     :async_future 0.3742887131053188,
+     :lazy_paged 0.004136906842869325,
+     :sync_blocking 0.1014354327460503,
+     :pure_local 0.02889680216204996},
+    :confidence 0.49124214514371156,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.6656665736616391,
+    :noul 0.33433342633836094,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9419520746573132,
+    :noul 0.9419520746573132,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9715048297467874,
+    :noul 0.9715048297467874,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.006447040813067786,
+     :rich 0.6967465664824616,
+     :minimal 0.021861624042739038,
+     :adequate 0.2749447686617317},
+    :confidence 0.6967465664824616,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7080876891831547,
+    :noul 0.29191231081684527,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:admin_iam 4.91948756504944E-4,
+     :create_or_write 0.9795702318594737,
+     :read_only 0.0020414057992847543,
+     :destructive 6.138935541796526E-4,
+     :update_or_mutate 0.017282520030557122},
+    :confidence 0.9795702318594737,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:35.098518689Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "copy",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9672303706484976,
+    :noul 0.9672303706484976,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 0.0018215802747989275,
+     :async_future 0.06104785101368812,
+     :lazy_paged 0.01916823731983865,
+     :sync_blocking 0.8099339556565596,
+     :streaming_channel 0.1080283757351147},
+    :confidence 0.8099339556565596,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8827395023134439,
+    :noul 0.1172604976865561,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6469577759483622,
+    :noul 0.3530422240516377,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.962614678552644,
+    :noul 0.962614678552644,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.14137673197593023,
+     :stub_or_missing 0.0058113115511609845,
+     :minimal 0.0091131580670827,
+     :rich 0.8436987984058261},
+    :confidence 0.8436987984058261,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9128023072908715,
+    :noul 0.0871976927091285,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:update_or_mutate 0.15636254885651468,
+     :read_only 0.004372946670165352,
+     :destructive 0.016208467936922124,
+     :admin_iam 0.0019053698206157783,
+     :create_or_write 0.821150666715782},
+    :confidence 0.821150666715782,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:35.511602702Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "create",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.975986027081252,
+    :noul 0.975986027081252,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 2.076095386953336E-4,
+     :pure_local 1.6525041662862196E-4,
+     :lazy_paged 4.937099685148456E-4,
+     :sync_blocking 0.9960835494294042,
+     :async_future 0.0030498806467568443},
+    :confidence 0.9960835494294042,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9152035667915099,
+    :noul 0.08479643320849005,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7245441498528253,
+    :noul 0.2754558501471746,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9325494163466085,
+    :noul 0.9325494163466085,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.5172438647293408,
+     :minimal 0.04164826252149787,
+     :adequate 0.42775644312747146,
+     :stub_or_missing 0.013351429621689892},
+    :confidence 0.5172438647293408,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9611014481729275,
+    :noul 0.038898551827072456,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:admin_iam 0.0030753473406321054,
+     :update_or_mutate 0.007792268732972733,
+     :create_or_write 0.988331156509855,
+     :read_only 2.419165912399563E-4,
+     :destructive 5.593108253001166E-4},
+    :confidence 0.988331156509855,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:35.953517835Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "delete",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9668115756329246,
+    :noul 0.9668115756329246,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.8059790218752974E-4,
+     :lazy_paged 3.273257062007311E-4,
+     :pure_local 1.2017341641882647E-4,
+     :async_future 0.0025627950625752008,
+     :sync_blocking 0.9968091079126177},
+    :confidence 0.9968091079126177,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9179111368384807,
+    :noul 0.08208886316151934,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8879673849166999,
+    :noul 0.11203261508330012,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9590965463281055,
+    :noul 0.9590965463281055,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.4843958097918248,
+     :minimal 0.071866747652315,
+     :adequate 0.4268129943046237,
+     :stub_or_missing 0.016924448251236426},
+    :confidence 0.4843958097918248,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7444476075834038,
+    :noul 0.2555523924165962,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:update_or_mutate 8.370576390814469E-4,
+     :admin_iam 1.0712901364179911E-4,
+     :destructive 0.9989221305198377,
+     :create_or_write 7.883785052236253E-5,
+     :read_only 5.4844976916748714E-5},
+    :confidence 0.9989221305198377,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:36.347648859Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "getAcl",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9569310720421539,
+    :noul 0.9569310720421539,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0023776826147789676,
+     :sync_blocking 0.9937129728299579,
+     :pure_local 2.9342405698085E-4,
+     :lazy_paged 0.0033631964301559358,
+     :streaming_channel 2.5272406812635424E-4},
+    :confidence 0.9937129728299579,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.6285466807463862,
+    :noul 0.37145331925361386,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7135617386746063,
+    :noul 0.2864382613253938,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9430504263610954,
+    :noul 0.9430504263610954,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.6461764909152458,
+     :adequate 0.2842722265691456,
+     :stub_or_missing 0.016805083640739002,
+     :minimal 0.05274619887486967},
+    :confidence 0.6461764909152458,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9077478169283638,
+    :noul 0.9077478169283638,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.964311549951129,
+     :admin_iam 0.03289035972120146,
+     :create_or_write 9.222277235717967E-4,
+     :update_or_mutate 0.0014164748309668735,
+     :destructive 4.593877731309317E-4},
+    :confidence 0.964311549951129,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:36.535877310Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "getDefaultAcl",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9371718973688766,
+    :noul 0.9371718973688766,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0013347485864817937,
+     :sync_blocking 0.9974438928743695,
+     :pure_local 1.375209108019632E-4,
+     :lazy_paged 9.938818287542766E-4,
+     :streaming_channel 8.995579959251503E-5},
+    :confidence 0.9974438928743695,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7108085036773477,
+    :noul 0.28919149632265234,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7021911870362924,
+    :noul 0.29780881296370765,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9366673965944324,
+    :noul 0.9366673965944324,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.00467706841768897,
+     :adequate 0.22464693338098404,
+     :minimal 0.028240515693516516,
+     :rich 0.7424354825078104},
+    :confidence 0.7424354825078104,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9337392317497187,
+    :noul 0.9337392317497187,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.002166155503183484,
+     :destructive 5.663346136019507E-4,
+     :admin_iam 0.03396045441916635,
+     :update_or_mutate 0.00203976828829199,
+     :read_only 0.9612672871757562},
+    :confidence 0.9612672871757562,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:37.048593314Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "getIamPolicy",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9320007760601893,
+    :noul 0.9320007760601893,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9972198121618686,
+     :lazy_paged 5.526693430722831E-4,
+     :streaming_channel 1.823406259161221E-4,
+     :async_future 0.0018087006348956516,
+     :pure_local 2.364772342471882E-4},
+    :confidence 0.9972198121618686,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9174996682405101,
+    :noul 0.08250033175948995,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9598227468501879,
+    :noul 0.04017725314981208,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.815977155255149,
+    :noul 0.815977155255149,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.48451545335348384,
+     :rich 0.4432032468894913,
+     :stub_or_missing 0.019400183948676677,
+     :minimal 0.052881115808348096},
+    :confidence 0.48451545335348384,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.662777454144635,
+    :noul 0.337222545855365,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 0.14403153351346973,
+     :create_or_write 0.0019323591937073746,
+     :destructive 4.4167205748579243E-4,
+     :read_only 0.8496219673262939,
+     :update_or_mutate 0.003972467909043086},
+    :confidence 0.8496219673262939,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:37.226586578Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "get",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9479866481828789,
+    :noul 0.9479866481828789,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 0.0010918417095725956,
+     :lazy_paged 0.0051056234333426145,
+     :streaming_channel 0.0018230965002938569,
+     :sync_blocking 0.9855314408793137,
+     :async_future 0.006447997477477308},
+    :confidence 0.9855314408793137,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8368175615223401,
+    :noul 0.16318243847765992,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8149153781896576,
+    :noul 0.18508462181034233,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8458408503531657,
+    :noul 0.8458408503531657,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.01895957313815846,
+     :adequate 0.4529684672987013,
+     :minimal 0.07636657825322543,
+     :rich 0.4517053813099148},
+    :confidence 0.4529684672987013,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.530282925050487,
+    :noul 0.4697170749495129,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 1.977177091589339E-4,
+     :admin_iam 8.259426878311351E-5,
+     :read_only 0.9994517675487931,
+     :update_or_mutate 2.0327152230585117E-4,
+     :destructive 6.464895095900423E-5},
+    :confidence 0.9994517675487931,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:37.393216263Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "listNotifications",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.941045311869083,
+    :noul 0.941045311869083,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.002202232930325394,
+     :streaming_channel 9.284643161075686E-4,
+     :sync_blocking 0.9621039088351742,
+     :lazy_paged 0.032524064875931326,
+     :pure_local 0.0022413290424616},
+    :confidence 0.9621039088351742,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9334183992223033,
+    :noul 0.06658160077769669,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9092531100315011,
+    :noul 0.09074688996849894,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6713631042209712,
+    :noul 0.6713631042209712,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.16553493151263918,
+     :minimal 0.21963386999468232,
+     :stub_or_missing 0.05062241633889106,
+     :adequate 0.5642087821537873},
+    :confidence 0.5642087821537873,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9683278940270884,
+    :noul 0.03167210597291164,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9986325544096091,
+     :update_or_mutate 2.47459159801779E-4,
+     :create_or_write 6.159678158709702E-4,
+     :destructive 7.298225109307671E-5,
+     :admin_iam 4.3103636362530596E-4},
+    :confidence 0.9986325544096091,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:37.568161421Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "moveBlob",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example {:confidence 0.99, :noul 0.01, :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.024276118192465425,
+     :sync_blocking 0.9688133071524112,
+     :pure_local 0.0032683711349512424,
+     :streaming_channel 0.001921101435324295,
+     :lazy_paged 0.0017211020848479318},
+    :confidence 0.9688133071524112,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9623857008845923,
+    :noul 0.03761429911540772,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9037592194341497,
+    :noul 0.09624078056585025,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6897862297656341,
+    :noul 0.31021377023436586,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.03479455484367649,
+     :adequate 0.4339249971971129,
+     :rich 0.05497242317017298,
+     :minimal 0.4763080247890375},
+    :confidence 0.4763080247890375,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9160026699768078,
+    :noul 0.08399733002319215,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:create_or_write 0.061383807679532915,
+     :destructive 0.24017309824789024,
+     :admin_iam 0.0014093794346363598,
+     :read_only 0.009239503579556345,
+     :update_or_mutate 0.687794211058384},
+    :confidence 0.687794211058384,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:37.747071386Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "readAllBytes",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9181135235672294,
+    :noul 0.9181135235672294,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.005661197795022575,
+     :lazy_paged 0.001654944641802071,
+     :streaming_channel 0.022294460463936697,
+     :sync_blocking 0.9697436952648033,
+     :pure_local 6.457018344353521E-4},
+    :confidence 0.9697436952648033,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7656757912925002,
+    :noul 0.2343242087074998,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9321782186045389,
+    :noul 0.06782178139546112,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8953326000703387,
+    :noul 0.8953326000703387,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.4285781459795589,
+     :stub_or_missing 0.021530449912915074,
+     :minimal 0.1068442454085954,
+     :rich 0.44304715869893063},
+    :confidence 0.44304715869893063,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5489641938416712,
+    :noul 0.4510358061583289,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 1.635125195399485E-4,
+     :destructive 1.6641788703171149E-4,
+     :create_or_write 0.0025015435138938313,
+     :read_only 0.996117905582842,
+     :update_or_mutate 0.001050620496692501},
+    :confidence 0.996117905582842,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:37.913311511Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "restore",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.8965826655180342,
+    :noul 0.8965826655180342,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 2.304283454292012E-4,
+     :lazy_paged 1.2044709657440928E-4,
+     :async_future 6.807698746426489E-4,
+     :streaming_channel 1.0663594944490627E-4,
+     :sync_blocking 0.9988617187339088},
+    :confidence 0.9988617187339088,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8242294932772977,
+    :noul 0.1757705067227023,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8893687899340706,
+    :noul 0.11063121006592938,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9701601623975014,
+    :noul 0.9701601623975014,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.056126323398553286,
+     :rich 0.4793119824094529,
+     :stub_or_missing 0.03949748404555497,
+     :adequate 0.4250642101464388},
+    :confidence 0.4793119824094529,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5834509827660228,
+    :noul 0.41654901723397725,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:update_or_mutate 0.8989947484030737,
+     :create_or_write 0.06715956175027991,
+     :destructive 0.026790000961596044,
+     :read_only 0.005694594848437227,
+     :admin_iam 0.0013610940366130869},
+    :confidence 0.8989947484030737,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:38.078690810Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "setIamPolicy",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9698083746990395,
+    :noul 0.9698083746990395,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 1.079925532502595E-4,
+     :sync_blocking 0.9980764505230999,
+     :lazy_paged 2.6308557838808594E-4,
+     :streaming_channel 7.631208869464176E-5,
+     :async_future 0.001476159256567026},
+    :confidence 0.9980764505230999,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8642768879204905,
+    :noul 0.13572311207950946,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8749928862619619,
+    :noul 0.8749928862619619,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9399958035345638,
+    :noul 0.9399958035345638,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.1001515601892798,
+     :adequate 0.4620524009813599,
+     :stub_or_missing 0.023203946015561517,
+     :rich 0.4145920928137988},
+    :confidence 0.4620524009813599,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6964425559769061,
+    :noul 0.303557444023094,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:read_only 2.907014602171887E-4,
+     :update_or_mutate 0.022689275727443746,
+     :destructive 7.110465923846265E-4,
+     :admin_iam 0.9750751164177789,
+     :create_or_write 0.0012338598021756288},
+    :confidence 0.9750751164177789,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:38.243798232Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "signUrl",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9525813877085064,
+    :noul 0.9525813877085064,
+    :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:async_future 0.0012424854598770396,
+     :sync_blocking 0.0441196741513749,
+     :streaming_channel 3.561104688848578E-4,
+     :lazy_paged 4.462393808084177E-4,
+     :pure_local 0.9538354905390549},
+    :confidence 0.9538354905390549,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.6592302690828754,
+    :noul 0.3407697309171246,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.735512070155411,
+    :noul 0.26448792984458896,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9585588628412473,
+    :noul 0.9585588628412473,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.888469080563513,
+     :stub_or_missing 0.0020162685731476048,
+     :minimal 0.004731767418266559,
+     :adequate 0.10478288344507276},
+    :confidence 0.888469080563513,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.800385842587424,
+    :noul 0.800385842587424,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 0.013488870427963238,
+     :admin_iam 0.008785079868469128,
+     :read_only 0.9545876007580327,
+     :destructive 0.0012558383382947388,
+     :create_or_write 0.02188261060724004},
+    :confidence 0.9545876007580327,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:38.409006291Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "generateSignedPostPolicyV4",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.966363412107739,
+    :noul 0.966363412107739,
+    :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:sync_blocking 0.3960644800788112,
+     :pure_local 0.5983823888572419,
+     :lazy_paged 0.0016092576160205059,
+     :streaming_channel 0.0012698773470968482,
+     :async_future 0.0026739961008295544},
+    :confidence 0.5983823888572419,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7634494941854549,
+    :noul 0.23655050581454504,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6228094550027403,
+    :noul 0.6228094550027403,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9368450975557726,
+    :noul 0.9368450975557726,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.7997988302546029,
+     :stub_or_missing 0.004936960115225761,
+     :adequate 0.18422848364616187,
+     :minimal 0.011035725984009554},
+    :confidence 0.7997988302546029,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8583201713172487,
+    :noul 0.8583201713172487,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 0.016710062258508022,
+     :update_or_mutate 0.017806098957724344,
+     :destructive 0.002055242352556553,
+     :read_only 0.8983857439283123,
+     :create_or_write 0.06504285250289886},
+    :confidence 0.8983857439283123,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:38.572234635Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.Storage",
+  :method "update",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9403914506977457,
+    :noul 0.9403914506977457,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 8.707503674773286E-4,
+     :lazy_paged 0.0030530219782799804,
+     :streaming_channel 0.0010340692586906452,
+     :sync_blocking 0.9841217254066927,
+     :async_future 0.010920432988859181},
+    :confidence 0.9841217254066927,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8036186978802542,
+    :noul 0.19638130211974583,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5043336129661735,
+    :noul 0.49566638703382654,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9273443797880584,
+    :noul 0.9273443797880584,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.6124493010289359,
+     :adequate 0.2931907400781708,
+     :stub_or_missing 0.02386925598830003,
+     :minimal 0.07049070290459312},
+    :confidence 0.6124493010289359,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7895007677345987,
+    :noul 0.21049923226540138,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 0.0015716961959262878,
+     :create_or_write 0.015610938231693816,
+     :admin_iam 0.009784049309695399,
+     :update_or_mutate 0.9717831322558587,
+     :read_only 0.0012501840068259312},
+    :confidence 0.9717831322558587,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:38.907366397Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.storage.transfermanager.TransferManager",
+  :method "downloadBlobs",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9535558482856519,
+    :noul 0.9535558482856519,
+    :type "noul"},
+   :execution_semantics
+   {:choice "async_future",
+    :probabilities
+    {:lazy_paged 0.0019275247658845228,
+     :async_future 0.9163463944827905,
+     :streaming_channel 0.010073305108561269,
+     :sync_blocking 0.06839631406326697,
+     :pure_local 0.003256461579496605},
+    :confidence 0.9163463944827905,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.5141370539328638,
+    :noul 0.5141370539328638,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7480115405399351,
+    :noul 0.7480115405399351,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9704180839521027,
+    :noul 0.9704180839521027,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.03382789212083437,
+     :rich 0.3978511673864833,
+     :adequate 0.4507668266380928,
+     :minimal 0.11755411385458965},
+    :confidence 0.4507668266380928,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9741243070311194,
+    :noul 0.025875692968880613,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 0.003963519623709088,
+     :admin_iam 8.521813098740495E-4,
+     :read_only 0.8912604871025944,
+     :create_or_write 0.10208800025199047,
+     :destructive 0.0018358117118320747},
+    :confidence 0.8912604871025944,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:29:40.173769122Z"}
+ {:stage :enrich,
+  :facade gcp.storage/create-acl,
+  :first-error
+  "{:stage :parse, :error \"No reader function for tag gcp.storage/BlobId\"}",
+  :second-error
+  {:stage :verify,
+   :errors
+   [{:stage :preferred,
+     :snippet
+     "(gcp.storage/create-acl \"my-bucket\" {:entity {:type \"allAuthenticatedUsers\"} :role \"READER\"})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.storage/create-acl,
+       :args
+       ["my-bucket"
+        {:entity {:type "allAuthenticatedUsers"}, :role "READER"}],
+       :message
+       "Invalid arguments to gcp.storage/create-acl (arity 2):\n\n  (gcp.storage/create-acl ✅ ❌)\n\nClosest matching signature:\n\n  (gcp.storage/create-acl <bucket> <acl>)\n    where <bucket> is :gcp.storage/bucket-name\n          <acl>    is :gcp.storage/Acl\n\n    ✅ <bucket>\n    ❌ <acl>\n        expected: :gcp.storage/Acl\n        matched:\n          - recognized keys:\n              - :entity\n              - :role ✅\n          - recognized keys at :entity:\n              - :type ❌ — unknown error (expected exact value \"DOMAIN\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"UNKNOWN\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"PROJECT\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"GROUP\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"USER\", got \"allAuthenticated…\")\n          - :role: matched :enum\n        errors:\n          - [:entity :domain] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — missing required key (expected string (min 1 chars))\n          - [:entity :projectId] — missing required key (expected string (min 1 chars))\n          - [:entity :projectRole] — missing required key (expected one of \"OWNERS\", \"EDITORS\", \"VIEWERS\")\n        implicated: {:entity {:type \"allAuthenticated…\"}}\n\nMore Info:\n  (clojure.repl/doc gcp.storage/create-acl)\n  (gcp.storage/discover :examples (quote create-acl))\n  (gcp.global/get-schema :gcp.storage/Acl)\n  (gcp.global/get-schema :gcp.storage/bucket-name)\n  (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})\n  (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})"}]}
+    {:stage :preferred,
+     :snippet
+     "(gcp.storage/create-acl {:bucket \"my-bucket\" :name \"my-blob\"} {:entity {:type \"allAuthenticatedUsers\"} :role \"READER\"})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.storage/create-acl,
+       :args
+       [{:bucket "my-bucket", :name "my-blob"}
+        {:entity {:type "allAuthenticatedUsers"}, :role "READER"}],
+       :message
+       "Invalid arguments to gcp.storage/create-acl (arity 2):\n\n  (gcp.storage/create-acl ✅ ❌)\n\nClosest matching signature:\n\n  (gcp.storage/create-acl <blobId> <acl>)\n    where <blobId> is :gcp.storage/BlobId\n          <acl>    is :gcp.storage/Acl\n\n    ✅ <blobId>\n    ❌ <acl>\n        expected: :gcp.storage/Acl\n        matched:\n          - recognized keys:\n              - :entity\n              - :role ✅\n          - recognized keys at :entity:\n              - :type ❌ — unknown error (expected exact value \"DOMAIN\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"UNKNOWN\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"PROJECT\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"GROUP\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"USER\", got \"allAuthenticated…\")\n          - :role: matched :enum\n        errors:\n          - [:entity :domain] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — missing required key (expected string (min 1 chars))\n          - [:entity :projectId] — missing required key (expected string (min 1 chars))\n          - [:entity :projectRole] — missing required key (expected one of \"OWNERS\", \"EDITORS\", \"VIEWERS\")\n        implicated: {:entity {:type \"allAuthenticated…\"}}\n\nMore Info:\n  (clojure.repl/doc gcp.storage/create-acl)\n  (gcp.storage/discover :examples (quote create-acl))\n  (gcp.global/get-schema :gcp.storage/Acl)\n  (gcp.global/get-schema :gcp.storage/BlobId)\n  (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})\n  (gcp.storage/discover :schema :gcp.storage/BlobId {:depth 2})"}]}
+    {:stage :examples-code,
+     :snippet
+     ";; Grant public reader access to a bucket\n(gcp.storage/create-acl \"my-bucket\" {:entity {:type \"allUsers\"} :role \"READER\"})\n;; => {:entity {:type \"allUsers\"}, :role \"READER\", :id \"allUsers\", :etag \"CAE=\"}",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.storage/create-acl,
+       :args
+       ["my-bucket" {:entity {:type "allUsers"}, :role "READER"}],
+       :message
+       "Invalid arguments to gcp.storage/create-acl (arity 2):\n\n  (gcp.storage/create-acl ✅ ❌)\n\nClosest matching signature:\n\n  (gcp.storage/create-acl <bucket> <acl>)\n    where <bucket> is :gcp.storage/bucket-name\n          <acl>    is :gcp.storage/Acl\n\n    ✅ <bucket>\n    ❌ <acl>\n        expected: :gcp.storage/Acl\n        matched:\n          - recognized keys:\n              - :entity\n              - :role ✅\n          - recognized keys at :entity:\n              - :type ❌ — unknown error (expected exact value \"DOMAIN\", got \"allUsers\")\n              - :type ❌ — unknown error (expected exact value \"UNKNOWN\", got \"allUsers\")\n              - :type ❌ — unknown error (expected exact value \"PROJECT\", got \"allUsers\")\n              - :type ❌ — unknown error (expected exact value \"GROUP\", got \"allUsers\")\n              - :type ❌ — unknown error (expected exact value \"USER\", got \"allUsers\")\n          - :role: matched :enum\n        errors:\n          - [:entity :domain] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — missing required key (expected string (min 1 chars))\n          - [:entity :projectId] — missing required key (expected string (min 1 chars))\n          - [:entity :projectRole] — missing required key (expected one of \"OWNERS\", \"EDITORS\", \"VIEWERS\")\n        implicated: {:entity {:type \"allUsers\"}}\n\nMore Info:\n  (clojure.repl/doc gcp.storage/create-acl)\n  (gcp.storage/discover :examples (quote create-acl))\n  (gcp.global/get-schema :gcp.storage/Acl)\n  (gcp.global/get-schema :gcp.storage/bucket-name)\n  (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})\n  (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})"}]}
+    {:stage :examples-code,
+     :snippet
+     ";; Add ACL entry for a blob with a specified user project option\n(gcp.storage/create-acl \"my-bucket\" {:entity {:type \"allAuthenticatedUsers\"} :role \"READER\"} {:userProject \"my-project-id\"})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.storage/create-acl,
+       :args
+       ["my-bucket"
+        {:entity {:type "allAuthenticatedUsers"}, :role "READER"}
+        {:userProject "my-project-id"}],
+       :message
+       "Invalid arguments to gcp.storage/create-acl (arity 3):\n\n  (gcp.storage/create-acl ✅ ❌ ✅)\n\nClosest matching signature:\n\n  (gcp.storage/create-acl <bucket> <acl> <opts>)\n    where <bucket> is :gcp.storage/bucket-name\n          <acl>    is :gcp.storage/Acl\n          <opts>   is :gcp.storage/Storage.BucketSourceOption\n\n    ✅ <bucket>\n    ❌ <acl>\n        expected: :gcp.storage/Acl\n        matched:\n          - recognized keys:\n              - :entity\n              - :role ✅\n          - recognized keys at :entity:\n              - :type ❌ — unknown error (expected exact value \"DOMAIN\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"UNKNOWN\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"PROJECT\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"GROUP\", got \"allAuthenticated…\")\n              - :type ❌ — unknown error (expected exact value \"USER\", got \"allAuthenticated…\")\n          - :role: matched :enum\n        errors:\n          - [:entity :domain] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — missing required key (expected string (min 1 chars))\n          - [:entity :projectId] — missing required key (expected string (min 1 chars))\n          - [:entity :projectRole] — missing required key (expected one of \"OWNERS\", \"EDITORS\", \"VIEWERS\")\n        implicated: {:entity {:type \"allAuthenticated…\"}}\n    ✅ <opts>\n\nMore Info:\n  (clojure.repl/doc gcp.storage/create-acl)\n  (gcp.storage/discover :examples (quote create-acl))\n  (gcp.global/get-schema :gcp.storage/Acl)\n  (gcp.global/get-schema :gcp.storage/Storage.BucketSourceOption)\n  (gcp.global/get-schema :gcp.storage/bucket-name)\n  (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})\n  (gcp.storage/discover :schema :gcp.storage/Storage.BucketSourceOption {:depth 2})\n  (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})"}]}]},
+  :recorded-at "2026-12-27T22:29:40.669524585Z"}
+ {:stage :enrich,
+  :facade gcp.storage/sign-post-policy-v4,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.storage/sign-post-policy-v4 {:blobId {:bucket \\\"my-bucket\\\" :name \\\"my-object\\\"}} 7 :days)\", :errors [{:stage :arity, :symbol gcp.storage/sign-post-policy-v4, :args [{:blobId {:bucket \"my-bucket\", :name \"my-object\"}} 7 :days], :message \"Invalid arguments to gcp.storage/sign-post-policy-v4 (arity 3):\\n\\n  (gcp.storage/sign-post-policy-v4 ✅ ✅ ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.storage/sign-post-policy-v4 <blobInfo> <duration> <unit>)\\n    where <blobInfo> is :gcp.storage/BlobInfo\\n          <duration> is :int\\n          <unit>     is :gcp.storage/time-unit\\n\\n    ✅ <blobInfo>\\n    ✅ <duration>\\n    ❌ <unit>\\n        expected: :gcp.storage/time-unit\\n        errors:\\n          - not an instance of java.util.concurrent.TimeUnit (expected instance of java.util.concurrent.TimeUnit, got :days)\\n\\nMore Info:\\n  (clojure.repl/doc gcp.storage/sign-post-policy-v4)\\n  (gcp.storage/discover :examples (quote sign-post-policy-v4))\\n  (gcp.global/get-schema :gcp.storage/BlobInfo)\\n  (gcp.global/get-schema :gcp.storage/time-unit)\\n  (gcp.storage/discover :schema :gcp.storage/BlobInfo {:depth 2})\\n  (gcp.storage/discover :schema :gcp.storage/time-unit {:depth 2})\"}]}]}",
+  :second-error
+  {:stage :qa,
+   :errors
+   [{:metric :preserves_behavior, :value 0.28040492842677095}
+    {:metric :first_try_agent_sufficiency,
+     :value 2.6488688842104633}]},
+  :recorded-at "2026-12-27T22:29:41.179758792Z"}
+ {:stage :enrich,
+  :facade gcp.storage/update-acl,
+  :first-error
+  "{:stage :parse, :error \"Deref not allowed. Use the `:deref` option\"}",
+  :second-error
+  {:stage :verify,
+   :errors
+   [{:stage :preferred,
+     :snippet
+     "(gcp.storage/update-acl \"my-bucket\" {:entity {:email \"user@example.com\"} :role \"OWNER\"})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.storage/update-acl,
+       :args
+       ["my-bucket"
+        {:entity {:email "user@example.com"}, :role "OWNER"}],
+       :message
+       "Invalid arguments to gcp.storage/update-acl (arity 2):\n\n  (gcp.storage/update-acl ✅ ❌)\n\nClosest matching signature:\n\n  (gcp.storage/update-acl <bucket> <acl>)\n    where <bucket> is :gcp.storage/bucket-name\n          <acl>    is :gcp.storage/Acl\n\n    ✅ <bucket>\n    ❌ <acl>\n        expected: :gcp.storage/Acl\n        matched:\n          - recognized keys:\n              - :entity\n              - :role ✅\n          - recognized keys at :entity:\n              - :email ✅\n          - :role: matched :enum\n        errors:\n          - [:entity :domain] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :projectId] — missing required key (expected string (min 1 chars))\n          - [:entity :projectRole] — missing required key (expected one of \"OWNERS\", \"EDITORS\", \"VIEWERS\")\n          - [:entity :type] — missing required key (expected exact value \"DOMAIN\")\n          - [:entity :type] — missing required key (expected exact value \"UNKNOWN\")\n          - [:entity :type] — missing required key (expected exact value \"PROJECT\")\n          - [:entity :type] — missing required key (expected exact value \"GROUP\")\n          - [:entity :type] — missing required key (expected exact value \"USER\")\n        implicated: {:entity {:email \"user@example.com\"}}\n\nMore Info:\n  (clojure.repl/doc gcp.storage/update-acl)\n  (gcp.storage/discover :examples (quote update-acl))\n  (gcp.global/get-schema :gcp.storage/Acl)\n  (gcp.global/get-schema :gcp.storage/bucket-name)\n  (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})\n  (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})"}]}
+    {:stage :preferred,
+     :snippet
+     "(gcp.storage/update-acl {:bucket \"my-bucket\" :name \"file.txt\"} {:entity {:email \"user@example.com\"} :role \"OWNER\"})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.storage/update-acl,
+       :args
+       [{:bucket "my-bucket", :name "file.txt"}
+        {:entity {:email "user@example.com"}, :role "OWNER"}],
+       :message
+       "Invalid arguments to gcp.storage/update-acl (arity 2):\n\n  (gcp.storage/update-acl ✅ ❌)\n\nClosest matching signature:\n\n  (gcp.storage/update-acl <blobId> <acl>)\n    where <blobId> is :gcp.storage/BlobId\n          <acl>    is :gcp.storage/Acl\n\n    ✅ <blobId>\n    ❌ <acl>\n        expected: :gcp.storage/Acl\n        matched:\n          - recognized keys:\n              - :entity\n              - :role ✅\n          - recognized keys at :entity:\n              - :email ✅\n          - :role: matched :enum\n        errors:\n          - [:entity :domain] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :projectId] — missing required key (expected string (min 1 chars))\n          - [:entity :projectRole] — missing required key (expected one of \"OWNERS\", \"EDITORS\", \"VIEWERS\")\n          - [:entity :type] — missing required key (expected exact value \"DOMAIN\")\n          - [:entity :type] — missing required key (expected exact value \"UNKNOWN\")\n          - [:entity :type] — missing required key (expected exact value \"PROJECT\")\n          - [:entity :type] — missing required key (expected exact value \"GROUP\")\n          - [:entity :type] — missing required key (expected exact value \"USER\")\n        implicated: {:entity {:email \"user@example.com\"}}\n\nMore Info:\n  (clojure.repl/doc gcp.storage/update-acl)\n  (gcp.storage/discover :examples (quote update-acl))\n  (gcp.global/get-schema :gcp.storage/Acl)\n  (gcp.global/get-schema :gcp.storage/BlobId)\n  (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})\n  (gcp.storage/discover :schema :gcp.storage/BlobId {:depth 2})"}]}
+    {:stage :examples-code,
+     :snippet
+     ";; Update bucket ACL entry for a specific user\n(gcp.storage/update-acl \"my-bucket\" {:entity {:email \"user@example.com\"} :role \"OWNER\"})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.storage/update-acl,
+       :args
+       ["my-bucket"
+        {:entity {:email "user@example.com"}, :role "OWNER"}],
+       :message
+       "Invalid arguments to gcp.storage/update-acl (arity 2):\n\n  (gcp.storage/update-acl ✅ ❌)\n\nClosest matching signature:\n\n  (gcp.storage/update-acl <bucket> <acl>)\n    where <bucket> is :gcp.storage/bucket-name\n          <acl>    is :gcp.storage/Acl\n\n    ✅ <bucket>\n    ❌ <acl>\n        expected: :gcp.storage/Acl\n        matched:\n          - recognized keys:\n              - :entity\n              - :role ✅\n          - recognized keys at :entity:\n              - :email ✅\n          - :role: matched :enum\n        errors:\n          - [:entity :domain] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :projectId] — missing required key (expected string (min 1 chars))\n          - [:entity :projectRole] — missing required key (expected one of \"OWNERS\", \"EDITORS\", \"VIEWERS\")\n          - [:entity :type] — missing required key (expected exact value \"DOMAIN\")\n          - [:entity :type] — missing required key (expected exact value \"UNKNOWN\")\n          - [:entity :type] — missing required key (expected exact value \"PROJECT\")\n          - [:entity :type] — missing required key (expected exact value \"GROUP\")\n          - [:entity :type] — missing required key (expected exact value \"USER\")\n        implicated: {:entity {:email \"user@example.com\"}}\n\nMore Info:\n  (clojure.repl/doc gcp.storage/update-acl)\n  (gcp.storage/discover :examples (quote update-acl))\n  (gcp.global/get-schema :gcp.storage/Acl)\n  (gcp.global/get-schema :gcp.storage/bucket-name)\n  (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})\n  (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})"}]}
+    {:stage :examples-code,
+     :snippet
+     ";; Update bucket ACL entry with billing userProject option\n(gcp.storage/update-acl \"my-bucket\" {:entity {:email \"user@example.com\"} :role \"READER\"} {:userProject \"my-project\"})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.storage/update-acl,
+       :args
+       ["my-bucket"
+        {:entity {:email "user@example.com"}, :role "READER"}
+        {:userProject "my-project"}],
+       :message
+       "Invalid arguments to gcp.storage/update-acl (arity 3):\n\n  (gcp.storage/update-acl ✅ ❌ ✅)\n\nClosest matching signature:\n\n  (gcp.storage/update-acl <bucket> <acl> <opts>)\n    where <bucket> is :gcp.storage/bucket-name\n          <acl>    is :gcp.storage/Acl\n          <opts>   is :gcp.storage/Storage.BucketSourceOption\n\n    ✅ <bucket>\n    ❌ <acl>\n        expected: :gcp.storage/Acl\n        matched:\n          - recognized keys:\n              - :entity\n              - :role ✅\n          - recognized keys at :entity:\n              - :email ✅\n          - :role: matched :enum\n        errors:\n          - [:entity :domain] — missing required key (expected string (min 1 chars))\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :email] — disallowed key (got \"user@example.com\")\n          - [:entity :projectId] — missing required key (expected string (min 1 chars))\n          - [:entity :projectRole] — missing required key (expected one of \"OWNERS\", \"EDITORS\", \"VIEWERS\")\n          - [:entity :type] — missing required key (expected exact value \"DOMAIN\")\n          - [:entity :type] — missing required key (expected exact value \"UNKNOWN\")\n          - [:entity :type] — missing required key (expected exact value \"PROJECT\")\n          - [:entity :type] — missing required key (expected exact value \"GROUP\")\n          - [:entity :type] — missing required key (expected exact value \"USER\")\n        implicated: {:entity {:email \"user@example.com\"}}\n    ✅ <opts>\n\nMore Info:\n  (clojure.repl/doc gcp.storage/update-acl)\n  (gcp.storage/discover :examples (quote update-acl))\n  (gcp.global/get-schema :gcp.storage/Acl)\n  (gcp.global/get-schema :gcp.storage/Storage.BucketSourceOption)\n  (gcp.global/get-schema :gcp.storage/bucket-name)\n  (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})\n  (gcp.storage/discover :schema :gcp.storage/Storage.BucketSourceOption {:depth 2})\n  (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})"}]}]},
+  :recorded-at "2026-12-27T22:29:41.392299240Z"}]

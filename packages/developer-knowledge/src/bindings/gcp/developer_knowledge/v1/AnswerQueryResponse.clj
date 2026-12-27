@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.developers.knowledge.v1.AnswerQueryResponse"
    :gcp.dev/certification
-     {:base-seed 1797169755146
-      :manifest "3e3b1b62-a116-5a3d-a366-d47cf5a317c4"
+     {:base-seed 1798405060395
+      :manifest "048ee4b0-fd83-5119-bc12-9fa0ae8c6ef5"
       :passed-stages
-        {:smoke 1797169755146 :standard 1797169755147 :stress 1797169755148}
+        {:smoke 1798405060395 :standard 1798405060396 :stress 1798405060397}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T13:49:15.955947692Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:57:42.612661643Z"}}
   (:require [gcp.developer-knowledge.v1.Answer :as Answer]
             [gcp.global :as global])
   (:import [com.google.developers.knowledge.v1 AnswerQueryResponse

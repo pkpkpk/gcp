@@ -4,13 +4,13 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.developers.knowledge.v1.DocumentName"
    :gcp.dev/certification
-     {:base-seed 1797169757809
-      :manifest "3e3b1b62-a116-5a3d-a366-d47cf5a317c4"
+     {:base-seed 1798405067232
+      :manifest "048ee4b0-fd83-5119-bc12-9fa0ae8c6ef5"
       :passed-stages
-        {:smoke 1797169757809 :standard 1797169757810 :stress 1797169757811}
+        {:smoke 1798405067232 :standard 1798405067233 :stress 1798405067234}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T13:49:18.618605764Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:57:49.991880501Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.developers.knowledge.v1 DocumentName
             DocumentName$Builder]))

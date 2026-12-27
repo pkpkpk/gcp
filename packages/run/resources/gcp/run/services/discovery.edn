@@ -1,0 +1,166 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.run.services,
+ :service "services",
+ :sdk-version "0.106.0",
+ :ops
+ {gcp.run.services/create-service-async
+  {:cmd :gcp.run.services.core/CreateServiceAsync,
+   :group :services,
+   :semantics #{:async :create},
+   :returns {:doc "OperationFuture<Service, Service>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.ServicesClient",
+    :method "createServiceAsync"},
+   :summary
+   "Creates a new Cloud Run Service asynchronously, returning an OperationFuture.",
+   :preferred
+   ["(gcp.run.services/create-service-async {:request {:parent \"projects/my-project/locations/us-central1\" :service {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}}})"],
+   :examples-code
+   [";; Create a Cloud Run service asynchronously\n(gcp.run.services/create-service-async {:request {:parent \"projects/my-project/locations/us-central1\" :service {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.services/delete-service-async
+  {:cmd :gcp.run.services.core/DeleteServiceAsync,
+   :group :services,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Service, Service>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.ServicesClient",
+    :method "deleteServiceAsync"},
+   :summary
+   "Deletes a Cloud Run Service asynchronously, stopping traffic and removing all revisions.",
+   :preferred
+   ["(gcp.run.services/delete-service-async \"projects/my-project/locations/us-central1/services/my-service\")"
+    "(gcp.run.services/delete-service-async nil {:name \"projects/my-project/locations/us-central1/services/my-service\"})"],
+   :examples-code
+   [";; Delete a Service by its resource name\n(gcp.run.services/delete-service-async \"projects/my-project/locations/us-central1/services/my-service\")"
+    ";; Delete a Service using a request map with validation flag\n(gcp.run.services/delete-service-async {:name \"projects/my-project/locations/us-central1/services/my-service\" :validateOnly true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.services/get-iam-policy
+  {:cmd :gcp.run.services.core/GetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.run.v2.ServicesClient",
+    :method "getIamPolicy"},
+   :summary
+   "Gets the IAM Access Control policy currently in effect for the given Cloud Run service.",
+   :preferred
+   ["(gcp.run.services/get-iam-policy \"projects/my-project/locations/us-central1/services/my-service\")"
+    "(gcp.run.services/get-iam-policy nil {:resource \"projects/my-project/locations/us-central1/services/my-service\"})"],
+   :examples-code
+   [";; Get IAM policy for a Cloud Run service using its resource name string\n(gcp.run.services/get-iam-policy \"projects/my-project/locations/us-central1/services/my-service\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.services/get-service
+  {:cmd :gcp.run.services.core/GetService,
+   :group :services,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.run.v2/Service},
+   :java/method
+   {:class "com.google.cloud.run.v2.ServicesClient",
+    :method "getService"},
+   :summary
+   "Gets information about a Cloud Run Service by its full resource name.",
+   :preferred
+   ["(gcp.run.services/get-service \"projects/my-project/locations/us-central1/services/my-service\")"
+    "(gcp.run.services/get-service nil {:name \"projects/my-project/locations/us-central1/services/my-service\"})"],
+   :examples-code
+   [";; Get service by full resource name string\n(gcp.run.services/get-service \"projects/my-project/locations/us-central1/services/my-service\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.services/list-services
+  {:cmd :gcp.run.services.core/ListServices,
+   :group :services,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.run.v2/Service},
+   :java/method
+   {:class "com.google.cloud.run.v2.ServicesClient",
+    :method "listServices"},
+   :summary
+   "Lists Cloud Run Services in a given location, sorted by creation time descending.",
+   :preferred
+   ["(gcp.run.services/list-services \"projects/my-project/locations/us-central1\")"
+    "(gcp.run.services/list-services {:parent \"projects/my-project/locations/us-central1\" :pageSize 50})"],
+   :examples-code
+   [";; List services with a parent path string\n(gcp.run.services/list-services \"projects/my-project/locations/us-central1\")"
+    ";; List services using a request map with page size and showDeleted flags\n(gcp.run.services/list-services {:parent \"projects/my-project/locations/us-central1\" :pageSize 10 :showDeleted true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.services/set-iam-policy
+  {:cmd :gcp.run.services.core/SetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.run.v2.ServicesClient",
+    :method "setIamPolicy"},
+   :summary
+   "Sets the IAM access control policy for a Cloud Run service, overwriting any existing policy.",
+   :pitfalls
+   ["Overwrites all existing IAM bindings; retrieve the current policy via get-iam-policy first to perform concurrency-safe updates."
+    "Requires IAM Policy Admin permissions (e.g. roles/run.admin) on the target service resource."],
+   :preferred
+   ["(gcp.run.services/set-iam-policy {:resource \"projects/my-project/locations/us-central1/services/my-service\" :policy {:version 1 :bindings [{:role \"roles/run.invoker\" :members [\"allUsers\"]}] :etag \"etag-token\"}})"
+    "(gcp.run.services/set-iam-policy nil {:resource \"projects/my-project/locations/us-central1/services/my-service\" :policy {:version 1 :bindings [{:role \"roles/run.invoker\" :members [\"allUsers\"]}] :etag \"etag-token\"}})"],
+   :examples-code
+   [";; Grant public invoker permissions on a Cloud Run service\n(gcp.run.services/set-iam-policy {:resource \"projects/my-project/locations/us-central1/services/my-service\" :policy {:version 1 :bindings [{:role \"roles/run.invoker\" :members [\"allUsers\"]}] :etag \"etag-token\"}})\n;; => {:version 1, :bindings [{:role \"roles/run.invoker\", :members [\"allUsers\"]}], :etag \"...\"}"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.services/test-iam-permissions
+  {:cmd :gcp.run.services.core/TestIamPermissions,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns
+   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse},
+   :java/method
+   {:class "com.google.cloud.run.v2.ServicesClient",
+    :method "testIamPermissions"},
+   :summary
+   "Returns permissions that a caller has on the specified Cloud Run service resource.",
+   :pitfalls
+   ["Resource string must be a fully qualified GCP resource path (e.g. projects/PROJECT_ID/locations/LOCATION/services/SERVICE_NAME)."],
+   :preferred
+   ["(gcp.run.services/test-iam-permissions {:resource \"projects/my-project/locations/us-central1/services/my-service\" :permissions [\"run.services.get\"]})"
+    "(gcp.run.services/test-iam-permissions nil {:resource \"projects/my-project/locations/us-central1/services/my-service\" :permissions [\"run.services.get\"]})"],
+   :examples-code
+   [";; Test whether the caller has specific permissions on a Cloud Run service\n(gcp.run.services/test-iam-permissions\n  {:resource \"projects/my-project/locations/us-central1/services/my-service\"\n   :permissions [\"run.services.get\" \"run.services.delete\"]})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.services/update-service-async
+  {:cmd :gcp.run.services.core/UpdateServiceAsync,
+   :group :services,
+   :semantics #{:async :update},
+   :returns {:doc "OperationFuture<Service, Service>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.ServicesClient",
+    :method "updateServiceAsync"},
+   :summary
+   "Updates a Cloud Run service asynchronously, returning a long-running operation future.",
+   :pitfalls
+   ["Returns a Java OperationFuture; call `.get` to wait for completion or dereference results."
+    "Requires `:template` within the `:service` request map."
+    "If `:allowMissing` is set to true, the caller must have `run.services.create` permission in addition to update permissions."],
+   :preferred
+   ["(gcp.run.services/update-service-async {:request {:service {:name \"projects/my-project/locations/us-central1/services/my-service\" :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}} :allowMissing true}})"
+    "(gcp.run.services/update-service-async nil {:service {:name \"projects/my-project/locations/us-central1/services/my-service\" :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}})"],
+   :examples-code
+   [";; Update a service asynchronously with fallback creation if missing\n(gcp.run.services/update-service-async\n  {:request {:service {:name \"projects/my-project/locations/us-central1/services/my-service\"\n                       :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}\n             :allowMissing true}})"
+    ";; Update a service using default client (arity 2)\n(gcp.run.services/update-service-async\n  nil\n  {:service {:name \"projects/my-project/locations/us-central1/services/my-service\"\n             :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "0a14db20-e6ca-5cd1-a8f6-8ebc64600cd7"}}

@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.IntelligenceFinding"
    :gcp.dev/certification
-     {:base-seed 1797254206984
-      :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
+     {:base-seed 1798410705344
+      :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1797254206984 :standard 1797254206985 :stress 1797254206986}
+        {:smoke 1798410705344 :standard 1798410705345 :stress 1798410705346}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-14T13:16:48.032597280Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:31:49.045239284Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.foreign.com.google.rpc :as rpc]
             [gcp.foreign.com.google.type :as type]
@@ -119,7 +119,9 @@
                                      (.getPercentageIncrease arg))
       (some->> (.getPrefix arg)
                (not= ""))
-        (assoc :prefix (.getPrefix arg)))))
+        (assoc :prefix (.getPrefix arg))
+      (.getTotalOperationsCount arg) (assoc :totalOperationsCount
+                                       (.getTotalOperationsCount arg)))))
 
 (def
   ColdlineAndArchivalStorageOperationsSpike$BucketContribution$Contribution$PrefixContribution-schema
@@ -141,7 +143,13 @@
      :read-only true,
      :getter-doc
        "<pre>\nOutput only. The object prefix.\nFormat: `a/b/c`, 'a/b/d', etc.\n</pre>\n\n<code>string prefix = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The prefix."}
-    [:string {:min 1, :gen/max 1}]]])
+    [:string {:min 1, :gen/max 1}]]
+   [:totalOperationsCount
+    {:optional true,
+     :read-only true,
+     :getter-doc
+       "<pre>\nOutput only. The total count of operations for the object prefix.\n</pre>\n\n<code>int64 total_operations_count = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The totalOperationsCount."}
+    :i64]])
 
 (defn
   ^IntelligenceFinding$ColdlineAndArchivalStorageOperationsSpike$BucketContribution$Contribution ColdlineAndArchivalStorageOperationsSpike$BucketContribution$Contribution-from-edn
@@ -227,7 +235,9 @@
                       (not= ""))
                (assoc :bucket (.getBucket arg))
              (.getPercentageIncrease arg) (assoc :percentageIncrease
-                                            (.getPercentageIncrease arg)))
+                                            (.getPercentageIncrease arg))
+             (.getTotalOperationsCount arg) (assoc :totalOperationsCount
+                                              (.getTotalOperationsCount arg)))
        res
          (case (.name (.getDetailsCase arg))
            "CONTRIBUTION"
@@ -272,7 +282,13 @@
       :read-only true,
       :getter-doc
         "<pre>\nOutput only. The percentage increase in operations for the bucket.\n</pre>\n\n<code>double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The percentageIncrease."}
-     :f64]]
+     :f64]
+    [:totalOperationsCount
+     {:optional true,
+      :read-only true,
+      :getter-doc
+        "<pre>\nOutput only. The total count of operations for the bucket.\n</pre>\n\n<code>int64 total_operations_count = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The totalOperationsCount."}
+     :i64]]
    [:fn
     {:error/message
        "Only one of these keys may be present: #{:contribution :error}"}
@@ -308,7 +324,9 @@
         (assoc :topBuckets
           (mapv
             ColdlineAndArchivalStorageOperationsSpike$BucketContribution-to-edn
-            (.getTopBucketsList arg))))))
+            (.getTopBucketsList arg)))
+      (.getTotalOperationsCount arg) (assoc :totalOperationsCount
+                                       (.getTotalOperationsCount arg)))))
 
 (def ColdlineAndArchivalStorageOperationsSpike-schema
   [:map
@@ -331,7 +349,13 @@
        "<pre>\nOutput only. A list of the top buckets driving the increase in\noperations.\n</pre>\n\n<code>\nrepeated .google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution top_buckets = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
     [:sequential {:min 1, :gen/max 2}
      [:ref
-      :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution]]]])
+      :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution]]]
+   [:totalOperationsCount
+    {:optional true,
+     :read-only true,
+     :getter-doc
+       "<pre>\nOutput only. The total count of operations across the project.\n</pre>\n\n<code>int64 total_operations_count = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The totalOperationsCount."}
+    :i64]])
 
 (defn
   ^IntelligenceFinding$CrossRegionEgressSpike$BucketContribution$Contribution$PrefixContribution CrossRegionEgressSpike$BucketContribution$Contribution$PrefixContribution-from-edn

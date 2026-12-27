@@ -6,13 +6,13 @@
    :fqcn
      "com.google.api.services.bigquery.model.ArimaSingleModelForecastingMetrics"
    :gcp.dev/certification
-     {:base-seed 1796747424413
+     {:base-seed 1798404893116
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1796747424413 :standard 1796747424414 :stress 1796747424415}
+        {:smoke 1798404893116 :standard 1798404893117 :stress 1798404893118}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:30:26.017340232Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:54:54.499075087Z"}}
   (:require [gcp.api.services.bigquery.model.ArimaFittingMetrics :as
              ArimaFittingMetrics]
             [gcp.api.services.bigquery.model.ArimaOrder :as ArimaOrder]

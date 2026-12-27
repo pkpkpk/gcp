@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-credentials
-  {:gcp.dev/facade-hash "3dc1ddbf-396c-5103-a0fe-4a61af536588"}
+  {:gcp.dev/facade-hash "23207d90-7be5-5b46-ba89-0239f88cc235"}
   (:require
    [gcp.iam-credentials.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,9 +22,13 @@
 #! SIGNING
 
 (defn sign-blob
-  "Invokes gcp.iam-credentials/sign-blob.
+  "Signs a blob using a service account's system-managed private key.
 
 Semantics: Sync/Blocking
+
+Preferred:
+  (gcp.iam-credentials/sign-blob {:request {:name \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" :payload \"my-payload\"}})
+  (gcp.iam-credentials/sign-blob \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" \"my-payload\")
 
 Arities:
   1 arg:
@@ -46,6 +50,10 @@ Parameters:
 Returns:
   :gcp.iam-credentials.v1/SignBlobResponse.
 
+Examples:
+  (gcp.iam-credentials/sign-blob {:request {:name \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" :payload \"my-payload\"}})
+  (gcp.iam-credentials/sign-blob \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" \"my-payload\")
+
 See Also:
   Validate:     (gcp.iam-credentials/discover :validate 'sign-blob [...])
   Schemas:      (gcp.iam-credentials/discover :schema :gcp.foreign.com.google.protobuf/ByteString {:depth 2})
@@ -54,17 +62,24 @@ See Also:
                 (gcp.iam-credentials/discover :schema :gcp.iam-credentials.v1/SignBlobRequest {:depth 2})
                 (gcp.iam-credentials/discover :schema :gcp.iam-credentials.v1/SignBlobResponse {:depth 2})
                 (gcp.global/get-schema :gcp.iam-credentials.core/SignBlob)
-                (gcp.global/explain :gcp.iam-credentials.core/SignBlob <args>)"
+                (gcp.global/explain :gcp.iam-credentials.core/SignBlob <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->SignBlob (vec args))))
 
 (defn sign-jwt
-  "Invokes gcp.iam-credentials/sign-jwt.
+  "Signs a JWT using a service account's system-managed private key.
 
 Semantics: Sync/Blocking
 
 Preferred:
-  (gcp.iam-credentials/sign-jwt {:request {:name \"example\", :payload \"example\"}})
+  (gcp.iam-credentials/sign-jwt \"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\" \"{\\\"sub\\\":\\\"user@example.com\\\"}\")
+  (gcp.iam-credentials/sign-jwt {:name \"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\" :payload \"{\\\"sub\\\":\\\"user@example.com\\\"}\"})
+
+Pitfalls:
+  - The service account resource name must strictly use the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`; replacing the `-` wildcard with a project ID is invalid.
+  - Requires `roles/iam.serviceAccountTokenCreator` on the target service account and on each intermediary delegate in the delegation chain.
+  - The payload must be a JSON string representing a valid JWT Claims Set.
 
 Arities:
   1 arg:
@@ -86,6 +101,12 @@ Parameters:
 Returns:
   :gcp.iam-credentials.v1/SignJwtResponse.
 
+Examples:
+  ;; Sign a JWT with service account name and JSON payload string
+  (gcp.iam-credentials/sign-jwt \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" \"{\\\"sub\\\":\\\"user@example.com\\\"}\")
+  ;; Sign a JWT with a request map containing an optional delegation chain
+  (gcp.iam-credentials/sign-jwt {:name \"projects/-/serviceAccounts/target-sa@my-project.iam.gserviceaccount.com\" :payload \"{\\\"sub\\\":\\\"user@example.com\\\"}\" :delegates [\"projects/-/serviceAccounts/delegate-sa@my-project.iam.gserviceaccount.com\"]})
+
 See Also:
   Validate:     (gcp.iam-credentials/discover :validate 'sign-jwt [...])
   Schemas:      (gcp.iam-credentials/discover :schema :gcp.iam-credentials.core/SignJwt {:depth 2})
@@ -93,7 +114,8 @@ See Also:
                 (gcp.iam-credentials/discover :schema :gcp.iam-credentials.v1/SignJwtRequest {:depth 2})
                 (gcp.iam-credentials/discover :schema :gcp.iam-credentials.v1/SignJwtResponse {:depth 2})
                 (gcp.global/get-schema :gcp.iam-credentials.core/SignJwt)
-                (gcp.global/explain :gcp.iam-credentials.core/SignJwt <args>)"
+                (gcp.global/explain :gcp.iam-credentials.core/SignJwt <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->SignJwt (vec args))))
 
@@ -101,9 +123,18 @@ See Also:
 #! TOKENS
 
 (defn generate-access-token
-  "Invokes gcp.iam-credentials/generate-access-token.
+  "Generates an OAuth 2.0 access token for a Google Cloud service account with specified scopes and token lifetime.
 
 Semantics: Sync/Blocking
+
+Preferred:
+  (gcp.iam-credentials/generate-access-token \"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\" [\"https://www.googleapis.com/auth/cloud-platform\"])
+  (gcp.iam-credentials/generate-access-token {:name \"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\" :scope [\"https://www.googleapis.com/auth/cloud-platform\"]})
+
+Pitfalls:
+  - Token lifetime must be less than or equal to 3600 seconds (1 hour); defaults to 3600 seconds if unspecified.
+  - The resource name must strictly use the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}` with the literal `-` wildcard.
+  - Requires the `roles/iam.serviceAccountTokenCreator` IAM role on the target service account (and on each account in the delegation chain if delegates are used).
 
 Arities:
   1 arg:
@@ -125,6 +156,18 @@ Parameters:
 Returns:
   :gcp.iam-credentials.v1/GenerateAccessTokenResponse.
 
+Examples:
+  ;; Generate an access token specifying scopes and custom duration
+  (gcp.iam-credentials/generate-access-token
+    {:name \"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\"
+     :scope [\"https://www.googleapis.com/auth/cloud-platform\"]
+     :lifetime {:seconds 1800}})
+  ;; Simple 2-arg form with default 1-hour token lifetime
+  (gcp.iam-credentials/generate-access-token
+    \"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\"
+    [\"https://www.googleapis.com/auth/cloud-platform\"])
+  ;; => {:accessToken \"ya29.a0...\", :expireTime {:seconds 1710000000, :nanos 0}}
+
 See Also:
   Validate:     (gcp.iam-credentials/discover :validate 'generate-access-token [...])
   Schemas:      (gcp.iam-credentials/discover :schema :gcp.iam-credentials.core/GenerateAccessToken {:depth 2})
@@ -132,17 +175,24 @@ See Also:
                 (gcp.iam-credentials/discover :schema :gcp.iam-credentials.v1/GenerateAccessTokenRequest {:depth 2})
                 (gcp.iam-credentials/discover :schema :gcp.iam-credentials.v1/GenerateAccessTokenResponse {:depth 2})
                 (gcp.global/get-schema :gcp.iam-credentials.core/GenerateAccessToken)
-                (gcp.global/explain :gcp.iam-credentials.core/GenerateAccessToken <args>)"
+                (gcp.global/explain :gcp.iam-credentials.core/GenerateAccessToken <args>)
+  Docs:         https://developers.google.com/identity/protocols/googlescopes
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->GenerateAccessToken (vec args))))
 
 (defn generate-id-token
-  "Invokes gcp.iam-credentials/generate-id-token.
+  "Generates an OpenID Connect (OIDC) ID token for a specified Google Cloud service account.
 
 Semantics: Sync/Blocking
 
 Preferred:
-  (gcp.iam-credentials/generate-id-token {:request {:audience \"example\", :name \"example\"}})
+  (gcp.iam-credentials/generate-id-token \"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\" \"https://example.com\")
+  (gcp.iam-credentials/generate-id-token {:request {:name \"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\", :audience \"https://example.com\", :includeEmail true}})
+
+Pitfalls:
+  - Requires the `roles/iam.serviceAccountTokenCreator` IAM role on the target service account.
+  - The `name` field must follow the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}` using the literal `-` wildcard instead of a project ID.
 
 Arities:
   1 arg:
@@ -164,6 +214,17 @@ Parameters:
 Returns:
   :gcp.iam-credentials.v1/GenerateIdTokenResponse.
 
+Examples:
+  ;; Generate an ID token using service account name and audience
+  (gcp.iam-credentials/generate-id-token
+    \"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\"
+    \"https://example.com\")
+  ;; Generate an ID token with email included via request map
+  (gcp.iam-credentials/generate-id-token
+    {:name \"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\"
+     :audience \"https://example.com\"
+     :includeEmail true})
+
 See Also:
   Validate:     (gcp.iam-credentials/discover :validate 'generate-id-token [...])
   Schemas:      (gcp.iam-credentials/discover :schema :gcp.iam-credentials.core/GenerateIdToken {:depth 2})
@@ -171,6 +232,7 @@ See Also:
                 (gcp.iam-credentials/discover :schema :gcp.iam-credentials.v1/GenerateIdTokenRequest {:depth 2})
                 (gcp.iam-credentials/discover :schema :gcp.iam-credentials.v1/GenerateIdTokenResponse {:depth 2})
                 (gcp.global/get-schema :gcp.iam-credentials.core/GenerateIdToken)
-                (gcp.global/explain :gcp.iam-credentials.core/GenerateIdToken <args>)"
+                (gcp.global/explain :gcp.iam-credentials.core/GenerateIdToken <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->GenerateIdToken (vec args))))

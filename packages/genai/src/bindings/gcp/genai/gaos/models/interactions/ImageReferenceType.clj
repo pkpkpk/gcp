@@ -4,13 +4,13 @@
    :file-git-sha "8c3cca49e8cc23466f8cecb59fd8b52cbdfa1877"
    :fqcn "com.google.genai.gaos.models.interactions.ImageReferenceType"
    :gcp.dev/certification
-     {:base-seed 1797598438909
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405200802
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598438909 :standard 1797598438910 :stress 1797598438911}
+        {:smoke 1798405200802 :standard 1798405200803 :stress 1798405200804}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:53:59.648471507Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:00:03.024166678Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions ImageReferenceType
             ImageReferenceType$ImageReferenceTypeEnum]))

@@ -1,0 +1,457 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.tasks,
+ :service "tasks",
+ :sdk-version "2.106.0",
+ :ops
+ {gcp.tasks/batch-create-tasks-async
+  {:cmd :gcp.tasks.core/BatchCreateTasksAsync,
+   :group :tasks,
+   :semantics #{:async :create},
+   :returns
+   {:doc
+    "OperationFuture<BatchCreateTasksResponse, BatchCreateTasksMetadata>"},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "batchCreateTasksAsync"},
+   :summary
+   "Creates a batch of tasks and adds them to a queue asynchronously, returning an OperationFuture.",
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/batch-delete-tasks-async
+  {:cmd :gcp.tasks.core/BatchDeleteTasksAsync,
+   :group :tasks,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Empty, BatchDeleteTasksMetadata>"},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "batchDeleteTasksAsync"},
+   :summary
+   "Deletes a batch of tasks asynchronously. Returns a long-running operation future.",
+   :pitfalls
+   ["This is a non-atomic operation: deletion failure for some tasks can still succeed for others."
+    "A maximum of 1000 tasks can be deleted in a single batch."],
+   :preferred
+   ["(gcp.tasks/batch-delete-tasks-async {:request {:parent \"projects/my-project/locations/my-location/queues/my-queue\" :names [\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\"]}})"
+    "(gcp.tasks/batch-delete-tasks-async nil {:parent \"projects/my-project/locations/my-location/queues/my-queue\" :names [\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\"]})"],
+   :examples-code
+   [";; Delete a batch of tasks asynchronously\n    (gcp.tasks/batch-delete-tasks-async\n      {:request\n       {:parent \"projects/my-project/locations/us-central1/queues/my-queue\"\n        :names [\"projects/my-project/locations/us-central1/queues/my-queue/tasks/task-1\"]}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/create-queue
+  {:cmd :gcp.tasks.core/CreateQueue,
+   :group :queues,
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.tasks.v2/Queue},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "createQueue"},
+   :summary
+   "Creates a Cloud Tasks queue in the specified location. Tasks placed in created queues live for a maximum of 31 days before deletion.",
+   :pitfalls
+   ["Tasks in created queues have a 31-day maximum TTL and will be automatically deleted after 31 days regardless of dispatch status."
+    "Using this method may conflict with or cause side effects if queue.yaml or queue.xml files are used for queue management."],
+   :preferred
+   ["(gcp.tasks/create-queue {:parent \"projects/my-project/locations/us-central1\" :queue {:name \"projects/my-project/locations/us-central1/queues/my-queue\"}})"
+    "(gcp.tasks/create-queue nil {:parent \"projects/my-project/locations/us-central1\" :queue {:name \"projects/my-project/locations/us-central1/queues/my-queue\"}})"],
+   :examples-code
+   [";; Create a queue with parent location and queue definition\n(gcp.tasks/create-queue {:parent \"projects/my-project/locations/us-central1\" :queue {:name \"projects/my-project/locations/us-central1/queues/my-queue\"}})"
+    ";; Create a queue passing explicit client (or nil for default) and request map\n(gcp.tasks/create-queue nil {:parent \"projects/my-project/locations/us-central1\" :queue {:name \"projects/my-project/locations/us-central1/queues/my-queue\"}})"
+    ";; Create a queue using a command map\n(gcp.tasks/create-queue {:request {:parent \"projects/my-project/locations/us-central1\" :queue {:name \"projects/my-project/locations/us-central1/queues/my-queue\"}}})"],
+   :urls
+   ["https://cloud.google.com/tasks/docs/queue-yaml"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/create-task
+  {:cmd :gcp.tasks.core/CreateTask,
+   :group :tasks,
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.tasks.v2/Task},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "createTask"},
+   :summary
+   "Creates a task and adds it to a queue. Tasks cannot be updated after creation and have a maximum size of 100KB.",
+   :pitfalls
+   ["Explicitly specifying a task ID enables de-duplication, which significantly increases latency and causes failures with ALREADY_EXISTS if the ID was recently used."
+    "The target queue must already exist."],
+   :preferred
+   ["(gcp.tasks/create-task {:parent \"projects/my-project/locations/us-central1/queues/my-queue\" :task {:name \"my-task\"}})"
+    "(gcp.tasks/create-task nil {:parent \"projects/my-project/locations/us-central1/queues/my-queue\" :task {:name \"my-task\"}})"
+    "(gcp.tasks/create-task {:client nil :request {:parent \"projects/my-project/locations/us-central1/queues/my-queue\" :task {:name \"my-task\"}}})"],
+   :examples-code
+   [";; Create a task with a system-generated unique ID in a queue\n(gcp.tasks/create-task {:parent \"projects/my-project/locations/us-central1/queues/my-queue\"\n                        :task {:httpRequest {:url \"https://example.com/webhook\"\n                                             :httpMethod \"POST\"}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/delete-queue
+  {:cmd :gcp.tasks.core/DeleteQueue,
+   :group :queues,
+   :semantics #{:sync :destructive :blocking},
+   :returns {:doc "nil"},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "deleteQueue"},
+   :summary "Deletes a queue, even if it contains tasks.",
+   :pitfalls
+   ["Using this method may have unintended side effects if you manage queues via App Engine queue.yaml/queue.xml."
+    "Deleted queue names may enter a tombstone window of up to 3 days, preventing immediate recreation with the same name."],
+   :preferred
+   ["(gcp.tasks/delete-queue \"projects/my-project/locations/my-location/queues/my-queue\")"
+    "(gcp.tasks/delete-queue nil \"projects/my-project/locations/my-location/queues/my-queue\")"],
+   :examples-code
+   [";; Delete a queue by its resource name string\n(gcp.tasks/delete-queue \"projects/my-project/locations/my-location/queues/my-queue\")"
+    "(gcp.tasks/delete-queue {:request {:name \"projects/my-project/locations/my-location/queues/my-queue\"}})"],
+   :urls
+   ["https://cloud.google.com/tasks/docs/queue-yaml"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/delete-task
+  {:cmd :gcp.tasks.core/DeleteTask,
+   :group :tasks,
+   :semantics #{:sync :destructive :blocking},
+   :returns {:doc "nil"},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "deleteTask"},
+   :summary "Deletes a scheduled or dispatched task.",
+   :pitfalls
+   ["A task cannot be deleted if it has executed successfully or permanently failed."
+    "The task name must be fully qualified: projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID"],
+   :preferred
+   ["(gcp.tasks/delete-task \"projects/my-project/locations/us-central1/queues/my-queue/tasks/my-task\")"
+    "(gcp.tasks/delete-task {:request {:name \"projects/my-project/locations/us-central1/queues/my-queue/tasks/my-task\"}})"],
+   :examples-code
+   [";; Delete a task by its resource name string\n(gcp.tasks/delete-task \"projects/my-project/locations/us-central1/queues/my-queue/tasks/my-task\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/get-cmek-config
+  {:cmd :gcp.tasks.core/GetCmekConfig,
+   :group :cmek,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.tasks.v2/CmekConfig},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "getCmekConfig"},
+   :summary
+   "Gets the Customer Managed Encryption Key (CMEK) configuration for a Cloud Tasks location.",
+   :preferred
+   ["(gcp.tasks/get-cmek-config \"projects/my-project/locations/us-central1/CmekConfig\")"
+    "(gcp.tasks/get-cmek-config {:name \"projects/my-project/locations/us-central1/CmekConfig\"})"],
+   :examples-code
+   [";; Fetch CMEK config by resource name string\n(gcp.tasks/get-cmek-config \"projects/my-project/locations/us-central1/CmekConfig\")"
+    ";; Fetch CMEK config using a request map\n(gcp.tasks/get-cmek-config {:name \"projects/my-project/locations/us-central1/CmekConfig\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/get-iam-policy
+  {:cmd :gcp.tasks.core/GetIamPolicy,
+   :group :iam,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "getIamPolicy"},
+   :summary
+   "Gets the access control policy for a Cloud Tasks Queue or resource.",
+   :pitfalls
+   ["Requires `cloudtasks.queues.getIamPolicy` IAM permission on the resource."
+    "Returns an empty policy map if the resource exists but has no policy set."],
+   :preferred
+   ["(gcp.tasks/get-iam-policy \"projects/my-project/locations/us-central1/queues/my-queue\")"
+    "(gcp.tasks/get-iam-policy {:resource \"projects/my-project/locations/us-central1/queues/my-queue\"})"],
+   :examples-code
+   [";; Get IAM policy using a queue resource string\n(gcp.tasks/get-iam-policy \"projects/my-project/locations/us-central1/queues/my-queue\")"
+    ";; Get IAM policy using a default client and request map\n(gcp.tasks/get-iam-policy nil {:resource \"projects/my-project/locations/us-central1/queues/my-queue\"})"],
+   :urls
+   ["https://cloud.google.com/iam"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/get-location
+  {:cmd :gcp.tasks.core/GetLocation,
+   :group :locations,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.foreign.com.google.cloud.location/Location},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "getLocation"},
+   :summary "Gets information about a Cloud Tasks location.",
+   :pitfalls
+   ["Location resource names must follow the format `projects/<project-id>/locations/<location-id>`."
+    "Throws an exception if the specified location is not found or access is denied."],
+   :preferred
+   ["(gcp.tasks/get-location \"projects/my-project/locations/us-central1\")"
+    "(gcp.tasks/get-location nil {:name \"projects/my-project/locations/us-central1\"})"],
+   :examples-code
+   [";; Get location details by location resource name\n(gcp.tasks/get-location \"projects/my-project/locations/us-central1\")"
+    ";; Get location details using explicit GetLocationRequest map and default client\n(gcp.tasks/get-location nil {:name \"projects/my-project/locations/us-central1\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/get-queue
+  {:cmd :gcp.tasks.core/GetQueue,
+   :group :queues,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.tasks.v2/Queue},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "getQueue"},
+   :summary "Gets a queue by its resource name.",
+   :preferred
+   ["(gcp.tasks/get-queue \"projects/my-project/locations/my-location/queues/my-queue\")"
+    "(gcp.tasks/get-queue {:name \"projects/my-project/locations/my-location/queues/my-queue\"})"],
+   :examples-code
+   ["(gcp.tasks/get-queue \"projects/my-project/locations/my-location/queues/my-queue\")"
+    "(gcp.tasks/get-queue {:name \"projects/my-project/locations/my-location/queues/my-queue\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/get-task
+  {:cmd :gcp.tasks.core/GetTask,
+   :group :tasks,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.tasks.v2/Task},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "getTask"},
+   :summary
+   "Gets a task by name, returning its resource representation.",
+   :pitfalls
+   ["A GET request for a deleted task returns a NOT_FOUND error."],
+   :preferred
+   ["(gcp.tasks/get-task \"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\")"
+    "(gcp.tasks/get-task {:name \"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\" :responseView \"BASIC\"})"],
+   :examples-code
+   [";; Get a task by its resource name string\n(gcp.tasks/get-task \"projects/my-project/locations/us-central1/queues/my-queue/tasks/task-1\")"
+    ";; Get a task using a request map with a specific response view\n(gcp.tasks/get-task {:name \"projects/my-project/locations/us-central1/queues/my-queue/tasks/task-1\" :responseView \"FULL\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/list-locations
+  {:cmd :gcp.tasks.core/ListLocations,
+   :group :locations,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:lazy-seq :gcp.foreign.com.google.cloud.location/Location},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "listLocations"},
+   :summary
+   "Lists information about the supported locations for Cloud Tasks in a project or globally.",
+   :pitfalls
+   ["All request schema fields (:name, :filter, :pageSize, :pageToken) are required; pass empty strings or 0 if not filtering or paginating."],
+   :preferred
+   ["(gcp.tasks/list-locations {:name \"projects/my-project\" :filter \"\" :pageSize 10 :pageToken \"\"})"
+    "(gcp.tasks/list-locations nil {:name \"projects/my-project\" :filter \"\" :pageSize 10 :pageToken \"\"})"],
+   :examples-code
+   [";; List available Cloud Tasks locations for a project\n(gcp.tasks/list-locations {:name \"projects/my-project\" :filter \"\" :pageSize 10 :pageToken \"\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/list-queues
+  {:cmd :gcp.tasks.core/ListQueues,
+   :group :queues,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.tasks.v2/Queue},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "listQueues"},
+   :summary "Lists queues in lexicographical order.",
+   :pitfalls
+   ["Using filters might cause fewer queues than the requested pageSize to be returned."],
+   :preferred
+   ["(gcp.tasks/list-queues \"projects/my-project/locations/my-location\")"
+    "(gcp.tasks/list-queues {:parent \"projects/my-project/locations/my-location\" :pageSize 100})"],
+   :examples-code
+   [";; List queues for a location\n                  (gcp.tasks/list-queues \"projects/my-project/locations/us-central1\")"
+    ";; List queues with a filter and page size\n                  (gcp.tasks/list-queues {:parent \"projects/my-project/locations/us-central1\" :filter \"state: PAUSED\" :pageSize 50})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/list-tasks
+  {:cmd :gcp.tasks.core/ListTasks,
+   :group :tasks,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.tasks.v2/Task},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "listTasks"},
+   :summary
+   "Lists tasks in a Cloud Tasks queue. Defaults to BASIC view unless FULL is explicitly requested.",
+   :pitfalls
+   ["By default, only the BASIC task view is returned; payload data requires setting :responseView to \"FULL\"."
+    "Retrieving FULL view requires the cloudtasks.tasks.fullView IAM permission."
+    "Page tokens are valid for only 2 hours."],
+   :preferred
+   ["(gcp.tasks/list-tasks \"projects/my-project/locations/us-central1/queues/my-queue\")"
+    "(gcp.tasks/list-tasks {:parent \"projects/my-project/locations/us-central1/queues/my-queue\" :pageSize 100})"],
+   :examples-code
+   [";; List tasks in a queue using a parent string\n(gcp.tasks/list-tasks \"projects/my-project/locations/us-central1/queues/my-queue\")"
+    ";; List tasks with full payload view\n(gcp.tasks/list-tasks {:parent \"projects/my-project/locations/us-central1/queues/my-queue\" :pageSize 50 :responseView \"FULL\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/pause-queue
+  {:cmd :gcp.tasks.core/PauseQueue,
+   :group :queues,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.tasks.v2/Queue},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "pauseQueue"},
+   :summary
+   "Pauses a Cloud Tasks queue. While paused, task execution stops until resumed, though new tasks can still be added to the queue.",
+   :pitfalls
+   ["Pausing a queue halts task dispatching but does not delete tasks or prevent new tasks from being enqueued."],
+   :preferred
+   ["(gcp.tasks/pause-queue \"projects/my-project/locations/us-central1/queues/my-queue\")"
+    "(gcp.tasks/pause-queue {:name \"projects/my-project/locations/us-central1/queues/my-queue\"})"],
+   :examples-code
+   [";; Pause a queue by queue resource name\n(gcp.tasks/pause-queue \"projects/my-project/locations/us-central1/queues/my-queue\")"
+    ";; Pause a queue using a request map\n(gcp.tasks/pause-queue {:name \"projects/my-project/locations/us-central1/queues/my-queue\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/purge-queue
+  {:cmd :gcp.tasks.core/PurgeQueue,
+   :group :queues,
+   :semantics #{:sync :destructive :blocking},
+   :returns {:schema :gcp.tasks.v2/Queue},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "purgeQueue"},
+   :summary
+   "Purges a queue by permanently deleting all of its tasks. This operation is irreversible and can take up to one minute to take effect.",
+   :pitfalls
+   ["Purge operations are irreversible and tasks created before this method is called are permanently deleted."
+    "Purge operations can take up to one minute to take effect; tasks might still be dispatched during this window."],
+   :preferred
+   ["(gcp.tasks/purge-queue \"projects/my-project/locations/my-location/queues/my-queue\")"
+    "(gcp.tasks/purge-queue nil {:name \"projects/my-project/locations/my-location/queues/my-queue\"})"],
+   :examples-code
+   [";; Purge a queue by its resource name string\n(gcp.tasks/purge-queue \"projects/my-project/locations/us-central1/queues/my-queue\")"
+    "(gcp.tasks/purge-queue {:name \"projects/my-project/locations/us-central1/queues/my-queue\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/resume-queue
+  {:cmd :gcp.tasks.core/ResumeQueue,
+   :group :queues,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.tasks.v2/Queue},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "resumeQueue"},
+   :summary
+   "Resumes a paused or disabled queue, setting its state to RUNNING.",
+   :pitfalls
+   ["Resuming many high-QPS queues simultaneously can lead to target overloading; follow the 500/50/5 pattern."],
+   :preferred
+   ["(gcp.tasks/resume-queue \"projects/PROJECT_ID/location/LOCATION_ID/queues/QUEUE_ID\")"
+    "(gcp.tasks/resume-queue {:request {:name \"projects/PROJECT_ID/location/LOCATION_ID/queues/QUEUE_ID\"}})"],
+   :examples-code
+   [";; Resume a queue by its resource name string\n(gcp.tasks/resume-queue \"projects/my-project/location/us-central1/queues/my-queue\")"
+    ";; Resume a queue using a request map\n(gcp.tasks/resume-queue {:request {:name \"projects/my-project/location/us-central1/queues/my-queue\"}})"],
+   :urls
+   ["https://cloud.google.com/tasks/docs/manage-cloud-task-scaling"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/run-task
+  {:cmd :gcp.tasks.core/RunTask,
+   :group :tasks,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.tasks.v2/Task},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "runTask"},
+   :summary
+   "Forces a Cloud Task to run immediately, bypassing queue rate limits or paused status.",
+   :pitfalls
+   ["Throws an exception (NOT_FOUND) if called on a task that has already succeeded or permanently failed."
+    "Requires 'cloudtasks.tasks.fullView' IAM permission when requesting :responseView \"FULL\"."],
+   :preferred
+   ["(gcp.tasks/run-task \"projects/my-project/locations/us-central1/queues/my-queue/tasks/my-task\")"
+    "(gcp.tasks/run-task {:name \"projects/my-project/locations/us-central1/queues/my-queue/tasks/my-task\", :responseView \"BASIC\"})"],
+   :examples-code
+   [";; Force run a task by resource name\n(gcp.tasks/run-task \"projects/my-project/locations/us-central1/queues/my-queue/tasks/my-task\")"
+    ";; Force run a task specifying response view\n(gcp.tasks/run-task {:name \"projects/my-project/locations/us-central1/queues/my-queue/tasks/my-task\"\n                     :responseView \"FULL\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/set-iam-policy
+  {:cmd :gcp.tasks.core/SetIamPolicy,
+   :group :iam,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "setIamPolicy"},
+   :summary
+   "Sets the IAM access control policy for a Cloud Tasks queue, replacing any existing policy.",
+   :pitfalls
+   ["Replaces any existing policy on the resource completely; perform a get-iam-policy first to avoid accidentally overwriting bindings."
+    "Requires the cloudtasks.queues.setIamPolicy IAM permission on the target resource."],
+   :preferred
+   ["(gcp.tasks/set-iam-policy {:request {:resource \"projects/my-project/locations/us-central1/queues/my-queue\" :policy {:bindings [{:role \"roles/cloudtasks.viewer\" :members [\"user:alice@example.com\"]}] :etag (com.google.protobuf.ByteString/copyFromUtf8 \"\") :version 1}}})"
+    "(gcp.tasks/set-iam-policy nil {:resource \"projects/my-project/locations/us-central1/queues/my-queue\" :policy {:bindings [{:role \"roles/cloudtasks.viewer\" :members [\"user:alice@example.com\"]}] :etag (com.google.protobuf.ByteString/copyFromUtf8 \"\") :version 1}})"],
+   :examples-code
+   [";; Set IAM access policy for a Cloud Tasks queue\n(gcp.tasks/set-iam-policy\n  {:request {:resource \"projects/my-project/locations/us-central1/queues/my-queue\"\n             :policy {:bindings [{:role \"roles/cloudtasks.viewer\"\n                                  :members [\"user:alice@example.com\"]}]\n                      :etag (com.google.protobuf.ByteString/copyFromUtf8 \"\")\n                      :version 1}}})"],
+   :urls
+   ["https://cloud.google.com/iam"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/test-iam-permissions
+  {:cmd :gcp.tasks.core/TestIamPermissions,
+   :group :iam,
+   :semantics #{:sync :read-only :blocking},
+   :returns
+   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "testIamPermissions"},
+   :summary
+   "Returns permissions that a caller has on a Cloud Tasks resource (such as a queue). Returns an empty set of permissions if the resource does not exist.",
+   :pitfalls
+   ["Designed for building permission-aware UIs, not authorization checking; may fail open without warning."
+    "If the target resource does not exist, this returns an empty set of permissions rather than throwing a NOT_FOUND error."],
+   :preferred
+   ["(gcp.tasks/test-iam-permissions {:permissions [\"cloudtasks.queues.get\"] :resource \"projects/my-project/locations/us-central1/queues/my-queue\"})"
+    "(gcp.tasks/test-iam-permissions nil {:permissions [\"cloudtasks.queues.get\"] :resource \"projects/my-project/locations/us-central1/queues/my-queue\"})"],
+   :examples-code
+   [";; Test permissions on a Cloud Tasks Queue\n(gcp.tasks/test-iam-permissions\n  {:permissions [\"cloudtasks.queues.get\" \"cloudtasks.queues.update\"]\n   :resource \"projects/my-project/locations/us-central1/queues/my-queue\"})"],
+   :urls
+   ["https://cloud.google.com/iam/docs/overview#permissions"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/update-cmek-config
+  {:cmd :gcp.tasks.core/UpdateCmekConfig,
+   :group :cmek,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.tasks.v2/CmekConfig},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "updateCmekConfig"},
+   :summary
+   "Creates or updates the Customer Managed Encryption Key (CMEK) configuration for a Cloud Tasks location.",
+   :pitfalls
+   ["Setting :kmsKey to an empty string in :cmekConfig turns off CMEK encryption for the region."
+    ":updateMask must be a vector of field path strings (e.g. [\"kmsKey\"]), not a map with a :paths key."],
+   :preferred
+   ["(gcp.tasks/update-cmek-config {:cmekConfig {:name \"projects/my-project/locations/us-central1/cmekConfig\" :kmsKey \"projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key\"}})"
+    "(gcp.tasks/update-cmek-config {:endpoint \"cloudtasks.googleapis.com:443\"} {:cmekConfig {:name \"projects/my-project/locations/us-central1/cmekConfig\" :kmsKey \"projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key\"} :updateMask [\"kmsKey\"]})"],
+   :examples-code
+   [";; Update the CMEK config for a Cloud Tasks location\n(gcp.tasks/update-cmek-config\n  {:cmekConfig {:name \"projects/my-project/locations/us-central1/cmekConfig\"\n                :kmsKey \"projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key\"}\n   :updateMask [\"kmsKey\"]})"
+    ";; Update CMEK config using a command map with explicit client settings\n(gcp.tasks/update-cmek-config\n  {:client {:endpoint \"cloudtasks.googleapis.com:443\"}\n   :request {:cmekConfig {:name \"projects/my-project/locations/us-central1/cmekConfig\"\n                          :kmsKey \"projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key\"}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.tasks/update-queue
+  {:cmd :gcp.tasks.core/UpdateQueue,
+   :group :queues,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.tasks.v2/Queue},
+   :java/method
+   {:class "com.google.cloud.tasks.v2.CloudTasksClient",
+    :method "updateQueue"},
+   :summary "Updates a queue or creates it if it does not exist.",
+   :pitfalls
+   ["Output only fields cannot be modified; any value specified for them will be ignored, and the queue name cannot be changed."
+    "Using this method may have unintended side effects if you use queue.yaml or queue.xml to manage your queues."],
+   :preferred
+   ["(gcp.tasks/update-queue {:request {:queue {:name \"projects/my-project/locations/my-location/queues/my-queue\"}}})"],
+   :examples-code
+   [";; Update or create a queue\n(gcp.tasks/update-queue {:request {:queue {:name \"projects/my-project/locations/my-location/queues/my-queue\"}}})"],
+   :urls
+   ["https://cloud.google.com/tasks/docs/queue-yaml"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "00e34eef-af98-54a4-8847-08b4181be918"}}

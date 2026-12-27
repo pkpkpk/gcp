@@ -6,16 +6,18 @@
    :fqcn
      "com.google.storage.control.v2.UpdateOrganizationIntelligenceConfigRequest"
    :gcp.dev/certification
-     {:base-seed 1797254214365
-      :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
+     {:base-seed 1798410730132
+      :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1797254214365 :standard 1797254214366 :stress 1797254214367}
+        {:smoke 1798410730132 :standard 1798410730133 :stress 1798410730134}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-14T13:16:55.313482344Z"}}
-  (:require [gcp.global :as global]
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:32:13.992959107Z"}}
+  (:require [gcp.foreign.com.google.protobuf :as protobuf]
+            [gcp.global :as global]
             [gcp.storage.control.v2.IntelligenceConfig :as IntelligenceConfig])
-  (:import [com.google.storage.control.v2
+  (:import [com.google.protobuf FieldMask]
+           [com.google.storage.control.v2
             UpdateOrganizationIntelligenceConfigRequest
             UpdateOrganizationIntelligenceConfigRequest$Builder]))
 
@@ -34,6 +36,9 @@
                                 (get arg :intelligenceConfig))))
     (when (some? (get arg :requestId))
       (.setRequestId builder (get arg :requestId)))
+    (when (some? (get arg :updateMask))
+      (.setUpdateMask builder
+                      (protobuf/FieldMask-from-edn (get arg :updateMask))))
     (.build builder)))
 
 (defn to-edn
@@ -44,7 +49,8 @@
             :to-edn)]}
   (when arg
     (cond-> {:intelligenceConfig (IntelligenceConfig/to-edn
-                                   (.getIntelligenceConfig arg))}
+                                   (.getIntelligenceConfig arg)),
+             :updateMask (protobuf/FieldMask-to-edn (.getUpdateMask arg))}
       (some->> (.getRequestId arg)
                (not= ""))
         (assoc :requestId (.getRequestId arg)))))
@@ -69,7 +75,13 @@
        "<pre>\nOptional. The ID that uniquely identifies the request, preventing duplicate\nprocessing.\n</pre>\n\n<code>\nstring request_id = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@return The requestId.",
      :setter-doc
        "<pre>\nOptional. The ID that uniquely identifies the request, preventing duplicate\nprocessing.\n</pre>\n\n<code>\nstring request_id = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@param value The requestId to set.\n@return This builder for chaining."}
-    [:string {:min 1, :gen/max 1}]]])
+    [:string {:min 1, :gen/max 1}]]
+   [:updateMask
+    {:getter-doc
+       "<pre>\nRequired. The `update_mask` that specifies the fields within the\n`IntelligenceConfig` resource that should be modified by this update. Only\nthe listed fields are updated.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The updateMask.",
+     :setter-doc
+       "<pre>\nRequired. The `update_mask` that specifies the fields within the\n`IntelligenceConfig` resource that should be modified by this update. Only\nthe listed fields are updated.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    :gcp.foreign.com.google.protobuf/FieldMask]])
 
 (global/include-registry!
   "gcp.storage.control.v2.UpdateOrganizationIntelligenceConfigRequest"

@@ -1,0 +1,42 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.run.tasks,
+ :service "tasks",
+ :sdk-version "0.106.0",
+ :ops
+ {gcp.run.tasks/get-task
+  {:cmd :gcp.run.tasks.core/GetTask,
+   :group :tasks,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.run.v2/Task},
+   :java/method
+   {:class "com.google.cloud.run.v2.TasksClient", :method "getTask"},
+   :summary "Gets information about a Cloud Run task.",
+   :pitfalls
+   ["Throws a GoogleJsonResponseException (HTTP 404) if the task does not exist."],
+   :preferred
+   ["(gcp.run.tasks/get-task \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-exec/tasks/my-task\")"
+    "(gcp.run.tasks/get-task {:name \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-exec/tasks/my-task\"})"],
+   :examples-code
+   ["(gcp.run.tasks/get-task \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-exec/tasks/my-task\")\n;; => {:name \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-exec/tasks/my-task\" ...}"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.tasks/list-tasks
+  {:cmd :gcp.run.tasks.core/ListTasks,
+   :group :tasks,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.run.v2/Task},
+   :java/method
+   {:class "com.google.cloud.run.v2.TasksClient", :method "listTasks"},
+   :summary "Lists Tasks from an Execution of a Job.",
+   :preferred
+   ["(gcp.run.tasks/list-tasks \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\")"
+    "(gcp.run.tasks/list-tasks {:parent \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\"})"],
+   :examples-code
+   [";; List tasks for a specific execution\n(gcp.run.tasks/list-tasks \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\")"
+    "(gcp.run.tasks/list-tasks {:parent \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\" :pageSize 50 :showDeleted true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "33840d08-b8e8-5603-9d62-220ef6a7534a"}}

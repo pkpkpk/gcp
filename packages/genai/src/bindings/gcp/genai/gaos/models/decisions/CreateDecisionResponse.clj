@@ -4,13 +4,13 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.decisions.CreateDecisionResponse"
    :gcp.dev/certification
-     {:base-seed 1797598584692
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406586590
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598584692 :standard 1797598584693 :stress 1797598584694}
+        {:smoke 1798406586590 :standard 1798406586591 :stress 1798406586592}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:56:25.630348692Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:23:09.075641804Z"}}
   (:require [gcp.genai.gaos.models.decisions.Answer :as Answer]
             [gcp.genai.gaos.models.decisions.PromptFeedback :as PromptFeedback]
             [gcp.genai.gaos.models.interactions.Usage :as Usage]

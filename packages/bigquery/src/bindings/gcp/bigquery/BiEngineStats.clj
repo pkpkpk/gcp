@@ -5,13 +5,13 @@
    :file-git-sha "f4502aa716b19dd5836c19ac14e3167601e7f8a3"
    :fqcn "com.google.cloud.bigquery.BiEngineStats"
    :gcp.dev/certification
-     {:base-seed 1796747396366
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404867615
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796747396366 :standard 1796747396367 :stress 1796747396368}
+        {:smoke 1798404867615 :standard 1798404867616 :stress 1798404867617}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:29:57.916123514Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:54:28.975059151Z"}}
   (:require [gcp.bigquery.BiEngineReason :as BiEngineReason]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery BiEngineStats BiEngineStats$Builder]))

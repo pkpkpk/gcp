@@ -7,18 +7,83 @@
  :dk-filter "uri = \"https://docs.cloud.google.com/storage/*\"",
  :ops
  {gcp.storage.multipart-upload/abort-multipart-upload
-  {:cmd :gcp.storage.multipart-upload.core/AbortMultipartUpload},
+  {:cmd :gcp.storage.multipart-upload.core/AbortMultipartUpload,
+   :summary
+   "Aborts an in-progress multipart upload and frees storage consumed by previously uploaded parts.",
+   :pitfalls
+   ["Aborting an upload invalidates all previously uploaded parts; any parts currently in flight may fail or be orphaned."
+    "Request map keys must match camelCase schema specifications (e.g., :uploadId, :userProject)."],
+   :semantics #{:sync :destructive :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.MultipartUploadClient",
+    :method "abortMultipartUpload"},
+   :preferred
+   ["(gcp.storage.multipart-upload/abort-multipart-upload {:request {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-123\"}})"
+    "(gcp.storage.multipart-upload/abort-multipart-upload nil {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-123\"})"],
+   :examples-code
+   [";; Abort a multipart upload using the default client\n(gcp.storage.multipart-upload/abort-multipart-upload {:request {:bucket \"my-bucket\" :key \"large-file.zip\" :uploadId \"upload-xyz-789\"}})"
+    ";; Abort a multipart upload with an explicit client and user project\n(gcp.storage.multipart-upload/abort-multipart-upload nil {:bucket \"my-bucket\" :key \"large-file.zip\" :uploadId \"upload-xyz-789\" :userProject \"billing-project-id\"})"]},
   gcp.storage.multipart-upload/complete-multipart-upload
-  {:cmd :gcp.storage.multipart-upload.core/CompleteMultipartUpload},
+  {:cmd :gcp.storage.multipart-upload.core/CompleteMultipartUpload,
+   :summary
+   "Completes a Google Cloud Storage multipart upload for a specified bucket, object key, and upload ID.",
+   :pitfalls
+   ["Requires a valid uploadId obtained when initiating the multipart upload."
+    "All referenced parts must be successfully uploaded prior to completion."],
+   :semantics #{:create :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.MultipartUploadClient",
+    :method "completeMultipartUpload"},
+   :preferred
+   ["(gcp.storage.multipart-upload/complete-multipart-upload {:request {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-123\"}})"
+    "(gcp.storage.multipart-upload/complete-multipart-upload {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-123\"})"],
+   :examples-code
+   [";; Complete a multipart upload using a command map\n(gcp.storage.multipart-upload/complete-multipart-upload {:request {:bucket \"my-bucket\" :key \"data/file.csv\" :uploadId \"upload-123\"}})"
+    ";; Complete a multipart upload passing the request map directly\n(gcp.storage.multipart-upload/complete-multipart-upload {:bucket \"my-bucket\" :key \"data/file.csv\" :uploadId \"upload-123\"})"]},
   gcp.storage.multipart-upload/create-multipart-upload
-  {:cmd :gcp.storage.multipart-upload.core/CreateMultipartUpload},
+  {:cmd :gcp.storage.multipart-upload.core/CreateMultipartUpload,
+   :summary
+   "Creates a new multipart upload session for a Cloud Storage object.",
+   :pitfalls
+   ["Requires storage.objects.create permission on the target GCS bucket."
+    "Must use exact camelCase keys for request configuration maps."],
+   :semantics #{:create :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.MultipartUploadClient",
+    :method "createMultipartUpload"},
+   :preferred
+   ["(gcp.storage.multipart-upload/create-multipart-upload {:bucket \"my-bucket\", :key \"path/to/file.txt\"})"
+    "(gcp.storage.multipart-upload/create-multipart-upload {:request {:bucket \"my-bucket\", :key \"path/to/file.txt\", :contentType \"text/plain\"}})"],
+   :examples-code
+   [";; Initiate a multipart upload using a request map\n(gcp.storage.multipart-upload/create-multipart-upload {:bucket \"my-bucket\", :key \"uploads/data.bin\", :contentType \"application/octet-stream\"})"]},
   gcp.storage.multipart-upload/list-multipart-uploads
-  {:cmd :gcp.storage.multipart-upload.core/ListMultipartUploads},
+  {:cmd :gcp.storage.multipart-upload.core/ListMultipartUploads,
+   :summary "Lists all multipart uploads in a bucket. @since 2.61.0",
+   :java/method
+   {:class "com.google.cloud.storage.MultipartUploadClient",
+    :method "listMultipartUploads"},
+   :semantics #{:lazy :read-only}},
   gcp.storage.multipart-upload/list-parts
-  {:cmd :gcp.storage.multipart-upload.core/ListParts},
+  {:cmd :gcp.storage.multipart-upload.core/ListParts,
+   :summary
+   "Lists the parts that have been uploaded for a specific multipart upload. @since 2.60.0",
+   :java/method
+   {:class "com.google.cloud.storage.MultipartUploadClient",
+    :method "listParts"},
+   :semantics #{:lazy :read-only}},
   gcp.storage.multipart-upload/upload-part
-  {:cmd :gcp.storage.multipart-upload.core/UploadPart}},
+  {:cmd :gcp.storage.multipart-upload.core/UploadPart,
+   :summary "Uploads a part in a multipart upload.",
+   :semantics #{:create :sync :blocking},
+   :java/method
+   {:class "com.google.cloud.storage.MultipartUploadClient",
+    :method "uploadPart"},
+   :preferred
+   ["(gcp.storage.multipart-upload/upload-part {:request {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-id\" :partNumber 1} :requestBody \"part-content\"})"
+    "(gcp.storage.multipart-upload/upload-part {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-id\" :partNumber 1} \"part-content\")"],
+   :examples-code
+   [";; Upload a part in a multipart upload\n(gcp.storage.multipart-upload/upload-part\n  {:request {:bucket \"my-bucket\"\n             :key \"my-object\"\n             :uploadId \"upload-id\"\n             :partNumber 1}\n   :requestBody \"payload-bytes-or-string\"})"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1bc0ef73-44c2-57df-ad80-780d052b5da8"}}
+  :hash "181bedf6-a70a-5a92-aafe-ab19bb9568ec"}}

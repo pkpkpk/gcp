@@ -1,0 +1,49 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.tasks.v2.ProjectName
+  {:doc nil
+   :file-git-sha "c70c8739f2caffdc87535f2e729c1d967d550e8c"
+   :fqcn "com.google.cloud.tasks.v2.ProjectName"
+   :gcp.dev/certification
+     {:base-seed 1798409847623
+      :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
+      :passed-stages
+        {:smoke 1798409847623 :standard 1798409847624 :stress 1798409847625}
+      :protocol-hash
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:17:31.082066594Z"}}
+  (:require [gcp.global :as global])
+  (:import [com.google.cloud.tasks.v2 ProjectName ProjectName$Builder]))
+
+(declare from-edn to-edn)
+
+(defn ^ProjectName from-edn
+  [arg]
+  (global/strict! :gcp.tasks.v2/ProjectName arg :from-edn)
+  (let [builder (ProjectName/newBuilder)]
+    (when (some? (get arg :project)) (.setProject builder (get arg :project)))
+    (.build builder)))
+
+(defn to-edn
+  [^ProjectName arg]
+  {:post [(global/strict! :gcp.tasks.v2/ProjectName % :to-edn)]}
+  (when arg
+    (cond-> {:project (.getProject arg)}
+      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                       (into {}
+                                             (map (fn [[k v]] [(keyword k) v]))
+                                             (.getFieldValuesMap arg))))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc nil,
+    :gcp/category :accessor-with-builder,
+    :gcp/key :gcp.tasks.v2/ProjectName}
+   [:fieldValuesMap {:optional true, :read-only? true}
+    [:map-of [:or simple-keyword? [:string {:min 1}]]
+     [:string {:min 1, :gen/max 1}]]]
+   [:project {:getter-doc nil, :setter-doc nil}
+    [:string {:min 1, :gen/max 1}]]])
+
+(global/include-registry! "gcp.tasks.v2.ProjectName"
+                          {:gcp.tasks.v2/ProjectName schema})

@@ -1,0 +1,2539 @@
+{"00f6cfc0-0523-56c0-95e0-5026654e010f"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9688500904788818,
+    :noul 0.9688500904788818,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.0015411850554011592,
+     :pure_local 1.6381838043113818E-4,
+     :sync_blocking 0.014264245688195709,
+     :lazy_paged 0.9822223193096528,
+     :streaming_channel 0.001808431566319225},
+    :confidence 0.9822223193096528,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8940122775209148,
+    :noul 0.10598772247908521,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.752670672268917,
+    :noul 0.247329327731083,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8758526393537102,
+    :noul 0.12414736064628987,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:adequate 0.06392631957989169,
+     :rich 0.0397878817038706,
+     :minimal 0.25987154394061046,
+     :stub_or_missing 0.6364142547756273},
+    :confidence 0.6364142547756273,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9746489127362781,
+    :noul 0.025351087263721962,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 9.689120307191816E-5,
+     :destructive 2.2493991550003328E-5,
+     :update_or_mutate 1.5113458279893667E-4,
+     :admin_iam 5.128108767149688E-5,
+     :read_only 0.9996781991349076},
+    :confidence 0.9996781991349076,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2132}],
+   :totalInputTokens 2132,
+   :totalOutputTokens 0,
+   :totalTokens 2132}},
+ "0156f799-5b0a-503a-b528-efeb728498f0"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Destroys a SecretVersion, setting its state to DESTROYED and irrevocably destroying the secret payload data.\"\n :pitfalls [\"Irrevocably destroys secret version data; this action cannot be undone.\"\n            \"Requires secretmanager.versions.destroy IAM permission on the resource.\"]\n :preferred [\"(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n             \"(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code [\";; Destroy a secret version by resource name\n(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 \";; Destroy a secret version with etag validation\n(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"\n                                           :etag \\\"123456789\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Destroys a SecretVersion, setting its state to DESTROYED and irrevocably destroying the secret payload data.\"\n :pitfalls [\"Irrevocably destroys secret version data; this action cannot be undone.\"\n            \"Requires secretmanager.versions.destroy IAM permission on the resource.\"]\n :preferred [\"(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n             \"(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code [\";; Destroy a secret version by resource name\n(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 \";; Destroy a secret version with etag validation\n(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"\n                                           :etag \\\"123456789\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Destroys a SecretVersion, setting its state to DESTROYED and irrevocably destroying the secret payload data.\"\n :pitfalls [\"Irrevocably destroys secret version data; this action cannot be undone.\"\n            \"Requires secretmanager.versions.destroy IAM permission on the resource.\"]\n :preferred [\"(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n             \"(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code [\";; Destroy a secret version by resource name\n(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 \";; Destroy a secret version with etag validation\n(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"\n                                           :etag \\\"123456789\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sun, 27 Dec 2026 22:06:27 GMT",
+    :server-timing "gfet4t7; dur=7123",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 245,
+   :initialPromptTokenCount 2808,
+   :promptTokenCount 2808,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2808}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1103,
+   :totalTokenCount 4156},
+  :initialPromptTokenCount 2808,
+  :responseId "3Isxa9n8JOT70_gPpL3J4Q8",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Destroys a SecretVersion, setting its state to DESTROYED and irrevocably destroying the secret payload data.\"\n :pitfalls [\"Irrevocably destroys secret version data; this action cannot be undone.\"\n            \"Requires secretmanager.versions.destroy IAM permission on the resource.\"]\n :preferred [\"(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n             \"(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code [\";; Destroy a secret version by resource name\n(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 \";; Destroy a secret version with etag validation\n(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"\n                                           :etag \\\"123456789\\\"})\"]}\n```"},
+ "0329ed76-d67c-5a3a-a493-0b2049273882"
+ {:answers
+  {:valid_edn_keys
+   {:confidence 0.9079238087152774,
+    :noul 0.9079238087152774,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys."},
+    :probabilities
+    {:2 0.025697779577806956,
+     :3 0.21027361165386213,
+     :0 0.00109061797974846,
+     :1 0.004366305326487448,
+     :4 0.758571685462095},
+    :confidence 0.758571685462095,
+    :score 3.7208694412920678,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9560447276922109,
+    :noul 0.9560447276922109,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:1 "Readable but awkward or overly verbose.",
+     :0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:2 0.06592446445291264,
+     :1 0.01071053807922174,
+     :0 0.0031014720432275752,
+     :3 0.31704730518635504,
+     :4 0.603216220238283},
+    :confidence 0.603216220238283,
+    :score 3.5065662634972443,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.959568517012882,
+    :noul 0.959568517012882,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2477}],
+   :totalInputTokens 2477,
+   :totalOutputTokens 0,
+   :totalTokens 2477}},
+ "04063c9e-c238-594e-a0f2-90b00466e51c"
+ {:answers
+  {:preserves_behavior
+   {:confidence 0.9576086933728228,
+    :noul 0.9576086933728228,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:4 0.6147234049283612,
+     :2 0.07272556369903037,
+     :3 0.2949525937571094,
+     :0 0.0038670887652555133,
+     :1 0.013731348850243531},
+    :confidence 0.6147234049283612,
+    :score 3.5029338772330774,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:2 0.03560316747666862,
+     :4 0.7047918974635177,
+     :0 0.001644687557800108,
+     :1 0.006660889626401937,
+     :3 0.2512993578756117},
+    :confidence 0.7047918974635177,
+    :score 3.6509328880606446,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9628104414851094,
+    :noul 0.9628104414851094,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.9153910319173751,
+    :noul 0.9153910319173751,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2286}],
+   :totalInputTokens 2286,
+   :totalOutputTokens 0,
+   :totalTokens 2286}},
+ "044c2692-600b-557c-a671-f06d5f06c7db"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary\n \"Tests specified IAM permissions for a caller on a secret resource.\"\n\n :pitfalls\n [\"If the target secret does not exist, returns an empty set of permissions rather than throwing a NOT_FOUND error.\"\n  \"Designed for building permission-aware UIs and CLI tools, not for authorization enforcement (may fail open).\"]\n\n :preferred\n [\"(gcp.secretmanager/test-iam-permissions {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]})\"\n  \"(gcp.secretmanager/test-iam-permissions nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]})\"]\n\n :examples-code\n [\";; Test caller permissions on a secret\\n(gcp.secretmanager/test-iam-permissions\\n {:resource \\\"projects/my-project/secrets/my-secret\\\"\\n  :permissions [\\\"secretmanager.secrets.get\\\" \\\"secretmanager.secrets.getPayload\\\"]})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary\n \"Tests specified IAM permissions for a caller on a secret resource.\"\n\n :pitfalls\n [\"If the target secret does not exist, returns an empty set of permissions rather than throwing a NOT_FOUND error.\"\n  \"Designed for building permission-aware UIs and CLI tools, not for authorization enforcement (may fail open).\"]\n\n :preferred\n [\"(gcp.secretmanager/test-iam-permissions {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]})\"\n  \"(gcp.secretmanager/test-iam-permissions nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]})\"]\n\n :examples-code\n [\";; Test caller permissions on a secret\\n(gcp.secretmanager/test-iam-permissions\\n {:resource \\\"projects/my-project/secrets/my-secret\\\"\\n  :permissions [\\\"secretmanager.secrets.get\\\" \\\"secretmanager.secrets.getPayload\\\"]})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary\n \"Tests specified IAM permissions for a caller on a secret resource.\"\n\n :pitfalls\n [\"If the target secret does not exist, returns an empty set of permissions rather than throwing a NOT_FOUND error.\"\n  \"Designed for building permission-aware UIs and CLI tools, not for authorization enforcement (may fail open).\"]\n\n :preferred\n [\"(gcp.secretmanager/test-iam-permissions {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]})\"\n  \"(gcp.secretmanager/test-iam-permissions nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]})\"]\n\n :examples-code\n [\";; Test caller permissions on a secret\\n(gcp.secretmanager/test-iam-permissions\\n {:resource \\\"projects/my-project/secrets/my-secret\\\"\\n  :permissions [\\\"secretmanager.secrets.get\\\" \\\"secretmanager.secrets.getPayload\\\"]})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sun, 27 Dec 2026 22:06:58 GMT",
+    :server-timing "gfet4t7; dur=7347",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 231,
+   :initialPromptTokenCount 1918,
+   :promptTokenCount 1918,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1918}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1439,
+   :totalTokenCount 3588},
+  :initialPromptTokenCount 1918,
+  :responseId "-osxa6r0NZOt5NoPmqSN2Q8",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary\n \"Tests specified IAM permissions for a caller on a secret resource.\"\n\n :pitfalls\n [\"If the target secret does not exist, returns an empty set of permissions rather than throwing a NOT_FOUND error.\"\n  \"Designed for building permission-aware UIs and CLI tools, not for authorization enforcement (may fail open).\"]\n\n :preferred\n [\"(gcp.secretmanager/test-iam-permissions {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]})\"\n  \"(gcp.secretmanager/test-iam-permissions nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]})\"]\n\n :examples-code\n [\";; Test caller permissions on a secret\\n(gcp.secretmanager/test-iam-permissions\\n {:resource \\\"projects/my-project/secrets/my-secret\\\"\\n  :permissions [\\\"secretmanager.secrets.get\\\" \\\"secretmanager.secrets.getPayload\\\"]})\"]}\n```"},
+ "05c31edb-4fa1-5ea7-9c2e-a317d3883883"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Enables a SecretVersion, setting its state to ENABLED.\"\n :preferred\n [\"(gcp.secretmanager/enable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n  \"(gcp.secretmanager/enable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code\n [\";; Enable a secret version by its resource name\n(gcp.secretmanager/enable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n  \";; Enable a secret version using a request map with an etag\n(gcp.secretmanager/enable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Enables a SecretVersion, setting its state to ENABLED.\"\n :preferred\n [\"(gcp.secretmanager/enable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n  \"(gcp.secretmanager/enable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code\n [\";; Enable a secret version by its resource name\n(gcp.secretmanager/enable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n  \";; Enable a secret version using a request map with an etag\n(gcp.secretmanager/enable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Enables a SecretVersion, setting its state to ENABLED.\"\n :preferred\n [\"(gcp.secretmanager/enable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n  \"(gcp.secretmanager/enable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code\n [\";; Enable a secret version by its resource name\n(gcp.secretmanager/enable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n  \";; Enable a secret version using a request map with an etag\n(gcp.secretmanager/enable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 201,
+   :initialPromptTokenCount 2750,
+   :promptTokenCount 2750,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2750}],
+   :serviceTier "standard",
+   :totalTokenCount 2951},
+  :initialPromptTokenCount 2750,
+  :responseId "sYsxa6izHIvkz7IPztGAwQE",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Enables a SecretVersion, setting its state to ENABLED.\"\n :preferred\n [\"(gcp.secretmanager/enable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n  \"(gcp.secretmanager/enable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code\n [\";; Enable a secret version by its resource name\n(gcp.secretmanager/enable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n  \";; Enable a secret version using a request map with an etag\n(gcp.secretmanager/enable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]}\n```"},
+ "063e37f0-bc43-5ce4-ae8b-38c6a597ffa1"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Sets the access control policy on the specified secret, replacing any existing policy.\"\n :preferred [\"(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"...\\\" :version 1 :bindings []}}})\"\n             \"(gcp.secretmanager/set-iam-policy nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"...\\\" :version 1 :bindings []}})\"]\n :examples-code [\";; Set the IAM policy on a secret\n(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"2023-01-01T00:00:00Z\\\" :version 1 :bindings []}}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Sets the access control policy on the specified secret, replacing any existing policy.\"\n :preferred [\"(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"...\\\" :version 1 :bindings []}}})\"\n             \"(gcp.secretmanager/set-iam-policy nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"...\\\" :version 1 :bindings []}})\"]\n :examples-code [\";; Set the IAM policy on a secret\n(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"2023-01-01T00:00:00Z\\\" :version 1 :bindings []}}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Sets the access control policy on the specified secret, replacing any existing policy.\"\n :preferred [\"(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"...\\\" :version 1 :bindings []}}})\"\n             \"(gcp.secretmanager/set-iam-policy nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"...\\\" :version 1 :bindings []}})\"]\n :examples-code [\";; Set the IAM policy on a secret\n(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"2023-01-01T00:00:00Z\\\" :version 1 :bindings []}}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 205,
+   :initialPromptTokenCount 1513,
+   :promptTokenCount 1513,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1513}],
+   :serviceTier "standard",
+   :totalTokenCount 1718},
+  :initialPromptTokenCount 1513,
+  :responseId "sYsxa4KgHLTRz7IPzJSJ8QI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Sets the access control policy on the specified secret, replacing any existing policy.\"\n :preferred [\"(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"...\\\" :version 1 :bindings []}}})\"\n             \"(gcp.secretmanager/set-iam-policy nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"...\\\" :version 1 :bindings []}})\"]\n :examples-code [\";; Set the IAM policy on a secret\n(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:etag #inst \\\"2023-01-01T00:00:00Z\\\" :version 1 :bindings []}}})\"]}\n```"},
+ "076e60b2-d886-5677-86b3-3a11a8307356"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9541263018471057,
+    :noul 0.9541263018471057,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:3 0.2231204486996361,
+     :0 0.0013857233955796324,
+     :2 0.02732106691098928,
+     :1 0.004447121393727481,
+     :4 0.7437256396000675},
+    :confidence 0.7437256396000675,
+    :score 3.7033531597148848,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9623720039498831,
+    :noul 0.9623720039498831,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:0 0.0033426123084136275,
+     :3 0.32043635950098664,
+     :1 0.009963259443247757,
+     :4 0.6006142884177188,
+     :2 0.06564348032963327},
+    :confidence 0.6006142884177188,
+    :score 3.505016452276349,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8800109840132453,
+    :noul 0.8800109840132453,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2583}],
+   :totalInputTokens 2583,
+   :totalOutputTokens 0,
+   :totalTokens 2583}},
+ "079206f7-9166-5d18-99da-6435ccccb375"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Lists SecretVersions for a secret. This call does not return secret data.\"\n :preferred [\"(gcp.secretmanager/list-secret-versions \\\"projects/my-project/secrets/my-secret\\\")\"\n             \"(gcp.secretmanager/list-secret-versions {:parent \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; List secret versions for a given secret\n(gcp.secretmanager/list-secret-versions \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; List secret versions with pagination and filtering\n(gcp.secretmanager/list-secret-versions {:parent \\\"projects/my-project/secrets/my-secret\\\" :pageSize 10 :filter \\\"state:ENABLED\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Lists SecretVersions for a secret. This call does not return secret data.\"\n :preferred [\"(gcp.secretmanager/list-secret-versions \\\"projects/my-project/secrets/my-secret\\\")\"\n             \"(gcp.secretmanager/list-secret-versions {:parent \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; List secret versions for a given secret\n(gcp.secretmanager/list-secret-versions \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; List secret versions with pagination and filtering\n(gcp.secretmanager/list-secret-versions {:parent \\\"projects/my-project/secrets/my-secret\\\" :pageSize 10 :filter \\\"state:ENABLED\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Lists SecretVersions for a secret. This call does not return secret data.\"\n :preferred [\"(gcp.secretmanager/list-secret-versions \\\"projects/my-project/secrets/my-secret\\\")\"\n             \"(gcp.secretmanager/list-secret-versions {:parent \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; List secret versions for a given secret\n(gcp.secretmanager/list-secret-versions \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; List secret versions with pagination and filtering\n(gcp.secretmanager/list-secret-versions {:parent \\\"projects/my-project/secrets/my-secret\\\" :pageSize 10 :filter \\\"state:ENABLED\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 179,
+   :initialPromptTokenCount 3357,
+   :promptTokenCount 3357,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3357}],
+   :serviceTier "standard",
+   :totalTokenCount 3536},
+  :initialPromptTokenCount 3357,
+  :responseId "sYsxa6LQHNek_PUP49Pc4AY",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Lists SecretVersions for a secret. This call does not return secret data.\"\n :preferred [\"(gcp.secretmanager/list-secret-versions \\\"projects/my-project/secrets/my-secret\\\")\"\n             \"(gcp.secretmanager/list-secret-versions {:parent \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; List secret versions for a given secret\n(gcp.secretmanager/list-secret-versions \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; List secret versions with pagination and filtering\n(gcp.secretmanager/list-secret-versions {:parent \\\"projects/my-project/secrets/my-secret\\\" :pageSize 10 :filter \\\"state:ENABLED\\\"})\"]}\n```"},
+ "079c8ea2-16a7-5aff-9d7c-cc5fd52028f4"
+ {:answers
+  {:idiomatic_clarity
+   {:legend
+    {:2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:0 0.004711487964016615,
+     :3 0.3092601529689719,
+     :4 0.5998670685677959,
+     :2 0.07387541490651957,
+     :1 0.012285875592695884},
+    :confidence 0.5998670685677959,
+    :score 3.4872854385838346,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9538807516922818,
+    :noul 0.9538807516922818,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9611764736281002,
+    :noul 0.9611764736281002,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:3 0.22465721979418643,
+     :0 0.0016384673444459963,
+     :2 0.031401262899461754,
+     :1 0.006299771894716921,
+     :4 0.7360032780671889},
+    :confidence 0.7360032780671889,
+    :score 3.6870870693449556,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9016639675696825,
+    :noul 0.9016639675696825,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2799}],
+   :totalInputTokens 2799,
+   :totalOutputTokens 0,
+   :totalTokens 2799}},
+ "08e72048-38df-518d-890a-a3738624d9af"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Do a managed rotation for a Secret. Can only be triggered after managed rotation has been enabled.\"\n :preferred [\"(gcp.secretmanager/rotate-secret {:request {:parent \\\"projects/my-project/secrets/my-secret\\\"}})\"\n             \"(gcp.secretmanager/rotate-secret \\\"projects/my-project/secrets/my-secret\\\")\"]\n :examples-code [\";; Rotate a secret using its resource name string\n(gcp.secretmanager/rotate-secret \\\"projects/my-project/secrets/my-secret\\\")\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Do a managed rotation for a Secret. Can only be triggered after managed rotation has been enabled.\"\n :preferred [\"(gcp.secretmanager/rotate-secret {:request {:parent \\\"projects/my-project/secrets/my-secret\\\"}})\"\n             \"(gcp.secretmanager/rotate-secret \\\"projects/my-project/secrets/my-secret\\\")\"]\n :examples-code [\";; Rotate a secret using its resource name string\n(gcp.secretmanager/rotate-secret \\\"projects/my-project/secrets/my-secret\\\")\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Do a managed rotation for a Secret. Can only be triggered after managed rotation has been enabled.\"\n :preferred [\"(gcp.secretmanager/rotate-secret {:request {:parent \\\"projects/my-project/secrets/my-secret\\\"}})\"\n             \"(gcp.secretmanager/rotate-secret \\\"projects/my-project/secrets/my-secret\\\")\"]\n :examples-code [\";; Rotate a secret using its resource name string\n(gcp.secretmanager/rotate-secret \\\"projects/my-project/secrets/my-secret\\\")\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 127,
+   :initialPromptTokenCount 2279,
+   :promptTokenCount 2279,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2279}],
+   :serviceTier "standard",
+   :totalTokenCount 2406},
+  :initialPromptTokenCount 2279,
+  :responseId "sYsxa72eHMyBz7IPqpXDkQM",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Do a managed rotation for a Secret. Can only be triggered after managed rotation has been enabled.\"\n :preferred [\"(gcp.secretmanager/rotate-secret {:request {:parent \\\"projects/my-project/secrets/my-secret\\\"}})\"\n             \"(gcp.secretmanager/rotate-secret \\\"projects/my-project/secrets/my-secret\\\")\"]\n :examples-code [\";; Rotate a secret using its resource name string\n(gcp.secretmanager/rotate-secret \\\"projects/my-project/secrets/my-secret\\\")\"]}\n```"},
+ "09959f8a-67a9-5007-9dbe-699b4f0350d4"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Disables a SecretVersion, setting its state to DISABLED.\"\n  :preferred\n  [\"(gcp.secretmanager/disable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n   \"(gcp.secretmanager/disable-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n  :examples-code\n  [\";; Disable a secret version using its resource name string\\n(gcp.secretmanager/disable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n   \";; Disable a secret version using a request map with an optional etag\\n(gcp.secretmanager/disable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Disables a SecretVersion, setting its state to DISABLED.\"\n  :preferred\n  [\"(gcp.secretmanager/disable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n   \"(gcp.secretmanager/disable-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n  :examples-code\n  [\";; Disable a secret version using its resource name string\\n(gcp.secretmanager/disable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n   \";; Disable a secret version using a request map with an optional etag\\n(gcp.secretmanager/disable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Disables a SecretVersion, setting its state to DISABLED.\"\n  :preferred\n  [\"(gcp.secretmanager/disable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n   \"(gcp.secretmanager/disable-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n  :examples-code\n  [\";; Disable a secret version using its resource name string\\n(gcp.secretmanager/disable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n   \";; Disable a secret version using a request map with an optional etag\\n(gcp.secretmanager/disable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 215,
+   :initialPromptTokenCount 2751,
+   :promptTokenCount 2751,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2751}],
+   :serviceTier "standard",
+   :totalTokenCount 2966},
+  :initialPromptTokenCount 2751,
+  :responseId "sYsxa8-EHbmw_PUPtfuOGA",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Disables a SecretVersion, setting its state to DISABLED.\"\n  :preferred\n  [\"(gcp.secretmanager/disable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n   \"(gcp.secretmanager/disable-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n  :examples-code\n  [\";; Disable a secret version using its resource name string\\n(gcp.secretmanager/disable-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n   \";; Disable a secret version using a request map with an optional etag\\n(gcp.secretmanager/disable-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]\n}\n```"},
+ "0e35c72a-9449-50b4-a76b-c91602382d3e"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Accesses a SecretVersion and returns the secret data.\"\n :preferred [\"(gcp.secretmanager/access-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"\n             \"(gcp.secretmanager/access-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/latest\\\"})\"]\n :examples-code [\";; Access the latest version of a secret\n(gcp.secretmanager/access-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Accesses a SecretVersion and returns the secret data.\"\n :preferred [\"(gcp.secretmanager/access-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"\n             \"(gcp.secretmanager/access-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/latest\\\"})\"]\n :examples-code [\";; Access the latest version of a secret\n(gcp.secretmanager/access-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Accesses a SecretVersion and returns the secret data.\"\n :preferred [\"(gcp.secretmanager/access-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"\n             \"(gcp.secretmanager/access-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/latest\\\"})\"]\n :examples-code [\";; Access the latest version of a secret\n(gcp.secretmanager/access-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 135,
+   :initialPromptTokenCount 2718,
+   :promptTokenCount 2718,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2718}],
+   :serviceTier "standard",
+   :totalTokenCount 2853},
+  :initialPromptTokenCount 2718,
+  :responseId "sYsxa-6NHOHqz7IP8LaF0QI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Accesses a SecretVersion and returns the secret data.\"\n :preferred [\"(gcp.secretmanager/access-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"\n             \"(gcp.secretmanager/access-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/latest\\\"})\"]\n :examples-code [\";; Access the latest version of a secret\n(gcp.secretmanager/access-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"]}\n```"},
+ "0e41cc24-d580-5c93-bd27-7d4397309238"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9697531064336172,
+    :noul 0.9697531064336172,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:sync_blocking 0.025435980194350314,
+     :async_future 0.0013933696568378237,
+     :pure_local 6.567785535000006E-5,
+     :lazy_paged 0.9726633658425017,
+     :streaming_channel 4.41606450960189E-4},
+    :confidence 0.9726633658425017,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9053840917000909,
+    :noul 0.09461590829990905,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7495030052070117,
+    :noul 0.2504969947929883,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7715517181247481,
+    :noul 0.22844828187525187,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.3401591408180806,
+     :stub_or_missing 0.12188928577152017,
+     :minimal 0.3903307205995185,
+     :rich 0.14762085281088083},
+    :confidence 0.3903307205995185,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9518614311292488,
+    :noul 0.048138568870751165,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 3.917141939729013E-5,
+     :update_or_mutate 3.0783158681140996E-4,
+     :read_only 0.9991887806999667,
+     :admin_iam 6.051824818569344E-5,
+     :create_or_write 4.036980456387638E-4},
+    :confidence 0.9991887806999667,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2032}],
+   :totalInputTokens 2032,
+   :totalOutputTokens 0,
+   :totalTokens 2032}},
+ "101fd86f-4cbe-5222-b47f-ed1099fd211e"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Gets metadata for a given Secret.\"\n\n  :preferred [\n    \"(gcp.secretmanager/get-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n    \"(gcp.secretmanager/get-secret {:name \\\"projects/my-project/secrets/my-secret\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Get secret metadata by resource name string\\n(gcp.secretmanager/get-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n    \";; Get secret metadata using a request map\\n(gcp.secretmanager/get-secret {:name \\\"projects/my-project/secrets/my-secret\\\"})\"\n  ]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Gets metadata for a given Secret.\"\n\n  :preferred [\n    \"(gcp.secretmanager/get-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n    \"(gcp.secretmanager/get-secret {:name \\\"projects/my-project/secrets/my-secret\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Get secret metadata by resource name string\\n(gcp.secretmanager/get-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n    \";; Get secret metadata using a request map\\n(gcp.secretmanager/get-secret {:name \\\"projects/my-project/secrets/my-secret\\\"})\"\n  ]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Gets metadata for a given Secret.\"\n\n  :preferred [\n    \"(gcp.secretmanager/get-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n    \"(gcp.secretmanager/get-secret {:name \\\"projects/my-project/secrets/my-secret\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Get secret metadata by resource name string\\n(gcp.secretmanager/get-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n    \";; Get secret metadata using a request map\\n(gcp.secretmanager/get-secret {:name \\\"projects/my-project/secrets/my-secret\\\"})\"\n  ]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 169,
+   :initialPromptTokenCount 2139,
+   :promptTokenCount 2139,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2139}],
+   :serviceTier "standard",
+   :totalTokenCount 2308},
+  :initialPromptTokenCount 2139,
+  :responseId "sYsxa6DZHPammtkPspTIiQ4",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Gets metadata for a given Secret.\"\n\n  :preferred [\n    \"(gcp.secretmanager/get-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n    \"(gcp.secretmanager/get-secret {:name \\\"projects/my-project/secrets/my-secret\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Get secret metadata by resource name string\\n(gcp.secretmanager/get-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n    \";; Get secret metadata using a request map\\n(gcp.secretmanager/get-secret {:name \\\"projects/my-project/secrets/my-secret\\\"})\"\n  ]\n}\n```"},
+ "1049231d-f988-55d8-94f5-26b8e42d3886"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Destroys a SecretVersion and irrevocably destroys the secret data.\"\n :pitfalls [\"Irrevocably destroys the secret data; this operation cannot be undone.\"\n           \"Fails if the optional etag does not match the currently stored secret version object.\"]\n :preferred [\"(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n             \"(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]\n :examples-code [\";; Destroy a secret version by its resource name\n(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 ;; Destroy a secret version using a request map with an etag\n                 (gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Destroys a SecretVersion and irrevocably destroys the secret data.\"\n :pitfalls [\"Irrevocably destroys the secret data; this operation cannot be undone.\"\n           \"Fails if the optional etag does not match the currently stored secret version object.\"]\n :preferred [\"(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n             \"(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]\n :examples-code [\";; Destroy a secret version by its resource name\n(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 ;; Destroy a secret version using a request map with an etag\n                 (gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Destroys a SecretVersion and irrevocably destroys the secret data.\"\n :pitfalls [\"Irrevocably destroys the secret data; this operation cannot be undone.\"\n           \"Fails if the optional etag does not match the currently stored secret version object.\"]\n :preferred [\"(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n             \"(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]\n :examples-code [\";; Destroy a secret version by its resource name\n(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 ;; Destroy a secret version using a request map with an etag\n                 (gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 252,
+   :initialPromptTokenCount 2766,
+   :promptTokenCount 2766,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2766}],
+   :serviceTier "standard",
+   :totalTokenCount 3018},
+  :initialPromptTokenCount 2766,
+  :responseId "sYsxa6WDHZap_PUPneG14QY",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Destroys a SecretVersion and irrevocably destroys the secret data.\"\n :pitfalls [\"Irrevocably destroys the secret data; this operation cannot be undone.\"\n           \"Fails if the optional etag does not match the currently stored secret version object.\"]\n :preferred [\"(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n             \"(gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]\n :examples-code [\";; Destroy a secret version by its resource name\n(gcp.secretmanager/destroy-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 ;; Destroy a secret version using a request map with an etag\n                 (gcp.secretmanager/destroy-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\" :etag \\\"etag3123477\\\"})\"]}\n```"},
+ "10a8fc79-d3f0-5167-9d8f-02aa58bd6a3d"
+ {:answers
+  {:preserves_behavior
+   {:confidence 0.9519558242463327,
+    :noul 0.9519558242463327,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:0 0.006363385514582686,
+     :4 0.5897593028553765,
+     :3 0.3202657802027315,
+     :1 0.01578065235480623,
+     :2 0.06783087907250306},
+    :confidence 0.5897593028553765,
+    :score 3.4712769625295126,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9533732704239213,
+    :noul 0.9533732704239213,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.9358619776542315,
+    :noul 0.9358619776542315,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:2 0.023443119936198357,
+     :0 0.0012664639763053744,
+     :3 0.20105932137845248,
+     :1 0.004325018023198752,
+     :4 0.7699060766858451},
+    :confidence 0.7699060766858451,
+    :score 3.7340135287743332,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2539}],
+   :totalInputTokens 2539,
+   :totalOutputTokens 0,
+   :totalTokens 2539}},
+ "1137d90a-44dd-58c3-bbec-5d8a9f76f915"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9562301101894383,
+    :noul 0.9562301101894383,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:1 "Readable but awkward or overly verbose.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:1 0.020508201286625814,
+     :0 0.006085685630778999,
+     :4 0.5918378011702288,
+     :2 0.07888965138624,
+     :3 0.30267866052612635},
+    :confidence 0.5918378011702288,
+    :score 3.4536746903184,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.7754634304126894,
+    :noul 0.7754634304126894,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.8856551102667912,
+    :noul 0.8856551102667912,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:1 0.035646084634956124,
+     :0 0.007860605042351396,
+     :2 0.10079464104546519,
+     :4 0.5312003472561396,
+     :3 0.32449832202108764},
+    :confidence 0.5312003472561396,
+    :score 3.335531721813708,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 5041}],
+   :totalInputTokens 5041,
+   :totalOutputTokens 0,
+   :totalTokens 5041}},
+ "11687fcd-0ab4-5d34-be44-bf76bd9ad898"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Enables the managed rotation feature for a Secret. Can only be triggered once per secret.\"\n :pitfalls [\"Can only be triggered once per secret; use rotate-secret for subsequent rotations.\"\n           \"Request map keys and nested structures use camelCase.\"]\n :preferred [\"(gcp.secretmanager/enable-managed-rotation {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"my-user\\\"}}})\"\n             \"(gcp.secretmanager/enable-managed-rotation nil {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"my-user\\\"}}})\"]\n :examples-code [\";; Enable managed rotation with Cloud SQL single user credentials\n(gcp.secretmanager/enable-managed-rotation\n  {:request\n   {:parent \\\"projects/my-project/secrets/my-secret\\\"\n    :cloudSqlSingleUserCredentials\n    {:instanceId \\\"my-instance\\\"\n     :username \\\"dbuser\\\"\n     :password \\\"secret-password\\\"}}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Enables the managed rotation feature for a Secret. Can only be triggered once per secret.\"\n :pitfalls [\"Can only be triggered once per secret; use rotate-secret for subsequent rotations.\"\n           \"Request map keys and nested structures use camelCase.\"]\n :preferred [\"(gcp.secretmanager/enable-managed-rotation {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"my-user\\\"}}})\"\n             \"(gcp.secretmanager/enable-managed-rotation nil {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"my-user\\\"}}})\"]\n :examples-code [\";; Enable managed rotation with Cloud SQL single user credentials\n(gcp.secretmanager/enable-managed-rotation\n  {:request\n   {:parent \\\"projects/my-project/secrets/my-secret\\\"\n    :cloudSqlSingleUserCredentials\n    {:instanceId \\\"my-instance\\\"\n     :username \\\"dbuser\\\"\n     :password \\\"secret-password\\\"}}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Enables the managed rotation feature for a Secret. Can only be triggered once per secret.\"\n :pitfalls [\"Can only be triggered once per secret; use rotate-secret for subsequent rotations.\"\n           \"Request map keys and nested structures use camelCase.\"]\n :preferred [\"(gcp.secretmanager/enable-managed-rotation {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"my-user\\\"}}})\"\n             \"(gcp.secretmanager/enable-managed-rotation nil {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"my-user\\\"}}})\"]\n :examples-code [\";; Enable managed rotation with Cloud SQL single user credentials\n(gcp.secretmanager/enable-managed-rotation\n  {:request\n   {:parent \\\"projects/my-project/secrets/my-secret\\\"\n    :cloudSqlSingleUserCredentials\n    {:instanceId \\\"my-instance\\\"\n     :username \\\"dbuser\\\"\n     :password \\\"secret-password\\\"}}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 261,
+   :initialPromptTokenCount 2684,
+   :promptTokenCount 2684,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2684}],
+   :serviceTier "standard",
+   :totalTokenCount 2945},
+  :initialPromptTokenCount 2684,
+  :responseId "sYsxa_SlHI_zqtsP2YbLsQ4",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Enables the managed rotation feature for a Secret. Can only be triggered once per secret.\"\n :pitfalls [\"Can only be triggered once per secret; use rotate-secret for subsequent rotations.\"\n           \"Request map keys and nested structures use camelCase.\"]\n :preferred [\"(gcp.secretmanager/enable-managed-rotation {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"my-user\\\"}}})\"\n             \"(gcp.secretmanager/enable-managed-rotation nil {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"my-user\\\"}}})\"]\n :examples-code [\";; Enable managed rotation with Cloud SQL single user credentials\n(gcp.secretmanager/enable-managed-rotation\n  {:request\n   {:parent \\\"projects/my-project/secrets/my-secret\\\"\n    :cloudSqlSingleUserCredentials\n    {:instanceId \\\"my-instance\\\"\n     :username \\\"dbuser\\\"\n     :password \\\"secret-password\\\"}}})\"]}\n```"},
+ "129351f5-2ff5-52f2-8f4d-f4f703dd315d"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Lists Secrets in the specified project or location.\"\n  :pitfalls [\"Returns a paged response iterable; ensure proper pagination handling using pageToken if traversing large datasets.\"]\n  :preferred\n  [\"(gcp.secretmanager/list-secrets \\\"projects/my-project\\\")\"\n   \"(gcp.secretmanager/list-secrets {:parent \\\"projects/my-project\\\" :pageSize 100})\"]\n  :examples-code\n  [\";; List secrets in a project\n(gcp.secretmanager/list-secrets \\\"projects/my-project\\\")\"\n   \";; List secrets with a filter and page size\n(gcp.secretmanager/list-secrets {:parent \\\"projects/my-project\\\" :filter \\\"labels.env:prod\\\" :pageSize 50})\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Lists Secrets in the specified project or location.\"\n  :pitfalls [\"Returns a paged response iterable; ensure proper pagination handling using pageToken if traversing large datasets.\"]\n  :preferred\n  [\"(gcp.secretmanager/list-secrets \\\"projects/my-project\\\")\"\n   \"(gcp.secretmanager/list-secrets {:parent \\\"projects/my-project\\\" :pageSize 100})\"]\n  :examples-code\n  [\";; List secrets in a project\n(gcp.secretmanager/list-secrets \\\"projects/my-project\\\")\"\n   \";; List secrets with a filter and page size\n(gcp.secretmanager/list-secrets {:parent \\\"projects/my-project\\\" :filter \\\"labels.env:prod\\\" :pageSize 50})\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Lists Secrets in the specified project or location.\"\n  :pitfalls [\"Returns a paged response iterable; ensure proper pagination handling using pageToken if traversing large datasets.\"]\n  :preferred\n  [\"(gcp.secretmanager/list-secrets \\\"projects/my-project\\\")\"\n   \"(gcp.secretmanager/list-secrets {:parent \\\"projects/my-project\\\" :pageSize 100})\"]\n  :examples-code\n  [\";; List secrets in a project\n(gcp.secretmanager/list-secrets \\\"projects/my-project\\\")\"\n   \";; List secrets with a filter and page size\n(gcp.secretmanager/list-secrets {:parent \\\"projects/my-project\\\" :filter \\\"labels.env:prod\\\" :pageSize 50})\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 184,
+   :initialPromptTokenCount 3119,
+   :promptTokenCount 3119,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3119}],
+   :serviceTier "standard",
+   :totalTokenCount 3303},
+  :initialPromptTokenCount 3119,
+  :responseId "sYsxa-SUHZiw_PUPwPyg6AY",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Lists Secrets in the specified project or location.\"\n  :pitfalls [\"Returns a paged response iterable; ensure proper pagination handling using pageToken if traversing large datasets.\"]\n  :preferred\n  [\"(gcp.secretmanager/list-secrets \\\"projects/my-project\\\")\"\n   \"(gcp.secretmanager/list-secrets {:parent \\\"projects/my-project\\\" :pageSize 100})\"]\n  :examples-code\n  [\";; List secrets in a project\n(gcp.secretmanager/list-secrets \\\"projects/my-project\\\")\"\n   \";; List secrets with a filter and page size\n(gcp.secretmanager/list-secrets {:parent \\\"projects/my-project\\\" :filter \\\"labels.env:prod\\\" :pageSize 50})\"]\n}\n```"},
+ "133273ca-a66d-5db3-a696-fe21a5d8a4f5"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Updates metadata of an existing Secret.\"\n :preferred [\"(gcp.secretmanager/update-secret {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"\n             \"(gcp.secretmanager/update-secret nil {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"]\n :examples-code [\";; Update secret metadata with a default client\n(gcp.secretmanager/update-secret {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Updates metadata of an existing Secret.\"\n :preferred [\"(gcp.secretmanager/update-secret {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"\n             \"(gcp.secretmanager/update-secret nil {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"]\n :examples-code [\";; Update secret metadata with a default client\n(gcp.secretmanager/update-secret {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Updates metadata of an existing Secret.\"\n :preferred [\"(gcp.secretmanager/update-secret {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"\n             \"(gcp.secretmanager/update-secret nil {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"]\n :examples-code [\";; Update secret metadata with a default client\n(gcp.secretmanager/update-secret {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 169,
+   :initialPromptTokenCount 2751,
+   :promptTokenCount 2751,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2751}],
+   :serviceTier "standard",
+   :totalTokenCount 2920},
+  :initialPromptTokenCount 2751,
+  :responseId "sYsxa8XaHIu1_PUPz5m16Ak",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Updates metadata of an existing Secret.\"\n :preferred [\"(gcp.secretmanager/update-secret {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"\n             \"(gcp.secretmanager/update-secret nil {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"]\n :examples-code [\";; Update secret metadata with a default client\n(gcp.secretmanager/update-secret {:request {:secret {:name \\\"projects/my-project/secrets/my-secret\\\"} :updateMask {:paths [\\\"expire_time\\\"]}}})\"]}\n```"},
+ "13c91574-50ed-5894-beff-016851ff009e"
+ {:answers
+  {:valid_edn_keys
+   {:confidence 0.864985833974454,
+    :noul 0.864985833974454,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9506089461247351,
+    :noul 0.9506089461247351,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:3 0.20244636211832637,
+     :1 0.005964551217951799,
+     :4 0.7614030890403609,
+     :0 0.001559127838791123,
+     :2 0.028626869784569863},
+    :confidence 0.7614030890403609,
+    :score 3.716169733303514,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9549532544916314,
+    :noul 0.9549532544916314,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:4 0.5940898897475266,
+     :3 0.31158006614058603,
+     :1 0.016852100779097764,
+     :2 0.0742819538358615,
+     :0 0.0031959894969280675},
+    :confidence 0.5940898897475266,
+    :score 3.4765157658626853,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2126}],
+   :totalInputTokens 2126,
+   :totalOutputTokens 0,
+   :totalTokens 2126}},
+ "14882b71-79cd-5347-8951-8d00f82c4412"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:1 0.016134345359770732,
+     :0 0.0032469650500409272,
+     :4 0.6445272860219704,
+     :3 0.27522260384792363,
+     :2 0.060868799720294325},
+    :confidence 0.6445272860219704,
+    :score 3.541648900432012,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8885339763348121,
+    :noul 0.8885339763348121,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9541188330701036,
+    :noul 0.9541188330701036,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9650399484495765,
+    :noul 0.9650399484495765,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose.",
+     :0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:3 0.31623258637835855,
+     :4 0.603188642892273,
+     :2 0.06460450093370913,
+     :1 0.011458357948050567,
+     :0 0.004515911847608709},
+    :confidence 0.603188642892273,
+    :score 3.5021196905196366,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 4728}],
+   :totalInputTokens 4728,
+   :totalOutputTokens 0,
+   :totalTokens 4728}},
+ "157d798b-32dd-55bc-908d-1171cc20cb4a"
+ {:answers
+  {:has_java_example
+   {:confidence 0.964282365303527,
+    :noul 0.964282365303527,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 2.238565422485726E-5,
+     :lazy_paged 2.15863059918612E-4,
+     :sync_blocking 0.9994182649688163,
+     :streaming_channel 2.4044305893114558E-5,
+     :async_future 3.194420111471988E-4},
+    :confidence 0.9994182649688163,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8261359892007126,
+    :noul 0.1738640107992874,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8361666171088545,
+    :noul 0.8361666171088545,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5021490594388962,
+    :noul 0.49785094056110385,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.3545519461149347,
+     :stub_or_missing 0.023696615031512713,
+     :rich 0.5758448765734222,
+     :minimal 0.045906562280130445},
+    :confidence 0.5758448765734222,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9570622926744923,
+    :noul 0.042937707325507724,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 5.7713488259866973E-5,
+     :destructive 3.219028974853664E-5,
+     :create_or_write 3.8193099910328437E-4,
+     :update_or_mutate 4.286661552014015E-4,
+     :read_only 0.9990994990676869},
+    :confidence 0.9990994990676869,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2008}],
+   :totalInputTokens 2008,
+   :totalOutputTokens 0,
+   :totalTokens 2008}},
+ "182ea81b-0da7-5116-8f6f-c5a129522222"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9589447880992387,
+    :noul 0.9589447880992387,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 2.039319008703749E-5,
+     :sync_blocking 0.9990854513418956,
+     :lazy_paged 1.8848436072639073E-4,
+     :streaming_channel 1.389377049130083E-5,
+     :async_future 6.917773367996621E-4},
+    :confidence 0.9990854513418956,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8736667746041482,
+    :noul 0.1263332253958518,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7665169027612037,
+    :noul 0.7665169027612037,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5622048585552754,
+    :noul 0.5622048585552754,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.023187273290144427,
+     :rich 0.3487004061095948,
+     :adequate 0.5128952606675313,
+     :minimal 0.11521705993272947},
+    :confidence 0.5128952606675313,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9753617984727397,
+    :noul 0.02463820152726029,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 0.026095884401865607,
+     :read_only 0.002191553135203824,
+     :admin_iam 5.668829583317978E-4,
+     :create_or_write 0.005024827199724596,
+     :update_or_mutate 0.9661208523048741},
+    :confidence 0.9661208523048741,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2001}],
+   :totalInputTokens 2001,
+   :totalOutputTokens 0,
+   :totalTokens 2001}},
+ "18805f3b-da2b-568b-af47-c910238d9928"
+ {:answers
+  {:has_java_example
+   {:confidence 0.964507562255389,
+    :noul 0.964507562255389,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.988131238350406,
+     :pure_local 1.4464225839897708E-4,
+     :lazy_paged 0.001326603343983129,
+     :streaming_channel 2.193754362540595E-4,
+     :async_future 0.010178140610957924},
+    :confidence 0.988131238350406,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8041600791562704,
+    :noul 0.19583992084372956,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7415201706295079,
+    :noul 0.2584798293704921,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7096208904838279,
+    :noul 0.290379109516172,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.10992672567305745,
+     :adequate 0.5266313106581988,
+     :stub_or_missing 0.021878840038619563,
+     :rich 0.3415631236301241},
+    :confidence 0.5266313106581988,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6455599717027172,
+    :noul 0.35444002829728277,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 0.00220912922561483,
+     :update_or_mutate 0.7403550936842961,
+     :create_or_write 0.2507130591879307,
+     :read_only 0.0021059484449102877,
+     :destructive 0.004616769457248065},
+    :confidence 0.7403550936842961,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2005}],
+   :totalInputTokens 2005,
+   :totalOutputTokens 0,
+   :totalTokens 2005}},
+ "1a56cb74-47de-598e-af56-343a0b7ea17e"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9663959715068409,
+    :noul 0.9663959715068409,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 4.836495874980935E-5,
+     :lazy_paged 4.009972705321322E-4,
+     :sync_blocking 0.997765143427701,
+     :async_future 0.00170806778020178,
+     :streaming_channel 7.742656281524798E-5},
+    :confidence 0.997765143427701,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8490506454120993,
+    :noul 0.15094935458790074,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8341629531038299,
+    :noul 0.8341629531038299,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7057790082086339,
+    :noul 0.294220991791366,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.411588862016329,
+     :stub_or_missing 0.08949409812839297,
+     :rich 0.28518790579804343,
+     :minimal 0.21372913405723468},
+    :confidence 0.411588862016329,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9700716634309545,
+    :noul 0.02992833656904545,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 6.488488555656789E-4,
+     :read_only 0.9989596211987583,
+     :create_or_write 2.5424957207468587E-4,
+     :destructive 4.107400852304434E-5,
+     :admin_iam 9.620636507846676E-5},
+    :confidence 0.9989596211987583,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1818}],
+   :totalInputTokens 1818,
+   :totalOutputTokens 0,
+   :totalTokens 1818}},
+ "1ca0c221-4ea9-554c-bffd-afc6861f5a42"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Deletes a Secret.\"\n :preferred [\"(gcp.secretmanager/delete-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n             \"(gcp.secretmanager/delete-secret nil {:name \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; Delete a secret by resource name string\n(gcp.secretmanager/delete-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; Delete a secret using a request map and explicit client\n(gcp.secretmanager/delete-secret nil {:name \\\"projects/my-project/secrets/my-secret\\\" :etag \\\"etag3123477\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Deletes a Secret.\"\n :preferred [\"(gcp.secretmanager/delete-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n             \"(gcp.secretmanager/delete-secret nil {:name \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; Delete a secret by resource name string\n(gcp.secretmanager/delete-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; Delete a secret using a request map and explicit client\n(gcp.secretmanager/delete-secret nil {:name \\\"projects/my-project/secrets/my-secret\\\" :etag \\\"etag3123477\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Deletes a Secret.\"\n :preferred [\"(gcp.secretmanager/delete-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n             \"(gcp.secretmanager/delete-secret nil {:name \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; Delete a secret by resource name string\n(gcp.secretmanager/delete-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; Delete a secret using a request map and explicit client\n(gcp.secretmanager/delete-secret nil {:name \\\"projects/my-project/secrets/my-secret\\\" :etag \\\"etag3123477\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 166,
+   :initialPromptTokenCount 2393,
+   :promptTokenCount 2393,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2393}],
+   :serviceTier "standard",
+   :totalTokenCount 2559},
+  :initialPromptTokenCount 2393,
+  :responseId "sYsxa-WnHI_zqtsP2YbLsQ4",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Deletes a Secret.\"\n :preferred [\"(gcp.secretmanager/delete-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n             \"(gcp.secretmanager/delete-secret nil {:name \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; Delete a secret by resource name string\n(gcp.secretmanager/delete-secret \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; Delete a secret using a request map and explicit client\n(gcp.secretmanager/delete-secret nil {:name \\\"projects/my-project/secrets/my-secret\\\" :etag \\\"etag3123477\\\"})\"]}\n```"},
+ "1fad4932-7688-53fe-996d-7447a86ff439"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:examples-code [\";; Set the IAM access control policy for a secret\n(gcp.secretmanager/set-iam-policy\n  {:request {:resource \\\"projects/my-project/secrets/my-secret\\\"\n             :policy {:version 1\n                      :etag \\\"AQID\\\"\n                      :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\"\n                                  :members [\\\"user:alice@example.com\\\"]}]}}})\n;; => {:version 1, :etag ..., :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\", :members [\\\"user:alice@example.com\\\"]}]}\"],\n :pitfalls [\"Completely replaces any existing IAM policy on the secret; omitted bindings or roles will be revoked.\"\n            \"Requires secretmanager.secrets.setIamPolicy IAM permission on the specified secret resource.\"],\n :preferred [\"(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:version 1 :etag \\\"AQID\\\" :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\" :members [\\\"user:alice@example.com\\\"]}]}}})\"\n             \"(gcp.secretmanager/set-iam-policy nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:version 1 :etag \\\"AQID\\\" :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\" :members [\\\"user:alice@example.com\\\"]}]}})\"].\n :summary \"Sets the IAM access control policy on a secret, replacing any existing policy.\"}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:examples-code [\";; Set the IAM access control policy for a secret\n(gcp.secretmanager/set-iam-policy\n  {:request {:resource \\\"projects/my-project/secrets/my-secret\\\"\n             :policy {:version 1\n                      :etag \\\"AQID\\\"\n                      :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\"\n                                  :members [\\\"user:alice@example.com\\\"]}]}}})\n;; => {:version 1, :etag ..., :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\", :members [\\\"user:alice@example.com\\\"]}]}\"],\n :pitfalls [\"Completely replaces any existing IAM policy on the secret; omitted bindings or roles will be revoked.\"\n            \"Requires secretmanager.secrets.setIamPolicy IAM permission on the specified secret resource.\"],\n :preferred [\"(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:version 1 :etag \\\"AQID\\\" :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\" :members [\\\"user:alice@example.com\\\"]}]}}})\"\n             \"(gcp.secretmanager/set-iam-policy nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:version 1 :etag \\\"AQID\\\" :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\" :members [\\\"user:alice@example.com\\\"]}]}})\"].\n :summary \"Sets the IAM access control policy on a secret, replacing any existing policy.\"}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:examples-code [\";; Set the IAM access control policy for a secret\n(gcp.secretmanager/set-iam-policy\n  {:request {:resource \\\"projects/my-project/secrets/my-secret\\\"\n             :policy {:version 1\n                      :etag \\\"AQID\\\"\n                      :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\"\n                                  :members [\\\"user:alice@example.com\\\"]}]}}})\n;; => {:version 1, :etag ..., :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\", :members [\\\"user:alice@example.com\\\"]}]}\"],\n :pitfalls [\"Completely replaces any existing IAM policy on the secret; omitted bindings or roles will be revoked.\"\n            \"Requires secretmanager.secrets.setIamPolicy IAM permission on the specified secret resource.\"],\n :preferred [\"(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:version 1 :etag \\\"AQID\\\" :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\" :members [\\\"user:alice@example.com\\\"]}]}}})\"\n             \"(gcp.secretmanager/set-iam-policy nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:version 1 :etag \\\"AQID\\\" :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\" :members [\\\"user:alice@example.com\\\"]}]}})\"].\n :summary \"Sets the IAM access control policy on a secret, replacing any existing policy.\"}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sun, 27 Dec 2026 22:06:50 GMT",
+    :server-timing "gfet4t7; dur=9930",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 353,
+   :initialPromptTokenCount 1685,
+   :promptTokenCount 1685,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1685}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 2049,
+   :totalTokenCount 4087},
+  :initialPromptTokenCount 1685,
+  :responseId "8Isxa724J5bdytMP89-l0Qk",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:examples-code [\";; Set the IAM access control policy for a secret\n(gcp.secretmanager/set-iam-policy\n  {:request {:resource \\\"projects/my-project/secrets/my-secret\\\"\n             :policy {:version 1\n                      :etag \\\"AQID\\\"\n                      :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\"\n                                  :members [\\\"user:alice@example.com\\\"]}]}}})\n;; => {:version 1, :etag ..., :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\", :members [\\\"user:alice@example.com\\\"]}]}\"],\n :pitfalls [\"Completely replaces any existing IAM policy on the secret; omitted bindings or roles will be revoked.\"\n            \"Requires secretmanager.secrets.setIamPolicy IAM permission on the specified secret resource.\"],\n :preferred [\"(gcp.secretmanager/set-iam-policy {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:version 1 :etag \\\"AQID\\\" :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\" :members [\\\"user:alice@example.com\\\"]}]}}})\"\n             \"(gcp.secretmanager/set-iam-policy nil {:resource \\\"projects/my-project/secrets/my-secret\\\" :policy {:version 1 :etag \\\"AQID\\\" :bindings [{:role \\\"roles/secretmanager.secretAccessor\\\" :members [\\\"user:alice@example.com\\\"]}]}})\"].\n :summary \"Sets the IAM access control policy on a secret, replacing any existing policy.\"}\n```"},
+ "203d33ec-83dd-5664-8aea-7afd37158fdf"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.96727916186306,
+    :noul 0.96727916186306,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9411025891845498,
+    :noul 0.9411025891845498,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:3 0.3785242416596246,
+     :2 0.08298422206057336,
+     :1 0.016844293049852563,
+     :4 0.5164476139422429,
+     :0 0.00519962928770657},
+    :confidence 0.5164476139422429,
+    :score 3.384175917918845,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care."},
+    :probabilities
+    {:0 0.00261007166463177,
+     :2 0.052001950221785095,
+     :3 0.29890430186947464,
+     :1 0.011850347429746024,
+     :4 0.6346333288143624},
+    :confidence 0.6346333288143624,
+    :score 3.5511004687391896,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8957389311716598,
+    :noul 0.8957389311716598,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1996}],
+   :totalInputTokens 1996,
+   :totalOutputTokens 0,
+   :totalTokens 1996}},
+ "2054204f-ed86-5297-962a-1cd612d7729e"
+ {:answers
+  {:idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:4 0.6191797368114386,
+     :1 0.015240674658840771,
+     :3 0.29345486946389365,
+     :2 0.06794909684980714,
+     :0 0.004175622216019883},
+    :confidence 0.6191797368114386,
+    :score 3.5082224239958903,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:1 0.005640134316789431,
+     :3 0.22208169432537905,
+     :2 0.030270540408842268,
+     :0 0.0014111703141083043,
+     :4 0.7405964606348808},
+    :confidence 0.7405964606348808,
+    :score 3.6948121406501344,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9637302025421468,
+    :noul 0.9637302025421468,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.9190995151777474,
+    :noul 0.9190995151777474,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9582654341481256,
+    :noul 0.9582654341481256,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2374}],
+   :totalInputTokens 2374,
+   :totalOutputTokens 0,
+   :totalTokens 2374}},
+ "207b4ee2-5a1a-5b47-984e-48b4040271f5"
+ {:answers
+  {:preserves_behavior
+   {:confidence 0.959793683423218,
+    :noul 0.959793683423218,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:0 0.002231207928469492,
+     :1 0.007673015248316604,
+     :4 0.7111441606358044,
+     :2 0.037776126787133706,
+     :3 0.24117548940027567},
+    :confidence 0.7111441606358044,
+    :score 3.6513283795666287,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:0 0.001074186697401395,
+     :3 0.1618073715662243,
+     :1 0.003872753889235539,
+     :2 0.017662754334086365,
+     :4 0.8155829335130523},
+    :confidence 0.8155829335130523,
+    :score 3.7869521113082905,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9565967657511015,
+    :noul 0.9565967657511015,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.9398774787636361,
+    :noul 0.9398774787636361,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2128}],
+   :totalInputTokens 2128,
+   :totalOutputTokens 0,
+   :totalTokens 2128}},
+ "212074b2-309d-5798-b85d-7821fe8325af"
+ {:answers
+  {:valid_edn_keys
+   {:confidence 0.8125527214444156,
+    :noul 0.8125527214444156,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:3 0.2427492197944367,
+     :1 0.004971251461112897,
+     :2 0.027653842147003917,
+     :4 0.7230018953634434,
+     :0 0.001623791234003162},
+    :confidence 0.7230018953634434,
+    :score 3.6805341765922046,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure."},
+    :probabilities
+    {:4 0.6840861276818175,
+     :1 0.010956554723418412,
+     :2 0.05419476323013681,
+     :0 0.0031012440270684746,
+     :3 0.24766131033755873},
+    :confidence 0.6840861276818175,
+    :score 3.5986745229236385,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9705919133341959,
+    :noul 0.9705919133341959,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9452332138469369,
+    :noul 0.9452332138469369,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2855}],
+   :totalInputTokens 2855,
+   :totalOutputTokens 0,
+   :totalTokens 2855}},
+ "215a2557-263d-5a77-9178-e3686aed6497"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9701562573239408,
+    :noul 0.9701562573239408,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 4.540576889517215E-4,
+     :async_future 0.003125659527525126,
+     :pure_local 4.7014492586991543E-4,
+     :sync_blocking 0.9958549077200907,
+     :streaming_channel 9.523013756253493E-5},
+    :confidence 0.9958549077200907,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8522783881812819,
+    :noul 0.1477216118187181,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.627685027097925,
+    :noul 0.627685027097925,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6398514272548439,
+    :noul 0.6398514272548439,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.3436762623966566,
+     :adequate 0.17586778044022472,
+     :stub_or_missing 0.37342296953685067,
+     :rich 0.10703298762626796},
+    :confidence 0.37342296953685067,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9451938729686903,
+    :noul 0.054806127031309715,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:create_or_write 4.2622784458752903E-4,
+     :destructive 0.9934751442238128,
+     :read_only 1.5310516516187588E-4,
+     :admin_iam 2.485388624407681E-4,
+     :update_or_mutate 0.0056969839039971715},
+    :confidence 0.9934751442238128,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1836}],
+   :totalInputTokens 1836,
+   :totalOutputTokens 0,
+   :totalTokens 1836}},
+ "22b2613a-5e53-5089-97d8-f5005d5ccb53"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:4 0.7416339571553272,
+     :3 0.2200908977639838,
+     :2 0.031586140266668485,
+     :1 0.005052368989638786,
+     :0 0.001636635824381791},
+    :confidence 0.7416339571553272,
+    :score 3.695033171436236,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9245749698390041,
+    :noul 0.9245749698390041,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9530240428336513,
+    :noul 0.9530240428336513,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9644940276548966,
+    :noul 0.9644940276548966,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:3 0.31662324248084667,
+     :1 0.01861828168917998,
+     :4 0.5854688238129646,
+     :0 0.005426586834068994,
+     :2 0.07386306518293978},
+    :confidence 0.5854688238129646,
+    :score 3.458089434749458,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 3206}],
+   :totalInputTokens 3206,
+   :totalOutputTokens 0,
+   :totalTokens 3206}},
+ "2316ecfa-2f2e-5df4-91b8-89686c89f649"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9740436586075946,
+    :noul 0.9740436586075946,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 5.92224904745328E-4,
+     :sync_blocking 0.9969847644575005,
+     :async_future 0.0021646826496122804,
+     :streaming_channel 6.395482860254463E-5,
+     :pure_local 1.9437315953944157E-4},
+    :confidence 0.9969847644575005,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8917844218556147,
+    :noul 0.10821557814438536,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5581785437217435,
+    :noul 0.4418214562782565,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.548627349680511,
+    :noul 0.451372650319489,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.3680619096053979,
+     :rich 0.0958264319464454,
+     :adequate 0.38337699504502176,
+     :stub_or_missing 0.15273466340313482},
+    :confidence 0.38337699504502176,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9522846574768833,
+    :noul 0.04771534252311668,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:update_or_mutate 0.9767108554820547,
+     :read_only 3.964610723840748E-4,
+     :destructive 5.305366928456971E-4,
+     :create_or_write 0.021994382662478322,
+     :admin_iam 3.677640902371789E-4},
+    :confidence 0.9767108554820547,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1693}],
+   :totalInputTokens 1693,
+   :totalOutputTokens 0,
+   :totalTokens 1693}},
+ "24ce8ff6-9f64-5fa7-8eb0-28a8992db1e0"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Returns the IAM permissions that a caller has for the specified secret resource.\"\n :pitfalls [\"If the secret does not exist, this call returns an empty set of permissions rather than a NOT_FOUND error.\"\n            \"Designed for building permission-aware UIs and CLI tools, not for authorization checking; may fail open without warning.\"]\n :preferred [\"(gcp.secretmanager/test-iam-permissions {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\"\n             \"(gcp.secretmanager/test-iam-permissions nil {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\"]\n :examples-code [\";; Test IAM permissions on a secret using the default client\n(gcp.secretmanager/test-iam-permissions {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\n;; => {:permissions [\\\"secretmanager.secrets.get\\\"]}\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Returns the IAM permissions that a caller has for the specified secret resource.\"\n :pitfalls [\"If the secret does not exist, this call returns an empty set of permissions rather than a NOT_FOUND error.\"\n            \"Designed for building permission-aware UIs and CLI tools, not for authorization checking; may fail open without warning.\"]\n :preferred [\"(gcp.secretmanager/test-iam-permissions {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\"\n             \"(gcp.secretmanager/test-iam-permissions nil {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\"]\n :examples-code [\";; Test IAM permissions on a secret using the default client\n(gcp.secretmanager/test-iam-permissions {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\n;; => {:permissions [\\\"secretmanager.secrets.get\\\"]}\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Returns the IAM permissions that a caller has for the specified secret resource.\"\n :pitfalls [\"If the secret does not exist, this call returns an empty set of permissions rather than a NOT_FOUND error.\"\n            \"Designed for building permission-aware UIs and CLI tools, not for authorization checking; may fail open without warning.\"]\n :preferred [\"(gcp.secretmanager/test-iam-permissions {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\"\n             \"(gcp.secretmanager/test-iam-permissions nil {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\"]\n :examples-code [\";; Test IAM permissions on a secret using the default client\n(gcp.secretmanager/test-iam-permissions {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\n;; => {:permissions [\\\"secretmanager.secrets.get\\\"]}\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 244,
+   :initialPromptTokenCount 1442,
+   :promptTokenCount 1442,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1442}],
+   :serviceTier "standard",
+   :totalTokenCount 1686},
+  :initialPromptTokenCount 1442,
+  :responseId "sYsxa6eEHa7M_PUPsca-8A0",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Returns the IAM permissions that a caller has for the specified secret resource.\"\n :pitfalls [\"If the secret does not exist, this call returns an empty set of permissions rather than a NOT_FOUND error.\"\n            \"Designed for building permission-aware UIs and CLI tools, not for authorization checking; may fail open without warning.\"]\n :preferred [\"(gcp.secretmanager/test-iam-permissions {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\"\n             \"(gcp.secretmanager/test-iam-permissions nil {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\"]\n :examples-code [\";; Test IAM permissions on a secret using the default client\n(gcp.secretmanager/test-iam-permissions {:request {:resource \\\"projects/my-project/secrets/my-secret\\\" :permissions [\\\"secretmanager.secrets.get\\\"]}})\n;; => {:permissions [\\\"secretmanager.secrets.get\\\"]}\"]}\n```"},
+ "25f74100-9fec-5f53-9a7d-897f824bdbad"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Creates a new secret containing no secret versions.\"\n :preferred [\"(gcp.secretmanager/create-secret {:request {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}}})\"\n             \"(gcp.secretmanager/create-secret nil {:request {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}}})\"]\n :examples-code [\";; Create a secret in a project\n(gcp.secretmanager/create-secret\n {:request {:parent \\\"projects/my-project\\\"\n            :secretId \\\"my-secret\\\"\n            :secret {}}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Creates a new secret containing no secret versions.\"\n :preferred [\"(gcp.secretmanager/create-secret {:request {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}}})\"\n             \"(gcp.secretmanager/create-secret nil {:request {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}}})\"]\n :examples-code [\";; Create a secret in a project\n(gcp.secretmanager/create-secret\n {:request {:parent \\\"projects/my-project\\\"\n            :secretId \\\"my-secret\\\"\n            :secret {}}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Creates a new secret containing no secret versions.\"\n :preferred [\"(gcp.secretmanager/create-secret {:request {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}}})\"\n             \"(gcp.secretmanager/create-secret nil {:request {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}}})\"]\n :examples-code [\";; Create a secret in a project\n(gcp.secretmanager/create-secret\n {:request {:parent \\\"projects/my-project\\\"\n            :secretId \\\"my-secret\\\"\n            :secret {}}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 149,
+   :initialPromptTokenCount 3206,
+   :promptTokenCount 3206,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3206}],
+   :serviceTier "standard",
+   :totalTokenCount 3355},
+  :initialPromptTokenCount 3206,
+  :responseId "sYsxa7nMHJmGqtsP2eyGoAc",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Creates a new secret containing no secret versions.\"\n :preferred [\"(gcp.secretmanager/create-secret {:request {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}}})\"\n             \"(gcp.secretmanager/create-secret nil {:request {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}}})\"]\n :examples-code [\";; Create a secret in a project\n(gcp.secretmanager/create-secret\n {:request {:parent \\\"projects/my-project\\\"\n            :secretId \\\"my-secret\\\"\n            :secret {}}})\"]}\n```"},
+ "260a1a9e-70b5-54ef-ae5f-103cb9fcaa39"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Gets metadata for a SecretVersion. `projects/*/secrets/*/versions/latest` is an alias to the most recently created version.\"\n :preferred     [\"(gcp.secretmanager/get-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"\n                 \"(gcp.secretmanager/get-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code [\";; Get metadata for a specific secret version by name\n(gcp.secretmanager/get-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 \";; Get metadata using a request map with an explicit client\n(gcp.secretmanager/get-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/latest\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Gets metadata for a SecretVersion. `projects/*/secrets/*/versions/latest` is an alias to the most recently created version.\"\n :preferred     [\"(gcp.secretmanager/get-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"\n                 \"(gcp.secretmanager/get-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code [\";; Get metadata for a specific secret version by name\n(gcp.secretmanager/get-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 \";; Get metadata using a request map with an explicit client\n(gcp.secretmanager/get-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/latest\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Gets metadata for a SecretVersion. `projects/*/secrets/*/versions/latest` is an alias to the most recently created version.\"\n :preferred     [\"(gcp.secretmanager/get-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"\n                 \"(gcp.secretmanager/get-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code [\";; Get metadata for a specific secret version by name\n(gcp.secretmanager/get-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 \";; Get metadata using a request map with an explicit client\n(gcp.secretmanager/get-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/latest\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 202,
+   :initialPromptTokenCount 2729,
+   :promptTokenCount 2729,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2729}],
+   :serviceTier "standard",
+   :totalTokenCount 2931},
+  :initialPromptTokenCount 2729,
+  :responseId "sYsxa5uyHPOLmtkPk5OxmQ4",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Gets metadata for a SecretVersion. `projects/*/secrets/*/versions/latest` is an alias to the most recently created version.\"\n :preferred     [\"(gcp.secretmanager/get-secret-version \\\"projects/my-project/secrets/my-secret/versions/latest\\\")\"\n                 \"(gcp.secretmanager/get-secret-version {:name \\\"projects/my-project/secrets/my-secret/versions/1\\\"})\"]\n :examples-code [\";; Get metadata for a specific secret version by name\n(gcp.secretmanager/get-secret-version \\\"projects/my-project/secrets/my-secret/versions/1\\\")\"\n                 \";; Get metadata using a request map with an explicit client\n(gcp.secretmanager/get-secret-version nil {:name \\\"projects/my-project/secrets/my-secret/versions/latest\\\"})\"]}\n```"},
+ "261f84ad-0da6-589a-beec-2132914859c7"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Gets the access control policy for a secret, returning an empty policy if none is set.\"\n :preferred     [\"(gcp.secretmanager/get-iam-policy \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \"(gcp.secretmanager/get-iam-policy {:resource \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; Get IAM policy for a secret using a resource string\n(gcp.secretmanager/get-iam-policy \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; Get IAM policy using a request map\n(gcp.secretmanager/get-iam-policy {:resource \\\"projects/my-project/secrets/my-secret\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Gets the access control policy for a secret, returning an empty policy if none is set.\"\n :preferred     [\"(gcp.secretmanager/get-iam-policy \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \"(gcp.secretmanager/get-iam-policy {:resource \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; Get IAM policy for a secret using a resource string\n(gcp.secretmanager/get-iam-policy \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; Get IAM policy using a request map\n(gcp.secretmanager/get-iam-policy {:resource \\\"projects/my-project/secrets/my-secret\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Gets the access control policy for a secret, returning an empty policy if none is set.\"\n :preferred     [\"(gcp.secretmanager/get-iam-policy \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \"(gcp.secretmanager/get-iam-policy {:resource \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; Get IAM policy for a secret using a resource string\n(gcp.secretmanager/get-iam-policy \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; Get IAM policy using a request map\n(gcp.secretmanager/get-iam-policy {:resource \\\"projects/my-project/secrets/my-secret\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 175,
+   :initialPromptTokenCount 1406,
+   :promptTokenCount 1406,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1406}],
+   :serviceTier "standard",
+   :totalTokenCount 1581},
+  :initialPromptTokenCount 1406,
+  :responseId "sYsxa9WDHJD0z7IP-Pbs-Ag",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Gets the access control policy for a secret, returning an empty policy if none is set.\"\n :preferred     [\"(gcp.secretmanager/get-iam-policy \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \"(gcp.secretmanager/get-iam-policy {:resource \\\"projects/my-project/secrets/my-secret\\\"})\"]\n :examples-code [\";; Get IAM policy for a secret using a resource string\n(gcp.secretmanager/get-iam-policy \\\"projects/my-project/secrets/my-secret\\\")\"\n                 \";; Get IAM policy using a request map\n(gcp.secretmanager/get-iam-policy {:resource \\\"projects/my-project/secrets/my-secret\\\"})\"]}\n```"},
+ "293ef981-05e4-56f4-9481-6ab5064dd260"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9781408257213509,
+    :noul 0.9781408257213509,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9906888203725603,
+     :lazy_paged 0.0014607349816603396,
+     :pure_local 2.097371820082562E-4,
+     :streaming_channel 2.697175740594296E-4,
+     :async_future 0.007370989889711645},
+    :confidence 0.9906888203725603,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8488984473987489,
+    :noul 0.1511015526012511,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5795064721162659,
+    :noul 0.420493527883734,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7191214004848031,
+    :noul 0.7191214004848031,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.03901535785808409,
+     :adequate 0.3980454580425959,
+     :minimal 0.19847523749750562,
+     :rich 0.3644639466018144},
+    :confidence 0.3980454580425959,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9325837633166983,
+    :noul 0.0674162366833017,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:create_or_write 0.9893304900983639,
+     :update_or_mutate 0.009803527158568219,
+     :destructive 1.7927041087411843E-4,
+     :admin_iam 4.605777550743426E-4,
+     :read_only 2.261345771192844E-4},
+    :confidence 0.9893304900983639,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2189}],
+   :totalInputTokens 2189,
+   :totalOutputTokens 0,
+   :totalTokens 2189}},
+ "29c5e26c-a44b-51c6-8410-cecdeadb4742"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9595878044814513,
+    :noul 0.9595878044814513,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 2.2858282416141494E-4,
+     :async_future 0.0010405384233167494,
+     :sync_blocking 0.9985611994357019,
+     :pure_local 9.859918958413113E-5,
+     :streaming_channel 7.108012723594702E-5},
+    :confidence 0.9985611994357019,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7866392957825118,
+    :noul 0.21336070421748818,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.940532495949053,
+    :noul 0.940532495949053,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8808191757154779,
+    :noul 0.8808191757154779,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.3058934540989328,
+     :stub_or_missing 0.036744811976004654,
+     :adequate 0.44723468740298195,
+     :minimal 0.21012704652208056},
+    :confidence 0.44723468740298195,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7265320378847138,
+    :noul 0.2734679621152862,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:read_only 3.0147426626560075E-4,
+     :update_or_mutate 0.013526514046847295,
+     :admin_iam 0.9849666737655477,
+     :destructive 4.8514508042112135E-4,
+     :create_or_write 7.201928409182952E-4},
+    :confidence 0.9849666737655477,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1544}],
+   :totalInputTokens 1544,
+   :totalOutputTokens 0,
+   :totalTokens 1544}},
+ "2b7c4611-ab0e-5fdb-9a48-cf66675649a7"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9602297923011512,
+    :noul 0.9602297923011512,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9994200712203215,
+     :lazy_paged 1.8067420014899143E-4,
+     :streaming_channel 1.697616124003628E-5,
+     :pure_local 1.6972729364433737E-5,
+     :async_future 3.653056889250799E-4},
+    :confidence 0.9994200712203215,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8745753095995734,
+    :noul 0.12542469040042653,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9008293001531965,
+    :noul 0.9008293001531965,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6259769293846202,
+    :noul 0.3740230706153798,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.5739292936595783,
+     :minimal 0.11654277686035888,
+     :stub_or_missing 0.01780188686346211,
+     :rich 0.29172604261660073},
+    :confidence 0.5739292936595783,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8829339741940185,
+    :noul 0.11706602580598141,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:create_or_write 0.008395062130777182,
+     :admin_iam 0.0011017681572253423,
+     :read_only 0.0013169899207641337,
+     :destructive 0.852249376348589,
+     :update_or_mutate 0.13693680344264444},
+    :confidence 0.852249376348589,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2015}],
+   :totalInputTokens 2015,
+   :totalOutputTokens 0,
+   :totalTokens 2015}},
+ "2be5dd31-2550-566f-b427-1d584a99758d"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9638783388856297,
+    :noul 0.9638783388856297,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 2.1441031370312225E-5,
+     :lazy_paged 1.999870942824466E-4,
+     :async_future 8.44079910712323E-4,
+     :streaming_channel 1.0164156470330461E-5,
+     :sync_blocking 0.9989243278071646},
+    :confidence 0.9989243278071646,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8679450228084162,
+    :noul 0.13205497719158377,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7899210737063143,
+    :noul 0.7899210737063143,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5296470392083205,
+    :noul 0.5296470392083205,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.5290398159810764,
+     :rich 0.3643795744644342,
+     :minimal 0.09091652941883376,
+     :stub_or_missing 0.015664080135655616},
+    :confidence 0.5290398159810764,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9701053984495289,
+    :noul 0.029894601550471127,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 0.0010637717215624329,
+     :admin_iam 3.8547913400550774E-4,
+     :create_or_write 0.007669828263325726,
+     :read_only 8.017756501801042E-4,
+     :update_or_mutate 0.9900791452309262},
+    :confidence 0.9900791452309262,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2001}],
+   :totalInputTokens 2001,
+   :totalOutputTokens 0,
+   :totalTokens 2001}},
+ "2c1d65ac-2302-5615-a527-3cf11b91076a"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Creates a new Secret metadata container containing no SecretVersions.\"\n :pitfalls [\"Creates only the Secret metadata container; it does not store secret payload data. Call add-secret-version to add payload content.\"\n            \"The secretId must be unique within the project and contain only up to 255 alphanumeric characters, hyphens, or underscores.\"]\n :preferred [\"(gcp.secretmanager/create-secret {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}})\"\n             \"(gcp.secretmanager/create-secret nil {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}})\"]\n :examples-code [\";; Create a new secret container in a project using the default client\\n(gcp.secretmanager/create-secret\\n  {:parent \\\"projects/my-project\\\"\\n   :secretId \\\"db-password\\\"\\n   :secret {:replication {:automatic {}}}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Creates a new Secret metadata container containing no SecretVersions.\"\n :pitfalls [\"Creates only the Secret metadata container; it does not store secret payload data. Call add-secret-version to add payload content.\"\n            \"The secretId must be unique within the project and contain only up to 255 alphanumeric characters, hyphens, or underscores.\"]\n :preferred [\"(gcp.secretmanager/create-secret {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}})\"\n             \"(gcp.secretmanager/create-secret nil {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}})\"]\n :examples-code [\";; Create a new secret container in a project using the default client\\n(gcp.secretmanager/create-secret\\n  {:parent \\\"projects/my-project\\\"\\n   :secretId \\\"db-password\\\"\\n   :secret {:replication {:automatic {}}}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Creates a new Secret metadata container containing no SecretVersions.\"\n :pitfalls [\"Creates only the Secret metadata container; it does not store secret payload data. Call add-secret-version to add payload content.\"\n            \"The secretId must be unique within the project and contain only up to 255 alphanumeric characters, hyphens, or underscores.\"]\n :preferred [\"(gcp.secretmanager/create-secret {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}})\"\n             \"(gcp.secretmanager/create-secret nil {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}})\"]\n :examples-code [\";; Create a new secret container in a project using the default client\\n(gcp.secretmanager/create-secret\\n  {:parent \\\"projects/my-project\\\"\\n   :secretId \\\"db-password\\\"\\n   :secret {:replication {:automatic {}}}})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sun, 27 Dec 2026 22:06:19 GMT",
+    :server-timing "gfet4t7; dur=11276",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 218,
+   :initialPromptTokenCount 3731,
+   :promptTokenCount 3731,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3731}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1979,
+   :totalTokenCount 5928},
+  :initialPromptTokenCount 3731,
+  :responseId "0Isxa4jjDLzAxdIPnM7N6Q0",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Creates a new Secret metadata container containing no SecretVersions.\"\n :pitfalls [\"Creates only the Secret metadata container; it does not store secret payload data. Call add-secret-version to add payload content.\"\n            \"The secretId must be unique within the project and contain only up to 255 alphanumeric characters, hyphens, or underscores.\"]\n :preferred [\"(gcp.secretmanager/create-secret {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}})\"\n             \"(gcp.secretmanager/create-secret nil {:parent \\\"projects/my-project\\\" :secretId \\\"my-secret\\\" :secret {}})\"]\n :examples-code [\";; Create a new secret container in a project using the default client\\n(gcp.secretmanager/create-secret\\n  {:parent \\\"projects/my-project\\\"\\n   :secretId \\\"db-password\\\"\\n   :secret {:replication {:automatic {}}}})\"]}\n```"},
+ "2dadf209-6e44-5326-b22c-0c74c06fed08"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary\n \"Creates a new secret version containing payload data and attaches it to an existing secret.\"\n\n :pitfalls\n [\"Secret payload data must not exceed 64 KiB.\"\n  \"Payload integrity verification via dataCrc32C requires CRC32C checksum calculated over raw bytes.\"]\n\n :preferred\n [\"(gcp.secretmanager/add-secret-version {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}})\"\n  \"(gcp.secretmanager/add-secret-version nil {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}})\"\n  \"(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}}})\"]\n\n :examples-code\n [\";; Add a new secret version to an existing secret\n(gcp.secretmanager/add-secret-version\n  {:parent \\\"projects/my-project/secrets/my-secret\\\"\n   :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"my-secret-value\\\")}})\"\n\n  \";; Add a secret version using explicit cmd map syntax\n(gcp.secretmanager/add-secret-version\n  {:request {:parent \\\"projects/my-project/secrets/my-secret\\\"\n             :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"my-secret-value\\\")}}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary\n \"Creates a new secret version containing payload data and attaches it to an existing secret.\"\n\n :pitfalls\n [\"Secret payload data must not exceed 64 KiB.\"\n  \"Payload integrity verification via dataCrc32C requires CRC32C checksum calculated over raw bytes.\"]\n\n :preferred\n [\"(gcp.secretmanager/add-secret-version {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}})\"\n  \"(gcp.secretmanager/add-secret-version nil {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}})\"\n  \"(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}}})\"]\n\n :examples-code\n [\";; Add a new secret version to an existing secret\n(gcp.secretmanager/add-secret-version\n  {:parent \\\"projects/my-project/secrets/my-secret\\\"\n   :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"my-secret-value\\\")}})\"\n\n  \";; Add a secret version using explicit cmd map syntax\n(gcp.secretmanager/add-secret-version\n  {:request {:parent \\\"projects/my-project/secrets/my-secret\\\"\n             :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"my-secret-value\\\")}}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary\n \"Creates a new secret version containing payload data and attaches it to an existing secret.\"\n\n :pitfalls\n [\"Secret payload data must not exceed 64 KiB.\"\n  \"Payload integrity verification via dataCrc32C requires CRC32C checksum calculated over raw bytes.\"]\n\n :preferred\n [\"(gcp.secretmanager/add-secret-version {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}})\"\n  \"(gcp.secretmanager/add-secret-version nil {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}})\"\n  \"(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}}})\"]\n\n :examples-code\n [\";; Add a new secret version to an existing secret\n(gcp.secretmanager/add-secret-version\n  {:parent \\\"projects/my-project/secrets/my-secret\\\"\n   :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"my-secret-value\\\")}})\"\n\n  \";; Add a secret version using explicit cmd map syntax\n(gcp.secretmanager/add-secret-version\n  {:request {:parent \\\"projects/my-project/secrets/my-secret\\\"\n             :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"my-secret-value\\\")}}})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sun, 27 Dec 2026 22:06:07 GMT",
+    :server-timing "gfet4t7; dur=15766",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 389,
+   :initialPromptTokenCount 3383,
+   :promptTokenCount 3383,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3383}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 2443,
+   :totalTokenCount 6215},
+  :initialPromptTokenCount 3383,
+  :responseId "v4sxa9DgLb_8ytMPkKP0mQ4",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary\n \"Creates a new secret version containing payload data and attaches it to an existing secret.\"\n\n :pitfalls\n [\"Secret payload data must not exceed 64 KiB.\"\n  \"Payload integrity verification via dataCrc32C requires CRC32C checksum calculated over raw bytes.\"]\n\n :preferred\n [\"(gcp.secretmanager/add-secret-version {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}})\"\n  \"(gcp.secretmanager/add-secret-version nil {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}})\"\n  \"(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"secret-data\\\")}}})\"]\n\n :examples-code\n [\";; Add a new secret version to an existing secret\n(gcp.secretmanager/add-secret-version\n  {:parent \\\"projects/my-project/secrets/my-secret\\\"\n   :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"my-secret-value\\\")}})\"\n\n  \";; Add a secret version using explicit cmd map syntax\n(gcp.secretmanager/add-secret-version\n  {:request {:parent \\\"projects/my-project/secrets/my-secret\\\"\n             :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \\\"my-secret-value\\\")}}})\"]}\n```"},
+ "2e7975ad-7cc3-5992-9b0b-e9af5343be6e"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9569243641232695,
+    :noul 0.9569243641232695,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 7.140295956620405E-5,
+     :sync_blocking 0.998737514136233,
+     :lazy_paged 4.934595909987359E-4,
+     :pure_local 4.79825028178075E-5,
+     :async_future 6.496408103843052E-4},
+    :confidence 0.998737514136233,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7320725902402505,
+    :noul 0.26792740975974955,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8155406802764459,
+    :noul 0.8155406802764459,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8438041318287169,
+    :noul 0.8438041318287169,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.3926086996875991,
+     :rich 0.5290529041256734,
+     :stub_or_missing 0.018769810190810837,
+     :minimal 0.0595685859959167},
+    :confidence 0.5290529041256734,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8849718933090612,
+    :noul 0.8849718933090612,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 7.32718010323777E-4,
+     :admin_iam 0.4049987526311741,
+     :update_or_mutate 0.009041291639022392,
+     :create_or_write 0.0011072800107619304,
+     :read_only 0.5841199577087178},
+    :confidence 0.5841199577087178,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1530}],
+   :totalInputTokens 1530,
+   :totalOutputTokens 0,
+   :totalTokens 1530}},
+ "2f67b42f-1536-5535-9fbf-2a48f0cc244d"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9637179213948269,
+    :noul 0.9637179213948269,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0015922766924577132,
+     :streaming_channel 1.143642560104847E-4,
+     :pure_local 6.284670766810574E-5,
+     :sync_blocking 0.9974781273017013,
+     :lazy_paged 7.523850421624799E-4},
+    :confidence 0.9974781273017013,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8161565589923364,
+    :noul 0.18384344100766362,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8358219685023088,
+    :noul 0.16417803149769114,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5534477242940475,
+    :noul 0.5534477242940475,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.0967340557492873,
+     :adequate 0.3117704177681762,
+     :minimal 0.4948164377699715,
+     :rich 0.09667908871256521},
+    :confidence 0.4948164377699715,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9101711122049096,
+    :noul 0.08982888779509039,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 3.589055487092825E-4,
+     :create_or_write 7.583754750013891E-4,
+     :read_only 0.9262662190785784,
+     :admin_iam 0.07052331676493104,
+     :update_or_mutate 0.0020931831327798247},
+    :confidence 0.9262662190785784,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1483}],
+   :totalInputTokens 1483,
+   :totalOutputTokens 0,
+   :totalTokens 1483}},
+ "31518214-5f02-54a6-b427-5282d4f9b333"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9538415797738043,
+    :noul 0.9538415797738043,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 4.4500402246898046E-5,
+     :sync_blocking 0.9983415411814517,
+     :lazy_paged 2.659787236242954E-4,
+     :async_future 0.0012945651528152074,
+     :pure_local 5.341453986182251E-5},
+    :confidence 0.9983415411814517,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.842604199069959,
+    :noul 0.157395800930041,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.940863123477751,
+    :noul 0.940863123477751,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5601258717891513,
+    :noul 0.5601258717891513,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.01890337180638543,
+     :minimal 0.10781715738112858,
+     :rich 0.3345893888428017,
+     :adequate 0.5386900819696843},
+    :confidence 0.5386900819696843,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9654604945487718,
+    :noul 0.03453950545122817,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:create_or_write 0.93574848009591,
+     :admin_iam 0.001773363453892924,
+     :read_only 0.0022136770625323255,
+     :update_or_mutate 0.057883118603223024,
+     :destructive 0.0023813607844417497},
+    :confidence 0.93574848009591,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1959}],
+   :totalInputTokens 1959,
+   :totalOutputTokens 0,
+   :totalTokens 1959}},
+ "3269bd31-e5a6-53b4-bbfd-babb2ceff084"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9584771005959957,
+    :noul 0.9584771005959957,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0010217999675036621,
+     :lazy_paged 6.580735323272192E-4,
+     :streaming_channel 4.760726363612118E-5,
+     :pure_local 3.077803904216584E-5,
+     :sync_blocking 0.9982417411974908},
+    :confidence 0.9982417411974908,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8158623138875098,
+    :noul 0.18413768611249012,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7355482787916864,
+    :noul 0.7355482787916864,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6735144313973496,
+    :noul 0.6735144313973496,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.559882831096067,
+     :stub_or_missing 0.02281203250341081,
+     :minimal 0.0515055600881321,
+     :adequate 0.36579957631239024},
+    :confidence 0.559882831096067,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9662382901098284,
+    :noul 0.03376170989017154,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 0.004364430614182733,
+     :admin_iam 5.699088380068087E-4,
+     :read_only 0.9891904341552444,
+     :create_or_write 0.005260954824682394,
+     :destructive 6.142715678837251E-4},
+    :confidence 0.9891904341552444,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2025}],
+   :totalInputTokens 2025,
+   :totalOutputTokens 0,
+   :totalTokens 2025}},
+ "3705755c-7e51-5b67-8a07-12640fb38db5"
+ {:answers
+  {:preserves_behavior
+   {:confidence 0.7973965299914526,
+    :noul 0.7973965299914526,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:2 0.03861070267348764,
+     :4 0.7179350924852133,
+     :0 0.002036344873336863,
+     :3 0.2328874267726335,
+     :1 0.008530433195328688},
+    :confidence 0.7179350924852133,
+    :score 3.6561544888010573,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care."},
+    :probabilities
+    {:1 0.0040430448164338936,
+     :0 0.0011294808824239058,
+     :2 0.025024729485230105,
+     :3 0.19605653694971378,
+     :4 0.7737462078661983},
+    :confidence 0.7737462078661983,
+    :score 3.7372469461008286,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8907893617106369,
+    :noul 0.8907893617106369,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9754578792891625,
+    :noul 0.9754578792891625,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1948}],
+   :totalInputTokens 1948,
+   :totalOutputTokens 0,
+   :totalTokens 1948}},
+ "3723dbef-595d-5109-aea6-d68418949676"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9562957674991474,
+    :noul 0.9562957674991474,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:3 0.20998462927890157,
+     :1 0.0039008649284635495,
+     :4 0.7610105713573273,
+     :2 0.023826153797036415,
+     :0 0.0012777806382711925},
+    :confidence 0.7610105713573273,
+    :score 3.7255493457885502,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:2 0.06392245798215176,
+     :3 0.2980813319558326,
+     :1 0.014312568626294379,
+     :0 0.005029025798951681,
+     :4 0.6186546156367696},
+    :confidence 0.6186546156367696,
+    :score 3.511019943005174,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9135627347898304,
+    :noul 0.9135627347898304,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.96179202568825,
+    :noul 0.96179202568825,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2544}],
+   :totalInputTokens 2544,
+   :totalOutputTokens 0,
+   :totalTokens 2544}},
+ "37e2b493-f522-586e-87c7-777b96c06304"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9573070833314896,
+    :noul 0.9573070833314896,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0035071818261226285,
+     :lazy_paged 1.8376370245708415E-4,
+     :sync_blocking 0.9962327404861684,
+     :pure_local 3.25331249586009E-5,
+     :streaming_channel 4.378086029331327E-5},
+    :confidence 0.9962327404861684,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7471416350200331,
+    :noul 0.252858364979967,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.698235138492793,
+    :noul 0.698235138492793,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5286746786674423,
+    :noul 0.5286746786674423,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.02230011518462681,
+     :rich 0.2504178420607858,
+     :minimal 0.17588842933771007,
+     :adequate 0.5513936134168773},
+    :confidence 0.5513936134168773,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7196673099889557,
+    :noul 0.28033269001104427,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:update_or_mutate 0.7814225035857935,
+     :create_or_write 0.20377783017528658,
+     :read_only 0.0020040297998539422,
+     :destructive 0.011536333258642766,
+     :admin_iam 0.0012593031804232874},
+    :confidence 0.7814225035857935,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1876}],
+   :totalInputTokens 1876,
+   :totalOutputTokens 0,
+   :totalTokens 1876}},
+ "3d30138e-7cdb-52ad-b4bd-20b3f342fbba"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Updates metadata of an existing Secret, such as its labels or annotations.\"\n :pitfalls [\"The updateMask parameter must be a vector of field path strings (e.g., [\\\"labels\\\"]), not a FieldMask map object.\"]\n :preferred [\"(gcp.secretmanager/update-secret {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"\n             \"(gcp.secretmanager/update-secret nil {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"]\n :examples-code [\";; Update labels on a secret using the default client\\n(gcp.secretmanager/update-secret {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Updates metadata of an existing Secret, such as its labels or annotations.\"\n :pitfalls [\"The updateMask parameter must be a vector of field path strings (e.g., [\\\"labels\\\"]), not a FieldMask map object.\"]\n :preferred [\"(gcp.secretmanager/update-secret {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"\n             \"(gcp.secretmanager/update-secret nil {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"]\n :examples-code [\";; Update labels on a secret using the default client\\n(gcp.secretmanager/update-secret {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Updates metadata of an existing Secret, such as its labels or annotations.\"\n :pitfalls [\"The updateMask parameter must be a vector of field path strings (e.g., [\\\"labels\\\"]), not a FieldMask map object.\"]\n :preferred [\"(gcp.secretmanager/update-secret {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"\n             \"(gcp.secretmanager/update-secret nil {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"]\n :examples-code [\";; Update labels on a secret using the default client\\n(gcp.secretmanager/update-secret {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sun, 27 Dec 2026 22:07:08 GMT",
+    :server-timing "gfet4t7; dur=9745",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 220,
+   :initialPromptTokenCount 4117,
+   :promptTokenCount 4117,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 4117}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1705,
+   :totalTokenCount 6042},
+  :initialPromptTokenCount 4117,
+  :responseId "A4wxa9uABMHb0_gPotjW0AQ",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Updates metadata of an existing Secret, such as its labels or annotations.\"\n :pitfalls [\"The updateMask parameter must be a vector of field path strings (e.g., [\\\"labels\\\"]), not a FieldMask map object.\"]\n :preferred [\"(gcp.secretmanager/update-secret {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"\n             \"(gcp.secretmanager/update-secret nil {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"]\n :examples-code [\";; Update labels on a secret using the default client\\n(gcp.secretmanager/update-secret {:secret {:name \\\"projects/my-project/secrets/my-secret\\\" :labels {\\\"env\\\" \\\"prod\\\"}} :updateMask [\\\"labels\\\"]})\"]}\n```"},
+ "3d4a40f3-c074-57d9-936f-a8b3f7b3108c"
+ {:answers
+  {:preserves_behavior
+   {:confidence 0.904715202692148,
+    :noul 0.904715202692148,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9693639448588497,
+    :noul 0.9693639448588497,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.8732323390789106,
+    :noul 0.8732323390789106,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:3 0.3414162410476193,
+     :4 0.5894048462392645,
+     :1 0.007820246846794816,
+     :0 0.0027608756868593865,
+     :2 0.058597790179462095},
+    :confidence 0.5894048462392645,
+    :score 3.506883935305635,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:1 0.005016321503991272,
+     :2 0.03213577831758319,
+     :0 0.0013463136209787706,
+     :4 0.7008292968941854,
+     :3 0.26067228966326134},
+    :confidence 0.7008292968941854,
+    :score 3.654621934705683,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2750}],
+   :totalInputTokens 2750,
+   :totalOutputTokens 0,
+   :totalTokens 2750}},
+ "3dd1ffce-214e-54df-8b35-c87b500c4fb1"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Creates a new SecretVersion containing secret data and attaches it to an existing Secret.\"\n  :preferred\n  [\"(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"...\\\"}}})\"\n   \"(gcp.secretmanager/add-secret-version nil {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"...\\\"}}})\"]\n  :examples-code\n  [\";; Add a new secret version with binary data\\n(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"secret-content\\\"}}})\"\n   \";; Add a secret version using an explicit client instance\\n(gcp.secretmanager/add-secret-version client {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"secret-content\\\"}}})\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Creates a new SecretVersion containing secret data and attaches it to an existing Secret.\"\n  :preferred\n  [\"(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"...\\\"}}})\"\n   \"(gcp.secretmanager/add-secret-version nil {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"...\\\"}}})\"]\n  :examples-code\n  [\";; Add a new secret version with binary data\\n(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"secret-content\\\"}}})\"\n   \";; Add a secret version using an explicit client instance\\n(gcp.secretmanager/add-secret-version client {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"secret-content\\\"}}})\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Creates a new SecretVersion containing secret data and attaches it to an existing Secret.\"\n  :preferred\n  [\"(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"...\\\"}}})\"\n   \"(gcp.secretmanager/add-secret-version nil {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"...\\\"}}})\"]\n  :examples-code\n  [\";; Add a new secret version with binary data\\n(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"secret-content\\\"}}})\"\n   \";; Add a secret version using an explicit client instance\\n(gcp.secretmanager/add-secret-version client {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"secret-content\\\"}}})\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 243,
+   :initialPromptTokenCount 3056,
+   :promptTokenCount 3056,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3056}],
+   :serviceTier "standard",
+   :totalTokenCount 3299},
+  :initialPromptTokenCount 3056,
+  :responseId "sYsxa-uiHLafqtsPgsnMkAc",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Creates a new SecretVersion containing secret data and attaches it to an existing Secret.\"\n  :preferred\n  [\"(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"...\\\"}}})\"\n   \"(gcp.secretmanager/add-secret-version nil {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"...\\\"}}})\"]\n  :examples-code\n  [\";; Add a new secret version with binary data\\n(gcp.secretmanager/add-secret-version {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"secret-content\\\"}}})\"\n   \";; Add a secret version using an explicit client instance\\n(gcp.secretmanager/add-secret-version client {:request {:parent \\\"projects/my-project/secrets/my-secret\\\" :payload {:data #byte \\\"secret-content\\\"}}})\"]\n}\n```"},
+ "3f1bdff9-a1a5-5e85-b8bf-368595f5d720"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Enables the managed rotation feature for a Secret, creating an initial secret version and updating Cloud SQL credentials.\"\n :pitfalls [\"Can only be triggered once per secret; for subsequent rotations use rotate-secret.\"\n            \"Requires secretmanager.secrets.rotate IAM permission.\"]\n :preferred [\"(gcp.secretmanager/enable-managed-rotation {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"db-user\\\"}})\"\n            \"(gcp.secretmanager/enable-managed-rotation nil {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"db-user\\\"}})\"]\n :examples-code [\";; Enable managed rotation for a Cloud SQL single-user secret\n(gcp.secretmanager/enable-managed-rotation\n  {:parent \\\"projects/my-project/secrets/my-secret\\\"\n   :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\"\n                                   :username \\\"db-user\\\"}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Enables the managed rotation feature for a Secret, creating an initial secret version and updating Cloud SQL credentials.\"\n :pitfalls [\"Can only be triggered once per secret; for subsequent rotations use rotate-secret.\"\n            \"Requires secretmanager.secrets.rotate IAM permission.\"]\n :preferred [\"(gcp.secretmanager/enable-managed-rotation {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"db-user\\\"}})\"\n            \"(gcp.secretmanager/enable-managed-rotation nil {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"db-user\\\"}})\"]\n :examples-code [\";; Enable managed rotation for a Cloud SQL single-user secret\n(gcp.secretmanager/enable-managed-rotation\n  {:parent \\\"projects/my-project/secrets/my-secret\\\"\n   :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\"\n                                   :username \\\"db-user\\\"}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Enables the managed rotation feature for a Secret, creating an initial secret version and updating Cloud SQL credentials.\"\n :pitfalls [\"Can only be triggered once per secret; for subsequent rotations use rotate-secret.\"\n            \"Requires secretmanager.secrets.rotate IAM permission.\"]\n :preferred [\"(gcp.secretmanager/enable-managed-rotation {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"db-user\\\"}})\"\n            \"(gcp.secretmanager/enable-managed-rotation nil {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"db-user\\\"}})\"]\n :examples-code [\";; Enable managed rotation for a Cloud SQL single-user secret\n(gcp.secretmanager/enable-managed-rotation\n  {:parent \\\"projects/my-project/secrets/my-secret\\\"\n   :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\"\n                                   :username \\\"db-user\\\"}})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sun, 27 Dec 2026 22:06:37 GMT",
+    :server-timing "gfet4t7; dur=8264",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 247,
+   :initialPromptTokenCount 3248,
+   :promptTokenCount 3248,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3248}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1451,
+   :totalTokenCount 4946},
+  :initialPromptTokenCount 3248,
+  :responseId "5Isxa_LaO-_gytMPn-CkgAY",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Enables the managed rotation feature for a Secret, creating an initial secret version and updating Cloud SQL credentials.\"\n :pitfalls [\"Can only be triggered once per secret; for subsequent rotations use rotate-secret.\"\n            \"Requires secretmanager.secrets.rotate IAM permission.\"]\n :preferred [\"(gcp.secretmanager/enable-managed-rotation {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"db-user\\\"}})\"\n            \"(gcp.secretmanager/enable-managed-rotation nil {:parent \\\"projects/my-project/secrets/my-secret\\\" :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\" :username \\\"db-user\\\"}})\"]\n :examples-code [\";; Enable managed rotation for a Cloud SQL single-user secret\n(gcp.secretmanager/enable-managed-rotation\n  {:parent \\\"projects/my-project/secrets/my-secret\\\"\n   :cloudSqlSingleUserCredentials {:instanceId \\\"my-instance\\\"\n                                   :username \\\"db-user\\\"}})\"]}\n```"}}

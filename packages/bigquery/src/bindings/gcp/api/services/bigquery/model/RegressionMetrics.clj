@@ -5,13 +5,13 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.RegressionMetrics"
    :gcp.dev/certification
-     {:base-seed 1796747483306
+     {:base-seed 1798404912804
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1796747483306 :standard 1796747483307 :stress 1796747483308}
+        {:smoke 1798404912804 :standard 1798404912805 :stress 1798404912806}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:31:24.823732388Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:55:14.183950223Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model RegressionMetrics]))
 

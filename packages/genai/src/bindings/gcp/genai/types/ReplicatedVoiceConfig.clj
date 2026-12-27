@@ -4,13 +4,13 @@
    :file-git-sha "abcf4bb55883c6a7cb26c488c6a737c22aa40a71"
    :fqcn "com.google.genai.types.ReplicatedVoiceConfig"
    :gcp.dev/certification
-     {:base-seed 1797599884125
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405732060
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797599884125 :standard 1797599884126 :stress 1797599884127}
+        {:smoke 1798405732060 :standard 1798405732061 :stress 1798405732062}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:18:05.202120056Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:08:54.290125248Z"}}
   (:require [gcp.genai.types.VoiceConsentSignature :as VoiceConsentSignature]
             [gcp.global :as global])
   (:import [com.google.genai.types ReplicatedVoiceConfig

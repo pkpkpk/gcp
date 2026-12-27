@@ -5,89 +5,711 @@
  :dk-filter "uri = \"https://docs.cloud.google.com/storage/*\"",
  :ops
  {gcp.storage-control/create-anywhere-cache-async
-  {:cmd :gcp.storage-control.core/CreateAnywhereCacheAsync},
+  {:cmd :gcp.storage-control.core/CreateAnywhereCacheAsync,
+   :summary
+   "Asynchronously creates an Anywhere Cache instance for a Cloud Storage bucket, returning a long-running OperationFuture.",
+   :pitfalls
+   ["Returns a long-running OperationFuture; calling `.get` blocks until completion and throws an ExecutionException on failure."
+    "Requires nested maps with exact camelCase EDN keys such as `:anywhereCache`, `:parent`, and `:admissionPolicy`."],
+   :semantics #{:async :create},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "createAnywhereCacheAsync"},
+   :preferred
+   ["(gcp.storage-control/create-anywhere-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})"
+    "(gcp.storage-control/create-anywhere-cache-async nil {:parent \"projects/my-project/buckets/my-bucket\" :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}})"],
+   :examples-code
+   ["(comment\n  ;; Asynchronously create an Anywhere Cache instance using the single-arg cmd map\n  (let [future (gcp.storage-control/create-anywhere-cache-async\n                 {:request {:parent \"projects/my-project/buckets/my-bucket\"\n                            :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})]\n    ;; dereference future when ready\n    (.get future)))"]},
   gcp.storage-control/create-folder
-  {:cmd :gcp.storage-control.core/CreateFolder},
+  {:cmd :gcp.storage-control.core/CreateFolder,
+   :summary
+   "Creates a new folder in a Google Cloud Storage bucket with hierarchical namespace enabled.",
+   :pitfalls
+   ["Only works on buckets with hierarchical namespace enabled."
+    "The :folderId field must end with a trailing slash (e.g. \"books/biographies/\")."
+    "Do not set name or parent inside the nested :folder map; specify them via top-level :parent and :folderId."],
+   :semantics #{:create :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "createFolder"},
+   :preferred
+   ["(gcp.storage-control/create-folder {:parent \"projects/my-project/buckets/my-hns-bucket\" :folder {} :folderId \"books/biographies/\"})"
+    "(gcp.storage-control/create-folder nil {:parent \"projects/my-project/buckets/my-hns-bucket\" :folder {} :folderId \"books/scifi/\"})"],
+   :examples-code
+   [";; Create a folder in a hierarchical namespace bucket\n(gcp.storage-control/create-folder\n {:parent \"projects/my-project/buckets/my-hns-bucket\"\n  :folder {}\n  :folderId \"books/biographies/\"})\n;; => {:name \"projects/my-project/buckets/my-hns-bucket/folders/books/biographies/\", :metageneration 1}"
+    ";; Create nested missing ancestor folders atomically using recursive mode\n(gcp.storage-control/create-folder\n {:endpoint \"storage.googleapis.com:443\"}\n {:parent \"projects/my-project/buckets/my-hns-bucket\"\n  :folder {}\n  :folderId \"books/scifi/dune/\"\n  :recursive true})"]},
   gcp.storage-control/create-managed-folder
-  {:cmd :gcp.storage-control.core/CreateManagedFolder},
+  {:cmd :gcp.storage-control.core/CreateManagedFolder,
+   :summary
+   "Creates a new managed folder within a Cloud Storage bucket.",
+   :pitfalls
+   ["Do not set name or parent fields inside the `:managedFolder` map; specify them via top-level `:parent` and `:managedFolderId` instead."],
+   :semantics #{:create :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "createManagedFolder"},
+   :preferred
+   ["(gcp.storage-control/create-managed-folder {:request {:parent \"projects/_/buckets/my-bucket\" :managedFolderId \"my-folder/\" :managedFolder {}}})"
+    "(gcp.storage-control/create-managed-folder nil {:parent \"projects/_/buckets/my-bucket\" :managedFolderId \"my-folder/\" :managedFolder {}})"],
+   :examples-code
+   [";; Create a managed folder using a direct request map\n(gcp.storage-control/create-managed-folder {:parent \"projects/_/buckets/my-bucket\"\n                                            :managedFolderId \"my-folder/\"\n                                            :managedFolder {}})"
+    "\\n"
+    ";; Create a managed folder using explicit client and request maps\n(gcp.storage-control/create-managed-folder nil {:parent \"projects/_/buckets/my-bucket\"\n                                                :managedFolderId \"my-folder/\"\n                                                :managedFolder {}})"]},
   gcp.storage-control/create-rapid-cache-async
-  {:cmd :gcp.storage-control.core/CreateRapidCacheAsync},
+  {:cmd :gcp.storage-control.core/CreateRapidCacheAsync,
+   :summary
+   "Creates a Rapid Cache instance asynchronously, returning an OperationFuture.",
+   :semantics #{:async :create},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "createRapidCacheAsync"},
+   :preferred
+   ["(gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})"],
+   :examples-code
+   [";; Create a rapid cache asynchronously\n(gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})"]},
   gcp.storage-control/delete-folder
-  {:cmd :gcp.storage-control.core/DeleteFolder},
+  {:cmd :gcp.storage-control.core/DeleteFolder,
+   :summary
+   "Permanently deletes an empty folder in a hierarchical namespace enabled bucket.",
+   :pitfalls
+   ["The folder must be empty before deletion; attempting to delete a non-empty folder will fail."
+    "This operation is only supported on buckets with hierarchical namespace enabled."],
+   :semantics #{:sync :destructive :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "deleteFolder"},
+   :preferred
+   ["(gcp.storage-control/delete-folder {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"})"
+    "(gcp.storage-control/delete-folder nil {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"})"],
+   :examples-code
+   [";; Delete an empty folder using request map\n(gcp.storage-control/delete-folder {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"})"
+    ";; Delete an empty folder conditionally using metageneration precondition\n(gcp.storage-control/delete-folder nil {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\" :ifMetagenerationMatch 1})"]},
   gcp.storage-control/delete-folder-recursive-async
-  {:cmd :gcp.storage-control.core/DeleteFolderRecursiveAsync},
+  {:cmd :gcp.storage-control.core/DeleteFolderRecursiveAsync,
+   :summary
+   "Deletes a folder recursively. This operation is only applicable to a hierarchical namespace enabled bucket.",
+   :pitfalls
+   ["Asynchronous operation: returns an OperationFuture that polls for completion."
+    "Only applicable to buckets with hierarchical namespace enabled."],
+   :semantics #{:async :destructive},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "deleteFolderRecursiveAsync"},
+   :preferred
+   ["(gcp.storage-control/delete-folder-recursive-async {:request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"}})"],
+   :examples-code
+   [";; Delete a folder recursively with metageneration conditions\n(gcp.storage-control/delete-folder-recursive-async {:request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\" :ifMetagenerationMatch 1043427781}})"]},
   gcp.storage-control/delete-managed-folder
-  {:cmd :gcp.storage-control.core/DeleteManagedFolder},
+  {:cmd :gcp.storage-control.core/DeleteManagedFolder,
+   :summary
+   "Permanently deletes a managed folder from a Storage bucket.",
+   :pitfalls
+   ["Deleting a non-empty managed folder requires setting `:allowNonEmpty true` and holding `storage.managedFolders.setIamPolicy` permission."
+    "This operation is permanent and cannot be undone."],
+   :semantics #{:sync :destructive :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "deleteManagedFolder"},
+   :preferred
+   ["(gcp.storage-control/delete-managed-folder {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"})"
+    "(gcp.storage-control/delete-managed-folder nil {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\", :allowNonEmpty true})"],
+   :examples-code
+   [";; Permanently delete an empty managed folder\n(gcp.storage-control/delete-managed-folder\n  {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"})\n;; => nil"
+    ";; Delete a managed folder including non-empty child managed folders/objects\n(gcp.storage-control/delete-managed-folder\n  nil\n  {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"\n   :allowNonEmpty true})\n;; => nil"]},
   gcp.storage-control/disable-anywhere-cache
-  {:cmd :gcp.storage-control.core/DisableAnywhereCache},
+  {:cmd :gcp.storage-control.core/DisableAnywhereCache,
+   :summary
+   "Disables an Anywhere Cache instance, making it read-only. A disabled cache can be resumed or will be automatically deleted after remaining disabled for one hour.",
+   :pitfalls
+   ["Disabled Anywhere Cache instances are automatically deleted if left in a disabled state for at least one hour."],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "disableAnywhereCache"},
+   :preferred
+   ["(gcp.storage-control/disable-anywhere-cache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"
+    "(gcp.storage-control/disable-anywhere-cache nil {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
+   :examples-code
+   [";; Disable an Anywhere Cache instance by resource name\n(gcp.storage-control/disable-anywhere-cache\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"]},
   gcp.storage-control/disable-rapid-cache-async
-  {:cmd :gcp.storage-control.core/DisableRapidCacheAsync},
+  {:cmd :gcp.storage-control.core/DisableRapidCacheAsync,
+   :summary
+   "Disables a Rapid Cache instance asynchronously and returns an OperationFuture.",
+   :semantics #{:async :update},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "disableRapidCacheAsync"},
+   :preferred
+   ["(gcp.storage-control/disable-rapid-cache-async {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"
+    "(gcp.storage-control/disable-rapid-cache-async nil {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"],
+   :examples-code
+   [";; Disable a Rapid Cache instance asynchronously\n   (gcp.storage-control/disable-rapid-cache-async\n     {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"\n      :requestId \"req-123\"})"]},
   gcp.storage-control/get-anywhere-cache
-  {:cmd :gcp.storage-control.core/GetAnywhereCache},
+  {:cmd :gcp.storage-control.core/GetAnywhereCache,
+   :summary
+   "Gets an Anywhere Cache instance for a Cloud Storage bucket.",
+   :pitfalls
+   ["The name field must strictly follow the format `projects/{project}/buckets/{bucket}/anywhereCaches/{anywhere_cache}`."
+    "Throws an exception if the specified Anywhere Cache instance is not found (does not return nil on 404)."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getAnywhereCache"},
+   :preferred
+   ["(gcp.storage-control/get-anywhere-cache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"
+    "(gcp.storage-control/get-anywhere-cache nil {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
+   :examples-code
+   [";; Get an Anywhere Cache instance by resource name\n(gcp.storage-control/get-anywhere-cache\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"
+    ";; Get an Anywhere Cache instance with custom client settings and requestId\n(gcp.storage-control/get-anywhere-cache\n  {:endpoint \"storage.googleapis.com:443\"}\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"\n   :requestId \"req-123\"})"]},
   gcp.storage-control/get-folder
-  {:cmd :gcp.storage-control.core/GetFolder},
+  {:cmd :gcp.storage-control.core/GetFolder,
+   :summary
+   "Returns metadata for the specified folder in a hierarchical namespace enabled bucket.",
+   :pitfalls
+   ["Only applicable to buckets with hierarchical namespace enabled."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getFolder"},
+   :preferred
+   ["(gcp.storage-control/get-folder {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"})"
+    "(gcp.storage-control/get-folder nil {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"})"],
+   :examples-code
+   [";; Fetch folder metadata by folder resource name\n(gcp.storage-control/get-folder {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"})"
+    ";; Get folder metadata using a command map with client options\n(gcp.storage-control/get-folder {:client {:quotaProjectId \"my-project\"}, :request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"}})"]},
   gcp.storage-control/get-folder-intelligence-config
-  {:cmd :gcp.storage-control.core/GetFolderIntelligenceConfig},
+  {:cmd :gcp.storage-control.core/GetFolderIntelligenceConfig,
+   :summary
+   "Gets the folder-scoped singleton `IntelligenceConfig` resource associated with a Google Cloud Storage folder.",
+   :pitfalls
+   ["The `:name` parameter must strictly follow the format `folders/{id}/locations/global/intelligenceConfig`."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getFolderIntelligenceConfig"},
+   :preferred
+   ["(gcp.storage-control/get-folder-intelligence-config {:name \"folders/123456789/locations/global/intelligenceConfig\"})"
+    "(gcp.storage-control/get-folder-intelligence-config nil {:name \"folders/123456789/locations/global/intelligenceConfig\"})"],
+   :examples-code
+   [";; Retrieve the intelligence config for a folder by resource name\n(gcp.storage-control/get-folder-intelligence-config\n  {:name \"folders/123456789/locations/global/intelligenceConfig\"})"
+    ";; Retrieve using a command map\n(gcp.storage-control/get-folder-intelligence-config\n  {:request {:name \"folders/123456789/locations/global/intelligenceConfig\"}})"]},
   gcp.storage-control/get-http-json-operations-client
-  {:cmd :gcp.storage-control.core/GetHttpJsonOperationsClient},
+  {:cmd :gcp.storage-control.core/GetHttpJsonOperationsClient,
+   :summary
+   "Returns the OperationsClient that can be used to query the status of a long-running operation returned by another API method call.",
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getHttpJsonOperationsClient"},
+   :semantics #{:pure-local :read-only}},
   gcp.storage-control/get-iam-policy
-  {:cmd :gcp.storage-control.core/GetIamPolicy},
+  {:cmd :gcp.storage-control.core/GetIamPolicy,
+   :summary
+   "Gets the IAM policy for a specified Google Cloud Storage bucket or managed folder.",
+   :pitfalls
+   ["The resource field must be formatted as 'projects/_/buckets/{bucket}' for buckets or 'projects/_/buckets/{bucket}/managedFolders/{managedFolder}' for managed folders."
+    "The request argument must be a com.google.iam.v1.GetIamPolicyRequest instance."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getIamPolicy"},
+   :preferred
+   ["(gcp.storage-control/get-iam-policy {:request (-> (com.google.iam.v1.GetIamPolicyRequest/newBuilder) (.setResource \"projects/_/buckets/my-bucket\") .build)})"
+    "(gcp.storage-control/get-iam-policy nil (-> (com.google.iam.v1.GetIamPolicyRequest/newBuilder) (.setResource \"projects/_/buckets/my-bucket\") .build))"],
+   :examples-code
+   [";; Get IAM policy for a storage bucket using the default client\n(gcp.storage-control/get-iam-policy {:request (-> (com.google.iam.v1.GetIamPolicyRequest/newBuilder) (.setResource \"projects/_/buckets/my-bucket\") .build)})"]},
   gcp.storage-control/get-intelligence-finding
-  {:cmd :gcp.storage-control.core/GetIntelligenceFinding},
+  {:cmd :gcp.storage-control.core/GetIntelligenceFinding,
+   :summary
+   "Gets an IntelligenceFinding resource associated with a project and location.",
+   :pitfalls
+   ["Resource name must follow the pattern `projects/{project}/locations/{location}/intelligenceFindings/{intelligence_finding}`."
+    "Throws API exceptions if the resource is not found rather than returning nil."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getIntelligenceFinding"},
+   :preferred
+   ["(gcp.storage-control/get-intelligence-finding {:name \"projects/my-project/locations/us-central1/intelligenceFindings/finding-123\"})"
+    "(gcp.storage-control/get-intelligence-finding nil {:name \"projects/my-project/locations/us-central1/intelligenceFindings/finding-123\"})"],
+   :examples-code
+   [";; Fetch an intelligence finding resource using a request map\n(gcp.storage-control/get-intelligence-finding\n {:name \"projects/my-project/locations/us-central1/intelligenceFindings/finding-123\"})"]},
   gcp.storage-control/get-intelligence-finding-revision
-  {:cmd :gcp.storage-control.core/GetIntelligenceFindingRevision},
+  {:cmd :gcp.storage-control.core/GetIntelligenceFindingRevision,
+   :summary
+   "Gets an IntelligenceFindingRevision resource associated with a project and location.",
+   :pitfalls
+   ["Throws an exception if the intelligence finding revision does not exist rather than returning nil."
+    "Resource name must follow the format `projects/{project}/locations/{location}/intelligenceFindings/{intelligence_finding}/revisions/{revision}`."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getIntelligenceFindingRevision"},
+   :preferred
+   ["(gcp.storage-control/get-intelligence-finding-revision {:name \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding/revisions/rev1\"})"
+    "(gcp.storage-control/get-intelligence-finding-revision {:request {:name \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding/revisions/rev1\"}})"],
+   :examples-code
+   [";; Retrieve an IntelligenceFindingRevision resource by name\n(gcp.storage-control/get-intelligence-finding-revision\n {:name \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding/revisions/rev1\"})"]},
   gcp.storage-control/get-managed-folder
-  {:cmd :gcp.storage-control.core/GetManagedFolder},
+  {:cmd :gcp.storage-control.core/GetManagedFolder,
+   :summary "Returns metadata for the specified managed folder.",
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getManagedFolder"},
+   :preferred
+   ["(gcp.storage-control/get-managed-folder {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"})"
+    "(gcp.storage-control/get-managed-folder nil {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"})"],
+   :examples-code
+   [";; Get managed folder metadata with conditional metageneration checks\n(gcp.storage-control/get-managed-folder\n  {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"\n   :ifMetagenerationMatch 1043427781\n   :ifMetagenerationNotMatch 1025430873\n   :requestId \"requestId693933066\"})"]},
   gcp.storage-control/get-operations-client
-  {:cmd :gcp.storage-control.core/GetOperationsClient},
+  {:cmd :gcp.storage-control.core/GetOperationsClient,
+   :summary
+   "Returns the OperationsClient that can be used to query the status of a long-running operation returned by another API method call.",
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getOperationsClient"},
+   :semantics #{:pure-local :read-only}},
   gcp.storage-control/get-organization-intelligence-config
-  {:cmd :gcp.storage-control.core/GetOrganizationIntelligenceConfig},
+  {:cmd :gcp.storage-control.core/GetOrganizationIntelligenceConfig,
+   :summary
+   "Returns the Organization scoped singleton IntelligenceConfig resource.",
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getOrganizationIntelligenceConfig"},
+   :preferred
+   ["(gcp.storage-control/get-organization-intelligence-config {:request {:name \"organizations/123456/locations/global/intelligenceConfig\"}})"],
+   :examples-code
+   ["(gcp.storage-control/get-organization-intelligence-config {:request {:name \"organizations/123456/locations/global/intelligenceConfig\"}})\n;; => {:name \"organizations/123456/locations/global/intelligenceConfig\"}"]},
   gcp.storage-control/get-project-intelligence-config
-  {:cmd :gcp.storage-control.core/GetProjectIntelligenceConfig},
+  {:cmd :gcp.storage-control.core/GetProjectIntelligenceConfig,
+   :summary
+   "Returns the project-scoped singleton IntelligenceConfig resource.",
+   :pitfalls
+   ["Throws an exception if the resource is not found or required permissions are missing."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getProjectIntelligenceConfig"},
+   :preferred
+   ["(gcp.storage-control/get-project-intelligence-config {:name \"projects/my-project/locations/global/intelligenceConfig\"})"
+    "(gcp.storage-control/get-project-intelligence-config nil {:name \"projects/my-project/locations/global/intelligenceConfig\"})"],
+   :examples-code
+   [";; Fetch the IntelligenceConfig resource for a project\n(gcp.storage-control/get-project-intelligence-config\n  {:name \"projects/my-project/locations/global/intelligenceConfig\"})"
+    ";; Fetch using explicit client (nil uses default) and request map\n(gcp.storage-control/get-project-intelligence-config\n  nil\n  {:name \"projects/my-project/locations/global/intelligenceConfig\"})"]},
   gcp.storage-control/get-rapid-cache
-  {:cmd :gcp.storage-control.core/GetRapidCache},
+  {:cmd :gcp.storage-control.core/GetRapidCache,
+   :summary "Gets details for a Storage Control Rapid Cache instance.",
+   :pitfalls
+   ["Requires resource name in format `projects/{project}/buckets/{bucket}/rapidCaches/{rapid_cache}`."
+    "Throws an exception if the specified Rapid Cache does not exist."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getRapidCache"},
+   :preferred
+   ["(gcp.storage-control/get-rapid-cache {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"
+    "(gcp.storage-control/get-rapid-cache nil {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\", :requestId \"req-123\"})"],
+   :examples-code
+   [";; Get Rapid Cache details by resource name\n(gcp.storage-control/get-rapid-cache\n  {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"]},
   gcp.storage-control/get-storage-layout
-  {:cmd :gcp.storage-control.core/GetStorageLayout},
+  {:cmd :gcp.storage-control.core/GetStorageLayout,
+   :summary
+   "Returns the storage layout configuration for a specified Cloud Storage bucket.",
+   :pitfalls
+   ["The name field must follow the exact resource format `projects/{project}/buckets/{bucket}/storageLayout`."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "getStorageLayout"},
+   :preferred
+   ["(gcp.storage-control/get-storage-layout {:name \"projects/my-project/buckets/my-bucket/storageLayout\"})"
+    "(gcp.storage-control/get-storage-layout nil {:name \"projects/my-project/buckets/my-bucket/storageLayout\"})"],
+   :examples-code
+   [";; Fetch storage layout configuration for a bucket\n(gcp.storage-control/get-storage-layout\n  {:name \"projects/my-project/buckets/my-bucket/storageLayout\"})"]},
   gcp.storage-control/list-anywhere-caches
-  {:cmd :gcp.storage-control.core/ListAnywhereCaches},
+  {:cmd :gcp.storage-control.core/ListAnywhereCaches,
+   :summary "Lists Anywhere Cache instances for a given bucket.",
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "listAnywhereCaches"},
+   :preferred
+   ["(gcp.storage-control/list-anywhere-caches {:parent \"projects/_/buckets/my-bucket\"})"
+    "(gcp.storage-control/list-anywhere-caches nil {:parent \"projects/_/buckets/my-bucket\"})"],
+   :examples-code
+   [";; List Anywhere Caches for a bucket with a page size limit\n(gcp.storage-control/list-anywhere-caches {:parent \"projects/_/buckets/my-bucket\" :pageSize 50})"]},
   gcp.storage-control/list-folders
-  {:cmd :gcp.storage-control.core/ListFolders},
+  {:cmd :gcp.storage-control.core/ListFolders,
+   :summary
+   "Retrieves a list of folders within a hierarchical namespace-enabled bucket.",
+   :pitfalls
+   ["Only applicable to buckets with hierarchical namespaces enabled."],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "listFolders"},
+   :preferred
+   ["(gcp.storage-control/list-folders {:request {:parent \"projects/_/buckets/my-bucket\"}})"],
+   :examples-code
+   [";; List folders in a hierarchical namespace bucket with a prefix\n(gcp.storage-control/list-folders {:request {:parent \"projects/_/buckets/my-bucket\" :prefix \"folder-prefix/\"}})"]},
   gcp.storage-control/list-intelligence-finding-revisions
-  {:cmd :gcp.storage-control.core/ListIntelligenceFindingRevisions},
+  {:cmd :gcp.storage-control.core/ListIntelligenceFindingRevisions,
+   :summary "Lists all revisions of an IntelligenceFinding resource.",
+   :pitfalls
+   ["The `:parent` field must strictly follow the format `projects/{project}/locations/{location}/intelligenceFindings/{intelligence_finding}`."
+    "Pagination requires passing `:pageToken` from the previous response to fetch subsequent pages."],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "listIntelligenceFindingRevisions"},
+   :preferred
+   ["(gcp.storage-control/list-intelligence-finding-revisions {:parent \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding\"})"
+    "(gcp.storage-control/list-intelligence-finding-revisions {:request {:parent \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding\" :pageSize 50}})"],
+   :examples-code
+   [";; List intelligence finding revisions with page size limit\n(gcp.storage-control/list-intelligence-finding-revisions\n  {:parent \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding\"\n   :pageSize 50})"]},
   gcp.storage-control/list-intelligence-findings
-  {:cmd :gcp.storage-control.core/ListIntelligenceFindings},
+  {:cmd :gcp.storage-control.core/ListIntelligenceFindings,
+   :summary
+   "Lists the IntelligenceFinding resources associated with a specified project and location.",
+   :pitfalls
+   ["Returns a paged result iterable; pass :pageToken from previous responses to iterate through results."],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "listIntelligenceFindings"},
+   :preferred
+   ["(gcp.storage-control/list-intelligence-findings {:parent \"projects/my-project/locations/global\"})"
+    "(gcp.storage-control/list-intelligence-findings nil {:parent \"projects/my-project/locations/global\", :pageSize 50})"],
+   :examples-code
+   [";; List intelligence findings for a location in a project using a request map\n(gcp.storage-control/list-intelligence-findings {:parent \"projects/my-project/locations/global\"})"
+    ";; List intelligence findings with filtering and pagination using default client\n(gcp.storage-control/list-intelligence-findings nil {:parent \"projects/my-project/locations/global\"\n                                                      :filter \"type = \\\"EXACT\\\"\"\n                                                      :pageSize 50})"]},
   gcp.storage-control/list-managed-folders
-  {:cmd :gcp.storage-control.core/ListManagedFolders},
+  {:cmd :gcp.storage-control.core/ListManagedFolders,
+   :summary
+   "Retrieves a list of managed folders for a specified Google Cloud Storage bucket.",
+   :pitfalls
+   ["The parent field must be a valid bucket resource name (e.g., 'projects/_/buckets/my-bucket')."
+    "Request map keys must use camelCase."],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "listManagedFolders"},
+   :preferred
+   ["(gcp.storage-control/list-managed-folders {:parent \"projects/_/buckets/my-bucket\"})"
+    "(gcp.storage-control/list-managed-folders nil {:parent \"projects/_/buckets/my-bucket\", :pageSize 100})"],
+   :examples-code
+   [";; List managed folders in a bucket\n(gcp.storage-control/list-managed-folders {:parent \"projects/_/buckets/my-bucket\"})"
+    ";; List managed folders matching a prefix with an explicit client\n(gcp.storage-control/list-managed-folders nil {:parent \"projects/_/buckets/my-bucket\", :prefix \"docs/\", :pageSize 50})"]},
   gcp.storage-control/list-rapid-caches
-  {:cmd :gcp.storage-control.core/ListRapidCaches},
+  {:cmd :gcp.storage-control.core/ListRapidCaches,
+   :summary
+   "Lists Rapid Cache instances for a specified Google Cloud Storage bucket.",
+   :pitfalls
+   ["Use camelCase keys for request fields (:parent, :pageSize, :pageToken, :requestId)."],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "listRapidCaches"},
+   :preferred
+   ["(gcp.storage-control/list-rapid-caches {:parent \"projects/my-project/buckets/my-bucket\"})"
+    "(gcp.storage-control/list-rapid-caches nil {:parent \"projects/my-project/buckets/my-bucket\"})"],
+   :examples-code
+   [";; List rapid caches for a bucket using default client\n(gcp.storage-control/list-rapid-caches {:parent \"projects/my-project/buckets/my-bucket\"})"
+    ";; List rapid caches with a specific page size\n(gcp.storage-control/list-rapid-caches {:parent \"projects/my-project/buckets/my-bucket\"\n                                         :pageSize 50})"]},
   gcp.storage-control/pause-anywhere-cache
-  {:cmd :gcp.storage-control.core/PauseAnywhereCache},
+  {:cmd :gcp.storage-control.core/PauseAnywhereCache,
+   :summary
+   "Pauses an Anywhere Cache instance in Google Cloud Storage Control.",
+   :pitfalls
+   ["Resource name must follow the pattern `projects/{project}/buckets/{bucket}/anywhereCaches/{anywhere_cache}`."
+    "Pass `requestId` if request idempotency is required."],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "pauseAnywhereCache"},
+   :preferred
+   ["(gcp.storage-control/pause-anywhere-cache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"
+    "(gcp.storage-control/pause-anywhere-cache nil {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
+   :examples-code
+   [";; Pause an Anywhere Cache instance by resource name\n(gcp.storage-control/pause-anywhere-cache\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"]},
   gcp.storage-control/rename-folder-async
-  {:cmd :gcp.storage-control.core/RenameFolderAsync},
+  {:cmd :gcp.storage-control.core/RenameFolderAsync,
+   :summary
+   "Asynchronously renames a source folder to a destination folder in a hierarchical namespace enabled bucket.",
+   :pitfalls
+   ["Only applicable to buckets with hierarchical namespace enabled."
+    "Source and destination folders are locked until the long-running operation completes."
+    "Returns an OperationFuture; dereferencing `.get` will block until operation completion or throw on error."],
+   :semantics #{:async :update},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "renameFolderAsync"},
+   :preferred
+   ["(gcp.storage-control/rename-folder-async {:name \"projects/my-project/buckets/my-bucket/folders/source-folder\" :destinationFolderId \"destination-folder\"})"
+    "(gcp.storage-control/rename-folder-async nil {:name \"projects/my-project/buckets/my-bucket/folders/source-folder\" :destinationFolderId \"destination-folder\"})"],
+   :examples-code
+   [";; Initiate an asynchronous folder rename operation\n(gcp.storage-control/rename-folder-async {:name \"projects/my-project/buckets/my-bucket/folders/old-folder\" :destinationFolderId \"new-folder\"})"]},
   gcp.storage-control/resume-anywhere-cache
-  {:cmd :gcp.storage-control.core/ResumeAnywhereCache},
+  {:cmd :gcp.storage-control.core/ResumeAnywhereCache,
+   :summary
+   "Resumes a disabled or paused Anywhere Cache instance for a Cloud Storage bucket.",
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "resumeAnywhereCache"},
+   :preferred
+   ["(gcp.storage-control/resume-anywhere-cache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"
+    "(gcp.storage-control/resume-anywhere-cache nil {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
+   :examples-code
+   [";; Resume a paused Anywhere Cache instance\n(gcp.storage-control/resume-anywhere-cache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"]},
   gcp.storage-control/set-iam-policy
-  {:cmd :gcp.storage-control.core/SetIamPolicy},
+  {:cmd :gcp.storage-control.core/SetIamPolicy,
+   :summary
+   "Updates the IAM policy for a specified Cloud Storage bucket or managed folder.",
+   :pitfalls
+   ["Resource paths in the request must be formatted as `projects/_/buckets/{bucket}` for buckets, or `projects/_/buckets/{bucket}/managedFolders/{managedFolder}` for managed folders."
+    "Passing an empty policy is valid in IAM but may be rejected by specific Google Cloud services."],
+   :semantics #{:sync :blocking :admin-iam},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "setIamPolicy"},
+   :preferred
+   ["(gcp.storage-control/set-iam-policy {:request (com.google.iam.v1.SetIamPolicyRequest/getDefaultInstance)})"
+    "(gcp.storage-control/set-iam-policy {:endpoint \"storage.googleapis.com:443\"} (com.google.iam.v1.SetIamPolicyRequest/getDefaultInstance))"],
+   :examples-code
+   [";; Set IAM policy using a command map containing a request object\n(gcp.storage-control/set-iam-policy\n  {:request (com.google.iam.v1.SetIamPolicyRequest/getDefaultInstance)})"]},
   gcp.storage-control/summarize-intelligence-findings
-  {:cmd :gcp.storage-control.core/SummarizeIntelligenceFindings},
+  {:cmd :gcp.storage-control.core/SummarizeIntelligenceFindings,
+   :summary
+   "Summarizes intelligence findings for a specified organization, folder, or project location.",
+   :pitfalls
+   ["The parent scope path must match `organizations/{organization}/locations/{location}`, `folders/{folder}/locations/{location}`, or `projects/{project}/locations/{location}`."
+    "The maximum page size value is 100; values greater than 100 are automatically coerced to 100 by the API."],
+   :semantics #{:lazy :read-only},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "summarizeIntelligenceFindings"},
+   :preferred
+   ["(gcp.storage-control/summarize-intelligence-findings {:parent \"projects/my-project/locations/us-central1\"})"
+    "(gcp.storage-control/summarize-intelligence-findings {:request {:parent \"projects/my-project/locations/us-central1\", :pageSize 50, :resourceScope \"PROJECT\"}})"],
+   :examples-code
+   [";; Summarize intelligence findings for a project scope\n(gcp.storage-control/summarize-intelligence-findings\n {:parent \"projects/my-project/locations/us-central1\"\n  :pageSize 50\n  :resourceScope \"PROJECT\"})"]},
   gcp.storage-control/test-iam-permissions
-  {:cmd :gcp.storage-control.core/TestIamPermissions},
+  {:cmd :gcp.storage-control.core/TestIamPermissions,
+   :summary
+   "Tests whether the caller holds specified IAM permissions on a Storage Control bucket, object, or managed folder resource.",
+   :pitfalls
+   [":request requires an explicit `com.google.iam.v1.TestIamPermissionsRequest` Java object instance rather than a plain Clojure map."
+    "Resource names must follow `projects/_/buckets/{bucket}`, `projects/_/buckets/{bucket}/objects/{object}`, or `projects/_/buckets/{bucket}/managedFolders/{managedFolder}` format."
+    "Wildcard characters (such as `*` or `storage.*`) are not supported in permission names."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://cloud.google.com/iam/docs/overview#permissions"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "testIamPermissions"},
+   :preferred
+   ["(gcp.storage-control/test-iam-permissions {:request (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket\") (.addPermissions \"storage.buckets.get\") (.build))})"
+    "(gcp.storage-control/test-iam-permissions nil (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket\") (.addPermissions \"storage.buckets.get\") (.build)))"],
+   :examples-code
+   [";; Test IAM permissions on a Cloud Storage bucket using a command map\n(gcp.storage-control/test-iam-permissions {:request (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket\") (.addPermissions \"storage.buckets.get\") (.build))})"
+    ";; Test IAM permissions specifying a client argument\n(gcp.storage-control/test-iam-permissions nil (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket/objects/sample-object\") (.addPermissions \"storage.objects.get\") (.build)))"]},
   gcp.storage-control/update-anywhere-cache-async
-  {:cmd :gcp.storage-control.core/UpdateAnywhereCacheAsync},
+  {:cmd :gcp.storage-control.core/UpdateAnywhereCacheAsync,
+   :summary
+   "Asynchronously updates an Anywhere Cache instance, returning an OperationFuture. Mutable fields include `ttl` and `admissionPolicy`.",
+   :pitfalls
+   ["`updateMask` is required and must be passed as a vector of field paths (e.g., `[\"ttl\"]`), not a Protobuf map."
+    "Field names in `updateMask` use camelCase strings corresponding to the request fields."
+    "Requests fail if `pendingUpdate` is true on the cache instance."],
+   :semantics #{:async :update},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "updateAnywhereCacheAsync"},
+   :preferred
+   ["(gcp.storage-control/update-anywhere-cache-async {:request {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]}})"
+    "(gcp.storage-control/update-anywhere-cache-async {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]})"],
+   :examples-code
+   [";; Asynchronously update the TTL of an Anywhere Cache instance\n(gcp.storage-control/update-anywhere-cache-async {:request {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]}})"
+    ";; Asynchronously update the admission policy using a direct request map\n(gcp.storage-control/update-anywhere-cache-async {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :admissionPolicy \"admit-on-second-miss\"} :updateMask [\"admissionPolicy\"]})"]},
   gcp.storage-control/update-folder-intelligence-config
-  {:cmd :gcp.storage-control.core/UpdateFolderIntelligenceConfig},
+  {:cmd :gcp.storage-control.core/UpdateFolderIntelligenceConfig,
+   :summary
+   "Updates the folder-scoped singleton IntelligenceConfig resource.",
+   :pitfalls
+   ["Requires both :intelligenceConfig and :updateMask fields in the update request."
+    ":updateMask must be a vector of field path strings (e.g. [\"edition_config\"])."],
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "updateFolderIntelligenceConfig"},
+   :preferred
+   ["(gcp.storage-control/update-folder-intelligence-config {:request {:intelligenceConfig {:name \"folders/123456/locations/global/intelligenceConfig\" :editionConfig \"STANDARD\"} :updateMask [\"edition_config\"]}})"
+    "(gcp.storage-control/update-folder-intelligence-config nil {:intelligenceConfig {:name \"folders/123456/locations/global/intelligenceConfig\" :editionConfig \"STANDARD\"} :updateMask [\"edition_config\"]})"],
+   :examples-code
+   [";; Update folder intelligence config using the single-arg cmd map format\n(gcp.storage-control/update-folder-intelligence-config\n  {:request {:intelligenceConfig {:name \"folders/123456/locations/global/intelligenceConfig\"\n                                   :editionConfig \"STANDARD\"}\n             :updateMask [\"edition_config\"]}})"]},
   gcp.storage-control/update-managed-folder
-  {:cmd :gcp.storage-control.core/UpdateManagedFolder},
+  {:cmd :gcp.storage-control.core/UpdateManagedFolder,
+   :summary
+   "Updates a managed folder. Currently, this RPC only supports updating the `rapid_cache_config` field.",
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "updateManagedFolder"},
+   :preferred
+   ["(gcp.storage-control/update-managed-folder {:request {:managedFolder {:name \"projects/_/buckets/my-bucket/managedFolders/my-folder\"}}})"]},
   gcp.storage-control/update-organization-intelligence-config
-  {:cmd
-   :gcp.storage-control.core/UpdateOrganizationIntelligenceConfig},
+  {:cmd :gcp.storage-control.core/UpdateOrganizationIntelligenceConfig,
+   :summary
+   "Updates the organization-scoped IntelligenceConfig resource.",
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "updateOrganizationIntelligenceConfig"},
+   :pitfalls
+   ["FieldMask updateMask must be supplied as a vector of field path strings, e.g. [\"edition_config\"]."
+    "The resource name must follow the pattern organizations/{org_id}/locations/global/intelligenceConfig."],
+   :preferred
+   ["(gcp.storage-control/update-organization-intelligence-config {:request {:intelligenceConfig {:name \"organizations/123456789/locations/global/intelligenceConfig\" :editionConfig \"STANDARD\"} :updateMask [\"edition_config\"]}})"
+    "(gcp.storage-control/update-organization-intelligence-config nil {:intelligenceConfig {:name \"organizations/123456789/locations/global/intelligenceConfig\" :editionConfig \"STANDARD\"} :updateMask [\"edition_config\"]})"],
+   :examples-code
+   [";; Update organization intelligence config using a command map\n(gcp.storage-control/update-organization-intelligence-config\n  {:request {:intelligenceConfig {:name \"organizations/123456789/locations/global/intelligenceConfig\"\n                                   :editionConfig \"STANDARD\"}\n             :updateMask [\"edition_config\"]\n             :requestId \"req-123\"}})"
+    ";; Update organization intelligence config using explicit client settings and request map\n(gcp.storage-control/update-organization-intelligence-config\n  {:endpoint \"storage.googleapis.com:443\"}\n  {:intelligenceConfig {:name \"organizations/123456789/locations/global/intelligenceConfig\"\n                        :editionConfig \"STANDARD\"}\n   :updateMask [\"edition_config\"]})"]},
   gcp.storage-control/update-project-intelligence-config
-  {:cmd :gcp.storage-control.core/UpdateProjectIntelligenceConfig},
+  {:cmd :gcp.storage-control.core/UpdateProjectIntelligenceConfig,
+   :summary
+   "Updates the Project scoped singleton IntelligenceConfig resource.",
+   :semantics #{:update :sync :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "updateProjectIntelligenceConfig"}},
   gcp.storage-control/update-rapid-cache-async
-  {:cmd :gcp.storage-control.core/UpdateRapidCacheAsync},
+  {:cmd :gcp.storage-control.core/UpdateRapidCacheAsync,
+   :summary "Updates a Rapid Cache instance asynchronously.",
+   :pitfalls
+   ["Starts a long-running operation; use operation polling to wait for completion."
+    "Not specifying any fields in `updateMask` is an error."],
+   :semantics #{:async :update},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "updateRapidCacheAsync"}},
   gcp.storage-control/view-object-full-context
-  {:cmd :gcp.storage-control.core/ViewObjectFullContext}},
+  {:cmd :gcp.storage-control.core/ViewObjectFullContext,
+   :summary
+   "Retrieves the full content of an object context, including its key, value, and any associated extended data for a given context key.",
+   :pitfalls
+   ["Expect camelCase keys in the request map such as :contextKey, :name, and :generation."
+    "The :name parameter must follow the format projects/{project}/buckets/{bucket}/objects/{object}."],
+   :semantics #{:sync :read-only :blocking},
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :java/method
+   {:class "com.google.storage.control.v2.StorageControlClient",
+    :method "viewObjectFullContext"},
+   :preferred
+   ["(gcp.storage-control/view-object-full-context {:contextKey \"my-context-key\" :name \"projects/my-project/buckets/my-bucket/objects/my-object\"})"
+    "(gcp.storage-control/view-object-full-context nil {:contextKey \"my-context-key\" :generation 1000 :name \"projects/my-project/buckets/my-bucket/objects/my-object\"})"],
+   :examples-code
+   [";; Retrieve full object context using a request map\n(gcp.storage-control/view-object-full-context {:contextKey \"custom-context-1\" :name \"projects/my-project/buckets/my-bucket/objects/file.txt\"})"
+    ";; Retrieve full context for a specific generation using default client\n(gcp.storage-control/view-object-full-context nil {:contextKey \"custom-context-1\" :generation 1000 :name \"projects/my-project/buckets/my-bucket/objects/file.txt\"})"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "22794490-9f8b-58e6-be23-94aeacfaf4a2"}}
+  :hash "188eca21-eab8-5e4f-aab0-f804d0a4b3b3"}}

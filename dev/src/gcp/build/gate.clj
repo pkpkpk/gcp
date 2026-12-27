@@ -100,7 +100,8 @@
         hash-info (composite-hash pkg)
         basis     (build-test-basis pkg)
         expr      (str "(do "
-                       "(require 'clojure.test '" test-ns ") "
+                       "(require 'clojure.test 'gcp.global '" test-ns ") "
+                       "(gcp.global/verify-registry!) "
                        "(let [r (if-let [f (resolve '" test-ns "/run-unit-tests)] "
                        "(f) "
                        "(clojure.test/run-tests '" test-ns "))] "

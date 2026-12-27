@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GroundingMetadata"
    :gcp.dev/certification
-     {:base-seed 1797599946156
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405829657
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797599946156 :standard 1797599946157 :stress 1797599946158}
+        {:smoke 1798405829657 :standard 1798405829658 :stress 1798405829659}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:19:07.273567334Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:10:32.181758443Z"}}
   (:require [gcp.genai.types.GroundingChunk :as GroundingChunk]
             [gcp.genai.types.GroundingMetadataSourceFlaggingUri :as
              GroundingMetadataSourceFlaggingUri]

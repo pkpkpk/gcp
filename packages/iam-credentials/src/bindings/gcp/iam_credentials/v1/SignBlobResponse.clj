@@ -4,13 +4,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.iam.credentials.v1.SignBlobResponse"
    :gcp.dev/certification
-     {:base-seed 1798113311190
+     {:base-seed 1798407259976
       :manifest "21899321-1b05-5410-81cc-6cf12d289606"
       :passed-stages
-        {:smoke 1798113311190 :standard 1798113311191 :stress 1798113311192}
+        {:smoke 1798407259976 :standard 1798407259977 :stress 1798407259978}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T11:55:12.086534472Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:34:22.436309858Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.iam.credentials.v1 SignBlobResponse

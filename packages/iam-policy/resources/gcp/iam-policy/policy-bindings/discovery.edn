@@ -10,7 +10,17 @@
    :returns {:doc "OperationFuture<PolicyBinding, OperationMetadata>"},
    :java/method
    {:class "com.google.iam.v3.PolicyBindingsClient",
-    :method "createPolicyBindingAsync"}},
+    :method "createPolicyBindingAsync"},
+   :summary
+   "Creates a policy binding and returns a long-running operation. Callers will need the IAM permissions on both the policy and target.",
+   :pitfalls
+   ["The policy binding ID must start with a lowercase letter followed by up to 62 lowercase letters, numbers, hyphens, or dots, matching /[a-z][a-z0-9-\\.]{2,62}/."],
+   :examples-code [";; Create a policy binding asynchronously"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-policy.policy-bindings/delete-policy-binding-async
   {:cmd :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync,
    :group :policy-bindings,
@@ -18,7 +28,23 @@
    :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
    :java/method
    {:class "com.google.iam.v3.PolicyBindingsClient",
-    :method "deletePolicyBindingAsync"}},
+    :method "deletePolicyBindingAsync"},
+   :summary
+   "Deletes a policy binding asynchronously and returns a long-running operation future.",
+   :pitfalls
+   ["Callers need IAM permissions on both the policy and target; after deletion, the policy no longer applies to the target."
+    "Long-running operation failures surface through `get()` as an `ExecutionException` wrapping an `ApiException`."],
+   :preferred
+   ["(gcp.iam-policy.policy-bindings/delete-policy-binding-async {:request {:name \"projects/my-project/locations/global/policyBindings/my-binding\"}})"
+    "(gcp.iam-policy.policy-bindings/delete-policy-binding-async \"projects/my-project/locations/global/policyBindings/my-binding\")"],
+   :examples-code
+   [";; Delete a policy binding asynchronously by resource name\n(gcp.iam-policy.policy-bindings/delete-policy-binding-async \"projects/my-project/locations/global/policyBindings/my-binding\")"
+    ";; Delete a policy binding using a request map with an etag and validation check\n(gcp.iam-policy.policy-bindings/delete-policy-binding-async {:request {:name \"projects/my-project/locations/global/policyBindings/my-binding\" :etag \"etag3123477\" :validateOnly true}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-policy.policy-bindings/get-policy-binding
   {:cmd :gcp.iam-policy.policy-bindings.core/GetPolicyBinding,
    :group :policy-bindings,
@@ -26,7 +52,15 @@
    :returns {:schema :gcp.iam-policy.v3/PolicyBinding},
    :java/method
    {:class "com.google.iam.v3.PolicyBindingsClient",
-    :method "getPolicyBinding"}},
+    :method "getPolicyBinding"},
+   :summary "Gets a policy binding by name.",
+   :preferred
+   ["(gcp.iam-policy.policy-bindings/get-policy-binding \"projects/my-project/locations/global/policyBindings/my-binding\")"
+    "(gcp.iam-policy.policy-bindings/get-policy-binding nil {:name \"projects/my-project/locations/global/policyBindings/my-binding\"})"],
+   :examples-code
+   [";; Get a policy binding by resource name\n(gcp.iam-policy.policy-bindings/get-policy-binding \"projects/my-project/locations/global/policyBindings/my-binding\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-policy.policy-bindings/list-policy-bindings
   {:cmd :gcp.iam-policy.policy-bindings.core/ListPolicyBindings,
    :group :policy-bindings,
@@ -35,7 +69,16 @@
    {:collection :lazy-seq, :schema :gcp.iam-policy.v3/PolicyBinding},
    :java/method
    {:class "com.google.iam.v3.PolicyBindingsClient",
-    :method "listPolicyBindings"}},
+    :method "listPolicyBindings"},
+   :summary "Lists policy bindings.",
+   :preferred
+   ["(gcp.iam-policy.policy-bindings/list-policy-bindings \"projects/my-project/locations/global\")"
+    "(gcp.iam-policy.policy-bindings/list-policy-bindings {:parent \"projects/my-project/locations/global\" :pageSize 50})"],
+   :examples-code
+   [";; List policy bindings for a project location\n(gcp.iam-policy.policy-bindings/list-policy-bindings \"projects/my-project/locations/global\")"
+    "(gcp.iam-policy.policy-bindings/list-policy-bindings {:parent \"projects/my-project/locations/global\" :pageSize 10 :filter \"target:ex*\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-policy.policy-bindings/search-target-policy-bindings
   {:cmd
    :gcp.iam-policy.policy-bindings.core/SearchTargetPolicyBindings,
@@ -45,7 +88,20 @@
    {:collection :lazy-seq, :schema :gcp.iam-policy.v3/PolicyBinding},
    :java/method
    {:class "com.google.iam.v3.PolicyBindingsClient",
-    :method "searchTargetPolicyBindings"}},
+    :method "searchTargetPolicyBindings"},
+   :summary
+   "Search policy bindings by target. Returns all policy binding objects bound directly to target.",
+   :pitfalls
+   ["Returns a lazy sequence; operations executing the RPC may throw during iteration if credentials or permissions are invalid."
+    "The filter parameter supports only 'policy_kind=PRINCIPAL_ACCESS_BOUNDARY' or 'policy_kind=ACCESS'."],
+   :preferred
+   ["(gcp.iam-policy.policy-bindings/search-target-policy-bindings {:parent \"projects/my-project/locations/global\" :target \"//cloudresourcemanager.googleapis.com/projects/123456789\"})"
+    "(gcp.iam-policy.policy-bindings/search-target-policy-bindings \"projects/my-project/locations/global\" \"//cloudresourcemanager.googleapis.com/projects/123456789\")"],
+   :examples-code
+   [";; Search policy bindings by target using parent and target strings\n(gcp.iam-policy.policy-bindings/search-target-policy-bindings \"projects/123456789/locations/global\" \"//cloudresourcemanager.googleapis.com/projects/123456789\")"
+    ";; Search policy bindings using a request map\n(gcp.iam-policy.policy-bindings/search-target-policy-bindings {:parent \"projects/123456789/locations/global\" :target \"//cloudresourcemanager.googleapis.com/projects/123456789\" :filter \"policy_kind=ACCESS\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-policy.policy-bindings/update-policy-binding-async
   {:cmd :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync,
    :group :policy-bindings,
@@ -53,8 +109,23 @@
    :returns {:doc "OperationFuture<PolicyBinding, OperationMetadata>"},
    :java/method
    {:class "com.google.iam.v3.PolicyBindingsClient",
-    :method "updatePolicyBindingAsync"}}},
+    :method "updatePolicyBindingAsync"},
+   :summary
+   "Asynchronously updates an IAM policy binding and returns a long-running operation.",
+   :pitfalls
+   ["Returns an OperationFuture; dereferencing or calling `.get()` blocks until operation completion."
+    "The `target` and `policy` fields in a policy binding are immutable and cannot be changed during an update."],
+   :preferred
+   ["(gcp.iam-policy.policy-bindings/update-policy-binding-async nil {:policyBinding {:name \"projects/123456789/locations/global/policyBindings/my-binding\" :policy \"locations/global/principalAccessBoundaryPolicies/my-pab\" :target {:principalSet \"//cloudresourcemanager.googleapis.com/projects/123456789\"}}})"],
+   :examples-code
+   [";; Update a policy binding asynchronously using a 1-arg command map\n(gcp.iam-policy.policy-bindings/update-policy-binding-async\n  {:request {:policyBinding {:name \"projects/123456789/locations/global/policyBindings/my-binding\"\n                             :policy \"locations/global/principalAccessBoundaryPolicies/my-pab\"\n                             :target {:principalSet \"//cloudresourcemanager.googleapis.com/projects/123456789\"}}\n             :validateOnly true}})"
+    ";; Update a policy binding using client and request args\n(gcp.iam-policy.policy-bindings/update-policy-binding-async\n  nil\n  {:policyBinding {:name \"projects/123456789/locations/global/policyBindings/my-binding\"\n                   :policy \"locations/global/principalAccessBoundaryPolicies/my-pab\"\n                   :target {:principalSet \"//cloudresourcemanager.googleapis.com/projects/123456789\"}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0445bc9f-67b2-5f02-a5a6-6cbca134b7be"}}
+  :hash "0a89c88f-e538-548d-80ab-544e2bb0fbe6"}}

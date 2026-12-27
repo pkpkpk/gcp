@@ -1,0 +1,498 @@
+[{:stage :triage,
+  :fqcn "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+  :method "deleteJob",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.957449954096713,
+    :noul 0.957449954096713,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 3.0894072094606745E-4,
+     :streaming_channel 7.513404891590571E-5,
+     :async_future 0.0014162998305919316,
+     :lazy_paged 2.308564736405552E-4,
+     :sync_blocking 0.9979687689259055},
+    :confidence 0.9979687689259055,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8574820251062876,
+    :noul 0.1425179748937124,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7497790180782861,
+    :noul 0.7497790180782861,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8103147759821765,
+    :noul 0.1896852240178235,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:adequate 0.04938975117931896,
+     :minimal 0.2838614063178235,
+     :rich 0.02070946552663086,
+     :stub_or_missing 0.6460393769762267},
+    :confidence 0.6460393769762267,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9726285585003763,
+    :noul 0.02737144149962372,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:destructive 0.9988169995783039,
+     :create_or_write 1.4334509869088317E-4,
+     :admin_iam 3.6067879532401214E-5,
+     :read_only 3.792171916511227E-5,
+     :update_or_mutate 9.656657243077666E-4},
+    :confidence 0.9988169995783039,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:00:58.988011990Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+  :method "getJob",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9633576474832329,
+    :noul 0.9633576474832329,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 3.4221122620164724E-5,
+     :lazy_paged 4.7151975416810025E-4,
+     :sync_blocking 0.9984620063780661,
+     :pure_local 6.233844523253069E-5,
+     :async_future 9.699142999129786E-4},
+    :confidence 0.9984620063780661,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8455072230726487,
+    :noul 0.1544927769273513,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.535839271502456,
+    :noul 0.46416072849754403,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7059477158353114,
+    :noul 0.2940522841646886,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.038312405550850984,
+     :stub_or_missing 0.5554662919718005,
+     :adequate 0.0716206972566784,
+     :minimal 0.3346006052206701},
+    :confidence 0.5554662919718005,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9755661158838336,
+    :noul 0.024433884116166413,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 3.598077161518549E-4,
+     :read_only 0.9994418524216145,
+     :create_or_write 1.5030125165090965E-4,
+     :admin_iam 3.254282825995057E-5,
+     :destructive 1.549578232264737E-5},
+    :confidence 0.9994418524216145,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:00:59.203204219Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+  :method "getLocation",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9584828772449471,
+    :noul 0.9584828772449471,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 8.115820656816968E-4,
+     :sync_blocking 0.9980912689552308,
+     :pure_local 1.8629529129601132E-4,
+     :streaming_channel 1.1362140841292098E-4,
+     :async_future 7.97232279378605E-4},
+    :confidence 0.9980912689552308,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7289827180105155,
+    :noul 0.27101728198948455,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5843219705225373,
+    :noul 0.41567802947746274,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5101995188538757,
+    :noul 0.48980048114612434,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.4133131482654183,
+     :stub_or_missing 0.49748314370940894,
+     :adequate 0.04974848179864311,
+     :rich 0.03945522622652974},
+    :confidence 0.49748314370940894,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9831010965936303,
+    :noul 0.016898903406369653,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 4.0523960190756806E-4,
+     :admin_iam 1.9735190412970227E-4,
+     :read_only 0.9989624372240881,
+     :destructive 4.7998241227000286E-5,
+     :update_or_mutate 3.869730286476611E-4},
+    :confidence 0.9989624372240881,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:00:59.344217373Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+  :method "listJobs",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9750740584002064,
+    :noul 0.9750740584002064,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 8.576782317433322E-4,
+     :sync_blocking 0.0393812686280939,
+     :pure_local 2.5849571764814655E-4,
+     :lazy_paged 0.9564038906561643,
+     :async_future 0.0030986667663502354},
+    :confidence 0.9564038906561643,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8612871307573534,
+    :noul 0.13871286924264659,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6056036273060146,
+    :noul 0.39439637269398536,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8257872320600337,
+    :noul 0.17421276793996626,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.019844496118710017,
+     :stub_or_missing 0.8107271380672076,
+     :minimal 0.14449816571778393,
+     :adequate 0.024930200096298434},
+    :confidence 0.8107271380672076,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9654450883328263,
+    :noul 0.034554911667173775,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 2.600033741167134E-5,
+     :admin_iam 9.685647197320246E-5,
+     :read_only 0.9995789161583098,
+     :create_or_write 1.089233786432403E-4,
+     :update_or_mutate 1.8930365366191543E-4},
+    :confidence 0.9995789161583098,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:00:59.457747674Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+  :method "listLocations",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9867901670537964,
+    :noul 0.9867901670537964,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.003429303900278836,
+     :streaming_channel 6.722051310959976E-4,
+     :pure_local 2.8110595283795315E-4,
+     :sync_blocking 0.05273103973199919,
+     :lazy_paged 0.942886345283788},
+    :confidence 0.942886345283788,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7714963502415831,
+    :noul 0.22850364975841686,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8358999957482885,
+    :noul 0.8358999957482885,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5821533262085143,
+    :noul 0.5821533262085143,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:stub_or_missing 0.5974011873366699,
+     :minimal 0.30297634598087353,
+     :rich 0.061199838065195175,
+     :adequate 0.03842262861726141},
+    :confidence 0.5974011873366699,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9574403944746102,
+    :noul 0.042559605525389795,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 3.600603388133158E-4,
+     :update_or_mutate 5.01475721545555E-4,
+     :create_or_write 9.124494566462814E-4,
+     :read_only 0.9980776629287872,
+     :destructive 1.483515542077563E-4},
+    :confidence 0.9980776629287872,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:00:59.542883404Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+  :method "pauseJob",
+  :low-confidence
+  [:has_java_only_caveats
+   :has_non_obvious_precondition
+   :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.967424004773577,
+    :noul 0.967424004773577,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 2.6661018152199603E-5,
+     :sync_blocking 0.99888883739221,
+     :async_future 9.143062996007526E-4,
+     :pure_local 1.6424562260550768E-5,
+     :lazy_paged 1.5377072777647433E-4},
+    :confidence 0.99888883739221,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8196858886889239,
+    :noul 0.18031411131107608,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7019634432231372,
+    :noul 0.7019634432231372,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6064291111565517,
+    :noul 0.6064291111565517,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.011699816441380514,
+     :minimal 0.03898224653817853,
+     :rich 0.6579817337254152,
+     :adequate 0.29133620329502563},
+    :confidence 0.6579817337254152,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5606938713460226,
+    :noul 0.4393061286539774,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 5.58686888439857E-4,
+     :create_or_write 0.004214385729202061,
+     :read_only 0.0013352039634809871,
+     :destructive 0.004814108850020585,
+     :update_or_mutate 0.9890776145688565},
+    :confidence 0.9890776145688565,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:00:59.631299049Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+  :method "resumeJob",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9655567265207055,
+    :noul 0.9655567265207055,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9983369877875344,
+     :streaming_channel 3.294673022890816E-5,
+     :async_future 0.0012359579641693787,
+     :lazy_paged 2.7861668198721174E-4,
+     :pure_local 1.1549083607998184E-4},
+    :confidence 0.9983369877875344,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.855402636678896,
+    :noul 0.1445973633211039,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.798590415023802,
+    :noul 0.798590415023802,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6450391218792759,
+    :noul 0.3549608781207241,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.029177902112729234,
+     :rich 0.5816817024277111,
+     :adequate 0.3354631689205495,
+     :minimal 0.053677226539010074},
+    :confidence 0.5816817024277111,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.752827688265215,
+    :noul 0.24717231173478504,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:read_only 0.0014467759168058276,
+     :update_or_mutate 0.9798787981540034,
+     :destructive 0.0034876362075720634,
+     :create_or_write 0.014334985009934017,
+     :admin_iam 8.518047116848277E-4},
+    :confidence 0.9798787981540034,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:00:59.676509172Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+  :method "runJob",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9690774311250895,
+    :noul 0.9690774311250895,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9869390791182732,
+     :pure_local 1.54997096160913E-4,
+     :async_future 0.01240855158489598,
+     :streaming_channel 1.0978557434554377E-4,
+     :lazy_paged 3.8758662632453915E-4},
+    :confidence 0.9869390791182732,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8740356701414412,
+    :noul 0.12596432985855877,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8114782628703098,
+    :noul 0.8114782628703098,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6975305315315956,
+    :noul 0.30246946846840433,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.4138127964925936,
+     :stub_or_missing 0.0321371570239691,
+     :minimal 0.07529252428776538,
+     :adequate 0.4787575221956721},
+    :confidence 0.4787575221956721,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.959068710446549,
+    :noul 0.04093128955345102,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 0.016048490727115935,
+     :update_or_mutate 0.8725405820123371,
+     :read_only 0.02288642133289715,
+     :create_or_write 0.0869828272247707,
+     :admin_iam 0.0015416787028792137},
+    :confidence 0.8725405820123371,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:00:59.713866343Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+  :method "updateJob",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9439675464583369,
+    :noul 0.9439675464583369,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 2.8781328483363422E-5,
+     :async_future 0.001177494947913772,
+     :sync_blocking 0.9985875138526339,
+     :lazy_paged 1.632013905076154E-4,
+     :pure_local 4.300848046121846E-5},
+    :confidence 0.9985875138526339,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7850507838698192,
+    :noul 0.21494921613018084,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9368563952956663,
+    :noul 0.9368563952956663,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7983171211084855,
+    :noul 0.7983171211084855,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.06959626944226632,
+     :adequate 0.4360877849946511,
+     :rich 0.47463634321958703,
+     :stub_or_missing 0.019679602343495365},
+    :confidence 0.47463634321958703,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5768382769500603,
+    :noul 0.5768382769500603,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 2.870590920697259E-4,
+     :read_only 1.9443108854745074E-4,
+     :destructive 3.564437529385427E-4,
+     :create_or_write 0.014323078255249025,
+     :update_or_mutate 0.9848389878111953},
+    :confidence 0.9848389878111953,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:00:59.766499962Z"}]

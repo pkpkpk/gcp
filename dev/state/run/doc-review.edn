@@ -1,0 +1,1233 @@
+[{:stage :triage,
+  :fqcn "com.google.cloud.run.v2.ServicesClient",
+  :method "getIamPolicy",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9656206465706311,
+    :noul 0.9656206465706311,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9987394259172991,
+     :async_future 9.155867346567226E-4,
+     :pure_local 6.215144715223838E-5,
+     :lazy_paged 2.1861583920940495E-4,
+     :streaming_channel 6.422006168243996E-5},
+    :confidence 0.9987394259172991,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7536146772452047,
+    :noul 0.2463853227547953,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7840735648057617,
+    :noul 0.21592643519423824,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.667212313233131,
+    :noul 0.332787686766869,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.1422917329060783,
+     :minimal 0.29276500812061496,
+     :stub_or_missing 0.05378150015241815,
+     :adequate 0.5111617588208887},
+    :confidence 0.5111617588208887,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9442847963042011,
+    :noul 0.055715203695798854,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 0.0016235434667840464,
+     :create_or_write 9.645080959651549E-4,
+     :destructive 4.8549509046736733E-4,
+     :read_only 0.9525565201756525,
+     :admin_iam 0.044369933171130804},
+    :confidence 0.9525565201756525,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:53.659284677Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.ServicesClient",
+  :method "getService",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9588044053038074,
+    :noul 0.9588044053038074,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 7.225690978312044E-5,
+     :async_future 8.776741383137924E-4,
+     :sync_blocking 0.9986498083796023,
+     :lazy_paged 3.6789414628123323E-4,
+     :streaming_channel 3.2366426019570723E-5},
+    :confidence 0.9986498083796023,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8478983752020698,
+    :noul 0.15210162479793024,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7553385617085863,
+    :noul 0.7553385617085863,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6140341633674502,
+    :noul 0.3859658366325498,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.08068898788949971,
+     :adequate 0.45734440110940244,
+     :minimal 0.21163723514458954,
+     :rich 0.2503293758565084},
+    :confidence 0.45734440110940244,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.981255837279028,
+    :noul 0.01874416272097198,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9997109163382794,
+     :create_or_write 6.942305042442431E-5,
+     :admin_iam 4.487104854965663E-5,
+     :update_or_mutate 1.5121249956241267E-4,
+     :destructive 2.357706318407594E-5},
+    :confidence 0.9997109163382794,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:53.988912293Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.ServicesClient",
+  :method "listServices",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9641767875319446,
+    :noul 0.9641767875319446,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.0025664792771847907,
+     :pure_local 1.7117466515405457E-4,
+     :lazy_paged 0.9597475002725747,
+     :streaming_channel 5.21770039325692E-4,
+     :sync_blocking 0.0369930757457609},
+    :confidence 0.9597475002725747,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8713712018680395,
+    :noul 0.12862879813196043,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5539411426727074,
+    :noul 0.4460588573272926,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8556247229945184,
+    :noul 0.14437527700548153,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.038009663261951106,
+     :stub_or_missing 0.48467364443298505,
+     :minimal 0.3638994382040156,
+     :adequate 0.11341725410104829},
+    :confidence 0.48467364443298505,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9696680908528028,
+    :noul 0.030331909147197245,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 2.2630824233958746E-4,
+     :create_or_write 2.6561972170397114E-4,
+     :read_only 0.9990940562178178,
+     :destructive 3.257931263482913E-4,
+     :admin_iam 8.822269179032804E-5},
+    :confidence 0.9990940562178178,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:54.108158772Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.ServicesClient",
+  :method "setIamPolicy",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9749699893251551,
+    :noul 0.9749699893251551,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 1.42086276117594E-4,
+     :async_future 0.005309333535218437,
+     :sync_blocking 0.9934352765837864,
+     :streaming_channel 3.4048809593544677E-4,
+     :lazy_paged 7.728155089422609E-4},
+    :confidence 0.9934352765837864,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.78066094318597,
+    :noul 0.21933905681402996,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5690229695773106,
+    :noul 0.5690229695773106,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6769510882670444,
+    :noul 0.6769510882670444,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.24469215531449606,
+     :rich 0.11880255544420633,
+     :minimal 0.3519798698004525,
+     :adequate 0.2845254194408452},
+    :confidence 0.3519798698004525,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9421625544038765,
+    :noul 0.05783744559612352,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:update_or_mutate 0.016155391770385108,
+     :create_or_write 0.001828156913642268,
+     :admin_iam 0.9809052357573891,
+     :destructive 6.442477732688278E-4,
+     :read_only 4.6696778531467125E-4},
+    :confidence 0.9809052357573891,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:54.209111790Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.ServicesClient",
+  :method "testIamPermissions",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.964541230054987,
+    :noul 0.964541230054987,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.044854924067965E-4,
+     :async_future 0.0010869462041801095,
+     :lazy_paged 0.0013363038155298642,
+     :pure_local 1.2222140536981142E-4,
+     :sync_blocking 0.9973500430825134},
+    :confidence 0.9973500430825134,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8355655759501687,
+    :noul 0.16443442404983136,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9002229345032696,
+    :noul 0.9002229345032696,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9226910403510314,
+    :noul 0.9226910403510314,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.1442177431391852,
+     :adequate 0.4732191741465175,
+     :minimal 0.3402792381276417,
+     :stub_or_missing 0.04228384458665561},
+    :confidence 0.4732191741465175,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6016335570905864,
+    :noul 0.3983664429094136,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 0.004117263358116134,
+     :create_or_write 0.002386801127410307,
+     :read_only 0.8187634480919707,
+     :admin_iam 0.1736802753781582,
+     :destructive 0.0010522120443446485},
+    :confidence 0.8187634480919707,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:54.315524804Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.JobsClient",
+  :method "getIamPolicy",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9804551073185773,
+    :noul 0.9804551073185773,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 1.8561815444990696E-4,
+     :async_future 0.0012852085944713523,
+     :sync_blocking 0.9984498528074006,
+     :streaming_channel 4.730358788770489E-5,
+     :pure_local 3.201685579035846E-5},
+    :confidence 0.9984498528074006,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7867050692880876,
+    :noul 0.21329493071191244,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6887278731528361,
+    :noul 0.3112721268471638,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8532197437360094,
+    :noul 0.14678025626399063,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.4106682897667946,
+     :stub_or_missing 0.07474218175946495,
+     :adequate 0.41723165576265986,
+     :rich 0.09735787271108066},
+    :confidence 0.41723165576265986,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9655034155057,
+    :noul 0.03449658449430001,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 5.919892660398667E-4,
+     :create_or_write 0.0015667384073316545,
+     :read_only 0.9194771644554781,
+     :admin_iam 0.07555781968594912,
+     :update_or_mutate 0.002806288185201153},
+    :confidence 0.9194771644554781,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:54.684005018Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.JobsClient",
+  :method "getJob",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9740516530115138,
+    :noul 0.9740516530115138,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.7502940865703616E-4,
+     :lazy_paged 0.0016654375582135304,
+     :pure_local 1.0889319314797823E-4,
+     :async_future 0.0014137404730983584,
+     :sync_blocking 0.996636899366883},
+    :confidence 0.996636899366883,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8489477211064179,
+    :noul 0.15105227889358208,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8399347487840542,
+    :noul 0.8399347487840542,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5104438714442596,
+    :noul 0.4895561285557403,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.26991165930659805,
+     :stub_or_missing 0.07411175781169402,
+     :rich 0.1939352803110494,
+     :adequate 0.4620413025706586},
+    :confidence 0.4620413025706586,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9777936456695561,
+    :noul 0.022206354330443955,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 1.1162527263592076E-4,
+     :destructive 1.624874749848269E-5,
+     :admin_iam 2.726478277404817E-5,
+     :update_or_mutate 2.554241110438972E-4,
+     :read_only 0.9995894370860477},
+    :confidence 0.9995894370860477,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:54.823921344Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.JobsClient",
+  :method "setIamPolicy",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9740108080781698,
+    :noul 0.9740108080781698,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 2.195035508198914E-4,
+     :async_future 8.227949850707009E-4,
+     :streaming_channel 7.596786066110986E-5,
+     :sync_blocking 0.9987806664539923,
+     :pure_local 1.0106714945604589E-4},
+    :confidence 0.9987806664539923,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8093290375181605,
+    :noul 0.19067096248183946,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5768831933609816,
+    :noul 0.5768831933609816,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5123049687238218,
+    :noul 0.5123049687238218,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:rich 0.03135895157384871,
+     :stub_or_missing 0.38960974063832293,
+     :minimal 0.4036206258351983,
+     :adequate 0.17541068195263004},
+    :confidence 0.4036206258351983,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9664943449753508,
+    :noul 0.033505655024649174,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:update_or_mutate 0.019836331166917038,
+     :read_only 5.756731963743594E-4,
+     :admin_iam 0.9778661666077854,
+     :destructive 5.238775542964027E-4,
+     :create_or_write 0.001197951474626916},
+    :confidence 0.9778661666077854,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:54.921967592Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.JobsClient",
+  :method "testIamPermissions",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9566736637500838,
+    :noul 0.9566736637500838,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 4.6042582986785665E-4,
+     :lazy_paged 6.136795393858022E-4,
+     :pure_local 1.5121240674304567E-4,
+     :sync_blocking 0.9986967585914105,
+     :streaming_channel 7.79236325927936E-5},
+    :confidence 0.9986967585914105,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8080323363716321,
+    :noul 0.1919676636283679,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8730465751881417,
+    :noul 0.8730465751881417,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.852214489074438,
+    :noul 0.852214489074438,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.45702939093061634,
+     :minimal 0.29237775619576156,
+     :stub_or_missing 0.05702016655318901,
+     :rich 0.19357268632043304},
+    :confidence 0.45702939093061634,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7108013107927029,
+    :noul 0.2891986892072971,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 8.77398837821109E-4,
+     :admin_iam 0.20335704926131315,
+     :create_or_write 0.001801150437955164,
+     :update_or_mutate 0.00606263186677748,
+     :read_only 0.7879017695961331},
+    :confidence 0.7879017695961331,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:55.019590734Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.ExecutionsClient",
+  :method "getExecution",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9697714262534222,
+    :noul 0.9697714262534222,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0022936934699830233,
+     :lazy_paged 8.578233207808068E-4,
+     :sync_blocking 0.996655534477509,
+     :pure_local 7.564299372898295E-5,
+     :streaming_channel 1.1730573799815434E-4},
+    :confidence 0.996655534477509,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8397509524226544,
+    :noul 0.16024904757734562,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6641106172748273,
+    :noul 0.6641106172748273,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6281732011401371,
+    :noul 0.371826798859863,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.2719593046970689,
+     :stub_or_missing 0.05556215457572114,
+     :adequate 0.506530947957647,
+     :minimal 0.16594759276956292},
+    :confidence 0.506530947957647,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9753879256551381,
+    :noul 0.024612074344861956,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 4.195095812688477E-4,
+     :read_only 0.9991976459309383,
+     :create_or_write 2.337690835564593E-4,
+     :admin_iam 9.026776870509993E-5,
+     :destructive 5.880763553127712E-5},
+    :confidence 0.9991976459309383,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:55.274769373Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.TasksClient",
+  :method "getTask",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.975668281913593,
+    :noul 0.975668281913593,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 8.143470978124261E-4,
+     :streaming_channel 1.3237925777364776E-4,
+     :sync_blocking 0.9976194905727166,
+     :pure_local 2.2401904538010148E-4,
+     :async_future 0.0012097640263172681},
+    :confidence 0.9976194905727166,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8609947371286174,
+    :noul 0.13900526287138257,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6887790075843367,
+    :noul 0.6887790075843367,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5926725491958404,
+    :noul 0.4073274508041595,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:rich 0.11759143753600095,
+     :adequate 0.26950751047595856,
+     :minimal 0.359910437240654,
+     :stub_or_missing 0.2529906147473865},
+    :confidence 0.359910437240654,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9802307924605068,
+    :noul 0.019769207539493232,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9992724434283229,
+     :destructive 3.364404132621052E-5,
+     :create_or_write 3.526447136079442E-4,
+     :update_or_mutate 2.7304835524578127E-4,
+     :admin_iam 6.82194614970207E-5},
+    :confidence 0.9992724434283229,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:55.490106366Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.TasksClient",
+  :method "listTasks",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9634146919971257,
+    :noul 0.9634146919971257,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:sync_blocking 0.03009183017676933,
+     :streaming_channel 7.645104008037291E-4,
+     :lazy_paged 0.9659742290340877,
+     :pure_local 1.7177476297516002E-4,
+     :async_future 0.002997655625363985},
+    :confidence 0.9659742290340877,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8367988175272758,
+    :noul 0.1632011824727242,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6415137890353493,
+    :noul 0.35848621096465066,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6002155339781832,
+    :noul 0.3997844660218169,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.43782984020129384,
+     :minimal 0.16372711606332588,
+     :rich 0.3333286961858345,
+     :stub_or_missing 0.06511434754954577},
+    :confidence 0.43782984020129384,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.89614718121977,
+    :noul 0.10385281878023,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 2.2470827368213306E-4,
+     :admin_iam 1.273842961396507E-4,
+     :read_only 0.9989895904813834,
+     :destructive 4.905541150583318E-5,
+     :create_or_write 6.092615372891802E-4},
+    :confidence 0.9989895904813834,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:55.729223706Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.RevisionsClient",
+  :method "getRevision",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9703463232090825,
+    :noul 0.9703463232090825,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.0827451287646191E-4,
+     :sync_blocking 0.9948629013025465,
+     :pure_local 7.962903258020635E-5,
+     :async_future 0.004261328895104835,
+     :lazy_paged 6.878662568919091E-4},
+    :confidence 0.9948629013025465,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8974195892287368,
+    :noul 0.10258041077126323,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7515185577003091,
+    :noul 0.7515185577003091,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5894687002694103,
+    :noul 0.4105312997305897,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.22682522667031593,
+     :minimal 0.2806291873077782,
+     :adequate 0.32382449129089524,
+     :stub_or_missing 0.16872109473101068},
+    :confidence 0.32382449129089524,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9723997847120482,
+    :noul 0.027600215287951764,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 2.4068479380833863E-4,
+     :update_or_mutate 3.295944936140078E-4,
+     :read_only 0.9992520963521889,
+     :admin_iam 1.1420392840776133E-4,
+     :destructive 6.342043198102906E-5},
+    :confidence 0.9992520963521889,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:55.833551432Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.WorkerPoolsClient",
+  :method "getIamPolicy",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9533954316577079,
+    :noul 0.9533954316577079,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.004005736536189781,
+     :pure_local 4.426195538986652E-4,
+     :sync_blocking 0.9942081546405743,
+     :streaming_channel 1.9195864998223835E-4,
+     :lazy_paged 0.001151530619355103},
+    :confidence 0.9942081546405743,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7676308180900917,
+    :noul 0.2323691819099083,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6350588609565759,
+    :noul 0.364941139043424,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7488439700013166,
+    :noul 0.25115602999868336,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.4388812537515813,
+     :rich 0.13798558826503024,
+     :minimal 0.36332801957195243,
+     :stub_or_missing 0.05980513841143591},
+    :confidence 0.4388812537515813,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9584158847235521,
+    :noul 0.04158411527644794,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 9.541407111239971E-4,
+     :admin_iam 0.031145178453849027,
+     :read_only 0.9658204812907412,
+     :update_or_mutate 0.0017092262826652843,
+     :destructive 3.7097326162049266E-4},
+    :confidence 0.9658204812907412,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:55.942957258Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.WorkerPoolsClient",
+  :method "getWorkerPool",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9727976904741945,
+    :noul 0.9727976904741945,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 2.3775936767569234E-4,
+     :streaming_channel 3.972024108058976E-5,
+     :async_future 5.235192748737576E-4,
+     :pure_local 5.2685546002587504E-5,
+     :sync_blocking 0.9991463155703674},
+    :confidence 0.9991463155703674,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8723813212803351,
+    :noul 0.12761867871966492,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8047239770849516,
+    :noul 0.8047239770849516,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5968494953180274,
+    :noul 0.4031505046819725,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.43743678238000194,
+     :rich 0.21862445594394983,
+     :minimal 0.22570894469473846,
+     :stub_or_missing 0.11822981698130952},
+    :confidence 0.43743678238000194,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9690328435078217,
+    :noul 0.030967156492178273,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 5.036180550881188E-4,
+     :read_only 0.9985002697617893,
+     :destructive 1.019789615897203E-4,
+     :update_or_mutate 7.845862805719051E-4,
+     :admin_iam 1.0954694096094139E-4},
+    :confidence 0.9985002697617893,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:56.036827975Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.WorkerPoolsClient",
+  :method "setIamPolicy",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.970614632661568,
+    :noul 0.970614632661568,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 1.210218965371092E-4,
+     :streaming_channel 7.943140063529444E-5,
+     :sync_blocking 0.9982527341779285,
+     :lazy_paged 3.177592392807774E-4,
+     :async_future 0.0012290532856182933},
+    :confidence 0.9982527341779285,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.810636820567568,
+    :noul 0.18936317943243197,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7592949596722385,
+    :noul 0.7592949596722385,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5680268613162851,
+    :noul 0.5680268613162851,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.3717081984709298,
+     :stub_or_missing 0.12780103120825645,
+     :adequate 0.39129532756211555,
+     :rich 0.10919544275869816},
+    :confidence 0.39129532756211555,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9568961407330563,
+    :noul 0.04310385926694369,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:admin_iam 0.9838841060800132,
+     :create_or_write 8.322040377992057E-4,
+     :destructive 5.506012067913164E-4,
+     :update_or_mutate 0.014044931003028775,
+     :read_only 6.881576723675054E-4},
+    :confidence 0.9838841060800132,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:56.130407448Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.WorkerPoolsClient",
+  :method "testIamPermissions",
+  :low-confidence
+  [:has_non_obvious_precondition :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9723676835332478,
+    :noul 0.9723676835332478,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 3.450854488599937E-4,
+     :sync_blocking 0.9991662985768582,
+     :streaming_channel 2.9717033427891833E-5,
+     :pure_local 5.253701208858853E-5,
+     :lazy_paged 4.0636192876528364E-4},
+    :confidence 0.9991662985768582,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8084423654187167,
+    :noul 0.1915576345812833,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9347842713450042,
+    :noul 0.9347842713450042,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5794125232440798,
+    :noul 0.5794125232440798,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.06795849176847352,
+     :rich 0.3027906199346363,
+     :minimal 0.22281839095016232,
+     :adequate 0.40643249734672804},
+    :confidence 0.40643249734672804,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6963898573888947,
+    :noul 0.30361014261110536,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 7.688985715186392E-4,
+     :update_or_mutate 0.005383857419300918,
+     :admin_iam 0.1594875910363499,
+     :create_or_write 0.0024749723057750635,
+     :read_only 0.8318846806670556},
+    :confidence 0.8318846806670556,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:56.223381807Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.InstancesClient",
+  :method "getIamPolicy",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9606524571053335,
+    :noul 0.9606524571053335,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9967391675917648,
+     :async_future 0.002396981200748216,
+     :lazy_paged 6.387181360037938E-4,
+     :streaming_channel 1.5641799124778638E-4,
+     :pure_local 6.871508023549084E-5},
+    :confidence 0.9967391675917648,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7835671009790465,
+    :noul 0.21643289902095356,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9171204093690984,
+    :noul 0.08287959063090156,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7459337685088638,
+    :noul 0.2540662314911361,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:minimal 0.40899834157111076,
+     :rich 0.0946613165387895,
+     :stub_or_missing 0.11545792772761065,
+     :adequate 0.38088241416248914},
+    :confidence 0.40899834157111076,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.958614487940674,
+    :noul 0.04138551205932598,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 3.704702556115305E-4,
+     :create_or_write 0.001474551820246098,
+     :read_only 0.8893542469768352,
+     :admin_iam 0.10604433395266485,
+     :update_or_mutate 0.0027563969946421997},
+    :confidence 0.8893542469768352,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:56.436542086Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.InstancesClient",
+  :method "getInstance",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9697937585391997,
+    :noul 0.9697937585391997,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0028813354846841817,
+     :pure_local 1.0901047251469319E-4,
+     :sync_blocking 0.9959940758488544,
+     :lazy_paged 9.233186012424481E-4,
+     :streaming_channel 9.225959270436482E-5},
+    :confidence 0.9959940758488544,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8586890168821546,
+    :noul 0.14131098311784543,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8837484644943531,
+    :noul 0.8837484644943531,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6892601907788007,
+    :noul 0.3107398092211992,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.03329857859264392,
+     :stub_or_missing 0.6255586153173662,
+     :adequate 0.06702906792874351,
+     :minimal 0.27411373816124635},
+    :confidence 0.6255586153173662,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9782425381644326,
+    :noul 0.021757461835567385,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9995006709775921,
+     :create_or_write 1.393065202575292E-4,
+     :update_or_mutate 2.859229377349826E-4,
+     :admin_iam 4.127368137938567E-5,
+     :destructive 3.2825883035933015E-5},
+    :confidence 0.9995006709775921,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:56.541561458Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.InstancesClient",
+  :method "setIamPolicy",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9639014709305934,
+    :noul 0.9639014709305934,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9984658570436403,
+     :streaming_channel 5.40026817362326E-5,
+     :async_future 0.001229240727109469,
+     :pure_local 3.7342905414108145E-5,
+     :lazy_paged 2.135566420998513E-4},
+    :confidence 0.9984658570436403,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8223916017425427,
+    :noul 0.1776083982574573,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5946074982842884,
+    :noul 0.4053925017157117,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7984602518087619,
+    :noul 0.20153974819123813,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:rich 0.04386655999755592,
+     :minimal 0.4000319011666483,
+     :stub_or_missing 0.3203623253685182,
+     :adequate 0.23573921346727758},
+    :confidence 0.4000319011666483,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.958649792061037,
+    :noul 0.04135020793896308,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:create_or_write 0.0014016883580853646,
+     :admin_iam 0.97734585707014,
+     :update_or_mutate 0.0200107515018647,
+     :read_only 6.230878498295675E-4,
+     :destructive 6.186152200803637E-4},
+    :confidence 0.97734585707014,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:56.645422704Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.InstancesClient",
+  :method "testIamPermissions",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.961343644713643,
+    :noul 0.961343644713643,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.001135492199777629,
+     :async_future 8.979228000702818E-4,
+     :sync_blocking 0.9977900189383838,
+     :pure_local 1.0893844583702342E-4,
+     :streaming_channel 6.762761593129309E-5},
+    :confidence 0.9977900189383838,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7913335363021786,
+    :noul 0.2086664636978214,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9343995217787102,
+    :noul 0.9343995217787102,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8334452232746903,
+    :noul 0.8334452232746903,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.0447632021745101,
+     :adequate 0.4860772864479967,
+     :minimal 0.3030668961584914,
+     :rich 0.16609261521900184},
+    :confidence 0.4860772864479967,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6771618958808532,
+    :noul 0.32283810411914676,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.0015890492791954644,
+     :admin_iam 0.24569676648504807,
+     :read_only 0.748164953584169,
+     :destructive 7.666324144749133E-4,
+     :update_or_mutate 0.00378259823711261},
+    :confidence 0.748164953584169,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:56.748799035Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.run.v2.BuildsClient",
+  :method "submitBuild",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9728559148212292,
+    :noul 0.9728559148212292,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 0.0018609918835694947,
+     :sync_blocking 0.939185956033765,
+     :pure_local 2.169301228797179E-4,
+     :async_future 0.05694318797529674,
+     :lazy_paged 0.0017929339844889956},
+    :confidence 0.939185956033765,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8969278982352094,
+    :noul 0.10307210176479059,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8218382794691411,
+    :noul 0.8218382794691411,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6639139329578154,
+    :noul 0.3360860670421846,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.037392768228049926,
+     :adequate 0.05735047811079755,
+     :stub_or_missing 0.5795275895756573,
+     :minimal 0.32572916408549524},
+    :confidence 0.5795275895756573,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.981998612726173,
+    :noul 0.018001387273827094,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:create_or_write 0.8976623328333732,
+     :admin_iam 0.0037284312444888722,
+     :update_or_mutate 0.07795838546031937,
+     :destructive 0.004752500867650235,
+     :read_only 0.01589834959416835},
+    :confidence 0.8976623328333732,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:56:56.962396667Z"}
+ {:stage :enrich,
+  :facade gcp.run.jobs/create-job-async,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.run.jobs/create-job-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {}}})\", :errors [{:stage :arity, :symbol gcp.run.jobs/create-job-async, :args [{:request {:parent \"projects/my-project/locations/us-central1\", :job {}}}], :message \"Invalid arguments to gcp.run.jobs/create-job-async (arity 1):\\n\\n  (gcp.run.jobs/create-job-async ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.run.jobs/create-job-async <cmd>)\\n    where <cmd> is :gcp.run.jobs.core/CreateJobAsync\\n\\n    ❌ <cmd>\\n        expected: :gcp.run.jobs.core/CreateJobAsync\\n        matched:\\n          - recognized keys:\\n              - :request\\n          - recognized keys at :request:\\n              - :job\\n              - :parent ✅\\n          - [:request :job]: matched :fn\\n        errors:\\n          - [:request :job :template] — missing required key (expected :gcp.run.v2/ExecutionTemplate)\\n\\nMore Info:\\n  (clojure.repl/doc gcp.run.jobs/create-job-async)\\n  (gcp.run.jobs/discover :examples (quote create-job-async))\\n  (gcp.global/get-schema :gcp.run.jobs.core/CreateJobAsync)\\n  (gcp.run.jobs/discover :schema :gcp.run.jobs.core/CreateJobAsync {:depth 2})\"}]} {:stage :preferred, :snippet \"(gcp.run.jobs/create-job-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {}}})\", :errors [{:stage :arity, :symbol gcp.run.jobs/create-job-async, :args [nil {:request {:parent \"projects/my-project/locations/us-central1\", :job {}}}], :message \"Invalid arguments to gcp.run.jobs/create-job-async (arity 2):\\n\\n  (gcp.run.jobs/create-job-async ✅ ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.run.jobs/create-job-async <client> <request>)\\n    where <client>  is :gcp.run.jobs.core/client\\n          <request> is :gcp.run.v2/CreateJobRequest\\n\\n    ✅ <client>\\n    ❌ <request>\\n        expected: :gcp.run.v2/CreateJobRequest\\n        errors:\\n          - :job — missing required key (expected :gcp.run.v2/Job)\\n          - :parent — missing required key (expected string (min 1 chars))\\n          - :request — disallowed key (got {:parent \\\"projects/my-proj…\\\", :job {}})\\n        implicated: {:request {:parent \\\"projects/my-proj…\\\", :job {}}}\\n\\nMore Info:\\n  (clojure.repl/doc gcp.run.jobs/create-job-async)\\n  (gcp.run.jobs/discover :examples (quote create-job-async))\\n  (gcp.global/get-schema :gcp.run.jobs.core/client)\\n  (gcp.global/get-schema :gcp.run.v2/CreateJobRequest)\\n  (gcp.run.jobs/discover :schema :gcp.run.jobs.core/client {:depth 2})\\n  (gcp.run.jobs/discover :schema :gcp.run.v2/CreateJobRequest {:depth 2})\"}]}]}",
+  :second-error
+  {:stage :verify,
+   :errors
+   [{:stage :preferred,
+     :snippet
+     "(gcp.run.jobs/create-job-async {:parent \"projects/my-project/locations/us-central1\" :jobId \"my-job\" :job {:template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello:latest\"}]}}}}})",
+     :errors
+     [{:stage :parse,
+       :message
+       "Unmatched delimiter: }, expected: ) to match ( at [1 1]"}]}
+    {:stage :preferred,
+     :snippet
+     "(gcp.run.jobs/create-job-async nil {:parent \"projects/my-project/locations/us-central1\" :jobId \"my-job\" :job {:template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello:latest\"}]}}}}})",
+     :errors
+     [{:stage :parse,
+       :message
+       "Unmatched delimiter: }, expected: ) to match ( at [1 1]"}]}]},
+  :recorded-at "2026-12-27T21:58:55.479561118Z"}]

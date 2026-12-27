@@ -4,13 +4,13 @@
    :file-git-sha "f3f34812e99d678f9dfa3e54931fb7e760c195ba"
    :fqcn "com.google.genai.gaos.models.decisions.NoulAnswer"
    :gcp.dev/certification
-     {:base-seed 1797598575200
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406373022
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598575200 :standard 1797598575201 :stress 1797598575202}
+        {:smoke 1798406373022 :standard 1798406373023 :stress 1798406373024}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:56:16.095775196Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:19:35.419959936Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.decisions NoulAnswer
             NoulAnswer$Builder]))

@@ -1,0 +1,26 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.run.builds,
+ :service "builds",
+ :sdk-version "0.106.0",
+ :ops
+ {gcp.run.builds/submit-build
+  {:cmd :gcp.run.builds.core/SubmitBuild,
+   :group :builds,
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.run.v2/SubmitBuildResponse},
+   :java/method
+   {:class "com.google.cloud.run.v2.BuildsClient",
+    :method "submitBuild"},
+   :summary
+   "Submits a build in a given project using Google Cloud Run Builds API.",
+   :preferred
+   ["(gcp.run.builds/submit-build {:request {:parent \"projects/my-project/locations/us-central1\" :imageUri \"us-central1-docker.pkg.dev/my-project/repo/image:tag\" :storageSource {:bucket \"my-bucket\" :object \"source.tar.gz\"}}})"
+    "(gcp.run.builds/submit-build nil {:parent \"projects/my-project/locations/us-central1\" :imageUri \"us-central1-docker.pkg.dev/my-project/repo/image:tag\" :storageSource {:bucket \"my-bucket\" :object \"source.tar.gz\"}})"],
+   :examples-code
+   [";; Submit a source build using Cloud Storage source and a Dockerfile\n(gcp.run.builds/submit-build\n  {:request\n   {:parent \"projects/my-project/locations/us-central1\"\n    :imageUri \"us-central1-docker.pkg.dev/my-project/repo/my-image:latest\"\n    :storageSource {:bucket \"my-source-bucket\" :object \"source.tar.gz\"}\n    :dockerBuild {}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "1d6ad67a-18d2-54ed-8d57-cde25b47edd0"}}

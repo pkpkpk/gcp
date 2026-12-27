@@ -4,13 +4,13 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.GroundingToolCount"
    :gcp.dev/certification
-     {:base-seed 1797598464432
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405871131
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598464432 :standard 1797598464433 :stress 1797598464434}
+        {:smoke 1798405871131 :standard 1798405871132 :stress 1798405871133}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:54:25.260813705Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:11:13.335485414Z"}}
   (:require [gcp.genai.gaos.models.interactions.GroundingToolCountType :as
              GroundingToolCountType]
             [gcp.global :as global])

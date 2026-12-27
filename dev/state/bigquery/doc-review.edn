@@ -1,0 +1,889 @@
+[{:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "cancel",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9489222611564835,
+    :noul 0.9489222611564835,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.0013078766079561972,
+     :streaming_channel 7.622042685495651E-4,
+     :pure_local 0.0010193643998924332,
+     :sync_blocking 0.9265141805174647,
+     :async_future 0.07039637420613704},
+    :confidence 0.9265141805174647,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8373477231369253,
+    :noul 0.16265227686307468,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9153385119605937,
+    :noul 0.08466148803940626,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.841966649144066,
+    :noul 0.841966649144066,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.03466451867559185,
+     :stub_or_missing 0.009652243169349223,
+     :rich 0.6476397204644766,
+     :adequate 0.3080435176905824},
+    :confidence 0.6476397204644766,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5935063422509437,
+    :noul 0.40649365774905627,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:create_or_write 0.0024223902236738823,
+     :read_only 0.007123998245724048,
+     :destructive 0.9196387763763137,
+     :update_or_mutate 0.06969521442521431,
+     :admin_iam 0.0011196207290741598},
+    :confidence 0.9196387763763137,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:49.669191945Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "createConnection",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9338547372806338,
+    :noul 0.9338547372806338,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.015375298191168238,
+     :streaming_channel 0.018169855547023214,
+     :async_future 0.004893942723398116,
+     :pure_local 0.4031445912485518,
+     :sync_blocking 0.5584163122898587},
+    :confidence 0.5584163122898587,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9304104261926998,
+    :noul 0.06958957380730024,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5574316011589769,
+    :noul 0.5574316011589769,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7706250206791093,
+    :noul 0.7706250206791093,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.07361231586754802,
+     :stub_or_missing 0.017055499571435092,
+     :rich 0.4541045761956921,
+     :adequate 0.45522760836532483},
+    :confidence 0.45522760836532483,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9179795069068083,
+    :noul 0.08202049309319173,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:admin_iam 0.002720171974375384,
+     :read_only 0.19374429271732085,
+     :update_or_mutate 0.03698894862323511,
+     :create_or_write 0.7647638108533311,
+     :destructive 0.001782775831737448},
+    :confidence 0.7647638108533311,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:49.897925487Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "create",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9588768118707819,
+    :noul 0.9588768118707819,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.007830896742309763,
+     :streaming_channel 4.3348700524372893E-4,
+     :pure_local 0.002228270744220884,
+     :sync_blocking 0.9878709426126074,
+     :lazy_paged 0.0016364028956181958},
+    :confidence 0.9878709426126074,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.933767909215706,
+    :noul 0.06623209078429405,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6206020378460094,
+    :noul 0.6206020378460094,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9574819425009038,
+    :noul 0.9574819425009038,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.33928155882271427,
+     :stub_or_missing 0.08095524833358683,
+     :minimal 0.19299296938989982,
+     :adequate 0.3867702234537992},
+    :confidence 0.3867702234537992,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.99, :noul 0.01, :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:update_or_mutate 0.005062401521089517,
+     :destructive 1.702220845679E-4,
+     :create_or_write 0.9944795352277667,
+     :admin_iam 1.644015676036524E-4,
+     :read_only 1.234395989724808E-4},
+    :confidence 0.9944795352277667,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:50.172489387Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.Job",
+  :method "isDone",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.932331014841689,
+    :noul 0.932331014841689,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 0.042139426763754886,
+     :sync_blocking 0.9433195528497409,
+     :async_future 0.01092068760679286,
+     :lazy_paged 0.002314432084566623,
+     :streaming_channel 0.0013059006951446088},
+    :confidence 0.9433195528497409,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9051181813386623,
+    :noul 0.09488181866133774,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6153538082775953,
+    :noul 0.38464619172240466,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6211071849895046,
+    :noul 0.6211071849895046,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.02771575034989208,
+     :stub_or_missing 0.007814023468071668,
+     :adequate 0.3403347542477701,
+     :rich 0.6241354719342661},
+    :confidence 0.6241354719342661,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8009527655191644,
+    :noul 0.19904723448083564,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.991153440035966,
+     :create_or_write 0.0023343495453687943,
+     :update_or_mutate 0.005583772552766932,
+     :destructive 4.4841441006313124E-4,
+     :admin_iam 4.8002345583519543E-4},
+    :confidence 0.991153440035966,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:50.356585912Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "getDataset",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9616631072780178,
+    :noul 0.9616631072780178,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 9.660797943568117E-4,
+     :streaming_channel 1.9594634172524764E-4,
+     :sync_blocking 0.9958341776662729,
+     :lazy_paged 0.0013805262992669794,
+     :async_future 0.0016232698983781534},
+    :confidence 0.9958341776662729,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9296759173774571,
+    :noul 0.07032408262254286,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.568063034519098,
+    :noul 0.431936965480902,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7577248996590066,
+    :noul 0.7577248996590066,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.07067313628895305,
+     :adequate 0.3952355620841864,
+     :minimal 0.10516697853283696,
+     :rich 0.42892432309402345},
+    :confidence 0.42892432309402345,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.782754443843189,
+    :noul 0.21724555615681096,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 4.803850953132342E-5,
+     :create_or_write 3.481118013425506E-4,
+     :destructive 6.298328446269098E-5,
+     :read_only 0.9994478612301254,
+     :update_or_mutate 9.30051745379953E-5},
+    :confidence 0.9994478612301254,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:50.480149790Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "getJob",
+  :low-confidence
+  [:has_java_only_caveats :has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9182108124473924,
+    :noul 0.9182108124473924,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9934381986655526,
+     :async_future 0.003457582032335109,
+     :streaming_channel 4.424531442105348E-4,
+     :lazy_paged 0.0018113730252432058,
+     :pure_local 8.503931326586154E-4},
+    :confidence 0.9934381986655526,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8310150138586844,
+    :noul 0.16898498614131566,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5333130675393316,
+    :noul 0.5333130675393316,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8893229115457341,
+    :noul 0.8893229115457341,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.0309890553720496,
+     :rich 0.5888750656762965,
+     :minimal 0.04692896170184563,
+     :adequate 0.33320691724980833},
+    :confidence 0.5888750656762965,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7040078577726716,
+    :noul 0.7040078577726716,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 6.498664346171924E-5,
+     :destructive 6.765473081955144E-5,
+     :read_only 0.9992959972485169,
+     :create_or_write 3.230244142096114E-4,
+     :update_or_mutate 2.4833696299225553E-4},
+    :confidence 0.9992959972485169,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:50.598035986Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "getModel",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9667327444790407,
+    :noul 0.9667327444790407,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.002012642437203901,
+     :streaming_channel 2.5757644781187154E-4,
+     :sync_blocking 0.9958319156963912,
+     :pure_local 8.99973755637708E-4,
+     :lazy_paged 9.978916629553927E-4},
+    :confidence 0.9958319156963912,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9602048530498078,
+    :noul 0.039795146950192165,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6823000410201214,
+    :noul 0.3176999589798785,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9011208042436224,
+    :noul 0.9011208042436224,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.022732424546018933,
+     :adequate 0.3927048890148403,
+     :rich 0.5331630983032759,
+     :minimal 0.05139958813586471},
+    :confidence 0.5331630983032759,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8063274785204284,
+    :noul 0.1936725214795716,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9996209612956665,
+     :create_or_write 2.8753098955066453E-4,
+     :update_or_mutate 3.799905403146991E-5,
+     :destructive 3.587954076072837E-5,
+     :admin_iam 1.762911999066699E-5},
+    :confidence 0.9996209612956665,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:50.708561855Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "getRoutine",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example {:confidence 0.99, :noul 0.01, :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.0016374224076464285,
+     :sync_blocking 0.9964782211550739,
+     :async_future 0.0010895545553548658,
+     :streaming_channel 1.384595059832112E-4,
+     :pure_local 6.563423759414917E-4},
+    :confidence 0.9964782211550739,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9733477916799237,
+    :noul 0.026652208320076275,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8464060442052054,
+    :noul 0.8464060442052054,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.982591189241968,
+    :noul 0.017408810758032068,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.04767831838659816,
+     :rich 0.00937708702700036,
+     :minimal 0.5513310824106052,
+     :stub_or_missing 0.39161351217579626},
+    :confidence 0.5513310824106052,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7093862906757136,
+    :noul 0.2906137093242865,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9986471419592928,
+     :admin_iam 1.3016769186005236E-4,
+     :create_or_write 8.121485101308949E-4,
+     :destructive 1.3703732104567367E-4,
+     :update_or_mutate 2.735045176703762E-4},
+    :confidence 0.9986471419592928,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:50.812499683Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "getTable",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9544748787890377,
+    :noul 0.9544748787890377,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 5.708202801666723E-4,
+     :streaming_channel 6.750914113814961E-5,
+     :lazy_paged 0.0014768918625373128,
+     :async_future 7.70952514759906E-4,
+     :sync_blocking 0.9971138262013979},
+    :confidence 0.9971138262013979,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9309408428782174,
+    :noul 0.06905915712178258,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5382207238028129,
+    :noul 0.46177927619718706,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8699513049569708,
+    :noul 0.8699513049569708,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.49601656678725914,
+     :adequate 0.40660594645799364,
+     :stub_or_missing 0.029378463052492542,
+     :minimal 0.06799902370225482},
+    :confidence 0.49601656678725914,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7819393551130653,
+    :noul 0.2180606448869347,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 3.0177817925879078E-5,
+     :read_only 0.999677515800037,
+     :update_or_mutate 5.231333679956954E-5,
+     :create_or_write 2.125111121506711E-4,
+     :admin_iam 2.748193308693754E-5},
+    :confidence 0.999677515800037,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:50.917089953Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "insertAll",
+  :low-confidence
+  [:has_java_only_caveats :has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9616763405038323,
+    :noul 0.9616763405038323,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 4.8703870867988514E-4,
+     :lazy_paged 0.0015461564118356356,
+     :streaming_channel 0.0014332075215594668,
+     :sync_blocking 0.991056449035037,
+     :async_future 0.005477148322887963},
+    :confidence 0.991056449035037,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8765467551303167,
+    :noul 0.12345324486968337,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5636092917785029,
+    :noul 0.43639070822149706,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7743268643577832,
+    :noul 0.7743268643577832,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.027904768850181397,
+     :adequate 0.24104018863531548,
+     :stub_or_missing 0.013077557604810178,
+     :rich 0.7179774849096929},
+    :confidence 0.7179774849096929,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5596998581566918,
+    :noul 0.5596998581566918,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:read_only 9.356892055939586E-4,
+     :admin_iam 5.199071526818531E-4,
+     :create_or_write 0.9831685328670955,
+     :destructive 0.0010445676774201232,
+     :update_or_mutate 0.01433130309720839},
+    :confidence 0.9831685328670955,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:51.022316252Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "listTableData",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9680309389950822,
+    :noul 0.9680309389950822,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.008229942517578586,
+     :sync_blocking 0.42303993358732467,
+     :pure_local 0.0017416367118089,
+     :lazy_paged 0.5560564111232508,
+     :streaming_channel 0.010932076060037065},
+    :confidence 0.5560564111232508,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8665287302575253,
+    :noul 0.1334712697424747,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9081306610371455,
+    :noul 0.09186933896285458,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7419228761739539,
+    :noul 0.7419228761739539,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.031167206839221445,
+     :rich 0.6169645282681218,
+     :adequate 0.2954993042229224,
+     :minimal 0.05636896066973432},
+    :confidence 0.6169645282681218,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9364442175969239,
+    :noul 0.06355578240307609,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 6.461545133463694E-5,
+     :destructive 7.607188441995762E-5,
+     :read_only 0.9986782525386474,
+     :create_or_write 9.801528584246803E-4,
+     :update_or_mutate 2.0090726717334397E-4},
+    :confidence 0.9986782525386474,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:51.131094522Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "query",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9265975865591514,
+    :noul 0.9265975865591514,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.4694849839313017,
+     :pure_local 0.0013528533389202027,
+     :streaming_channel 0.0035176187174550603,
+     :async_future 0.024482909200170277,
+     :sync_blocking 0.5011616348121527},
+    :confidence 0.5011616348121527,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7706031697724405,
+    :noul 0.22939683022755955,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8554976261437115,
+    :noul 0.14450237385628853,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9243298333864783,
+    :noul 0.9243298333864783,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.7496442364120309,
+     :adequate 0.22416030411668972,
+     :stub_or_missing 0.0049909308770349475,
+     :minimal 0.0212045285942445},
+    :confidence 0.7496442364120309,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7093232338584349,
+    :noul 0.7093232338584349,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 0.006331533144734066,
+     :read_only 0.6502836525582986,
+     :create_or_write 0.31222976574316463,
+     :update_or_mutate 0.02900679423203974,
+     :admin_iam 0.0021482543217629197},
+    :confidence 0.6502836525582986,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:51.235749042Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "queryWithTimeout",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9072234003141562,
+    :noul 0.09277659968584383,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.8695774648796268,
+     :streaming_channel 0.0029308447832465012,
+     :async_future 0.0732758757635343,
+     :lazy_paged 0.05305488010353193,
+     :pure_local 0.0011609344700604018},
+    :confidence 0.8695774648796268,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8883541033759522,
+    :noul 0.11164589662404777,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9346895351453245,
+    :noul 0.06531046485467555,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6253661974421232,
+    :noul 0.37463380255787676,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.32853146166483665,
+     :adequate 0.5851291212516753,
+     :stub_or_missing 0.008011102259657024,
+     :minimal 0.07832831482383107},
+    :confidence 0.5851291212516753,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8790692705010431,
+    :noul 0.8790692705010431,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:create_or_write 0.5241388569061174,
+     :admin_iam 0.005389681297579,
+     :destructive 0.011734641279946664,
+     :update_or_mutate 0.11150901856582694,
+     :read_only 0.34722780195053016},
+    :confidence 0.5241388569061174,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:51.340094941Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "update",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9633319846893845,
+    :noul 0.9633319846893845,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.001898849807872557,
+     :pure_local 1.1907598368717477E-4,
+     :streaming_channel 9.515700202865956E-5,
+     :lazy_paged 9.576084967000457E-4,
+     :sync_blocking 0.9969293087097116},
+    :confidence 0.9969293087097116,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8991470987157594,
+    :noul 0.10085290128424063,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7013140419853451,
+    :noul 0.7013140419853451,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8906244423466744,
+    :noul 0.8906244423466744,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.2817007474177807,
+     :minimal 0.04573524976344711,
+     :rich 0.6571662513877397,
+     :stub_or_missing 0.015397751431032586},
+    :confidence 0.6571662513877397,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9744568342940718,
+    :noul 0.025543165705928184,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:create_or_write 0.02302572808179178,
+     :read_only 5.901291787836025E-4,
+     :admin_iam 0.0026775901438775463,
+     :update_or_mutate 0.9727872853712305,
+     :destructive 9.192672243165514E-4},
+    :confidence 0.9727872853712305,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:51.446037932Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.Job",
+  :method "waitFor",
+  :low-confidence
+  [:has_java_only_caveats :has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.957552543590476,
+    :noul 0.957552543590476,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.004795618676087291,
+     :streaming_channel 7.287712897249632E-4,
+     :lazy_paged 0.0010727077862897102,
+     :pure_local 2.923108177821527E-4,
+     :sync_blocking 0.9931105914301158},
+    :confidence 0.9931105914301158,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.878298346045414,
+    :noul 0.12170165395458597,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.590563439484179,
+    :noul 0.40943656051582095,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9451216386367546,
+    :noul 0.9451216386367546,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.1012283591930049,
+     :rich 0.8831404820045284,
+     :stub_or_missing 0.005476420034637973,
+     :minimal 0.010154738767828674},
+    :confidence 0.8831404820045284,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7049158858728266,
+    :noul 0.29508411412717345,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.8425657512445344,
+     :admin_iam 0.0017706009623407407,
+     :create_or_write 0.030268289427135043,
+     :destructive 0.0033324574062139766,
+     :update_or_mutate 0.12206290095977591},
+    :confidence 0.8425657512445344,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:51.556643835Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.bigquery.BigQuery",
+  :method "writer",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9674246338812181,
+    :noul 0.9674246338812181,
+    :type "noul"},
+   :execution_semantics
+   {:choice "streaming_channel",
+    :probabilities
+    {:sync_blocking 0.010506617571231431,
+     :pure_local 8.1822300882808E-4,
+     :lazy_paged 0.0016786380524174964,
+     :async_future 0.007123643052251578,
+     :streaming_channel 0.9798728783152713},
+    :confidence 0.9798728783152713,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8313949243488514,
+    :noul 0.16860507565114854,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7846848563613584,
+    :noul 0.7846848563613584,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9769785234957772,
+    :noul 0.9769785234957772,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.007183417504832195,
+     :adequate 0.11654773968147912,
+     :rich 0.8739787977174075,
+     :stub_or_missing 0.0022900450962812474},
+    :confidence 0.8739787977174075,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5088219326864852,
+    :noul 0.5088219326864852,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:update_or_mutate 0.012354365509943996,
+     :destructive 0.0011606731927203046,
+     :read_only 0.007607501179691371,
+     :create_or_write 0.978046418789548,
+     :admin_iam 8.310413280963435E-4},
+    :confidence 0.978046418789548,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:55:51.667618909Z"}
+ {:stage :enrich,
+  :facade gcp.bigquery/create-job,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.bigquery/create-job {:jobInfo {:configuration {:query \\\"SELECT 1\\\"}}})\", :errors [{:stage :arity, :symbol gcp.bigquery/create-job, :args [{:jobInfo {:configuration {:query \"SELECT 1\"}}}], :message \"Invalid arguments to gcp.bigquery/create-job (arity 1):\\n\\n  (gcp.bigquery/create-job ❌)\\n\\nCould not uniquely determine signature. Closest matching interpretations:\\n\\n  (gcp.bigquery/create-job <cmd>)\\n    ❌ <cmd>\\n        expected: :gcp.bigquery/JobCreate\\n        matched:\\n          - recognized keys:\\n              - :jobInfo\\n          - recognized keys at :jobInfo:\\n              - :configuration\\n          - recognized keys at [:jobInfo :configuration]:\\n              - :query ✅\\n          - [:jobInfo :configuration]: matched :fn\\n        errors:\\n          - [:jobInfo :configuration :destinationTable] — missing required key (expected :gcp.bigquery/TableId)\\n          - [:jobInfo :configuration :destinationTable] — missing required key (expected :gcp.bigquery/TableId)\\n          - [:jobInfo :configuration :destinationUris] — missing required key (expected sequence of string (min 1 chars) (min 1 elements))\\n          - [:jobInfo :configuration :query] — disallowed key (got \\\"SELECT 1\\\")\\n          - [:jobInfo :configuration :query] — disallowed key (got \\\"SELECT 1\\\")\\n          - [:jobInfo :configuration :query] — disallowed key (got \\\"SELECT 1\\\")\\n          - [:jobInfo :configuration :sourceTable] — missing required key (expected :gcp.bigquery/TableId)\\n          - [:jobInfo :configuration :sourceTables] — missing required key (expected sequence of :gcp.bigquery/TableId (min 1 elements))\\n          - [:jobInfo :configuration :sourceUris] — missing required key (expected sequence of string (min 1 chars) (min 1 elements))\\n          - [:jobInfo :configuration :type] — missing required key (expected exact value \\\"LOAD\\\")\\n          - [:jobInfo :configuration :type] — missing required key (expected exact value \\\"COPY\\\")\\n          - [:jobInfo :configuration :type] — missing required key (expected exact value \\\"EXTRACT\\\")\\n          - [:jobInfo :configuration :type] — missing required key (expected exact value \\\"QUERY\\\")\\n        implicated: {:jobInfo {:configuration {:query \\\"SELECT 1\\\"}}}\\n  --------------------------------------------------------------------\\n  (gcp.bigquery/create-job <jobInfo>)\\n    ❌ <jobInfo: QueryJobConfiguration>\\n        expected: :gcp.bigquery/QueryJobConfiguration\\n        matched:\\n          - matched :fn\\n        errors:\\n          - :jobInfo — disallowed key (got {:configuration {:query \\\"SELECT 1\\\"}})\\n          - :query — missing required key (expected string (min 1 chars))\\n          - :type — missing required key (expected exact value \\\"QUERY\\\")\\n        implicated: {:jobInfo {:configuration {:query \\\"SELECT 1\\\"}}}\\n\\nWhere:\\n  <cmd>     is :gcp.bigquery/JobCreate\\n  <jobInfo> is :gcp.bigquery/JobInfo or :gcp.bigquery/JobConfiguration\\n\\nMore Info:\\n  (clojure.repl/doc gcp.bigquery/create-job)\\n  (gcp.bigquery/discover :examples (quote create-job))\\n  (gcp.global/get-schema :gcp.bigquery/JobConfiguration)\\n  (gcp.global/get-schema :gcp.bigquery/JobCreate)\\n  (gcp.global/get-schema :gcp.bigquery/QueryJobConfiguration)\\n  (gcp.bigquery/discover :schema :gcp.bigquery/JobConfiguration {:depth 2})\\n  (gcp.bigquery/discover :schema :gcp.bigquery/JobCreate {:depth 2})\\n  (gcp.bigquery/discover :schema :gcp.bigquery/QueryJobConfiguration {:depth 2})\"}]} {:stage :preferred, :snippet \"(gcp.bigquery/create-job nil {:jobInfo {:configuration {:query \\\"SELECT 1\\\"}}} {:fields [\\\"ID\\\" \\\"STATUS\\\"]})\", :errors [{:stage :arity, :symbol gcp.bigquery/create-job, :args [nil {:jobInfo {:configuration {:query \"SELECT 1\"}}} {:fields [\"ID\" \"STATUS\"]}], :message \"Invalid arguments to gcp.bigquery/create-job (arity 3):\\n\\n  (gcp.bigquery/create-job ✅ ❌ ✅)\\n\\nClosest matching signature:\\n\\n  (gcp.bigquery/create-job <client> <jobInfo> <opts>)\\n    where <client>  is :gcp.bigquery/client\\n          <jobInfo> is :gcp.bigquery/JobInfo or :gcp.bigquery/JobConfiguration\\n          <opts>    is :gcp.bigquery/BigQuery.JobOption\\n\\n    ✅ <client>\\n    ❌ <jobInfo: QueryJobConfiguration>\\n        expected: :gcp.bigquery/QueryJobConfiguration\\n        matched:\\n          - matched :fn\\n        errors:\\n          - :jobInfo — disallowed key (got {:configuration {:query \\\"SELECT 1\\\"}})\\n          - :query — missing required key (expected string (min 1 chars))\\n          - :type — missing required key (expected exact value \\\"QUERY\\\")\\n        implicated: {:jobInfo {:configuration {:query \\\"SELECT 1\\\"}}}\\n    ✅ <opts>\\n\\nMore Info:\\n  (clojure.repl/doc gcp.bigquery/create-job)\\n  (gcp.bigquery/discover :examples (quote create-job))\\n  (gcp.global/get-schema :gcp.bigquery/BigQuery.JobOption)\\n  (gcp.global/get-schema :gcp.bigquery/JobConfiguration)\\n  (gcp.global/get-schema :gcp.bigquery/QueryJobConfiguration)\\n  (gcp.global/get-schema :gcp.bigquery/client)\\n  (gcp.bigquery/discover :schema :gcp.bigquery/BigQuery.JobOption {:depth 2})\\n  (gcp.bigquery/discover :schema :gcp.bigquery/JobConfiguration {:depth 2})\\n  (gcp.bigquery/discover :schema :gcp.bigquery/QueryJobConfiguration {:depth 2})\\n  (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})\"}]} {:stage :examples-code, :snippet \";; Create and run a simple query job\\n(gcp.bigquery/create-job {:jobInfo {:configuration {:query \\\"SELECT 1 AS val\\\"}}})\", :errors [{:stage :arity, :symbol gcp.bigquery/create-job, :args [{:jobInfo {:configuration {:query \"SELECT 1 AS val\"}}}], :message \"Invalid arguments to gcp.bigquery/create-job (arity 1):\\n\\n  (gcp.bigquery/create-job ❌)\\n\\nCould not uniquely determine signature. Closest matching interpretations:\\n\\n  (gcp.bigquery/create-job <cmd>)\\n    ❌ <cmd>\\n        expected: :gcp.bigquery/JobCreate\\n        matched:\\n          - recognized keys:\\n              - :jobInfo\\n          - recognized keys at :jobInfo:\\n              - :configuration\\n          - recognized keys at [:jobInfo :configuration]:\\n              - :query ✅\\n          - [:jobInfo :configuration]: matched :fn\\n        errors:\\n          - [:jobInfo :configuration :destinationTable] — missing required key (expected :gcp.bigquery/TableId)\\n          - [:jobInfo :configuration :destinationTable] — missing required key (expected :gcp.bigquery/TableId)\\n          - [:jobInfo :configuration :destinationUris] — missing required key (expected sequence of string (min 1 chars) (min 1 elements))\\n          - [:jobInfo :configuration :query] — disallowed key (got \\\"SELECT 1 AS val\\\")\\n          - [:jobInfo :configuration :query] — disallowed key (got \\\"SELECT 1 AS val\\\")\\n          - [:jobInfo :configuration :query] — disallowed key (got \\\"SELECT 1 AS val\\\")\\n          - [:jobInfo :configuration :sourceTable] — missing required key (expected :gcp.bigquery/TableId)\\n          - [:jobInfo :configuration :sourceTables] — missing required key (expected sequence of :gcp.bigquery/TableId (min 1 elements))\\n          - [:jobInfo :configuration :sourceUris] — missing required key (expected sequence of string (min 1 chars) (min 1 elements))\\n          - [:jobInfo :configuration :type] — missing required key (expected exact value \\\"LOAD\\\")\\n          - [:jobInfo :configuration :type] — missing required key (expected exact value \\\"COPY\\\")\\n          - [:jobInfo :configuration :type] — missing required key (expected exact value \\\"EXTRACT\\\")\\n          - [:jobInfo :configuration :type] — missing required key (expected exact value \\\"QUERY\\\")\\n        implicated: {:jobInfo {:configuration {:query \\\"SELECT 1 AS val\\\"}}}\\n  --------------------------------------------------------------------\\n  (gcp.bigquery/create-job <jobInfo>)\\n    ❌ <jobInfo: QueryJobConfiguration>\\n        expected: :gcp.bigquery/QueryJobConfiguration\\n        matched:\\n          - matched :fn\\n        errors:\\n          - :jobInfo — disallowed key (got {:configuration {:query \\\"SELECT 1 AS val\\\"}})\\n          - :query — missing required key (expected string (min 1 chars))\\n          - :type — missing required key (expected exact value \\\"QUERY\\\")\\n        implicated: {:jobInfo {:configuration {:query \\\"SELECT 1 AS val\\\"}}}\\n\\nWhere:\\n  <cmd>     is :gcp.bigquery/JobCreate\\n  <jobInfo> is :gcp.bigquery/JobInfo or :gcp.bigquery/JobConfiguration\\n\\nMore Info:\\n  (clojure.repl/doc gcp.bigquery/create-job)\\n  (gcp.bigquery/discover :examples (quote create-job))\\n  (gcp.global/get-schema :gcp.bigquery/JobConfiguration)\\n  (gcp.global/get-schema :gcp.bigquery/JobCreate)\\n  (gcp.global/get-schema :gcp.bigquery/QueryJobConfiguration)\\n  (gcp.bigquery/discover :schema :gcp.bigquery/JobConfiguration {:depth 2})\\n  (gcp.bigquery/discover :schema :gcp.bigquery/JobCreate {:depth 2})\\n  (gcp.bigquery/discover :schema :gcp.bigquery/QueryJobConfiguration {:depth 2})\"}]}]}",
+  :second-error
+  {:stage :qa,
+   :errors
+   [{:metric :preserves_behavior, :value 0.2018072147504153}
+    {:metric :first_try_agent_sufficiency,
+     :value 2.9519319560312622}]},
+  :recorded-at "2026-12-27T20:55:54.267301196Z"}]

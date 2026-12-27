@@ -1,0 +1,60 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+(ns gcp.tasks.v2.GetTaskRequest
+  {:doc
+     "<pre>\nRequest message for getting a task using\n[GetTask][google.cloud.tasks.v2.CloudTasks.GetTask].\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.GetTaskRequest}"
+   :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
+   :fqcn "com.google.cloud.tasks.v2.GetTaskRequest"
+   :gcp.dev/certification
+     {:base-seed 1798409808728
+      :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
+      :passed-stages
+        {:smoke 1798409808728 :standard 1798409808729 :stress 1798409808730}
+      :protocol-hash
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:16:52.676193866Z"}}
+  (:require [gcp.global :as global])
+  (:import [com.google.cloud.tasks.v2 GetTaskRequest GetTaskRequest$Builder
+            Task$View]))
+
+(declare from-edn to-edn)
+
+(defn ^GetTaskRequest from-edn
+  [arg]
+  (global/strict! :gcp.tasks.v2/GetTaskRequest arg :from-edn)
+  (let [builder (GetTaskRequest/newBuilder)]
+    (when (some? (get arg :name)) (.setName builder (get arg :name)))
+    (when (some? (get arg :responseView))
+      (.setResponseView builder (Task$View/valueOf (get arg :responseView))))
+    (.build builder)))
+
+(defn to-edn
+  [^GetTaskRequest arg]
+  {:post [(global/strict! :gcp.tasks.v2/GetTaskRequest % :to-edn)]}
+  (when arg
+    (cond-> {:name (.getName arg)}
+      (.getResponseView arg) (assoc :responseView
+                               (.name (.getResponseView arg))))))
+
+(def schema
+  [:map
+   {:closed true,
+    :doc
+      "<pre>\nRequest message for getting a task using\n[GetTask][google.cloud.tasks.v2.CloudTasks.GetTask].\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.GetTaskRequest}",
+    :gcp/category :protobuf-message,
+    :gcp/key :gcp.tasks.v2/GetTaskRequest}
+   [:name
+    {:getter-doc
+       "<pre>\nRequired. The task name. For example:\n`projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID`\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The name.",
+     :setter-doc
+       "<pre>\nRequired. The task name. For example:\n`projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID`\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+    [:string {:min 1, :gen/max 1}]]
+   [:responseView
+    {:optional true,
+     :getter-doc
+       "<pre>\nThe response_view specifies which subset of the\n[Task][google.cloud.tasks.v2.Task] will be returned.\n\nBy default response_view is [BASIC][google.cloud.tasks.v2.Task.View.BASIC];\nnot all information is retrieved by default because some data, such as\npayloads, might be desirable to return only when needed because\nof its large size or because of the sensitivity of data that it\ncontains.\n\nAuthorization for [FULL][google.cloud.tasks.v2.Task.View.FULL] requires\n`cloudtasks.tasks.fullView` [Google IAM](https://cloud.google.com/iam/)\npermission on the [Task][google.cloud.tasks.v2.Task] resource.\n</pre>\n\n<code>.google.cloud.tasks.v2.Task.View response_view = 2;</code>\n\n@return The responseView.",
+     :setter-doc
+       "<pre>\nThe response_view specifies which subset of the\n[Task][google.cloud.tasks.v2.Task] will be returned.\n\nBy default response_view is [BASIC][google.cloud.tasks.v2.Task.View.BASIC];\nnot all information is retrieved by default because some data, such as\npayloads, might be desirable to return only when needed because\nof its large size or because of the sensitivity of data that it\ncontains.\n\nAuthorization for [FULL][google.cloud.tasks.v2.Task.View.FULL] requires\n`cloudtasks.tasks.fullView` [Google IAM](https://cloud.google.com/iam/)\npermission on the [Task][google.cloud.tasks.v2.Task] resource.\n</pre>\n\n<code>.google.cloud.tasks.v2.Task.View response_view = 2;</code>\n\n@param value The responseView to set.\n@return This builder for chaining."}
+    [:enum {:closed true} "VIEW_UNSPECIFIED" "BASIC" "FULL"]]])
+
+(global/include-registry! "gcp.tasks.v2.GetTaskRequest"
+                          {:gcp.tasks.v2/GetTaskRequest schema})

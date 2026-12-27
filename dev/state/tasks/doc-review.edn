@@ -1,0 +1,954 @@
+[{:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "batchCreateTasksAsync",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:create_or_write 0.978728925963772,
+     :admin_iam 9.445169145024014E-4,
+     :read_only 0.001699798113904713,
+     :destructive 0.0024398924506959002,
+     :update_or_mutate 0.01618686655712485},
+    :confidence 0.978728925963772,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7389223671235259,
+    :noul 0.2610776328764742,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9392788919288168,
+    :noul 0.9392788919288168,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9523302786989428,
+    :noul 0.9523302786989428,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.3501385599903326,
+     :rich 0.5867521623166352,
+     :stub_or_missing 0.01639470000575708,
+     :minimal 0.04671457768727512},
+    :confidence 0.5867521623166352,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7045669276069133,
+    :noul 0.29543307239308664,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.884218367108782,
+    :noul 0.884218367108782,
+    :type "noul"},
+   :execution_semantics
+   {:choice "async_future",
+    :probabilities
+    {:streaming_channel 1.8401227034087357E-4,
+     :sync_blocking 0.025437128802308667,
+     :lazy_paged 3.2371754763449196E-4,
+     :pure_local 1.1529676674447611E-4,
+     :async_future 0.9739398446129716},
+    :confidence 0.9739398446129716,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:18:29.547142601Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "createTask",
+  :low-confidence
+  [:has_java_only_caveats
+   :has_non_obvious_precondition
+   :requires_llm_rewrite],
+  :answers
+  {:has_non_obvious_precondition
+   {:confidence 0.700211036929429,
+    :noul 0.700211036929429,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0027706878197438557,
+     :sync_blocking 0.996773055468727,
+     :pure_local 4.076773951104631E-5,
+     :lazy_paged 2.9500498408927315E-4,
+     :streaming_channel 1.2048398792871631E-4},
+    :confidence 0.996773055468727,
+    :type "choice"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.25431878329111096,
+     :rich 0.7021712517269331,
+     :minimal 0.03236299057985941,
+     :stub_or_missing 0.011146974402096447},
+    :confidence 0.7021712517269331,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.6496018300651178,
+    :noul 0.3503981699348821,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:read_only 5.029864278993384E-4,
+     :update_or_mutate 0.019484822615040774,
+     :create_or_write 0.9785138248857924,
+     :admin_iam 7.095166978064539E-4,
+     :destructive 7.888493734608844E-4},
+    :confidence 0.9785138248857924,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.543168335702755,
+    :noul 0.4568316642972449,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7410450838786858,
+    :noul 0.7410450838786858,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9805505015985461,
+    :noul 0.9805505015985461,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:18:30.984060928Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "deleteQueue",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9458425149907337,
+    :noul 0.9458425149907337,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7167416426309671,
+    :noul 0.7167416426309671,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.5872472713405255,
+    :noul 0.4127527286594746,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:update_or_mutate 6.013940769605141E-4,
+     :create_or_write 7.357634287123954E-5,
+     :read_only 1.2099440459628626E-5,
+     :destructive 0.9992885811931834,
+     :admin_iam 2.4348946525388065E-5},
+    :confidence 0.9992885811931834,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.7732143565071754,
+    :noul 0.7732143565071754,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9425735158796223,
+    :noul 0.9425735158796223,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9947682656533505,
+     :streaming_channel 9.649757335459573E-5,
+     :lazy_paged 3.384627443817977E-4,
+     :async_future 0.0044570034288081905,
+     :pure_local 3.3977060010493106E-4},
+    :confidence 0.9947682656533505,
+    :type "choice"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.6941542450569784,
+     :adequate 0.26360091059557167,
+     :stub_or_missing 0.01221695782027541,
+     :minimal 0.03002788652717452},
+    :confidence 0.6941542450569784,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:18:31.391773795Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "deleteTask",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:example_needs_prose
+   {:confidence 0.8637785001142946,
+    :noul 0.1362214998857054,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5221312639665562,
+    :noul 0.5221312639665562,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.7892011763179326,
+    :noul 0.21079882368206734,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.35539135438285946,
+     :stub_or_missing 0.014714007879577943,
+     :rich 0.5956943094011898,
+     :minimal 0.03420032833637276},
+    :confidence 0.5956943094011898,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.998583324756306,
+     :pure_local 2.7312989454869303E-4,
+     :lazy_paged 1.1576788507376705E-4,
+     :streaming_channel 3.948635228253053E-5,
+     :async_future 9.882911117890085E-4},
+    :confidence 0.998583324756306,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.5294571886101296,
+    :noul 0.47054281138987036,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:create_or_write 5.770465010487687E-4,
+     :destructive 0.9944066055461425,
+     :update_or_mutate 0.004601925818616646,
+     :read_only 1.8777063838735624E-4,
+     :admin_iam 2.2665149580486393E-4},
+    :confidence 0.9944066055461425,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9658087566472736,
+    :noul 0.9658087566472736,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:18:31.903358438Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "getCmekConfig",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9644148032188646,
+    :noul 0.9644148032188646,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9696026739102429,
+    :noul 0.03039732608975705,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9973845820819414,
+     :create_or_write 0.0014546089270423466,
+     :update_or_mutate 9.356081456719684E-4,
+     :destructive 1.0595238768386291E-4,
+     :admin_iam 1.1924845766051378E-4},
+    :confidence 0.9973845820819414,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.6635447654497251,
+    :noul 0.3364552345502749,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.5284753861573517,
+     :minimal 0.10967911918280239,
+     :stub_or_missing 0.02320812162630775,
+     :rich 0.33863737303353814},
+    :confidence 0.5284753861573517,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8742914688595669,
+    :noul 0.1257085311404331,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8831431383051254,
+    :noul 0.8831431383051254,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 4.5990654755528464E-4,
+     :lazy_paged 1.8458049769740637E-4,
+     :sync_blocking 0.9992078774849751,
+     :pure_local 1.0573457754039206E-4,
+     :streaming_channel 4.19008922318339E-5},
+    :confidence 0.9992078774849751,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:18:32.314730496Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "getIamPolicy",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 4.3100082947531847E-4,
+     :admin_iam 0.07560397108396749,
+     :read_only 0.9206462929408205,
+     :update_or_mutate 0.0017767742730120128,
+     :create_or_write 0.0015419608727248208},
+    :confidence 0.9206462929408205,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.8836426867264825,
+    :noul 0.8836426867264825,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9480401234275756,
+    :noul 0.9480401234275756,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9956005191208585,
+     :async_future 0.002857493410087724,
+     :lazy_paged 0.0011239881523158674,
+     :pure_local 1.913123662263436E-4,
+     :streaming_channel 2.2668695051166542E-4},
+    :confidence 0.9956005191208585,
+    :type "choice"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.07779267619420872,
+     :rich 0.5297650628209877,
+     :stub_or_missing 0.03258095528576793,
+     :adequate 0.3598613056990356},
+    :confidence 0.5297650628209877,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.9252517297444341,
+    :noul 0.9252517297444341,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.7725078200383421,
+    :noul 0.2274921799616579,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.6280618283414332,
+    :noul 0.6280618283414332,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:18:32.720003948Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "getLocation",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9759713093958436,
+    :noul 0.9759713093958436,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9745908750081631,
+    :noul 0.025409124991836902,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6037014308351087,
+    :noul 0.39629856916489126,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.605700081895751,
+    :noul 0.39429991810424897,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.770207533502839,
+    :noul 0.22979246649716104,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.3781960490243126,
+     :adequate 0.03638767505260085,
+     :stub_or_missing 0.5562425765954466,
+     :rich 0.02917369932763998},
+    :confidence 0.5562425765954466,
+    :type "choice"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 8.405729549436647E-5,
+     :read_only 0.9978799762585293,
+     :create_or_write 0.0010296136262292917,
+     :update_or_mutate 7.972886985725637E-4,
+     :admin_iam 2.0906412117421944E-4},
+    :confidence 0.9978799762585293,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.7963856974394113E-4,
+     :lazy_paged 6.643671393654087E-4,
+     :sync_blocking 0.9972358027274101,
+     :pure_local 2.2913365932389354E-4,
+     :async_future 0.0016910579041566549},
+    :confidence 0.9972358027274101,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:18:33.234338518Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "getTask",
+  :low-confidence
+  [:has_non_obvious_precondition :requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.8453169702644534,
+    :noul 0.8453169702644534,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 3.6125594716176996E-4,
+     :admin_iam 7.317473937474234E-5,
+     :destructive 2.8919098900475964E-4,
+     :update_or_mutate 0.0010462462968989293,
+     :read_only 0.9982301320275597},
+    :confidence 0.9982301320275597,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.6354166419098742,
+    :noul 0.6354166419098742,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9635959572301823,
+    :noul 0.9635959572301823,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.01754171303128077,
+     :adequate 0.4373526016281291,
+     :rich 0.4527201629691395,
+     :minimal 0.09238552237145056},
+    :confidence 0.4527201629691395,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.001695650638946961,
+     :streaming_channel 1.0477999770217367E-4,
+     :async_future 0.002703173943193673,
+     :sync_blocking 0.9954436011931505,
+     :pure_local 5.2794227006613854E-5},
+    :confidence 0.9954436011931505,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.879976059423463,
+    :noul 0.12002394057653701,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.5080902900194104,
+    :noul 0.49190970998058964,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:18:34.157442439Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "listQueues",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:requires_llm_rewrite
+   {:confidence 0.6699731322156417,
+    :noul 0.33002686778435825,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8864022471758309,
+    :noul 0.8864022471758309,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:lazy_paged 0.9720624825539901,
+     :async_future 0.0032441643670759425,
+     :sync_blocking 0.023863378802339155,
+     :streaming_channel 6.95029389118328E-4,
+     :pure_local 1.3494488747641567E-4},
+    :confidence 0.9720624825539901,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9756256877553412,
+    :noul 0.9756256877553412,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9735919785179115,
+    :noul 0.026408021482088512,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8732506695653189,
+    :noul 0.12674933043468106,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 5.926927276393275E-4,
+     :destructive 7.706637604454922E-5,
+     :read_only 0.9988822123775197,
+     :admin_iam 1.1286238317952063E-4,
+     :update_or_mutate 3.3516613561674404E-4},
+    :confidence 0.9988822123775197,
+    :type "choice"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.1606595102563026,
+     :adequate 0.4071907732400896,
+     :rich 0.3818766371680241,
+     :stub_or_missing 0.05027307933558357},
+    :confidence 0.4071907732400896,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:18:35.077485078Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "listTasks",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.8334187355372201,
+    :noul 0.8334187355372201,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.7709168485348463,
+    :noul 0.22908315146515365,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9683099362818438,
+    :noul 0.9683099362818438,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6829742159729896,
+    :noul 0.6829742159729896,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9990667514773858,
+     :destructive 8.474104064902986E-5,
+     :create_or_write 3.9045002064118985E-4,
+     :update_or_mutate 3.7097312619536435E-4,
+     :admin_iam 8.708433512865688E-5},
+    :confidence 0.9990667514773858,
+    :type "choice"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.0032038279532438764,
+     :lazy_paged 0.9765306590970537,
+     :sync_blocking 0.019401988010694923,
+     :streaming_channel 7.456923695147141E-4,
+     :pure_local 1.178325694929537E-4},
+    :confidence 0.9765306590970537,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9481195947910357,
+    :noul 0.051880405208964274,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.01880296510087761,
+     :minimal 0.10980927848622107,
+     :rich 0.3921254108266474,
+     :adequate 0.479262345586254},
+    :confidence 0.479262345586254,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:18:35.569732079Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "pauseQueue",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.965957036511657,
+    :noul 0.965957036511657,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6528008915198397,
+    :noul 0.6528008915198397,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.41124326521316984,
+     :stub_or_missing 0.02533604785526646,
+     :minimal 0.074963137547744,
+     :adequate 0.4884575493838197},
+    :confidence 0.4884575493838197,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8614031347949038,
+    :noul 0.13859686520509623,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.577609230403624,
+    :noul 0.422390769596376,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9993174480567097,
+     :pure_local 2.5316249718018426E-5,
+     :async_future 4.511663693103103E-4,
+     :streaming_channel 2.133106916841407E-5,
+     :lazy_paged 1.8473825509347132E-4},
+    :confidence 0.9993174480567097,
+    :type "choice"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 0.0010393850402822238,
+     :update_or_mutate 0.9813931407367511,
+     :create_or_write 0.0067196152820711876,
+     :read_only 0.002830481770488546,
+     :destructive 0.008017377170406943},
+    :confidence 0.9813931407367511,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9535127768898343,
+    :noul 0.04648722311016577,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:18:36.103916288Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "purgeQueue",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:read_only 0.0022428256606879036,
+     :destructive 0.9512597170935542,
+     :admin_iam 0.0013954285022265596,
+     :create_or_write 0.003776664977797353,
+     :update_or_mutate 0.04132536376573406},
+    :confidence 0.9512597170935542,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.7951966075215179,
+    :noul 0.7951966075215179,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.023233842551287114,
+     :minimal 0.02821054999407641,
+     :adequate 0.28487190373681137,
+     :rich 0.6636837037178251},
+    :confidence 0.6636837037178251,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8638556350835922,
+    :noul 0.1361443649164078,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9674691413073152,
+    :noul 0.9674691413073152,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8839629943424394,
+    :noul 0.11603700565756063,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9916400034431273,
+     :pure_local 6.12353976657015E-5,
+     :async_future 0.0077855123230372945,
+     :streaming_channel 8.734469367502765E-5,
+     :lazy_paged 4.2590414249454476E-4},
+    :confidence 0.9916400034431273,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.7176325321278716,
+    :noul 0.2823674678721284,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:18:36.632371420Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "resumeQueue",
+  :low-confidence
+  [:has_non_obvious_precondition :requires_llm_rewrite],
+  :answers
+  {:doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.04237374551956436,
+     :rich 0.5739745829582383,
+     :stub_or_missing 0.01591536076678172,
+     :adequate 0.3677363107554157},
+    :confidence 0.5739745829582383,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6038251292567655,
+    :noul 0.6038251292567655,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7377876248984128,
+    :noul 0.7377876248984128,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9691723194083394,
+    :noul 0.9691723194083394,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 4.497393633262864E-5,
+     :sync_blocking 0.9992574062288161,
+     :streaming_channel 1.690696748697298E-5,
+     :lazy_paged 1.1841959675582506E-4,
+     :async_future 5.622932706084542E-4},
+    :confidence 0.9992574062288161,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.8699949785072605,
+    :noul 0.8699949785072605,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 0.0027684126655698315,
+     :read_only 0.0018171248706159737,
+     :create_or_write 0.011914138289390346,
+     :admin_iam 7.101008370762049E-4,
+     :update_or_mutate 0.9827902233373476},
+    :confidence 0.9827902233373476,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.6696851318726272,
+    :noul 0.33031486812737276,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:18:37.122974845Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "runTask",
+  :low-confidence
+  [:has_non_obvious_precondition :requires_llm_rewrite],
+  :answers
+  {:example_needs_prose
+   {:confidence 0.8656403474934846,
+    :noul 0.13435965250651533,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.13309943391380716,
+     :rich 0.8448015663877748,
+     :minimal 0.013076196405399287,
+     :stub_or_missing 0.009022803293018895},
+    :confidence 0.8448015663877748,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.8577472039857249,
+    :noul 0.8577472039857249,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9678614003223535,
+    :noul 0.9678614003223535,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.5569037326832376,
+    :noul 0.4430962673167625,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7401570687792164,
+    :noul 0.7401570687792164,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:create_or_write 0.06192473155431302,
+     :read_only 0.022702195032550103,
+     :admin_iam 0.0012604400040922893,
+     :destructive 0.10421539652695287,
+     :update_or_mutate 0.8098972368820917},
+    :confidence 0.8098972368820917,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 2.02948385075922E-4,
+     :async_future 0.0019587429982307124,
+     :streaming_channel 2.501687834335419E-5,
+     :pure_local 5.333316283298451E-5,
+     :sync_blocking 0.9977599585755169},
+    :confidence 0.9977599585755169,
+    :type "choice"}},
+  :recorded-at "2026-12-27T22:18:37.635046274Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "testIamPermissions",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:example_needs_prose
+   {:confidence 0.6813802626951829,
+    :noul 0.3186197373048171,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6926011949773303,
+    :noul 0.6926011949773303,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 0.2669959899877535,
+     :create_or_write 0.0013760893513506541,
+     :update_or_mutate 0.005670344384406428,
+     :destructive 8.817913653194907E-4,
+     :read_only 0.72507578491117},
+    :confidence 0.72507578491117,
+    :type "choice"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.17416181079102955,
+     :stub_or_missing 0.02917438916900669,
+     :rich 0.3813066094732,
+     :adequate 0.4153571905667638},
+    :confidence 0.4153571905667638,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8830034646645023,
+    :noul 0.8830034646645023,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.0015082595804022337,
+     :sync_blocking 0.9961876648848627,
+     :streaming_channel 2.512888648882288E-4,
+     :pure_local 3.739489849161967E-4,
+     :async_future 0.0016788376849306132},
+    :confidence 0.9961876648848627,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9616161609632615,
+    :noul 0.9616161609632615,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.953489782285532,
+    :noul 0.953489782285532,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:18:38.682703969Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.tasks.v2.CloudTasksClient",
+  :method "updateCmekConfig",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:read_only 0.0010127959297576957,
+     :update_or_mutate 0.7988695074681181,
+     :destructive 0.001054001210723886,
+     :create_or_write 0.19695942388138343,
+     :admin_iam 0.0021042715100169467},
+    :confidence 0.7988695074681181,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9724297608524901,
+    :noul 0.9724297608524901,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8822522051401996,
+    :noul 0.11774779485980033,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 2.4072535507624175E-5,
+     :pure_local 4.701367052761908E-5,
+     :async_future 0.0016273721448303439,
+     :lazy_paged 1.4915714553105324E-4,
+     :sync_blocking 0.9981523845036033},
+    :confidence 0.9981523845036033,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.5730738512134981,
+    :noul 0.42692614878650187,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.04135861275640772,
+     :stub_or_missing 0.012599501637390287,
+     :rich 0.3866005022421488,
+     :adequate 0.5594413833640532},
+    :confidence 0.5594413833640532,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9452218462736932,
+    :noul 0.05477815372630681,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8277357672048324,
+    :noul 0.8277357672048324,
+    :type "noul"}},
+  :recorded-at "2026-12-27T22:18:39.173964457Z"}
+ {:stage :enrich,
+  :facade gcp.tasks/batch-create-tasks-async,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.tasks/batch-create-tasks-async {:request {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :requests []}})\", :errors [{:stage :arity, :symbol gcp.tasks/batch-create-tasks-async, :args [{:request {:parent \"projects/my-project/locations/my-location/queues/my-queue\", :requests []}}], :message \"Invalid arguments to gcp.tasks/batch-create-tasks-async (arity 1):\\n\\n  (gcp.tasks/batch-create-tasks-async ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.tasks/batch-create-tasks-async <cmd>)\\n    where <cmd> is :gcp.tasks.core/BatchCreateTasksAsync\\n\\n    ❌ <cmd>\\n        expected: :gcp.tasks.core/BatchCreateTasksAsync\\n        matched:\\n          - recognized keys:\\n              - :request\\n          - recognized keys at :request:\\n              - :parent ✅\\n              - :requests ❌ — should have at least 1 elements (got [])\\n        implicated: {:request {:requests []}}\\n\\nMore Info:\\n  (clojure.repl/doc gcp.tasks/batch-create-tasks-async)\\n  (gcp.tasks/discover :examples (quote batch-create-tasks-async))\\n  (gcp.global/get-schema :gcp.tasks.core/BatchCreateTasksAsync)\\n  (gcp.tasks/discover :schema :gcp.tasks.core/BatchCreateTasksAsync {:depth 2})\"}]} {:stage :preferred, :snippet \"(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :requests []})\", :errors [{:stage :arity, :symbol gcp.tasks/batch-create-tasks-async, :args [nil {:parent \"projects/my-project/locations/my-location/queues/my-queue\", :requests []}], :message \"Invalid arguments to gcp.tasks/batch-create-tasks-async (arity 2):\\n\\n  (gcp.tasks/batch-create-tasks-async ✅ ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.tasks/batch-create-tasks-async <client> <request>)\\n    where <client>  is :gcp.tasks.core/client\\n          <request> is :gcp.tasks.v2/BatchCreateTasksRequest\\n\\n    ✅ <client>\\n    ❌ <request>\\n        expected: :gcp.tasks.v2/BatchCreateTasksRequest\\n        matched:\\n          - recognized keys:\\n              - :parent ✅\\n              - :requests ❌ — should have at least 1 elements (got [])\\n        implicated: {:requests []}\\n\\nMore Info:\\n  (clojure.repl/doc gcp.tasks/batch-create-tasks-async)\\n  (gcp.tasks/discover :examples (quote batch-create-tasks-async))\\n  (gcp.global/get-schema :gcp.tasks.core/client)\\n  (gcp.global/get-schema :gcp.tasks.v2/BatchCreateTasksRequest)\\n  (gcp.tasks/discover :schema :gcp.tasks.core/client {:depth 2})\\n  (gcp.tasks/discover :schema :gcp.tasks.v2/BatchCreateTasksRequest {:depth 2})\"}]} {:stage :examples-code, :snippet \";; Create a batch of tasks asynchronously\\n(gcp.tasks/batch-create-tasks-async {:request {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests []}})\", :errors [{:stage :arity, :symbol gcp.tasks/batch-create-tasks-async, :args [{:request {:parent \"projects/my-project/locations/us-central1/queues/my-queue\", :requests []}}], :message \"Invalid arguments to gcp.tasks/batch-create-tasks-async (arity 1):\\n\\n  (gcp.tasks/batch-create-tasks-async ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.tasks/batch-create-tasks-async <cmd>)\\n    where <cmd> is :gcp.tasks.core/BatchCreateTasksAsync\\n\\n    ❌ <cmd>\\n        expected: :gcp.tasks.core/BatchCreateTasksAsync\\n        matched:\\n          - recognized keys:\\n              - :request\\n          - recognized keys at :request:\\n              - :parent ✅\\n              - :requests ❌ — should have at least 1 elements (got [])\\n        implicated: {:request {:requests []}}\\n\\nMore Info:\\n  (clojure.repl/doc gcp.tasks/batch-create-tasks-async)\\n  (gcp.tasks/discover :examples (quote batch-create-tasks-async))\\n  (gcp.global/get-schema :gcp.tasks.core/BatchCreateTasksAsync)\\n  (gcp.tasks/discover :schema :gcp.tasks.core/BatchCreateTasksAsync {:depth 2})\"}]} {:stage :examples-code, :snippet \";; Create a batch of tasks with a specific client and request\\n(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [] :requestId \\\"req-123\\\"})\", :errors [{:stage :arity, :symbol gcp.tasks/batch-create-tasks-async, :args [nil {:parent \"projects/my-project/locations/us-central1/queues/my-queue\", :requests [], :requestId \"req-123\"}], :message \"Invalid arguments to gcp.tasks/batch-create-tasks-async (arity 2):\\n\\n  (gcp.tasks/batch-create-tasks-async ✅ ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.tasks/batch-create-tasks-async <client> <request>)\\n    where <client>  is :gcp.tasks.core/client\\n          <request> is :gcp.tasks.v2/BatchCreateTasksRequest\\n\\n    ✅ <client>\\n    ❌ <request>\\n        expected: :gcp.tasks.v2/BatchCreateTasksRequest\\n        matched:\\n          - recognized keys:\\n              - :parent ✅\\n              - :requestId ✅\\n              - :requests ❌ — should have at least 1 elements (got [])\\n        implicated: {:requests []}\\n\\nMore Info:\\n  (clojure.repl/doc gcp.tasks/batch-create-tasks-async)\\n  (gcp.tasks/discover :examples (quote batch-create-tasks-async))\\n  (gcp.global/get-schema :gcp.tasks.core/client)\\n  (gcp.global/get-schema :gcp.tasks.v2/BatchCreateTasksRequest)\\n  (gcp.tasks/discover :schema :gcp.tasks.core/client {:depth 2})\\n  (gcp.tasks/discover :schema :gcp.tasks.v2/BatchCreateTasksRequest {:depth 2})\"}]}]}",
+  :second-error
+  {:stage :verify,
+   :errors
+   [{:stage :preferred,
+     :snippet
+     "(gcp.tasks/batch-create-tasks-async {:parent \"projects/my-project/locations/us-central1/queues/my-queue\" :requests [{:parent \"projects/my-project/locations/us-central1/queues/my-queue\"}]})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.tasks/batch-create-tasks-async,
+       :args
+       [{:parent
+         "projects/my-project/locations/us-central1/queues/my-queue",
+         :requests
+         [{:parent
+           "projects/my-project/locations/us-central1/queues/my-queue"}]}],
+       :message
+       "Invalid arguments to gcp.tasks/batch-create-tasks-async (arity 1):\n\n  (gcp.tasks/batch-create-tasks-async ❌)\n\nClosest matching signature:\n\n  (gcp.tasks/batch-create-tasks-async <request>)\n    where <request> is :gcp.tasks.v2/BatchCreateTasksRequest\n\n    ❌ <request>\n        expected: :gcp.tasks.v2/BatchCreateTasksRequest\n        matched:\n          - recognized keys:\n              - :parent ✅\n              - :requests\n          - recognized keys at [:requests 0]:\n              - :parent ✅\n          - :requests: count 1 within bounds\n        errors:\n          - [:requests 0 :task] — missing required key (expected :gcp.tasks.v2/Task)\n\nMore Info:\n  (clojure.repl/doc gcp.tasks/batch-create-tasks-async)\n  (gcp.tasks/discover :examples (quote batch-create-tasks-async))\n  (gcp.global/get-schema :gcp.tasks.v2/BatchCreateTasksRequest)\n  (gcp.tasks/discover :schema :gcp.tasks.v2/BatchCreateTasksRequest {:depth 2})"}]}
+    {:stage :preferred,
+     :snippet
+     "(gcp.tasks/batch-create-tasks-async nil {:parent \"projects/my-project/locations/us-central1/queues/my-queue\" :requests [{:parent \"projects/my-project/locations/us-central1/queues/my-queue\"}]})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.tasks/batch-create-tasks-async,
+       :args
+       [nil
+        {:parent
+         "projects/my-project/locations/us-central1/queues/my-queue",
+         :requests
+         [{:parent
+           "projects/my-project/locations/us-central1/queues/my-queue"}]}],
+       :message
+       "Invalid arguments to gcp.tasks/batch-create-tasks-async (arity 2):\n\n  (gcp.tasks/batch-create-tasks-async ✅ ❌)\n\nClosest matching signature:\n\n  (gcp.tasks/batch-create-tasks-async <client> <request>)\n    where <client>  is :gcp.tasks.core/client\n          <request> is :gcp.tasks.v2/BatchCreateTasksRequest\n\n    ✅ <client>\n    ❌ <request>\n        expected: :gcp.tasks.v2/BatchCreateTasksRequest\n        matched:\n          - recognized keys:\n              - :parent ✅\n              - :requests\n          - recognized keys at [:requests 0]:\n              - :parent ✅\n          - :requests: count 1 within bounds\n        errors:\n          - [:requests 0 :task] — missing required key (expected :gcp.tasks.v2/Task)\n\nMore Info:\n  (clojure.repl/doc gcp.tasks/batch-create-tasks-async)\n  (gcp.tasks/discover :examples (quote batch-create-tasks-async))\n  (gcp.global/get-schema :gcp.tasks.core/client)\n  (gcp.global/get-schema :gcp.tasks.v2/BatchCreateTasksRequest)\n  (gcp.tasks/discover :schema :gcp.tasks.core/client {:depth 2})\n  (gcp.tasks/discover :schema :gcp.tasks.v2/BatchCreateTasksRequest {:depth 2})"}]}
+    {:stage :examples-code,
+     :snippet
+     ";; Create a batch of tasks asynchronously for a queue\n(gcp.tasks/batch-create-tasks-async {:parent \"projects/my-project/locations/us-central1/queues/my-queue\"\n                                     :requests [{:parent \"projects/my-project/locations/us-central1/queues/my-queue\"}]})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.tasks/batch-create-tasks-async,
+       :args
+       [{:parent
+         "projects/my-project/locations/us-central1/queues/my-queue",
+         :requests
+         [{:parent
+           "projects/my-project/locations/us-central1/queues/my-queue"}]}],
+       :message
+       "Invalid arguments to gcp.tasks/batch-create-tasks-async (arity 1):\n\n  (gcp.tasks/batch-create-tasks-async ❌)\n\nClosest matching signature:\n\n  (gcp.tasks/batch-create-tasks-async <request>)\n    where <request> is :gcp.tasks.v2/BatchCreateTasksRequest\n\n    ❌ <request>\n        expected: :gcp.tasks.v2/BatchCreateTasksRequest\n        matched:\n          - recognized keys:\n              - :parent ✅\n              - :requests\n          - recognized keys at [:requests 0]:\n              - :parent ✅\n          - :requests: count 1 within bounds\n        errors:\n          - [:requests 0 :task] — missing required key (expected :gcp.tasks.v2/Task)\n\nMore Info:\n  (clojure.repl/doc gcp.tasks/batch-create-tasks-async)\n  (gcp.tasks/discover :examples (quote batch-create-tasks-async))\n  (gcp.global/get-schema :gcp.tasks.v2/BatchCreateTasksRequest)\n  (gcp.tasks/discover :schema :gcp.tasks.v2/BatchCreateTasksRequest {:depth 2})"}]}]},
+  :recorded-at "2026-12-27T22:21:08.031660097Z"}
+ {:stage :enrich,
+  :facade gcp.tasks/set-iam-policy,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.tasks/set-iam-policy {:request {:resource \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :policy {:bindings [] :etag #bytes \\\"...\\\" :version 1}}})\", :errors [{:stage :parse, :message \"No reader function for tag bytes\"}]} {:stage :preferred, :snippet \"(gcp.tasks/set-iam-policy nil {:request {:resource \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :policy {:bindings [] :etag #bytes \\\"...\\\" :version 1}}})\", :errors [{:stage :parse, :message \"No reader function for tag bytes\"}]} {:stage :examples-code, :snippet \";; Set IAM policy for a queue\\n(gcp.tasks/set-iam-policy {:request {:resource \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"\\n                                    :policy {:bindings []\\n                                             :etag #bytes \\\"...\\\"\\n                                             :version 1}}})\", :errors [{:stage :parse, :message \"No reader function for tag bytes\"}]}]}",
+  :second-error
+  {:stage :qa,
+   :errors
+   [{:metric :first_try_agent_sufficiency, :value 2.959121989747984}]},
+  :recorded-at "2026-12-27T22:22:31.600959621Z"}
+ {:stage :enrich,
+  :facade gcp.tasks/update-queue,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.tasks/update-queue nil {:request {:queue {:name \\\"projects/my-project/locations/my-location/queues/my-queue\\\"}}})\", :errors [{:stage :arity, :symbol gcp.tasks/update-queue, :args [nil {:request {:queue {:name \"projects/my-project/locations/my-location/queues/my-queue\"}}}], :message \"Invalid arguments to gcp.tasks/update-queue (arity 2):\\n\\n  (gcp.tasks/update-queue ✅ ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.tasks/update-queue <client> <request>)\\n    where <client>  is :gcp.tasks.core/client\\n          <request> is :gcp.tasks.v2/UpdateQueueRequest\\n\\n    ✅ <client>\\n    ❌ <request>\\n        expected: :gcp.tasks.v2/UpdateQueueRequest\\n        errors:\\n          - :queue — missing required key (expected :gcp.tasks.v2/Queue)\\n          - :request — disallowed key (got {:queue {:name \\\"projects/my-proj…\\\"}})\\n        implicated: {:request {:queue {:name \\\"projects/my-proj…\\\"}}}\\n\\nMore Info:\\n  (clojure.repl/doc gcp.tasks/update-queue)\\n  (gcp.tasks/discover :examples (quote update-queue))\\n  (gcp.global/get-schema :gcp.tasks.core/client)\\n  (gcp.global/get-schema :gcp.tasks.v2/UpdateQueueRequest)\\n  (gcp.tasks/discover :schema :gcp.tasks.core/client {:depth 2})\\n  (gcp.tasks/discover :schema :gcp.tasks.v2/UpdateQueueRequest {:depth 2})\"}]}]}",
+  :second-error
+  {:stage :parse,
+   :error "EOF while reading, expected \" to match \" at [8,174]"},
+  :recorded-at "2026-12-27T22:23:01.552114319Z"}]

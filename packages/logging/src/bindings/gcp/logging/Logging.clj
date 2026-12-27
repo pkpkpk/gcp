@@ -5,12 +5,12 @@
    :fqcn "com.google.cloud.logging.Logging"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "3e352ed5-b3b9-5482-9bad-029de901ecdd"
+      :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
       :reason :client
       :skipped true
-      :timestamp "2026-12-13T17:30:29.319886632Z"}}
+      :timestamp "2026-12-27T21:37:44.007265239Z"}}
   (:require [gcp.foreign.com.google.cloud :as cloud]
             [gcp.global :as global]
             [gcp.logging.custom.LogDestinationName :as LogDestinationName])

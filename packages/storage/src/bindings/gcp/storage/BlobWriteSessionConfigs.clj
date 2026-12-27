@@ -8,10 +8,10 @@
      {:base-seed 0
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
       :reason :write-only
       :skipped true
-      :timestamp "2026-12-22T13:05:38.181951575Z"}}
+      :timestamp "2026-12-27T22:29:13.307517627Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.ParallelCompositeUploadBlobWriteSessionConfig :as
              ParallelCompositeUploadBlobWriteSessionConfig])
@@ -23,39 +23,39 @@
   [arg]
   (global/strict! :gcp.storage/BlobWriteSessionConfigs arg :from-edn)
   (case (first (keys arg))
-    :getDefault (let [cfg730555 (:getDefault arg)]
+    :getDefault (let [cfg2678764 (:getDefault arg)]
                   (cond-> (BlobWriteSessionConfigs/getDefault)
-                    (some? (:chunkSize cfg730555))
-                      (.withChunkSize (int (:chunkSize cfg730555)))))
-    :bidiWrite (let [cfg730556 (:bidiWrite arg)]
+                    (some? (:chunkSize cfg2678764))
+                      (.withChunkSize (int (:chunkSize cfg2678764)))))
+    :bidiWrite (let [cfg2678765 (:bidiWrite arg)]
                  (cond-> (BlobWriteSessionConfigs/bidiWrite)
-                   (some? (:bufferSize cfg730556))
-                     (.withBufferSize (int (:bufferSize cfg730556)))))
+                   (some? (:bufferSize cfg2678765))
+                     (.withBufferSize (int (:bufferSize cfg2678765)))))
     :bufferToTempDirThenUpload
       (BlobWriteSessionConfigs/bufferToTempDirThenUpload)
     :parallelCompositeUpload
-      (let [cfg730557 (:parallelCompositeUpload arg)]
+      (let [cfg2678766 (:parallelCompositeUpload arg)]
         (cond-> (BlobWriteSessionConfigs/parallelCompositeUpload)
-          (some? (:bufferAllocationStrategy cfg730557))
+          (some? (:bufferAllocationStrategy cfg2678766))
             (.withBufferAllocationStrategy
               (ParallelCompositeUploadBlobWriteSessionConfig/BufferAllocationStrategy-from-edn
-                (:bufferAllocationStrategy cfg730557)))
-          (some? (:executorSupplier cfg730557))
+                (:bufferAllocationStrategy cfg2678766)))
+          (some? (:executorSupplier cfg2678766))
             (.withExecutorSupplier
               (ParallelCompositeUploadBlobWriteSessionConfig/ExecutorSupplier-from-edn
-                (:executorSupplier cfg730557)))
-          (some? (:partCleanupStrategy cfg730557))
+                (:executorSupplier cfg2678766)))
+          (some? (:partCleanupStrategy cfg2678766))
             (.withPartCleanupStrategy
               (ParallelCompositeUploadBlobWriteSessionConfig/PartCleanupStrategy-from-edn
-                (:partCleanupStrategy cfg730557)))
-          (some? (:partMetadataFieldDecorator cfg730557))
+                (:partCleanupStrategy cfg2678766)))
+          (some? (:partMetadataFieldDecorator cfg2678766))
             (.withPartMetadataFieldDecorator
               (ParallelCompositeUploadBlobWriteSessionConfig/PartMetadataFieldDecorator-from-edn
-                (:partMetadataFieldDecorator cfg730557)))
-          (some? (:partNamingStrategy cfg730557))
+                (:partMetadataFieldDecorator cfg2678766)))
+          (some? (:partNamingStrategy cfg2678766))
             (.withPartNamingStrategy
               (ParallelCompositeUploadBlobWriteSessionConfig/PartNamingStrategy-from-edn
-                (:partNamingStrategy cfg730557)))))
+                (:partNamingStrategy cfg2678766)))))
     :bufferToDiskThenUpload (if (some? (get arg :bufferToDiskThenUpload))
                               (BlobWriteSessionConfigs/bufferToDiskThenUpload
                                 (get arg :bufferToDiskThenUpload))

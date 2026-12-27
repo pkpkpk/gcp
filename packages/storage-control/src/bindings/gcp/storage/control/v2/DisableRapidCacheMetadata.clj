@@ -5,13 +5,13 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.storage.control.v2.DisableRapidCacheMetadata"
    :gcp.dev/certification
-     {:base-seed 1797179978819
-      :manifest "00cccee5-3b72-52a6-904d-e2f81a27a6c8"
+     {:base-seed 1798410758667
+      :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1797179978819 :standard 1797179978820 :stress 1797179978821}
+        {:smoke 1798410758667 :standard 1798410758668 :stress 1798410758669}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T16:39:39.968940241Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:32:42.575720961Z"}}
   (:require [gcp.global :as global]
             [gcp.storage.control.v2.CommonLongRunningOperationMetadata :as
              CommonLongRunningOperationMetadata])

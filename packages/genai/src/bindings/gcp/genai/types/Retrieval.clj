@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.Retrieval"
    :gcp.dev/certification
-     {:base-seed 1797598548856
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405311613
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598548856 :standard 1797598548857 :stress 1797598548858}
+        {:smoke 1798405311613 :standard 1798405311614 :stress 1798405311615}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:55:49.798481087Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:01:54.231788971Z"}}
   (:require [gcp.genai.types.ExternalApi :as ExternalApi]
             [gcp.genai.types.VertexAISearch :as VertexAISearch]
             [gcp.genai.types.VertexRagStore :as VertexRagStore]

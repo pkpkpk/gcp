@@ -4,13 +4,13 @@
    :file-git-sha "f3f34812e99d678f9dfa3e54931fb7e760c195ba"
    :fqcn "com.google.genai.gaos.models.decisions.ScoreAnswer"
    :gcp.dev/certification
-     {:base-seed 1797598499066
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406079126
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598499066 :standard 1797598499067 :stress 1797598499068}
+        {:smoke 1798406079126 :standard 1798406079127 :stress 1798406079128}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:54:59.928546019Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:14:41.504893803Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.decisions ScoreAnswer
             ScoreAnswer$Builder]))
@@ -23,10 +23,10 @@
   (let [builder (ScoreAnswer/builder)]
     (when (some? (get arg :confidence))
       (.confidence builder (double (get arg :confidence))))
-    (when (some? (get arg :legend))
+    (when (seq (get arg :legend))
       (.legend builder
                (into {} (map (fn [[k v]] [(name k) v])) (get arg :legend))))
-    (when (some? (get arg :probabilities))
+    (when (seq (get arg :probabilities))
       (.probabilities
         builder
         (into {} (map (fn [[k v]] [(name k) v])) (get arg :probabilities))))

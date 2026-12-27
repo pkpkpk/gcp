@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.multipart-upload
-  {:gcp.dev/facade-hash "1dd5cbab-2680-5b56-8924-3f51ece5f19b"}
+  {:gcp.dev/facade-hash "0b0ad88a-2054-52ce-85de-da8f60191c9d"}
   (:require
    [gcp.storage.multipart-upload.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,7 +22,17 @@
 #! OPERATIONS
 
 (defn abort-multipart-upload
-  "Invokes gcp.storage.multipart-upload/abort-multipart-upload.
+  "Aborts an in-progress multipart upload and frees storage consumed by previously uploaded parts.
+
+Semantics: Sync/Blocking · Destructive
+
+Preferred:
+  (gcp.storage.multipart-upload/abort-multipart-upload {:request {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-123\"}})
+  (gcp.storage.multipart-upload/abort-multipart-upload nil {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-123\"})
+
+Pitfalls:
+  - Aborting an upload invalidates all previously uploaded parts; any parts currently in flight may fail or be orphaned.
+  - Request map keys must match camelCase schema specifications (e.g., :uploadId, :userProject).
 
 Arities:
   1 arg:
@@ -35,6 +45,12 @@ Parameters:
   <client>  :gcp.storage.multipart-upload.core/client — A MultipartUploadClient instance, MultipartUploadSettings map/instance, or nil for the default client.
   <cmd>     :gcp.storage.multipart-upload.core/AbortMultipartUpload — {:client :gcp.storage.multipart-upload.core/client (opt), :op {:= :gcp.storage.multipart-upload.core/AbortMultipartUpload} (opt), :request :gcp.storage.multipartupload.model/AbortMultipartUploadRequest (req)}
   <request> :gcp.storage.multipartupload.model/AbortMultipartUploadRequest
+
+Examples:
+  ;; Abort a multipart upload using the default client
+  (gcp.storage.multipart-upload/abort-multipart-upload {:request {:bucket \"my-bucket\" :key \"large-file.zip\" :uploadId \"upload-xyz-789\"}})
+  ;; Abort a multipart upload with an explicit client and user project
+  (gcp.storage.multipart-upload/abort-multipart-upload nil {:bucket \"my-bucket\" :key \"large-file.zip\" :uploadId \"upload-xyz-789\" :userProject \"billing-project-id\"})
 
 See Also:
   Validate:     (gcp.storage.multipart-upload/discover :validate 'abort-multipart-upload [...])
@@ -51,7 +67,17 @@ See Also:
   (core/execute! (core/->AbortMultipartUpload (vec args))))
 
 (defn complete-multipart-upload
-  "Invokes gcp.storage.multipart-upload/complete-multipart-upload.
+  "Completes a Google Cloud Storage multipart upload for a specified bucket, object key, and upload ID.
+
+Semantics: Sync/Blocking · Create/Write
+
+Preferred:
+  (gcp.storage.multipart-upload/complete-multipart-upload {:request {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-123\"}})
+  (gcp.storage.multipart-upload/complete-multipart-upload {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-123\"})
+
+Pitfalls:
+  - Requires a valid uploadId obtained when initiating the multipart upload.
+  - All referenced parts must be successfully uploaded prior to completion.
 
 Arities:
   1 arg:
@@ -64,6 +90,12 @@ Parameters:
   <client>  :gcp.storage.multipart-upload.core/client — A MultipartUploadClient instance, MultipartUploadSettings map/instance, or nil for the default client.
   <cmd>     :gcp.storage.multipart-upload.core/CompleteMultipartUpload — {:client :gcp.storage.multipart-upload.core/client (opt), :op {:= :gcp.storage.multipart-upload.core/CompleteMultipartUpload} (opt), :request :gcp.storage.multipartupload.model/CompleteMultipartUploadRequest (req)}
   <request> :gcp.storage.multipartupload.model/CompleteMultipartUploadRequest
+
+Examples:
+  ;; Complete a multipart upload using a command map
+  (gcp.storage.multipart-upload/complete-multipart-upload {:request {:bucket \"my-bucket\" :key \"data/file.csv\" :uploadId \"upload-123\"}})
+  ;; Complete a multipart upload passing the request map directly
+  (gcp.storage.multipart-upload/complete-multipart-upload {:bucket \"my-bucket\" :key \"data/file.csv\" :uploadId \"upload-123\"})
 
 See Also:
   Validate:     (gcp.storage.multipart-upload/discover :validate 'complete-multipart-upload [...])
@@ -80,7 +112,17 @@ See Also:
   (core/execute! (core/->CompleteMultipartUpload (vec args))))
 
 (defn create-multipart-upload
-  "Invokes gcp.storage.multipart-upload/create-multipart-upload.
+  "Creates a new multipart upload session for a Cloud Storage object.
+
+Semantics: Sync/Blocking · Create/Write
+
+Preferred:
+  (gcp.storage.multipart-upload/create-multipart-upload {:bucket \"my-bucket\", :key \"path/to/file.txt\"})
+  (gcp.storage.multipart-upload/create-multipart-upload {:request {:bucket \"my-bucket\", :key \"path/to/file.txt\", :contentType \"text/plain\"}})
+
+Pitfalls:
+  - Requires storage.objects.create permission on the target GCS bucket.
+  - Must use exact camelCase keys for request configuration maps.
 
 Arities:
   1 arg:
@@ -93,6 +135,10 @@ Parameters:
   <client>  :gcp.storage.multipart-upload.core/client — A MultipartUploadClient instance, MultipartUploadSettings map/instance, or nil for the default client.
   <cmd>     :gcp.storage.multipart-upload.core/CreateMultipartUpload — {:client :gcp.storage.multipart-upload.core/client (opt), :op {:= :gcp.storage.multipart-upload.core/CreateMultipartUpload} (opt), :request :gcp.storage.multipartupload.model/CreateMultipartUploadRequest (req)}
   <request> :gcp.storage.multipartupload.model/CreateMultipartUploadRequest
+
+Examples:
+  ;; Initiate a multipart upload using a request map
+  (gcp.storage.multipart-upload/create-multipart-upload {:bucket \"my-bucket\", :key \"uploads/data.bin\", :contentType \"application/octet-stream\"})
 
 See Also:
   Validate:     (gcp.storage.multipart-upload/discover :validate 'create-multipart-upload [...])
@@ -109,7 +155,9 @@ See Also:
   (core/execute! (core/->CreateMultipartUpload (vec args))))
 
 (defn list-multipart-uploads
-  "Invokes gcp.storage.multipart-upload/list-multipart-uploads.
+  "Lists all multipart uploads in a bucket. @since 2.61.0
+
+Semantics: Lazy seq · Read-only
 
 Arities:
   1 arg:
@@ -138,7 +186,9 @@ See Also:
   (core/execute! (core/->ListMultipartUploads (vec args))))
 
 (defn list-parts
-  "Invokes gcp.storage.multipart-upload/list-parts.
+  "Lists the parts that have been uploaded for a specific multipart upload. @since 2.60.0
+
+Semantics: Lazy seq · Read-only
 
 Arities:
   1 arg:
@@ -167,7 +217,13 @@ See Also:
   (core/execute! (core/->ListParts (vec args))))
 
 (defn upload-part
-  "Invokes gcp.storage.multipart-upload/upload-part.
+  "Uploads a part in a multipart upload.
+
+Semantics: Sync/Blocking · Create/Write
+
+Preferred:
+  (gcp.storage.multipart-upload/upload-part {:request {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-id\" :partNumber 1} :requestBody \"part-content\"})
+  (gcp.storage.multipart-upload/upload-part {:bucket \"my-bucket\" :key \"my-object\" :uploadId \"upload-id\" :partNumber 1} \"part-content\")
 
 Arities:
   1 arg:
@@ -182,6 +238,15 @@ Parameters:
   <cmd>         :gcp.storage.multipart-upload.core/UploadPart — {:client :gcp.storage.multipart-upload.core/client (opt), :op {:= :gcp.storage.multipart-upload.core/UploadPart} (opt), :request :gcp.storage.multipartupload.model/UploadPartRequest (req), :requestBody :gcp.storage/RequestBody (req)}
   <request>     :gcp.storage.multipartupload.model/UploadPartRequest
   <requestBody> :gcp.storage/RequestBody — Payload for MultipartUploadClient.uploadPart
+
+Examples:
+  ;; Upload a part in a multipart upload
+  (gcp.storage.multipart-upload/upload-part
+    {:request {:bucket \"my-bucket\"
+               :key \"my-object\"
+               :uploadId \"upload-id\"
+               :partNumber 1}
+     :requestBody \"payload-bytes-or-string\"})
 
 See Also:
   Validate:     (gcp.storage.multipart-upload/discover :validate 'upload-part [...])

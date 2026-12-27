@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.access-policies
-  {:gcp.dev/facade-hash "06b8174d-89ce-54ce-80cb-efa10755ae92"}
+  {:gcp.dev/facade-hash "0c0fc229-91f6-5adf-a502-66e578d4bc79"}
   (:require
    [gcp.iam-policy.access-policies.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,9 +22,17 @@
 #! ACCESS-POLICIES
 
 (defn create-access-policy-async
-  "Invokes gcp.iam-policy.access-policies/create-access-policy-async.
+  "Asynchronously creates an access policy resource and returns a long-running operation future.
 
 Semantics: Async · Create/Write · Admin/IAM
+
+Preferred:
+  (gcp.iam-policy.access-policies/create-access-policy-async {:request {:parent \"projects/my-project/locations/global\" :accessPolicyId \"my-policy\" :accessPolicy {:displayName \"My Policy\"}}})
+  (gcp.iam-policy.access-policies/create-access-policy-async nil {:parent \"projects/my-project/locations/global\" :accessPolicyId \"my-policy\" :accessPolicy {:displayName \"My Policy\"}})
+
+Pitfalls:
+  - Returns a Google GAX OperationFuture; dereference or call .get() to await completion.
+  - Operation failures surface as ExecutionException wrapping ApiException when resolving the future.
 
 Arities:
   1 arg:
@@ -41,23 +49,40 @@ Parameters:
 Returns:
   any — OperationFuture<AccessPolicy, OperationMetadata>.
 
+Examples:
+  ;; Asynchronously create an access policy with a command map
+  (gcp.iam-policy.access-policies/create-access-policy-async
+    {:request {:parent \"projects/my-project/locations/global\"
+               :accessPolicyId \"my-policy\"
+               :accessPolicy {:displayName \"My Policy\"}}})
+
 See Also:
   Validate:     (gcp.iam-policy.access-policies/discover :validate 'create-access-policy-async [...])
   Schemas:      (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/client {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/CreateAccessPolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync)
-                (gcp.global/explain :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync <args>)"
+                (gcp.global/explain :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->CreateAccessPolicyAsync (vec args))))
 
 (defn delete-access-policy-async
-  "Invokes gcp.iam-policy.access-policies/delete-access-policy-async.
+  "Deletes an access policy asynchronously.
 
 Semantics: Async · Destructive · Admin/IAM
 
 Preferred:
-  (gcp.iam-policy.access-policies/delete-access-policy-async {:request {:name \"example\"}})
+  (gcp.iam-policy.access-policies/delete-access-policy-async \"projects/my-project/locations/global/accessPolicies/12345\")
+  (gcp.iam-policy.access-policies/delete-access-policy-async {:name \"projects/my-project/locations/global/accessPolicies/12345\", :force true})
+
+Pitfalls:
+  - Destructive operation: permanently deletes the target access policy.
+  - If the access policy still has associated PolicyBindings, deletion fails unless :force is set to true.
+  - If :etag is provided, it must match the server's current etag or the operation will fail.
 
 Arities:
   1 arg:
@@ -77,23 +102,37 @@ Parameters:
 Returns:
   any — OperationFuture<Empty, OperationMetadata>.
 
+Examples:
+  ;; Asynchronously delete an access policy by name
+  (gcp.iam-policy.access-policies/delete-access-policy-async \"projects/my-project/locations/global/accessPolicies/12345\")
+  ;; Force delete an access policy with etag validation
+  (gcp.iam-policy.access-policies/delete-access-policy-async {:name \"projects/my-project/locations/global/accessPolicies/12345\", :etag \"1a2b3c4d\", :force true})
+
 See Also:
   Validate:     (gcp.iam-policy.access-policies/discover :validate 'delete-access-policy-async [...])
   Schemas:      (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/client {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/DeleteAccessPolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync)
-                (gcp.global/explain :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync <args>)"
+                (gcp.global/explain :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->DeleteAccessPolicyAsync (vec args))))
 
 (defn get-access-policy
-  "Invokes gcp.iam-policy.access-policies/get-access-policy.
+  "Retrieves an access policy by its resource name.
 
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.iam-policy.access-policies/get-access-policy {:request {:name \"example\"}})
+  (gcp.iam-policy.access-policies/get-access-policy \"projects/my-project/locations/global/accessPolicies/my-policy\")
+  (gcp.iam-policy.access-policies/get-access-policy nil {:name \"projects/my-project/locations/global/accessPolicies/my-policy\"})
+
+Pitfalls:
+  - The name parameter must follow the full resource path format (e.g., projects/{project}/locations/{location}/accessPolicies/{policy}).
 
 Arities:
   1 arg:
@@ -113,6 +152,10 @@ Parameters:
 Returns:
   :gcp.iam-policy.v3/AccessPolicy.
 
+Examples:
+  ;; Get an access policy by its full resource name string
+  (gcp.iam-policy.access-policies/get-access-policy \"organizations/123456/locations/global/accessPolicies/my-policy\")
+
 See Also:
   Validate:     (gcp.iam-policy.access-policies/discover :validate 'get-access-policy [...])
   Schemas:      (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/GetAccessPolicy {:depth 2})
@@ -120,17 +163,22 @@ See Also:
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/AccessPolicy {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/GetAccessPolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.access-policies.core/GetAccessPolicy)
-                (gcp.global/explain :gcp.iam-policy.access-policies.core/GetAccessPolicy <args>)"
+                (gcp.global/explain :gcp.iam-policy.access-policies.core/GetAccessPolicy <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->GetAccessPolicy (vec args))))
 
 (defn list-access-policies
-  "Invokes gcp.iam-policy.access-policies/list-access-policies.
+  "Lists access policies.
 
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.iam-policy.access-policies/list-access-policies {:request {:parent \"example\"}})
+  (gcp.iam-policy.access-policies/list-access-policies \"organizations/123/locations/global\")
+  (gcp.iam-policy.access-policies/list-access-policies {:parent \"organizations/123/locations/global\" :pageSize 50})
+
+Pitfalls:
+  - If unspecified, at most 50 access policies will be returned; valid page size ranges from 1 to 1000.
 
 Arities:
   1 arg:
@@ -150,6 +198,10 @@ Parameters:
 Returns:
   lazy-seq of :gcp.iam-policy.v3/AccessPolicy.
 
+Examples:
+  ;; List access policies for an organization location
+  (gcp.iam-policy.access-policies/list-access-policies \"organizations/123/locations/global\")
+
 See Also:
   Validate:     (gcp.iam-policy.access-policies/discover :validate 'list-access-policies [...])
   Schemas:      (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/ListAccessPolicies {:depth 2})
@@ -157,17 +209,23 @@ See Also:
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/AccessPolicy {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/ListAccessPoliciesRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.access-policies.core/ListAccessPolicies)
-                (gcp.global/explain :gcp.iam-policy.access-policies.core/ListAccessPolicies <args>)"
+                (gcp.global/explain :gcp.iam-policy.access-policies.core/ListAccessPolicies <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->ListAccessPolicies (vec args))))
 
 (defn search-access-policy-bindings
-  "Invokes gcp.iam-policy.access-policies/search-access-policy-bindings.
+  "Returns all policy bindings that bind a specific policy if the user has searchPolicyBindings permission.
 
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.iam-policy.access-policies/search-access-policy-bindings {:request {:name \"example\"}})
+  (gcp.iam-policy.access-policies/search-access-policy-bindings \"organizations/123/locations/global/accessPolicies/my-policy\")
+  (gcp.iam-policy.access-policies/search-access-policy-bindings nil {:name \"organizations/123/locations/global/accessPolicies/my-policy\"})
+
+Pitfalls:
+  - Returns a lazy sequence or iterable; ensure realization if underlying client resources need scoping.
+  - The name parameter requires a fully-qualified access policy resource path.
 
 Arities:
   1 arg:
@@ -187,6 +245,12 @@ Parameters:
 Returns:
   lazy-seq of :gcp.iam-policy.v3/PolicyBinding.
 
+Examples:
+  ;; Search access policy bindings by policy name
+  (gcp.iam-policy.access-policies/search-access-policy-bindings \"organizations/123/locations/global/accessPolicies/my-policy\")
+  ;; Search access policy bindings with a request map specifying page size
+  (gcp.iam-policy.access-policies/search-access-policy-bindings {:name \"organizations/123/locations/global/accessPolicies/my-policy\" :pageSize 50})
+
 See Also:
   Validate:     (gcp.iam-policy.access-policies/discover :validate 'search-access-policy-bindings [...])
   Schemas:      (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/SearchAccessPolicyBindings {:depth 2})
@@ -194,14 +258,23 @@ See Also:
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/PolicyBinding {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/SearchAccessPolicyBindingsRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.access-policies.core/SearchAccessPolicyBindings)
-                (gcp.global/explain :gcp.iam-policy.access-policies.core/SearchAccessPolicyBindings <args>)"
+                (gcp.global/explain :gcp.iam-policy.access-policies.core/SearchAccessPolicyBindings <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->SearchAccessPolicyBindings (vec args))))
 
 (defn update-access-policy-async
-  "Invokes gcp.iam-policy.access-policies/update-access-policy-async.
+  "Asynchronously updates an access policy. Returns a long-running OperationFuture.
 
 Semantics: Async · Update/Mutate · Admin/IAM
+
+Preferred:
+  (gcp.iam-policy.access-policies/update-access-policy-async {:accessPolicy {:displayName \"Updated Policy\", :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}})
+  (gcp.iam-policy.access-policies/update-access-policy-async nil {:accessPolicy {:displayName \"Updated Policy\", :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}})
+
+Pitfalls:
+  - Returns an OperationFuture that must be dereferenced or polled for completion.
+  - If etag is provided in accessPolicy, it must match the server's current etag to prevent concurrent edit conflicts.
 
 Arities:
   1 arg:
@@ -218,12 +291,28 @@ Parameters:
 Returns:
   any — OperationFuture<AccessPolicy, OperationMetadata>.
 
+Examples:
+  ;; Asynchronously update an access policy's display name
+  (gcp.iam-policy.access-policies/update-access-policy-async
+   {:accessPolicy {:displayName \"New Display Name\"
+                  :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}})
+  ;; Validate the update request without applying changes
+  (gcp.iam-policy.access-policies/update-access-policy-async
+   nil
+   {:accessPolicy {:displayName \"Preview Name\"
+                  :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}
+    :validateOnly true})
+
 See Also:
   Validate:     (gcp.iam-policy.access-policies/discover :validate 'update-access-policy-async [...])
   Schemas:      (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/client {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/UpdateAccessPolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync)
-                (gcp.global/explain :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync <args>)"
+                (gcp.global/explain :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->UpdateAccessPolicyAsync (vec args))))

@@ -48,6 +48,112 @@
    :totalInputTokens 3076,
    :totalOutputTokens 0,
    :totalTokens 3076}},
+ "059df4f9-cd15-51ba-b6cf-56f1dbdb6278"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9683059587199508,
+    :noul 0.9683059587199508,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.741307162419046,
+    :noul 0.741307162419046,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.8039622263109106,
+    :noul 0.8039622263109106,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:0 0.0026647360060887636,
+     :3 0.25426535533113986,
+     :1 0.009508465941533545,
+     :2 0.05092557002315091,
+     :4 0.6826358726980869},
+    :confidence 0.6826358726980869,
+    :score 3.6046991627736027,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:4 0.703880542216954,
+     :3 0.24612343029311007,
+     :1 0.008110789483180884,
+     :0 0.0022102936970826697,
+     :2 0.039674944309672486},
+    :confidence 0.703880542216954,
+    :score 3.6413531378496717,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2732}],
+   :totalInputTokens 2732,
+   :totalOutputTokens 0,
+   :totalTokens 2732}},
+ "06bff2e2-ae9e-5893-8dbb-683b201e58cc"
+ {:answers
+  {:preserves_behavior
+   {:confidence 0.8521617691168714,
+    :noul 0.8521617691168714,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9553249394249634,
+    :noul 0.9553249394249634,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure."},
+    :probabilities
+    {:2 0.0967779582650922,
+     :0 0.007076710221938467,
+     :1 0.023450528204807246,
+     :4 0.5087930425274341,
+     :3 0.3639017607807281},
+    :confidence 0.5087930425274341,
+    :score 3.3438838971869123,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9034236375070929,
+    :noul 0.9034236375070929,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:0 0.002449837783635061,
+     :2 0.050181887312449984,
+     :3 0.2758478078714628,
+     :4 0.6630978598231972,
+     :1 0.008422607209254905},
+    :confidence 0.6630978598231972,
+    :score 3.588721244741332,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 4422}],
+   :totalInputTokens 4422,
+   :totalOutputTokens 0,
+   :totalTokens 4422}},
  "09919ee4-3ffe-5d0f-9612-43e69454df9f"
  {:answers
   {:has_java_example {:confidence 0.99, :noul 0.01, :type "noul"},
@@ -98,6 +204,46 @@
    :totalInputTokens 1172,
    :totalOutputTokens 0,
    :totalTokens 1172}},
+ "0a32f9f4-12fc-5d52-8aad-7d78e1efdcef"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Searches Google developer documentation chunks matching a query or structured request.\"\n :pitfalls [\"Returns chunk-level search results (DocumentChunk); retrieve full documents using the parent document URI if needed.\"\n            \"Filter expression values must be string literals enclosed in double quotes and use snake_case field names.\"]\n :preferred [\"(gcp.developer-knowledge/search-document-chunks \\\"bigquery\\\")\"\n             \"(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5}})\"]\n :examples-code [\";; Search document chunks using a simple query string\\n(gcp.developer-knowledge/search-document-chunks \\\"bigquery architecture\\\")\"\n                  \";; Search document chunks with a request map specifying page size\\n(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Searches Google developer documentation chunks matching a query or structured request.\"\n :pitfalls [\"Returns chunk-level search results (DocumentChunk); retrieve full documents using the parent document URI if needed.\"\n            \"Filter expression values must be string literals enclosed in double quotes and use snake_case field names.\"]\n :preferred [\"(gcp.developer-knowledge/search-document-chunks \\\"bigquery\\\")\"\n             \"(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5}})\"]\n :examples-code [\";; Search document chunks using a simple query string\\n(gcp.developer-knowledge/search-document-chunks \\\"bigquery architecture\\\")\"\n                  \";; Search document chunks with a request map specifying page size\\n(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Searches Google developer documentation chunks matching a query or structured request.\"\n :pitfalls [\"Returns chunk-level search results (DocumentChunk); retrieve full documents using the parent document URI if needed.\"\n            \"Filter expression values must be string literals enclosed in double quotes and use snake_case field names.\"]\n :preferred [\"(gcp.developer-knowledge/search-document-chunks \\\"bigquery\\\")\"\n             \"(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5}})\"]\n :examples-code [\";; Search document chunks using a simple query string\\n(gcp.developer-knowledge/search-document-chunks \\\"bigquery architecture\\\")\"\n                  \";; Search document chunks with a request map specifying page size\\n(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5}})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:17:08 GMT",
+    :server-timing "gfet4t7; dur=12260",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 201,
+   :initialPromptTokenCount 3794,
+   :promptTokenCount 3794,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3794}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 2216,
+   :totalTokenCount 6211},
+  :initialPromptTokenCount 3794,
+  :responseId "V8wva5TWOqPeytMPqbiN2QM",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Searches Google developer documentation chunks matching a query or structured request.\"\n :pitfalls [\"Returns chunk-level search results (DocumentChunk); retrieve full documents using the parent document URI if needed.\"\n            \"Filter expression values must be string literals enclosed in double quotes and use snake_case field names.\"]\n :preferred [\"(gcp.developer-knowledge/search-document-chunks \\\"bigquery\\\")\"\n             \"(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5}})\"]\n :examples-code [\";; Search document chunks using a simple query string\\n(gcp.developer-knowledge/search-document-chunks \\\"bigquery architecture\\\")\"\n                  \";; Search document chunks with a request map specifying page size\\n(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5}})\"]}\n```"},
  "0c1ee521-0bee-5245-a36d-dbd6fa2855ee"
  {:answers
   {:has_java_example
@@ -152,6 +298,278 @@
    :totalInputTokens 1172,
    :totalOutputTokens 0,
    :totalTokens 1172}},
+ "0fb8df17-c07b-5c2d-acee-3c122f2f7493"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n :summary \"Searches for developer knowledge across Google's developer documentation, returning relevant document chunks.\"\n :pitfalls [\"Pagination results are returned as a lazy sequence; ensure proper realization if needed.\"]\n :preferred\n [\"(gcp.developer-knowledge/search-document-chunks \\\"query107944136\\\")\"\n  \"(gcp.developer-knowledge/search-document-chunks {:query \\\"query107944136\\\" :pageSize 10})\"]\n :examples-code\n [\";; Search for developer knowledge chunks by query string\n(gcp.developer-knowledge/search-document-chunks \\\"cloud run deployment\\\")\"\n  ;; Search with a request map specifying filter and page size\n  \"(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5 :filter \\\"data_source = \\\\\\\"docs.cloud.google.com\\\\\\\"\\\"})\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n :summary \"Searches for developer knowledge across Google's developer documentation, returning relevant document chunks.\"\n :pitfalls [\"Pagination results are returned as a lazy sequence; ensure proper realization if needed.\"]\n :preferred\n [\"(gcp.developer-knowledge/search-document-chunks \\\"query107944136\\\")\"\n  \"(gcp.developer-knowledge/search-document-chunks {:query \\\"query107944136\\\" :pageSize 10})\"]\n :examples-code\n [\";; Search for developer knowledge chunks by query string\n(gcp.developer-knowledge/search-document-chunks \\\"cloud run deployment\\\")\"\n  ;; Search with a request map specifying filter and page size\n  \"(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5 :filter \\\"data_source = \\\\\\\"docs.cloud.google.com\\\\\\\"\\\"})\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n :summary \"Searches for developer knowledge across Google's developer documentation, returning relevant document chunks.\"\n :pitfalls [\"Pagination results are returned as a lazy sequence; ensure proper realization if needed.\"]\n :preferred\n [\"(gcp.developer-knowledge/search-document-chunks \\\"query107944136\\\")\"\n  \"(gcp.developer-knowledge/search-document-chunks {:query \\\"query107944136\\\" :pageSize 10})\"]\n :examples-code\n [\";; Search for developer knowledge chunks by query string\n(gcp.developer-knowledge/search-document-chunks \\\"cloud run deployment\\\")\"\n  ;; Search with a request map specifying filter and page size\n  \"(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5 :filter \\\"data_source = \\\\\\\"docs.cloud.google.com\\\\\\\"\\\"})\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 214,
+   :initialPromptTokenCount 3685,
+   :promptTokenCount 3685,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3685}],
+   :serviceTier "standard",
+   :totalTokenCount 3899},
+  :initialPromptTokenCount 3685,
+  :responseId "Ucwva9LoKcSyqtsPz5nOqA4",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n :summary \"Searches for developer knowledge across Google's developer documentation, returning relevant document chunks.\"\n :pitfalls [\"Pagination results are returned as a lazy sequence; ensure proper realization if needed.\"]\n :preferred\n [\"(gcp.developer-knowledge/search-document-chunks \\\"query107944136\\\")\"\n  \"(gcp.developer-knowledge/search-document-chunks {:query \\\"query107944136\\\" :pageSize 10})\"]\n :examples-code\n [\";; Search for developer knowledge chunks by query string\n(gcp.developer-knowledge/search-document-chunks \\\"cloud run deployment\\\")\"\n  ;; Search with a request map specifying filter and page size\n  \"(gcp.developer-knowledge/search-document-chunks {:request {:query \\\"bigquery\\\" :pageSize 5 :filter \\\"data_source = \\\\\\\"docs.cloud.google.com\\\\\\\"\\\"})\"]\n}\n```"},
+ "102a0e49-1d45-5826-adf4-9dcc8a016369"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Retrieves multiple documents, each with its full Markdown content.\"\n :pitfalls [\"A maximum of 20 documents can be retrieved in a batch.\"\n            \"Each document name must not exceed 500 characters or an INVALID_ARGUMENT error will be returned.\"]\n :preferred [\"(gcp.developer-knowledge/batch-get-documents [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"])\"\n             \"(gcp.developer-knowledge/batch-get-documents {:names [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"] :view \\\"DOCUMENT_VIEW_CONTENT\\\"})\"]\n :examples-code [\";; Batch get documents by their resource names\n(gcp.developer-knowledge/batch-get-documents [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"])\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Retrieves multiple documents, each with its full Markdown content.\"\n :pitfalls [\"A maximum of 20 documents can be retrieved in a batch.\"\n            \"Each document name must not exceed 500 characters or an INVALID_ARGUMENT error will be returned.\"]\n :preferred [\"(gcp.developer-knowledge/batch-get-documents [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"])\"\n             \"(gcp.developer-knowledge/batch-get-documents {:names [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"] :view \\\"DOCUMENT_VIEW_CONTENT\\\"})\"]\n :examples-code [\";; Batch get documents by their resource names\n(gcp.developer-knowledge/batch-get-documents [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"])\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Retrieves multiple documents, each with its full Markdown content.\"\n :pitfalls [\"A maximum of 20 documents can be retrieved in a batch.\"\n            \"Each document name must not exceed 500 characters or an INVALID_ARGUMENT error will be returned.\"]\n :preferred [\"(gcp.developer-knowledge/batch-get-documents [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"])\"\n             \"(gcp.developer-knowledge/batch-get-documents {:names [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"] :view \\\"DOCUMENT_VIEW_CONTENT\\\"})\"]\n :examples-code [\";; Batch get documents by their resource names\n(gcp.developer-knowledge/batch-get-documents [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"])\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 201,
+   :initialPromptTokenCount 2533,
+   :promptTokenCount 2533,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2533}],
+   :serviceTier "standard",
+   :totalTokenCount 2734},
+  :initialPromptTokenCount 2533,
+  :responseId "Ucwva7CmKrmw_PUPtfuOGA",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Retrieves multiple documents, each with its full Markdown content.\"\n :pitfalls [\"A maximum of 20 documents can be retrieved in a batch.\"\n            \"Each document name must not exceed 500 characters or an INVALID_ARGUMENT error will be returned.\"]\n :preferred [\"(gcp.developer-knowledge/batch-get-documents [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"])\"\n             \"(gcp.developer-knowledge/batch-get-documents {:names [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"] :view \\\"DOCUMENT_VIEW_CONTENT\\\"})\"]\n :examples-code [\";; Batch get documents by their resource names\n(gcp.developer-knowledge/batch-get-documents [\\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"])\"]}\n```"},
+ "1ab86301-06b7-54b2-b15f-d6f155de1b73"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9797652874206796,
+    :noul 0.9797652874206796,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.0011447022383211033,
+     :streaming_channel 1.1458708881055442E-4,
+     :sync_blocking 0.9968550898582224,
+     :async_future 0.0018130942478936402,
+     :pure_local 7.252656675227665E-5},
+    :confidence 0.9968550898582224,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7841193220427852,
+    :noul 0.21588067795721474,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9064022582692142,
+    :noul 0.9064022582692142,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7829079727681167,
+    :noul 0.21709202723188326,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.11217502973153151,
+     :minimal 0.5316431187035482,
+     :adequate 0.2553626325682018,
+     :rich 0.10081921899671843},
+    :confidence 0.5316431187035482,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9820545504054051,
+    :noul 0.017945449594594924,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 1.0757850592225803E-4,
+     :read_only 0.9978917113552024,
+     :destructive 9.557815336129598E-5,
+     :create_or_write 0.0014601195563294892,
+     :update_or_mutate 4.450124291845188E-4},
+    :confidence 0.9978917113552024,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1535}],
+   :totalInputTokens 1535,
+   :totalOutputTokens 0,
+   :totalTokens 1535}},
+ "1e8aef1d-cafb-52be-a1f7-f41d3b4db3f3"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care."},
+    :probabilities
+    {:1 0.009764633775850783,
+     :3 0.23200187785234452,
+     :4 0.717068278406804,
+     :0 0.002684744313128289,
+     :2 0.03848046565187254},
+    :confidence 0.717068278406804,
+    :score 3.6510043122638454,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8405757360394445,
+    :noul 0.8405757360394445,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9615881926830457,
+    :noul 0.9615881926830457,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:2 "Acceptable and mostly idiomatic.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:2 0.08506398376581242,
+     :1 0.023151770330011836,
+     :3 0.312233160254968,
+     :4 0.5733817094921034,
+     :0 0.0061693761571043094},
+    :confidence 0.5733817094921034,
+    :score 3.423506056594954,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9594214874881174,
+    :noul 0.9594214874881174,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2698}],
+   :totalInputTokens 2698,
+   :totalOutputTokens 0,
+   :totalTokens 2698}},
+ "20a40ecb-04d7-5ff6-8cd6-9a78bd6f47d9"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9521715795128757,
+    :noul 0.9521715795128757,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.8673754317220742,
+    :noul 0.8673754317220742,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.7419612475255449,
+    :noul 0.7419612475255449,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:4 0.6850825665881595,
+     :1 0.007836678948578675,
+     :0 0.0031873970811933856,
+     :3 0.25946471251754777,
+     :2 0.04442864486452074},
+    :confidence 0.6850825665881595,
+    :score 3.6154183725829014,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care."},
+    :probabilities
+    {:0 0.0023247037945266944,
+     :3 0.26402230262175685,
+     :1 0.010135777560602235,
+     :4 0.6667058316513886,
+     :2 0.05681138437172567},
+    :confidence 0.6667058316513886,
+    :score 3.582648780774879,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 5236}],
+   :totalInputTokens 5236,
+   :totalOutputTokens 0,
+   :totalTokens 5236}},
+ "217aeb39-d576-50f1-b75c-6edae5236663"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9794606172036063,
+    :noul 0.9794606172036063,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.0032666801572366674,
+     :pure_local 1.2340190058729807E-4,
+     :streaming_channel 3.1220190064097924E-4,
+     :lazy_paged 0.9656415470762785,
+     :sync_blocking 0.03065616896525649},
+    :confidence 0.9656415470762785,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8687803242363856,
+    :noul 0.1312196757636144,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8657723203911708,
+    :noul 0.13422767960882917,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6993793282461406,
+    :noul 0.3006206717538594,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.11411900443658758,
+     :adequate 0.5478156242221016,
+     :rich 0.31412656287479096,
+     :stub_or_missing 0.023938808466519867},
+    :confidence 0.5478156242221016,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9786212611324431,
+    :noul 0.02137873886755694,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9956231794232543,
+     :update_or_mutate 5.833052948467568E-4,
+     :create_or_write 0.0035751005600996584,
+     :destructive 9.318929699934819E-5,
+     :admin_iam 1.2522542480006223E-4},
+    :confidence 0.9956231794232543,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1825}],
+   :totalInputTokens 1825,
+   :totalOutputTokens 0,
+   :totalTokens 1825}},
  "225130fd-d2da-5985-a5d2-15e228cc56eb"
  {:answers
   {:has_java_example
@@ -208,6 +626,172 @@
    :totalInputTokens 1166,
    :totalOutputTokens 0,
    :totalTokens 1166}},
+ "25bcec2d-3c6b-5d76-a0bc-94095db8ddaa"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9739223453079852,
+    :noul 0.9739223453079852,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 9.163386643954613E-4,
+     :async_future 0.0026181097605574404,
+     :pure_local 2.0860763428384634E-4,
+     :sync_blocking 0.9959403255640257,
+     :streaming_channel 3.166183767376349E-4},
+    :confidence 0.9959403255640257,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8513465387181772,
+    :noul 0.1486534612818228,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.508331226322003,
+    :noul 0.508331226322003,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8871688951306125,
+    :noul 0.11283110486938747,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.16769045088179163,
+     :rich 0.058533707698995796,
+     :stub_or_missing 0.18990694129250724,
+     :minimal 0.5838689001267054},
+    :confidence 0.5838689001267054,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9790028635562227,
+    :noul 0.0209971364437773,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 9.215418565166495E-4,
+     :admin_iam 5.881657165185795E-4,
+     :create_or_write 0.018761456458908785,
+     :read_only 0.9748877604360784,
+     :update_or_mutate 0.004841075531977754},
+    :confidence 0.9748877604360784,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1542}],
+   :totalInputTokens 1542,
+   :totalOutputTokens 0,
+   :totalTokens 1542}},
+ "264d3c89-6a88-550c-bdbf-d0c1cbf28a04"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n :summary \"Answers a query using grounded generation.\"\n :preferred\n [\"(gcp.developer-knowledge/answer-query {:query \\\"How do I use BigQuery?\\\"})\"\n  \"(gcp.developer-knowledge/answer-query nil {:query \\\"How do I use BigQuery?\\\"})\"]\n :examples-code\n [\";; Answer a developer query with an optional search filter\n(gcp.developer-knowledge/answer-query {:query \\\"How do I query tables?\\\" :filter \\\"data_source = \\\\\\\"docs.cloud.google.com\\\\\\\"\\\"})\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n :summary \"Answers a query using grounded generation.\"\n :preferred\n [\"(gcp.developer-knowledge/answer-query {:query \\\"How do I use BigQuery?\\\"})\"\n  \"(gcp.developer-knowledge/answer-query nil {:query \\\"How do I use BigQuery?\\\"})\"]\n :examples-code\n [\";; Answer a developer query with an optional search filter\n(gcp.developer-knowledge/answer-query {:query \\\"How do I query tables?\\\" :filter \\\"data_source = \\\\\\\"docs.cloud.google.com\\\\\\\"\\\"})\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n :summary \"Answers a query using grounded generation.\"\n :preferred\n [\"(gcp.developer-knowledge/answer-query {:query \\\"How do I use BigQuery?\\\"})\"\n  \"(gcp.developer-knowledge/answer-query nil {:query \\\"How do I use BigQuery?\\\"})\"]\n :examples-code\n [\";; Answer a developer query with an optional search filter\n(gcp.developer-knowledge/answer-query {:query \\\"How do I query tables?\\\" :filter \\\"data_source = \\\\\\\"docs.cloud.google.com\\\\\\\"\\\"})\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 135,
+   :initialPromptTokenCount 3388,
+   :promptTokenCount 3388,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3388}],
+   :serviceTier "standard",
+   :totalTokenCount 3523},
+  :initialPromptTokenCount 3388,
+  :responseId "Ucwva7u0Kve0_PUPto6b2A8",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n :summary \"Answers a query using grounded generation.\"\n :preferred\n [\"(gcp.developer-knowledge/answer-query {:query \\\"How do I use BigQuery?\\\"})\"\n  \"(gcp.developer-knowledge/answer-query nil {:query \\\"How do I use BigQuery?\\\"})\"]\n :examples-code\n [\";; Answer a developer query with an optional search filter\n(gcp.developer-knowledge/answer-query {:query \\\"How do I query tables?\\\" :filter \\\"data_source = \\\\\\\"docs.cloud.google.com\\\\\\\"\\\"})\"]\n}\n```"},
+ "2728c887-202f-54ec-a5a8-3b1bca1e8e42"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Retrieves a single document with its full Markdown content.\"\n  :preferred\n  [\"(gcp.developer-knowledge/get-document {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"})\"\n   \"(gcp.developer-knowledge/get-document nil {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"})\"]\n  :examples-code\n  [\";; Retrieve a document by name using default client\\n(gcp.developer-knowledge/get-document \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\")\"\n   \";; Retrieve a document with an explicit view setting\\n(gcp.developer-knowledge/get-document {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\" :view \\\"DOCUMENT_VIEW_FULL\\\"})\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Retrieves a single document with its full Markdown content.\"\n  :preferred\n  [\"(gcp.developer-knowledge/get-document {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"})\"\n   \"(gcp.developer-knowledge/get-document nil {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"})\"]\n  :examples-code\n  [\";; Retrieve a document by name using default client\\n(gcp.developer-knowledge/get-document \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\")\"\n   \";; Retrieve a document with an explicit view setting\\n(gcp.developer-knowledge/get-document {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\" :view \\\"DOCUMENT_VIEW_FULL\\\"})\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Retrieves a single document with its full Markdown content.\"\n  :preferred\n  [\"(gcp.developer-knowledge/get-document {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"})\"\n   \"(gcp.developer-knowledge/get-document nil {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"})\"]\n  :examples-code\n  [\";; Retrieve a document by name using default client\\n(gcp.developer-knowledge/get-document \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\")\"\n   \";; Retrieve a document with an explicit view setting\\n(gcp.developer-knowledge/get-document {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\" :view \\\"DOCUMENT_VIEW_FULL\\\"})\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 210,
+   :initialPromptTokenCount 2724,
+   :promptTokenCount 2724,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2724}],
+   :serviceTier "standard",
+   :totalTokenCount 2934},
+  :initialPromptTokenCount 2724,
+  :responseId "Ucwva4LrKZmGqtsP2eyGoAc",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Retrieves a single document with its full Markdown content.\"\n  :preferred\n  [\"(gcp.developer-knowledge/get-document {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"})\"\n   \"(gcp.developer-knowledge/get-document nil {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\"})\"]\n  :examples-code\n  [\";; Retrieve a document by name using default client\\n(gcp.developer-knowledge/get-document \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\")\"\n   \";; Retrieve a document with an explicit view setting\\n(gcp.developer-knowledge/get-document {:name \\\"documents/docs.cloud.google.com/storage/docs/creating-buckets\\\" :view \\\"DOCUMENT_VIEW_FULL\\\"})\"]\n}\n```"},
+ "36d9c4bc-f69a-54e4-92e2-7730cea41964"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9671848615285811,
+    :noul 0.9671848615285811,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 7.073509010125817E-5,
+     :async_future 0.0012099536072831618,
+     :streaming_channel 5.825483472879927E-5,
+     :lazy_paged 2.0161162574467605E-4,
+     :sync_blocking 0.9984594448421422},
+    :confidence 0.9984594448421422,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8335274314586603,
+    :noul 0.1664725685413397,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8184604762487108,
+    :noul 0.8184604762487108,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6012536706679474,
+    :noul 0.3987463293320525,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.041772736644871716,
+     :adequate 0.4314161477087537,
+     :minimal 0.12890318214970606,
+     :rich 0.3979079334966685},
+    :confidence 0.4314161477087537,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6896329794992857,
+    :noul 0.31036702050071435,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.0010890589108755253,
+     :destructive 7.813391648680856E-5,
+     :admin_iam 1.7241022055122313E-4,
+     :update_or_mutate 5.22156586974021E-4,
+     :read_only 0.9981382403651123},
+    :confidence 0.9981382403651123,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1829}],
+   :totalInputTokens 1829,
+   :totalOutputTokens 0,
+   :totalTokens 1829}},
  "3c1d9902-b53c-57cc-830d-9bd3b6712ac3"
  {:answers
   {:has_java_example {:confidence 0.99, :noul 0.01, :type "noul"},

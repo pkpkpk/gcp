@@ -1,0 +1,3652 @@
+{"01e1cf6c-5fd9-5c36-8c69-794c2be2556e"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Creates a new Cloud Logging sink to export log entries to a designated destination such as a BigQuery dataset, Cloud Storage bucket, or Pub/Sub topic.\"\n :pitfalls [\"Destination maps require an explicit discriminator type (\\\"DATASET\\\", \\\"BUCKET\\\", \\\"LOGGING_BUCKET\\\", or \\\"TOPIC\\\") along with their specific target keys.\"\n            \"The destination resource must exist before sink creation, and proper writer identity permissions must be granted to the sink after creation.\"]\n :preferred [\"(gcp.logging/create-sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"\n             \"(gcp.logging/create-sink nil {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"]\n :examples-code [\";; Create a logging sink exporting ERROR logs to a BigQuery dataset\\n(gcp.logging/create-sink {:name \\\"error-logs-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"error_logs\\\"} :filter \\\"severity >= ERROR\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Creates a new Cloud Logging sink to export log entries to a designated destination such as a BigQuery dataset, Cloud Storage bucket, or Pub/Sub topic.\"\n :pitfalls [\"Destination maps require an explicit discriminator type (\\\"DATASET\\\", \\\"BUCKET\\\", \\\"LOGGING_BUCKET\\\", or \\\"TOPIC\\\") along with their specific target keys.\"\n            \"The destination resource must exist before sink creation, and proper writer identity permissions must be granted to the sink after creation.\"]\n :preferred [\"(gcp.logging/create-sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"\n             \"(gcp.logging/create-sink nil {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"]\n :examples-code [\";; Create a logging sink exporting ERROR logs to a BigQuery dataset\\n(gcp.logging/create-sink {:name \\\"error-logs-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"error_logs\\\"} :filter \\\"severity >= ERROR\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Creates a new Cloud Logging sink to export log entries to a designated destination such as a BigQuery dataset, Cloud Storage bucket, or Pub/Sub topic.\"\n :pitfalls [\"Destination maps require an explicit discriminator type (\\\"DATASET\\\", \\\"BUCKET\\\", \\\"LOGGING_BUCKET\\\", or \\\"TOPIC\\\") along with their specific target keys.\"\n            \"The destination resource must exist before sink creation, and proper writer identity permissions must be granted to the sink after creation.\"]\n :preferred [\"(gcp.logging/create-sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"\n             \"(gcp.logging/create-sink nil {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"]\n :examples-code [\";; Create a logging sink exporting ERROR logs to a BigQuery dataset\\n(gcp.logging/create-sink {:name \\\"error-logs-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"error_logs\\\"} :filter \\\"severity >= ERROR\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:02:46 GMT",
+    :server-timing "gfet4t7; dur=12063",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 243,
+   :initialPromptTokenCount 2007,
+   :promptTokenCount 2007,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2007}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 2310,
+   :totalTokenCount 4560},
+  :initialPromptTokenCount 2007,
+  :responseId "-sgva8KQCPbdytMPkerWqAk",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Creates a new Cloud Logging sink to export log entries to a designated destination such as a BigQuery dataset, Cloud Storage bucket, or Pub/Sub topic.\"\n :pitfalls [\"Destination maps require an explicit discriminator type (\\\"DATASET\\\", \\\"BUCKET\\\", \\\"LOGGING_BUCKET\\\", or \\\"TOPIC\\\") along with their specific target keys.\"\n            \"The destination resource must exist before sink creation, and proper writer identity permissions must be granted to the sink after creation.\"]\n :preferred [\"(gcp.logging/create-sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"\n             \"(gcp.logging/create-sink nil {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"]\n :examples-code [\";; Create a logging sink exporting ERROR logs to a BigQuery dataset\\n(gcp.logging/create-sink {:name \\\"error-logs-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"error_logs\\\"} :filter \\\"severity >= ERROR\\\"})\"]}\n```"},
+ "01fb5c36-7e3d-5553-820d-bb9e52f71067"
+ {:answers
+  {:idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose.",
+     :0 "Broken or unidiomatic Clojure."},
+    :probabilities
+    {:4 0.4886309344685492,
+     :1 0.024768410982743943,
+     :0 0.006935110474492315,
+     :2 0.11213235847695163,
+     :3 0.36753318559726283},
+    :confidence 0.4886309344685492,
+    :score 3.3061564226026325,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.796189208509377,
+    :noul 0.796189208509377,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:1 0.0057447909442425015,
+     :3 0.27005819265167963,
+     :4 0.6809973876412043,
+     :2 0.04152779928679042,
+     :0 0.0016718294760831272},
+    :confidence 0.6809973876412043,
+    :score 3.6229645180376795,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9643401437074155,
+    :noul 0.9643401437074155,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9586976999612412,
+    :noul 0.9586976999612412,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2643}],
+   :totalInputTokens 2643,
+   :totalOutputTokens 0,
+   :totalTokens 2643}},
+ "021121a2-605c-5cdb-935f-1c02041182f3"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:4 0.607551635542509,
+     :2 0.06904341896881953,
+     :3 0.3022348873719903,
+     :0 0.004601569978233481,
+     :1 0.016568488138447666},
+    :confidence 0.607551635542509,
+    :score 3.4915665303620935,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9582627192310704,
+    :noul 0.9582627192310704,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9523882463030497,
+    :noul 0.9523882463030497,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:1 "Readable but awkward or overly verbose.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:2 0.175783654521031,
+     :4 0.37412672592915064,
+     :1 0.05962763893456473,
+     :0 0.014834426771641323,
+     :3 0.3756275538436122},
+    :confidence 0.3756275538436122,
+    :score 3.0345845132240656,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.5343584729123682,
+    :noul 0.5343584729123682,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 3763}],
+   :totalInputTokens 3763,
+   :totalOutputTokens 0,
+   :totalTokens 3763}},
+ "0242bb01-086c-55c5-b89a-e28710311062"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9526915126633114,
+    :noul 0.9526915126633114,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:lazy_paged 0.8959212682302561,
+     :streaming_channel 9.753540740639126E-4,
+     :pure_local 5.021401187490198E-4,
+     :sync_blocking 0.09825737311935277,
+     :async_future 0.004343864457578206},
+    :confidence 0.8959212682302561,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9484160111246522,
+    :noul 0.05158398887534772,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7637464769220279,
+    :noul 0.2362535230779721,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9479517958136221,
+    :noul 0.9479517958136221,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.5105342032312641,
+     :minimal 0.01804786617760011,
+     :stub_or_missing 0.0073782624621046445,
+     :adequate 0.46403966812903114},
+    :confidence 0.5105342032312641,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9818540170331762,
+    :noul 0.018145982966823786,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9994481455642203,
+     :update_or_mutate 2.2661990322418338E-5,
+     :destructive 4.659100374011563E-5,
+     :admin_iam 2.8259141734057787E-5,
+     :create_or_write 4.543422999831634E-4},
+    :confidence 0.9994481455642203,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1310}],
+   :totalInputTokens 1310,
+   :totalOutputTokens 0,
+   :totalTokens 1310}},
+ "0269ea98-eb96-5e4b-b33a-b02ec519e2fe"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9387981595799132,
+    :noul 0.9387981595799132,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.001368183609176369,
+     :async_future 0.00966294955250488,
+     :pure_local 0.0016229711088034593,
+     :streaming_channel 2.6845211743414625E-4,
+     :sync_blocking 0.9870774436120812},
+    :confidence 0.9870774436120812,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8259162430397498,
+    :noul 0.17408375696025027,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7624235721447085,
+    :noul 0.23757642785529157,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9437574425122791,
+    :noul 0.9437574425122791,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.29195053098958634,
+     :adequate 0.46724447558305227,
+     :stub_or_missing 0.042910284714712324,
+     :rich 0.1978947087126492},
+    :confidence 0.46724447558305227,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7145383183098191,
+    :noul 0.2854616816901809,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:read_only 5.549294757472179E-4,
+     :update_or_mutate 0.02639672637036564,
+     :destructive 0.002882959979377009,
+     :create_or_write 0.9674163223296256,
+     :admin_iam 0.0027490618448843297},
+    :confidence 0.9674163223296256,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1259}],
+   :totalInputTokens 1259,
+   :totalOutputTokens 0,
+   :totalTokens 1259}},
+ "0296d944-59c3-5cef-b1b6-e1ee604e3f49"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Deletes a log and all its log entries for the specified log name and optional destination.\"\n :preferred [\"(gcp.logging/delete-log \\\"my_log_name\\\")\"\n             (gcp.logging/delete-log \\\"my_log_name\\\" \\\"projects/my_project\\\")]\n :examples-code [\"(gcp.logging/delete-log \\\"my_log_name\\\")\"\n                 \"(gcp.logging/delete-log \\\"my_log_name\\\" {:folder \\\"my_folder\\\" :log \\\"my_log_name\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Deletes a log and all its log entries for the specified log name and optional destination.\"\n :preferred [\"(gcp.logging/delete-log \\\"my_log_name\\\")\"\n             (gcp.logging/delete-log \\\"my_log_name\\\" \\\"projects/my_project\\\")]\n :examples-code [\"(gcp.logging/delete-log \\\"my_log_name\\\")\"\n                 \"(gcp.logging/delete-log \\\"my_log_name\\\" {:folder \\\"my_folder\\\" :log \\\"my_log_name\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Deletes a log and all its log entries for the specified log name and optional destination.\"\n :preferred [\"(gcp.logging/delete-log \\\"my_log_name\\\")\"\n             (gcp.logging/delete-log \\\"my_log_name\\\" \\\"projects/my_project\\\")]\n :examples-code [\"(gcp.logging/delete-log \\\"my_log_name\\\")\"\n                 \"(gcp.logging/delete-log \\\"my_log_name\\\" {:folder \\\"my_folder\\\" :log \\\"my_log_name\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 133,
+   :initialPromptTokenCount 1759,
+   :promptTokenCount 1759,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1759}],
+   :serviceTier "standard",
+   :totalTokenCount 1892},
+  :initialPromptTokenCount 1759,
+  :responseId "Y8gva8XhFpD0z7IP-Pbs-Ag",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Deletes a log and all its log entries for the specified log name and optional destination.\"\n :preferred [\"(gcp.logging/delete-log \\\"my_log_name\\\")\"\n             (gcp.logging/delete-log \\\"my_log_name\\\" \\\"projects/my_project\\\")]\n :examples-code [\"(gcp.logging/delete-log \\\"my_log_name\\\")\"\n                 \"(gcp.logging/delete-log \\\"my_log_name\\\" {:folder \\\"my_folder\\\" :log \\\"my_log_name\\\"})\"]}\n```"},
+ "02accfed-d014-5e98-8658-6ef6607c4cc7"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Creates a new logging sink.\"\n :preferred     [\"(gcp.logging/create-sink {:sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my-dataset\\\"}}})\"\n                 \"(gcp.logging/create-sink nil {:sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my-dataset\\\"}}})\"]\n :examples-code [\";; Create a logging sink exporting to a BigQuery dataset\n(gcp.logging/create-sink {:sink {:name \\\"my_sink_name\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Creates a new logging sink.\"\n :preferred     [\"(gcp.logging/create-sink {:sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my-dataset\\\"}}})\"\n                 \"(gcp.logging/create-sink nil {:sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my-dataset\\\"}}})\"]\n :examples-code [\";; Create a logging sink exporting to a BigQuery dataset\n(gcp.logging/create-sink {:sink {:name \\\"my_sink_name\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Creates a new logging sink.\"\n :preferred     [\"(gcp.logging/create-sink {:sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my-dataset\\\"}}})\"\n                 \"(gcp.logging/create-sink nil {:sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my-dataset\\\"}}})\"]\n :examples-code [\";; Create a logging sink exporting to a BigQuery dataset\n(gcp.logging/create-sink {:sink {:name \\\"my_sink_name\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 151,
+   :initialPromptTokenCount 1480,
+   :promptTokenCount 1480,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1480}],
+   :serviceTier "standard",
+   :totalTokenCount 1631},
+  :initialPromptTokenCount 1480,
+  :responseId "Y8gva_6wFZD0z7IP-Pbs-Ag",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Creates a new logging sink.\"\n :preferred     [\"(gcp.logging/create-sink {:sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my-dataset\\\"}}})\"\n                 \"(gcp.logging/create-sink nil {:sink {:name \\\"my-sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my-dataset\\\"}}})\"]\n :examples-code [\";; Create a logging sink exporting to a BigQuery dataset\n(gcp.logging/create-sink {:sink {:name \\\"my_sink_name\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}}})\"]}\n```"},
+ "02af3b5a-7cb7-535e-b29c-6fb7cccd52bd"
+ {:answers
+  {:idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:3 0.33030471269860673,
+     :2 0.051437709167170116,
+     :0 0.0021711772671319913,
+     :4 0.6082317579923346,
+     :1 0.007854642874756571},
+    :confidence 0.6082317579923346,
+    :score 3.5345712312742554,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9644363408233506,
+    :noul 0.9644363408233506,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care."},
+    :probabilities
+    {:1 0.0053137097779488995,
+     :4 0.8102864997769621,
+     :3 0.1589861953287727,
+     :2 0.023675310724816344,
+     :0 0.0017382843914998927},
+    :confidence 0.8102864997769621,
+    :score 3.770768916321748,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8145938617596118,
+    :noul 0.8145938617596118,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9493181072277149,
+    :noul 0.9493181072277149,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1637}],
+   :totalInputTokens 1637,
+   :totalOutputTokens 0,
+   :totalTokens 1637}},
+ "02c45a0c-274e-52fc-83d1-44420910de81"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Updates one or more properties of an existing log exclusion.\"\n :preferred [\"(gcp.logging/update-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"\n             \"(gcp.logging/update-exclusion nil {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"]\n :examples-code [\";; Update an existing log exclusion filter and description\n(gcp.logging/update-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\" :description \\\"Updated desc\\\"}})\"\n                  \";; Update an existing exclusion using an explicit client\n(gcp.logging/update-exclusion nil {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Updates one or more properties of an existing log exclusion.\"\n :preferred [\"(gcp.logging/update-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"\n             \"(gcp.logging/update-exclusion nil {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"]\n :examples-code [\";; Update an existing log exclusion filter and description\n(gcp.logging/update-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\" :description \\\"Updated desc\\\"}})\"\n                  \";; Update an existing exclusion using an explicit client\n(gcp.logging/update-exclusion nil {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Updates one or more properties of an existing log exclusion.\"\n :preferred [\"(gcp.logging/update-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"\n             \"(gcp.logging/update-exclusion nil {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"]\n :examples-code [\";; Update an existing log exclusion filter and description\n(gcp.logging/update-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\" :description \\\"Updated desc\\\"}})\"\n                  \";; Update an existing exclusion using an explicit client\n(gcp.logging/update-exclusion nil {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 180,
+   :initialPromptTokenCount 1828,
+   :promptTokenCount 1828,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1828}],
+   :serviceTier "standard",
+   :totalTokenCount 2008},
+  :initialPromptTokenCount 1828,
+  :responseId "Y8gva8agFvWhz7IP6ufL8AI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Updates one or more properties of an existing log exclusion.\"\n :preferred [\"(gcp.logging/update-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"\n             \"(gcp.logging/update-exclusion nil {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"]\n :examples-code [\";; Update an existing log exclusion filter and description\n(gcp.logging/update-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\" :description \\\"Updated desc\\\"}})\"\n                  \";; Update an existing exclusion using an explicit client\n(gcp.logging/update-exclusion nil {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"severity>=ERROR\\\"}})\"]}\n```"},
+ "06edc060-f5ed-5047-8a49-cbc02f8af543"
+ {:answers
+  {:valid_edn_keys
+   {:confidence 0.9027139364214373,
+    :noul 0.9027139364214373,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:1 0.013460694483216669,
+     :4 0.5936772876274659,
+     :3 0.3269112156747264,
+     :2 0.06215039464807877,
+     :0 0.0038004075665123483},
+    :confidence 0.5936772876274659,
+    :score 3.4932042813134165,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:0 0.0038584493428212114,
+     :4 0.7446588391856124,
+     :3 0.20408146024035623,
+     :2 0.03676271656790572,
+     :1 0.010638534663304463},
+    :confidence 0.7446588391856124,
+    :score 3.675043705262634,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9529026710889646,
+    :noul 0.9529026710889646,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9601936963915996,
+    :noul 0.9601936963915996,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1626}],
+   :totalInputTokens 1626,
+   :totalOutputTokens 0,
+   :totalTokens 1626}},
+ "08a9cc33-df4f-5367-9bdc-f1a76eb51127"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9650355558291205,
+    :noul 0.9650355558291205,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 0.001739445916483561,
+     :lazy_paged 0.8778202258381644,
+     :sync_blocking 0.11490166300775509,
+     :pure_local 6.158886666033683E-4,
+     :async_future 0.004922776570993572},
+    :confidence 0.8778202258381644,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9228110705004714,
+    :noul 0.07718892949952857,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9021673589694734,
+    :noul 0.09783264103052663,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9082909625290394,
+    :noul 0.9082909625290394,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.0220729776854847,
+     :stub_or_missing 0.0033166746415386086,
+     :adequate 0.2593432658466754,
+     :rich 0.7152670818263014},
+    :confidence 0.7152670818263014,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9193512982118787,
+    :noul 0.0806487017881213,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 5.62286032690827E-4,
+     :update_or_mutate 1.0566820029141971E-4,
+     :read_only 0.9992008862395984,
+     :admin_iam 6.240568837983046E-5,
+     :destructive 6.875383903955009E-5},
+    :confidence 0.9992008862395984,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1402}],
+   :totalInputTokens 1402,
+   :totalOutputTokens 0,
+   :totalTokens 1402}},
+ "0b654e76-843a-5639-becd-4aa3a8d50ffe"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Returns the requested logging sink, or nil if not found.\"\n :pitfalls      [\"Returns nil if the sink does not exist rather than throwing an exception.\"]\n :preferred     [\"(gcp.logging/get-sink \\\"my-sink\\\")\"\n                 \"(gcp.logging/get-sink {:name \\\"my-sink\\\"})\"]\n :examples-code [\"(gcp.logging/get-sink \\\"my-sink\\\") ;; => #com.google.cloud.logging.Sink{...}\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Returns the requested logging sink, or nil if not found.\"\n :pitfalls      [\"Returns nil if the sink does not exist rather than throwing an exception.\"]\n :preferred     [\"(gcp.logging/get-sink \\\"my-sink\\\")\"\n                 \"(gcp.logging/get-sink {:name \\\"my-sink\\\"})\"]\n :examples-code [\"(gcp.logging/get-sink \\\"my-sink\\\") ;; => #com.google.cloud.logging.Sink{...}\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Returns the requested logging sink, or nil if not found.\"\n :pitfalls      [\"Returns nil if the sink does not exist rather than throwing an exception.\"]\n :preferred     [\"(gcp.logging/get-sink \\\"my-sink\\\")\"\n                 \"(gcp.logging/get-sink {:name \\\"my-sink\\\"})\"]\n :examples-code [\"(gcp.logging/get-sink \\\"my-sink\\\") ;; => #com.google.cloud.logging.Sink{...}\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 118,
+   :initialPromptTokenCount 1128,
+   :promptTokenCount 1128,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1128}],
+   :serviceTier "standard",
+   :totalTokenCount 1246},
+  :initialPromptTokenCount 1128,
+  :responseId "Y8gva-juFYvkz7IPztGAwQE",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Returns the requested logging sink, or nil if not found.\"\n :pitfalls      [\"Returns nil if the sink does not exist rather than throwing an exception.\"]\n :preferred     [\"(gcp.logging/get-sink \\\"my-sink\\\")\"\n                 \"(gcp.logging/get-sink {:name \\\"my-sink\\\"})\"]\n :examples-code [\"(gcp.logging/get-sink \\\"my-sink\\\") ;; => #com.google.cloud.logging.Sink{...}\"]}\n```"},
+ "0b912bf2-e84b-5eb7-ba53-b7f80ffecd05"
+ {:answers
+  {:has_java_example
+   {:confidence 0.978454922821585,
+    :noul 0.021545077178415056,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.007060350412907287,
+     :pure_local 0.41303141581186065,
+     :sync_blocking 0.575509337857818,
+     :streaming_channel 0.0019209005101487992,
+     :lazy_paged 0.0024779954072652994},
+    :confidence 0.575509337857818,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9468178395160721,
+    :noul 0.05318216048392784,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8016095604858534,
+    :noul 0.19839043951414656,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7936491802685752,
+    :noul 0.2063508197314248,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 9.334423875642257E-4,
+     :adequate 6.774372183496085E-4,
+     :stub_or_missing 0.9921060761368502,
+     :minimal 0.006283044257236002},
+    :confidence 0.9921060761368502,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.931561800486089,
+    :noul 0.068438199513911,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9662848951517572,
+     :update_or_mutate 0.018503624057766673,
+     :admin_iam 0.0021970364381590536,
+     :destructive 6.048393733983109E-4,
+     :create_or_write 0.01240960497891864},
+    :confidence 0.9662848951517572,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1079}],
+   :totalInputTokens 1079,
+   :totalOutputTokens 0,
+   :totalTokens 1079}},
+ "0c301986-c04b-52f2-8fde-fa85ab077a00"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9622048127132773,
+    :noul 0.9622048127132773,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 9.041786037473919E-4,
+     :sync_blocking 0.9937448519754445,
+     :async_future 0.004336776291242348,
+     :streaming_channel 2.177848778813365E-4,
+     :pure_local 7.96408251684377E-4},
+    :confidence 0.9937448519754445,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9365295988977504,
+    :noul 0.06347040110224954,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9420137640270898,
+    :noul 0.05798623597291024,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9404624368929525,
+    :noul 0.9404624368929525,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.5093269221798729,
+     :rich 0.1488697076232293,
+     :stub_or_missing 0.05457132440099794,
+     :minimal 0.28723204579589995},
+    :confidence 0.5093269221798729,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.99, :noul 0.01, :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:destructive 1.4376649403963408E-4,
+     :admin_iam 3.020087877720388E-4,
+     :update_or_mutate 0.004714337867259978,
+     :create_or_write 0.9947592402338216,
+     :read_only 8.064661710677962E-5},
+    :confidence 0.9947592402338216,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1194}],
+   :totalInputTokens 1194,
+   :totalOutputTokens 0,
+   :totalTokens 1194}},
+ "0ce56bc0-e6fe-534e-acc1-e398ccf4a0ba"
+ {:answers
+  {:has_java_example {:confidence 0.99, :noul 0.01, :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:pure_local 0.8100973682172873,
+     :async_future 0.01573727582523742,
+     :streaming_channel 0.006632199287605966,
+     :lazy_paged 0.0040297817104754585,
+     :sync_blocking 0.16350337495939382},
+    :confidence 0.8100973682172873,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9780745321507779,
+    :noul 0.021925467849222096,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9639184451684315,
+    :noul 0.03608155483156853,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9330903150315034,
+    :noul 0.06690968496849659,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:rich 0.011266380871248658,
+     :adequate 0.3115355986159579,
+     :stub_or_missing 0.10367148786897384,
+     :minimal 0.5735265326438196},
+    :confidence 0.5735265326438196,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9846765100227778,
+    :noul 0.015323489977222266,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:read_only 0.015991381520299674,
+     :destructive 0.002241948622764286,
+     :create_or_write 0.07850664557614846,
+     :admin_iam 0.0029292715651813993,
+     :update_or_mutate 0.9003307527156063},
+    :confidence 0.9003307527156063,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1096}],
+   :totalInputTokens 1096,
+   :totalOutputTokens 0,
+   :totalTokens 1096}},
+ "0e4f99ff-ec52-5732-81a5-fac6348b7619"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9419328652017718,
+    :noul 0.9419328652017718,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 0.0029323218932867452,
+     :lazy_paged 0.0010666064639604773,
+     :streaming_channel 1.7853780943671846E-4,
+     :async_future 0.004336568302280955,
+     :sync_blocking 0.9914859655310352},
+    :confidence 0.9914859655310352,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9859471410572462,
+    :noul 0.014052858942753788,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5211928484573709,
+    :noul 0.47880715154262904,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6180285055158915,
+    :noul 0.6180285055158915,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.05487446293482715,
+     :adequate 0.37935698818717345,
+     :stub_or_missing 0.02420342518511396,
+     :rich 0.5415651236928855},
+    :confidence 0.5415651236928855,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9469772079424876,
+    :noul 0.05302279205751239,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 5.859826938997086E-5,
+     :admin_iam 3.857957773011014E-5,
+     :read_only 0.9995141675250555,
+     :destructive 4.3721475446811624E-5,
+     :create_or_write 3.449331523775521E-4},
+    :confidence 0.9995141675250555,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1201}],
+   :totalInputTokens 1201,
+   :totalOutputTokens 0,
+   :totalTokens 1201}},
+ "10d5012e-ea83-55fd-8378-b0b3e3256c19"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9276367825087456,
+    :noul 0.9276367825087456,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:3 0.3561177983508419,
+     :0 0.030131675768438008,
+     :2 0.15715013921206752,
+     :4 0.3999329756462358,
+     :1 0.05666741102241684},
+    :confidence 0.3999329756462358,
+    :score 3.0390529870840206,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys."},
+    :probabilities
+    {:3 0.31794193593162934,
+     :1 0.04721730552217667,
+     :4 0.4936088901910391,
+     :2 0.12784321454284853,
+     :0 0.013388653812306297},
+    :confidence 0.4936088901910391,
+    :score 3.2311651031669184,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.7411305987345337,
+    :noul 0.7411305987345337,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9225362588982351,
+    :noul 0.9225362588982351,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2184}],
+   :totalInputTokens 2184,
+   :totalOutputTokens 0,
+   :totalTokens 2184}},
+ "112cbbac-5735-591a-98b5-08b47980e8a8"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:2 0.06811010676066187,
+     :0 0.00360261199407819,
+     :4 0.6150669137828233,
+     :3 0.29706632532145527,
+     :1 0.01615404214098138},
+    :confidence 0.6150669137828233,
+    :score 3.5038408867579642,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :1 "Readable but awkward or overly verbose.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure."},
+    :probabilities
+    {:1 0.015952057676606526,
+     :2 0.08343992710948527,
+     :4 0.5269895688400874,
+     :3 0.3686664826516402,
+     :0 0.0049519637221805005},
+    :confidence 0.5269895688400874,
+    :score 3.3967896352108475,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9462358316703768,
+    :noul 0.9462358316703768,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.8049683063711112,
+    :noul 0.8049683063711112,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9272554637867721,
+    :noul 0.9272554637867721,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2408}],
+   :totalInputTokens 2408,
+   :totalOutputTokens 0,
+   :totalTokens 2408}},
+ "11c3149e-2606-510f-8f6f-1fe1fe34ee03"
+ {:answers
+  {:has_java_example
+   {:confidence 0.956740919539384,
+    :noul 0.956740919539384,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 5.72611649385427E-4,
+     :pure_local 6.35498676288683E-4,
+     :sync_blocking 0.9928242158590783,
+     :streaming_channel 9.695757559336369E-5,
+     :async_future 0.00587071623965427},
+    :confidence 0.9928242158590783,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9881033022133858,
+    :noul 0.011896697786614143,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9340527432823701,
+    :noul 0.06594725671762987,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7978370577565043,
+    :noul 0.7978370577565043,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.034601455297804506,
+     :rich 0.5859540219865815,
+     :adequate 0.3528903667454736,
+     :stub_or_missing 0.026554155970140388},
+    :confidence 0.5859540219865815,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9524401556529206,
+    :noul 0.047559844347079334,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:create_or_write 3.891656296925542E-4,
+     :admin_iam 2.584640684824113E-4,
+     :destructive 0.996061239254071,
+     :update_or_mutate 0.0031978160591718966,
+     :read_only 9.331498858221419E-5},
+    :confidence 0.996061239254071,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1208}],
+   :totalInputTokens 1208,
+   :totalOutputTokens 0,
+   :totalTokens 1208}},
+ "12ceba99-4e0c-5423-8d36-e4795ea35f57"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Creates a new log exclusion in a specified parent resource.\"\n :preferred [\"(gcp.logging/create-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"}})\"\n             \"(gcp.logging/create-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"})\"]\n :examples-code [\";; Create an exclusion using the default logging client\n(gcp.logging/create-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"}})\"\n                  \";; Create an exclusion with an explicit client\n(gcp.logging/create-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Creates a new log exclusion in a specified parent resource.\"\n :preferred [\"(gcp.logging/create-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"}})\"\n             \"(gcp.logging/create-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"})\"]\n :examples-code [\";; Create an exclusion using the default logging client\n(gcp.logging/create-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"}})\"\n                  \";; Create an exclusion with an explicit client\n(gcp.logging/create-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Creates a new log exclusion in a specified parent resource.\"\n :preferred [\"(gcp.logging/create-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"}})\"\n             \"(gcp.logging/create-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"})\"]\n :examples-code [\";; Create an exclusion using the default logging client\n(gcp.logging/create-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"}})\"\n                  \";; Create an exclusion with an explicit client\n(gcp.logging/create-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 192,
+   :initialPromptTokenCount 1764,
+   :promptTokenCount 1764,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1764}],
+   :serviceTier "standard",
+   :totalTokenCount 1956},
+  :initialPromptTokenCount 1764,
+  :responseId "Y8gva6q6FpyCz7IPpcrG4AU",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Creates a new log exclusion in a specified parent resource.\"\n :preferred [\"(gcp.logging/create-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"}})\"\n             \"(gcp.logging/create-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"})\"]\n :examples-code [\";; Create an exclusion using the default logging client\n(gcp.logging/create-exclusion {:exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"}})\"\n                  \";; Create an exclusion with an explicit client\n(gcp.logging/create-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket severity<ERROR\\\"})\"]}\n```"},
+ "134230b9-9293-558c-9559-b9b91a916407"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9604497764338972,
+    :noul 0.9604497764338972,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.01430996348913588,
+     :pure_local 5.366264359713036E-4,
+     :streaming_channel 1.5336186167369732E-4,
+     :sync_blocking 0.9840293417281055,
+     :lazy_paged 9.707064851135968E-4},
+    :confidence 0.9840293417281055,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8536882518781058,
+    :noul 0.14631174812189415,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9056043198975962,
+    :noul 0.9056043198975962,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.967550455364158,
+    :noul 0.967550455364158,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.44005028968612936,
+     :minimal 0.08015883173739015,
+     :stub_or_missing 0.03955673737404546,
+     :rich 0.44023414120243487},
+    :confidence 0.44023414120243487,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9738677117278526,
+    :noul 0.026132288272147405,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:read_only 8.593081953249597E-4,
+     :create_or_write 0.01280419842807501,
+     :admin_iam 0.0010452609883325307,
+     :update_or_mutate 0.9835191254363317,
+     :destructive 0.0017721069519358763},
+    :confidence 0.9835191254363317,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1299}],
+   :totalInputTokens 1299,
+   :totalOutputTokens 0,
+   :totalTokens 1299}},
+ "13c9f33f-d8b6-5e40-b62f-e7ea1fed3132"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9604121408115043,
+    :noul 0.9604121408115043,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.8233461629281312,
+    :noul 0.8233461629281312,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:4 0.6965647825345854,
+     :0 0.001461818985450577,
+     :2 0.03700068243843381,
+     :3 0.25885740436219423,
+     :1 0.006115311679336026},
+    :confidence 0.6965647825345854,
+    :score 3.642948019781128,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.7694534056428518,
+    :noul 0.7694534056428518,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:4 0.59564934291318,
+     :2 0.07092529977826804,
+     :1 0.009393239651145904,
+     :3 0.321466033878519,
+     :0 0.002566083778886974},
+    :confidence 0.59564934291318,
+    :score 3.4982393124959588,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2531}],
+   :totalInputTokens 2531,
+   :totalOutputTokens 0,
+   :totalTokens 2531}},
+ "140c5e61-c57d-5e5c-a82a-645cf132f406"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9541592913710214,
+    :noul 0.9541592913710214,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.8848745005477758,
+    :noul 0.8848745005477758,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :1 "Missing critical shape or discriminator details.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:4 0.6162605217396525,
+     :0 0.002209909112266958,
+     :3 0.3026935521086205,
+     :1 0.011316822293393522,
+     :2 0.06751919474606653},
+    :confidence 0.6162605217396525,
+    :score 3.519477955069998,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:0 0.008420906367566839,
+     :4 0.4822829629216646,
+     :2 0.11207484927861748,
+     :1 0.02799464717914946,
+     :3 0.36922663425300156},
+    :confidence 0.4822829629216646,
+    :score 3.2889561001820478,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9558714264845168,
+    :noul 0.9558714264845168,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2298}],
+   :totalInputTokens 2298,
+   :totalOutputTokens 0,
+   :totalTokens 2298}},
+ "15827f22-33fd-57a0-84ad-912ca72a9170"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9229900451070303,
+    :noul 0.9229900451070303,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 0.0010940517795218886,
+     :pure_local 0.001883661091493458,
+     :lazy_paged 0.8563411017799311,
+     :async_future 0.004437595692195506,
+     :sync_blocking 0.13624358965685812},
+    :confidence 0.8563411017799311,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7316792523680874,
+    :noul 0.2683207476319126,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6148981002356904,
+    :noul 0.6148981002356904,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9778347829671533,
+    :noul 0.9778347829671533,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.13325818293592273,
+     :minimal 0.26151019536479925,
+     :rich 0.25358816462282696,
+     :adequate 0.35164345707645117},
+    :confidence 0.35164345707645117,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9836459723194393,
+    :noul 0.01635402768056071,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 1.5281764415255185E-4,
+     :update_or_mutate 6.115064289360325E-4,
+     :admin_iam 2.1378669294068312E-4,
+     :create_or_write 9.703866229659852E-4,
+     :read_only 0.9980515026110046},
+    :confidence 0.9980515026110046,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1275}],
+   :totalInputTokens 1275,
+   :totalOutputTokens 0,
+   :totalTokens 1275}},
+ "15ea5b7c-bec7-533b-9863-695e53565e73"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Lists Cloud Logging sinks for a project. Returns a paginated result set of sinks.\"\n :pitfalls [\":opts map keys must use camelCase keywords (e.g. :pageSize, :pageToken).\"]\n :preferred [\"(gcp.logging/list-sinks)\"\n             \"(gcp.logging/list-sinks {:pageSize 100})\"]\n :examples-code [\";; List sinks with default options\\n(gcp.logging/list-sinks)\"\n                 \";; List sinks with pagination size specified\\n(gcp.logging/list-sinks {:pageSize 100})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Lists Cloud Logging sinks for a project. Returns a paginated result set of sinks.\"\n :pitfalls [\":opts map keys must use camelCase keywords (e.g. :pageSize, :pageToken).\"]\n :preferred [\"(gcp.logging/list-sinks)\"\n             \"(gcp.logging/list-sinks {:pageSize 100})\"]\n :examples-code [\";; List sinks with default options\\n(gcp.logging/list-sinks)\"\n                 \";; List sinks with pagination size specified\\n(gcp.logging/list-sinks {:pageSize 100})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Lists Cloud Logging sinks for a project. Returns a paginated result set of sinks.\"\n :pitfalls [\":opts map keys must use camelCase keywords (e.g. :pageSize, :pageToken).\"]\n :preferred [\"(gcp.logging/list-sinks)\"\n             \"(gcp.logging/list-sinks {:pageSize 100})\"]\n :examples-code [\";; List sinks with default options\\n(gcp.logging/list-sinks)\"\n                 \";; List sinks with pagination size specified\\n(gcp.logging/list-sinks {:pageSize 100})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:02:53 GMT",
+    :server-timing "gfet4t7; dur=6623",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 143,
+   :initialPromptTokenCount 1504,
+   :promptTokenCount 1504,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1504}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1237,
+   :totalTokenCount 2884},
+  :initialPromptTokenCount 1504,
+  :responseId "Bskva9fHOOT70_gPpL3J4Q8",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Lists Cloud Logging sinks for a project. Returns a paginated result set of sinks.\"\n :pitfalls [\":opts map keys must use camelCase keywords (e.g. :pageSize, :pageToken).\"]\n :preferred [\"(gcp.logging/list-sinks)\"\n             \"(gcp.logging/list-sinks {:pageSize 100})\"]\n :examples-code [\";; List sinks with default options\\n(gcp.logging/list-sinks)\"\n                 \";; List sinks with pagination size specified\\n(gcp.logging/list-sinks {:pageSize 100})\"]}\n```"},
+ "169e5c76-d006-5edc-b2ae-b9adbb3fae95"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9214012535276022,
+    :noul 0.9214012535276022,
+    :type "noul"},
+   :execution_semantics
+   {:choice "streaming_channel",
+    :probabilities
+    {:lazy_paged 0.06378744071449065,
+     :streaming_channel 0.910253638499008,
+     :async_future 0.009017850396504302,
+     :pure_local 9.860718567803206E-4,
+     :sync_blocking 0.015954998533216615},
+    :confidence 0.910253638499008,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8493590655319885,
+    :noul 0.15064093446801152,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5171769103620623,
+    :noul 0.5171769103620623,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9417334382577277,
+    :noul 0.9417334382577277,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.5321345816542203,
+     :stub_or_missing 0.010781784777630272,
+     :minimal 0.07557745865905344,
+     :rich 0.381506174909096},
+    :confidence 0.5321345816542203,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9569105829363906,
+    :noul 0.043089417063609345,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9333784550030398,
+     :admin_iam 0.0011054442719527012,
+     :destructive 0.005077881105015325,
+     :create_or_write 0.05208117394694892,
+     :update_or_mutate 0.008357045673043162},
+    :confidence 0.9333784550030398,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1304}],
+   :totalInputTokens 1304,
+   :totalOutputTokens 0,
+   :totalTokens 1304}},
+ "17f70759-1377-5230-aa04-68f203fd6987"
+ {:answers
+  {:has_java_example
+   {:confidence 0.8997288720697504,
+    :noul 0.8997288720697504,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 0.0017561146552830906,
+     :async_future 0.00514040464799633,
+     :sync_blocking 0.08038752888677433,
+     :lazy_paged 0.9119936571019144,
+     :pure_local 7.222947080319272E-4},
+    :confidence 0.9119936571019144,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8726006644157583,
+    :noul 0.12739933558424163,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.725622208614953,
+    :noul 0.27437779138504703,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9390569378037831,
+    :noul 0.9390569378037831,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.043964251745415725,
+     :minimal 0.14430866252547228,
+     :adequate 0.4481634732096026,
+     :rich 0.36356361251950964},
+    :confidence 0.4481634732096026,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9812178979333251,
+    :noul 0.018782102066674876,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 8.829831340822769E-4,
+     :read_only 0.998954505549469,
+     :destructive 5.036652460827662E-5,
+     :update_or_mutate 6.815773312953233E-5,
+     :admin_iam 4.398705871089531E-5},
+    :confidence 0.998954505549469,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1280}],
+   :totalInputTokens 1280,
+   :totalOutputTokens 0,
+   :totalTokens 1280}},
+ "18d20789-31d8-578f-b8db-b940c3b37c1d"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Populates empty metadata fields (such as HTTP request, trace, span, and source location) on a collection of log entries.\"\n :preferred     [\"(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\\\"com.example.Exclude\\\"] :resource {:type \\\"global\\\" :labels {}}})\"\n                 \"(gcp.logging/populate-metadata [] {:type \\\"global\\\" :labels {}} [\\\"com.example.Exclude\\\"])\"]\n :examples-code [\";; Populate metadata for log entries using a map command\\n(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\\\"com.example.Exclude\\\"] :resource {:type \\\"global\\\" :labels {}}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Populates empty metadata fields (such as HTTP request, trace, span, and source location) on a collection of log entries.\"\n :preferred     [\"(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\\\"com.example.Exclude\\\"] :resource {:type \\\"global\\\" :labels {}}})\"\n                 \"(gcp.logging/populate-metadata [] {:type \\\"global\\\" :labels {}} [\\\"com.example.Exclude\\\"])\"]\n :examples-code [\";; Populate metadata for log entries using a map command\\n(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\\\"com.example.Exclude\\\"] :resource {:type \\\"global\\\" :labels {}}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Populates empty metadata fields (such as HTTP request, trace, span, and source location) on a collection of log entries.\"\n :preferred     [\"(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\\\"com.example.Exclude\\\"] :resource {:type \\\"global\\\" :labels {}}})\"\n                 \"(gcp.logging/populate-metadata [] {:type \\\"global\\\" :labels {}} [\\\"com.example.Exclude\\\"])\"]\n :examples-code [\";; Populate metadata for log entries using a map command\\n(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\\\"com.example.Exclude\\\"] :resource {:type \\\"global\\\" :labels {}}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 162,
+   :initialPromptTokenCount 2069,
+   :promptTokenCount 2069,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2069}],
+   :serviceTier "standard",
+   :totalTokenCount 2231},
+  :initialPromptTokenCount 2069,
+  :responseId "Y8gva_zlFbTRz7IPzJSJ8QI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Populates empty metadata fields (such as HTTP request, trace, span, and source location) on a collection of log entries.\"\n :preferred     [\"(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\\\"com.example.Exclude\\\"] :resource {:type \\\"global\\\" :labels {}}})\"\n                 \"(gcp.logging/populate-metadata [] {:type \\\"global\\\" :labels {}} [\\\"com.example.Exclude\\\"])\"]\n :examples-code [\";; Populate metadata for log entries using a map command\\n(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\\\"com.example.Exclude\\\"] :resource {:type \\\"global\\\" :labels {}}})\"]}\n```"},
+ "1ae82e7e-df29-52f9-84d0-7cd40bd32d69"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:4 0.7541269098379679,
+     :2 0.02857819443447784,
+     :1 0.006434973800863604,
+     :3 0.20897895782192494,
+     :0 0.0018809641047656833},
+    :confidence 0.7541269098379679,
+    :score 3.707035875487466,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.7960971782946528,
+    :noul 0.7960971782946528,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9585923371683566,
+    :noul 0.9585923371683566,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:4 0.6650266183266442,
+     :2 0.040704456445691886,
+     :3 0.28705951279604597,
+     :1 0.0057429833160576715,
+     :0 0.0014664291155602088},
+    :confidence 0.6650266183266442,
+    :score 3.6084369079021563,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9386000878785173,
+    :noul 0.9386000878785173,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1648}],
+   :totalInputTokens 1648,
+   :totalOutputTokens 0,
+   :totalTokens 1648}},
+ "1b75fc9a-8488-522c-adb5-c2718ca56647"
+ {:answers
+  {:preserves_behavior
+   {:confidence 0.944725033857612,
+    :noul 0.944725033857612,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9675012797491397,
+    :noul 0.9675012797491397,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.9037117352335767,
+    :noul 0.9037117352335767,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:0 0.004359525987186934,
+     :1 0.018443988964525728,
+     :3 0.38900910963759483,
+     :4 0.49823968007897246,
+     :2 0.0899476953317199},
+    :confidence 0.49823968007897246,
+    :score 3.3583254288566398,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:2 0.05099346328191921,
+     :3 0.251811884041354,
+     :4 0.6835262749595389,
+     :1 0.010789053095030265,
+     :0 0.0028793246221576986},
+    :confidence 0.6835262749595389,
+    :score 3.6023167316210865,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1630}],
+   :totalInputTokens 1630,
+   :totalOutputTokens 0,
+   :totalTokens 1630}},
+ "1c346685-4482-5e2a-a9cf-efee66617232"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.8565919252368962,
+    :noul 0.8565919252368962,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure."},
+    :probabilities
+    {:1 0.04225641519523082,
+     :0 0.00800220052435633,
+     :4 0.4038140080122304,
+     :2 0.15467251542966678,
+     :3 0.3912548608385157},
+    :confidence 0.4038140080122304,
+    :score 3.140622060619033,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys."},
+    :probabilities
+    {:2 0.07529861846076542,
+     :1 0.01503220196451479,
+     :4 0.6129636259388256,
+     :3 0.2939254008917094,
+     :0 0.0027801527441848007},
+    :confidence 0.6129636259388256,
+    :score 3.4992601453164762,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8738558576135759,
+    :noul 0.8738558576135759,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9509637753509076,
+    :noul 0.9509637753509076,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1989}],
+   :totalInputTokens 1989,
+   :totalOutputTokens 0,
+   :totalTokens 1989}},
+ "1c9169cf-7660-59d3-9c05-c22e9379fa6b"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9528334971405802,
+    :noul 0.9528334971405802,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 2.0122334968133775E-4,
+     :pure_local 6.871987478877609E-4,
+     :async_future 0.0012213126867355434,
+     :sync_blocking 0.9973253789545855,
+     :lazy_paged 5.648862611099608E-4},
+    :confidence 0.9973253789545855,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9858514541537508,
+    :noul 0.014148545846249264,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5244956370971681,
+    :noul 0.475504362902832,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7942582619832824,
+    :noul 0.7942582619832824,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.07213900485662329,
+     :adequate 0.32459097830043326,
+     :stub_or_missing 0.02824486794141402,
+     :rich 0.5750251489015294},
+    :confidence 0.5750251489015294,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8955052885619834,
+    :noul 0.10449471143801657,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 4.831709506666437E-5,
+     :read_only 0.9996224361678706,
+     :admin_iam 6.986092230395493E-5,
+     :destructive 6.008757078737165E-5,
+     :create_or_write 1.992982439713245E-4},
+    :confidence 0.9996224361678706,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1191}],
+   :totalInputTokens 1191,
+   :totalOutputTokens 0,
+   :totalTokens 1191}},
+ "1d7e29c2-f849-534d-a090-11dce58c3dd6"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Lists log entries across projects, folders, or organizations, returning a Page object for consuming paginated results.\"\n :pitfalls [\"By default, a 24-hour filter is applied if no custom filter is specified.\"\n           \"Returns a paginated Page object; consuming all entries may require iteration.\"]\n :preferred [\"(gcp.logging/list-log-entries)\"\n             \"(gcp.logging/list-log-entries {:filter \\\"logName=projects/my-project/logs/my-log\\\" :pageSize 50})\"]\n :examples-code [\";; List log entries with a custom filter and page size\n(gcp.logging/list-log-entries {:filter \\\"severity>=ERROR\\\" :pageSize 10})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Lists log entries across projects, folders, or organizations, returning a Page object for consuming paginated results.\"\n :pitfalls [\"By default, a 24-hour filter is applied if no custom filter is specified.\"\n           \"Returns a paginated Page object; consuming all entries may require iteration.\"]\n :preferred [\"(gcp.logging/list-log-entries)\"\n             \"(gcp.logging/list-log-entries {:filter \\\"logName=projects/my-project/logs/my-log\\\" :pageSize 50})\"]\n :examples-code [\";; List log entries with a custom filter and page size\n(gcp.logging/list-log-entries {:filter \\\"severity>=ERROR\\\" :pageSize 10})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Lists log entries across projects, folders, or organizations, returning a Page object for consuming paginated results.\"\n :pitfalls [\"By default, a 24-hour filter is applied if no custom filter is specified.\"\n           \"Returns a paginated Page object; consuming all entries may require iteration.\"]\n :preferred [\"(gcp.logging/list-log-entries)\"\n             \"(gcp.logging/list-log-entries {:filter \\\"logName=projects/my-project/logs/my-log\\\" :pageSize 50})\"]\n :examples-code [\";; List log entries with a custom filter and page size\n(gcp.logging/list-log-entries {:filter \\\"severity>=ERROR\\\" :pageSize 10})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 168,
+   :initialPromptTokenCount 2187,
+   :promptTokenCount 2187,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2187}],
+   :serviceTier "standard",
+   :totalTokenCount 2355},
+  :initialPromptTokenCount 2187,
+  :responseId "Y8gva5DvFpyCz7IPpcrG4AU",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Lists log entries across projects, folders, or organizations, returning a Page object for consuming paginated results.\"\n :pitfalls [\"By default, a 24-hour filter is applied if no custom filter is specified.\"\n           \"Returns a paginated Page object; consuming all entries may require iteration.\"]\n :preferred [\"(gcp.logging/list-log-entries)\"\n             \"(gcp.logging/list-log-entries {:filter \\\"logName=projects/my-project/logs/my-log\\\" :pageSize 50})\"]\n :examples-code [\";; List log entries with a custom filter and page size\n(gcp.logging/list-log-entries {:filter \\\"severity>=ERROR\\\" :pageSize 10})\"]}\n```"},
+ "1d9cfac4-ade6-56b9-84be-b9f519534a0b"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Updates an existing logging sink. Throws an exception if the sink does not exist.\"\n :pitfalls [\"Fails with an exception if the sink does not exist rather than creating it.\"\n            \"Requires an existing sink name and valid destination configuration.\"]\n :preferred [\"(gcp.logging/update-sink {:sink {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}}})\"\n             \"(gcp.logging/update-sink nil {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"\n             \"(gcp.logging/update-sink {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"]\n :examples-code [\";; Update an existing logging sink filter and version format\n(gcp.logging/update-sink {:sink {:name \\\"my_sink\\\" :destination {:type \\\"DATADataset\\\" :dataset \\\"my_dataset\\\"} :filter \\\"severity>=ERROR\\\" :versionFormat \\\"V2\\\"}})\"\n                  \";; Update a sink using a specific logging client\n(gcp.logging/update-sink {:projectId \\\"my-project\\\"} {:name \\\"my_sink\\\" :destination {:type \\\"TOPIC\\\" :topic \\\"my_topic\\\"}})\"\n                  \";; Update a sink with a 1-arg SinkInfo call\n(gcp.logging/update-sink {:name \\\"my_sink\\\" :destination {:type \\\"BUCKET\\\" :bucket \\\"my_bucket\\\"}})\"\n                  \";; Update a sink using a 2-arg client and SinkInfo call\n(gcp.logging/update-sink nil {:name \\\"my_sink\\\" :destination {:type \\\"BUCKET\\\" :bucket \\\"my_bucket\\\"}})\"}]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Updates an existing logging sink. Throws an exception if the sink does not exist.\"\n :pitfalls [\"Fails with an exception if the sink does not exist rather than creating it.\"\n            \"Requires an existing sink name and valid destination configuration.\"]\n :preferred [\"(gcp.logging/update-sink {:sink {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}}})\"\n             \"(gcp.logging/update-sink nil {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"\n             \"(gcp.logging/update-sink {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"]\n :examples-code [\";; Update an existing logging sink filter and version format\n(gcp.logging/update-sink {:sink {:name \\\"my_sink\\\" :destination {:type \\\"DATADataset\\\" :dataset \\\"my_dataset\\\"} :filter \\\"severity>=ERROR\\\" :versionFormat \\\"V2\\\"}})\"\n                  \";; Update a sink using a specific logging client\n(gcp.logging/update-sink {:projectId \\\"my-project\\\"} {:name \\\"my_sink\\\" :destination {:type \\\"TOPIC\\\" :topic \\\"my_topic\\\"}})\"\n                  \";; Update a sink with a 1-arg SinkInfo call\n(gcp.logging/update-sink {:name \\\"my_sink\\\" :destination {:type \\\"BUCKET\\\" :bucket \\\"my_bucket\\\"}})\"\n                  \";; Update a sink using a 2-arg client and SinkInfo call\n(gcp.logging/update-sink nil {:name \\\"my_sink\\\" :destination {:type \\\"BUCKET\\\" :bucket \\\"my_bucket\\\"}})\"}]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Updates an existing logging sink. Throws an exception if the sink does not exist.\"\n :pitfalls [\"Fails with an exception if the sink does not exist rather than creating it.\"\n            \"Requires an existing sink name and valid destination configuration.\"]\n :preferred [\"(gcp.logging/update-sink {:sink {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}}})\"\n             \"(gcp.logging/update-sink nil {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"\n             \"(gcp.logging/update-sink {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"]\n :examples-code [\";; Update an existing logging sink filter and version format\n(gcp.logging/update-sink {:sink {:name \\\"my_sink\\\" :destination {:type \\\"DATADataset\\\" :dataset \\\"my_dataset\\\"} :filter \\\"severity>=ERROR\\\" :versionFormat \\\"V2\\\"}})\"\n                  \";; Update a sink using a specific logging client\n(gcp.logging/update-sink {:projectId \\\"my-project\\\"} {:name \\\"my_sink\\\" :destination {:type \\\"TOPIC\\\" :topic \\\"my_topic\\\"}})\"\n                  \";; Update a sink with a 1-arg SinkInfo call\n(gcp.logging/update-sink {:name \\\"my_sink\\\" :destination {:type \\\"BUCKET\\\" :bucket \\\"my_bucket\\\"}})\"\n                  \";; Update a sink using a 2-arg client and SinkInfo call\n(gcp.logging/update-sink nil {:name \\\"my_sink\\\" :destination {:type \\\"BUCKET\\\" :bucket \\\"my_bucket\\\"}})\"}]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 395,
+   :initialPromptTokenCount 1612,
+   :promptTokenCount 1612,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1612}],
+   :serviceTier "standard",
+   :totalTokenCount 2007},
+  :initialPromptTokenCount 1612,
+  :responseId "Y8gva9rpFpD0z7IP-Pbs-Ag",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Updates an existing logging sink. Throws an exception if the sink does not exist.\"\n :pitfalls [\"Fails with an exception if the sink does not exist rather than creating it.\"\n            \"Requires an existing sink name and valid destination configuration.\"]\n :preferred [\"(gcp.logging/update-sink {:sink {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}}})\"\n             \"(gcp.logging/update-sink nil {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"\n             \"(gcp.logging/update-sink {:name \\\"my_sink\\\" :destination {:type \\\"DATASET\\\" :dataset \\\"my_dataset\\\"}})\"]\n :examples-code [\";; Update an existing logging sink filter and version format\n(gcp.logging/update-sink {:sink {:name \\\"my_sink\\\" :destination {:type \\\"DATADataset\\\" :dataset \\\"my_dataset\\\"} :filter \\\"severity>=ERROR\\\" :versionFormat \\\"V2\\\"}})\"\n                  \";; Update a sink using a specific logging client\n(gcp.logging/update-sink {:projectId \\\"my-project\\\"} {:name \\\"my_sink\\\" :destination {:type \\\"TOPIC\\\" :topic \\\"my_topic\\\"}})\"\n                  \";; Update a sink with a 1-arg SinkInfo call\n(gcp.logging/update-sink {:name \\\"my_sink\\\" :destination {:type \\\"BUCKET\\\" :bucket \\\"my_bucket\\\"}})\"\n                  \";; Update a sink using a 2-arg client and SinkInfo call\n(gcp.logging/update-sink nil {:name \\\"my_sink\\\" :destination {:type \\\"BUCKET\\\" :bucket \\\"my_bucket\\\"}})\"}]}\n```"},
+ "1ea15bc1-f371-5610-a93a-1278a0de67ab"
+ {:answers
+  {:valid_edn_keys
+   {:confidence 0.8526523076195718,
+    :noul 0.8526523076195718,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:1 0.00632671733656905,
+     :0 0.0015857013208648233,
+     :2 0.03179346662973754,
+     :3 0.20079454268911942,
+     :4 0.7594995720237091},
+    :confidence 0.7594995720237091,
+    :score 3.710295566758239,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:4 0.42498365936814064,
+     :1 0.028344958180447768,
+     :2 0.13131949196051082,
+     :0 0.006667028437735678,
+     :3 0.408684862053165},
+    :confidence 0.42498365936814064,
+    :score 3.216973165733527,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9642504561566146,
+    :noul 0.9642504561566146,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.962923225947957,
+    :noul 0.962923225947957,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1949}],
+   :totalInputTokens 1949,
+   :totalOutputTokens 0,
+   :totalTokens 1949}},
+ "20016276-20b6-56bd-a9df-ee4b9e433d5f"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Lists the monitored resource descriptors used by Cloud Logging, returning a paginated Page object.\"\n :preferred     [\"(gcp.logging/list-MRDs)\"\n                 \"(gcp.logging/list-MRDs {:pageSize 100})\"]\n :examples-code [\"(gcp.logging/list-MRDs {:pageSize 100})\"\n                 \"; => #object[com.google.cloud.PageImpl ...]\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Lists the monitored resource descriptors used by Cloud Logging, returning a paginated Page object.\"\n :preferred     [\"(gcp.logging/list-MRDs)\"\n                 \"(gcp.logging/list-MRDs {:pageSize 100})\"]\n :examples-code [\"(gcp.logging/list-MRDs {:pageSize 100})\"\n                 \"; => #object[com.google.cloud.PageImpl ...]\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Lists the monitored resource descriptors used by Cloud Logging, returning a paginated Page object.\"\n :preferred     [\"(gcp.logging/list-MRDs)\"\n                 \"(gcp.logging/list-MRDs {:pageSize 100})\"]\n :examples-code [\"(gcp.logging/list-MRDs {:pageSize 100})\"\n                 \"; => #object[com.google.cloud.PageImpl ...]\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 103,
+   :initialPromptTokenCount 1523,
+   :promptTokenCount 1523,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1523}],
+   :serviceTier "standard",
+   :totalTokenCount 1626},
+  :initialPromptTokenCount 1523,
+  :responseId "Y8gva8mgF6f7z7IP78abqQk",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Lists the monitored resource descriptors used by Cloud Logging, returning a paginated Page object.\"\n :preferred     [\"(gcp.logging/list-MRDs)\"\n                 \"(gcp.logging/list-MRDs {:pageSize 100})\"]\n :examples-code [\"(gcp.logging/list-MRDs {:pageSize 100})\"\n                 \"; => #object[com.google.cloud.PageImpl ...]\"]}\n```"},
+ "20e8772f-b812-5f1b-8792-52b22e7e7f43"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Creates a new logs-based metric in Cloud Logging.\"\n :preferred     [\"(gcp.logging/create-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"}})\"\n                 \"(gcp.logging/create-metric nil {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Create a new logs-based metric with a filter for severity >= ERROR\\n(gcp.logging/create-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"}})\"\n                 \";; Create a metric using an explicit client\\n(gcp.logging/create-metric nil {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Creates a new logs-based metric in Cloud Logging.\"\n :preferred     [\"(gcp.logging/create-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"}})\"\n                 \"(gcp.logging/create-metric nil {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Create a new logs-based metric with a filter for severity >= ERROR\\n(gcp.logging/create-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"}})\"\n                 \";; Create a metric using an explicit client\\n(gcp.logging/create-metric nil {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Creates a new logs-based metric in Cloud Logging.\"\n :preferred     [\"(gcp.logging/create-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"}})\"\n                 \"(gcp.logging/create-metric nil {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Create a new logs-based metric with a filter for severity >= ERROR\\n(gcp.logging/create-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"}})\"\n                 \";; Create a metric using an explicit client\\n(gcp.logging/create-metric nil {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 170,
+   :initialPromptTokenCount 1634,
+   :promptTokenCount 1634,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1634}],
+   :serviceTier "standard",
+   :totalTokenCount 1804},
+  :initialPromptTokenCount 1634,
+  :responseId "Y8gva4z3FfWhz7IP6ufL8AI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Creates a new logs-based metric in Cloud Logging.\"\n :preferred     [\"(gcp.logging/create-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"}})\"\n                 \"(gcp.logging/create-metric nil {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Create a new logs-based metric with a filter for severity >= ERROR\\n(gcp.logging/create-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"}})\"\n                 \";; Create a metric using an explicit client\\n(gcp.logging/create-metric nil {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\"})\"]}\n```"},
+ "20fd3fce-139b-5cfa-9d70-eaebd0a7fc41"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys."},
+    :probabilities
+    {:4 0.805217623412245,
+     :0 0.0010688664730994467,
+     :1 0.00437951536706382,
+     :3 0.16921859080620322,
+     :2 0.02011540394138847},
+    :confidence 0.805217623412245,
+    :score 3.7731365893174305,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8795344320211982,
+    :noul 0.8795344320211982,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose.",
+     :0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:0 0.002513410906734459,
+     :2 0.05085965011261749,
+     :4 0.6450391821042335,
+     :1 0.008572749777937833,
+     :3 0.2930150070984767},
+    :confidence 0.6450391821042335,
+    :score 3.569493799715537,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9589300475014951,
+    :noul 0.9589300475014951,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9598033467072858,
+    :noul 0.9598033467072858,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1619}],
+   :totalInputTokens 1619,
+   :totalOutputTokens 0,
+   :totalTokens 1619}},
+ "21006553-6081-5609-9928-0621f3dbe539"
+ {:answers
+  {:valid_edn_keys
+   {:confidence 0.883836999277111,
+    :noul 0.883836999277111,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9618278736164935,
+    :noul 0.9618278736164935,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:0 0.004283100176763738,
+     :2 0.07681996000630585,
+     :3 0.3097480549502651,
+     :4 0.5926822253425933,
+     :1 0.01646665952407203},
+    :confidence 0.5926822253425933,
+    :score 3.470079645757852,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9668671751306646,
+    :noul 0.9668671751306646,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care."},
+    :probabilities
+    {:0 0.002397686866608426,
+     :1 0.007827911676543951,
+     :3 0.18222052326635557,
+     :2 0.029212034388453236,
+     :4 0.7783418438020389},
+    :confidence 0.7783418438020389,
+    :score 3.7262809254606726,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1629}],
+   :totalInputTokens 1629,
+   :totalOutputTokens 0,
+   :totalTokens 1629}},
+ "21ca7cb2-09bb-5461-9ace-886a65186cb3"
+ {:answers
+  {:idiomatic_clarity
+   {:legend
+    {:1 "Readable but awkward or overly verbose.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:0 0.0028343965769894465,
+     :4 0.542042542060475,
+     :1 0.01018026192828783,
+     :3 0.37224526054285406,
+     :2 0.07269753889139373},
+    :confidence 0.542042542060475,
+    :score 3.4404812895815375,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9228516260401559,
+    :noul 0.9228516260401559,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys."},
+    :probabilities
+    {:1 0.008028780161286622,
+     :3 0.34279069915304305,
+     :2 0.05136520651829888,
+     :0 0.0025077786275225318,
+     :4 0.5953075355398488},
+    :confidence 0.5953075355398488,
+    :score 3.520361432816409,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.866868789350361,
+    :noul 0.866868789350361,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9717290891448161,
+    :noul 0.9717290891448161,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2644}],
+   :totalInputTokens 2644,
+   :totalOutputTokens 0,
+   :totalTokens 2644}},
+ "22252007-4556-50e6-8ddb-a737a8c172a3"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9810134893040788,
+    :noul 0.018986510695921124,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9107789390891754,
+     :async_future 0.04536352365071566,
+     :streaming_channel 0.0031721610988443027,
+     :pure_local 0.037994784226411955,
+     :lazy_paged 0.0026905919348525907},
+    :confidence 0.9107789390891754,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9674568650647937,
+    :noul 0.03254313493520635,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8171198767414084,
+    :noul 0.18288012325859157,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6556362655893271,
+    :noul 0.3443637344106729,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.01234991372057787,
+     :adequate 0.565807079346654,
+     :minimal 0.32150166244195916,
+     :rich 0.10034134449080888},
+    :confidence 0.565807079346654,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9620164794664848,
+    :noul 0.03798352053351517,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:read_only 0.03042465238430141,
+     :destructive 0.010477160287133554,
+     :admin_iam 0.0038019365046656904,
+     :create_or_write 0.785803336833253,
+     :update_or_mutate 0.16949291399064628},
+    :confidence 0.785803336833253,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1162}],
+   :totalInputTokens 1162,
+   :totalOutputTokens 0,
+   :totalTokens 1162}},
+ "22263916-16c7-51d7-8375-343afc6d1dc4"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Updates one or more properties of an existing log exclusion.\"\n :pitfalls [\"The name and filter properties are required when updating an exclusion.\"\n            \"Requires roles/logging.admin or equivalent IAM permissions.\"]\n :preferred [\"(gcp.logging/update-exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"\n             \"(gcp.logging/update-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"]\n :examples-code [\";; Update an existing log exclusion filter and description\\n(gcp.logging/update-exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"\n                 \";; Update an exclusion using an explicit client (or nil for default)\\n(gcp.logging/update-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Updates one or more properties of an existing log exclusion.\"\n :pitfalls [\"The name and filter properties are required when updating an exclusion.\"\n            \"Requires roles/logging.admin or equivalent IAM permissions.\"]\n :preferred [\"(gcp.logging/update-exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"\n             \"(gcp.logging/update-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"]\n :examples-code [\";; Update an existing log exclusion filter and description\\n(gcp.logging/update-exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"\n                 \";; Update an exclusion using an explicit client (or nil for default)\\n(gcp.logging/update-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Updates one or more properties of an existing log exclusion.\"\n :pitfalls [\"The name and filter properties are required when updating an exclusion.\"\n            \"Requires roles/logging.admin or equivalent IAM permissions.\"]\n :preferred [\"(gcp.logging/update-exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"\n             \"(gcp.logging/update-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"]\n :examples-code [\";; Update an existing log exclusion filter and description\\n(gcp.logging/update-exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"\n                 \";; Update an exclusion using an explicit client (or nil for default)\\n(gcp.logging/update-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:03:02 GMT",
+    :server-timing "gfet4t7; dur=7914",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 237,
+   :initialPromptTokenCount 2688,
+   :promptTokenCount 2688,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2688}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1360,
+   :totalTokenCount 4285},
+  :initialPromptTokenCount 2688,
+  :responseId "Dskva-iMDY7h0_gPyufGYA",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Updates one or more properties of an existing log exclusion.\"\n :pitfalls [\"The name and filter properties are required when updating an exclusion.\"\n            \"Requires roles/logging.admin or equivalent IAM permissions.\"]\n :preferred [\"(gcp.logging/update-exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"\n             \"(gcp.logging/update-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"]\n :examples-code [\";; Update an existing log exclusion filter and description\\n(gcp.logging/update-exclusion {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"\n                 \";; Update an exclusion using an explicit client (or nil for default)\\n(gcp.logging/update-exclusion nil {:name \\\"my-exclusion\\\" :filter \\\"resource.type=gcs_bucket\\\" :description \\\"Updated description\\\"})\"]}\n```"},
+ "233d79fb-7226-5374-a35b-beb36155ec65"
+ {:answers
+  {:has_java_example
+   {:confidence 0.955474006622988,
+    :noul 0.955474006622988,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 8.356398440099066E-4,
+     :async_future 0.0067480420741445266,
+     :streaming_channel 3.81469681444745E-4,
+     :pure_local 0.0015017852857311885,
+     :sync_blocking 0.9905330631146697},
+    :confidence 0.9905330631146697,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9131606857114121,
+    :noul 0.08683931428858796,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9519749354019782,
+    :noul 0.048025064598021756,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9325615936275232,
+    :noul 0.9325615936275232,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.18838086627927544,
+     :stub_or_missing 0.030997127131549732,
+     :rich 0.29592468322212695,
+     :adequate 0.48469732336704796},
+    :confidence 0.48469732336704796,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.973849129227776,
+    :noul 0.026150870772224007,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:update_or_mutate 0.004616672868272113,
+     :destructive 2.7293404692905793E-4,
+     :create_or_write 0.9935184789662641,
+     :admin_iam 0.0013831657723704675,
+     :read_only 2.0874834616410956E-4},
+    :confidence 0.9935184789662641,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1230}],
+   :totalInputTokens 1230,
+   :totalOutputTokens 0,
+   :totalTokens 1230}},
+ "23491605-eb6d-54b2-a94c-cc353463571c"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:4 0.7684440698556889,
+     :0 0.001462906459748655,
+     :2 0.02618955223903621,
+     :1 0.004916339808817273,
+     :3 0.19898713163670895},
+    :confidence 0.7684440698556889,
+    :score 3.728033118619772,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9679668590198963,
+    :noul 0.9679668590198963,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9635137821825795,
+    :noul 0.9635137821825795,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.8410879618090112,
+    :noul 0.8410879618090112,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure."},
+    :probabilities
+    {:2 0.06573764641907182,
+     :0 0.004357688121751601,
+     :4 0.6318675469118582,
+     :1 0.01255172756468439,
+     :3 0.2854853909826339},
+    :confidence 0.6318675469118582,
+    :score 3.527953380998163,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1714}],
+   :totalInputTokens 1714,
+   :totalOutputTokens 0,
+   :totalTokens 1714}},
+ "23a27ff0-4056-5dda-b813-cc7e44597e93"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9620192454945843,
+    :noul 0.9620192454945843,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.002240872201901171,
+     :streaming_channel 7.884974101650012E-5,
+     :sync_blocking 0.9973417872594276,
+     :pure_local 1.0095832434900339E-4,
+     :lazy_paged 2.3753247330575908E-4},
+    :confidence 0.9973417872594276,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9055257599274721,
+    :noul 0.09447424007252794,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8985576360346459,
+    :noul 0.8985576360346459,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9522620496250161,
+    :noul 0.9522620496250161,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.066325625696445,
+     :rich 0.45403821049642196,
+     :stub_or_missing 0.021588047614119654,
+     :adequate 0.45804811619301344},
+    :confidence 0.45804811619301344,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9584346282237337,
+    :noul 0.041565371776266305,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 0.002409518797343059,
+     :create_or_write 0.11412992051040434,
+     :update_or_mutate 0.8817952132682443,
+     :admin_iam 8.356190148889108E-4,
+     :read_only 8.297284091194889E-4},
+    :confidence 0.8817952132682443,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1247}],
+   :totalInputTokens 1247,
+   :totalOutputTokens 0,
+   :totalTokens 1247}},
+ "23b1d7aa-0c84-50b5-a4dd-9c099ffbb1ff"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9597961815648379,
+    :noul 0.9597961815648379,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 8.299970511559591E-4,
+     :streaming_channel 3.264549248766423E-4,
+     :pure_local 0.002050258025498518,
+     :sync_blocking 0.9945742411489362,
+     :async_future 0.002219048849532726},
+    :confidence 0.9945742411489362,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9787513084459447,
+    :noul 0.02124869155405532,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7233915982619467,
+    :noul 0.7233915982619467,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8938650065437551,
+    :noul 0.8938650065437551,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.30938448736636653,
+     :minimal 0.1124054750157146,
+     :rich 0.5348927908886346,
+     :stub_or_missing 0.04331724672928428},
+    :confidence 0.5348927908886346,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9365765523473706,
+    :noul 0.06342344765262944,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9995432595071025,
+     :destructive 6.096486424069151E-5,
+     :create_or_write 2.588723271124261E-4,
+     :admin_iam 5.636994863825364E-5,
+     :update_or_mutate 8.053335290605942E-5},
+    :confidence 0.9995432595071025,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1191}],
+   :totalInputTokens 1191,
+   :totalOutputTokens 0,
+   :totalTokens 1191}},
+ "2683bb8c-efa3-5fd2-a7b7-6df013c7b514"
+ {:answers
+  {:idiomatic_clarity
+   {:legend
+    {:1 "Readable but awkward or overly verbose.",
+     :0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:2 0.0658342478197149,
+     :3 0.3145368425057821,
+     :1 0.010888941410459149,
+     :0 0.00264969955165549,
+     :4 0.6060902687123885},
+    :confidence 0.6060902687123885,
+    :score 3.510529039416789,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9388342342034341,
+    :noul 0.9388342342034341,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:3 0.25665723574990246,
+     :4 0.6842013549938012,
+     :1 0.010366245759527135,
+     :2 0.04617348131262212,
+     :0 0.002601682184147176},
+    :confidence 0.6842013549938012,
+    :score 3.6094903356096837,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9364172633194704,
+    :noul 0.9364172633194704,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9581514552886448,
+    :noul 0.9581514552886448,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1933}],
+   :totalInputTokens 1933,
+   :totalOutputTokens 0,
+   :totalTokens 1933}},
+ "27e8bb00-8067-542c-a2b6-f75a06185c5b"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Lists the metrics with optional pagination support, returning a Page object.\"\n :pitfalls      [\"Returns a Page object; consumers must iterate or fetch pages to process items.\"\n                 \"Large metric lists require pagination via pageToken and pageSize options.\"]\n :preferred     [\"(gcp.logging/list-metrics {:pageSize 100})\"\n                 \"(gcp.logging/list-metrics nil {:pageSize 50})\"]\n :examples-code [\"(-> (gcp.logging/list-metrics {:pageSize 100}) .iterateAll seq)\"\n                 \"(gcp.logging/list-metrics nil {:pageSize 10 :pageToken \\\"token-abc\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Lists the metrics with optional pagination support, returning a Page object.\"\n :pitfalls      [\"Returns a Page object; consumers must iterate or fetch pages to process items.\"\n                 \"Large metric lists require pagination via pageToken and pageSize options.\"]\n :preferred     [\"(gcp.logging/list-metrics {:pageSize 100})\"\n                 \"(gcp.logging/list-metrics nil {:pageSize 50})\"]\n :examples-code [\"(-> (gcp.logging/list-metrics {:pageSize 100}) .iterateAll seq)\"\n                 \"(gcp.logging/list-metrics nil {:pageSize 10 :pageToken \\\"token-abc\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Lists the metrics with optional pagination support, returning a Page object.\"\n :pitfalls      [\"Returns a Page object; consumers must iterate or fetch pages to process items.\"\n                 \"Large metric lists require pagination via pageToken and pageSize options.\"]\n :preferred     [\"(gcp.logging/list-metrics {:pageSize 100})\"\n                 \"(gcp.logging/list-metrics nil {:pageSize 50})\"]\n :examples-code [\"(-> (gcp.logging/list-metrics {:pageSize 100}) .iterateAll seq)\"\n                 \"(gcp.logging/list-metrics nil {:pageSize 10 :pageToken \\\"token-abc\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 154,
+   :initialPromptTokenCount 1453,
+   :promptTokenCount 1453,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1453}],
+   :serviceTier "standard",
+   :totalTokenCount 1607},
+  :initialPromptTokenCount 1453,
+  :responseId "Y8gva6_4FsyBz7IPqpXDkQM",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Lists the metrics with optional pagination support, returning a Page object.\"\n :pitfalls      [\"Returns a Page object; consumers must iterate or fetch pages to process items.\"\n                 \"Large metric lists require pagination via pageToken and pageSize options.\"]\n :preferred     [\"(gcp.logging/list-metrics {:pageSize 100})\"\n                 \"(gcp.logging/list-metrics nil {:pageSize 50})\"]\n :examples-code [\"(-> (gcp.logging/list-metrics {:pageSize 100}) .iterateAll seq)\"\n                 \"(gcp.logging/list-metrics nil {:pageSize 10 :pageToken \\\"token-abc\\\"})\"]}\n```"},
+ "28651b99-c5fb-5043-94ef-babd8149542e"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Deletes the requested logging sink by name, returning true if deleted or false if not found.\"\n :preferred [\"(gcp.logging/delete-sink \\\"my-sink\\\")\"\n             \"(gcp.logging/delete-sink nil \\\"my-sink\\\")\"]\n :examples-code [\";; Delete a logging sink by name\n(gcp.logging/delete-sink \\\"my-sink\\\")\n;; => true\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Deletes the requested logging sink by name, returning true if deleted or false if not found.\"\n :preferred [\"(gcp.logging/delete-sink \\\"my-sink\\\")\"\n             \"(gcp.logging/delete-sink nil \\\"my-sink\\\")\"]\n :examples-code [\";; Delete a logging sink by name\n(gcp.logging/delete-sink \\\"my-sink\\\")\n;; => true\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Deletes the requested logging sink by name, returning true if deleted or false if not found.\"\n :preferred [\"(gcp.logging/delete-sink \\\"my-sink\\\")\"\n             \"(gcp.logging/delete-sink nil \\\"my-sink\\\")\"]\n :examples-code [\";; Delete a logging sink by name\n(gcp.logging/delete-sink \\\"my-sink\\\")\n;; => true\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 98,
+   :initialPromptTokenCount 1136,
+   :promptTokenCount 1136,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1136}],
+   :serviceTier "standard",
+   :totalTokenCount 1234},
+  :initialPromptTokenCount 1136,
+  :responseId "Y8gva6eKFoXoz7IP4_7AyQg",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Deletes the requested logging sink by name, returning true if deleted or false if not found.\"\n :preferred [\"(gcp.logging/delete-sink \\\"my-sink\\\")\"\n             \"(gcp.logging/delete-sink nil \\\"my-sink\\\")\"]\n :examples-code [\";; Delete a logging sink by name\n(gcp.logging/delete-sink \\\"my-sink\\\")\n;; => true\"]}\n```"},
+ "287af0e9-1a89-57cb-87bb-9d0ae0b160b0"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Sends a request to stream fresh log entries, returning a stream object to iterate through the results.\"\n :pitfalls [\"Returns a LogEntryServerStream; call .cancel() on the stream object to stop streaming when iterating.\"\n           \"Buffer window values must be between 0-60000 ms (default 2000 ms).\"]\n :preferred [\"(gcp.logging/tail-log-entries {:project \\\"my_project_id\\\"})\"\n             \"(gcp.logging/tail-log-entries nil {:filter \\\"severity >= ERROR\\\"})\"]\n :examples-code [\"(let [stream (gcp.logging/tail-log-entries {:project \\\"my_project_id\\\"})]\n   ;; iterate through the LogEntryServerStream\n   (.iterator stream))\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Sends a request to stream fresh log entries, returning a stream object to iterate through the results.\"\n :pitfalls [\"Returns a LogEntryServerStream; call .cancel() on the stream object to stop streaming when iterating.\"\n           \"Buffer window values must be between 0-60000 ms (default 2000 ms).\"]\n :preferred [\"(gcp.logging/tail-log-entries {:project \\\"my_project_id\\\"})\"\n             \"(gcp.logging/tail-log-entries nil {:filter \\\"severity >= ERROR\\\"})\"]\n :examples-code [\"(let [stream (gcp.logging/tail-log-entries {:project \\\"my_project_id\\\"})]\n   ;; iterate through the LogEntryServerStream\n   (.iterator stream))\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Sends a request to stream fresh log entries, returning a stream object to iterate through the results.\"\n :pitfalls [\"Returns a LogEntryServerStream; call .cancel() on the stream object to stop streaming when iterating.\"\n           \"Buffer window values must be between 0-60000 ms (default 2000 ms).\"]\n :preferred [\"(gcp.logging/tail-log-entries {:project \\\"my_project_id\\\"})\"\n             \"(gcp.logging/tail-log-entries nil {:filter \\\"severity >= ERROR\\\"})\"]\n :examples-code [\"(let [stream (gcp.logging/tail-log-entries {:project \\\"my_project_id\\\"})]\n   ;; iterate through the LogEntryServerStream\n   (.iterator stream))\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 180,
+   :initialPromptTokenCount 2124,
+   :promptTokenCount 2124,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2124}],
+   :serviceTier "standard",
+   :totalTokenCount 2304},
+  :initialPromptTokenCount 2124,
+  :responseId "Y8gva7anFrTRz7IPzJSJ8QI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Sends a request to stream fresh log entries, returning a stream object to iterate through the results.\"\n :pitfalls [\"Returns a LogEntryServerStream; call .cancel() on the stream object to stop streaming when iterating.\"\n           \"Buffer window values must be between 0-60000 ms (default 2000 ms).\"]\n :preferred [\"(gcp.logging/tail-log-entries {:project \\\"my_project_id\\\"})\"\n             \"(gcp.logging/tail-log-entries nil {:filter \\\"severity >= ERROR\\\"})\"]\n :examples-code [\"(let [stream (gcp.logging/tail-log-entries {:project \\\"my_project_id\\\"})]\n   ;; iterate through the LogEntryServerStream\n   (.iterator stream))\"]\n}\n```"},
+ "29da0f5e-2575-520e-9d47-775109d49165"
+ {:answers
+  {:has_java_example
+   {:confidence 0.982676362136354,
+    :noul 0.017323637863646005,
+    :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:pure_local 0.9142752997943774,
+     :lazy_paged 0.004602463152910079,
+     :async_future 0.0061944961358350896,
+     :sync_blocking 0.07402117346694634,
+     :streaming_channel 9.065674499310934E-4},
+    :confidence 0.9142752997943774,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9257002831498029,
+    :noul 0.07429971685019705,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5591158105322063,
+    :noul 0.4408841894677937,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5348201222091705,
+    :noul 0.5348201222091705,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.4184389628674454,
+     :stub_or_missing 0.04133879728422959,
+     :minimal 0.4504015104257642,
+     :rich 0.08982072942256068},
+    :confidence 0.4504015104257642,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8989584852817138,
+    :noul 0.10104151471828612,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.6932878622351374,
+     :destructive 8.565933071485699E-4,
+     :admin_iam 0.0012325489173332412,
+     :create_or_write 0.11465795778111228,
+     :update_or_mutate 0.18996503775926854},
+    :confidence 0.6932878622351374,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1231}],
+   :totalInputTokens 1231,
+   :totalOutputTokens 0,
+   :totalTokens 1231}},
+ "2a2b9f89-bbec-5e17-af74-2ca759beec63"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9655298512733074,
+    :noul 0.9655298512733074,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9970201992560715,
+     :lazy_paged 3.499491264030717E-4,
+     :streaming_channel 1.0060725337239832E-4,
+     :async_future 0.0022064249378055097,
+     :pure_local 3.228194263473997E-4},
+    :confidence 0.9970201992560715,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.874786903196701,
+    :noul 0.12521309680329895,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8002923118650875,
+    :noul 0.8002923118650875,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9627482662463495,
+    :noul 0.9627482662463495,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.009104641504728811,
+     :adequate 0.4322830784984991,
+     :minimal 0.021848024281842286,
+     :rich 0.5367642557149298},
+    :confidence 0.5367642557149298,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8855039399132326,
+    :noul 0.8855039399132326,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 2.033955384830659E-4,
+     :read_only 1.6604650082935462E-4,
+     :admin_iam 2.458449471590075E-4,
+     :create_or_write 0.008682435606905833,
+     :update_or_mutate 0.9907022774066229},
+    :confidence 0.9907022774066229,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1326}],
+   :totalInputTokens 1326,
+   :totalOutputTokens 0,
+   :totalTokens 1326}},
+ "2a4b3e03-86d3-543b-ae81-27b6dfff4aad"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Sends one or more log entries to Cloud Logging, optionally specifying a client, write options, or log name.\"\n\n  :preferred [\n    \"(gcp.logging/write [{:payload \\\"hello\\\"}])\"\n    \"(gcp.logging/write [{:payload \\\"hello\\\"}] {:logName \\\"my-log\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Write a single log entry with a default log name and monitored resource\\n(gcp.logging/write [{:payload \\\"Entry payload\\\"}] {:logName \\\"my_log_name\\\" :resource {:type \\\"global\\\"}})\"\n  ]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Sends one or more log entries to Cloud Logging, optionally specifying a client, write options, or log name.\"\n\n  :preferred [\n    \"(gcp.logging/write [{:payload \\\"hello\\\"}])\"\n    \"(gcp.logging/write [{:payload \\\"hello\\\"}] {:logName \\\"my-log\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Write a single log entry with a default log name and monitored resource\\n(gcp.logging/write [{:payload \\\"Entry payload\\\"}] {:logName \\\"my_log_name\\\" :resource {:type \\\"global\\\"}})\"\n  ]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Sends one or more log entries to Cloud Logging, optionally specifying a client, write options, or log name.\"\n\n  :preferred [\n    \"(gcp.logging/write [{:payload \\\"hello\\\"}])\"\n    \"(gcp.logging/write [{:payload \\\"hello\\\"}] {:logName \\\"my-log\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Write a single log entry with a default log name and monitored resource\\n(gcp.logging/write [{:payload \\\"Entry payload\\\"}] {:logName \\\"my_log_name\\\" :resource {:type \\\"global\\\"}})\"\n  ]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 149,
+   :initialPromptTokenCount 2547,
+   :promptTokenCount 2547,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2547}],
+   :serviceTier "standard",
+   :totalTokenCount 2696},
+  :initialPromptTokenCount 2547,
+  :responseId "Y8gva9C3F5yCz7IPpcrG4AU",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Sends one or more log entries to Cloud Logging, optionally specifying a client, write options, or log name.\"\n\n  :preferred [\n    \"(gcp.logging/write [{:payload \\\"hello\\\"}])\"\n    \"(gcp.logging/write [{:payload \\\"hello\\\"}] {:logName \\\"my-log\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Write a single log entry with a default log name and monitored resource\\n(gcp.logging/write [{:payload \\\"Entry payload\\\"}] {:logName \\\"my_log_name\\\" :resource {:type \\\"global\\\"}})\"\n  ]\n}\n```"},
+ "2ae088f2-38ce-517a-991c-e6519a927a70"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:2 0.04001551811617335,
+     :4 0.6982781827967584,
+     :3 0.25464888995254803,
+     :1 0.005520618105885364,
+     :0 0.0015367910286348653},
+    :confidence 0.6982781827967584,
+    :score 3.6426110553829094,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:2 0.045192224846852036,
+     :4 0.6622418091290683,
+     :3 0.28352418576441846,
+     :1 0.006582163307030773,
+     :0 0.0024596169526304892},
+    :confidence 0.6622418091290683,
+    :score 3.5965064068102635,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9565696218557659,
+    :noul 0.9565696218557659,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9506431035372065,
+    :noul 0.9506431035372065,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9587581067882388,
+    :noul 0.9587581067882388,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1981}],
+   :totalInputTokens 1981,
+   :totalOutputTokens 0,
+   :totalTokens 1981}},
+ "2b54f08e-60f7-5a48-aa6f-83e1d27b34d6"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9744196649244267,
+    :noul 0.025580335075573293,
+    :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:sync_blocking 0.09993597030747996,
+     :streaming_channel 0.0032219784975859823,
+     :async_future 0.044996669508066835,
+     :pure_local 0.8489213341882343,
+     :lazy_paged 0.0029240474986329916},
+    :confidence 0.8489213341882343,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.87913622472303,
+    :noul 0.12086377527697004,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7177869772210868,
+    :noul 0.2822130227789132,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7491780664664117,
+    :noul 0.2508219335335883,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.2090186372063836,
+     :stub_or_missing 0.012369206221023272,
+     :adequate 0.6555300079736371,
+     :rich 0.12308214859895591},
+    :confidence 0.6555300079736371,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8669643851255128,
+    :noul 0.8669643851255128,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 0.001891368043314929,
+     :destructive 0.0031396327032621233,
+     :create_or_write 0.11834468672055969,
+     :update_or_mutate 0.8669787635208731,
+     :read_only 0.009645549011990178},
+    :confidence 0.8669787635208731,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1186}],
+   :totalInputTokens 1186,
+   :totalOutputTokens 0,
+   :totalTokens 1186}},
+ "2b637c13-f39c-5020-80b3-7d79e3dfbf29"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9589072471674739,
+    :noul 0.9589072471674739,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9965489576842795,
+     :pure_local 3.54327585989075E-4,
+     :streaming_channel 8.998861459536061E-5,
+     :lazy_paged 3.803120625913536E-4,
+     :async_future 0.002626414052544598},
+    :confidence 0.9965489576842795,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9604300082150464,
+    :noul 0.03956999178495356,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9293886124196488,
+    :noul 0.07061138758035128,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9183293587160908,
+    :noul 0.9183293587160908,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.033597584419850925,
+     :rich 0.5569757003900923,
+     :stub_or_missing 0.027010066220541806,
+     :adequate 0.38241664896951505},
+    :confidence 0.5569757003900923,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9658431599580127,
+    :noul 0.034156840041987234,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:admin_iam 1.7948435795305548E-4,
+     :create_or_write 1.594179194457369E-4,
+     :read_only 1.285261386203999E-4,
+     :update_or_mutate 0.0018275272252125424,
+     :destructive 0.9977050443587682},
+    :confidence 0.9977050443587682,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1205}],
+   :totalInputTokens 1205,
+   :totalOutputTokens 0,
+   :totalTokens 1205}},
+ "2bdd2d85-a35d-55f0-931e-074327ba9cbb"
+ {:answers
+  {:valid_edn_keys
+   {:confidence 0.7620061473101656,
+    :noul 0.7620061473101656,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:2 "Acceptable and mostly idiomatic.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:3 0.3634490948531818,
+     :4 0.5320020771178094,
+     :0 0.0045746166242168354,
+     :1 0.016814195321953416,
+     :2 0.08316001608283848},
+    :confidence 0.5320020771178094,
+    :score 3.4014898205184134,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9605882521199954,
+    :noul 0.9605882521199954,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:0 0.005667746148875522,
+     :4 0.5137868807167628,
+     :3 0.3470963331274985,
+     :2 0.10591516491393375,
+     :1 0.02753387509292933},
+    :confidence 0.5137868807167628,
+    :score 3.3358007271703434,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9612151763305331,
+    :noul 0.9612151763305331,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2192}],
+   :totalInputTokens 2192,
+   :totalOutputTokens 0,
+   :totalTokens 2192}},
+ "2be6dd31-d0aa-56da-b4e6-e314c7624faf"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9561366136273842,
+    :noul 0.9561366136273842,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.0035060384163156143,
+     :sync_blocking 0.08531943366709108,
+     :streaming_channel 8.897872003407503E-4,
+     :lazy_paged 0.9095871801180537,
+     :pure_local 6.975605981991958E-4},
+    :confidence 0.9095871801180537,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9369528704133077,
+    :noul 0.06304712958669238,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8213419266215984,
+    :noul 0.17865807337840153,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9352253557494213,
+    :noul 0.9352253557494213,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.5032655960356823,
+     :minimal 0.029212892849222256,
+     :stub_or_missing 0.01897626272521535,
+     :rich 0.44854524838988},
+    :confidence 0.5032655960356823,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9850760404996074,
+    :noul 0.014923959500392568,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 5.493876301922744E-5,
+     :destructive 4.0880866554891315E-5,
+     :read_only 0.9990667364027005,
+     :create_or_write 7.731848827439524E-4,
+     :update_or_mutate 6.425908498132789E-5},
+    :confidence 0.9990667364027005,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1270}],
+   :totalInputTokens 1270,
+   :totalOutputTokens 0,
+   :totalTokens 1270}},
+ "2ce8fe52-eb63-5a04-850d-23fb3ca4f512"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Flushes any pending asynchronous logging writes.\"\n :preferred [\"(gcp.logging/flush)\"\n             \"(gcp.logging/flush {:logging nil})\"]\n :examples-code [\";; Flush pending asynchronous log writes using the default client\\n(gcp.logging/flush)\"\n                 \";; Flush using an explicit client configuration map\\n(gcp.logging/flush {:logging {:projectId \\\"my-gcp-project\\\"}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Flushes any pending asynchronous logging writes.\"\n :preferred [\"(gcp.logging/flush)\"\n             \"(gcp.logging/flush {:logging nil})\"]\n :examples-code [\";; Flush pending asynchronous log writes using the default client\\n(gcp.logging/flush)\"\n                 \";; Flush using an explicit client configuration map\\n(gcp.logging/flush {:logging {:projectId \\\"my-gcp-project\\\"}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Flushes any pending asynchronous logging writes.\"\n :preferred [\"(gcp.logging/flush)\"\n             \"(gcp.logging/flush {:logging nil})\"]\n :examples-code [\";; Flush pending asynchronous log writes using the default client\\n(gcp.logging/flush)\"\n                 \";; Flush using an explicit client configuration map\\n(gcp.logging/flush {:logging {:projectId \\\"my-gcp-project\\\"}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 103,
+   :initialPromptTokenCount 1033,
+   :promptTokenCount 1033,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1033}],
+   :serviceTier "standard",
+   :totalTokenCount 1136},
+  :initialPromptTokenCount 1033,
+  :responseId "Y8gva7SVF4jsz7IPu5n4IA",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Flushes any pending asynchronous logging writes.\"\n :preferred [\"(gcp.logging/flush)\"\n             \"(gcp.logging/flush {:logging nil})\"]\n :examples-code [\";; Flush pending asynchronous log writes using the default client\\n(gcp.logging/flush)\"\n                 \";; Flush using an explicit client configuration map\\n(gcp.logging/flush {:logging {:projectId \\\"my-gcp-project\\\"}})\"]}\n```"},
+ "2cf28496-1e86-56e6-bab8-9aa292ce21c4"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Lists logging exclusions with optional pagination support.\"\n :preferred [\"(gcp.logging/list-exclusions)\"\n             \"(gcp.logging/list-exclusions {:pageSize 100})\"]\n :examples-code [\";; List exclusions with a specified page size\n(gcp.logging/list-exclusions {:pageSize 100})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Lists logging exclusions with optional pagination support.\"\n :preferred [\"(gcp.logging/list-exclusions)\"\n             \"(gcp.logging/list-exclusions {:pageSize 100})\"]\n :examples-code [\";; List exclusions with a specified page size\n(gcp.logging/list-exclusions {:pageSize 100})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Lists logging exclusions with optional pagination support.\"\n :preferred [\"(gcp.logging/list-exclusions)\"\n             \"(gcp.logging/list-exclusions {:pageSize 100})\"]\n :examples-code [\";; List exclusions with a specified page size\n(gcp.logging/list-exclusions {:pageSize 100})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 82,
+   :initialPromptTokenCount 1462,
+   :promptTokenCount 1462,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1462}],
+   :serviceTier "standard",
+   :totalTokenCount 1544},
+  :initialPromptTokenCount 1462,
+  :responseId "Y8gva6aDFovkz7IPztGAwQE",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Lists logging exclusions with optional pagination support.\"\n :preferred [\"(gcp.logging/list-exclusions)\"\n             \"(gcp.logging/list-exclusions {:pageSize 100})\"]\n :examples-code [\";; List exclusions with a specified page size\n(gcp.logging/list-exclusions {:pageSize 100})\"]}\n```"},
+ "2d98d2e7-9ceb-5cbc-a5ce-2a760a68f402"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n :summary \"Writes log entries to Cloud Logging, with optional default log names, monitored resources, or common labels applied across entries.\"\n :pitfalls [\n   \"When specifying `:resource` in options, `:labels` (map of string to string) is required alongside `:type`.\"\n   \"Log entries missing a `:logName` will fail unless `:logName` is supplied in the write options.\"\n ]\n :preferred [\n   \"(gcp.logging/write [{:logName \\\"my-log\\\"}])\"\n   \"(gcp.logging/write [{:labels {\\\"env\\\" \\\"prod\\\"}}] {:logName \\\"my-log\\\", :labels {\\\"service\\\" \\\"api\\\"}})\"\n ]\n :examples-code [\n   \";; Write log entries with default log name and common labels\\n(gcp.logging/write [{:labels {\\\"env\\\" \\\"prod\\\"}}] {:logName \\\"my-log\\\", :labels {\\\"service\\\" \\\"api\\\"}})\"\n   \";; Write log entries specifying a default global monitored resource\\n(gcp.logging/write [{:labels {\\\"component\\\" \\\"db\\\"}}] {:logName \\\"my-log\\\", :resource {:type \\\"global\\\", :labels {}}})\"\n ]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n :summary \"Writes log entries to Cloud Logging, with optional default log names, monitored resources, or common labels applied across entries.\"\n :pitfalls [\n   \"When specifying `:resource` in options, `:labels` (map of string to string) is required alongside `:type`.\"\n   \"Log entries missing a `:logName` will fail unless `:logName` is supplied in the write options.\"\n ]\n :preferred [\n   \"(gcp.logging/write [{:logName \\\"my-log\\\"}])\"\n   \"(gcp.logging/write [{:labels {\\\"env\\\" \\\"prod\\\"}}] {:logName \\\"my-log\\\", :labels {\\\"service\\\" \\\"api\\\"}})\"\n ]\n :examples-code [\n   \";; Write log entries with default log name and common labels\\n(gcp.logging/write [{:labels {\\\"env\\\" \\\"prod\\\"}}] {:logName \\\"my-log\\\", :labels {\\\"service\\\" \\\"api\\\"}})\"\n   \";; Write log entries specifying a default global monitored resource\\n(gcp.logging/write [{:labels {\\\"component\\\" \\\"db\\\"}}] {:logName \\\"my-log\\\", :resource {:type \\\"global\\\", :labels {}}})\"\n ]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n :summary \"Writes log entries to Cloud Logging, with optional default log names, monitored resources, or common labels applied across entries.\"\n :pitfalls [\n   \"When specifying `:resource` in options, `:labels` (map of string to string) is required alongside `:type`.\"\n   \"Log entries missing a `:logName` will fail unless `:logName` is supplied in the write options.\"\n ]\n :preferred [\n   \"(gcp.logging/write [{:logName \\\"my-log\\\"}])\"\n   \"(gcp.logging/write [{:labels {\\\"env\\\" \\\"prod\\\"}}] {:logName \\\"my-log\\\", :labels {\\\"service\\\" \\\"api\\\"}})\"\n ]\n :examples-code [\n   \";; Write log entries with default log name and common labels\\n(gcp.logging/write [{:labels {\\\"env\\\" \\\"prod\\\"}}] {:logName \\\"my-log\\\", :labels {\\\"service\\\" \\\"api\\\"}})\"\n   \";; Write log entries specifying a default global monitored resource\\n(gcp.logging/write [{:labels {\\\"component\\\" \\\"db\\\"}}] {:logName \\\"my-log\\\", :resource {:type \\\"global\\\", :labels {}}})\"\n ]\n}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:03:28 GMT",
+    :server-timing "gfet4t7; dur=15541",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 275,
+   :initialPromptTokenCount 3984,
+   :promptTokenCount 3984,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3984}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 2874,
+   :totalTokenCount 7133},
+  :initialPromptTokenCount 3984,
+  :responseId "IMkva6LPLNXjytMP0_qsyAk",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{\n :summary \"Writes log entries to Cloud Logging, with optional default log names, monitored resources, or common labels applied across entries.\"\n :pitfalls [\n   \"When specifying `:resource` in options, `:labels` (map of string to string) is required alongside `:type`.\"\n   \"Log entries missing a `:logName` will fail unless `:logName` is supplied in the write options.\"\n ]\n :preferred [\n   \"(gcp.logging/write [{:logName \\\"my-log\\\"}])\"\n   \"(gcp.logging/write [{:labels {\\\"env\\\" \\\"prod\\\"}}] {:logName \\\"my-log\\\", :labels {\\\"service\\\" \\\"api\\\"}})\"\n ]\n :examples-code [\n   \";; Write log entries with default log name and common labels\\n(gcp.logging/write [{:labels {\\\"env\\\" \\\"prod\\\"}}] {:logName \\\"my-log\\\", :labels {\\\"service\\\" \\\"api\\\"}})\"\n   \";; Write log entries specifying a default global monitored resource\\n(gcp.logging/write [{:labels {\\\"component\\\" \\\"db\\\"}}] {:logName \\\"my-log\\\", :resource {:type \\\"global\\\", :labels {}}})\"\n ]\n}\n```"},
+ "2dc71f47-8a19-5ccf-87ae-a584656f92a4"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Updates a logs-based metric or creates one if it does not exist.\"\n :preferred [\"(gcp.logging/update-metric {:metric {:name \\\"my-metric\\\" :filter \\\"severity>=ERROR\\\"}})\"\n             \"(gcp.logging/update-metric nil {:name \\\"my-metric\\\" :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Update or create a logs-based metric\n(gcp.logging/update-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\" :description \\\"Updated description\\\"}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Updates a logs-based metric or creates one if it does not exist.\"\n :preferred [\"(gcp.logging/update-metric {:metric {:name \\\"my-metric\\\" :filter \\\"severity>=ERROR\\\"}})\"\n             \"(gcp.logging/update-metric nil {:name \\\"my-metric\\\" :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Update or create a logs-based metric\n(gcp.logging/update-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\" :description \\\"Updated description\\\"}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Updates a logs-based metric or creates one if it does not exist.\"\n :preferred [\"(gcp.logging/update-metric {:metric {:name \\\"my-metric\\\" :filter \\\"severity>=ERROR\\\"}})\"\n             \"(gcp.logging/update-metric nil {:name \\\"my-metric\\\" :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Update or create a logs-based metric\n(gcp.logging/update-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\" :description \\\"Updated description\\\"}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 132,
+   :initialPromptTokenCount 1729,
+   :promptTokenCount 1729,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1729}],
+   :serviceTier "standard",
+   :totalTokenCount 1861},
+  :initialPromptTokenCount 1729,
+  :responseId "Y8gva4LQF-Hqz7IP8LaF0QI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Updates a logs-based metric or creates one if it does not exist.\"\n :preferred [\"(gcp.logging/update-metric {:metric {:name \\\"my-metric\\\" :filter \\\"severity>=ERROR\\\"}})\"\n             \"(gcp.logging/update-metric nil {:name \\\"my-metric\\\" :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Update or create a logs-based metric\n(gcp.logging/update-metric {:metric {:name \\\"severe-errors\\\" :filter \\\"severity>=ERROR\\\" :description \\\"Updated description\\\"}})\"]}\n```"},
+ "2dd25c7b-b97d-5a9c-80c8-f064c1c8637d"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Lists the log names from GCP Cloud Logging, returning a paginated Page object.\"\n :pitfalls [\"Returns a Page object; iterating or consuming all results may make remote network calls for subsequent pages.\"]\n :preferred [\"(gcp.logging/list-logs)\"\n             \"(gcp.logging/list-logs {:pageSize 100})\"]\n :examples-code [\";; List log names with a specified page size\n(gcp.logging/list-logs {:pageSize 100})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Lists the log names from GCP Cloud Logging, returning a paginated Page object.\"\n :pitfalls [\"Returns a Page object; iterating or consuming all results may make remote network calls for subsequent pages.\"]\n :preferred [\"(gcp.logging/list-logs)\"\n             \"(gcp.logging/list-logs {:pageSize 100})\"]\n :examples-code [\";; List log names with a specified page size\n(gcp.logging/list-logs {:pageSize 100})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Lists the log names from GCP Cloud Logging, returning a paginated Page object.\"\n :pitfalls [\"Returns a Page object; iterating or consuming all results may make remote network calls for subsequent pages.\"]\n :preferred [\"(gcp.logging/list-logs)\"\n             \"(gcp.logging/list-logs {:pageSize 100})\"]\n :examples-code [\";; List log names with a specified page size\n(gcp.logging/list-logs {:pageSize 100})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 115,
+   :initialPromptTokenCount 1464,
+   :promptTokenCount 1464,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1464}],
+   :serviceTier "standard",
+   :totalTokenCount 1579},
+  :initialPromptTokenCount 1464,
+  :responseId "Y8gva7f4FsWcz7IPpKGXyAU",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Lists the log names from GCP Cloud Logging, returning a paginated Page object.\"\n :pitfalls [\"Returns a Page object; iterating or consuming all results may make remote network calls for subsequent pages.\"]\n :preferred [\"(gcp.logging/list-logs)\"\n             \"(gcp.logging/list-logs {:pageSize 100})\"]\n :examples-code [\";; List log names with a specified page size\n(gcp.logging/list-logs {:pageSize 100})\"]}\n```"},
+ "30564205-6ed5-5806-9da7-66c1b5c37d1c"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9877979016274054,
+    :noul 0.01220209837259461,
+    :type "noul"},
+   :execution_semantics
+   {:choice "pure_local",
+    :probabilities
+    {:streaming_channel 0.0013926203567663292,
+     :pure_local 0.7915604580862816,
+     :sync_blocking 0.1971195444537536,
+     :lazy_paged 0.002961020489146119,
+     :async_future 0.006966356614052566},
+    :confidence 0.7915604580862816,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9842824427660071,
+    :noul 0.015717557233992957,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9551516680534263,
+    :noul 0.04484833194657366,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9455191871433144,
+    :noul 0.054480812856685656,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:minimal 0.5259099872911148,
+     :stub_or_missing 0.26014181708365597,
+     :rich 0.013027760358945614,
+     :adequate 0.20092043526628353},
+    :confidence 0.5259099872911148,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.99, :noul 0.01, :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9873353520744803,
+     :destructive 3.348039167619708E-4,
+     :admin_iam 4.332025607297614E-4,
+     :update_or_mutate 0.0058459375057581045,
+     :create_or_write 0.006050703942269851},
+    :confidence 0.9873353520744803,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1095}],
+   :totalInputTokens 1095,
+   :totalOutputTokens 0,
+   :totalTokens 1095}},
+ "3316c80c-e936-5721-a696-5ba92c2c7f69"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9492837540068159,
+    :noul 0.9492837540068159,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9966132015490408,
+     :pure_local 3.8799859101322775E-4,
+     :lazy_paged 4.680183152274939E-4,
+     :async_future 0.0023658341018437793,
+     :streaming_channel 1.6494744287470138E-4},
+    :confidence 0.9966132015490408,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9830305072135479,
+    :noul 0.01696949278645213,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9037595066978223,
+    :noul 0.0962404933021776,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8715188019642927,
+    :noul 0.8715188019642927,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.4973681702051052,
+     :adequate 0.4325456290572782,
+     :stub_or_missing 0.03274728487890601,
+     :minimal 0.03733891585871055},
+    :confidence 0.4973681702051052,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9424587860891475,
+    :noul 0.05754121391085254,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:admin_iam 4.2009917807172606E-5,
+     :read_only 2.9807338933989884E-5,
+     :destructive 0.9994155669043984,
+     :update_or_mutate 4.684114399154881E-4,
+     :create_or_write 4.420439894502899E-5},
+    :confidence 0.9994155669043984,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1205}],
+   :totalInputTokens 1205,
+   :totalOutputTokens 0,
+   :totalTokens 1205}},
+ "3345e732-4f78-58fe-85c3-24b2ef0e6f9c"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :3 "Agent can likely succeed on first try with minor care."},
+    :probabilities
+    {:0 0.0015008801688192203,
+     :3 0.22381716801436852,
+     :2 0.031971161480848304,
+     :4 0.7369850911009612,
+     :1 0.005725699235002756},
+    :confidence 0.7369850911009612,
+    :score 3.68905989064365,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :1 "Readable but awkward or overly verbose.",
+     :0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:3 0.37254792558248184,
+     :2 0.12001287453243079,
+     :4 0.46389548693749605,
+     :0 0.01024466305300447,
+     :1 0.03329904989458681},
+    :confidence 0.46389548693749605,
+    :score 3.2465505234568783,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.97260941665843,
+    :noul 0.97260941665843,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.8765376781554798,
+    :noul 0.8765376781554798,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9084190072800001,
+    :noul 0.9084190072800001,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1572}],
+   :totalInputTokens 1572,
+   :totalOutputTokens 0,
+   :totalTokens 1572}},
+ "33bd5288-0c85-537f-a1ab-6acb44a56a88"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:0 0.0028077275697027007,
+     :1 0.00988378552285449,
+     :3 0.232989814312537,
+     :4 0.7107200943618643,
+     :2 0.0435985782330414},
+    :confidence 0.7107200943618643,
+    :score 3.6389307623740055,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9397501890618475,
+    :noul 0.9397501890618475,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:3 0.28403770867640776,
+     :0 0.0059190239755775205,
+     :1 0.015608150170247984,
+     :4 0.6255260262617779,
+     :2 0.06890909091598892},
+    :confidence 0.6255260262617779,
+    :score 3.5076435630785605,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9722947203511852,
+    :noul 0.9722947203511852,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.8919945635996257,
+    :noul 0.8919945635996257,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1903}],
+   :totalInputTokens 1903,
+   :totalOutputTokens 0,
+   :totalTokens 1903}},
+ "359ddb8d-9fc5-5706-93a5-842201112ed1"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Sets the minimum severity level that triggers an immediate asynchronous log flush.\"\n :pitfalls [\"Enabling this can cause leaking and hanging threads (see BUG(2796), BUG(3880)); explicit calls to flush may be required.\"]\n :preferred [\"(gcp.logging/set-flush-severity \\\"WARNING\\\")\"\n             \"(gcp.logging/set-flush-severity nil \\\"ERROR\\\")\"\n             \"(gcp.logging/set-flush-severity {:severity \\\"ERROR\\\"})\"]\n :examples-code [\";; Set flush severity to ERROR for the default client\n(gcp.logging/set-flush-severity \\\"ERROR\\\")\"\n                  \";; Set flush severity using a command map with a specific client\n(gcp.logging/set-flush-severity {:logging nil :severity \\\"WARNING\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Sets the minimum severity level that triggers an immediate asynchronous log flush.\"\n :pitfalls [\"Enabling this can cause leaking and hanging threads (see BUG(2796), BUG(3880)); explicit calls to flush may be required.\"]\n :preferred [\"(gcp.logging/set-flush-severity \\\"WARNING\\\")\"\n             \"(gcp.logging/set-flush-severity nil \\\"ERROR\\\")\"\n             \"(gcp.logging/set-flush-severity {:severity \\\"ERROR\\\"})\"]\n :examples-code [\";; Set flush severity to ERROR for the default client\n(gcp.logging/set-flush-severity \\\"ERROR\\\")\"\n                  \";; Set flush severity using a command map with a specific client\n(gcp.logging/set-flush-severity {:logging nil :severity \\\"WARNING\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Sets the minimum severity level that triggers an immediate asynchronous log flush.\"\n :pitfalls [\"Enabling this can cause leaking and hanging threads (see BUG(2796), BUG(3880)); explicit calls to flush may be required.\"]\n :preferred [\"(gcp.logging/set-flush-severity \\\"WARNING\\\")\"\n             \"(gcp.logging/set-flush-severity nil \\\"ERROR\\\")\"\n             \"(gcp.logging/set-flush-severity {:severity \\\"ERROR\\\"})\"]\n :examples-code [\";; Set flush severity to ERROR for the default client\n(gcp.logging/set-flush-severity \\\"ERROR\\\")\"\n                  \";; Set flush severity using a command map with a specific client\n(gcp.logging/set-flush-severity {:logging nil :severity \\\"WARNING\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 186,
+   :initialPromptTokenCount 1237,
+   :promptTokenCount 1237,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1237}],
+   :serviceTier "standard",
+   :totalTokenCount 1423},
+  :initialPromptTokenCount 1237,
+  :responseId "Y8gva9OkFuzjz7IP-NqE0Qg",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Sets the minimum severity level that triggers an immediate asynchronous log flush.\"\n :pitfalls [\"Enabling this can cause leaking and hanging threads (see BUG(2796), BUG(3880)); explicit calls to flush may be required.\"]\n :preferred [\"(gcp.logging/set-flush-severity \\\"WARNING\\\")\"\n             \"(gcp.logging/set-flush-severity nil \\\"ERROR\\\")\"\n             \"(gcp.logging/set-flush-severity {:severity \\\"ERROR\\\"})\"]\n :examples-code [\";; Set flush severity to ERROR for the default client\n(gcp.logging/set-flush-severity \\\"ERROR\\\")\"\n                  \";; Set flush severity using a command map with a specific client\n(gcp.logging/set-flush-severity {:logging nil :severity \\\"WARNING\\\"})\"]}\n```"},
+ "361df6ec-f165-5637-9756-58e5cd2c659e"
+ {:answers
+  {:preserves_behavior
+   {:confidence 0.9402075272401073,
+    :noul 0.9402075272401073,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:3 0.3934890333551066,
+     :1 0.024312484356731136,
+     :2 0.11046935441682437,
+     :4 0.46522815663418216,
+     :0 0.006500971237155628},
+    :confidence 0.46522815663418216,
+    :score 3.286630919792428,
+    :type "score"},
+   :no_java_leakage
+   {:confidence 0.9508815639374457,
+    :noul 0.9508815639374457,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.7503069555493452,
+    :noul 0.7503069555493452,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care."},
+    :probabilities
+    {:2 0.0616350485980722,
+     :3 0.30140350577672287,
+     :4 0.6208212667325815,
+     :1 0.012878883573819663,
+     :0 0.0032612953188037182},
+    :confidence 0.6208212667325815,
+    :score 3.523644565030459,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2277}],
+   :totalInputTokens 2277,
+   :totalOutputTokens 0,
+   :totalTokens 2277}},
+ "36b339fd-cc56-53a5-81e6-39d4cf9684f9"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Lists logging sinks, returning a Page object for consuming paginated results, with optional page size and token controls.\"\n :preferred [\"(gcp.logging/list-sinks)\"\n             \"(gcp.logging/list-sinks {:pageSize 100})\"]\n :examples-code [\";; List sinks with a specified page size\n(gcp.logging/list-sinks {:pageSize 100})\"\n                 ;; List sinks using an explicit client and options\n(gcp.logging/list-sinks nil {:pageSize 50 :pageToken \\\"some-token\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Lists logging sinks, returning a Page object for consuming paginated results, with optional page size and token controls.\"\n :preferred [\"(gcp.logging/list-sinks)\"\n             \"(gcp.logging/list-sinks {:pageSize 100})\"]\n :examples-code [\";; List sinks with a specified page size\n(gcp.logging/list-sinks {:pageSize 100})\"\n                 ;; List sinks using an explicit client and options\n(gcp.logging/list-sinks nil {:pageSize 50 :pageToken \\\"some-token\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Lists logging sinks, returning a Page object for consuming paginated results, with optional page size and token controls.\"\n :preferred [\"(gcp.logging/list-sinks)\"\n             \"(gcp.logging/list-sinks {:pageSize 100})\"]\n :examples-code [\";; List sinks with a specified page size\n(gcp.logging/list-sinks {:pageSize 100})\"\n                 ;; List sinks using an explicit client and options\n(gcp.logging/list-sinks nil {:pageSize 50 :pageToken \\\"some-token\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 135,
+   :initialPromptTokenCount 1464,
+   :promptTokenCount 1464,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1464}],
+   :serviceTier "standard",
+   :totalTokenCount 1599},
+  :initialPromptTokenCount 1464,
+  :responseId "Y8gva8-RFvWhz7IP6ufL8AI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Lists logging sinks, returning a Page object for consuming paginated results, with optional page size and token controls.\"\n :preferred [\"(gcp.logging/list-sinks)\"\n             \"(gcp.logging/list-sinks {:pageSize 100})\"]\n :examples-code [\";; List sinks with a specified page size\n(gcp.logging/list-sinks {:pageSize 100})\"\n                 ;; List sinks using an explicit client and options\n(gcp.logging/list-sinks nil {:pageSize 50 :pageToken \\\"some-token\\\"})\"]}\n```"},
+ "36ee7836-00d7-5cbd-8c59-9e8092fc98bb"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9362081195077667,
+    :noul 0.9362081195077667,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:pure_local 7.005385030233318E-4,
+     :sync_blocking 0.08127668162590936,
+     :lazy_paged 0.9141029831466935,
+     :async_future 0.003498252667602286,
+     :streaming_channel 4.215440567715043E-4},
+    :confidence 0.9141029831466935,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9155332244417809,
+    :noul 0.08446677555821916,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7360509055251928,
+    :noul 0.2639490944748072,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.963686221022231,
+    :noul 0.963686221022231,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.3862080316394292,
+     :stub_or_missing 0.01244244418505021,
+     :rich 0.5755031646762091,
+     :minimal 0.025846359499311508},
+    :confidence 0.5755031646762091,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9840140471315633,
+    :noul 0.015985952868436702,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 7.106950275541394E-5,
+     :create_or_write 2.469800707218282E-4,
+     :destructive 3.982632546742612E-5,
+     :update_or_mutate 4.943097894884918E-5,
+     :read_only 0.9995926931221064},
+    :confidence 0.9995926931221064,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1273}],
+   :totalInputTokens 1273,
+   :totalOutputTokens 0,
+   :totalTokens 1273}},
+ "36f92d45-f60c-5586-b87a-ccc89dd0016e"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Deletes the requested logs metric.\"\n :preferred     [\"(gcp.logging/delete-metric \\\"my_metric_name\\\")\"\n                 \"(gcp.logging/delete-metric {:name \\\"my_metric_name\\\"})\"]\n :examples-code [\"(gcp.logging/delete-metric \\\"my_metric_name\\\") ;; => true\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Deletes the requested logs metric.\"\n :preferred     [\"(gcp.logging/delete-metric \\\"my_metric_name\\\")\"\n                 \"(gcp.logging/delete-metric {:name \\\"my_metric_name\\\"})\"]\n :examples-code [\"(gcp.logging/delete-metric \\\"my_metric_name\\\") ;; => true\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Deletes the requested logs metric.\"\n :preferred     [\"(gcp.logging/delete-metric \\\"my_metric_name\\\")\"\n                 \"(gcp.logging/delete-metric {:name \\\"my_metric_name\\\"})\"]\n :examples-code [\"(gcp.logging/delete-metric \\\"my_metric_name\\\") ;; => true\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 87,
+   :initialPromptTokenCount 1136,
+   :promptTokenCount 1136,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1136}],
+   :serviceTier "standard",
+   :totalTokenCount 1223},
+  :initialPromptTokenCount 1136,
+  :responseId "Y8gva9zQFojsz7IPu5n4IA",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Deletes the requested logs metric.\"\n :preferred     [\"(gcp.logging/delete-metric \\\"my_metric_name\\\")\"\n                 \"(gcp.logging/delete-metric {:name \\\"my_metric_name\\\"})\"]\n :examples-code [\"(gcp.logging/delete-metric \\\"my_metric_name\\\") ;; => true\"]}\n```"},
+ "39175943-719e-5a62-8558-a3d008229652"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Retrieves a logging metric by name, returning the metric object or nil if not found.\"\n :preferred     [\"(gcp.logging/get-metric \\\"my_metric_name\\\")\"\n                 \"(gcp.logging/get-metric {:name \\\"my_metric_name\\\"})\"]\n :examples-code [\"(gcp.logging/get-metric \\\"my_metric_name\\\") ;; => #object[com.google.cloud.logging.Metric ...]\"\n                 \"(gcp.logging/get-metric {:name \\\"my_metric_name\\\"}) ;; => #object[com.google.cloud.logging.Metric ...]\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Retrieves a logging metric by name, returning the metric object or nil if not found.\"\n :preferred     [\"(gcp.logging/get-metric \\\"my_metric_name\\\")\"\n                 \"(gcp.logging/get-metric {:name \\\"my_metric_name\\\"})\"]\n :examples-code [\"(gcp.logging/get-metric \\\"my_metric_name\\\") ;; => #object[com.google.cloud.logging.Metric ...]\"\n                 \"(gcp.logging/get-metric {:name \\\"my_metric_name\\\"}) ;; => #object[com.google.cloud.logging.Metric ...]\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Retrieves a logging metric by name, returning the metric object or nil if not found.\"\n :preferred     [\"(gcp.logging/get-metric \\\"my_metric_name\\\")\"\n                 \"(gcp.logging/get-metric {:name \\\"my_metric_name\\\"})\"]\n :examples-code [\"(gcp.logging/get-metric \\\"my_metric_name\\\") ;; => #object[com.google.cloud.logging.Metric ...]\"\n                 \"(gcp.logging/get-metric {:name \\\"my_metric_name\\\"}) ;; => #object[com.google.cloud.logging.Metric ...]\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 147,
+   :initialPromptTokenCount 1128,
+   :promptTokenCount 1128,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1128}],
+   :serviceTier "standard",
+   :totalTokenCount 1275},
+  :initialPromptTokenCount 1128,
+  :responseId "Y8gva7CfFsWcz7IPpKGXyAU",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Retrieves a logging metric by name, returning the metric object or nil if not found.\"\n :preferred     [\"(gcp.logging/get-metric \\\"my_metric_name\\\")\"\n                 \"(gcp.logging/get-metric {:name \\\"my_metric_name\\\"})\"]\n :examples-code [\"(gcp.logging/get-metric \\\"my_metric_name\\\") ;; => #object[com.google.cloud.logging.Metric ...]\"\n                 \"(gcp.logging/get-metric {:name \\\"my_metric_name\\\"}) ;; => #object[com.google.cloud.logging.Metric ...]\"]}\n```"},
+ "3949b507-eb7e-5ca1-a75c-a91c0177371d"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9657752858750664,
+    :noul 0.9657752858750664,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.007567749488491688,
+     :sync_blocking 0.9918679488419231,
+     :pure_local 1.5630208977434048E-4,
+     :streaming_channel 1.0781270369096066E-4,
+     :lazy_paged 3.001868761198131E-4},
+    :confidence 0.9918679488419231,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.947708789136848,
+    :noul 0.05229121086315205,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.938609196422825,
+    :noul 0.06139080357717497,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9412215582590812,
+    :noul 0.9412215582590812,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.5785316081029728,
+     :adequate 0.3649010624563064,
+     :stub_or_missing 0.013220395677059385,
+     :minimal 0.04334693376366144},
+    :confidence 0.5785316081029728,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8103915125724576,
+    :noul 0.1896084874275424,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:read_only 5.495007500582955E-5,
+     :update_or_mutate 8.519791660798601E-4,
+     :admin_iam 6.793794350881473E-5,
+     :destructive 0.9989064925977659,
+     :create_or_write 1.186402176396403E-4},
+    :confidence 0.9989064925977659,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1349}],
+   :totalInputTokens 1349,
+   :totalOutputTokens 0,
+   :totalTokens 1349}},
+ "39f01844-b5c0-52a5-96dc-fb4b3c10b8fa"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Deletes the requested exclusion by name.\"\n :preferred [\"(gcp.logging/delete-exclusion \\\"my_exclusion_name\\\")\"\n             \"(gcp.logging/delete-exclusion nil \\\"my_exclusion_name\\\")\"]\n :examples-code [\"(gcp.logging/delete-exclusion \\\"my_exclusion_name\\\") ;; => true\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Deletes the requested exclusion by name.\"\n :preferred [\"(gcp.logging/delete-exclusion \\\"my_exclusion_name\\\")\"\n             \"(gcp.logging/delete-exclusion nil \\\"my_exclusion_name\\\")\"]\n :examples-code [\"(gcp.logging/delete-exclusion \\\"my_exclusion_name\\\") ;; => true\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Deletes the requested exclusion by name.\"\n :preferred [\"(gcp.logging/delete-exclusion \\\"my_exclusion_name\\\")\"\n             \"(gcp.logging/delete-exclusion nil \\\"my_exclusion_name\\\")\"]\n :examples-code [\"(gcp.logging/delete-exclusion \\\"my_exclusion_name\\\") ;; => true\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 84,
+   :initialPromptTokenCount 1143,
+   :promptTokenCount 1143,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1143}],
+   :serviceTier "standard",
+   :totalTokenCount 1227},
+  :initialPromptTokenCount 1143,
+  :responseId "Y8gva8O5F_Whz7IP6ufL8AI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Deletes the requested exclusion by name.\"\n :preferred [\"(gcp.logging/delete-exclusion \\\"my_exclusion_name\\\")\"\n             \"(gcp.logging/delete-exclusion nil \\\"my_exclusion_name\\\")\"]\n :examples-code [\"(gcp.logging/delete-exclusion \\\"my_exclusion_name\\\") ;; => true\"]}\n```"},
+ "3ab27f7b-81d1-5c1d-96bb-b1006e905d63"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:3 0.25471374408584047,
+     :2 0.06471374130102912,
+     :4 0.6572334199791783,
+     :1 0.017942375473567532,
+     :0 0.005396719160384637},
+    :confidence 0.6572334199791783,
+    :score 3.5404447702498603,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:4 0.43254843308491236,
+     :2 0.13035553819057707,
+     :1 0.032491906559574985,
+     :0 0.011343033782464255,
+     :3 0.39326108838247137},
+    :confidence 0.43254843308491236,
+    :score 3.2031799804277927,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.5878614057942502,
+    :noul 0.5878614057942502,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.8986943595747269,
+    :noul 0.8986943595747269,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.964282206484407,
+    :noul 0.964282206484407,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2424}],
+   :totalInputTokens 2424,
+   :totalOutputTokens 0,
+   :totalTokens 2424}},
+ "3b7577ee-9289-53f6-bcc0-ebc799c881f1"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Updates an existing Cloud Logging sink with new destination or filter settings. Throws a LoggingException if the sink does not exist.\"\n :pitfalls [\"Does not create the sink if it does not exist; throws a LoggingException instead of creating it.\"\n            \"Destination requires explicit camelCase keys and a discriminator :type (\\\"BUCKET\\\", \\\"DATASET\\\", \\\"LOGGING_BUCKET\\\", or \\\"TOPIC\\\").\"]\n :preferred [\"(gcp.logging/update-sink {:name \\\"my-sink\\\", :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}, :filter \\\"severity>=ERROR\\\"})\"\n             \"(gcp.logging/update-sink {:projectId \\\"my-project-id\\\"} {:name \\\"my-sink\\\", :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}, :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Update an existing sink filter and destination\\n(gcp.logging/update-sink\\n {:name \\\"my-sink\\\"\\n  :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}\\n  :filter \\\"severity>=ERROR\\\"})\"\n                 \";; Update a sink using explicit client options\\n(gcp.logging/update-sink\\n {:projectId \\\"my-project-id\\\"}\\n {:name \\\"my-sink\\\"\\n  :destination {:type \\\"TOPIC\\\", :topic \\\"my-topic\\\"}\\n  :filter \\\"severity>=WARNING\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Updates an existing Cloud Logging sink with new destination or filter settings. Throws a LoggingException if the sink does not exist.\"\n :pitfalls [\"Does not create the sink if it does not exist; throws a LoggingException instead of creating it.\"\n            \"Destination requires explicit camelCase keys and a discriminator :type (\\\"BUCKET\\\", \\\"DATASET\\\", \\\"LOGGING_BUCKET\\\", or \\\"TOPIC\\\").\"]\n :preferred [\"(gcp.logging/update-sink {:name \\\"my-sink\\\", :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}, :filter \\\"severity>=ERROR\\\"})\"\n             \"(gcp.logging/update-sink {:projectId \\\"my-project-id\\\"} {:name \\\"my-sink\\\", :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}, :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Update an existing sink filter and destination\\n(gcp.logging/update-sink\\n {:name \\\"my-sink\\\"\\n  :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}\\n  :filter \\\"severity>=ERROR\\\"})\"\n                 \";; Update a sink using explicit client options\\n(gcp.logging/update-sink\\n {:projectId \\\"my-project-id\\\"}\\n {:name \\\"my-sink\\\"\\n  :destination {:type \\\"TOPIC\\\", :topic \\\"my-topic\\\"}\\n  :filter \\\"severity>=WARNING\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Updates an existing Cloud Logging sink with new destination or filter settings. Throws a LoggingException if the sink does not exist.\"\n :pitfalls [\"Does not create the sink if it does not exist; throws a LoggingException instead of creating it.\"\n            \"Destination requires explicit camelCase keys and a discriminator :type (\\\"BUCKET\\\", \\\"DATASET\\\", \\\"LOGGING_BUCKET\\\", or \\\"TOPIC\\\").\"]\n :preferred [\"(gcp.logging/update-sink {:name \\\"my-sink\\\", :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}, :filter \\\"severity>=ERROR\\\"})\"\n             \"(gcp.logging/update-sink {:projectId \\\"my-project-id\\\"} {:name \\\"my-sink\\\", :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}, :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Update an existing sink filter and destination\\n(gcp.logging/update-sink\\n {:name \\\"my-sink\\\"\\n  :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}\\n  :filter \\\"severity>=ERROR\\\"})\"\n                 \";; Update a sink using explicit client options\\n(gcp.logging/update-sink\\n {:projectId \\\"my-project-id\\\"}\\n {:name \\\"my-sink\\\"\\n  :destination {:type \\\"TOPIC\\\", :topic \\\"my-topic\\\"}\\n  :filter \\\"severity>=WARNING\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:03:11 GMT",
+    :server-timing "gfet4t7; dur=9077",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 326,
+   :initialPromptTokenCount 1654,
+   :promptTokenCount 1654,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1654}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1647,
+   :totalTokenCount 3627},
+  :initialPromptTokenCount 1654,
+  :responseId "Fskva_a4KvCF1sgPmtjkoAg",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Updates an existing Cloud Logging sink with new destination or filter settings. Throws a LoggingException if the sink does not exist.\"\n :pitfalls [\"Does not create the sink if it does not exist; throws a LoggingException instead of creating it.\"\n            \"Destination requires explicit camelCase keys and a discriminator :type (\\\"BUCKET\\\", \\\"DATASET\\\", \\\"LOGGING_BUCKET\\\", or \\\"TOPIC\\\").\"]\n :preferred [\"(gcp.logging/update-sink {:name \\\"my-sink\\\", :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}, :filter \\\"severity>=ERROR\\\"})\"\n             \"(gcp.logging/update-sink {:projectId \\\"my-project-id\\\"} {:name \\\"my-sink\\\", :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}, :filter \\\"severity>=ERROR\\\"})\"]\n :examples-code [\";; Update an existing sink filter and destination\\n(gcp.logging/update-sink\\n {:name \\\"my-sink\\\"\\n  :destination {:type \\\"DATASET\\\", :dataset \\\"my_dataset\\\"}\\n  :filter \\\"severity>=ERROR\\\"})\"\n                 \";; Update a sink using explicit client options\\n(gcp.logging/update-sink\\n {:projectId \\\"my-project-id\\\"}\\n {:name \\\"my-sink\\\"\\n  :destination {:type \\\"TOPIC\\\", :topic \\\"my-topic\\\"}\\n  :filter \\\"severity>=WARNING\\\"})\"]}\n```"},
+ "3b764011-0c34-573c-a95d-dc0791b73443"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Gets the description of an exclusion, or nil if not found.\"\n :preferred     [\"(gcp.logging/get-exclusion \\\"my_exclusion_name\\\")\"\n                 \"(gcp.logging/get-exclusion nil \\\"my_exclusion_name\\\")\"]\n :examples-code [\"(gcp.logging/get-exclusion \\\"my_exclusion_name\\\") ;; => exclusion map or nil\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Gets the description of an exclusion, or nil if not found.\"\n :preferred     [\"(gcp.logging/get-exclusion \\\"my_exclusion_name\\\")\"\n                 \"(gcp.logging/get-exclusion nil \\\"my_exclusion_name\\\")\"]\n :examples-code [\"(gcp.logging/get-exclusion \\\"my_exclusion_name\\\") ;; => exclusion map or nil\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Gets the description of an exclusion, or nil if not found.\"\n :preferred     [\"(gcp.logging/get-exclusion \\\"my_exclusion_name\\\")\"\n                 \"(gcp.logging/get-exclusion nil \\\"my_exclusion_name\\\")\"]\n :examples-code [\"(gcp.logging/get-exclusion \\\"my_exclusion_name\\\") ;; => exclusion map or nil\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 94,
+   :initialPromptTokenCount 1144,
+   :promptTokenCount 1144,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1144}],
+   :serviceTier "standard",
+   :totalTokenCount 1238},
+  :initialPromptTokenCount 1144,
+  :responseId "Y8gva6uEF7TRz7IPzJSJ8QI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Gets the description of an exclusion, or nil if not found.\"\n :preferred     [\"(gcp.logging/get-exclusion \\\"my_exclusion_name\\\")\"\n                 \"(gcp.logging/get-exclusion nil \\\"my_exclusion_name\\\")\"]\n :examples-code [\"(gcp.logging/get-exclusion \\\"my_exclusion_name\\\") ;; => exclusion map or nil\"]}\n```"},
+ "3c9cf8d5-3bb0-5b3b-aac1-15af7b95c8b3"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9629919048512806,
+    :noul 0.9629919048512806,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:0 0.0034835307984541356,
+     :4 0.6437468439509071,
+     :3 0.27597628393017487,
+     :2 0.06069996864430132,
+     :1 0.016093372676162634},
+    :confidence 0.6437468439509071,
+    :score 3.540409537558918,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8472397929625574,
+    :noul 0.8472397929625574,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:3 0.40589398044878156,
+     :4 0.4294755322955582,
+     :0 0.006400857734088605,
+     :1 0.029447764288553856,
+     :2 0.12878186523301777},
+    :confidence 0.4294755322955582,
+    :score 3.222595565283167,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.8786600908039601,
+    :noul 0.8786600908039601,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1973}],
+   :totalInputTokens 1973,
+   :totalOutputTokens 0,
+   :totalTokens 1973}},
+ "3d2e655e-8964-5713-8ed3-8163af633353"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Gets the severity threshold that triggers automatic flushing of log entries.\"\n :preferred     [\"(gcp.logging/get-flush-severity)\"\n                 \"(gcp.logging/get-flush-severity {})\"]\n :examples-code [\";; Get the flush severity using the default logging client\\n(gcp.logging/get-flush-severity)\\n;; => #object[com.google.cloud.logging.Severity ...]\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Gets the severity threshold that triggers automatic flushing of log entries.\"\n :preferred     [\"(gcp.logging/get-flush-severity)\"\n                 \"(gcp.logging/get-flush-severity {})\"]\n :examples-code [\";; Get the flush severity using the default logging client\\n(gcp.logging/get-flush-severity)\\n;; => #object[com.google.cloud.logging.Severity ...]\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Gets the severity threshold that triggers automatic flushing of log entries.\"\n :preferred     [\"(gcp.logging/get-flush-severity)\"\n                 \"(gcp.logging/get-flush-severity {})\"]\n :examples-code [\";; Get the flush severity using the default logging client\\n(gcp.logging/get-flush-severity)\\n;; => #object[com.google.cloud.logging.Severity ...]\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 101,
+   :initialPromptTokenCount 962,
+   :promptTokenCount 962,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 962}],
+   :serviceTier "standard",
+   :totalTokenCount 1063},
+  :initialPromptTokenCount 962,
+  :responseId "Y8gva4nGF-Hqz7IP8LaF0QI",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Gets the severity threshold that triggers automatic flushing of log entries.\"\n :preferred     [\"(gcp.logging/get-flush-severity)\"\n                 \"(gcp.logging/get-flush-severity {})\"]\n :examples-code [\";; Get the flush severity using the default logging client\\n(gcp.logging/get-flush-severity)\\n;; => #object[com.google.cloud.logging.Severity ...]\"]}\n```"},
+ "3f962a02-ccc2-5bef-9a16-6ea6025d3e8b"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9652998982078175,
+    :noul 0.9652998982078175,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 7.799165522473887E-4,
+     :sync_blocking 0.9683117647021847,
+     :streaming_channel 0.006821903541725812,
+     :async_future 0.0223377139668666,
+     :pure_local 0.0017487012369754836},
+    :confidence 0.9683117647021847,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9311809362324771,
+    :noul 0.06881906376752288,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8695073162600788,
+    :noul 0.13049268373992118,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9279133698343844,
+    :noul 0.9279133698343844,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.017155778532118474,
+     :adequate 0.30202696037228327,
+     :rich 0.6735255479693858,
+     :stub_or_missing 0.007291713126212342},
+    :confidence 0.6735255479693858,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.981941904427061,
+    :noul 0.018058095572939047,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:destructive 5.196954033969151E-4,
+     :create_or_write 0.986526196565468,
+     :update_or_mutate 0.012009691662976643,
+     :admin_iam 6.007463285269443E-4,
+     :read_only 3.436700396316173E-4},
+    :confidence 0.986526196565468,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1417}],
+   :totalInputTokens 1417,
+   :totalOutputTokens 0,
+   :totalTokens 1417}}}

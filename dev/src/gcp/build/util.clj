@@ -53,6 +53,8 @@
         jar-file  (format "%s/%s-%s.jar" target-root (name lib) version)
         pom       (assoc pom :class-dir class-dir)]
     (b/delete {:path target-root})
+    ;; Maven pom.xml allows only one <sourceDirectory>, so b/write-pom logs a harmless
+    ;; "Skipping paths:" warning for extra :src-dirs; b/copy-dir below packages all of them.
     (b/write-pom pom)
     (b/copy-dir {:src-dirs   src-dirs
                  :target-dir class-dir})

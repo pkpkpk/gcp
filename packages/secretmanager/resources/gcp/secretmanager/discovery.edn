@@ -1,0 +1,338 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.secretmanager,
+ :service "secretmanager",
+ :sdk-version "2.106.0",
+ :ops
+ {gcp.secretmanager/access-secret-version
+  {:cmd :gcp.secretmanager.core/AccessSecretVersion,
+   :group :versions,
+   :semantics #{:sync :read-only :blocking},
+   :returns
+   {:schema :gcp.secretmanager.v1/AccessSecretVersionResponse},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "accessSecretVersion"},
+   :summary "Accesses a SecretVersion and returns the secret data.",
+   :preferred
+   ["(gcp.secretmanager/access-secret-version \"projects/my-project/secrets/my-secret/versions/latest\")"
+    "(gcp.secretmanager/access-secret-version nil {:name \"projects/my-project/secrets/my-secret/versions/latest\"})"],
+   :examples-code
+   [";; Access the latest version of a secret\n(gcp.secretmanager/access-secret-version \"projects/my-project/secrets/my-secret/versions/latest\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/add-secret-version
+  {:cmd :gcp.secretmanager.core/AddSecretVersion,
+   :group :versions,
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.secretmanager.v1/SecretVersion},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "addSecretVersion"},
+   :summary
+   "Creates a new secret version containing payload data and attaches it to an existing secret.",
+   :pitfalls
+   ["Secret payload data must not exceed 64 KiB."
+    "Payload integrity verification via dataCrc32C requires CRC32C checksum calculated over raw bytes."],
+   :preferred
+   ["(gcp.secretmanager/add-secret-version {:parent \"projects/my-project/secrets/my-secret\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \"secret-data\")}})"
+    "(gcp.secretmanager/add-secret-version nil {:parent \"projects/my-project/secrets/my-secret\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \"secret-data\")}})"
+    "(gcp.secretmanager/add-secret-version {:request {:parent \"projects/my-project/secrets/my-secret\" :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \"secret-data\")}}})"],
+   :examples-code
+   [";; Add a new secret version to an existing secret\n(gcp.secretmanager/add-secret-version\n  {:parent \"projects/my-project/secrets/my-secret\"\n   :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \"my-secret-value\")}})"
+    ";; Add a secret version using explicit cmd map syntax\n(gcp.secretmanager/add-secret-version\n  {:request {:parent \"projects/my-project/secrets/my-secret\"\n             :payload {:data (com.google.protobuf.ByteString/copyFromUtf8 \"my-secret-value\")}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/create-secret
+  {:cmd :gcp.secretmanager.core/CreateSecret,
+   :group :secrets,
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.secretmanager.v1/Secret},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "createSecret"},
+   :summary
+   "Creates a new Secret metadata container containing no SecretVersions.",
+   :pitfalls
+   ["Creates only the Secret metadata container; it does not store secret payload data. Call add-secret-version to add payload content."
+    "The secretId must be unique within the project and contain only up to 255 alphanumeric characters, hyphens, or underscores."],
+   :preferred
+   ["(gcp.secretmanager/create-secret {:parent \"projects/my-project\" :secretId \"my-secret\" :secret {}})"
+    "(gcp.secretmanager/create-secret nil {:parent \"projects/my-project\" :secretId \"my-secret\" :secret {}})"],
+   :examples-code
+   [";; Create a new secret container in a project using the default client\n(gcp.secretmanager/create-secret\n  {:parent \"projects/my-project\"\n   :secretId \"db-password\"\n   :secret {:replication {:automatic {}}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/delete-secret
+  {:cmd :gcp.secretmanager.core/DeleteSecret,
+   :group :secrets,
+   :semantics #{:sync :destructive :blocking},
+   :returns {:doc "nil"},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "deleteSecret"},
+   :summary "Deletes a Secret.",
+   :preferred
+   ["(gcp.secretmanager/delete-secret \"projects/my-project/secrets/my-secret\")"
+    "(gcp.secretmanager/delete-secret nil {:name \"projects/my-project/secrets/my-secret\"})"],
+   :examples-code
+   [";; Delete a secret by resource name string\n(gcp.secretmanager/delete-secret \"projects/my-project/secrets/my-secret\")"
+    ";; Delete a secret using a request map and explicit client\n(gcp.secretmanager/delete-secret nil {:name \"projects/my-project/secrets/my-secret\" :etag \"etag3123477\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/destroy-secret-version
+  {:cmd :gcp.secretmanager.core/DestroySecretVersion,
+   :group :versions,
+   :semantics #{:sync :destructive :blocking},
+   :returns {:schema :gcp.secretmanager.v1/SecretVersion},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "destroySecretVersion"},
+   :summary
+   "Destroys a SecretVersion, setting its state to DESTROYED and irrevocably destroying the secret payload data.",
+   :pitfalls
+   ["Irrevocably destroys secret version data; this action cannot be undone."
+    "Requires secretmanager.versions.destroy IAM permission on the resource."],
+   :preferred
+   ["(gcp.secretmanager/destroy-secret-version \"projects/my-project/secrets/my-secret/versions/1\")"
+    "(gcp.secretmanager/destroy-secret-version {:name \"projects/my-project/secrets/my-secret/versions/1\"})"],
+   :examples-code
+   [";; Destroy a secret version by resource name\n(gcp.secretmanager/destroy-secret-version \"projects/my-project/secrets/my-secret/versions/1\")"
+    ";; Destroy a secret version with etag validation\n(gcp.secretmanager/destroy-secret-version {:name \"projects/my-project/secrets/my-secret/versions/1\"\n                                           :etag \"123456789\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/disable-secret-version
+  {:cmd :gcp.secretmanager.core/DisableSecretVersion,
+   :group :versions,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.secretmanager.v1/SecretVersion},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "disableSecretVersion"},
+   :summary "Disables a SecretVersion, setting its state to DISABLED.",
+   :preferred
+   ["(gcp.secretmanager/disable-secret-version \"projects/my-project/secrets/my-secret/versions/1\")"
+    "(gcp.secretmanager/disable-secret-version nil {:name \"projects/my-project/secrets/my-secret/versions/1\"})"],
+   :examples-code
+   [";; Disable a secret version using its resource name string\n(gcp.secretmanager/disable-secret-version \"projects/my-project/secrets/my-secret/versions/1\")"
+    ";; Disable a secret version using a request map with an optional etag\n(gcp.secretmanager/disable-secret-version {:name \"projects/my-project/secrets/my-secret/versions/1\" :etag \"etag3123477\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/enable-managed-rotation
+  {:cmd :gcp.secretmanager.core/EnableManagedRotation,
+   :group :rotation,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.secretmanager.v1/SecretVersion},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "enableManagedRotation"},
+   :summary
+   "Enables the managed rotation feature for a Secret, creating an initial secret version and updating Cloud SQL credentials.",
+   :pitfalls
+   ["Can only be triggered once per secret; for subsequent rotations use rotate-secret."
+    "Requires secretmanager.secrets.rotate IAM permission."],
+   :preferred
+   ["(gcp.secretmanager/enable-managed-rotation {:parent \"projects/my-project/secrets/my-secret\" :cloudSqlSingleUserCredentials {:instanceId \"my-instance\" :username \"db-user\"}})"
+    "(gcp.secretmanager/enable-managed-rotation nil {:parent \"projects/my-project/secrets/my-secret\" :cloudSqlSingleUserCredentials {:instanceId \"my-instance\" :username \"db-user\"}})"],
+   :examples-code
+   [";; Enable managed rotation for a Cloud SQL single-user secret\n(gcp.secretmanager/enable-managed-rotation\n  {:parent \"projects/my-project/secrets/my-secret\"\n   :cloudSqlSingleUserCredentials {:instanceId \"my-instance\"\n                                   :username \"db-user\"}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/enable-secret-version
+  {:cmd :gcp.secretmanager.core/EnableSecretVersion,
+   :group :versions,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.secretmanager.v1/SecretVersion},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "enableSecretVersion"},
+   :summary "Enables a SecretVersion, setting its state to ENABLED.",
+   :preferred
+   ["(gcp.secretmanager/enable-secret-version \"projects/my-project/secrets/my-secret/versions/1\")"
+    "(gcp.secretmanager/enable-secret-version {:name \"projects/my-project/secrets/my-secret/versions/1\"})"],
+   :examples-code
+   [";; Enable a secret version by its resource name\n(gcp.secretmanager/enable-secret-version \"projects/my-project/secrets/my-secret/versions/1\")"
+    ";; Enable a secret version using a request map with an etag\n(gcp.secretmanager/enable-secret-version {:name \"projects/my-project/secrets/my-secret/versions/1\" :etag \"etag3123477\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/get-iam-policy
+  {:cmd :gcp.secretmanager.core/GetIamPolicy,
+   :group :iam,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "getIamPolicy"},
+   :summary
+   "Gets the access control policy for a secret, returning an empty policy if none is set.",
+   :preferred
+   ["(gcp.secretmanager/get-iam-policy \"projects/my-project/secrets/my-secret\")"
+    "(gcp.secretmanager/get-iam-policy {:resource \"projects/my-project/secrets/my-secret\"})"],
+   :examples-code
+   [";; Get IAM policy for a secret using a resource string\n(gcp.secretmanager/get-iam-policy \"projects/my-project/secrets/my-secret\")"
+    ";; Get IAM policy using a request map\n(gcp.secretmanager/get-iam-policy {:resource \"projects/my-project/secrets/my-secret\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/get-secret
+  {:cmd :gcp.secretmanager.core/GetSecret,
+   :group :secrets,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.secretmanager.v1/Secret},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "getSecret"},
+   :summary "Gets metadata for a given Secret.",
+   :preferred
+   ["(gcp.secretmanager/get-secret \"projects/my-project/secrets/my-secret\")"
+    "(gcp.secretmanager/get-secret {:name \"projects/my-project/secrets/my-secret\"})"],
+   :examples-code
+   [";; Get secret metadata by resource name string\n(gcp.secretmanager/get-secret \"projects/my-project/secrets/my-secret\")"
+    ";; Get secret metadata using a request map\n(gcp.secretmanager/get-secret {:name \"projects/my-project/secrets/my-secret\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/get-secret-version
+  {:cmd :gcp.secretmanager.core/GetSecretVersion,
+   :group :versions,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.secretmanager.v1/SecretVersion},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "getSecretVersion"},
+   :summary
+   "Gets metadata for a SecretVersion. `projects/*/secrets/*/versions/latest` is an alias to the most recently created version.",
+   :preferred
+   ["(gcp.secretmanager/get-secret-version \"projects/my-project/secrets/my-secret/versions/latest\")"
+    "(gcp.secretmanager/get-secret-version {:name \"projects/my-project/secrets/my-secret/versions/1\"})"],
+   :examples-code
+   [";; Get metadata for a specific secret version by name\n(gcp.secretmanager/get-secret-version \"projects/my-project/secrets/my-secret/versions/1\")"
+    ";; Get metadata using a request map with an explicit client\n(gcp.secretmanager/get-secret-version nil {:name \"projects/my-project/secrets/my-secret/versions/latest\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/list-secret-versions
+  {:cmd :gcp.secretmanager.core/ListSecretVersions,
+   :group :versions,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.secretmanager.v1/SecretVersion},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "listSecretVersions"},
+   :summary
+   "Lists SecretVersions for a secret. This call does not return secret data.",
+   :preferred
+   ["(gcp.secretmanager/list-secret-versions \"projects/my-project/secrets/my-secret\")"
+    "(gcp.secretmanager/list-secret-versions {:parent \"projects/my-project/secrets/my-secret\"})"],
+   :examples-code
+   [";; List secret versions for a given secret\n(gcp.secretmanager/list-secret-versions \"projects/my-project/secrets/my-secret\")"
+    ";; List secret versions with pagination and filtering\n(gcp.secretmanager/list-secret-versions {:parent \"projects/my-project/secrets/my-secret\" :pageSize 10 :filter \"state:ENABLED\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/list-secrets
+  {:cmd :gcp.secretmanager.core/ListSecrets,
+   :group :secrets,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.secretmanager.v1/Secret},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "listSecrets"},
+   :summary "Lists Secrets in the specified project or location.",
+   :pitfalls
+   ["Returns a paged response iterable; ensure proper pagination handling using pageToken if traversing large datasets."],
+   :preferred
+   ["(gcp.secretmanager/list-secrets \"projects/my-project\")"
+    "(gcp.secretmanager/list-secrets {:parent \"projects/my-project\" :pageSize 100})"],
+   :examples-code
+   [";; List secrets in a project\n(gcp.secretmanager/list-secrets \"projects/my-project\")"
+    ";; List secrets with a filter and page size\n(gcp.secretmanager/list-secrets {:parent \"projects/my-project\" :filter \"labels.env:prod\" :pageSize 50})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/rotate-secret
+  {:cmd :gcp.secretmanager.core/RotateSecret,
+   :group :rotation,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.secretmanager.v1/SecretVersion},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "rotateSecret"},
+   :summary
+   "Do a managed rotation for a Secret. Can only be triggered after managed rotation has been enabled.",
+   :preferred
+   ["(gcp.secretmanager/rotate-secret {:request {:parent \"projects/my-project/secrets/my-secret\"}})"
+    "(gcp.secretmanager/rotate-secret \"projects/my-project/secrets/my-secret\")"],
+   :examples-code
+   [";; Rotate a secret using its resource name string\n(gcp.secretmanager/rotate-secret \"projects/my-project/secrets/my-secret\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/set-iam-policy
+  {:cmd :gcp.secretmanager.core/SetIamPolicy,
+   :group :iam,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "setIamPolicy"},
+   :summary
+   "Sets the access control policy on the specified secret, replacing any existing policy.",
+   :examples-code
+   [";; Set the IAM policy on a secret\n(gcp.secretmanager/set-iam-policy {:request {:resource \"projects/my-project/secrets/my-secret\" :policy {:etag #inst \"2023-01-01T00:00:00Z\" :version 1 :bindings []}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/test-iam-permissions
+  {:cmd :gcp.secretmanager.core/TestIamPermissions,
+   :group :iam,
+   :semantics #{:sync :read-only :blocking},
+   :returns
+   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "testIamPermissions"},
+   :summary
+   "Tests specified IAM permissions for a caller on a secret resource.",
+   :pitfalls
+   ["If the target secret does not exist, returns an empty set of permissions rather than throwing a NOT_FOUND error."
+    "Designed for building permission-aware UIs and CLI tools, not for authorization enforcement (may fail open)."],
+   :preferred
+   ["(gcp.secretmanager/test-iam-permissions {:resource \"projects/my-project/secrets/my-secret\" :permissions [\"secretmanager.secrets.get\"]})"
+    "(gcp.secretmanager/test-iam-permissions nil {:resource \"projects/my-project/secrets/my-secret\" :permissions [\"secretmanager.secrets.get\"]})"],
+   :examples-code
+   [";; Test caller permissions on a secret\n(gcp.secretmanager/test-iam-permissions\n {:resource \"projects/my-project/secrets/my-secret\"\n  :permissions [\"secretmanager.secrets.get\" \"secretmanager.secrets.getPayload\"]})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.secretmanager/update-secret
+  {:cmd :gcp.secretmanager.core/UpdateSecret,
+   :group :secrets,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.secretmanager.v1/Secret},
+   :java/method
+   {:class
+    "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
+    :method "updateSecret"},
+   :summary
+   "Updates metadata of an existing Secret, such as its labels or annotations.",
+   :pitfalls
+   ["The updateMask parameter must be a vector of field path strings (e.g., [\"labels\"]), not a FieldMask map object."],
+   :preferred
+   ["(gcp.secretmanager/update-secret {:secret {:name \"projects/my-project/secrets/my-secret\" :labels {\"env\" \"prod\"}} :updateMask [\"labels\"]})"
+    "(gcp.secretmanager/update-secret nil {:secret {:name \"projects/my-project/secrets/my-secret\" :labels {\"env\" \"prod\"}} :updateMask [\"labels\"]})"],
+   :examples-code
+   [";; Update labels on a secret using the default client\n(gcp.secretmanager/update-secret {:secret {:name \"projects/my-project/secrets/my-secret\" :labels {\"env\" \"prod\"}} :updateMask [\"labels\"]})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "07c7711c-af72-5316-8eac-85c0853d1b79"}}

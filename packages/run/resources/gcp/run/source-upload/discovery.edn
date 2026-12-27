@@ -1,0 +1,30 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.run.source-upload,
+ :service "source-upload",
+ :sdk-version "0.106.0",
+ :ops
+ {gcp.run.source-upload/upload-source
+  {:cmd :gcp.run.source-upload.core/UploadSource,
+   :group :source-upload,
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.run.v2/UploadSourceResponse},
+   :java/method
+   {:class "com.google.cloud.run.v2.SourceUploadClient",
+    :method "uploadSource"},
+   :summary
+   "Uploads a source archive to a Google Cloud Storage bucket through Cloud Run for resource deployments.",
+   :pitfalls
+   ["User is responsible for managing the lifecycle of the uploaded object."
+    "Only one of :service or other exclusive fields may be present in the request depending on API constraints."],
+   :preferred
+   ["(gcp.run.source-upload/upload-source \"projects/my-project/locations/us-central1\")"
+    "(gcp.run.source-upload/upload-source {:parent \"projects/my-project/locations/us-central1\"})"],
+   :examples-code
+   [";; Upload source using parent path string\n(gcp.run.source-upload/upload-source \"projects/my-project/locations/us-central1\")"
+    ";; Upload source using an explicit request map\n(gcp.run.source-upload/upload-source {:parent \"projects/my-project/locations/us-central1\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "1267423e-de11-5498-a06a-13f738932316"}}

@@ -5,13 +5,13 @@
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.JobInfo"
    :gcp.dev/certification
-     {:base-seed 1796747406110
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404876858
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796747406110 :standard 1796747406111 :stress 1796747406112}
+        {:smoke 1798404876858 :standard 1798404876859 :stress 1798404876860}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:30:12.509259621Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:54:41.959825686Z"}}
   (:require [gcp.bigquery.JobConfiguration :as JobConfiguration]
             [gcp.bigquery.JobId :as JobId]
             [gcp.bigquery.JobStatus :as JobStatus]

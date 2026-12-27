@@ -1,0 +1,2107 @@
+[{:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient",
+  :method "createSchema",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9790759140646573,
+    :noul 0.9790759140646573,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 6.05044313269913E-4,
+     :pure_local 3.669273464970493E-5,
+     :async_future 0.0020387614430705074,
+     :sync_blocking 0.9972790858828895,
+     :streaming_channel 4.041562612045012E-5},
+    :confidence 0.9972790858828895,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8244165888892764,
+    :noul 0.17558341111072365,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8965081010169967,
+    :noul 0.8965081010169967,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5243550030239416,
+    :noul 0.5243550030239416,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.3881726672073344,
+     :minimal 0.2578001677025419,
+     :stub_or_missing 0.09212877436899809,
+     :rich 0.2618983907211256},
+    :confidence 0.3881726672073344,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9053436102861016,
+    :noul 0.09465638971389849,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:update_or_mutate 0.005000687900151249,
+     :destructive 9.756523412128813E-5,
+     :create_or_write 0.994415742177742,
+     :admin_iam 2.473762919347587E-4,
+     :read_only 2.3862839605076288E-4},
+    :confidence 0.994415742177742,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:02.119175222Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "createSnapshot",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9521087402880146,
+    :noul 0.9521087402880146,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 4.1059342276779045E-4,
+     :async_future 0.0044447695080081775,
+     :streaming_channel 1.4596238257802102E-4,
+     :pure_local 1.070212194131894E-4,
+     :sync_blocking 0.9948916534672327},
+    :confidence 0.9948916534672327,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8344678051618422,
+    :noul 0.16553219483815781,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8362584654258678,
+    :noul 0.16374153457413218,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5135947443541292,
+    :noul 0.5135947443541292,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.24782148548206834,
+     :rich 0.7219190408453154,
+     :stub_or_missing 0.0061506683558824405,
+     :minimal 0.024108805316733775},
+    :confidence 0.7219190408453154,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.779229825875788,
+    :noul 0.779229825875788,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:read_only 0.001034952185687541,
+     :destructive 0.002465454667064505,
+     :admin_iam 0.001147194767206843,
+     :create_or_write 0.9766689303134012,
+     :update_or_mutate 0.01868346806663985},
+    :confidence 0.9766689303134012,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:03.097459878Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "createSubscription",
+  :low-confidence
+  [:has_java_only_caveats
+   :has_non_obvious_precondition
+   :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9726498669047061,
+    :noul 0.9726498669047061,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 4.3337656665461155E-4,
+     :pure_local 7.613615511207298E-5,
+     :lazy_paged 7.331795013787901E-4,
+     :sync_blocking 0.9942703884580214,
+     :async_future 0.0044869193188331125},
+    :confidence 0.9942703884580214,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.6773427075316449,
+    :noul 0.322657292468355,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.562698262604898,
+    :noul 0.437301737395102,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5928681682654512,
+    :noul 0.5928681682654512,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.0858925306672173,
+     :stub_or_missing 0.02878395133486818,
+     :rich 0.5593189177799092,
+     :adequate 0.3260046002180055},
+    :confidence 0.5593189177799092,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5074894951281594,
+    :noul 0.4925105048718406,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:create_or_write 0.9864299257079469,
+     :destructive 3.668507819212363E-4,
+     :update_or_mutate 0.012513208698346484,
+     :admin_iam 4.948243832489659E-4,
+     :read_only 1.9519042853661852E-4},
+    :confidence 0.9864299257079469,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:03.572210951Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "createTopic",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.971635970260102,
+    :noul 0.971635970260102,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9883533653729748,
+     :pure_local 1.5082895986975216E-4,
+     :streaming_channel 2.150452507447407E-4,
+     :async_future 0.009640091183109272,
+     :lazy_paged 0.0016406692333014363},
+    :confidence 0.9883533653729748,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7753090918972282,
+    :noul 0.22469090810277184,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6683176369263905,
+    :noul 0.6683176369263905,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6485275687824957,
+    :noul 0.6485275687824957,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.30220446260806233,
+     :minimal 0.406698537657128,
+     :stub_or_missing 0.16747191315808796,
+     :rich 0.12362508657672167},
+    :confidence 0.406698537657128,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9641508964391893,
+    :noul 0.035849103560810724,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:read_only 2.587945588888504E-4,
+     :destructive 3.144695864456635E-4,
+     :create_or_write 0.9898472763331112,
+     :admin_iam 8.562513159466554E-4,
+     :update_or_mutate 0.008723208205607541},
+    :confidence 0.9898472763331112,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:03.861005170Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient",
+  :method "deleteSchema",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9700245339949836,
+    :noul 0.9700245339949836,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9934158657631437,
+     :streaming_channel 3.5703790428495344E-4,
+     :pure_local 4.2487378397014925E-4,
+     :lazy_paged 3.596199983250555E-4,
+     :async_future 0.005442602550276067},
+    :confidence 0.9934158657631437,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8927035857856186,
+    :noul 0.10729641421438141,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.773401632065455,
+    :noul 0.773401632065455,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.683727671681432,
+    :noul 0.31627232831856794,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.056475780034627984,
+     :minimal 0.28021081230550854,
+     :stub_or_missing 0.5549692748469346,
+     :adequate 0.10834413281292885},
+    :confidence 0.5549692748469346,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9606159914821432,
+    :noul 0.03938400851785689,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:create_or_write 1.701516256843749E-4,
+     :admin_iam 6.911903219273078E-5,
+     :read_only 7.21299173915373E-5,
+     :destructive 0.9980422924358159,
+     :update_or_mutate 0.0016463069889155347},
+    :confidence 0.9980422924358159,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:04.157686650Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient",
+  :method "deleteSchemaRevision",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.965067193711367,
+    :noul 0.965067193711367,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 4.870244876915229E-5,
+     :sync_blocking 0.9988791098255638,
+     :async_future 8.700493357420013E-4,
+     :streaming_channel 4.511256036390421E-5,
+     :lazy_paged 1.57025829561177E-4},
+    :confidence 0.9988791098255638,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8698647684994346,
+    :noul 0.13013523150056538,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7469240248807834,
+    :noul 0.7469240248807834,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6597862407134134,
+    :noul 0.34021375928658654,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.25086503681651395,
+     :stub_or_missing 0.0919561646049812,
+     :rich 0.17564585495133864,
+     :adequate 0.48153294362716625},
+    :confidence 0.48153294362716625,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.825845947567861,
+    :noul 0.17415405243213902,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:update_or_mutate 0.008961879911548057,
+     :admin_iam 3.93625363212814E-4,
+     :read_only 7.234550138178448E-4,
+     :destructive 0.9888152524542964,
+     :create_or_write 0.0011057872571249572},
+    :confidence 0.9888152524542964,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:04.439164975Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "deleteSnapshot",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9579471610087704,
+    :noul 0.9579471610087704,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 4.227506196262455E-4,
+     :sync_blocking 0.991667710843442,
+     :streaming_channel 2.4034689618045456E-4,
+     :async_future 0.007237109429793794,
+     :lazy_paged 4.320822109575042E-4},
+    :confidence 0.991667710843442,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8959834084688092,
+    :noul 0.10401659153119075,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7071419762626128,
+    :noul 0.2928580237373872,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.793807379478813,
+    :noul 0.206192620521187,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.4042035756778358,
+     :minimal 0.05290188758118386,
+     :adequate 0.5147408892362534,
+     :stub_or_missing 0.028153647504726934},
+    :confidence 0.5147408892362534,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9030041840327934,
+    :noul 0.0969958159672066,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:admin_iam 5.896970550197461E-5,
+     :read_only 6.19118022039613E-5,
+     :destructive 0.9985288133622058,
+     :update_or_mutate 0.0011858255541690218,
+     :create_or_write 1.644795759193361E-4},
+    :confidence 0.9985288133622058,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:04.721516590Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "deleteTopic",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9712038759241955,
+    :noul 0.9712038759241955,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.008894147436179396,
+     :lazy_paged 6.170165229382443E-4,
+     :streaming_channel 3.454250599010819E-4,
+     :pure_local 2.1006678425960137E-4,
+     :sync_blocking 0.9899333441967216},
+    :confidence 0.9899333441967216,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8738326997511332,
+    :noul 0.12616730024886677,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9476637139532683,
+    :noul 0.0523362860467317,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.852798284907691,
+    :noul 0.14720171509230895,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.5018502393700845,
+     :stub_or_missing 0.02610798843197036,
+     :minimal 0.044783672387390776,
+     :adequate 0.42725809981055435},
+    :confidence 0.5018502393700845,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6703567012555902,
+    :noul 0.32964329874440973,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:update_or_mutate 0.0011297670694116542,
+     :create_or_write 1.5724495023568895E-4,
+     :read_only 3.424280776126082E-5,
+     :admin_iam 7.232491375805073E-5,
+     :destructive 0.9986064202588333},
+    :confidence 0.9986064202588333,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:04.903876643Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "detachSubscription",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9698082042056716,
+    :noul 0.9698082042056716,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.006705339702521721,
+     :pure_local 1.0354685702168424E-4,
+     :streaming_channel 6.796330971056991E-4,
+     :sync_blocking 0.9919711518637168,
+     :lazy_paged 5.403284796341658E-4},
+    :confidence 0.9919711518637168,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8508742545829323,
+    :noul 0.14912574541706772,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8007981806227088,
+    :noul 0.8007981806227088,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5602948344203846,
+    :noul 0.43970516557961536,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.45027826433915036,
+     :minimal 0.14206573309856513,
+     :stub_or_missing 0.05204580572816405,
+     :rich 0.35561019683412043},
+    :confidence 0.45027826433915036,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7774391094127848,
+    :noul 0.22256089058721515,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:read_only 0.026454459792408222,
+     :admin_iam 0.0025146370433384263,
+     :destructive 0.3493063045891909,
+     :update_or_mutate 0.6114215169611054,
+     :create_or_write 0.010303081613957097},
+    :confidence 0.6114215169611054,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:05.090744012Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient",
+  :method "getSchema",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9666108750442721,
+    :noul 0.9666108750442721,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 3.317618568977947E-4,
+     :streaming_channel 4.4248033828129236E-5,
+     :pure_local 6.043549560946817E-5,
+     :sync_blocking 0.9992999057535719,
+     :lazy_paged 2.6364886009266745E-4},
+    :confidence 0.9992999057535719,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8459991702357141,
+    :noul 0.15400082976428583,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9402638282619968,
+    :noul 0.9402638282619968,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7014522507306045,
+    :noul 0.2985477492693956,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.2351633039908779,
+     :minimal 0.35343492762286105,
+     :rich 0.12918050724862915,
+     :adequate 0.2822212611376318},
+    :confidence 0.35343492762286105,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9753817629473844,
+    :noul 0.024618237052615594,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 1.2216472726737308E-4,
+     :create_or_write 5.281005278460736E-4,
+     :destructive 4.447272701976114E-5,
+     :update_or_mutate 6.576430254406128E-4,
+     :read_only 0.9986476189924262},
+    :confidence 0.9986476189924262,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:05.273200027Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient",
+  :method "getIamPolicy",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9652942754507069,
+    :noul 0.9652942754507069,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 6.669781016874498E-4,
+     :streaming_channel 1.5082016258114556E-4,
+     :sync_blocking 0.9980300899400004,
+     :pure_local 1.374999706612361E-4,
+     :async_future 0.0010146118250697752},
+    :confidence 0.9980300899400004,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7677951412915903,
+    :noul 0.2322048587084097,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5117131098038138,
+    :noul 0.5117131098038138,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9535061835815642,
+    :noul 0.9535061835815642,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.4523367906549482,
+     :minimal 0.13703835237181464,
+     :adequate 0.3639157966893186,
+     :stub_or_missing 0.04670906028391862},
+    :confidence 0.4523367906549482,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8541007211709942,
+    :noul 0.14589927882900575,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 3.78571259317591E-4,
+     :read_only 0.8936681548266098,
+     :create_or_write 0.0029005105131943588,
+     :admin_iam 0.10005969558981868,
+     :update_or_mutate 0.002993067811059527},
+    :confidence 0.8936681548266098,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:05.450892830Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "getSnapshot",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9724326407587084,
+    :noul 0.9724326407587084,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9969945623033231,
+     :async_future 0.002106648544227567,
+     :pure_local 1.4649579980687021E-4,
+     :streaming_channel 1.391172560984376E-4,
+     :lazy_paged 6.131760965441353E-4},
+    :confidence 0.9969945623033231,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8660998425677142,
+    :noul 0.13390015743228578,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5831153794878902,
+    :noul 0.5831153794878902,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5800257758528089,
+    :noul 0.41997422414719116,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.017040257897067715,
+     :adequate 0.5049119739642117,
+     :rich 0.43349329246174556,
+     :minimal 0.04455447567697489},
+    :confidence 0.5049119739642117,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9580537698445849,
+    :noul 0.04194623015541505,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 8.433685638347988E-5,
+     :create_or_write 0.0010205792235158451,
+     :update_or_mutate 0.0012283374920142114,
+     :read_only 0.9975078450433981,
+     :admin_iam 1.5890138468840556E-4},
+    :confidence 0.9975078450433981,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:05.629218390Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "getSubscription",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9766373939143361,
+    :noul 0.9766373939143361,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.0846120015233686E-4,
+     :sync_blocking 0.9981934464857191,
+     :lazy_paged 9.846920361468528E-4,
+     :async_future 6.432346203936218E-4,
+     :pure_local 7.01656575880786E-5},
+    :confidence 0.9981934464857191,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8846509207814237,
+    :noul 0.11534907921857628,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8001510948132343,
+    :noul 0.8001510948132343,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7342020185319647,
+    :noul 0.2657979814680354,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.38007524674000054,
+     :stub_or_missing 0.15115235729047766,
+     :rich 0.22612154497780765,
+     :minimal 0.24265085099171418},
+    :confidence 0.38007524674000054,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9708294038051739,
+    :noul 0.02917059619482615,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 9.86721149850871E-4,
+     :read_only 0.9961625602274293,
+     :destructive 6.433941335867373E-5,
+     :update_or_mutate 0.0025208199843560052,
+     :admin_iam 2.6555922500503366E-4},
+    :confidence 0.9961625602274293,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:05.819368138Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "getIamPolicy",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9743501831234319,
+    :noul 0.9743501831234319,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 5.129438597432679E-5,
+     :pure_local 1.4879938825265428E-4,
+     :async_future 7.678852362568445E-4,
+     :lazy_paged 5.711556382503337E-4,
+     :sync_blocking 0.998460865351266},
+    :confidence 0.998460865351266,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8391805684582863,
+    :noul 0.16081943154171374,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6680542687325671,
+    :noul 0.6680542687325671,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.935899523898825,
+    :noul 0.935899523898825,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.19963419938921642,
+     :adequate 0.3710245093493837,
+     :stub_or_missing 0.05286985635278007,
+     :rich 0.3764714349086199},
+    :confidence 0.3764714349086199,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.852341806096812,
+    :noul 0.14765819390318796,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 5.251870189225022E-4,
+     :read_only 0.9123702037988594,
+     :create_or_write 0.0015018109468691765,
+     :update_or_mutate 0.0030009433761844233,
+     :admin_iam 0.08260185485916442},
+    :confidence 0.9123702037988594,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:05.996611864Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "getTopic",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9672831492609976,
+    :noul 0.9672831492609976,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.001529867236066293,
+     :sync_blocking 0.9955373731510425,
+     :streaming_channel 9.481887799515145E-5,
+     :pure_local 8.964985190161163E-5,
+     :async_future 0.002748290882994521},
+    :confidence 0.9955373731510425,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.895264199083804,
+    :noul 0.10473580091619611,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7124987344317409,
+    :noul 0.7124987344317409,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6919790103384929,
+    :noul 0.3080209896615072,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.19537569790019363,
+     :minimal 0.3297910049912331,
+     :rich 0.2058114886614672,
+     :adequate 0.26902180844710605},
+    :confidence 0.3297910049912331,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9667956750427817,
+    :noul 0.03320432495721827,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 7.171009350715292E-4,
+     :admin_iam 1.735436452606015E-4,
+     :read_only 0.9981529940790085,
+     :update_or_mutate 8.64256622993947E-4,
+     :destructive 9.210471766547887E-5},
+    :confidence 0.9981529940790085,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:06.172994174Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "getIamPolicy",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9700157475395297,
+    :noul 0.9700157475395297,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9969796588253372,
+     :streaming_channel 1.335358514657345E-4,
+     :async_future 0.0023251328767488,
+     :pure_local 9.511067620871174E-5,
+     :lazy_paged 4.6656177023957264E-4},
+    :confidence 0.9969796588253372,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7742385601186524,
+    :noul 0.22576143988134753,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6451040062240154,
+    :noul 0.3548959937759845,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9158631484532, :noul 0.9158631484532, :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:rich 0.20146307144657052,
+     :adequate 0.3661443821842088,
+     :minimal 0.3688900999050536,
+     :stub_or_missing 0.06350244646416695},
+    :confidence 0.3688900999050536,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8232763547228615,
+    :noul 0.1767236452771385,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 0.166100383631469,
+     :update_or_mutate 0.0036237371378331517,
+     :create_or_write 0.0013022917177981437,
+     :read_only 0.828243024871375,
+     :destructive 7.305626415247907E-4},
+    :confidence 0.828243024871375,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:06.349333253Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient",
+  :method "listSchemaRevisions",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9704555510790039,
+    :noul 0.9704555510790039,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 3.5753908634076557E-4,
+     :lazy_paged 0.9838205880386196,
+     :pure_local 4.650305244503349E-5,
+     :async_future 0.0012212505013420435,
+     :sync_blocking 0.014554119321252557},
+    :confidence 0.9838205880386196,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8637322832273604,
+    :noul 0.13626771677263957,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6579059496462121,
+    :noul 0.342094050353788,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9066587756167399,
+    :noul 0.09334122438326009,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.3207268696480174,
+     :stub_or_missing 0.4187944962436438,
+     :rich 0.09061782917981953,
+     :adequate 0.16986080492851932},
+    :confidence 0.4187944962436438,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9788182253004968,
+    :noul 0.02118177469950325,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 4.3560956375733714E-4,
+     :destructive 5.089914720946401E-5,
+     :read_only 0.9982786000986177,
+     :admin_iam 1.3646152232059196E-4,
+     :create_or_write 0.0010984296680949174},
+    :confidence 0.9982786000986177,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:06.550400514Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient",
+  :method "listSchemas",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9685249632232332,
+    :noul 0.9685249632232332,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:pure_local 2.0030315994487439E-4,
+     :lazy_paged 0.9695567512914147,
+     :sync_blocking 0.025688966287756153,
+     :async_future 0.00369457652204497,
+     :streaming_channel 8.594027388392494E-4},
+    :confidence 0.9695567512914147,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.858601608826787,
+    :noul 0.14139839117321298,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6069545599987295,
+    :noul 0.6069545599987295,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7120083954053273,
+    :noul 0.28799160459467266,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.07273631862307343,
+     :stub_or_missing 0.530012164113458,
+     :adequate 0.11095047676534145,
+     :minimal 0.2863010404981272},
+    :confidence 0.530012164113458,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9738130812581204,
+    :noul 0.026186918741879665,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 2.512108175944638E-4,
+     :create_or_write 2.206579513602791E-4,
+     :admin_iam 1.0963457475581578E-4,
+     :read_only 0.9993739638473123,
+     :destructive 4.4532808977179414E-5},
+    :confidence 0.9993739638473123,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:06.749878757Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "listSubscriptions",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9723707162433252,
+    :noul 0.9723707162433252,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.0054074240684267635,
+     :sync_blocking 0.037452284274190034,
+     :streaming_channel 0.0029817725489695445,
+     :lazy_paged 0.9537312542785822,
+     :pure_local 4.272648298316205E-4},
+    :confidence 0.9537312542785822,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8747374753085916,
+    :noul 0.12526252469140842,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5143241676671346,
+    :noul 0.48567583233286543,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8695197491589803,
+    :noul 0.1304802508410196,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:adequate 0.0608859747479804,
+     :rich 0.03175934093487883,
+     :stub_or_missing 0.6821290510141957,
+     :minimal 0.22522563330294498},
+    :confidence 0.6821290510141957,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9713655925325487,
+    :noul 0.02863440746745123,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 2.265396315129597E-4,
+     :destructive 9.690472095102196E-5,
+     :read_only 0.9986000846826459,
+     :update_or_mutate 8.085801038331358E-4,
+     :create_or_write 2.6789086105682687E-4},
+    :confidence 0.9986000846826459,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:06.950475641Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "listTopicSnapshots",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9570084150801204,
+    :noul 0.9570084150801204,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:pure_local 1.0704206063883501E-4,
+     :async_future 0.00492021014699021,
+     :sync_blocking 0.02624724616514901,
+     :streaming_channel 8.633635856915058E-4,
+     :lazy_paged 0.9678621380415304},
+    :confidence 0.9678621380415304,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8711860183125508,
+    :noul 0.12881398168744923,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5721029420966144,
+    :noul 0.42789705790338567,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5687963255607026,
+    :noul 0.5687963255607026,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.45565982473426986,
+     :minimal 0.06496529932596429,
+     :stub_or_missing 0.02256900486314515,
+     :adequate 0.4568058710766207},
+    :confidence 0.4568058710766207,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9823328592804316,
+    :noul 0.017667140719568396,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 7.799389736221954E-5,
+     :admin_iam 2.0865084605480478E-4,
+     :read_only 0.9972983153894769,
+     :update_or_mutate 0.0010154628294881947,
+     :create_or_write 0.0013995770376179907},
+    :confidence 0.9972983153894769,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:07.149230613Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "listTopicSubscriptions",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9737835375002872,
+    :noul 0.9737835375002872,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 7.024896448165419E-4,
+     :pure_local 1.860857590102526E-4,
+     :sync_blocking 0.0319222217564708,
+     :lazy_paged 0.9649017076206098,
+     :async_future 0.002287495219092706},
+    :confidence 0.9649017076206098,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8704632624594835,
+    :noul 0.12953673754051653,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6324013880882735,
+    :noul 0.36759861191172655,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9020300076261637,
+    :noul 0.09796999237383633,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:minimal 0.34650141208892193,
+     :adequate 0.25891981247466306,
+     :stub_or_missing 0.30552873888341203,
+     :rich 0.08905003655300306},
+    :confidence 0.34650141208892193,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9725965381258713,
+    :noul 0.02740346187412865,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 8.746838409925568E-5,
+     :update_or_mutate 3.669618414600143E-4,
+     :read_only 0.9987199246399521,
+     :admin_iam 1.6748753050275817E-4,
+     :create_or_write 6.581576039859688E-4},
+    :confidence 0.9987199246399521,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:07.349022092Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "listTopics",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9686595378564011,
+    :noul 0.9686595378564011,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 7.487370454661367E-4,
+     :lazy_paged 0.9587033100051473,
+     :pure_local 3.207073233453745E-4,
+     :sync_blocking 0.03571570036342462,
+     :async_future 0.004511545262616719},
+    :confidence 0.9587033100051473,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8767104949204906,
+    :noul 0.12328950507950945,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5679666575305621,
+    :noul 0.5679666575305621,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9197820229145566,
+    :noul 0.08021797708544341,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:adequate 0.05274854097365228,
+     :minimal 0.28659432050570444,
+     :rich 0.026595313366144718,
+     :stub_or_missing 0.6340618251544985},
+    :confidence 0.6340618251544985,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9681006815478059,
+    :noul 0.03189931845219411,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 1.518545528267763E-4,
+     :read_only 0.9996085725377143,
+     :admin_iam 7.672428242473812E-5,
+     :update_or_mutate 1.2641277987754366E-4,
+     :destructive 3.6435847156555666E-5},
+    :confidence 0.9996085725377143,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:07.547245436Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "modifyAckDeadline",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9712860727864283,
+    :noul 0.9712860727864283,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.3909293323644044E-4,
+     :pure_local 1.9227124226118633E-4,
+     :sync_blocking 0.9983412759818917,
+     :async_future 0.0010070897061440695,
+     :lazy_paged 3.202701364665406E-4},
+    :confidence 0.9983412759818917,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7818475795399146,
+    :noul 0.21815242046008546,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7810860351428744,
+    :noul 0.7810860351428744,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6400298208441848,
+    :noul 0.35997017915581514,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.3036998931307326,
+     :stub_or_missing 0.033224092158256106,
+     :minimal 0.13610203030488927,
+     :adequate 0.5269739844061221},
+    :confidence 0.5269739844061221,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8145922731961975,
+    :noul 0.18540772680380246,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:read_only 0.009163874047621413,
+     :update_or_mutate 0.927086216285482,
+     :destructive 0.025873414121253716,
+     :admin_iam 0.001664240441373568,
+     :create_or_write 0.0362122551042693},
+    :confidence 0.927086216285482,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:07.744819959Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "modifyPushConfig",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9702058531440244,
+    :noul 0.9702058531440244,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 7.940907802306557E-5,
+     :async_future 0.0018679777978485113,
+     :lazy_paged 2.2632805385403254E-4,
+     :sync_blocking 0.997769857766626,
+     :pure_local 5.642730364841788E-5},
+    :confidence 0.997769857766626,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8728983065280995,
+    :noul 0.12710169347190042,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6919286401331207,
+    :noul 0.6919286401331207,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8092946835586131,
+    :noul 0.8092946835586131,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.5592304551273669,
+     :minimal 0.02767909956550678,
+     :adequate 0.4047948918927685,
+     :stub_or_missing 0.008295553414357837},
+    :confidence 0.5592304551273669,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8742700523281919,
+    :noul 0.12572994767180806,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 7.938170907436078E-4,
+     :update_or_mutate 0.99076656877858,
+     :create_or_write 0.006090451095901029,
+     :destructive 0.001611246864305556,
+     :read_only 7.379161704697381E-4},
+    :confidence 0.99076656877858,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:07.941969152Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "publish",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9650979818669614,
+    :noul 0.9650979818669614,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 2.0994760763923785E-4,
+     :sync_blocking 0.9824797937321489,
+     :streaming_channel 7.837975049096586E-4,
+     :async_future 0.015735068492993297,
+     :lazy_paged 7.913926623088447E-4},
+    :confidence 0.9824797937321489,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8478281140394167,
+    :noul 0.15217188596058326,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9482843355095014,
+    :noul 0.051715664490498525,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8837797300292386,
+    :noul 0.11622026997076144,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.3837166283562795,
+     :minimal 0.3842739944998721,
+     :rich 0.12660608292504194,
+     :stub_or_missing 0.10540329421880637},
+    :confidence 0.3842739944998721,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7105102310766218,
+    :noul 0.28948976892337813,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:read_only 0.007711676715678156,
+     :update_or_mutate 0.03926364838523172,
+     :destructive 0.0030801744403988265,
+     :admin_iam 0.00223553615496906,
+     :create_or_write 0.9477089643037221},
+    :confidence 0.9477089643037221,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:08.145198336Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "pull",
+  :low-confidence
+  [:has_non_obvious_precondition :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9550607852020015,
+    :noul 0.9550607852020015,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 1.1268823085452953E-4,
+     :streaming_channel 0.0032068308491031874,
+     :sync_blocking 0.9865129414196296,
+     :lazy_paged 0.002608766581228905,
+     :async_future 0.0075587729191838315},
+    :confidence 0.9865129414196296,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8109755357360492,
+    :noul 0.1890244642639508,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8548234795517938,
+    :noul 0.8548234795517938,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6253396403804762,
+    :noul 0.6253396403804762,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:minimal 0.44365248961167963,
+     :rich 0.15712675756104652,
+     :adequate 0.21879103076090056,
+     :stub_or_missing 0.18042972206637325},
+    :confidence 0.44365248961167963,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5000060596687472,
+    :noul 0.5000060596687472,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.6396946274357123,
+     :admin_iam 0.004331268814849672,
+     :destructive 0.016718646722266226,
+     :update_or_mutate 0.2082575795240397,
+     :create_or_write 0.13099787750313213},
+    :confidence 0.6396946274357123,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:08.341320589Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "seek",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9694538013268547,
+    :noul 0.9694538013268547,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 6.237123311973271E-5,
+     :streaming_channel 5.614337412187139E-4,
+     :async_future 0.006948591388598663,
+     :lazy_paged 4.773531611370957E-4,
+     :sync_blocking 0.9919502504759258},
+    :confidence 0.9919502504759258,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8208271422901644,
+    :noul 0.17917285770983557,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7083853857809118,
+    :noul 0.2916146142190882,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6978742298094152,
+    :noul 0.30212577019058484,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.04501959340247217,
+     :rich 0.3611071866963363,
+     :minimal 0.16922493662853183,
+     :adequate 0.42464828327265974},
+    :confidence 0.42464828327265974,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7529283541116608,
+    :noul 0.24707164588833921,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 0.030420902023849734,
+     :read_only 0.03369085704809244,
+     :create_or_write 0.03341146191453899,
+     :admin_iam 0.001328234938623564,
+     :update_or_mutate 0.9011485440748952},
+    :confidence 0.9011485440748952,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:08.536068865Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient",
+  :method "setIamPolicy",
+  :low-confidence
+  [:has_java_only_caveats
+   :has_non_obvious_precondition
+   :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.961018083869544,
+    :noul 0.961018083869544,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.002872326326585059,
+     :lazy_paged 7.642604695906799E-4,
+     :streaming_channel 3.497331302336321E-4,
+     :pure_local 1.2949916554294525E-4,
+     :sync_blocking 0.9958841809080476},
+    :confidence 0.9958841809080476,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7623071885636933,
+    :noul 0.23769281143630672,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.574726085865138,
+    :noul 0.42527391413486204,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5137091748916284,
+    :noul 0.5137091748916284,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.2540492146947627,
+     :rich 0.2618442721598763,
+     :stub_or_missing 0.06673111154043075,
+     :adequate 0.41737540160493014},
+    :confidence 0.41737540160493014,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7358689834382035,
+    :noul 0.26413101656179655,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:read_only 0.0015114947011925397,
+     :create_or_write 0.002398549833951494,
+     :update_or_mutate 0.028828214234576034,
+     :admin_iam 0.9666977937883773,
+     :destructive 5.639474419027477E-4},
+    :confidence 0.9666977937883773,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:08.824314555Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "setIamPolicy",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9566805691177332,
+    :noul 0.9566805691177332,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.0977393287097873E-4,
+     :pure_local 8.883136721495627E-5,
+     :async_future 0.0017326753987394147,
+     :sync_blocking 0.9977755960420027,
+     :lazy_paged 2.9312325917201155E-4},
+    :confidence 0.9977755960420027,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7839147972415229,
+    :noul 0.2160852027584771,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5279412188602557,
+    :noul 0.5279412188602557,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5849737746083498,
+    :noul 0.5849737746083498,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.3725449556607882,
+     :stub_or_missing 0.09906730412736618,
+     :minimal 0.3172458248292717,
+     :rich 0.21114191538257382},
+    :confidence 0.3725449556607882,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7652380572490152,
+    :noul 0.23476194275098486,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:admin_iam 0.9772214754626234,
+     :update_or_mutate 0.017362422284198122,
+     :create_or_write 0.002349040321489143,
+     :read_only 0.0014176060422584585,
+     :destructive 0.0016494558894309852},
+    :confidence 0.9772214754626234,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:09.074356141Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "setIamPolicy",
+  :low-confidence
+  [:has_java_only_caveats
+   :has_non_obvious_precondition
+   :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9593312136496642,
+    :noul 0.9593312136496642,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 8.699748651992026E-5,
+     :async_future 0.0015977544947807416,
+     :sync_blocking 0.9976408394616918,
+     :streaming_channel 1.3787973947938732E-4,
+     :lazy_paged 5.365288175282306E-4},
+    :confidence 0.9976408394616918,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7588389632533599,
+    :noul 0.24116103674664013,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7120199055880834,
+    :noul 0.2879800944119167,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6236746351492962,
+    :noul 0.6236746351492962,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.22626554687280975,
+     :adequate 0.4047306107896598,
+     :stub_or_missing 0.06944559223785741,
+     :minimal 0.2995582500996729},
+    :confidence 0.4047306107896598,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.685209015613709,
+    :noul 0.314790984386291,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:destructive 6.029432003297671E-4,
+     :update_or_mutate 0.016204134871239385,
+     :create_or_write 0.0015370931473447998,
+     :read_only 9.424636435289188E-4,
+     :admin_iam 0.9807133651375571},
+    :confidence 0.9807133651375571,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:09.337925959Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "testIamPermissions",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9596288648247465,
+    :noul 0.9596288648247465,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 3.53325521302552E-4,
+     :async_future 5.997020726446687E-4,
+     :sync_blocking 0.9989282234624464,
+     :pure_local 6.97754205083023E-5,
+     :streaming_channel 4.897352309813345E-5},
+    :confidence 0.9989282234624464,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7697708585530332,
+    :noul 0.23022914144696685,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6458721466926222,
+    :noul 0.6458721466926222,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9193713949662266,
+    :noul 0.9193713949662266,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.37954498395541847,
+     :minimal 0.0909043848444949,
+     :rich 0.48246852006744123,
+     :stub_or_missing 0.047082111132645516},
+    :confidence 0.48246852006744123,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8560125274412754,
+    :noul 0.8560125274412754,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.7586151041947023,
+     :update_or_mutate 0.007186320664589496,
+     :admin_iam 0.2310924173376781,
+     :destructive 7.637999759802874E-4,
+     :create_or_write 0.0023423578270497267},
+    :confidence 0.7586151041947023,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:09.552425912Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "testIamPermissions",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.958570395607575,
+    :noul 0.958570395607575,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9966424810245424,
+     :pure_local 2.3521218384064474E-4,
+     :streaming_channel 2.981635089205892E-4,
+     :lazy_paged 0.0012131264355863176,
+     :async_future 0.001611016847110065},
+    :confidence 0.9966424810245424,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7252151316519528,
+    :noul 0.2747848683480471,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5166417077155507,
+    :noul 0.48335829228444926,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9051799246235805,
+    :noul 0.9051799246235805,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:adequate 0.351272940678098,
+     :stub_or_missing 0.03612253002270408,
+     :rich 0.5313373595462247,
+     :minimal 0.0812671697529732},
+    :confidence 0.5313373595462247,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8839944318275389,
+    :noul 0.8839944318275389,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.7136820643037263,
+     :destructive 0.0010077521467969893,
+     :update_or_mutate 0.005369485671081607,
+     :create_or_write 0.0017002129161968057,
+     :admin_iam 0.2782404849621983},
+    :confidence 0.7136820643037263,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:09.751637294Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "updateSnapshot",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9638180421749142,
+    :noul 0.9638180421749142,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9988016162294666,
+     :async_future 9.854952420894722E-4,
+     :pure_local 4.774090739450523E-5,
+     :lazy_paged 1.364569413995794E-4,
+     :streaming_channel 2.8690679649759105E-5},
+    :confidence 0.9988016162294666,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9032426098296176,
+    :noul 0.09675739017038246,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7876907416598505,
+    :noul 0.2123092583401495,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5435915966109784,
+    :noul 0.5435915966109784,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.0518629985119169,
+     :stub_or_missing 0.014921707375423738,
+     :adequate 0.5500734744444611,
+     :rich 0.3831418196681982},
+    :confidence 0.5500734744444611,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9721551927110348,
+    :noul 0.02784480728896526,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 4.8172325436210363E-4,
+     :destructive 0.0016219336129127985,
+     :create_or_write 0.02167892794614596,
+     :read_only 8.153385788781143E-4,
+     :update_or_mutate 0.9754020766077011},
+    :confidence 0.9754020766077011,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:09.943282194Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
+  :method "updateSubscription",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9675006753212892,
+    :noul 0.9675006753212892,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.582244567298784E-4,
+     :async_future 0.004147349424656079,
+     :pure_local 1.5774864843754358E-4,
+     :lazy_paged 5.43342926849037E-4,
+     :sync_blocking 0.9949933345433275},
+    :confidence 0.9949933345433275,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8857651877342966,
+    :noul 0.11423481226570345,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5946306553446892,
+    :noul 0.40536934465531077,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9099500030031114,
+    :noul 0.09004999699688866,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.14062209878013704,
+     :adequate 0.6509248692179169,
+     :rich 0.1799263403534894,
+     :stub_or_missing 0.028526691648456642},
+    :confidence 0.6509248692179169,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8224275243101015,
+    :noul 0.1775724756898985,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:update_or_mutate 0.9871775951103194,
+     :admin_iam 0.0010394885615144479,
+     :destructive 3.4060300066729584E-4,
+     :create_or_write 0.011097938524056411,
+     :read_only 3.4437480344235837E-4},
+    :confidence 0.9871775951103194,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:10.133998770Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.TopicAdminClient",
+  :method "updateTopic",
+  :low-confidence
+  [:has_java_only_caveats :has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9643679086520046,
+    :noul 0.9643679086520046,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9941162735907125,
+     :pure_local 7.208434561940417E-5,
+     :streaming_channel 3.171212269482963E-4,
+     :lazy_paged 5.216233161102799E-4,
+     :async_future 0.004972897520609367},
+    :confidence 0.9941162735907125,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7288005814618095,
+    :noul 0.27119941853819046,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.594785937581623,
+    :noul 0.594785937581623,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7885907578898984,
+    :noul 0.7885907578898984,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.36204986343616385,
+     :adequate 0.5272750501162439,
+     :minimal 0.09342492308430166,
+     :stub_or_missing 0.01725016336329053},
+    :confidence 0.5272750501162439,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6229822191737995,
+    :noul 0.37701778082620047,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:read_only 3.750033574315259E-4,
+     :admin_iam 0.002214917172597641,
+     :update_or_mutate 0.9859406723222478,
+     :create_or_write 0.010773669145017515,
+     :destructive 6.957380027054485E-4},
+    :confidence 0.9859406723222478,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:10.324068341Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient",
+  :method "validateMessage",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9749018899305478,
+    :noul 0.9749018899305478,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9972119039567067,
+     :pure_local 3.188789358589283E-4,
+     :streaming_channel 1.5595555157084108E-4,
+     :lazy_paged 3.997433817414985E-4,
+     :async_future 0.001913518174121982},
+    :confidence 0.9972119039567067,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8069667650065762,
+    :noul 0.19303323499342387,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8864432488253542,
+    :noul 0.8864432488253542,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6804545699496231,
+    :noul 0.6804545699496231,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:minimal 0.4559376673204162,
+     :rich 0.06976084483879867,
+     :stub_or_missing 0.3464689727905958,
+     :adequate 0.12783251505018936},
+    :confidence 0.4559376673204162,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9827065849963379,
+    :noul 0.017293415003662056,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9702508424934372,
+     :update_or_mutate 0.009898280496500444,
+     :admin_iam 9.8928019300332E-4,
+     :destructive 0.0012576213169385572,
+     :create_or_write 0.01760397550012056},
+    :confidence 0.9702508424934372,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:10.505811142Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient",
+  :method "validateSchema",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.976756746613101,
+    :noul 0.976756746613101,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 1.2147860020745324E-4,
+     :streaming_channel 1.2159636188718207E-4,
+     :sync_blocking 0.9963823781824994,
+     :lazy_paged 6.027883955081524E-4,
+     :async_future 0.0027717584598977306},
+    :confidence 0.9963823781824994,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8909076715953617,
+    :noul 0.10909232840463833,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9200514340627903,
+    :noul 0.9200514340627903,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5529817099330334,
+    :noul 0.4470182900669666,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.28664468508718216,
+     :rich 0.19857645174880517,
+     :adequate 0.2244636308947194,
+     :minimal 0.2903152322692934},
+    :confidence 0.2903152322692934,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9794257984667339,
+    :noul 0.02057420153326601,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 0.0012701305978874563,
+     :destructive 0.0016047964244246928,
+     :read_only 0.9566056061921412,
+     :update_or_mutate 0.020677147211255433,
+     :create_or_write 0.019842319574291212},
+    :confidence 0.9566056061921412,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:47:10.695707438Z"}
+ {:stage :enrich,
+  :facade gcp.pubsub/create-schema,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.pubsub/create-schema \\\"projects/my-project\\\" {:type \\\"AVRO\\\" :definition \\\"{\\\\\\\"type\\\\\\\":\\\\\\\"record\\\\\\\"...}\\\"} \\\"my-schema-id\\\")\", :errors [{:stage :arity, :symbol gcp.pubsub/create-schema, :args [\"projects/my-project\" {:type \"AVRO\", :definition \"{\\\"type\\\":\\\"record\\\"...}\"} \"my-schema-id\"], :message \"Invalid arguments to gcp.pubsub/create-schema (arity 3):\\n\\n  (gcp.pubsub/create-schema ✅ ❌ ✅)\\n\\nClosest matching signature:\\n\\n  (gcp.pubsub/create-schema <project> <schema> <schemaId>)\\n    where <project>  is :gcp.pubsub.SchemaService/project-path\\n          <schema>   is :gcp.pubsub.v1/Schema\\n          <schemaId> is string (min 1 chars)\\n\\n    ✅ <project>\\n    ❌ <schema>\\n        expected: :gcp.pubsub.v1/Schema\\n        matched:\\n          - recognized keys:\\n              - :definition ✅\\n              - :type ✅\\n          - :type: matched :enum\\n          - matched :fn\\n        errors:\\n          - :name — missing required key (expected string (min 1 chars))\\n    ✅ <schemaId>\\n\\nMore Info:\\n  (clojure.repl/doc gcp.pubsub/create-schema)\\n  (gcp.pubsub/discover :examples (quote create-schema))\\n  (gcp.global/get-schema :gcp.pubsub.SchemaService/project-path)\\n  (gcp.global/get-schema :gcp.pubsub.v1/Schema)\\n  (gcp.pubsub/discover :schema :gcp.pubsub.SchemaService/project-path {:depth 2})\\n  (gcp.pubsub/discover :schema :gcp.pubsub.v1/Schema {:depth 2})\"}]} {:stage :examples-code, :snippet \";; Create a schema providing project path, schema object, and schema ID directly\\n(gcp.pubsub/create-schema\\n  \\\"projects/my-project\\\"\\n  {:type \\\"AVRO\\\"\\n   :definition \\\"{\\\\\\\"type\\\\\\\":\\\\\\\"record\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"User\\\\\\\",\\\\\\\"fields\\\\\\\":[{\\\\\\\"name\\\\\\\":\\\\\\\"name\\\\\\\",\\\\\\\"type\\\\\\\":\\\\\\\"string\\\\\\\"}]}\\\"}\\n  \\\"my-schema\\\")\", :errors [{:stage :arity, :symbol gcp.pubsub/create-schema, :args [\"projects/my-project\" {:type \"AVRO\", :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"User\\\",\\\"fields\\\":[{\\\"name\\\":\\\"name\\\",\\\"type\\\":\\\"string\\\"}]}\"} \"my-schema\"], :message \"Invalid arguments to gcp.pubsub/create-schema (arity 3):\\n\\n  (gcp.pubsub/create-schema ✅ ❌ ✅)\\n\\nClosest matching signature:\\n\\n  (gcp.pubsub/create-schema <project> <schema> <schemaId>)\\n    where <project>  is :gcp.pubsub.SchemaService/project-path\\n          <schema>   is :gcp.pubsub.v1/Schema\\n          <schemaId> is string (min 1 chars)\\n\\n    ✅ <project>\\n    ❌ <schema>\\n        expected: :gcp.pubsub.v1/Schema\\n        matched:\\n          - recognized keys:\\n              - :definition ✅\\n              - :type ✅\\n          - :type: matched :enum\\n          - matched :fn\\n        errors:\\n          - :name — missing required key (expected string (min 1 chars))\\n    ✅ <schemaId>\\n\\nMore Info:\\n  (clojure.repl/doc gcp.pubsub/create-schema)\\n  (gcp.pubsub/discover :examples (quote create-schema))\\n  (gcp.global/get-schema :gcp.pubsub.SchemaService/project-path)\\n  (gcp.global/get-schema :gcp.pubsub.v1/Schema)\\n  (gcp.pubsub/discover :schema :gcp.pubsub.SchemaService/project-path {:depth 2})\\n  (gcp.pubsub/discover :schema :gcp.pubsub.v1/Schema {:depth 2})\"}]}]}",
+  :second-error
+  {:stage :verify,
+   :errors
+   [{:stage :preferred,
+     :snippet
+     "(gcp.pubsub/create-schema {:parent \"projects/my-project\" :schema {:name \"\" :type \"AVRO\" :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"User\\\",\\\"fields\\\":[{\\\"name\\\":\\\"id\\\",\\\"type\\\":\\\"string\\\"}]}\"} :schemaId \"my-schema\"})",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.pubsub/create-schema,
+       :args
+       [{:parent "projects/my-project",
+         :schema
+         {:name "",
+          :type "AVRO",
+          :definition
+          "{\"type\":\"record\",\"name\":\"User\",\"fields\":[{\"name\":\"id\",\"type\":\"string\"}]}"},
+         :schemaId "my-schema"}],
+       :message
+       "Invalid arguments to gcp.pubsub/create-schema (arity 1):\n\n  (gcp.pubsub/create-schema ❌)\n\nClosest matching signature:\n\n  (gcp.pubsub/create-schema <request>)\n    where <request> is :gcp.pubsub.v1/CreateSchemaRequest\n\n    ❌ <request>\n        expected: :gcp.pubsub.v1/CreateSchemaRequest\n        matched:\n          - recognized keys:\n              - :parent ✅\n              - :schema\n              - :schemaId ✅\n          - recognized keys at :schema:\n              - :definition ✅\n              - :name ❌ — should be at least 1 character (got \"\")\n              - :type ✅\n          - [:schema :type]: matched :enum\n          - :schema: matched :fn\n        implicated: {:schema {:name \"\"}}\n\nMore Info:\n  (clojure.repl/doc gcp.pubsub/create-schema)\n  (gcp.pubsub/discover :examples (quote create-schema))\n  (gcp.global/get-schema :gcp.pubsub.v1/CreateSchemaRequest)\n  (gcp.pubsub/discover :schema :gcp.pubsub.v1/CreateSchemaRequest {:depth 2})"}]}
+    {:stage :preferred,
+     :snippet
+     "(gcp.pubsub/create-schema \"projects/my-project\" {:name \"\" :type \"AVRO\" :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"User\\\",\\\"fields\\\":[{\\\"name\\\":\\\"id\\\",\\\"type\\\":\\\"string\\\"}]}\"} \"my-schema\")",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.pubsub/create-schema,
+       :args
+       ["projects/my-project"
+        {:name "",
+         :type "AVRO",
+         :definition
+         "{\"type\":\"record\",\"name\":\"User\",\"fields\":[{\"name\":\"id\",\"type\":\"string\"}]}"}
+        "my-schema"],
+       :message
+       "Invalid arguments to gcp.pubsub/create-schema (arity 3):\n\n  (gcp.pubsub/create-schema ✅ ❌ ✅)\n\nClosest matching signature:\n\n  (gcp.pubsub/create-schema <project> <schema> <schemaId>)\n    where <project>  is :gcp.pubsub.SchemaService/project-path\n          <schema>   is :gcp.pubsub.v1/Schema\n          <schemaId> is string (min 1 chars)\n\n    ✅ <project>\n    ❌ <schema>\n        expected: :gcp.pubsub.v1/Schema\n        matched:\n          - recognized keys:\n              - :definition ✅\n              - :name ❌ — should be at least 1 character (got \"\")\n              - :type ✅\n          - :type: matched :enum\n          - matched :fn\n        implicated: {:name \"\"}\n    ✅ <schemaId>\n\nMore Info:\n  (clojure.repl/doc gcp.pubsub/create-schema)\n  (gcp.pubsub/discover :examples (quote create-schema))\n  (gcp.global/get-schema :gcp.pubsub.SchemaService/project-path)\n  (gcp.global/get-schema :gcp.pubsub.v1/Schema)\n  (gcp.pubsub/discover :schema :gcp.pubsub.SchemaService/project-path {:depth 2})\n  (gcp.pubsub/discover :schema :gcp.pubsub.v1/Schema {:depth 2})"}]}
+    {:stage :examples-code,
+     :snippet
+     ";; Create an Avro schema using a request map\n(gcp.pubsub/create-schema\n  {:parent \"projects/my-project\"\n   :schema {:name \"\"\n            :type \"AVRO\"\n            :definition \"{\\\"type\\\":\\\"record\\\",\\\"name\\\":\\\"User\\\",\\\"fields\\\":[{\\\"name\\\":\\\"id\\\",\\\"type\\\":\\\"string\\\"}]}\"}\n   :schemaId \"user-schema\"})\n;; => {:name \"projects/my-project/schemas/user-schema\", :type \"AVRO\", :definition \"...\", :revisionId \"...\"}",
+     :errors
+     [{:stage :arity,
+       :symbol gcp.pubsub/create-schema,
+       :args
+       [{:parent "projects/my-project",
+         :schema
+         {:name "",
+          :type "AVRO",
+          :definition
+          "{\"type\":\"record\",\"name\":\"User\",\"fields\":[{\"name\":\"id\",\"type\":\"string\"}]}"},
+         :schemaId "user-schema"}],
+       :message
+       "Invalid arguments to gcp.pubsub/create-schema (arity 1):\n\n  (gcp.pubsub/create-schema ❌)\n\nClosest matching signature:\n\n  (gcp.pubsub/create-schema <request>)\n    where <request> is :gcp.pubsub.v1/CreateSchemaRequest\n\n    ❌ <request>\n        expected: :gcp.pubsub.v1/CreateSchemaRequest\n        matched:\n          - recognized keys:\n              - :parent ✅\n              - :schema\n              - :schemaId ✅\n          - recognized keys at :schema:\n              - :definition ✅\n              - :name ❌ — should be at least 1 character (got \"\")\n              - :type ✅\n          - [:schema :type]: matched :enum\n          - :schema: matched :fn\n        implicated: {:schema {:name \"\"}}\n\nMore Info:\n  (clojure.repl/doc gcp.pubsub/create-schema)\n  (gcp.pubsub/discover :examples (quote create-schema))\n  (gcp.global/get-schema :gcp.pubsub.v1/CreateSchemaRequest)\n  (gcp.pubsub/discover :schema :gcp.pubsub.v1/CreateSchemaRequest {:depth 2})"}]}]},
+  :recorded-at "2026-12-27T21:49:41.230946731Z"}
+ {:stage :enrich,
+  :facade gcp.pubsub/set-topic-iam-policy,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.pubsub/set-topic-iam-policy \\\"my-project\\\" \\\"my-topic\\\" {:etag #bytes \\\"...\\\" :version 1 :bindings []})\", :errors [{:stage :parse, :message \"No reader function for tag bytes\"}]} {:stage :preferred, :snippet \"(gcp.pubsub/set-topic-iam-policy \\\"projects/my-project/topics/my-topic\\\" {:etag #bytes \\\"...\\\" :version 1})]\", :errors [{:stage :parse, :message \"No reader function for tag bytes\"}]} {:stage :examples-code, :snippet \";; Set IAM policy on a topic using project and topic strings\\n(gcp.pubsub/set-topic-iam-policy \\\"my-project\\\" \\\"my-topic\\\" {:etag #bytes \\\"...\\\" :version 1 :bindings [{:role \\\"roles/pubsub.publisher\\\" :members [\\\"serviceAccount:my-sa@my-project.iam.gserviceaccount.com\\\"]}]})\\n;; => {:etag #bytes \\\"...\\\" :version 1 :bindings [...]}\", :errors [{:stage :parse, :message \"No reader function for tag bytes\"}]}]}",
+  :second-error
+  {:stage :qa,
+   :errors [{:metric :preserves_behavior, :value 0.4965131812678114}]},
+  :recorded-at "2026-12-27T21:49:41.560393296Z"}]

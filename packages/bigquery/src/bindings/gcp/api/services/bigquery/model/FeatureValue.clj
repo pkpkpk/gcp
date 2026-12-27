@@ -5,13 +5,13 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.FeatureValue"
    :gcp.dev/certification
-     {:base-seed 1796747418569
+     {:base-seed 1798404887872
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1796747418569 :standard 1796747418570 :stress 1796747418571}
+        {:smoke 1798404887872 :standard 1798404887873 :stress 1798404887874}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:30:20.151718722Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:54:49.291361713Z"}}
   (:require [gcp.api.services.bigquery.model.CategoricalValue :as
              CategoricalValue]
             [gcp.global :as global])

@@ -5,13 +5,13 @@
    :file-git-sha "237e9a307db588cbf40d4051fdc717970b6165be"
    :fqcn "com.google.genai.gaos.models.decisions.ScoreQuestionInstructions"
    :gcp.dev/certification
-     {:base-seed 1797598520605
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406114863
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598520605 :standard 1797598520606 :stress 1797598520607}
+        {:smoke 1798406114863 :standard 1798406114864 :stress 1798406114865}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:55:21.525267552Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:15:17.244162646Z"}}
   (:require [gcp.genai.gaos.models.decisions.DecisionInstructionContent :as
              DecisionInstructionContent]
             [gcp.global :as global])

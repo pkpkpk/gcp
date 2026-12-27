@@ -1,0 +1,1440 @@
+{"01b6ae43-9760-5624-b815-25c166d3459b"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Creates a job within the specified location.\"\n :preferred     [\"(gcp.scheduler/create-job {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}}})\"\n                 \"(gcp.scheduler/create-job nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}}})\"]\n :examples-code [\";; Create a new scheduled job\n(gcp.scheduler/create-job\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :job\n    {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\n     :schedule \\\"* * * * *\\\"\n     :timeZone \\\"Etc/UTC\\\"}}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Creates a job within the specified location.\"\n :preferred     [\"(gcp.scheduler/create-job {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}}})\"\n                 \"(gcp.scheduler/create-job nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}}})\"]\n :examples-code [\";; Create a new scheduled job\n(gcp.scheduler/create-job\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :job\n    {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\n     :schedule \\\"* * * * *\\\"\n     :timeZone \\\"Etc/UTC\\\"}}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Creates a job within the specified location.\"\n :preferred     [\"(gcp.scheduler/create-job {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}}})\"\n                 \"(gcp.scheduler/create-job nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}}})\"]\n :examples-code [\";; Create a new scheduled job\n(gcp.scheduler/create-job\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :job\n    {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\n     :schedule \\\"* * * * *\\\"\n     :timeZone \\\"Etc/UTC\\\"}}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 230,
+   :initialPromptTokenCount 3041,
+   :promptTokenCount 3041,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3041}],
+   :serviceTier "standard",
+   :totalTokenCount 3271},
+  :initialPromptTokenCount 3041,
+  :responseId "ytIva6yAA_ammtkPspTIiQ4",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Creates a job within the specified location.\"\n :preferred     [\"(gcp.scheduler/create-job {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}}})\"\n                 \"(gcp.scheduler/create-job nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}}})\"]\n :examples-code [\";; Create a new scheduled job\n(gcp.scheduler/create-job\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :job\n    {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\n     :schedule \\\"* * * * *\\\"\n     :timeZone \\\"Etc/UTC\\\"}}})\"]}\n```"},
+ "057ebca0-c39d-5070-9b1d-813741b0a132"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:3 0.25309584938582724,
+     :0 7.676562282557494E-4,
+     :1 0.00342681374945664,
+     :2 0.02643970009955042,
+     :4 0.7162699805369099},
+    :confidence 0.7162699805369099,
+    :score 3.680673684253679,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9057610331207334,
+    :noul 0.9057610331207334,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:3 0.3312781816450622,
+     :1 0.007905142894528396,
+     :4 0.6029621811647565,
+     :0 0.0018385818946431924,
+     :2 0.05601591240100959},
+    :confidence 0.6029621811647565,
+    :score 3.5256202372907604,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.953566235640488,
+    :noul 0.953566235640488,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9611219222958781,
+    :noul 0.9611219222958781,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2492}],
+   :totalInputTokens 2492,
+   :totalOutputTokens 0,
+   :totalTokens 2492}},
+ "073dfd9c-0115-5497-89fd-133d39bd4830"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary\n \"Updates an existing Cloud Scheduler job with new properties and returns the updated job.\"\n\n :pitfalls\n [\"If UpdateJob fails, the job may enter an UPDATE_FAILED state and cannot execute until retried successfully.\"\n  \"Output-only fields in the provided Job resource are ignored during update.\"]\n\n :preferred\n [\"(gcp.scheduler/update-job {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\"}})\"\n  \"(gcp.scheduler/update-job nil {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\"}})\"]\n\n :examples-code\n [\";; Update a job description using a 1-arg request map\\n(gcp.scheduler/update-job\\n {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\\n        :description \\\"Updated description\\\"}})\\n;; => {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\", :state :ENABLED}\"\n\n  \";; Update a job using default client (nil) and update mask\\n(gcp.scheduler/update-job\\n nil\\n {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\\n        :description \\\"Updated description\\\"}\\n  :updateMask [\\\"description\\\"]})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary\n \"Updates an existing Cloud Scheduler job with new properties and returns the updated job.\"\n\n :pitfalls\n [\"If UpdateJob fails, the job may enter an UPDATE_FAILED state and cannot execute until retried successfully.\"\n  \"Output-only fields in the provided Job resource are ignored during update.\"]\n\n :preferred\n [\"(gcp.scheduler/update-job {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\"}})\"\n  \"(gcp.scheduler/update-job nil {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\"}})\"]\n\n :examples-code\n [\";; Update a job description using a 1-arg request map\\n(gcp.scheduler/update-job\\n {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\\n        :description \\\"Updated description\\\"}})\\n;; => {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\", :state :ENABLED}\"\n\n  \";; Update a job using default client (nil) and update mask\\n(gcp.scheduler/update-job\\n nil\\n {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\\n        :description \\\"Updated description\\\"}\\n  :updateMask [\\\"description\\\"]})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary\n \"Updates an existing Cloud Scheduler job with new properties and returns the updated job.\"\n\n :pitfalls\n [\"If UpdateJob fails, the job may enter an UPDATE_FAILED state and cannot execute until retried successfully.\"\n  \"Output-only fields in the provided Job resource are ignored during update.\"]\n\n :preferred\n [\"(gcp.scheduler/update-job {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\"}})\"\n  \"(gcp.scheduler/update-job nil {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\"}})\"]\n\n :examples-code\n [\";; Update a job description using a 1-arg request map\\n(gcp.scheduler/update-job\\n {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\\n        :description \\\"Updated description\\\"}})\\n;; => {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\", :state :ENABLED}\"\n\n  \";; Update a job using default client (nil) and update mask\\n(gcp.scheduler/update-job\\n nil\\n {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\\n        :description \\\"Updated description\\\"}\\n  :updateMask [\\\"description\\\"]})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:45:06 GMT",
+    :server-timing "gfet4t7; dur=12860",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 339,
+   :initialPromptTokenCount 3759,
+   :promptTokenCount 3759,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3759}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 2228,
+   :totalTokenCount 6326},
+  :initialPromptTokenCount 3759,
+  :responseId "5tIva5rlBNCiuMYPxYPHsAc",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary\n \"Updates an existing Cloud Scheduler job with new properties and returns the updated job.\"\n\n :pitfalls\n [\"If UpdateJob fails, the job may enter an UPDATE_FAILED state and cannot execute until retried successfully.\"\n  \"Output-only fields in the provided Job resource are ignored during update.\"]\n\n :preferred\n [\"(gcp.scheduler/update-job {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\"}})\"\n  \"(gcp.scheduler/update-job nil {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\"}})\"]\n\n :examples-code\n [\";; Update a job description using a 1-arg request map\\n(gcp.scheduler/update-job\\n {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\\n        :description \\\"Updated description\\\"}})\\n;; => {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\", :description \\\"Updated description\\\", :state :ENABLED}\"\n\n  \";; Update a job using default client (nil) and update mask\\n(gcp.scheduler/update-job\\n nil\\n {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\\n        :description \\\"Updated description\\\"}\\n  :updateMask [\\\"description\\\"]})\"]}\n```"},
+ "0997fa19-ec52-5375-b674-a33d90edcea7"
+ {:answers
+  {:has_java_example
+   {:confidence 0.957449954096713,
+    :noul 0.957449954096713,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 3.0894072094606745E-4,
+     :streaming_channel 7.513404891590571E-5,
+     :async_future 0.0014162998305919316,
+     :lazy_paged 2.308564736405552E-4,
+     :sync_blocking 0.9979687689259055},
+    :confidence 0.9979687689259055,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8574820251062876,
+    :noul 0.1425179748937124,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7497790180782861,
+    :noul 0.7497790180782861,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8103147759821765,
+    :noul 0.1896852240178235,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:adequate 0.04938975117931896,
+     :minimal 0.2838614063178235,
+     :rich 0.02070946552663086,
+     :stub_or_missing 0.6460393769762267},
+    :confidence 0.6460393769762267,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9726285585003763,
+    :noul 0.02737144149962372,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:destructive 0.9988169995783039,
+     :create_or_write 1.4334509869088317E-4,
+     :admin_iam 3.6067879532401214E-5,
+     :read_only 3.792171916511227E-5,
+     :update_or_mutate 9.656657243077666E-4},
+    :confidence 0.9988169995783039,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1778}],
+   :totalInputTokens 1778,
+   :totalOutputTokens 0,
+   :totalTokens 1778}},
+ "0c7005ce-3707-5a2e-a9e3-b28ca26abd44"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9750740584002064,
+    :noul 0.9750740584002064,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 8.576782317433322E-4,
+     :sync_blocking 0.0393812686280939,
+     :pure_local 2.5849571764814655E-4,
+     :lazy_paged 0.9564038906561643,
+     :async_future 0.0030986667663502354},
+    :confidence 0.9564038906561643,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8612871307573534,
+    :noul 0.13871286924264659,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6056036273060146,
+    :noul 0.39439637269398536,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8257872320600337,
+    :noul 0.17421276793996626,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.019844496118710017,
+     :stub_or_missing 0.8107271380672076,
+     :minimal 0.14449816571778393,
+     :adequate 0.024930200096298434},
+    :confidence 0.8107271380672076,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9654450883328263,
+    :noul 0.034554911667173775,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 2.600033741167134E-5,
+     :admin_iam 9.685647197320246E-5,
+     :read_only 0.9995789161583098,
+     :create_or_write 1.089233786432403E-4,
+     :update_or_mutate 1.8930365366191543E-4},
+    :confidence 0.9995789161583098,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1919}],
+   :totalInputTokens 1919,
+   :totalOutputTokens 0,
+   :totalTokens 1919}},
+ "0e60f364-c77e-55de-aeba-862e5cbb1e89"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Resume a paused job, re-enabling its schedule.\"\n  :preferred\n  [\"(gcp.scheduler/resume-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n   \"(gcp.scheduler/resume-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n  :examples-code\n  [\";; Resume a job by its resource name\\n(gcp.scheduler/resume-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n   \";; Resume a job using a request map\\n(gcp.scheduler/resume-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Resume a paused job, re-enabling its schedule.\"\n  :preferred\n  [\"(gcp.scheduler/resume-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n   \"(gcp.scheduler/resume-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n  :examples-code\n  [\";; Resume a job by its resource name\\n(gcp.scheduler/resume-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n   \";; Resume a job using a request map\\n(gcp.scheduler/resume-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Resume a paused job, re-enabling its schedule.\"\n  :preferred\n  [\"(gcp.scheduler/resume-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n   \"(gcp.scheduler/resume-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n  :examples-code\n  [\";; Resume a job by its resource name\\n(gcp.scheduler/resume-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n   \";; Resume a job using a request map\\n(gcp.scheduler/resume-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 190,
+   :initialPromptTokenCount 2085,
+   :promptTokenCount 2085,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2085}],
+   :serviceTier "standard",
+   :totalTokenCount 2275},
+  :initialPromptTokenCount 2085,
+  :responseId "ytIva-WgA8SyqtsPz5nOqA4",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Resume a paused job, re-enabling its schedule.\"\n  :preferred\n  [\"(gcp.scheduler/resume-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n   \"(gcp.scheduler/resume-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n  :examples-code\n  [\";; Resume a job by its resource name\\n(gcp.scheduler/resume-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n   \";; Resume a job using a request map\\n(gcp.scheduler/resume-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n}\n```"},
+ "109cad3b-64b9-50b2-b174-0d2ba53e94e8"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9439675464583369,
+    :noul 0.9439675464583369,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 2.8781328483363422E-5,
+     :async_future 0.001177494947913772,
+     :sync_blocking 0.9985875138526339,
+     :lazy_paged 1.632013905076154E-4,
+     :pure_local 4.300848046121846E-5},
+    :confidence 0.9985875138526339,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7850507838698192,
+    :noul 0.21494921613018084,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9368563952956663,
+    :noul 0.9368563952956663,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7983171211084855,
+    :noul 0.7983171211084855,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.06959626944226632,
+     :adequate 0.4360877849946511,
+     :rich 0.47463634321958703,
+     :stub_or_missing 0.019679602343495365},
+    :confidence 0.47463634321958703,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5768382769500603,
+    :noul 0.5768382769500603,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 2.870590920697259E-4,
+     :read_only 1.9443108854745074E-4,
+     :destructive 3.564437529385427E-4,
+     :create_or_write 0.014323078255249025,
+     :update_or_mutate 0.9848389878111953},
+    :confidence 0.9848389878111953,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1788}],
+   :totalInputTokens 1788,
+   :totalOutputTokens 0,
+   :totalTokens 1788}},
+ "135bca30-3ffa-5d9f-9840-33ef44861e94"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Pauses a Cloud Scheduler job, stopping execution until re-enabled via resume-job.\"\n :preferred [\"(gcp.scheduler/pause-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n             \"(gcp.scheduler/pause-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n :examples-code [\";; Pause a job by name\n(gcp.scheduler/pause-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Pause a job using a request map\n(gcp.scheduler/pause-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Pauses a Cloud Scheduler job, stopping execution until re-enabled via resume-job.\"\n :preferred [\"(gcp.scheduler/pause-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n             \"(gcp.scheduler/pause-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n :examples-code [\";; Pause a job by name\n(gcp.scheduler/pause-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Pause a job using a request map\n(gcp.scheduler/pause-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Pauses a Cloud Scheduler job, stopping execution until re-enabled via resume-job.\"\n :preferred [\"(gcp.scheduler/pause-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n             \"(gcp.scheduler/pause-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n :examples-code [\";; Pause a job by name\n(gcp.scheduler/pause-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Pause a job using a request map\n(gcp.scheduler/pause-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 182,
+   :initialPromptTokenCount 2093,
+   :promptTokenCount 2093,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2093}],
+   :serviceTier "standard",
+   :totalTokenCount 2275},
+  :initialPromptTokenCount 2093,
+  :responseId "ytIva7vqAufyqtsP1Lu26Qg",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Pauses a Cloud Scheduler job, stopping execution until re-enabled via resume-job.\"\n :preferred [\"(gcp.scheduler/pause-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n             \"(gcp.scheduler/pause-job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n :examples-code [\";; Pause a job by name\n(gcp.scheduler/pause-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Pause a job using a request map\n(gcp.scheduler/pause-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]}\n```"},
+ "164d593c-27bc-501d-b730-0be9df2c5027"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary       \"Lists information about the supported locations for this service.\"\n :pitfalls      [\"Returns a lazy sequence; network errors may occur during iteration.\"]\n :preferred     [\"(gcp.scheduler/list-locations {:name \\\"projects/my-project\\\" :filter \\\"\\\" :pageSize 10 :pageToken \\\"\\\"})\"]\n :examples-code [\"(let [locations (gcp.scheduler/list-locations {:name \\\"projects/my-project\\\" :filter \\\"\\\" :pageSize 10 :pageToken \\\"\\\"})]\n   ;; => sequence of location maps\n   (first locations))\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary       \"Lists information about the supported locations for this service.\"\n :pitfalls      [\"Returns a lazy sequence; network errors may occur during iteration.\"]\n :preferred     [\"(gcp.scheduler/list-locations {:name \\\"projects/my-project\\\" :filter \\\"\\\" :pageSize 10 :pageToken \\\"\\\"})\"]\n :examples-code [\"(let [locations (gcp.scheduler/list-locations {:name \\\"projects/my-project\\\" :filter \\\"\\\" :pageSize 10 :pageToken \\\"\\\"})]\n   ;; => sequence of location maps\n   (first locations))\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary       \"Lists information about the supported locations for this service.\"\n :pitfalls      [\"Returns a lazy sequence; network errors may occur during iteration.\"]\n :preferred     [\"(gcp.scheduler/list-locations {:name \\\"projects/my-project\\\" :filter \\\"\\\" :pageSize 10 :pageToken \\\"\\\"})\"]\n :examples-code [\"(let [locations (gcp.scheduler/list-locations {:name \\\"projects/my-project\\\" :filter \\\"\\\" :pageSize 10 :pageToken \\\"\\\"})]\n   ;; => sequence of location maps\n   (first locations))\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 133,
+   :initialPromptTokenCount 1455,
+   :promptTokenCount 1455,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1455}],
+   :serviceTier "standard",
+   :totalTokenCount 1588},
+  :initialPromptTokenCount 1455,
+  :responseId "ytIva9joAvOkmtkP97vUiQc",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary       \"Lists information about the supported locations for this service.\"\n :pitfalls      [\"Returns a lazy sequence; network errors may occur during iteration.\"]\n :preferred     [\"(gcp.scheduler/list-locations {:name \\\"projects/my-project\\\" :filter \\\"\\\" :pageSize 10 :pageToken \\\"\\\"})\"]\n :examples-code [\"(let [locations (gcp.scheduler/list-locations {:name \\\"projects/my-project\\\" :filter \\\"\\\" :pageSize 10 :pageToken \\\"\\\"})]\n   ;; => sequence of location maps\n   (first locations))\"]}\n```"},
+ "16cc9b9a-6d2b-5a47-aac1-7dff9cc0a483"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Creates a Cloud Scheduler job in the specified location.\",\n :pitfalls [\"Parent path must follow the format `projects/PROJECT_ID/locations/LOCATION_ID`.\"\n            \"If specified, the job name must be unique within the location; otherwise, Cloud Scheduler generates a random name.\"],\n :preferred [\"(gcp.scheduler/create-job {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"\n            \"(gcp.scheduler/create-job nil {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"],\n :examples-code [\";; Create a job in a given location with default client\n(gcp.scheduler/create-job {:parent \\\"projects/my-project/locations/us-central1\\\"\n                           :job {:description \\\"Daily background task\\\"}})\"\n                 \";; Create a job using explicit client and target location\n(gcp.scheduler/create-job nil {:parent \\\"projects/my-project/locations/us-central1\\\"\n                               :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"],\n :stage 0}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Creates a Cloud Scheduler job in the specified location.\",\n :pitfalls [\"Parent path must follow the format `projects/PROJECT_ID/locations/LOCATION_ID`.\"\n            \"If specified, the job name must be unique within the location; otherwise, Cloud Scheduler generates a random name.\"],\n :preferred [\"(gcp.scheduler/create-job {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"\n            \"(gcp.scheduler/create-job nil {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"],\n :examples-code [\";; Create a job in a given location with default client\n(gcp.scheduler/create-job {:parent \\\"projects/my-project/locations/us-central1\\\"\n                           :job {:description \\\"Daily background task\\\"}})\"\n                 \";; Create a job using explicit client and target location\n(gcp.scheduler/create-job nil {:parent \\\"projects/my-project/locations/us-central1\\\"\n                               :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"],\n :stage 0}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Creates a Cloud Scheduler job in the specified location.\",\n :pitfalls [\"Parent path must follow the format `projects/PROJECT_ID/locations/LOCATION_ID`.\"\n            \"If specified, the job name must be unique within the location; otherwise, Cloud Scheduler generates a random name.\"],\n :preferred [\"(gcp.scheduler/create-job {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"\n            \"(gcp.scheduler/create-job nil {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"],\n :examples-code [\";; Create a job in a given location with default client\n(gcp.scheduler/create-job {:parent \\\"projects/my-project/locations/us-central1\\\"\n                           :job {:description \\\"Daily background task\\\"}})\"\n                 \";; Create a job using explicit client and target location\n(gcp.scheduler/create-job nil {:parent \\\"projects/my-project/locations/us-central1\\\"\n                               :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"],\n :stage 0}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:44:49 GMT",
+    :server-timing "gfet4t7; dur=8365",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 311,
+   :initialPromptTokenCount 3572,
+   :promptTokenCount 3572,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3572}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1423,
+   :totalTokenCount 5306},
+  :initialPromptTokenCount 3572,
+  :responseId "2dIva5q9CvKEytMPmfajgQw",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Creates a Cloud Scheduler job in the specified location.\",\n :pitfalls [\"Parent path must follow the format `projects/PROJECT_ID/locations/LOCATION_ID`.\"\n            \"If specified, the job name must be unique within the location; otherwise, Cloud Scheduler generates a random name.\"],\n :preferred [\"(gcp.scheduler/create-job {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"\n            \"(gcp.scheduler/create-job nil {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"],\n :examples-code [\";; Create a job in a given location with default client\n(gcp.scheduler/create-job {:parent \\\"projects/my-project/locations/us-central1\\\"\n                           :job {:description \\\"Daily background task\\\"}})\"\n                 \";; Create a job using explicit client and target location\n(gcp.scheduler/create-job nil {:parent \\\"projects/my-project/locations/us-central1\\\"\n                               :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"],\n :stage 0}\n```"},
+ "17552a7b-9a2a-5505-93e7-bb085f1cfe31"
+ {:answers
+  {:idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure."},
+    :probabilities
+    {:4 0.6279174820978999,
+     :1 0.016107189436237068,
+     :2 0.06358705239537386,
+     :0 0.003998338422046984,
+     :3 0.2883899376484423},
+    :confidence 0.6279174820978999,
+    :score 3.5201210355639114,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9563188414576829,
+    :noul 0.9563188414576829,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:0 0.0021788034892767207,
+     :4 0.7485150735697504,
+     :2 0.03488041016710815,
+     :3 0.2064654605764522,
+     :1 0.00796025219741252},
+    :confidence 0.7485150735697504,
+    :score 3.691177748539987,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.844952137529184,
+    :noul 0.844952137529184,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9609733439248795,
+    :noul 0.9609733439248795,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1754}],
+   :totalInputTokens 1754,
+   :totalOutputTokens 0,
+   :totalTokens 1754}},
+ "17a3b64b-9ef4-524d-bb78-9fc8920e21ba"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9640378697512657,
+    :noul 0.9640378697512657,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9659490212334886,
+    :noul 0.9659490212334886,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details.",
+     :0 "Cannot determine required arguments or keys.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:4 0.7851096026372059,
+     :2 0.026366269855430433,
+     :3 0.18035335777412906,
+     :0 0.0020749660954077495,
+     :1 0.006095803637826883},
+    :confidence 0.7851096026372059,
+    :score 3.7403268272198984,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:3 0.2936512586865479,
+     :0 0.003617890382698927,
+     :1 0.01106976232041778,
+     :4 0.6285498911947119,
+     :2 0.06311119741562345},
+    :confidence 0.6285498911947119,
+    :score 3.5324454979901563,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.915304531730259,
+    :noul 0.915304531730259,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2040}],
+   :totalInputTokens 2040,
+   :totalOutputTokens 0,
+   :totalTokens 2040}},
+ "1b2c2bc4-3fa0-5a99-9a5c-d54e70a7f906"
+ {:answers
+  {:idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:4 0.62947093238523,
+     :1 0.010148054547031772,
+     :2 0.059045715071475026,
+     :0 0.003734414355964726,
+     :3 0.2976008836402985},
+    :confidence 0.62947093238523,
+    :score 3.538925865151797,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9292600179482621,
+    :noul 0.9292600179482621,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:2 0.01642281026545076,
+     :1 0.0027656410846554043,
+     :3 0.15842546730586907,
+     :0 7.046202787310528E-4,
+     :4 0.8216814610652937},
+    :confidence 0.8216814610652937,
+    :score 3.797613507794339,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9693751321320875,
+    :noul 0.9693751321320875,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9586389410269996,
+    :noul 0.9586389410269996,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2045}],
+   :totalInputTokens 2045,
+   :totalOutputTokens 0,
+   :totalTokens 2045}},
+ "1c83340f-c267-536a-83e6-b81f09709b10"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9722338527992421,
+    :noul 0.9722338527992421,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:3 0.3095252501585961,
+     :1 0.029522868784228586,
+     :4 0.5582213512472773,
+     :2 0.09686788180758411,
+     :0 0.005862648002313884},
+    :confidence 0.5582213512472773,
+    :score 3.3847197878642943,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :0 "Broken or unidiomatic Clojure."},
+    :probabilities
+    {:0 0.008393062310375718,
+     :4 0.5275079329270445,
+     :2 0.09881266271389248,
+     :1 0.02494447111489866,
+     :3 0.3403418709337887},
+    :confidence 0.5275079329270445,
+    :score 3.3536271410522276,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8666541389309043,
+    :noul 0.8666541389309043,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9420803157669314,
+    :noul 0.9420803157669314,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 4771}],
+   :totalInputTokens 4771,
+   :totalOutputTokens 0,
+   :totalTokens 4771}},
+ "1def3ae5-6370-5aff-8257-7a0e58810cfe"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9867901670537964,
+    :noul 0.9867901670537964,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.003429303900278836,
+     :streaming_channel 6.722051310959976E-4,
+     :pure_local 2.8110595283795315E-4,
+     :sync_blocking 0.05273103973199919,
+     :lazy_paged 0.942886345283788},
+    :confidence 0.942886345283788,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7714963502415831,
+    :noul 0.22850364975841686,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8358999957482885,
+    :noul 0.8358999957482885,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5821533262085143,
+    :noul 0.5821533262085143,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:stub_or_missing 0.5974011873366699,
+     :minimal 0.30297634598087353,
+     :rich 0.061199838065195175,
+     :adequate 0.03842262861726141},
+    :confidence 0.5974011873366699,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9574403944746102,
+    :noul 0.042559605525389795,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 3.600603388133158E-4,
+     :update_or_mutate 5.01475721545555E-4,
+     :create_or_write 9.124494566462814E-4,
+     :read_only 0.9980776629287872,
+     :destructive 1.483515542077563E-4},
+    :confidence 0.9980776629287872,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1565}],
+   :totalInputTokens 1565,
+   :totalOutputTokens 0,
+   :totalTokens 1565}},
+ "1e3de62c-7cc5-5e4a-bc27-030a43e9b8eb"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9649915863483362,
+    :noul 0.9649915863483362,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose."},
+    :probabilities
+    {:3 0.3069282863079335,
+     :4 0.6125761356281594,
+     :1 0.011316892038085814,
+     :2 0.06612769821619656,
+     :0 0.0030509878096247715},
+    :confidence 0.6125761356281594,
+    :score 3.5146616899069167,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9417304390606883,
+    :noul 0.9417304390606883,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9560757549403129,
+    :noul 0.9560757549403129,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:2 0.0320047856541832,
+     :3 0.23222669162677173,
+     :4 0.7278796844251523,
+     :0 0.0014553110037298237,
+     :1 0.006433527290162852},
+    :confidence 0.7278796844251523,
+    :score 3.6786419111794535,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1923}],
+   :totalInputTokens 1923,
+   :totalOutputTokens 0,
+   :totalTokens 1923}},
+ "1f77df90-4629-5677-8a99-0bade5ea578d"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Gets information about a location.\"\n  :preferred\n  [\"(gcp.scheduler/get-location \\\"projects/my-project/locations/us-central1\\\")\"\n   \"(gcp.scheduler/get-location nil {:name \\\"projects/my-project/locations/us-central1\\\"})\"]\n  :examples-code\n  [\";; Get location details\n(gcp.scheduler/get-location \\\"projects/my-project/locations/us-central1\\\")\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Gets information about a location.\"\n  :preferred\n  [\"(gcp.scheduler/get-location \\\"projects/my-project/locations/us-central1\\\")\"\n   \"(gcp.scheduler/get-location nil {:name \\\"projects/my-project/locations/us-central1\\\"})\"]\n  :examples-code\n  [\";; Get location details\n(gcp.scheduler/get-location \\\"projects/my-project/locations/us-central1\\\")\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Gets information about a location.\"\n  :preferred\n  [\"(gcp.scheduler/get-location \\\"projects/my-project/locations/us-central1\\\")\"\n   \"(gcp.scheduler/get-location nil {:name \\\"projects/my-project/locations/us-central1\\\"})\"]\n  :examples-code\n  [\";; Get location details\n(gcp.scheduler/get-location \\\"projects/my-project/locations/us-central1\\\")\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 119,
+   :initialPromptTokenCount 1257,
+   :promptTokenCount 1257,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1257}],
+   :serviceTier "standard",
+   :totalTokenCount 1376},
+  :initialPromptTokenCount 1257,
+  :responseId "ytIva6vvApiiqtsPg-LPsQc",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Gets information about a location.\"\n  :preferred\n  [\"(gcp.scheduler/get-location \\\"projects/my-project/locations/us-central1\\\")\"\n   \"(gcp.scheduler/get-location nil {:name \\\"projects/my-project/locations/us-central1\\\"})\"]\n  :examples-code\n  [\";; Get location details\n(gcp.scheduler/get-location \\\"projects/my-project/locations/us-central1\\\")\"]\n}\n```"},
+ "21ba6c6a-32a0-5ca7-81dc-08d8bc3b2e5e"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9690774311250895,
+    :noul 0.9690774311250895,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9869390791182732,
+     :pure_local 1.54997096160913E-4,
+     :async_future 0.01240855158489598,
+     :streaming_channel 1.0978557434554377E-4,
+     :lazy_paged 3.8758662632453915E-4},
+    :confidence 0.9869390791182732,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8740356701414412,
+    :noul 0.12596432985855877,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8114782628703098,
+    :noul 0.8114782628703098,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6975305315315956,
+    :noul 0.30246946846840433,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:rich 0.4138127964925936,
+     :stub_or_missing 0.0321371570239691,
+     :minimal 0.07529252428776538,
+     :adequate 0.4787575221956721},
+    :confidence 0.4787575221956721,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.959068710446549,
+    :noul 0.04093128955345102,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 0.016048490727115935,
+     :update_or_mutate 0.8725405820123371,
+     :read_only 0.02288642133289715,
+     :create_or_write 0.0869828272247707,
+     :admin_iam 0.0015416787028792137},
+    :confidence 0.8725405820123371,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1818}],
+   :totalInputTokens 1818,
+   :totalOutputTokens 0,
+   :totalTokens 1818}},
+ "21df5d38-f776-5edf-b7d1-e7c7d1e5c287"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n :summary \"Lists jobs in a given location.\"\n :preferred\n [\"(gcp.scheduler/list-jobs \\\"projects/my-project/locations/us-central1\\\")\"\n  \"(gcp.scheduler/list-jobs {:parent \\\"projects/my-project/locations/us-central1\\\" :pageSize 500})\"]\n :examples-code\n [\";; List jobs in a location\\n(gcp.scheduler/list-jobs \\\"projects/my-project/locations/us-central1\\\")\"\n  \";; List jobs with pagination options\\n(gcp.scheduler/list-jobs {:parent \\\"projects/my-project/locations/us-central1\\\" :pageSize 500 :pageToken \\\"token\\\"})\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n :summary \"Lists jobs in a given location.\"\n :preferred\n [\"(gcp.scheduler/list-jobs \\\"projects/my-project/locations/us-central1\\\")\"\n  \"(gcp.scheduler/list-jobs {:parent \\\"projects/my-project/locations/us-central1\\\" :pageSize 500})\"]\n :examples-code\n [\";; List jobs in a location\\n(gcp.scheduler/list-jobs \\\"projects/my-project/locations/us-central1\\\")\"\n  \";; List jobs with pagination options\\n(gcp.scheduler/list-jobs {:parent \\\"projects/my-project/locations/us-central1\\\" :pageSize 500 :pageToken \\\"token\\\"})\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n :summary \"Lists jobs in a given location.\"\n :preferred\n [\"(gcp.scheduler/list-jobs \\\"projects/my-project/locations/us-central1\\\")\"\n  \"(gcp.scheduler/list-jobs {:parent \\\"projects/my-project/locations/us-central1\\\" :pageSize 500})\"]\n :examples-code\n [\";; List jobs in a location\\n(gcp.scheduler/list-jobs \\\"projects/my-project/locations/us-central1\\\")\"\n  \";; List jobs with pagination options\\n(gcp.scheduler/list-jobs {:parent \\\"projects/my-project/locations/us-central1\\\" :pageSize 500 :pageToken \\\"token\\\"})\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 172,
+   :initialPromptTokenCount 2768,
+   :promptTokenCount 2768,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2768}],
+   :serviceTier "standard",
+   :totalTokenCount 2940},
+  :initialPromptTokenCount 2768,
+  :responseId "ytIva4bnAqzjqtsPkd6QqQ4",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n :summary \"Lists jobs in a given location.\"\n :preferred\n [\"(gcp.scheduler/list-jobs \\\"projects/my-project/locations/us-central1\\\")\"\n  \"(gcp.scheduler/list-jobs {:parent \\\"projects/my-project/locations/us-central1\\\" :pageSize 500})\"]\n :examples-code\n [\";; List jobs in a location\\n(gcp.scheduler/list-jobs \\\"projects/my-project/locations/us-central1\\\")\"\n  \";; List jobs with pagination options\\n(gcp.scheduler/list-jobs {:parent \\\"projects/my-project/locations/us-central1\\\" :pageSize 500 :pageToken \\\"token\\\"})\"]\n}\n```"},
+ "295445ef-7c04-5efd-8352-f220e74739a0"
+ {:answers
+  {:has_java_example
+   {:confidence 0.967424004773577,
+    :noul 0.967424004773577,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 2.6661018152199603E-5,
+     :sync_blocking 0.99888883739221,
+     :async_future 9.143062996007526E-4,
+     :pure_local 1.6424562260550768E-5,
+     :lazy_paged 1.5377072777647433E-4},
+    :confidence 0.99888883739221,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8196858886889239,
+    :noul 0.18031411131107608,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7019634432231372,
+    :noul 0.7019634432231372,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6064291111565517,
+    :noul 0.6064291111565517,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.011699816441380514,
+     :minimal 0.03898224653817853,
+     :rich 0.6579817337254152,
+     :adequate 0.29133620329502563},
+    :confidence 0.6579817337254152,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5606938713460226,
+    :noul 0.4393061286539774,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:admin_iam 5.58686888439857E-4,
+     :create_or_write 0.004214385729202061,
+     :read_only 0.0013352039634809871,
+     :destructive 0.004814108850020585,
+     :update_or_mutate 0.9890776145688565},
+    :confidence 0.9890776145688565,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1916}],
+   :totalInputTokens 1916,
+   :totalOutputTokens 0,
+   :totalTokens 1916}},
+ "2a134362-ca36-5301-a60e-448643171bd7"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9633576474832329,
+    :noul 0.9633576474832329,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 3.4221122620164724E-5,
+     :lazy_paged 4.7151975416810025E-4,
+     :sync_blocking 0.9984620063780661,
+     :pure_local 6.233844523253069E-5,
+     :async_future 9.699142999129786E-4},
+    :confidence 0.9984620063780661,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8455072230726487,
+    :noul 0.1544927769273513,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.535839271502456,
+    :noul 0.46416072849754403,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7059477158353114,
+    :noul 0.2940522841646886,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.038312405550850984,
+     :stub_or_missing 0.5554662919718005,
+     :adequate 0.0716206972566784,
+     :minimal 0.3346006052206701},
+    :confidence 0.5554662919718005,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9755661158838336,
+    :noul 0.024433884116166413,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 3.598077161518549E-4,
+     :read_only 0.9994418524216145,
+     :create_or_write 1.5030125165090965E-4,
+     :admin_iam 3.254282825995057E-5,
+     :destructive 1.549578232264737E-5},
+    :confidence 0.9994418524216145,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1785}],
+   :totalInputTokens 1785,
+   :totalOutputTokens 0,
+   :totalTokens 1785}},
+ "2a3a9361-8599-58c4-a464-d0227fda5dd1"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n :summary \"Gets a Cloud Scheduler job by name.\"\n :preferred\n [\"(gcp.scheduler/get-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  \"(gcp.scheduler/get-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]\n :examples-code\n [\";; Get a job by its resource name string\n(gcp.scheduler/get-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  \";; Get a job using a request map\n(gcp.scheduler/get-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n :summary \"Gets a Cloud Scheduler job by name.\"\n :preferred\n [\"(gcp.scheduler/get-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  \"(gcp.scheduler/get-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]\n :examples-code\n [\";; Get a job by its resource name string\n(gcp.scheduler/get-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  \";; Get a job using a request map\n(gcp.scheduler/get-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n :summary \"Gets a Cloud Scheduler job by name.\"\n :preferred\n [\"(gcp.scheduler/get-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  \"(gcp.scheduler/get-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]\n :examples-code\n [\";; Get a job by its resource name string\n(gcp.scheduler/get-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  \";; Get a job using a request map\n(gcp.scheduler/get-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 183,
+   :initialPromptTokenCount 1935,
+   :promptTokenCount 1935,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1935}],
+   :serviceTier "standard",
+   :totalTokenCount 2118},
+  :initialPromptTokenCount 1935,
+  :responseId "ytIva_TzApmGqtsP2eyGoAc",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n :summary \"Gets a Cloud Scheduler job by name.\"\n :preferred\n [\"(gcp.scheduler/get-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  \"(gcp.scheduler/get-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]\n :examples-code\n [\";; Get a job by its resource name string\n(gcp.scheduler/get-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  \";; Get a job using a request map\n(gcp.scheduler/get-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]\n}\n```"},
+ "2a649b34-03bb-58e3-ade7-3486d54dea6d"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9584357291168095,
+    :noul 0.9584357291168095,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9064532851405718,
+    :noul 0.9064532851405718,
+    :type "noul"},
+   :valid_edn_keys
+   {:confidence 0.827586926048795,
+    :noul 0.827586926048795,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:1 "Readable but awkward or overly verbose.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:0 0.005593131182096375,
+     :1 0.020629945013973836,
+     :3 0.3614838749799041,
+     :4 0.51194685569957,
+     :2 0.10034619312445572},
+    :confidence 0.51194685569957,
+    :score 3.353561379000878,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :3 "Agent can likely succeed on first try with minor care."},
+    :probabilities
+    {:1 0.014955370164449911,
+     :4 0.6305786603734085,
+     :2 0.06685574551707489,
+     :0 0.0039028522634552095,
+     :3 0.2837073716816115},
+    :confidence 0.6305786603734085,
+    :score 3.522103617737068,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1837}],
+   :totalInputTokens 1837,
+   :totalOutputTokens 0,
+   :totalTokens 1837}},
+ "2b47b8a1-b929-5c61-b865-965407d05081"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9764144011350838,
+    :noul 0.9764144011350838,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 1.5853222549134225E-4,
+     :async_future 0.0029922708489166627,
+     :sync_blocking 0.9960967918108887,
+     :lazy_paged 6.206746171234321E-4,
+     :streaming_channel 1.317304975798983E-4},
+    :confidence 0.9960967918108887,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8158911389306196,
+    :noul 0.18410886106938038,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7750921346805425,
+    :noul 0.7750921346805425,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7729905230131979,
+    :noul 0.7729905230131979,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:minimal 0.31974701854519216,
+     :adequate 0.25611273843522725,
+     :rich 0.16654356685473903,
+     :stub_or_missing 0.25759667616484166},
+    :confidence 0.31974701854519216,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9280248701409777,
+    :noul 0.07197512985902235,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:update_or_mutate 0.005330344259965047,
+     :read_only 1.1259490162782985E-4,
+     :admin_iam 3.956824001204505E-4,
+     :destructive 2.6982564861540787E-4,
+     :create_or_write 0.9938915527896712},
+    :confidence 0.9938915527896712,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1908}],
+   :totalInputTokens 1908,
+   :totalOutputTokens 0,
+   :totalTokens 1908}},
+ "2dddc9b2-8486-5629-964a-7521b0e3962c"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9655567265207055,
+    :noul 0.9655567265207055,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9983369877875344,
+     :streaming_channel 3.294673022890816E-5,
+     :async_future 0.0012359579641693787,
+     :lazy_paged 2.7861668198721174E-4,
+     :pure_local 1.1549083607998184E-4},
+    :confidence 0.9983369877875344,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.855402636678896,
+    :noul 0.1445973633211039,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.798590415023802,
+    :noul 0.798590415023802,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6450391218792759,
+    :noul 0.3549608781207241,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.029177902112729234,
+     :rich 0.5816817024277111,
+     :adequate 0.3354631689205495,
+     :minimal 0.053677226539010074},
+    :confidence 0.5816817024277111,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.752827688265215,
+    :noul 0.24717231173478504,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:read_only 0.0014467759168058276,
+     :update_or_mutate 0.9798787981540034,
+     :destructive 0.0034876362075720634,
+     :create_or_write 0.014334985009934017,
+     :admin_iam 8.518047116848277E-4},
+    :confidence 0.9798787981540034,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1914}],
+   :totalInputTokens 1914,
+   :totalOutputTokens 0,
+   :totalTokens 1914}},
+ "2de2a160-e8a8-596d-af9f-c5492cef457a"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Deletes a Cloud Scheduler job.\"\n  :preferred [\n    \"(gcp.scheduler/delete-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.scheduler/delete-job nil {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Delete a job by name\\n(gcp.scheduler/delete-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  ]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Deletes a Cloud Scheduler job.\"\n  :preferred [\n    \"(gcp.scheduler/delete-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.scheduler/delete-job nil {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Delete a job by name\\n(gcp.scheduler/delete-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  ]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Deletes a Cloud Scheduler job.\"\n  :preferred [\n    \"(gcp.scheduler/delete-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.scheduler/delete-job nil {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Delete a job by name\\n(gcp.scheduler/delete-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  ]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 147,
+   :initialPromptTokenCount 1920,
+   :promptTokenCount 1920,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1920}],
+   :serviceTier "standard",
+   :totalTokenCount 2067},
+  :initialPromptTokenCount 1920,
+  :responseId "ytIva937Av6ImtkPuaSusQk",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Deletes a Cloud Scheduler job.\"\n  :preferred [\n    \"(gcp.scheduler/delete-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.scheduler/delete-job nil {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Delete a job by name\\n(gcp.scheduler/delete-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n  ]\n}\n```"},
+ "3061c93c-597c-5e41-9e7a-fe4d8b1f5436"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Updates an existing Cloud Scheduler job. Returns the updated job.\"\n :pitfalls [\"If the job does not exist, a NOT_FOUND error is returned.\"\n            \"If the update fails, the job may enter an UPDATE_FAILED state; retry until successful.\"]\n :preferred [\"(gcp.scheduler/update-job {:request {:job {:name \\\"projects/p/locations/l/graph/jobs/j\\\"}}})\"\n             \"(gcp.scheduler/update-job nil {:request {:job {:name \\\"projects/p/locations/l/graph/jobs/j\\\"}}})\"]\n :examples-code [\";; Update an existing job with a new description\n(gcp.scheduler/update-job\n {:request\n  {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\n         :description \\\"Updated description\\\"}\n   :updateMask {:paths [\\\"description\\\"]}}})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Updates an existing Cloud Scheduler job. Returns the updated job.\"\n :pitfalls [\"If the job does not exist, a NOT_FOUND error is returned.\"\n            \"If the update fails, the job may enter an UPDATE_FAILED state; retry until successful.\"]\n :preferred [\"(gcp.scheduler/update-job {:request {:job {:name \\\"projects/p/locations/l/graph/jobs/j\\\"}}})\"\n             \"(gcp.scheduler/update-job nil {:request {:job {:name \\\"projects/p/locations/l/graph/jobs/j\\\"}}})\"]\n :examples-code [\";; Update an existing job with a new description\n(gcp.scheduler/update-job\n {:request\n  {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\n         :description \\\"Updated description\\\"}\n   :updateMask {:paths [\\\"description\\\"]}}})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Updates an existing Cloud Scheduler job. Returns the updated job.\"\n :pitfalls [\"If the job does not exist, a NOT_FOUND error is returned.\"\n            \"If the update fails, the job may enter an UPDATE_FAILED state; retry until successful.\"]\n :preferred [\"(gcp.scheduler/update-job {:request {:job {:name \\\"projects/p/locations/l/graph/jobs/j\\\"}}})\"\n             \"(gcp.scheduler/update-job nil {:request {:job {:name \\\"projects/p/locations/l/graph/jobs/j\\\"}}})\"]\n :examples-code [\";; Update an existing job with a new description\n(gcp.scheduler/update-job\n {:request\n  {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\n         :description \\\"Updated description\\\"}\n   :updateMask {:paths [\\\"description\\\"]}}})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 212,
+   :initialPromptTokenCount 2858,
+   :promptTokenCount 2858,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 2858}],
+   :serviceTier "standard",
+   :totalTokenCount 3070},
+  :initialPromptTokenCount 2858,
+  :responseId "ytIva6-tA-fyqtsP1Lu26Qg",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Updates an existing Cloud Scheduler job. Returns the updated job.\"\n :pitfalls [\"If the job does not exist, a NOT_FOUND error is returned.\"\n            \"If the update fails, the job may enter an UPDATE_FAILED state; retry until successful.\"]\n :preferred [\"(gcp.scheduler/update-job {:request {:job {:name \\\"projects/p/locations/l/graph/jobs/j\\\"}}})\"\n             \"(gcp.scheduler/update-job nil {:request {:job {:name \\\"projects/p/locations/l/graph/jobs/j\\\"}}})\"]\n :examples-code [\";; Update an existing job with a new description\n(gcp.scheduler/update-job\n {:request\n  {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"\n         :description \\\"Updated description\\\"}\n   :updateMask {:paths [\\\"description\\\"]}}})\"]}\n```"},
+ "37559c5d-5308-576d-ad24-5b9b3faaeea5"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9584828772449471,
+    :noul 0.9584828772449471,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 8.115820656816968E-4,
+     :sync_blocking 0.9980912689552308,
+     :pure_local 1.8629529129601132E-4,
+     :streaming_channel 1.1362140841292098E-4,
+     :async_future 7.97232279378605E-4},
+    :confidence 0.9980912689552308,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7289827180105155,
+    :noul 0.27101728198948455,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5843219705225373,
+    :noul 0.41567802947746274,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5101995188538757,
+    :noul 0.48980048114612434,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.4133131482654183,
+     :stub_or_missing 0.49748314370940894,
+     :adequate 0.04974848179864311,
+     :rich 0.03945522622652974},
+    :confidence 0.49748314370940894,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9831010965936303,
+    :noul 0.016898903406369653,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 4.0523960190756806E-4,
+     :admin_iam 1.9735190412970227E-4,
+     :read_only 0.9989624372240881,
+     :destructive 4.7998241227000286E-5,
+     :update_or_mutate 3.869730286476611E-4},
+    :confidence 0.9989624372240881,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 1398}],
+   :totalInputTokens 1398,
+   :totalOutputTokens 0,
+   :totalTokens 1398}},
+ "3c1ac675-c18e-5bd3-8cdf-29767783981f"
+ {:answers
+  {:first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity."},
+    :probabilities
+    {:4 0.7515253729057143,
+     :2 0.03092145306636263,
+     :3 0.2099234534457875,
+     :0 0.0013658581676739244,
+     :1 0.00626386241446172},
+    :confidence 0.7515253729057143,
+    :score 3.7039786205074066,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.9637071407280178,
+    :noul 0.9637071407280178,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :1 "Readable but awkward or overly verbose.",
+     :0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:3 0.31355357025059327,
+     :2 0.09136963491929093,
+     :4 0.5683680960307,
+     :0 0.006335993319828427,
+     :1 0.020372705479587267},
+    :confidence 0.5683680960307,
+    :score 3.417245070192749,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.918894699134005,
+    :noul 0.918894699134005,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9663780822589241,
+    :noul 0.9663780822589241,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2073}],
+   :totalInputTokens 2073,
+   :totalOutputTokens 0,
+   :totalTokens 2073}},
+ "3c9975a0-b79d-5cb8-a360-d95ea5e265c6"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9649137392394028,
+    :noul 0.9649137392394028,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.948715249976121,
+    :noul 0.948715249976121,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :1 "Missing critical shape or discriminator details.",
+     :0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:1 0.009191666020381397,
+     :3 0.24099561177075812,
+     :4 0.6989818620881993,
+     :2 0.048409466262665304,
+     :0 0.002421393857995907},
+    :confidence 0.6989818620881993,
+    :score 3.6249248822107836,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.7247806024309285,
+    :noul 0.7247806024309285,
+    :type "noul"},
+   :idiomatic_clarity
+   {:legend
+    {:1 "Readable but awkward or overly verbose.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:0 0.0029366181124541512,
+     :1 0.011059895949007541,
+     :3 0.3023886847113726,
+     :4 0.6199336883408958,
+     :2 0.06368111288626987},
+    :confidence 0.6199336883408958,
+    :score 3.5253229292192483,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 4695}],
+   :totalInputTokens 4695,
+   :totalOutputTokens 0,
+   :totalTokens 4695}},
+ "3dd71615-26b4-5795-971d-ce5a15bdbfc1"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Forces a job to run now, dispatching it immediately even if already running.\"\n :preferred [\"(gcp.scheduler/run-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n             \"(gcp.scheduler/run-job nil {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n :examples-code [\";; Force a job to run by its resource name string\n(gcp.scheduler/run-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Force a job to run using a request map\n(gcp.scheduler/run-job {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"\n                  ]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Forces a job to run now, dispatching it immediately even if already running.\"\n :preferred [\"(gcp.scheduler/run-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n             \"(gcp.scheduler/run-job nil {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n :examples-code [\";; Force a job to run by its resource name string\n(gcp.scheduler/run-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Force a job to run using a request map\n(gcp.scheduler/run-job {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"\n                  ]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Forces a job to run now, dispatching it immediately even if already running.\"\n :preferred [\"(gcp.scheduler/run-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n             \"(gcp.scheduler/run-job nil {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n :examples-code [\";; Force a job to run by its resource name string\n(gcp.scheduler/run-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Force a job to run using a request map\n(gcp.scheduler/run-job {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"\n                  ]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 193,
+   :initialPromptTokenCount 1986,
+   :promptTokenCount 1986,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 1986}],
+   :serviceTier "standard",
+   :totalTokenCount 2179},
+  :initialPromptTokenCount 1986,
+  :responseId "ytIva4H8Ao_zqtsP2YbLsQ4",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Forces a job to run now, dispatching it immediately even if already running.\"\n :preferred [\"(gcp.scheduler/run-job \\\"projects/my-project/locations/my-location/jobs/my-job\\\")\"\n             \"(gcp.scheduler/run-job nil {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"})\"]\n :examples-code [\";; Force a job to run by its resource name string\n(gcp.scheduler/run-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Force a job to run using a request map\n(gcp.scheduler/run-job {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"\n                  ]}\n```"},
+ "3ef2f3d1-0604-556b-8126-9bbc9e7fdf5d"
+ {:answers
+  {:idiomatic_clarity
+   {:legend
+    {:4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :1 "Readable but awkward or overly verbose.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic."},
+    :probabilities
+    {:0 0.002921236854152826,
+     :4 0.6230699072208418,
+     :2 0.06310180222339828,
+     :3 0.2987128090293134,
+     :1 0.012194244672293665},
+    :confidence 0.6230699072208418,
+    :score 3.5268159050903973,
+    :type "score"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details.",
+     :0 "Cannot determine required arguments or keys."},
+    :probabilities
+    {:1 0.006050392962532774,
+     :0 0.0020517767778723,
+     :2 0.023666275583710178,
+     :3 0.18199537743097732,
+     :4 0.7862361772449074},
+    :confidence 0.7862361772449074,
+    :score 3.7443137854025146,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.9045957997616242,
+    :noul 0.9045957997616242,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9594027203752862,
+    :noul 0.9594027203752862,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9590754848164117,
+    :noul 0.9590754848164117,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2046}],
+   :totalInputTokens 2046,
+   :totalOutputTokens 0,
+   :totalTokens 2046}}}

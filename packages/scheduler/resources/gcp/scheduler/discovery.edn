@@ -1,0 +1,188 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.scheduler,
+ :service "scheduler",
+ :sdk-version "2.106.0",
+ :ops
+ {gcp.scheduler/create-job
+  {:cmd :gcp.scheduler.core/CreateJob,
+   :group :jobs,
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :gcp.scheduler.v1/Job},
+   :java/method
+   {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+    :method "createJob"},
+   :summary "Creates a Cloud Scheduler job in the specified location.",
+   :pitfalls
+   ["Parent path must follow the format `projects/PROJECT_ID/locations/LOCATION_ID`."
+    "If specified, the job name must be unique within the location; otherwise, Cloud Scheduler generates a random name."],
+   :preferred
+   ["(gcp.scheduler/create-job {:parent \"projects/my-project/locations/us-central1\" :job {:name \"projects/my-project/locations/us-central1/jobs/my-job\"}})"
+    "(gcp.scheduler/create-job nil {:parent \"projects/my-project/locations/us-central1\" :job {:name \"projects/my-project/locations/us-central1/jobs/my-job\"}})"],
+   :examples-code
+   [";; Create a job in a given location with default client\n(gcp.scheduler/create-job {:parent \"projects/my-project/locations/us-central1\"\n                           :job {:description \"Daily background task\"}})"
+    ";; Create a job using explicit client and target location\n(gcp.scheduler/create-job nil {:parent \"projects/my-project/locations/us-central1\"\n                               :job {:name \"projects/my-project/locations/us-central1/jobs/my-job\"}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.scheduler/delete-job
+  {:cmd :gcp.scheduler.core/DeleteJob,
+   :group :jobs,
+   :semantics #{:sync :destructive :blocking},
+   :returns {:doc "nil"},
+   :java/method
+   {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+    :method "deleteJob"},
+   :summary "Deletes a Cloud Scheduler job.",
+   :preferred
+   ["(gcp.scheduler/delete-job \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    "(gcp.scheduler/delete-job nil {:name \"projects/my-project/locations/us-central1/jobs/my-job\"})"],
+   :examples-code
+   [";; Delete a job by name\n(gcp.scheduler/delete-job \"projects/my-project/locations/us-central1/jobs/my-job\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.scheduler/get-job
+  {:cmd :gcp.scheduler.core/GetJob,
+   :group :jobs,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.scheduler.v1/Job},
+   :java/method
+   {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+    :method "getJob"},
+   :summary "Gets a Cloud Scheduler job by name.",
+   :preferred
+   ["(gcp.scheduler/get-job \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    "(gcp.scheduler/get-job {:name \"projects/my-project/locations/us-central1/jobs/my-job\"})"],
+   :examples-code
+   [";; Get a job by its resource name string\n(gcp.scheduler/get-job \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    ";; Get a job using a request map\n(gcp.scheduler/get-job {:name \"projects/my-project/locations/us-central1/jobs/my-job\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.scheduler/get-location
+  {:cmd :gcp.scheduler.core/GetLocation,
+   :group :locations,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.foreign.com.google.cloud.location/Location},
+   :java/method
+   {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+    :method "getLocation"},
+   :summary "Gets information about a location.",
+   :preferred
+   ["(gcp.scheduler/get-location \"projects/my-project/locations/us-central1\")"
+    "(gcp.scheduler/get-location nil {:name \"projects/my-project/locations/us-central1\"})"],
+   :examples-code
+   [";; Get location details\n(gcp.scheduler/get-location \"projects/my-project/locations/us-central1\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.scheduler/list-jobs
+  {:cmd :gcp.scheduler.core/ListJobs,
+   :group :jobs,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.scheduler.v1/Job},
+   :java/method
+   {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+    :method "listJobs"},
+   :summary "Lists jobs in a given location.",
+   :preferred
+   ["(gcp.scheduler/list-jobs \"projects/my-project/locations/us-central1\")"
+    "(gcp.scheduler/list-jobs {:parent \"projects/my-project/locations/us-central1\" :pageSize 500})"],
+   :examples-code
+   [";; List jobs in a location\n(gcp.scheduler/list-jobs \"projects/my-project/locations/us-central1\")"
+    ";; List jobs with pagination options\n(gcp.scheduler/list-jobs {:parent \"projects/my-project/locations/us-central1\" :pageSize 500 :pageToken \"token\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.scheduler/list-locations
+  {:cmd :gcp.scheduler.core/ListLocations,
+   :group :locations,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:lazy-seq :gcp.foreign.com.google.cloud.location/Location},
+   :java/method
+   {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+    :method "listLocations"},
+   :summary
+   "Lists information about the supported locations for this service.",
+   :pitfalls
+   ["Returns a lazy sequence; network errors may occur during iteration."],
+   :preferred
+   ["(gcp.scheduler/list-locations {:name \"projects/my-project\" :filter \"\" :pageSize 10 :pageToken \"\"})"],
+   :examples-code
+   ["(let [locations (gcp.scheduler/list-locations {:name \"projects/my-project\" :filter \"\" :pageSize 10 :pageToken \"\"})]\n   ;; => sequence of location maps\n   (first locations))"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.scheduler/pause-job
+  {:cmd :gcp.scheduler.core/PauseJob,
+   :group :jobs,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.scheduler.v1/Job},
+   :java/method
+   {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+    :method "pauseJob"},
+   :summary
+   "Pauses a Cloud Scheduler job, stopping execution until re-enabled via resume-job.",
+   :preferred
+   ["(gcp.scheduler/pause-job \"projects/my-project/locations/my-location/jobs/my-job\")"
+    "(gcp.scheduler/pause-job {:name \"projects/my-project/locations/my-location/jobs/my-job\"})"],
+   :examples-code
+   [";; Pause a job by name\n(gcp.scheduler/pause-job \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    ";; Pause a job using a request map\n(gcp.scheduler/pause-job {:name \"projects/my-project/locations/us-central1/jobs/my-job\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.scheduler/resume-job
+  {:cmd :gcp.scheduler.core/ResumeJob,
+   :group :jobs,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.scheduler.v1/Job},
+   :java/method
+   {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+    :method "resumeJob"},
+   :summary "Resume a paused job, re-enabling its schedule.",
+   :preferred
+   ["(gcp.scheduler/resume-job \"projects/my-project/locations/my-location/jobs/my-job\")"
+    "(gcp.scheduler/resume-job {:name \"projects/my-project/locations/my-location/jobs/my-job\"})"],
+   :examples-code
+   [";; Resume a job by its resource name\n(gcp.scheduler/resume-job \"projects/my-project/locations/my-location/jobs/my-job\")"
+    ";; Resume a job using a request map\n(gcp.scheduler/resume-job {:name \"projects/my-project/locations/my-location/jobs/my-job\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.scheduler/run-job
+  {:cmd :gcp.scheduler.core/RunJob,
+   :group :jobs,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.scheduler.v1/Job},
+   :java/method
+   {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+    :method "runJob"},
+   :summary
+   "Forces a job to run now, dispatching it immediately even if already running.",
+   :preferred
+   ["(gcp.scheduler/run-job \"projects/my-project/locations/my-location/jobs/my-job\")"
+    "(gcp.scheduler/run-job nil {:name \"projects/my-project/locations/my-location/jobs/my-job\"})"],
+   :examples-code
+   [";; Force a job to run by its resource name string\n(gcp.scheduler/run-job \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    ";; Force a job to run using a request map\n(gcp.scheduler/run-job {:request {:name \"projects/my-project/locations/us-central1/jobs/my-job\"}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.scheduler/update-job
+  {:cmd :gcp.scheduler.core/UpdateJob,
+   :group :jobs,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.scheduler.v1/Job},
+   :java/method
+   {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
+    :method "updateJob"},
+   :summary
+   "Updates an existing Cloud Scheduler job with new properties and returns the updated job.",
+   :pitfalls
+   ["If UpdateJob fails, the job may enter an UPDATE_FAILED state and cannot execute until retried successfully."
+    "Output-only fields in the provided Job resource are ignored during update."],
+   :preferred
+   ["(gcp.scheduler/update-job {:job {:name \"projects/my-project/locations/us-central1/jobs/my-job\", :description \"Updated description\"}})"
+    "(gcp.scheduler/update-job nil {:job {:name \"projects/my-project/locations/us-central1/jobs/my-job\", :description \"Updated description\"}})"],
+   :examples-code
+   [";; Update a job description using a 1-arg request map\n(gcp.scheduler/update-job\n {:job {:name \"projects/my-project/locations/us-central1/jobs/my-job\"\n        :description \"Updated description\"}})\n;; => {:name \"projects/my-project/locations/us-central1/jobs/my-job\", :description \"Updated description\", :state :ENABLED}"
+    ";; Update a job using default client (nil) and update mask\n(gcp.scheduler/update-job\n nil\n {:job {:name \"projects/my-project/locations/us-central1/jobs/my-job\"\n        :description \"Updated description\"}\n  :updateMask [\"description\"]})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "13154801-52e7-50b9-b6fb-578d8f400cde"}}

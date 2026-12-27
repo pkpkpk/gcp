@@ -1,0 +1,223 @@
+[{:stage :triage,
+  :fqcn "com.google.cloud.iam.credentials.v1.IamCredentialsClient",
+  :method "generateAccessToken",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9584757719248393,
+    :noul 0.9584757719248393,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 4.903512123980502E-5,
+     :pure_local 3.0715551378725704E-5,
+     :async_future 0.002078692938639196,
+     :lazy_paged 2.746025167421366E-4,
+     :sync_blocking 0.9975669538720001},
+    :confidence 0.9975669538720001,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8136856169671104,
+    :noul 0.18631438303288964,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7553496434609716,
+    :noul 0.7553496434609716,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7688489571801183,
+    :noul 0.7688489571801183,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.0805923820628366,
+     :rich 0.231938469774122,
+     :adequate 0.3786011723117583,
+     :minimal 0.3088679758512831},
+    :confidence 0.3786011723117583,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.716294601930248,
+    :noul 0.716294601930248,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:destructive 0.014091337295733152,
+     :read_only 0.42935069944563947,
+     :admin_iam 0.05330221382274875,
+     :update_or_mutate 0.05326918264261289,
+     :create_or_write 0.44998656679326565},
+    :confidence 0.44998656679326565,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:34:32.686314946Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.iam.credentials.v1.IamCredentialsClient",
+  :method "generateIdToken",
+  :low-confidence
+  [:has_java_only_caveats
+   :has_non_obvious_precondition
+   :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9523340416408806,
+    :noul 0.9523340416408806,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9912653662345287,
+     :pure_local 1.5142577393293706E-4,
+     :async_future 0.007774634430966587,
+     :streaming_channel 2.4174703983834427E-4,
+     :lazy_paged 5.66826520733414E-4},
+    :confidence 0.9912653662345287,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7822144535914732,
+    :noul 0.21778554640852674,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.545447285591199,
+    :noul 0.545447285591199,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5021580068435798,
+    :noul 0.49784199315642014,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:minimal 0.40685220740443157,
+     :adequate 0.29453069397817366,
+     :rich 0.16721401486185958,
+     :stub_or_missing 0.13140308375553522},
+    :confidence 0.40685220740443157,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6745559406242391,
+    :noul 0.6745559406242391,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.2651623050910207,
+     :read_only 0.640719614723167,
+     :update_or_mutate 0.037153917151567864,
+     :destructive 0.009014292279687638,
+     :admin_iam 0.04794987075455687},
+    :confidence 0.640719614723167,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:34:32.788439979Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.iam.credentials.v1.IamCredentialsClient",
+  :method "signBlob",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9633104207060993,
+    :noul 0.9633104207060993,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0038653896604045903,
+     :pure_local 1.4802997134003414E-4,
+     :lazy_paged 5.59040608987149E-4,
+     :streaming_channel 2.395501525231636E-4,
+     :sync_blocking 0.995187989606745},
+    :confidence 0.995187989606745,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.725085306308722,
+    :noul 0.27491469369127797,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5731680106350728,
+    :noul 0.5731680106350728,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5044326072346847,
+    :noul 0.5044326072346847,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.3650110460970954,
+     :rich 0.1641597586862601,
+     :adequate 0.38892966459600925,
+     :stub_or_missing 0.08189953062063542},
+    :confidence 0.38892966459600925,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8358953820409714,
+    :noul 0.8358953820409714,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.11350660640089003,
+     :update_or_mutate 0.055634659782483574,
+     :destructive 0.005756335357443627,
+     :admin_iam 0.019823532437160753,
+     :read_only 0.8052788660220221},
+    :confidence 0.8052788660220221,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:34:32.847169083Z"}
+ {:stage :triage,
+  :fqcn "com.google.cloud.iam.credentials.v1.IamCredentialsClient",
+  :method "signJwt",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9549501689315838,
+    :noul 0.9549501689315838,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 1.4822717590024927E-4,
+     :sync_blocking 0.9936618686170722,
+     :streaming_channel 2.4727452371091477E-4,
+     :lazy_paged 3.8999381671197685E-4,
+     :async_future 0.005552635866604753},
+    :confidence 0.9936618686170722,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7633893719792599,
+    :noul 0.23661062802074007,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5696689438656107,
+    :noul 0.5696689438656107,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5267475660436757,
+    :noul 0.5267475660436757,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.1354680343400472,
+     :adequate 0.36365595341323426,
+     :minimal 0.38049370030158475,
+     :rich 0.12038231194513373},
+    :confidence 0.38049370030158475,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7887884340821156,
+    :noul 0.7887884340821156,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.7672281826196489,
+     :update_or_mutate 0.060700010924500135,
+     :admin_iam 0.019696300008140696,
+     :destructive 0.005519779876480172,
+     :create_or_write 0.14685572657123008},
+    :confidence 0.7672281826196489,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:34:32.900961149Z"}]

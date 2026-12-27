@@ -1,0 +1,752 @@
+[{:stage :triage,
+  :fqcn "com.google.iam.v2.PoliciesClient",
+  :method "getPolicy",
+  :low-confidence
+  [:has_java_only_caveats
+   :has_non_obvious_precondition
+   :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9684153699223292,
+    :noul 0.9684153699223292,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 6.57084703975521E-4,
+     :streaming_channel 3.74303458808608E-5,
+     :lazy_paged 1.8374099723465114E-4,
+     :pure_local 1.3681133378881646E-5,
+     :sync_blocking 0.9991080628195301},
+    :confidence 0.9991080628195301,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.5606022168856462,
+    :noul 0.4393977831143539,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7296892721779661,
+    :noul 0.7296892721779661,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5650048145848388,
+    :noul 0.4349951854151612,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.34518044742122267,
+     :minimal 0.2533248050763892,
+     :rich 0.25609883407189526,
+     :stub_or_missing 0.1453959134304928},
+    :confidence 0.34518044742122267,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7441504156349718,
+    :noul 0.25584958436502825,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 0.0012835034574570736,
+     :admin_iam 0.02380915308461918,
+     :read_only 0.9736421643245936,
+     :destructive 3.79243726935376E-4,
+     :create_or_write 8.859354063948796E-4},
+    :confidence 0.9736421643245936,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:01.734002587Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v2.PoliciesClient",
+  :method "listPolicies",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9546369010773892,
+    :noul 0.9546369010773892,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 3.655998967562678E-4,
+     :lazy_paged 0.9725738162693482,
+     :async_future 0.003078678978990117,
+     :pure_local 1.0137191731113519E-4,
+     :sync_blocking 0.023880532937594283},
+    :confidence 0.9725738162693482,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.738279607437319,
+    :noul 0.261720392562681,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.726119339748596,
+    :noul 0.726119339748596,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6219317110609108,
+    :noul 0.6219317110609108,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.024251885142317596,
+     :rich 0.4003429355776138,
+     :minimal 0.1240133743558414,
+     :adequate 0.45139180492422737},
+    :confidence 0.45139180492422737,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8030851994872834,
+    :noul 0.19691480051271656,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 9.885573088842517E-4,
+     :destructive 2.2357071375918433E-4,
+     :create_or_write 8.63741116766472E-4,
+     :admin_iam 0.01796168886784639,
+     :read_only 0.9799624419927437},
+    :confidence 0.9799624419927437,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:02.184053558Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v2.PoliciesClient",
+  :method "updatePolicyAsync",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9553540788582838,
+    :noul 0.9553540788582838,
+    :type "noul"},
+   :execution_semantics
+   {:choice "async_future",
+    :probabilities
+    {:sync_blocking 0.04133697271234426,
+     :lazy_paged 3.5608775315139124E-4,
+     :streaming_channel 1.5444147786608232E-4,
+     :pure_local 1.8469423133868316E-4,
+     :async_future 0.9579678038252996},
+    :confidence 0.9579678038252996,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.5498747642488542,
+    :noul 0.5498747642488542,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.958175097890704,
+    :noul 0.958175097890704,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9563236277482504,
+    :noul 0.9563236277482504,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:stub_or_missing 0.017752210609134757,
+     :rich 0.5418472136688446,
+     :adequate 0.38932030191890754,
+     :minimal 0.051080273803113245},
+    :confidence 0.5418472136688446,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7350835492197075,
+    :noul 0.26491645078029247,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:read_only 5.353348020603802E-4,
+     :update_or_mutate 0.2232466586793169,
+     :create_or_write 0.0051183653961317625,
+     :admin_iam 0.7699912740252789,
+     :destructive 0.0011083670972121343},
+    :confidence 0.7699912740252789,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:02.428995593Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v3.AccessPoliciesClient",
+  :method "getAccessPolicy",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9572190180074677,
+    :noul 0.9572190180074677,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 4.2782279629462975E-4,
+     :pure_local 1.801395252231105E-5,
+     :sync_blocking 0.9987497830818758,
+     :async_future 7.847806544629098E-4,
+     :streaming_channel 1.9599514844346165E-5},
+    :confidence 0.9987497830818758,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.833294890386709,
+    :noul 0.16670510961329096,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6051569507084382,
+    :noul 0.6051569507084382,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5329935056307216,
+    :noul 0.4670064943692785,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:rich 0.09800660279418932,
+     :adequate 0.2538832252217172,
+     :minimal 0.3531023624544362,
+     :stub_or_missing 0.2950078095296572},
+    :confidence 0.3531023624544362,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9598827806531866,
+    :noul 0.040117219346813476,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 0.03557333556641529,
+     :destructive 4.6962835721083284E-4,
+     :create_or_write 0.0017788851260714562,
+     :read_only 0.960359579922039,
+     :update_or_mutate 0.0018185710282634805},
+    :confidence 0.960359579922039,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:02.727250126Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v3.AccessPoliciesClient",
+  :method "listAccessPolicies",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9648184200388898,
+    :noul 0.9648184200388898,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.003051591987799131,
+     :streaming_channel 3.5596025166965473E-4,
+     :lazy_paged 0.9806951402582444,
+     :sync_blocking 0.015822462847286355,
+     :pure_local 7.484465500044293E-5},
+    :confidence 0.9806951402582444,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8683128325104847,
+    :noul 0.13168716748951523,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6973470364790316,
+    :noul 0.6973470364790316,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5270146178865226,
+    :noul 0.5270146178865226,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:rich 0.12136119029380779,
+     :adequate 0.2803390933089861,
+     :stub_or_missing 0.2390984862915918,
+     :minimal 0.35920123010561433},
+    :confidence 0.35920123010561433,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9722744276839034,
+    :noul 0.027725572316096618,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9726414037038713,
+     :destructive 3.5507097122391274E-4,
+     :admin_iam 0.024006455790072653,
+     :create_or_write 0.001242789664932711,
+     :update_or_mutate 0.001754279869899452},
+    :confidence 0.9726414037038713,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:02.912601192Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v3.AccessPoliciesClient",
+  :method "searchAccessPolicyBindings",
+  :low-confidence
+  [:has_non_obvious_precondition :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9580653161495442,
+    :noul 0.9580653161495442,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:sync_blocking 0.01531620261737643,
+     :streaming_channel 3.2331425577647276E-4,
+     :pure_local 2.084512502479104E-5,
+     :lazy_paged 0.9828872323379458,
+     :async_future 0.001452405663876484},
+    :confidence 0.9828872323379458,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8897462847065044,
+    :noul 0.11025371529349556,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8534214564179774,
+    :noul 0.14657854358202255,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6121777596961391,
+    :noul 0.38782224030386087,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.03644017977762004,
+     :adequate 0.4882174520366123,
+     :rich 0.35912214808213727,
+     :minimal 0.11622022010363035},
+    :confidence 0.4882174520366123,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6545748174190191,
+    :noul 0.3454251825809808,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 0.0018033812208228285,
+     :create_or_write 0.001247080252921123,
+     :destructive 3.683550787786869E-4,
+     :read_only 0.9462396002094935,
+     :admin_iam 0.05034158323798404},
+    :confidence 0.9462396002094935,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:03.080006195Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v3.PolicyBindingsClient",
+  :method "createPolicyBindingAsync",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9473068925975044,
+    :noul 0.9473068925975044,
+    :type "noul"},
+   :execution_semantics
+   {:choice "async_future",
+    :probabilities
+    {:streaming_channel 2.0226821146444117E-4,
+     :pure_local 1.7995151913214824E-4,
+     :async_future 0.9774300146069541,
+     :sync_blocking 0.02174331654442535,
+     :lazy_paged 4.4444911802380614E-4},
+    :confidence 0.9774300146069541,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8340874905931511,
+    :noul 0.16591250940684885,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.93556842354469,
+    :noul 0.93556842354469,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8533287442978977,
+    :noul 0.8533287442978977,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:rich 0.5480193188382797,
+     :stub_or_missing 0.04571017057912871,
+     :minimal 0.07975333515543716,
+     :adequate 0.32651717542715447},
+    :confidence 0.5480193188382797,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5111022056732798,
+    :noul 0.5111022056732798,
+    :type "noul"},
+   :side_effect_class
+   {:choice "admin_iam",
+    :probabilities
+    {:read_only 0.002521660129532991,
+     :admin_iam 0.6902435676116407,
+     :destructive 0.001617717822003833,
+     :update_or_mutate 0.03962319804032245,
+     :create_or_write 0.26599385639649986},
+    :confidence 0.6902435676116407,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:03.300197307Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v3.PolicyBindingsClient",
+  :method "deletePolicyBindingAsync",
+  :low-confidence [:has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9628395995802583,
+    :noul 0.9628395995802583,
+    :type "noul"},
+   :execution_semantics
+   {:choice "async_future",
+    :probabilities
+    {:pure_local 2.5011826210906456E-4,
+     :streaming_channel 2.7701097184299877E-4,
+     :async_future 0.9703954279293971,
+     :sync_blocking 0.02872982619545554,
+     :lazy_paged 3.476166411951771E-4},
+    :confidence 0.9703954279293971,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8216842612281539,
+    :noul 0.17831573877184612,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.9509987688675633,
+    :noul 0.9509987688675633,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9153421776024225,
+    :noul 0.9153421776024225,
+    :type "noul"},
+   :doc_quality
+   {:choice "rich",
+    :probabilities
+    {:minimal 0.04504885329181778,
+     :adequate 0.3115211286373128,
+     :rich 0.6333346834711617,
+     :stub_or_missing 0.010095334599707755},
+    :confidence 0.6333346834711617,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.5110107082637598,
+    :noul 0.5110107082637598,
+    :type "noul"},
+   :side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:read_only 0.0020154708108989757,
+     :admin_iam 0.10090572993268114,
+     :destructive 0.8865213431576132,
+     :update_or_mutate 0.009206599698784429,
+     :create_or_write 0.0013508564000222914},
+    :confidence 0.8865213431576132,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:03.466620909Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v3.PolicyBindingsClient",
+  :method "getPolicyBinding",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9660773011450188,
+    :noul 0.9660773011450188,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.0013097787334196114,
+     :pure_local 6.447027168589441E-5,
+     :sync_blocking 0.9977201078271144,
+     :async_future 8.418843648864881E-4,
+     :streaming_channel 6.375880289367644E-5},
+    :confidence 0.9977201078271144,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8459454335984136,
+    :noul 0.1540545664015864,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6928379982515714,
+    :noul 0.6928379982515714,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6072866174893757,
+    :noul 0.6072866174893757,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.32776884777274723,
+     :minimal 0.2600333544884757,
+     :stub_or_missing 0.24115297696639476,
+     :rich 0.17104482077238237},
+    :confidence 0.32776884777274723,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9741972820030699,
+    :noul 0.025802717996930152,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9763588379443654,
+     :create_or_write 0.0012307193106312164,
+     :update_or_mutate 0.0014642609363929783,
+     :admin_iam 0.02045980641234648,
+     :destructive 4.8637539626395523E-4},
+    :confidence 0.9763588379443654,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:03.622856984Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v3.PolicyBindingsClient",
+  :method "listPolicyBindings",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9727713666492603,
+    :noul 0.9727713666492603,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:sync_blocking 0.020514117440923196,
+     :lazy_paged 0.9780434733332899,
+     :pure_local 2.048049334585258E-5,
+     :async_future 9.88201585861222E-4,
+     :streaming_channel 4.3372714657967615E-4},
+    :confidence 0.9780434733332899,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8609752898894308,
+    :noul 0.13902471011056916,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.679086478086864,
+    :noul 0.3209135219131361,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6722147149733673,
+    :noul 0.3277852850266328,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.15572294350624677,
+     :adequate 0.16878050014213522,
+     :stub_or_missing 0.3686666779509101,
+     :minimal 0.30682987840070786},
+    :confidence 0.3686666779509101,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9821124176968236,
+    :noul 0.01788758230317646,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 2.795151287972275E-4,
+     :create_or_write 8.303939624109575E-4,
+     :update_or_mutate 0.0012140767436722355,
+     :read_only 0.985594192825601,
+     :admin_iam 0.012081821339518496},
+    :confidence 0.985594192825601,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:03.777698828Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v3.PolicyBindingsClient",
+  :method "searchTargetPolicyBindings",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9506054035756321,
+    :noul 0.9506054035756321,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:sync_blocking 0.02758651458473515,
+     :pure_local 1.947964069283999E-4,
+     :lazy_paged 0.965601032879766,
+     :streaming_channel 0.001111612456430343,
+     :async_future 0.0055060436721401556},
+    :confidence 0.965601032879766,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8750746548539264,
+    :noul 0.12492534514607355,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7522659325638014,
+    :noul 0.2477340674361986,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7407923234082225,
+    :noul 0.25920767659177746,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.3522059136542894,
+     :rich 0.15906322122042774,
+     :minimal 0.3537948867718173,
+     :stub_or_missing 0.13493597835346552},
+    :confidence 0.3537948867718173,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9738642190840227,
+    :noul 0.02613578091597734,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.001181940924610913,
+     :update_or_mutate 0.0010512219741680119,
+     :read_only 0.9625817438608473,
+     :destructive 2.6774426592358436E-4,
+     :admin_iam 0.03491734897445015},
+    :confidence 0.9625817438608473,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:03.936765617Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
+  :method "getPrincipalAccessBoundaryPolicy",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9763582664289611,
+    :noul 0.9763582664289611,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.999341007451436,
+     :pure_local 2.5097030762035497E-5,
+     :async_future 4.413715222685813E-4,
+     :streaming_channel 2.1259797355598717E-5,
+     :lazy_paged 1.7126419817775463E-4},
+    :confidence 0.999341007451436,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8629521337996617,
+    :noul 0.1370478662003383,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8779789719674278,
+    :noul 0.8779789719674278,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6655324762479178,
+    :noul 0.3344675237520822,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.26378306533058404,
+     :stub_or_missing 0.22982480233843075,
+     :adequate 0.3549440180637119,
+     :rich 0.15144811426727345},
+    :confidence 0.3549440180637119,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9899496988306566,
+    :noul 0.01005030116934334,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 5.745501298277348E-4,
+     :destructive 9.853143403488529E-5,
+     :read_only 0.9926822872882088,
+     :create_or_write 5.694986016574903E-4,
+     :admin_iam 0.0060751325462711035},
+    :confidence 0.9926822872882088,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:04.144253819Z"}
+ {:stage :triage,
+  :fqcn "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
+  :method "searchPrincipalAccessBoundaryPolicyBindings",
+  :low-confidence
+  [:has_java_only_caveats :has_non_obvious_precondition],
+  :answers
+  {:has_java_example
+   {:confidence 0.9712552076608418,
+    :noul 0.9712552076608418,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:lazy_paged 0.9856987029527126,
+     :async_future 8.554091632850517E-4,
+     :sync_blocking 0.01302762570698078,
+     :pure_local 4.182955500219151E-5,
+     :streaming_channel 3.7643262201936495E-4},
+    :confidence 0.9856987029527126,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9176205087107048,
+    :noul 0.08237949128929527,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7034419350507712,
+    :noul 0.2965580649492288,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.9171055346433866,
+    :noul 0.08289446535661336,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.5494827965134896,
+     :rich 0.2878473049303812,
+     :stub_or_missing 0.04139523803206829,
+     :minimal 0.12127466052406087},
+    :confidence 0.5494827965134896,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6855605665273559,
+    :noul 0.3144394334726441,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 3.971798844312852E-4,
+     :create_or_write 0.002890056457178138,
+     :admin_iam 0.0658583378325075,
+     :read_only 0.9287607630742575,
+     :update_or_mutate 0.002093662751625694},
+    :confidence 0.9287607630742575,
+    :type "choice"}},
+  :recorded-at "2026-12-27T21:37:04.313115282Z"}
+ {:stage :enrich,
+  :facade gcp.iam-policy.policies/create-policy-async,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.iam-policy.policies/create-policy-async nil {:request {:parent \\\"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies\\\" :policy {:displayName \\\"my-policy\\\"}}})\", :errors [{:stage :arity, :symbol gcp.iam-policy.policies/create-policy-async, :args [nil {:request {:parent \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies\", :policy {:displayName \"my-policy\"}}}], :message \"Invalid arguments to gcp.iam-policy.policies/create-policy-async (arity 2):\\n\\n  (gcp.iam-policy.policies/create-policy-async ✅ ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.iam-policy.policies/create-policy-async <client> <request>)\\n    where <client>  is :gcp.iam-policy.policies.core/client\\n          <request> is :gcp.iam-policy.v2/CreatePolicyRequest\\n\\n    ✅ <client>\\n    ❌ <request>\\n        expected: :gcp.iam-policy.v2/CreatePolicyRequest\\n        errors:\\n          - :parent — missing required key (expected string (min 1 chars))\\n          - :policy — missing required key (expected :gcp.iam-policy.v2/Policy)\\n          - :request — disallowed key (got {:parent \\\"policies/cloudre…\\\", :policy {:displayName \\\"my-policy\\\"}})\\n        implicated: {:request {:parent \\\"policies/cloudre…\\\", :policy {:displayName \\\"my-policy\\\"}}}\\n\\nMore Info:\\n  (clojure.repl/doc gcp.iam-policy.policies/create-policy-async)\\n  (gcp.iam-policy.policies/discover :examples (quote create-policy-async))\\n  (gcp.global/get-schema :gcp.iam-policy.policies.core/client)\\n  (gcp.global/get-schema :gcp.iam-policy.v2/CreatePolicyRequest)\\n  (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/client {:depth 2})\\n  (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/CreatePolicyRequest {:depth 2})\"}]}]}",
+  :second-error
+  {:stage :parse,
+   :error
+   "Invalid symbol: policies/cloudresourcemanager.googleapis.com%2Fprojects%2F1234567890/denypolicies"},
+  :recorded-at "2026-12-27T21:37:04.554278027Z"}
+ {:stage :enrich,
+  :facade gcp.iam-policy.policy-bindings/create-policy-binding-async,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.iam-policy.policy-bindings/create-policy-binding-async {:request {:parent \\\"projects/my-project/locations/global\\\" :policyBinding {} :policyBindingId \\\"my-binding\\\"}})\", :errors [{:stage :arity, :symbol gcp.iam-policy.policy-bindings/create-policy-binding-async, :args [{:request {:parent \"projects/my-project/locations/global\", :policyBinding {}, :policyBindingId \"my-binding\"}}], :message \"Invalid arguments to gcp.iam-policy.policy-bindings/create-policy-binding-async (arity 1):\\n\\n  (gcp.iam-policy.policy-bindings/create-policy-binding-async ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.iam-policy.policy-bindings/create-policy-binding-async <cmd>)\\n    where <cmd> is :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync\\n\\n    ❌ <cmd>\\n        expected: :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync\\n        matched:\\n          - recognized keys:\\n              - :request\\n          - recognized keys at :request:\\n              - :parent ✅\\n              - :policyBinding\\n              - :policyBindingId ✅\\n        errors:\\n          - [:request :policyBinding :policy] — missing required key (expected string (min 1 chars))\\n          - [:request :policyBinding :target] — missing required key (expected :gcp.iam-policy.v3/PolicyBinding.Target)\\n\\nMore Info:\\n  (clojure.repl/doc gcp.iam-policy.policy-bindings/create-policy-binding-async)\\n  (gcp.iam-policy.policy-bindings/discover :examples (quote create-policy-binding-async))\\n  (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync)\\n  (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync {:depth 2})\"}]} {:stage :preferred, :snippet \"(gcp.iam-policy.policy-bindings/create-policy-binding-async nil {:request {:parent \\\"projects/my-project/locations/global\\\" :policyBinding {} :policyBindingId \\\"my-binding\\\"}})\", :errors [{:stage :arity, :symbol gcp.iam-policy.policy-bindings/create-policy-binding-async, :args [nil {:request {:parent \"projects/my-project/locations/global\", :policyBinding {}, :policyBindingId \"my-binding\"}}], :message \"Invalid arguments to gcp.iam-policy.policy-bindings/create-policy-binding-async (arity 2):\\n\\n  (gcp.iam-policy.policy-bindings/create-policy-binding-async ✅ ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.iam-policy.policy-bindings/create-policy-binding-async <client> <request>)\\n    where <client>  is :gcp.iam-policy.policy-bindings.core/client\\n          <request> is :gcp.iam-policy.v3/CreatePolicyBindingRequest\\n\\n    ✅ <client>\\n    ❌ <request>\\n        expected: :gcp.iam-policy.v3/CreatePolicyBindingRequest\\n        errors:\\n          - :parent — missing required key (expected string (min 1 chars))\\n          - :policyBinding — missing required key (expected :gcp.iam-policy.v3/PolicyBinding)\\n          - :policyBindingId — missing required key (expected string (min 1 chars))\\n          - :request — disallowed key (got {:parent \\\"projects/my-proj…\\\", :policyBinding {}, :policyBindingId \\\"my-binding\\\"})\\n        implicated: {:request {:parent \\\"projects/my-proj…\\\", :policyBinding {}, :policyBindingId \\\"my-binding\\\"}}\\n\\nMore Info:\\n  (clojure.repl/doc gcp.iam-policy.policy-bindings/create-policy-binding-async)\\n  (gcp.iam-policy.policy-bindings/discover :examples (quote create-policy-binding-async))\\n  (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/client)\\n  (gcp.global/get-schema :gcp.iam-policy.v3/CreatePolicyBindingRequest)\\n  (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/client {:depth 2})\\n  (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/CreatePolicyBindingRequest {:depth 2})\"}]} {:stage :examples-code, :snippet \"(gcp.iam-policy.policy-bindings/create-policy-binding-async {:request {:parent \\\"projects/my-project/locations/global\\\" :policyBinding {} :policyBindingId \\\"my-binding\\\"}})\", :errors [{:stage :arity, :symbol gcp.iam-policy.policy-bindings/create-policy-binding-async, :args [{:request {:parent \"projects/my-project/locations/global\", :policyBinding {}, :policyBindingId \"my-binding\"}}], :message \"Invalid arguments to gcp.iam-policy.policy-bindings/create-policy-binding-async (arity 1):\\n\\n  (gcp.iam-policy.policy-bindings/create-policy-binding-async ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.iam-policy.policy-bindings/create-policy-binding-async <cmd>)\\n    where <cmd> is :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync\\n\\n    ❌ <cmd>\\n        expected: :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync\\n        matched:\\n          - recognized keys:\\n              - :request\\n          - recognized keys at :request:\\n              - :parent ✅\\n              - :policyBinding\\n              - :policyBindingId ✅\\n        errors:\\n          - [:request :policyBinding :policy] — missing required key (expected string (min 1 chars))\\n          - [:request :policyBinding :target] — missing required key (expected :gcp.iam-policy.v3/PolicyBinding.Target)\\n\\nMore Info:\\n  (clojure.repl/doc gcp.iam-policy.policy-bindings/create-policy-binding-async)\\n  (gcp.iam-policy.policy-bindings/discover :examples (quote create-policy-binding-async))\\n  (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync)\\n  (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync {:depth 2})\"}]}]}",
+  :second-error
+  {:stage :parse,
+   :error "EOF while reading, expected \" to match \" at [6,507]"},
+  :recorded-at "2026-12-27T21:37:04.824349246Z"}
+ {:stage :enrich,
+  :facade gcp.iam-policy.policy-bindings/update-policy-binding-async,
+  :first-error
+  "{:stage :verify, :errors [{:stage :preferred, :snippet \"(gcp.iam-policy.policy-bindings/update-policy-binding-async {:request {:policyBinding {:name \\\"projects/my-project/locations/global/policyBindings/my-binding\\\"}}})\", :errors [{:stage :arity, :symbol gcp.iam-policy.policy-bindings/update-policy-binding-async, :args [{:request {:policyBinding {:name \"projects/my-project/locations/global/policyBindings/my-binding\"}}}], :message \"Invalid arguments to gcp.iam-policy.policy-bindings/update-policy-binding-async (arity 1):\\n\\n  (gcp.iam-policy.policy-bindings/update-policy-binding-async ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.iam-policy.policy-bindings/update-policy-binding-async <cmd>)\\n    where <cmd> is :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync\\n\\n    ❌ <cmd>\\n        expected: :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync\\n        matched:\\n          - recognized keys:\\n              - :request\\n          - recognized keys at :request:\\n              - :policyBinding\\n          - recognized keys at [:request :policyBinding]:\\n              - :name ✅\\n        errors:\\n          - [:request :policyBinding :policy] — missing required key (expected string (min 1 chars))\\n          - [:request :policyBinding :target] — missing required key (expected :gcp.iam-policy.v3/PolicyBinding.Target)\\n\\nMore Info:\\n  (clojure.repl/doc gcp.iam-policy.policy-bindings/update-policy-binding-async)\\n  (gcp.iam-policy.policy-bindings/discover :examples (quote update-policy-binding-async))\\n  (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync)\\n  (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync {:depth 2})\"}]} {:stage :preferred, :snippet \"(gcp.iam-policy.policy-bindings/update-policy-binding-async nil {:request {:policyBinding {:name \\\"projects/my-project/locations/global/policyBindings/my-binding\\\"}}})\", :errors [{:stage :arity, :symbol gcp.iam-policy.policy-bindings/update-policy-binding-async, :args [nil {:request {:policyBinding {:name \"projects/my-project/locations/global/policyBindings/my-binding\"}}}], :message \"Invalid arguments to gcp.iam-policy.policy-bindings/update-policy-binding-async (arity 2):\\n\\n  (gcp.iam-policy.policy-bindings/update-policy-binding-async ✅ ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.iam-policy.policy-bindings/update-policy-binding-async <client> <request>)\\n    where <client>  is :gcp.iam-policy.policy-bindings.core/client\\n          <request> is :gcp.iam-policy.v3/UpdatePolicyBindingRequest\\n\\n    ✅ <client>\\n    ❌ <request>\\n        expected: :gcp.iam-policy.v3/UpdatePolicyBindingRequest\\n        errors:\\n          - :policyBinding — missing required key (expected :gcp.iam-policy.v3/PolicyBinding)\\n          - :request — disallowed key (got {:policyBinding {:name \\\"projects/my-proj…\\\"}})\\n        implicated: {:request {:policyBinding {:name \\\"projects/my-proj…\\\"}}}\\n\\nMore Info:\\n  (clojure.repl/doc gcp.iam-policy.policy-bindings/update-policy-binding-async)\\n  (gcp.iam-policy.policy-bindings/discover :examples (quote update-policy-binding-async))\\n  (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/client)\\n  (gcp.global/get-schema :gcp.iam-policy.v3/UpdatePolicyBindingRequest)\\n  (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/client {:depth 2})\\n  (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/UpdatePolicyBindingRequest {:depth 2})\"}]} {:stage :examples-code, :snippet \";; Update a policy binding asynchronously\\n(gcp.iam-policy.policy-bindings/update-policy-binding-async {:request {:policyBinding {:name \\\"projects/my-project/locations/global/policyBindings/my-binding\\\" :displayName \\\"Updated Binding\\\"} :validateOnly true}})\", :errors [{:stage :arity, :symbol gcp.iam-policy.policy-bindings/update-policy-binding-async, :args [{:request {:policyBinding {:name \"projects/my-project/locations/global/policyBindings/my-binding\", :displayName \"Updated Binding\"}, :validateOnly true}}], :message \"Invalid arguments to gcp.iam-policy.policy-bindings/update-policy-binding-async (arity 1):\\n\\n  (gcp.iam-policy.policy-bindings/update-policy-binding-async ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.iam-policy.policy-bindings/update-policy-binding-async <cmd>)\\n    where <cmd> is :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync\\n\\n    ❌ <cmd>\\n        expected: :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync\\n        matched:\\n          - recognized keys:\\n              - :request\\n          - recognized keys at :request:\\n              - :policyBinding\\n              - :validateOnly ✅\\n          - recognized keys at [:request :policyBinding]:\\n              - :displayName ✅\\n              - :name ✅\\n        errors:\\n          - [:request :policyBinding :policy] — missing required key (expected string (min 1 chars))\\n          - [:request :policyBinding :target] — missing required key (expected :gcp.iam-policy.v3/PolicyBinding.Target)\\n\\nMore Info:\\n  (clojure.repl/doc gcp.iam-policy.policy-bindings/update-policy-binding-async)\\n  (gcp.iam-policy.policy-bindings/discover :examples (quote update-policy-binding-async))\\n  (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync)\\n  (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync {:depth 2})\"}]} {:stage :examples-code, :snippet \";; Update a policy binding using an explicit client and request\\n(gcp.iam-policy.policy-bindings/update-policy-binding-async nil {:request {:policyBinding {:name \\\"projects/my-project/locations/global/policyBindings/my-binding\\\"}}})\", :errors [{:stage :arity, :symbol gcp.iam-policy.policy-bindings/update-policy-binding-async, :args [nil {:request {:policyBinding {:name \"projects/my-project/locations/global/policyBindings/my-binding\"}}}], :message \"Invalid arguments to gcp.iam-policy.policy-bindings/update-policy-binding-async (arity 2):\\n\\n  (gcp.iam-policy.policy-bindings/update-policy-binding-async ✅ ❌)\\n\\nClosest matching signature:\\n\\n  (gcp.iam-policy.policy-bindings/update-policy-binding-async <client> <request>)\\n    where <client>  is :gcp.iam-policy.policy-bindings.core/client\\n          <request> is :gcp.iam-policy.v3/UpdatePolicyBindingRequest\\n\\n    ✅ <client>\\n    ❌ <request>\\n        expected: :gcp.iam-policy.v3/UpdatePolicyBindingRequest\\n        errors:\\n          - :policyBinding — missing required key (expected :gcp.iam-policy.v3/PolicyBinding)\\n          - :request — disallowed key (got {:policyBinding {:name \\\"projects/my-proj…\\\"}})\\n        implicated: {:request {:policyBinding {:name \\\"projects/my-proj…\\\"}}}\\n\\nMore Info:\\n  (clojure.repl/doc gcp.iam-policy.policy-bindings/update-policy-binding-async)\\n  (gcp.iam-policy.policy-bindings/discover :examples (quote update-policy-binding-async))\\n  (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/client)\\n  (gcp.global/get-schema :gcp.iam-policy.v3/UpdatePolicyBindingRequest)\\n  (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/client {:depth 2})\\n  (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/UpdatePolicyBindingRequest {:depth 2})\"}]}]}",
+  :second-error
+  {:stage :verify,
+   :errors
+   [{:stage :preferred,
+     :snippet
+     "(gcp.iam-policy.policy-bindings/update-policy-binding-async {:request {:policyBinding {:name \"projects/123456789/locations/global/policyBindings/my-binding\" :policy \"locations/global/principalAccessBoundaryPolicies/my-pab\" :target {:principalSet \"//cloudresourcemanager.googleapis.com/projects/123456789\"}}})",
+     :errors
+     [{:stage :parse,
+       :message
+       "Unmatched delimiter: ), expected: } to match { at [1 61]"}]}]},
+  :recorded-at "2026-12-27T21:37:05.049829466Z"}]

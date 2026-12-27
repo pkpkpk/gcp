@@ -11,6 +11,10 @@
    [gcp.dev.packages.logging]
    [gcp.dev.packages.monitoring]
    [gcp.dev.packages.pubsub]
+   [gcp.dev.packages.run]
+   [gcp.dev.packages.scheduler]
+   [gcp.dev.packages.secretmanager]
    [gcp.dev.packages.storage]
    [gcp.dev.packages.storage-control]
+   [gcp.dev.packages.tasks]
    [gcp.dev.packages.vertexai]))

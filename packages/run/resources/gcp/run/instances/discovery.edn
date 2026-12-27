@@ -1,0 +1,212 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.run.instances,
+ :service "instances",
+ :sdk-version "0.106.0",
+ :ops
+ {gcp.run.instances/create-instance-async
+  {:cmd :gcp.run.instances.core/CreateInstanceAsync,
+   :group :instances,
+   :semantics #{:async :create},
+   :returns {:doc "OperationFuture<Instance, Instance>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.InstancesClient",
+    :method "createInstanceAsync"},
+   :summary
+   "Asynchronously creates a Cloud Run instance resource, returning a future that yields the created instance upon completion.",
+   :pitfalls
+   ["Returns an OperationFuture for tracking the long-running creation process; calling .get() blocks execution."
+    "Operation failures surface as an ExecutionException when awaiting the future result."],
+   :preferred
+   ["(gcp.run.instances/create-instance-async {:parent \"projects/my-project/locations/us-central1\" :instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})"
+    "(gcp.run.instances/create-instance-async nil {:parent \"projects/my-project/locations/us-central1\" :instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})"],
+   :examples-code
+   [";; Create a new Cloud Run instance asynchronously with default client settings\n(gcp.run.instances/create-instance-async {:parent \"projects/my-project/locations/us-central1\" :instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]} :instanceId \"my-instance\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.instances/delete-instance-async
+  {:cmd :gcp.run.instances.core/DeleteInstanceAsync,
+   :group :instances,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Instance, Instance>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.InstancesClient",
+    :method "deleteInstanceAsync"},
+   :summary
+   "Deletes a Cloud Run instance asynchronously, returning a long-running operation future.",
+   :pitfalls
+   ["Returns a long-running operation; use `get()` on the result or poll completion to verify successful deletion."
+    "The :name parameter is required and must follow the full resource path format."],
+   :preferred
+   ["(gcp.run.instances/delete-instance-async {:request {:name \"projects/my-project/locations/us-central1/instances/my-instance\"}})"
+    "(gcp.run.instances/delete-instance-async nil {:name \"projects/my-project/locations/us-central1/instances/my-instance\"})"],
+   :examples-code
+   [";; Delete an instance asynchronously using a request map\n(gcp.run.instances/delete-instance-async {:request {:name \"projects/my-project/locations/us-central1/instances/my-instance\"}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.instances/get-iam-policy
+  {:cmd :gcp.run.instances.core/GetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.run.v2.InstancesClient",
+    :method "getIamPolicy"},
+   :summary
+   "Gets the IAM Access Control policy currently in effect for the given Instance (excluding inherited policies).",
+   :preferred
+   ["(gcp.run.instances/get-iam-policy {:request {:resource \"projects/my-project/locations/us-central1/instances/my-instance\"}})"
+    "(gcp.run.instances/get-iam-policy \"projects/my-project/locations/us-central1/instances/my-instance\")"],
+   :examples-code
+   [";; Get IAM policy by resource name string\n(gcp.run.instances/get-iam-policy \"projects/my-project/locations/us-central1/instances/my-instance\")"
+    ";; Get IAM policy using a request map\n(gcp.run.instances/get-iam-policy {:request {:resource \"projects/my-project/locations/us-central1/instances/my-instance\"}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.instances/get-instance
+  {:cmd :gcp.run.instances.core/GetInstance,
+   :group :instances,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.run.v2/Instance},
+   :java/method
+   {:class "com.google.cloud.run.v2.InstancesClient",
+    :method "getInstance"},
+   :summary "Gets an Instance.",
+   :preferred
+   ["(gcp.run.instances/get-instance \"projects/my-project/locations/us-central1/instances/my-instance\")"
+    "(gcp.run.instances/get-instance {:name \"projects/my-project/locations/us-central1/instances/my-instance\"})"],
+   :examples-code
+   [";; Get an instance by its resource name\n(gcp.run.instances/get-instance \"projects/my-project/locations/us-central1/instances/my-instance\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.instances/list-instances
+  {:cmd :gcp.run.instances.core/ListInstances,
+   :group :instances,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.run.v2/Instance},
+   :java/method
+   {:class "com.google.cloud.run.v2.InstancesClient",
+    :method "listInstances"},
+   :summary
+   "Lists Instances. Results are sorted by creation time, descending.",
+   :preferred
+   ["(gcp.run.instances/list-instances \"projects/my-project/locations/us-central1\")"
+    "(gcp.run.instances/list-instances nil {:parent \"projects/my-project/locations/us-central1\"})"],
+   :examples-code
+   [";; List instances in a given location\n(gcp.run.instances/list-instances \"projects/my-project/locations/us-central1\")"
+    ";; List instances with pagination options\n(gcp.run.instances/list-instances {:parent \"projects/my-project/locations/us-central1\" :pageSize 50})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.instances/set-iam-policy
+  {:cmd :gcp.run.instances.core/SetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.run.v2.InstancesClient",
+    :method "setIamPolicy"},
+   :summary
+   "Sets the IAM Access control policy for the specified Instance. Overwrites any existing policy.",
+   :pitfalls
+   ["Overwrites any existing IAM policy completely; ensure the policy object contains all required bindings to avoid accidental lockout."],
+   :preferred
+   ["(gcp.run.instances/set-iam-policy {:request {:resource \"projects/my-project/locations/us-central1/instances/my-instance\" :policy {:etag (com.google.protobuf.ByteString.copyFromUtf8 \"etag1\") :version 1 :bindings []}}})"
+    "(gcp.run.instances/set-iam-policy nil {:request {:resource \"projects/my-project/locations/us-central1/instances/my-instance\" :policy {:etag (com.google.protobuf.ByteString.copyFromUtf8 \"etag1\") :version 1 :bindings []}}})"],
+   :examples-code
+   [";; Set the IAM access control policy for an instance\n(gcp.run.instances/set-iam-policy\n  {:request\n   {:resource \"projects/my-project/locations/us-central1/instances/my-instance\"\n    :policy {:etag (com.google.protobuf.ByteString.copyFromUtf8 \"etag1\")\n             :version 1\n             :bindings []}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.instances/start-instance-async
+  {:cmd :gcp.run.instances.core/StartInstanceAsync,
+   :group :instances,
+   :semantics #{:async :update},
+   :returns {:doc "OperationFuture<Instance, Instance>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.InstancesClient",
+    :method "startInstanceAsync"},
+   :summary
+   "Starts an Instance asynchronously, returning an OperationFuture.",
+   :preferred
+   ["(gcp.run.instances/start-instance-async \"projects/my-project/locations/my-location/instances/my-instance\")"
+    "(gcp.run.instances/start-instance-async {:name \"projects/my-project/locations/my-location/instances/my-instance\" :validateOnly true})"],
+   :examples-code
+   ["(gcp.run.instances/start-instance-async \"projects/my-project/locations/my-location/instances/my-instance\")"
+    "(gcp.run.instances/start-instance-async {:name \"projects/my-project/locations/my-location/instances/my-instance\" :validateOnly true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.instances/stop-instance-async
+  {:cmd :gcp.run.instances.core/StopInstanceAsync,
+   :group :instances,
+   :semantics #{:async :update},
+   :returns {:doc "OperationFuture<Instance, Instance>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.InstancesClient",
+    :method "stopInstanceAsync"},
+   :summary
+   "Stops an Instance asynchronously, returning an OperationFuture that polls for completion.",
+   :preferred
+   ["(gcp.run.instances/stop-instance-async \"projects/my-project/locations/us-central1/instances/my-instance\")"
+    "(gcp.run.instances/stop-instance-async {:name \"projects/my-project/locations/us-central1/instances/my-instance\" :validateOnly true})"],
+   :examples-code
+   [";; Stop an instance asynchronously by name\n(gcp.run.instances/stop-instance-async \"projects/my-project/locations/us-central1/instances/my-instance\")"
+    ";; Stop an instance with a request map\n(gcp.run.instances/stop-instance-async {:name \"projects/my-project/locations/us-central1/instances/my-instance\" :validateOnly false})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.instances/test-iam-permissions
+  {:cmd :gcp.run.instances.core/TestIamPermissions,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns
+   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse},
+   :java/method
+   {:class "com.google.cloud.run.v2.InstancesClient",
+    :method "testIamPermissions"},
+   :summary
+   "Returns the IAM permissions that the caller holds on the specified Cloud Run Instance.",
+   :preferred
+   ["(gcp.run.instances/test-iam-permissions {:permissions [\"run.instances.get\"] :resource \"projects/my-project/locations/us-central1/instances/my-instance\"})"
+    "(gcp.run.instances/test-iam-permissions nil {:permissions [\"run.instances.get\"] :resource \"projects/my-project/locations/us-central1/instances/my-instance\"})"],
+   :examples-code
+   [";; Test whether the caller has get permission on a Cloud Run instance\n(gcp.run.instances/test-iam-permissions\n  {:permissions [\"run.instances.get\"]\n   :resource \"projects/my-project/locations/us-central1/instances/my-instance\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.instances/update-instance-async
+  {:cmd :gcp.run.instances.core/UpdateInstanceAsync,
+   :group :instances,
+   :semantics #{:async :update},
+   :returns {:doc "OperationFuture<Instance, Instance>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.InstancesClient",
+    :method "updateInstanceAsync"},
+   :summary
+   "Asynchronously updates a Cloud Run Instance and returns a long-running operation future.",
+   :pitfalls
+   ["Long-running operation: returns an OperationFuture; call `.get` or handle dereferencing/polling to await completion."
+    "Operation failures throw `ExecutionException` wrapping an `ApiException` upon calling `.get()`."
+    "Setting `allowMissing` to true requires `run.instances.create` IAM permissions if the instance does not already exist."],
+   :preferred
+   ["(gcp.run.instances/update-instance-async {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]} :allowMissing true})"
+    "(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})"],
+   :examples-code
+   [";; Asynchronously update an instance using a request map\n(gcp.run.instances/update-instance-async {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]} :allowMissing true})"
+    ";; Asynchronously update an instance with default client explicitly specified\n(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})"
+    "|"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "33589bf9-f028-5a93-aa37-b7e6f50baa5b"}}

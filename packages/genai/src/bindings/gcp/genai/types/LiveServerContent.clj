@@ -5,13 +5,13 @@
    :file-git-sha "d3c90d3ea65daf595d72547fd9036d2d62d77be5"
    :fqcn "com.google.genai.types.LiveServerContent"
    :gcp.dev/certification
-     {:base-seed 1797599955942
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405846515
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797599955942 :standard 1797599955943 :stress 1797599955944}
+        {:smoke 1798405846515 :standard 1798405846516 :stress 1798405846517}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:19:17.746940177Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:10:49.941898918Z"}}
   (:require [gcp.genai.types.Content :as Content]
             [gcp.genai.types.GroundingMetadata :as GroundingMetadata]
             [gcp.genai.types.InteractionStatus :as InteractionStatus]

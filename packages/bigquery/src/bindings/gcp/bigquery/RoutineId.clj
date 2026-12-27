@@ -4,13 +4,13 @@
    :file-git-sha "5410f6bbd78031621045db8ac9f56dc8ab6bb837"
    :fqcn "com.google.cloud.bigquery.RoutineId"
    :gcp.dev/certification
-     {:base-seed 1796746182715
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404839909
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796746182715 :standard 1796746182716 :stress 1796746182717}
+        {:smoke 1798404839909 :standard 1798404839910 :stress 1798404839911}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:09:44.252973927Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:54:01.397704981Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery RoutineId]))
 

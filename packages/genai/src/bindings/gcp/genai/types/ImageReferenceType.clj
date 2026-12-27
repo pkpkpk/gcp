@@ -4,13 +4,13 @@
    :file-git-sha "4b4628c424710975db0422eeea18d21c10784c91"
    :fqcn "com.google.genai.types.ImageReferenceType"
    :gcp.dev/certification
-     {:base-seed 1797599539945
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405440379
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797599539945 :standard 1797599539946 :stress 1797599539947}
+        {:smoke 1798405440379 :standard 1798405440380 :stress 1798405440381}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:12:20.852708833Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:04:02.606039346Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ImageReferenceType
             ImageReferenceType$Known]))

@@ -1,0 +1,664 @@
+{"0138eb3d-b0aa-5ac7-b6a6-fd8d519357c0"
+ {:answers
+  {:valid_edn_keys
+   {:confidence 0.8030542852557241,
+    :noul 0.8030542852557241,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys."},
+    :probabilities
+    {:4 0.77692285155887,
+     :1 0.0033365906570826183,
+     :3 0.19804475952447947,
+     :0 8.206008403037774E-4,
+     :2 0.020875197419264017},
+    :confidence 0.77692285155887,
+    :score 3.7469126703045292,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure."},
+    :probabilities
+    {:1 0.01309245223384204,
+     :4 0.6214810267475177,
+     :0 0.004097779831914164,
+     :2 0.06625009973856397,
+     :3 0.29507864144816215},
+    :confidence 0.6214810267475177,
+    :score 3.516752683045527,
+    :type "score"},
+   :preserves_behavior
+   {:confidence 0.8847747850516338,
+    :noul 0.8847747850516338,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9555027019876203,
+    :noul 0.9555027019876203,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 3161}],
+   :totalInputTokens 3161,
+   :totalOutputTokens 0,
+   :totalTokens 3161}},
+ "032f683b-bcaf-508a-9fc9-312790143039"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Generates an OpenID Connect ID token for a service account.\"\n :preferred [\"(gcp.iam-credentials/generate-id-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"https://example.com/audience\\\")\"\n             \"(gcp.iam-credentials/generate-id-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :audience \\\"https://example.com/audience\\\"})]\n :examples-code [\";; Generate an ID token for a service account\n(gcp.iam-credentials/generate-id-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :audience \\\"https://example.com/audience\\\" :includeEmail true})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Generates an OpenID Connect ID token for a service account.\"\n :preferred [\"(gcp.iam-credentials/generate-id-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"https://example.com/audience\\\")\"\n             \"(gcp.iam-credentials/generate-id-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :audience \\\"https://example.com/audience\\\"})]\n :examples-code [\";; Generate an ID token for a service account\n(gcp.iam-credentials/generate-id-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :audience \\\"https://example.com/audience\\\" :includeEmail true})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Generates an OpenID Connect ID token for a service account.\"\n :preferred [\"(gcp.iam-credentials/generate-id-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"https://example.com/audience\\\")\"\n             \"(gcp.iam-credentials/generate-id-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :audience \\\"https://example.com/audience\\\"})]\n :examples-code [\";; Generate an ID token for a service account\n(gcp.iam-credentials/generate-id-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :audience \\\"https://example.com/audience\\\" :includeEmail true})\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 192,
+   :initialPromptTokenCount 3423,
+   :promptTokenCount 3423,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3423}],
+   :serviceTier "standard",
+   :totalTokenCount 3615},
+  :initialPromptTokenCount 3423,
+  :responseId "sMsva_DPK__b_uMPuduy8Q0",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Generates an OpenID Connect ID token for a service account.\"\n :preferred [\"(gcp.iam-credentials/generate-id-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"https://example.com/audience\\\")\"\n             \"(gcp.iam-credentials/generate-id-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :audience \\\"https://example.com/audience\\\"})]\n :examples-code [\";; Generate an ID token for a service account\n(gcp.iam-credentials/generate-id-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :audience \\\"https://example.com/audience\\\" :includeEmail true})\"]}\n```"},
+ "061725fe-9b8c-5604-93f6-d93d2b9c286b"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9523340416408806,
+    :noul 0.9523340416408806,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9912653662345287,
+     :pure_local 1.5142577393293706E-4,
+     :async_future 0.007774634430966587,
+     :streaming_channel 2.4174703983834427E-4,
+     :lazy_paged 5.66826520733414E-4},
+    :confidence 0.9912653662345287,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7822144535914732,
+    :noul 0.21778554640852674,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.545447285591199,
+    :noul 0.545447285591199,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5021580068435798,
+    :noul 0.49784199315642014,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:minimal 0.40685220740443157,
+     :adequate 0.29453069397817366,
+     :rich 0.16721401486185958,
+     :stub_or_missing 0.13140308375553522},
+    :confidence 0.40685220740443157,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.6745559406242391,
+    :noul 0.6745559406242391,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.2651623050910207,
+     :read_only 0.640719614723167,
+     :update_or_mutate 0.037153917151567864,
+     :destructive 0.009014292279687638,
+     :admin_iam 0.04794987075455687},
+    :confidence 0.640719614723167,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2129}],
+   :totalInputTokens 2129,
+   :totalOutputTokens 0,
+   :totalTokens 2129}},
+ "0845ed0f-a97a-5b2d-8a34-efdcc67872cd"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary\n \"Generates an OAuth 2.0 access token for a Google Cloud service account with specified scopes and token lifetime.\"\n\n :pitfalls\n [\"Token lifetime must be less than or equal to 3600 seconds (1 hour); defaults to 3600 seconds if unspecified.\"\n  \"The resource name must strictly use the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}` with the literal `-` wildcard.\"\n  \"Requires the `roles/iam.serviceAccountTokenCreator` IAM role on the target service account (and on each account in the delegation chain if delegates are used).\"]\n\n :preferred\n [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n  \"(gcp.iam-credentials/generate-access-token {:name \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]})\"]\n\n :examples-code\n [\";; Generate an access token specifying scopes and custom duration\\n(gcp.iam-credentials/generate-access-token\\n  {:name \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\"\\n   :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]\\n   :lifetime {:seconds 1800}})\"\n  \";; Simple 2-arg form with default 1-hour token lifetime\\n(gcp.iam-credentials/generate-access-token\\n  \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\"\\n  [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\\n;; => {:accessToken \\\"ya29.a0...\\\", :expireTime {:seconds 1710000000, :nanos 0}}\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary\n \"Generates an OAuth 2.0 access token for a Google Cloud service account with specified scopes and token lifetime.\"\n\n :pitfalls\n [\"Token lifetime must be less than or equal to 3600 seconds (1 hour); defaults to 3600 seconds if unspecified.\"\n  \"The resource name must strictly use the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}` with the literal `-` wildcard.\"\n  \"Requires the `roles/iam.serviceAccountTokenCreator` IAM role on the target service account (and on each account in the delegation chain if delegates are used).\"]\n\n :preferred\n [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n  \"(gcp.iam-credentials/generate-access-token {:name \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]})\"]\n\n :examples-code\n [\";; Generate an access token specifying scopes and custom duration\\n(gcp.iam-credentials/generate-access-token\\n  {:name \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\"\\n   :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]\\n   :lifetime {:seconds 1800}})\"\n  \";; Simple 2-arg form with default 1-hour token lifetime\\n(gcp.iam-credentials/generate-access-token\\n  \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\"\\n  [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\\n;; => {:accessToken \\\"ya29.a0...\\\", :expireTime {:seconds 1710000000, :nanos 0}}\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary\n \"Generates an OAuth 2.0 access token for a Google Cloud service account with specified scopes and token lifetime.\"\n\n :pitfalls\n [\"Token lifetime must be less than or equal to 3600 seconds (1 hour); defaults to 3600 seconds if unspecified.\"\n  \"The resource name must strictly use the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}` with the literal `-` wildcard.\"\n  \"Requires the `roles/iam.serviceAccountTokenCreator` IAM role on the target service account (and on each account in the delegation chain if delegates are used).\"]\n\n :preferred\n [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n  \"(gcp.iam-credentials/generate-access-token {:name \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]})\"]\n\n :examples-code\n [\";; Generate an access token specifying scopes and custom duration\\n(gcp.iam-credentials/generate-access-token\\n  {:name \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\"\\n   :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]\\n   :lifetime {:seconds 1800}})\"\n  \";; Simple 2-arg form with default 1-hour token lifetime\\n(gcp.iam-credentials/generate-access-token\\n  \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\"\\n  [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\\n;; => {:accessToken \\\"ya29.a0...\\\", :expireTime {:seconds 1710000000, :nanos 0}}\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:14:24 GMT",
+    :server-timing "gfet4t7; dur=10169",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 454,
+   :initialPromptTokenCount 4072,
+   :promptTokenCount 4072,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 4072}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1787,
+   :totalTokenCount 6313},
+  :initialPromptTokenCount 4072,
+  :responseId "tssva8W-KvmrytMP_Z240AM",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary\n \"Generates an OAuth 2.0 access token for a Google Cloud service account with specified scopes and token lifetime.\"\n\n :pitfalls\n [\"Token lifetime must be less than or equal to 3600 seconds (1 hour); defaults to 3600 seconds if unspecified.\"\n  \"The resource name must strictly use the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}` with the literal `-` wildcard.\"\n  \"Requires the `roles/iam.serviceAccountTokenCreator` IAM role on the target service account (and on each account in the delegation chain if delegates are used).\"]\n\n :preferred\n [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n  \"(gcp.iam-credentials/generate-access-token {:name \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]})\"]\n\n :examples-code\n [\";; Generate an access token specifying scopes and custom duration\\n(gcp.iam-credentials/generate-access-token\\n  {:name \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\"\\n   :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]\\n   :lifetime {:seconds 1800}})\"\n  \";; Simple 2-arg form with default 1-hour token lifetime\\n(gcp.iam-credentials/generate-access-token\\n  \\\"projects/-/serviceAccounts/sa@project-id.iam.gserviceaccount.com\\\"\\n  [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\\n;; => {:accessToken \\\"ya29.a0...\\\", :expireTime {:seconds 1710000000, :nanos 0}}\"]}\n```"},
+ "17cc0862-dfc5-52f8-b0d7-118df7aefcfa"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9584757719248393,
+    :noul 0.9584757719248393,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 4.903512123980502E-5,
+     :pure_local 3.0715551378725704E-5,
+     :async_future 0.002078692938639196,
+     :lazy_paged 2.746025167421366E-4,
+     :sync_blocking 0.9975669538720001},
+    :confidence 0.9975669538720001,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8136856169671104,
+    :noul 0.18631438303288964,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7553496434609716,
+    :noul 0.7553496434609716,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7688489571801183,
+    :noul 0.7688489571801183,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:stub_or_missing 0.0805923820628366,
+     :rich 0.231938469774122,
+     :adequate 0.3786011723117583,
+     :minimal 0.3088679758512831},
+    :confidence 0.3786011723117583,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.716294601930248,
+    :noul 0.716294601930248,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:destructive 0.014091337295733152,
+     :read_only 0.42935069944563947,
+     :admin_iam 0.05330221382274875,
+     :update_or_mutate 0.05326918264261289,
+     :create_or_write 0.44998656679326565},
+    :confidence 0.44998656679326565,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2153}],
+   :totalInputTokens 2153,
+   :totalOutputTokens 0,
+   :totalTokens 2153}},
+ "19353749-1068-568f-b3fc-e04d7d1a3c10"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Signs a blob using a service account's system-managed private key.\"\n  :preferred\n  [\"(gcp.iam-credentials/sign-blob {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"my-payload\\\"}})\"\n   \"(gcp.iam-credentials/sign-blob \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"my-payload\\\")\"]\n  :examples-code\n  [\"(gcp.iam-credentials/sign-blob {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"my-payload\\\"}})\"\n   \"(gcp.iam-credentials/sign-blob \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"my-payload\\\")\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Signs a blob using a service account's system-managed private key.\"\n  :preferred\n  [\"(gcp.iam-credentials/sign-blob {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"my-payload\\\"}})\"\n   \"(gcp.iam-credentials/sign-blob \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"my-payload\\\")\"]\n  :examples-code\n  [\"(gcp.iam-credentials/sign-blob {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"my-payload\\\"}})\"\n   \"(gcp.iam-credentials/sign-blob \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"my-payload\\\")\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Signs a blob using a service account's system-managed private key.\"\n  :preferred\n  [\"(gcp.iam-credentials/sign-blob {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"my-payload\\\"}})\"\n   \"(gcp.iam-credentials/sign-blob \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"my-payload\\\")\"]\n  :examples-code\n  [\"(gcp.iam-credentials/sign-blob {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"my-payload\\\"}})\"\n   \"(gcp.iam-credentials/sign-blob \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"my-payload\\\")\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 219,
+   :initialPromptTokenCount 3127,
+   :promptTokenCount 3127,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3127}],
+   :serviceTier "standard",
+   :totalTokenCount 3346},
+  :initialPromptTokenCount 3127,
+  :responseId "sMsva4-DK6f7z7IP78abqQk",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Signs a blob using a service account's system-managed private key.\"\n  :preferred\n  [\"(gcp.iam-credentials/sign-blob {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"my-payload\\\"}})\"\n   \"(gcp.iam-credentials/sign-blob \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"my-payload\\\")\"]\n  :examples-code\n  [\"(gcp.iam-credentials/sign-blob {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"my-payload\\\"}})\"\n   \"(gcp.iam-credentials/sign-blob \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"my-payload\\\")\"]\n}\n```"},
+ "1ee060b2-b48c-53f6-81bc-6cbe7d9daa38"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{\n  :summary \"Signs a JWT using a service account's system-managed private key.\"\n\n  :preferred\n  [\"(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n   \"(gcp.iam-credentials/sign-jwt {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"}})\"]\n\n  :examples-code\n  [\";; Sign a JWT payload using a service account resource name and payload string\n(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n   \";; Sign a JWT using a request map with explicit client configuration\n(gcp.iam-credentials/sign-jwt nil {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"}})\"]\n}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{\n  :summary \"Signs a JWT using a service account's system-managed private key.\"\n\n  :preferred\n  [\"(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n   \"(gcp.iam-credentials/sign-jwt {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"}})\"]\n\n  :examples-code\n  [\";; Sign a JWT payload using a service account resource name and payload string\n(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n   \";; Sign a JWT using a request map with explicit client configuration\n(gcp.iam-credentials/sign-jwt nil {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"}})\"]\n}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{\n  :summary \"Signs a JWT using a service account's system-managed private key.\"\n\n  :preferred\n  [\"(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n   \"(gcp.iam-credentials/sign-jwt {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"}})\"]\n\n  :examples-code\n  [\";; Sign a JWT payload using a service account resource name and payload string\n(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n   \";; Sign a JWT using a request map with explicit client configuration\n(gcp.iam-credentials/sign-jwt nil {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"}})\"]\n}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 297,
+   :initialPromptTokenCount 3089,
+   :promptTokenCount 3089,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3089}],
+   :serviceTier "standard",
+   :totalTokenCount 3386},
+  :initialPromptTokenCount 3089,
+  :responseId "sMsva4KVK8Wcz7IPpKGXyAU",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{\n  :summary \"Signs a JWT using a service account's system-managed private key.\"\n\n  :preferred\n  [\"(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n   \"(gcp.iam-credentials/sign-jwt {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"}})\"]\n\n  :examples-code\n  [\";; Sign a JWT payload using a service account resource name and payload string\n(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n   \";; Sign a JWT using a request map with explicit client configuration\n(gcp.iam-credentials/sign-jwt nil {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"}})\"]\n}\n```"},
+ "2071a73c-d145-5ceb-abf5-387cd3a0d8d6"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9595495798584597,
+    :noul 0.9595495798584597,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.903004362172184,
+    :noul 0.903004362172184,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:0 0.0017411477004012719,
+     :2 0.03590941147648676,
+     :3 0.2433918802096229,
+     :1 0.00701519282276046,
+     :4 0.7119423677907285},
+    :confidence 0.7119423677907285,
+    :score 3.6567791275675168,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:1 "Readable but awkward or overly verbose.",
+     :2 "Acceptable and mostly idiomatic.",
+     :0 "Broken or unidiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :3 "Clean, concise, and idiomatic Clojure."},
+    :probabilities
+    {:2 0.03182887075878394,
+     :3 0.20826966238892097,
+     :1 0.0046280963290968175,
+     :0 0.0019508021959577032,
+     :4 0.7533225683272405},
+    :confidence 0.7533225683272405,
+    :score 3.70638509832239,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8537677724908731,
+    :noul 0.8537677724908731,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 3578}],
+   :totalInputTokens 3578,
+   :totalOutputTokens 0,
+   :totalTokens 3578}},
+ "21cb2b0e-78cb-5c19-b7da-18ff63ea9fc3"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9549501689315838,
+    :noul 0.9549501689315838,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 1.4822717590024927E-4,
+     :sync_blocking 0.9936618686170722,
+     :streaming_channel 2.4727452371091477E-4,
+     :lazy_paged 3.8999381671197685E-4,
+     :async_future 0.005552635866604753},
+    :confidence 0.9936618686170722,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.7633893719792599,
+    :noul 0.23661062802074007,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5696689438656107,
+    :noul 0.5696689438656107,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5267475660436757,
+    :noul 0.5267475660436757,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.1354680343400472,
+     :adequate 0.36365595341323426,
+     :minimal 0.38049370030158475,
+     :rich 0.12038231194513373},
+    :confidence 0.38049370030158475,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.7887884340821156,
+    :noul 0.7887884340821156,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.7672281826196489,
+     :update_or_mutate 0.060700010924500135,
+     :admin_iam 0.019696300008140696,
+     :destructive 0.005519779876480172,
+     :create_or_write 0.14685572657123008},
+    :confidence 0.7672281826196489,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2051}],
+   :totalInputTokens 2051,
+   :totalOutputTokens 0,
+   :totalTokens 2051}},
+ "25f842c0-628d-5d06-aa33-fda011157d00"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Generates an OpenID Connect (OIDC) ID token for a specified Google Cloud service account.\"\n :pitfalls [\"Requires the `roles/iam.serviceAccountTokenCreator` IAM role on the target service account.\"\n            \"The `name` field must follow the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}` using the literal `-` wildcard instead of a project ID.\"]\n :preferred [\"(gcp.iam-credentials/generate-id-token \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" \\\"https://example.com\\\")\"\n             \"(gcp.iam-credentials/generate-id-token {:request {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\", :audience \\\"https://example.com\\\", :includeEmail true}})\"]\n :examples-code [\";; Generate an ID token using service account name and audience\\n(gcp.iam-credentials/generate-id-token\\n  \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\"\\n  \\\"https://example.com\\\")\"\n                 \";; Generate an ID token with email included via request map\\n(gcp.iam-credentials/generate-id-token\\n  {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\"\\n   :audience \\\"https://example.com\\\"\\n   :includeEmail true})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Generates an OpenID Connect (OIDC) ID token for a specified Google Cloud service account.\"\n :pitfalls [\"Requires the `roles/iam.serviceAccountTokenCreator` IAM role on the target service account.\"\n            \"The `name` field must follow the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}` using the literal `-` wildcard instead of a project ID.\"]\n :preferred [\"(gcp.iam-credentials/generate-id-token \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" \\\"https://example.com\\\")\"\n             \"(gcp.iam-credentials/generate-id-token {:request {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\", :audience \\\"https://example.com\\\", :includeEmail true}})\"]\n :examples-code [\";; Generate an ID token using service account name and audience\\n(gcp.iam-credentials/generate-id-token\\n  \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\"\\n  \\\"https://example.com\\\")\"\n                 \";; Generate an ID token with email included via request map\\n(gcp.iam-credentials/generate-id-token\\n  {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\"\\n   :audience \\\"https://example.com\\\"\\n   :includeEmail true})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Generates an OpenID Connect (OIDC) ID token for a specified Google Cloud service account.\"\n :pitfalls [\"Requires the `roles/iam.serviceAccountTokenCreator` IAM role on the target service account.\"\n            \"The `name` field must follow the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}` using the literal `-` wildcard instead of a project ID.\"]\n :preferred [\"(gcp.iam-credentials/generate-id-token \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" \\\"https://example.com\\\")\"\n             \"(gcp.iam-credentials/generate-id-token {:request {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\", :audience \\\"https://example.com\\\", :includeEmail true}})\"]\n :examples-code [\";; Generate an ID token using service account name and audience\\n(gcp.iam-credentials/generate-id-token\\n  \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\"\\n  \\\"https://example.com\\\")\"\n                 \";; Generate an ID token with email included via request map\\n(gcp.iam-credentials/generate-id-token\\n  {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\"\\n   :audience \\\"https://example.com\\\"\\n   :includeEmail true})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:14:33 GMT",
+    :server-timing "gfet4t7; dur=8203",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 323,
+   :initialPromptTokenCount 3458,
+   :promptTokenCount 3458,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3458}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1788,
+   :totalTokenCount 5569},
+  :initialPromptTokenCount 3458,
+  :responseId "wcsva4iSFrCD1sgP5pb-qAE",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Generates an OpenID Connect (OIDC) ID token for a specified Google Cloud service account.\"\n :pitfalls [\"Requires the `roles/iam.serviceAccountTokenCreator` IAM role on the target service account.\"\n            \"The `name` field must follow the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}` using the literal `-` wildcard instead of a project ID.\"]\n :preferred [\"(gcp.iam-credentials/generate-id-token \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" \\\"https://example.com\\\")\"\n             \"(gcp.iam-credentials/generate-id-token {:request {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\", :audience \\\"https://example.com\\\", :includeEmail true}})\"]\n :examples-code [\";; Generate an ID token using service account name and audience\\n(gcp.iam-credentials/generate-id-token\\n  \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\"\\n  \\\"https://example.com\\\")\"\n                 \";; Generate an ID token with email included via request map\\n(gcp.iam-credentials/generate-id-token\\n  {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\"\\n   :audience \\\"https://example.com\\\"\\n   :includeEmail true})\"]}\n```"},
+ "26f05146-266a-57da-92ca-5bff886ce8ef"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Generates an OAuth 2.0 access token for a service account.\"\n :pitfalls [\"Token lifetime must not exceed 3600 seconds (1 hour).\"\n            \"Service account name must be formatted as projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}.\"]\n :preferred [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n             \"(gcp.iam-credentials/generate-access-token {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]}})\"\n             \"(gcp.iam-credentials/generate-access-token nil {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]}})\"\n             \"(gcp.iam-credentials/generate-access-token nil \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n             \"(gcp.iam-credentials/generate-access-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]})\"]\n :examples-code [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\n;; => {:accessToken \\\"ya29.c.Ko...\\\", :expireTime #inst \\\"...\\\"}\"\n                \"(gcp.iam-credentials/generate-access-token {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"] :lifetime {:seconds 3600}}})\n;; => {:accessToken \\\"ya29.c.Ko...\\\", :expireTime #inst \\\"...\\\"}\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Generates an OAuth 2.0 access token for a service account.\"\n :pitfalls [\"Token lifetime must not exceed 3600 seconds (1 hour).\"\n            \"Service account name must be formatted as projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}.\"]\n :preferred [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n             \"(gcp.iam-credentials/generate-access-token {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]}})\"\n             \"(gcp.iam-credentials/generate-access-token nil {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]}})\"\n             \"(gcp.iam-credentials/generate-access-token nil \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n             \"(gcp.iam-credentials/generate-access-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]})\"]\n :examples-code [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\n;; => {:accessToken \\\"ya29.c.Ko...\\\", :expireTime #inst \\\"...\\\"}\"\n                \"(gcp.iam-credentials/generate-access-token {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"] :lifetime {:seconds 3600}}})\n;; => {:accessToken \\\"ya29.c.Ko...\\\", :expireTime #inst \\\"...\\\"}\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Generates an OAuth 2.0 access token for a service account.\"\n :pitfalls [\"Token lifetime must not exceed 3600 seconds (1 hour).\"\n            \"Service account name must be formatted as projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}.\"]\n :preferred [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n             \"(gcp.iam-credentials/generate-access-token {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]}})\"\n             \"(gcp.iam-credentials/generate-access-token nil {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]}})\"\n             \"(gcp.iam-credentials/generate-access-token nil \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n             \"(gcp.iam-credentials/generate-access-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]})\"]\n :examples-code [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\n;; => {:accessToken \\\"ya29.c.Ko...\\\", :expireTime #inst \\\"...\\\"}\"\n                \"(gcp.iam-credentials/generate-access-token {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"] :lifetime {:seconds 3600}}})\n;; => {:accessToken \\\"ya29.c.Ko...\\\", :expireTime #inst \\\"...\\\"}\"]}\n```"}],
+  :logger "STOP",
+  :usageMetadata
+  {:candidatesTokenCount 539,
+   :initialPromptTokenCount 3492,
+   :promptTokenCount 3492,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3492}],
+   :serviceTier "standard",
+   :totalTokenCount 4031},
+  :initialPromptTokenCount 3492,
+  :responseId "sMsva_KxK5iiqtsPg-LPsQc",
+  :modelVersion "gemini-3.5-flash-lite",
+  :text
+  "```clojure\n{:summary \"Generates an OAuth 2.0 access token for a service account.\"\n :pitfalls [\"Token lifetime must not exceed 3600 seconds (1 hour).\"\n            \"Service account name must be formatted as projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}.\"]\n :preferred [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n             \"(gcp.iam-credentials/generate-access-token {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]}})\"\n             \"(gcp.iam-credentials/generate-access-token nil {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]}})\"\n             \"(gcp.iam-credentials/generate-access-token nil \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\"\n             \"(gcp.iam-credentials/generate-access-token {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"]})\"]\n :examples-code [\"(gcp.iam-credentials/generate-access-token \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" [\\\"https://www.googleapis.com/auth/cloud-platform\\\"])\n;; => {:accessToken \\\"ya29.c.Ko...\\\", :expireTime #inst \\\"...\\\"}\"\n                \"(gcp.iam-credentials/generate-access-token {:request {:name \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" :scope [\\\"https://www.googleapis.com/auth/cloud-platform\\\"] :lifetime {:seconds 3600}}})\n;; => {:accessToken \\\"ya29.c.Ko...\\\", :expireTime #inst \\\"...\\\"}\"]}\n```"},
+ "30d7d4a7-bdd7-56b9-aed6-6483fb699751"
+ {:answers
+  {:valid_edn_keys
+   {:confidence 0.8817575989844576,
+    :noul 0.8817575989844576,
+    :type "noul"},
+   :no_java_leakage
+   {:confidence 0.9575151626915767,
+    :noul 0.9575151626915767,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.9334546010603499,
+    :noul 0.9334546010603499,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:0 "Cannot determine required arguments or keys.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success.",
+     :1 "Missing critical shape or discriminator details."},
+    :probabilities
+    {:4 0.7208900010629655,
+     :2 0.03493482341217097,
+     :1 0.006572402424109313,
+     :0 0.0014399013533136296,
+     :3 0.23616287174744055},
+    :confidence 0.7208900010629655,
+    :score 3.668490668742635,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:2 "Acceptable and mostly idiomatic.",
+     :1 "Readable but awkward or overly verbose.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape.",
+     :0 "Broken or unidiomatic Clojure."},
+    :probabilities
+    {:4 0.6581468496016049,
+     :2 0.06337366313333632,
+     :1 0.0127233174226975,
+     :0 0.004971141125991597,
+     :3 0.26078502871636977},
+    :confidence 0.6581468496016049,
+    :score 3.554413128244899,
+    :type "score"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 3022}],
+   :totalInputTokens 3022,
+   :totalOutputTokens 0,
+   :totalTokens 3022}},
+ "38c6fe2b-461d-5c30-8238-73a60f196a71"
+ {:candidates
+  [{:content
+    {:parts
+     [{:text
+       "```clojure\n{:summary \"Signs a JWT using a service account's system-managed private key.\"\n :pitfalls [\"The service account resource name must strictly use the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`; replacing the `-` wildcard with a project ID is invalid.\"\n            \"Requires `roles/iam.serviceAccountTokenCreator` on the target service account and on each intermediary delegate in the delegation chain.\"\n            \"The payload must be a JSON string representing a valid JWT Claims Set.\"]\n :preferred [\"(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n             \"(gcp.iam-credentials/sign-jwt {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"})\"]\n :examples-code [\";; Sign a JWT with service account name and JSON payload string\\n(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n                 \";; Sign a JWT with a request map containing an optional delegation chain\\n(gcp.iam-credentials/sign-jwt {:name \\\"projects/-/serviceAccounts/target-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\" :delegates [\\\"projects/-/serviceAccounts/delegate-sa@my-project.iam.gserviceaccount.com\\\"]})\"]}\n```"}],
+     :role "model",
+     :text
+     "```clojure\n{:summary \"Signs a JWT using a service account's system-managed private key.\"\n :pitfalls [\"The service account resource name must strictly use the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`; replacing the `-` wildcard with a project ID is invalid.\"\n            \"Requires `roles/iam.serviceAccountTokenCreator` on the target service account and on each intermediary delegate in the delegation chain.\"\n            \"The payload must be a JSON string representing a valid JWT Claims Set.\"]\n :preferred [\"(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n             \"(gcp.iam-credentials/sign-jwt {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"})\"]\n :examples-code [\";; Sign a JWT with service account name and JSON payload string\\n(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n                 \";; Sign a JWT with a request map containing an optional delegation chain\\n(gcp.iam-credentials/sign-jwt {:name \\\"projects/-/serviceAccounts/target-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\" :delegates [\\\"projects/-/serviceAccounts/delegate-sa@my-project.iam.gserviceaccount.com\\\"]})\"]}\n```"},
+    :finishReason "STOP",
+    :index 0}],
+  :parts
+  [{:text
+    "```clojure\n{:summary \"Signs a JWT using a service account's system-managed private key.\"\n :pitfalls [\"The service account resource name must strictly use the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`; replacing the `-` wildcard with a project ID is invalid.\"\n            \"Requires `roles/iam.serviceAccountTokenCreator` on the target service account and on each intermediary delegate in the delegation chain.\"\n            \"The payload must be a JSON string representing a valid JWT Claims Set.\"]\n :preferred [\"(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n             \"(gcp.iam-credentials/sign-jwt {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"})\"]\n :examples-code [\";; Sign a JWT with service account name and JSON payload string\\n(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n                 \";; Sign a JWT with a request map containing an optional delegation chain\\n(gcp.iam-credentials/sign-jwt {:name \\\"projects/-/serviceAccounts/target-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\" :delegates [\\\"projects/-/serviceAccounts/delegate-sa@my-project.iam.gserviceaccount.com\\\"]})\"]}\n```"}],
+  :logger "STOP",
+  :sdkHttpResponse
+  {:headers
+   {:date "Sat, 26 Dec 2026 14:14:43 GMT",
+    :server-timing "gfet4t7; dur=8669",
+    :x-xss-protection "0",
+    :x-content-type-options "nosniff",
+    :server "scaffolding on HTTPServer2",
+    :x-gemini-service-tier "standard",
+    :vary "Referer",
+    :x-frame-options "SAMEORIGIN",
+    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    :content-type "application/json; charset=UTF-8"}},
+  :usageMetadata
+  {:candidatesTokenCount 388,
+   :initialPromptTokenCount 3667,
+   :promptTokenCount 3667,
+   :promptTokensDetails [{:modality "TEXT", :tokenCount 3667}],
+   :serviceTier "standard",
+   :thoughtsTokenCount 1549,
+   :totalTokenCount 5604},
+  :initialPromptTokenCount 3667,
+  :responseId "yssva7SHIOvt5NoPiM-foQQ",
+  :modelVersion "gemini-3.6-flash",
+  :text
+  "```clojure\n{:summary \"Signs a JWT using a service account's system-managed private key.\"\n :pitfalls [\"The service account resource name must strictly use the format `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`; replacing the `-` wildcard with a project ID is invalid.\"\n            \"Requires `roles/iam.serviceAccountTokenCreator` on the target service account and on each intermediary delegate in the delegation chain.\"\n            \"The payload must be a JSON string representing a valid JWT Claims Set.\"]\n :preferred [\"(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n             \"(gcp.iam-credentials/sign-jwt {:name \\\"projects/-/serviceAccounts/sa@project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\"})\"]\n :examples-code [\";; Sign a JWT with service account name and JSON payload string\\n(gcp.iam-credentials/sign-jwt \\\"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\\\" \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\")\"\n                 \";; Sign a JWT with a request map containing an optional delegation chain\\n(gcp.iam-credentials/sign-jwt {:name \\\"projects/-/serviceAccounts/target-sa@my-project.iam.gserviceaccount.com\\\" :payload \\\"{\\\\\\\"sub\\\\\\\":\\\\\\\"user@example.com\\\\\\\"}\\\" :delegates [\\\"projects/-/serviceAccounts/delegate-sa@my-project.iam.gserviceaccount.com\\\"]})\"]}\n```"},
+ "39a1c358-e2f7-513e-b066-1b072dd78ab0"
+ {:answers
+  {:no_java_leakage
+   {:confidence 0.9452490113828408,
+    :noul 0.9452490113828408,
+    :type "noul"},
+   :preserves_behavior
+   {:confidence 0.8427400789535426,
+    :noul 0.8427400789535426,
+    :type "noul"},
+   :first_try_agent_sufficiency
+   {:legend
+    {:1 "Missing critical shape or discriminator details.",
+     :2
+     "Agent would likely need 1-2 retries to fix key names or arity.",
+     :3 "Agent can likely succeed on first try with minor care.",
+     :0 "Cannot determine required arguments or keys.",
+     :4
+     "Agent has exact arity, keys, enums, and return shape for first-try success."},
+    :probabilities
+    {:3 0.22191849093059743,
+     :2 0.03675826971311167,
+     :1 0.008400449304956535,
+     :0 0.002317942427487359,
+     :4 0.730604847623847},
+    :confidence 0.730604847623847,
+    :score 3.67009185201836,
+    :type "score"},
+   :idiomatic_clarity
+   {:legend
+    {:0 "Broken or unidiomatic Clojure.",
+     :2 "Acceptable and mostly idiomatic.",
+     :3 "Clean, concise, and idiomatic Clojure.",
+     :1 "Readable but awkward or overly verbose.",
+     :4 "Exemplary copy-adapt ready Clojure with clear return shape."},
+    :probabilities
+    {:2 0.07724452031507792,
+     :1 0.02323073159581674,
+     :3 0.27828601346487947,
+     :4 0.6131971540073047,
+     :0 0.008041580616921153},
+    :confidence 0.6131971540073047,
+    :score 3.46536642864983,
+    :type "score"},
+   :valid_edn_keys
+   {:confidence 0.8715585733042793,
+    :noul 0.8715585733042793,
+    :type "noul"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2904}],
+   :totalInputTokens 2904,
+   :totalOutputTokens 0,
+   :totalTokens 2904}},
+ "3f2eb53d-067b-599b-bfcd-1ede4f4c4e1f"
+ {:answers
+  {:has_java_example
+   {:confidence 0.9633104207060993,
+    :noul 0.9633104207060993,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.0038653896604045903,
+     :pure_local 1.4802997134003414E-4,
+     :lazy_paged 5.59040608987149E-4,
+     :streaming_channel 2.395501525231636E-4,
+     :sync_blocking 0.995187989606745},
+    :confidence 0.995187989606745,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.725085306308722,
+    :noul 0.27491469369127797,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5731680106350728,
+    :noul 0.5731680106350728,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5044326072346847,
+    :noul 0.5044326072346847,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:minimal 0.3650110460970954,
+     :rich 0.1641597586862601,
+     :adequate 0.38892966459600925,
+     :stub_or_missing 0.08189953062063542},
+    :confidence 0.38892966459600925,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.8358953820409714,
+    :noul 0.8358953820409714,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.11350660640089003,
+     :update_or_mutate 0.055634659782483574,
+     :destructive 0.005756335357443627,
+     :admin_iam 0.019823532437160753,
+     :read_only 0.8052788660220221},
+    :confidence 0.8052788660220221,
+    :type "choice"}},
+  :usage
+  {:inputTokensByModality [{:modality "text", :tokens 2023}],
+   :totalInputTokens 2023,
+   :totalOutputTokens 0,
+   :totalTokens 2023}}}

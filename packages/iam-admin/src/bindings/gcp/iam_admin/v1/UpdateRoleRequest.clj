@@ -5,13 +5,13 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.UpdateRoleRequest"
    :gcp.dev/certification
-     {:base-seed 1798147430807
+     {:base-seed 1798407092423
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798147430807 :standard 1798147430808 :stress 1798147430809}
+        {:smoke 1798407092423 :standard 1798407092424 :stress 1798407092425}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-24T21:23:52.008009795Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:31:34.783436077Z"}}
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.iam-admin.v1.Role :as Role])

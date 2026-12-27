@@ -1,0 +1,184 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.run.jobs,
+ :service "jobs",
+ :sdk-version "0.106.0",
+ :ops
+ {gcp.run.jobs/create-job-async
+  {:cmd :gcp.run.jobs.core/CreateJobAsync,
+   :group :jobs,
+   :semantics #{:async :create},
+   :returns {:doc "OperationFuture<Job, Job>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.JobsClient",
+    :method "createJobAsync"},
+   :summary
+   "Asynchronously creates a new Cloud Run Job in the specified parent location.",
+   :pitfalls
+   ["Returns a long-running OperationFuture; dereference with `.get` to await completion and obtain the created Job."
+    "Cancelling local polling via `cancel(boolean)` does not cancel the server-side job creation operation."],
+   :examples-code
+   [";; Asynchronously create a Cloud Run job using a request map\n(gcp.run.jobs/create-job-async {:parent \"projects/my-project/locations/us-central1\"\n                                 :jobId \"my-job\"\n                                 :job {:template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello:latest\"}]}}}})\n;; => #object[com.google.api.gax.longrunning.OperationFuture]"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.jobs/delete-job-async
+  {:cmd :gcp.run.jobs.core/DeleteJobAsync,
+   :group :jobs,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Job, Job>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.JobsClient",
+    :method "deleteJobAsync"},
+   :summary
+   "Deletes a Job asynchronously, returning an OperationFuture that polls for completion.",
+   :preferred
+   ["(gcp.run.jobs/delete-job-async \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    "(gcp.run.jobs/delete-job-async {:request {:name \"projects/my-project/locations/us-central1/jobs/my-job\"}})"],
+   :examples-code
+   [";; Delete a Job asynchronously by its full name\n(gcp.run.jobs/delete-job-async \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    ";; Delete a Job with validation only enabled\n(gcp.run.jobs/delete-job-async {:request {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :validateOnly true}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.jobs/get-iam-policy
+  {:cmd :gcp.run.jobs.core/GetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.run.v2.JobsClient",
+    :method "getIamPolicy"},
+   :summary
+   "Gets the IAM Access Control policy currently in effect for the given Cloud Run job.",
+   :preferred
+   ["(gcp.run.jobs/get-iam-policy \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    "(gcp.run.jobs/get-iam-policy {:resource \"projects/my-project/locations/us-central1/jobs/my-job\"})"],
+   :examples-code
+   [";; Get IAM policy for a job by resource name\n(gcp.run.jobs/get-iam-policy \"projects/my-project/locations/us-central1/jobs/my-job\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.jobs/get-job
+  {:cmd :gcp.run.jobs.core/GetJob,
+   :group :jobs,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.run.v2/Job},
+   :java/method
+   {:class "com.google.cloud.run.v2.JobsClient", :method "getJob"},
+   :summary "Gets information about a Job.",
+   :preferred
+   ["(gcp.run.jobs/get-job \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    "(gcp.run.jobs/get-job {:name \"projects/my-project/locations/us-central1/jobs/my-job\"})"],
+   :examples-code
+   [";; Get a Cloud Run job by its full resource name\n(gcp.run.jobs/get-job \"projects/my-project/locations/us-central1/jobs/my-job\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.jobs/list-jobs
+  {:cmd :gcp.run.jobs.core/ListJobs,
+   :group :jobs,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.run.v2/Job},
+   :java/method
+   {:class "com.google.cloud.run.v2.JobsClient", :method "listJobs"},
+   :summary
+   "Lists Jobs. Results are sorted by creation time, descending.",
+   :preferred
+   ["(gcp.run.jobs/list-jobs \"projects/my-project/locations/us-central1\")"
+    "(gcp.run.jobs/list-jobs {:parent \"projects/my-project/locations/us-central1\" :pageSize 50})"],
+   :examples-code
+   [";; List jobs in a given location\n(gcp.run.jobs/list-jobs \"projects/my-project/locations/us-central1\")"
+    ";; List jobs with a request map\n(gcp.run.jobs/list-jobs {:parent \"projects/my-project/locations/us-central1\" :pageSize 10 :showDeleted true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.jobs/run-job-async
+  {:cmd :gcp.run.jobs.core/RunJobAsync,
+   :group :jobs,
+   :semantics #{:async :update},
+   :returns {:doc "OperationFuture<Execution, Execution>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.JobsClient",
+    :method "runJobAsync"},
+   :summary
+   "Triggers creation of a new Execution of a Job asynchronously, returning an OperationFuture.",
+   :preferred
+   ["(gcp.run.jobs/run-job-async \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    "(gcp.run.jobs/run-job-async {:name \"projects/my-project/locations/us-central1/jobs/my-job\"})"],
+   :examples-code
+   [";; Run a job asynchronously by its resource name\n(gcp.run.jobs/run-job-async \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    ";; Run a job with a request map including overrides\n(gcp.run.jobs/run-job-async {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :validateOnly true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Long-running operation: get() on the returned operation polls for completion and may throw ExecutionException or CancellationException."
+    "The name parameter must be the fully qualified job name: projects/{project}/locations/{location}/jobs/{job}."]},
+  gcp.run.jobs/set-iam-policy
+  {:cmd :gcp.run.jobs.core/SetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class "com.google.cloud.run.v2.JobsClient",
+    :method "setIamPolicy"},
+   :summary
+   "Sets the IAM access control policy for the specified Cloud Run job, completely overwriting any existing policy.",
+   :pitfalls
+   ["Destructive operation: completely overwrites the existing IAM policy rather than merging bindings."
+    "Requires proper IAM permissions (such as run.jobs.setIamPolicy) on the target job resource."],
+   :preferred
+   ["(gcp.run.jobs/set-iam-policy {:resource \"projects/my-project/locations/us-central1/jobs/my-job\", :policy {:version 1, :etag \"\", :bindings [{:role \"roles/run.invoker\", :members [\"user:alice@example.com\"]}]}})"],
+   :examples-code
+   [";; Set IAM policy for a Cloud Run job\n(gcp.run.jobs/set-iam-policy {:resource \"projects/my-project/locations/us-central1/jobs/my-job\", :policy {:version 1, :etag \"\", :bindings [{:role \"roles/run.invoker\", :members [\"user:alice@example.com\"]}]}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.jobs/test-iam-permissions
+  {:cmd :gcp.run.jobs.core/TestIamPermissions,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns
+   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse},
+   :java/method
+   {:class "com.google.cloud.run.v2.JobsClient",
+    :method "testIamPermissions"},
+   :summary
+   "Tests permissions that the caller has on a Cloud Run Job or resource.",
+   :preferred
+   ["(gcp.run.jobs/test-iam-permissions {:resource \"projects/my-project/locations/us-central1/jobs/my-job\" :permissions [\"run.jobs.get\" \"run.jobs.delete\"]})"
+    "(gcp.run.jobs/test-iam-permissions nil {:resource \"projects/my-project/locations/us-central1/jobs/my-job\" :permissions [\"run.jobs.get\" \"run.jobs.delete\"]})"],
+   :examples-code
+   [";; Test IAM permissions on a Cloud Run job\n(gcp.run.jobs/test-iam-permissions {:resource \"projects/my-project/locations/us-central1/jobs/my-job\"\n                                     :permissions [\"run.jobs.get\" \"run.jobs.delete\"]})\n;; => {:permissions [\"run.jobs.get\"]}"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.jobs/update-job-async
+  {:cmd :gcp.run.jobs.core/UpdateJobAsync,
+   :group :jobs,
+   :semantics #{:async :update},
+   :returns {:doc "OperationFuture<Job, Job>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.JobsClient",
+    :method "updateJobAsync"},
+   :summary
+   "Asynchronously updates a Cloud Run Job, returning a long-running operation future that resolves when the update completes.",
+   :pitfalls
+   ["Returns an OperationFuture for a long-running operation; call deref or .get on the result to await completion."
+    "The :job map requires a nested :template specification (ExecutionTemplate)."
+    "Use camelCase EDN map keys such as :allowMissing and :validateOnly."],
+   :preferred
+   ["(gcp.run.jobs/update-job-async {:request {:job {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/job:1.0\"}]}}}}})"
+    "(gcp.run.jobs/update-job-async nil {:job {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/job:1.0\"}]}}}})"],
+   :examples-code
+   [";; Asynchronously update a Cloud Run Job with allowMissing enabled\n(gcp.run.jobs/update-job-async {:request {:allowMissing true :job {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/job:1.0\"}]}}}}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "2269d4f5-4958-537a-93ab-359b1328c9cb"}}

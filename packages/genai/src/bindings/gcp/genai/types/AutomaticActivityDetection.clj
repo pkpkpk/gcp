@@ -4,13 +4,13 @@
    :file-git-sha "0e0b6c7ebdbe31977557478efefca738a3917e44"
    :fqcn "com.google.genai.types.AutomaticActivityDetection"
    :gcp.dev/certification
-     {:base-seed 1797600113480
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406254518
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797600113480 :standard 1797600113481 :stress 1797600113482}
+        {:smoke 1798406254518 :standard 1798406254519 :stress 1798406254520}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:21:54.429374965Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:17:36.899736109Z"}}
   (:require [gcp.genai.types.EndSensitivity :as EndSensitivity]
             [gcp.genai.types.StartSensitivity :as StartSensitivity]
             [gcp.global :as global])

@@ -48,7 +48,7 @@
   (:require [gcp.global :as global]
             [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.foreign.com.google.type :as gtype])
-  (:import (com.google.iam.v1 Binding Policy GetIamPolicyRequest SetIamPolicyRequest TestIamPermissionsRequest TestIamPermissionsResponse)))
+  (:import (com.google.iam.v1 Binding Policy ResourcePolicyMember GetIamPolicyRequest SetIamPolicyRequest TestIamPermissionsRequest TestIamPermissionsResponse)))
 
 ;; Binding
 (defn Binding-from-edn [arg]
@@ -110,6 +110,21 @@
   {:resource (.getResource arg)
    :permissions (into [] (.getPermissionsList arg))})
 
+;; ResourcePolicyMember
+(defn ResourcePolicyMember-from-edn [arg]
+  (if (instance? ResourcePolicyMember arg)
+    arg
+    (let [builder (ResourcePolicyMember/newBuilder)]
+      (when-some [v (:iamPolicyNamePrincipal arg)] (.setIamPolicyNamePrincipal builder v))
+      (when-some [v (:iamPolicyUidPrincipal arg)] (.setIamPolicyUidPrincipal builder v))
+      (.build builder))))
+
+(defn ResourcePolicyMember-to-edn [^ResourcePolicyMember arg]
+  (when arg
+    (cond-> {}
+      (not-empty (.getIamPolicyNamePrincipal arg)) (assoc :iamPolicyNamePrincipal (.getIamPolicyNamePrincipal arg))
+      (not-empty (.getIamPolicyUidPrincipal arg)) (assoc :iamPolicyUidPrincipal (.getIamPolicyUidPrincipal arg)))))
+
 ;; TestIamPermissionsResponse
 (defn TestIamPermissionsResponse-from-edn [arg]
   (let [builder (TestIamPermissionsResponse/newBuilder)]
@@ -137,5 +152,8 @@
   ::TestIamPermissionsRequest [:map
                                [:resource :string]
                                [:permissions [:sequential :string]]]
+  ::ResourcePolicyMember [:map
+                          [:iamPolicyNamePrincipal {:optional true} :string]
+                          [:iamPolicyUidPrincipal {:optional true} :string]]
   ::TestIamPermissionsResponse [:map
                                 [:permissions [:sequential :string]]]})

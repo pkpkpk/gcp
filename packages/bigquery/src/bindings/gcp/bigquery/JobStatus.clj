@@ -6,12 +6,12 @@
    :fqcn "com.google.cloud.bigquery.JobStatus"
    :gcp.dev/certification
      {:base-seed 0
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
       :reason :read-only
       :skipped true
-      :timestamp "2026-12-08T16:30:05.692835541Z"}}
+      :timestamp "2026-12-27T20:54:36.421404164Z"}}
   (:require [gcp.bigquery.BigQueryError :as BigQueryError]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery JobStatus JobStatus$State]))

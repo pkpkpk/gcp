@@ -4,13 +4,13 @@
    :file-git-sha "8d80f7ec6f68c08327661b5ee3635c26f5d87754"
    :fqcn "com.google.genai.types.LiveConnectConstraints"
    :gcp.dev/certification
-     {:base-seed 1797600124181
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406273651
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797600124181 :standard 1797600124182 :stress 1797600124183}
+        {:smoke 1798406273651 :standard 1798406273652 :stress 1798406273653}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:22:05.976306231Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:17:57.130165822Z"}}
   (:require [gcp.genai.types.LiveConnectConfig :as LiveConnectConfig]
             [gcp.global :as global])
   (:import [com.google.genai.types LiveConnectConstraints

@@ -8,7 +8,19 @@
    [com.google.genai Client]))
 
 (defn get
-  "Gets an operation."
+  "Polls the latest state of a long-running operation.
+
+  Arities:
+    [op]
+    [op config]
+    [cli op]
+    [cli op config]
+
+  Parameters:
+    `op`     — operation resource name string or operation map/instance
+    `config` — optional `:gcp.genai.types/GetOperationConfig` EDN map
+
+  Returns: operation EDN map (`:name`, `:done`, `:error`, `:response`)."
   ([op]
    (core/get-operation (genai-core/client) op nil))
   ([a b]
@@ -19,7 +31,19 @@
    (core/get-operation cli op config)))
 
 (defn get-videos-operation
-  "Gets a GenerateVideosOperation."
+  "Polls the latest state of a `GenerateVideosOperation` returned by `gcp.genai/generate-videos`.
+
+  Arities:
+    [op]
+    [op config]
+    [cli op]
+    [cli op config]
+
+  Parameters:
+    `op`     — `:gcp.genai.types/GenerateVideosOperation` EDN map or Java instance
+    `config` — optional `:gcp.genai.types/GetOperationConfig` EDN map
+
+  Returns: `:gcp.genai.types/GenerateVideosOperation` EDN map (`:done`, `:response [:generatedVideos]`)."
   ([op]
    (core/get-videos-operation (genai-core/client) op nil))
   ([a b]

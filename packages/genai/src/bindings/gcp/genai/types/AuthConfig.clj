@@ -4,13 +4,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.AuthConfig"
    :gcp.dev/certification
-     {:base-seed 1797598511034
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405267583
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598511034 :standard 1797598511035 :stress 1797598511036}
+        {:smoke 1798405267583 :standard 1798405267584 :stress 1798405267585}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:55:11.886382406Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:01:09.799477100Z"}}
   (:require [gcp.genai.types.ApiKeyConfig :as ApiKeyConfig]
             [gcp.genai.types.AuthConfigGoogleServiceAccountConfig :as
              AuthConfigGoogleServiceAccountConfig]

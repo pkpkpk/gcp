@@ -5,13 +5,13 @@
    :file-git-sha "e8841639b4b2fac7b3b2ce601ec4b50cb354a9e1"
    :fqcn "com.google.cloud.bigquery.FormatOptions"
    :gcp.dev/certification
-     {:base-seed 1796744955027
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404775703
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796744955027 :standard 1796744955028 :stress 1796744955029}
+        {:smoke 1798404775703 :standard 1798404775704 :stress 1798404775705}
       :protocol-hash
-        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
-      :timestamp "2026-12-08T15:49:16.602792549Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:52:57.038541525Z"}}
   (:require [gcp.bigquery.AvroOptions :as AvroOptions]
             [gcp.bigquery.BigtableOptions :as BigtableOptions]
             [gcp.bigquery.CsvOptions :as CsvOptions]

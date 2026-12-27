@@ -7,7 +7,19 @@
    [com.google.genai Client]))
 
 (defn create
-  "Creates an ephemeral auth token."
+  "Creates an ephemeral authentication token (for short-lived client/Live API sessions).
+
+  Arities:
+    []
+    [config]
+    [cli]
+    [cli config]
+
+  Parameters:
+    `config` — optional `:gcp.genai.types/CreateAuthTokenConfig` EDN map
+               (`:uses`, `:expireTime`, `:newSessionExpireTime`, `:liveConnectConstraints`)
+
+  Returns: `:gcp.genai.types/AuthToken` EDN map (`:name`)."
   ([]
    (core/create (genai-core/client) nil))
   ([arg]

@@ -4,13 +4,13 @@
    :file-git-sha "5410f6bbd78031621045db8ac9f56dc8ab6bb837"
    :fqcn "com.google.cloud.bigquery.ConnectionProperty"
    :gcp.dev/certification
-     {:base-seed 1796744935155
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404757883
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796744935155 :standard 1796744935156 :stress 1796744935157}
+        {:smoke 1798404757883 :standard 1798404757884 :stress 1798404757885}
       :protocol-hash
-        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
-      :timestamp "2026-12-08T15:48:56.696009694Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:52:39.191766317Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery ConnectionProperty
             ConnectionProperty$Builder]))

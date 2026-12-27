@@ -4,13 +4,13 @@
    :file-git-sha "9d1baebb0960b2f6d914298b6035291bf89b6649"
    :fqcn "com.google.genai.gaos.models.interactions.Processing"
    :gcp.dev/certification
-     {:base-seed 1797598488275
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405921929
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598488275 :standard 1797598488276 :stress 1797598488277}
+        {:smoke 1798405921929 :standard 1798405921930 :stress 1798405921931}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:54:49.173043957Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:12:04.391148195Z"}}
   (:require
     [gcp.genai.gaos.models.interactions.MediaProcessing :as MediaProcessing]
     [gcp.genai.gaos.models.interactions.ProcessingEnum :as ProcessingEnum]

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.policy-bindings
-  {:gcp.dev/facade-hash "23586996-ec49-51d2-8a18-b5779f32235e"}
+  {:gcp.dev/facade-hash "307c594c-601a-5bc6-88f6-53c547a81411"}
   (:require
    [gcp.iam-policy.policy-bindings.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,9 +22,12 @@
 #! POLICY-BINDINGS
 
 (defn create-policy-binding-async
-  "Invokes gcp.iam-policy.policy-bindings/create-policy-binding-async.
+  "Creates a policy binding and returns a long-running operation. Callers will need the IAM permissions on both the policy and target.
 
 Semantics: Async · Create/Write · Admin/IAM
+
+Pitfalls:
+  - The policy binding ID must start with a lowercase letter followed by up to 62 lowercase letters, numbers, hyphens, or dots, matching /[a-z][a-z0-9-\\.]{2,62}/.
 
 Arities:
   1 arg:
@@ -41,23 +44,35 @@ Parameters:
 Returns:
   any — OperationFuture<PolicyBinding, OperationMetadata>.
 
+Examples:
+  ;; Create a policy binding asynchronously
+
 See Also:
   Validate:     (gcp.iam-policy.policy-bindings/discover :validate 'create-policy-binding-async [...])
   Schemas:      (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/client {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/CreatePolicyBindingRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync)
-                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync <args>)"
+                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->CreatePolicyBindingAsync (vec args))))
 
 (defn delete-policy-binding-async
-  "Invokes gcp.iam-policy.policy-bindings/delete-policy-binding-async.
+  "Deletes a policy binding asynchronously and returns a long-running operation future.
 
 Semantics: Async · Destructive · Admin/IAM
 
 Preferred:
-  (gcp.iam-policy.policy-bindings/delete-policy-binding-async {:request {:name \"example\"}})
+  (gcp.iam-policy.policy-bindings/delete-policy-binding-async {:request {:name \"projects/my-project/locations/global/policyBindings/my-binding\"}})
+  (gcp.iam-policy.policy-bindings/delete-policy-binding-async \"projects/my-project/locations/global/policyBindings/my-binding\")
+
+Pitfalls:
+  - Callers need IAM permissions on both the policy and target; after deletion, the policy no longer applies to the target.
+  - Long-running operation failures surface through `get()` as an `ExecutionException` wrapping an `ApiException`.
 
 Arities:
   1 arg:
@@ -77,23 +92,34 @@ Parameters:
 Returns:
   any — OperationFuture<Empty, OperationMetadata>.
 
+Examples:
+  ;; Delete a policy binding asynchronously by resource name
+  (gcp.iam-policy.policy-bindings/delete-policy-binding-async \"projects/my-project/locations/global/policyBindings/my-binding\")
+  ;; Delete a policy binding using a request map with an etag and validation check
+  (gcp.iam-policy.policy-bindings/delete-policy-binding-async {:request {:name \"projects/my-project/locations/global/policyBindings/my-binding\" :etag \"etag3123477\" :validateOnly true}})
+
 See Also:
   Validate:     (gcp.iam-policy.policy-bindings/discover :validate 'delete-policy-binding-async [...])
   Schemas:      (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/client {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/DeletePolicyBindingRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync)
-                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync <args>)"
+                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->DeletePolicyBindingAsync (vec args))))
 
 (defn get-policy-binding
-  "Invokes gcp.iam-policy.policy-bindings/get-policy-binding.
+  "Gets a policy binding by name.
 
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.iam-policy.policy-bindings/get-policy-binding {:request {:name \"example\"}})
+  (gcp.iam-policy.policy-bindings/get-policy-binding \"projects/my-project/locations/global/policyBindings/my-binding\")
+  (gcp.iam-policy.policy-bindings/get-policy-binding nil {:name \"projects/my-project/locations/global/policyBindings/my-binding\"})
 
 Arities:
   1 arg:
@@ -113,6 +139,10 @@ Parameters:
 Returns:
   :gcp.iam-policy.v3/PolicyBinding.
 
+Examples:
+  ;; Get a policy binding by resource name
+  (gcp.iam-policy.policy-bindings/get-policy-binding \"projects/my-project/locations/global/policyBindings/my-binding\")
+
 See Also:
   Validate:     (gcp.iam-policy.policy-bindings/discover :validate 'get-policy-binding [...])
   Schemas:      (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/GetPolicyBinding {:depth 2})
@@ -120,17 +150,19 @@ See Also:
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/GetPolicyBindingRequest {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/PolicyBinding {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/GetPolicyBinding)
-                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/GetPolicyBinding <args>)"
+                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/GetPolicyBinding <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->GetPolicyBinding (vec args))))
 
 (defn list-policy-bindings
-  "Invokes gcp.iam-policy.policy-bindings/list-policy-bindings.
+  "Lists policy bindings.
 
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.iam-policy.policy-bindings/list-policy-bindings {:request {:parent \"example\"}})
+  (gcp.iam-policy.policy-bindings/list-policy-bindings \"projects/my-project/locations/global\")
+  (gcp.iam-policy.policy-bindings/list-policy-bindings {:parent \"projects/my-project/locations/global\" :pageSize 50})
 
 Arities:
   1 arg:
@@ -150,6 +182,11 @@ Parameters:
 Returns:
   lazy-seq of :gcp.iam-policy.v3/PolicyBinding.
 
+Examples:
+  ;; List policy bindings for a project location
+  (gcp.iam-policy.policy-bindings/list-policy-bindings \"projects/my-project/locations/global\")
+  (gcp.iam-policy.policy-bindings/list-policy-bindings {:parent \"projects/my-project/locations/global\" :pageSize 10 :filter \"target:ex*\"})
+
 See Also:
   Validate:     (gcp.iam-policy.policy-bindings/discover :validate 'list-policy-bindings [...])
   Schemas:      (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/ListPolicyBindings {:depth 2})
@@ -157,17 +194,23 @@ See Also:
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/ListPolicyBindingsRequest {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/PolicyBinding {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/ListPolicyBindings)
-                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/ListPolicyBindings <args>)"
+                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/ListPolicyBindings <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->ListPolicyBindings (vec args))))
 
 (defn search-target-policy-bindings
-  "Invokes gcp.iam-policy.policy-bindings/search-target-policy-bindings.
+  "Search policy bindings by target. Returns all policy binding objects bound directly to target.
 
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.iam-policy.policy-bindings/search-target-policy-bindings {:request {:parent \"example\", :target \"example\"}})
+  (gcp.iam-policy.policy-bindings/search-target-policy-bindings {:parent \"projects/my-project/locations/global\" :target \"//cloudresourcemanager.googleapis.com/projects/123456789\"})
+  (gcp.iam-policy.policy-bindings/search-target-policy-bindings \"projects/my-project/locations/global\" \"//cloudresourcemanager.googleapis.com/projects/123456789\")
+
+Pitfalls:
+  - Returns a lazy sequence; operations executing the RPC may throw during iteration if credentials or permissions are invalid.
+  - The filter parameter supports only 'policy_kind=PRINCIPAL_ACCESS_BOUNDARY' or 'policy_kind=ACCESS'.
 
 Arities:
   1 arg:
@@ -189,6 +232,12 @@ Parameters:
 Returns:
   lazy-seq of :gcp.iam-policy.v3/PolicyBinding.
 
+Examples:
+  ;; Search policy bindings by target using parent and target strings
+  (gcp.iam-policy.policy-bindings/search-target-policy-bindings \"projects/123456789/locations/global\" \"//cloudresourcemanager.googleapis.com/projects/123456789\")
+  ;; Search policy bindings using a request map
+  (gcp.iam-policy.policy-bindings/search-target-policy-bindings {:parent \"projects/123456789/locations/global\" :target \"//cloudresourcemanager.googleapis.com/projects/123456789\" :filter \"policy_kind=ACCESS\"})
+
 See Also:
   Validate:     (gcp.iam-policy.policy-bindings/discover :validate 'search-target-policy-bindings [...])
   Schemas:      (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/SearchTargetPolicyBindings {:depth 2})
@@ -196,14 +245,22 @@ See Also:
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/PolicyBinding {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/SearchTargetPolicyBindingsRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/SearchTargetPolicyBindings)
-                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/SearchTargetPolicyBindings <args>)"
+                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/SearchTargetPolicyBindings <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->SearchTargetPolicyBindings (vec args))))
 
 (defn update-policy-binding-async
-  "Invokes gcp.iam-policy.policy-bindings/update-policy-binding-async.
+  "Asynchronously updates an IAM policy binding and returns a long-running operation.
 
 Semantics: Async · Update/Mutate · Admin/IAM
+
+Preferred:
+  (gcp.iam-policy.policy-bindings/update-policy-binding-async nil {:policyBinding {:name \"projects/123456789/locations/global/policyBindings/my-binding\" :policy \"locations/global/principalAccessBoundaryPolicies/my-pab\" :target {:principalSet \"//cloudresourcemanager.googleapis.com/projects/123456789\"}}})
+
+Pitfalls:
+  - Returns an OperationFuture; dereferencing or calling `.get()` blocks until operation completion.
+  - The `target` and `policy` fields in a policy binding are immutable and cannot be changed during an update.
 
 Arities:
   1 arg:
@@ -220,12 +277,30 @@ Parameters:
 Returns:
   any — OperationFuture<PolicyBinding, OperationMetadata>.
 
+Examples:
+  ;; Update a policy binding asynchronously using a 1-arg command map
+  (gcp.iam-policy.policy-bindings/update-policy-binding-async
+    {:request {:policyBinding {:name \"projects/123456789/locations/global/policyBindings/my-binding\"
+                               :policy \"locations/global/principalAccessBoundaryPolicies/my-pab\"
+                               :target {:principalSet \"//cloudresourcemanager.googleapis.com/projects/123456789\"}}
+               :validateOnly true}})
+  ;; Update a policy binding using client and request args
+  (gcp.iam-policy.policy-bindings/update-policy-binding-async
+    nil
+    {:policyBinding {:name \"projects/123456789/locations/global/policyBindings/my-binding\"
+                     :policy \"locations/global/principalAccessBoundaryPolicies/my-pab\"
+                     :target {:principalSet \"//cloudresourcemanager.googleapis.com/projects/123456789\"}}})
+
 See Also:
   Validate:     (gcp.iam-policy.policy-bindings/discover :validate 'update-policy-binding-async [...])
   Schemas:      (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/client {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/UpdatePolicyBindingRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync)
-                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync <args>)"
+                (gcp.global/explain :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
+                https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->UpdatePolicyBindingAsync (vec args))))

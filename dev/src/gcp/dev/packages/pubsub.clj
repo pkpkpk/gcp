@@ -41,11 +41,37 @@
    :googleapis/git-repo-root "java-pubsub"
    :main-namespaces         main-namespaces
    :client-fqcns            client-fqcns
-   :facades                 [{:facade-ns  'gcp.pubsub
-                              :generated? false
-                              :service    "pubsub"
-                              :version    "v1"
-                              :dk-filter  "uri = \"https://docs.cloud.google.com/pubsub/*\""}]
+   :facades                 [{:facade-ns       'gcp.pubsub
+                              :service         "pubsub"
+                              :version         "v1"
+                              :dk-filter       "uri = \"https://docs.cloud.google.com/pubsub/*\""
+                              :groups          [{:id    :topic-administration
+                                                 :title "Topic Administration"
+                                                 :doc   "Create, inspect, update, delete, publish to, and manage IAM on Pub/Sub topics."
+                                                 :url   "https://docs.cloud.google.com/pubsub/docs/admin"}
+                                                {:id    :subscription-administration
+                                                 :title "Subscription Administration"
+                                                 :doc   "Create, pull, acknowledge, seek, manage snapshots, and configure IAM on subscriptions."
+                                                 :url   "https://docs.cloud.google.com/pubsub/docs/subscriber"}
+                                                {:id    :schema-administration
+                                                 :title "Schema Administration"
+                                                 :doc   "Create, validate, version, and manage IAM on Avro/Protobuf Pub/Sub schemas."
+                                                 :url   "https://docs.cloud.google.com/pubsub/docs/schemas"}]
+                              :core-namespaces [{:ns          'gcp.pubsub.TopicAdmin
+                                                 :alias       'TopicAdmin
+                                                 :client-def  'topic-admin-client
+                                                 :client-fqcn "com.google.cloud.pubsub.v1.TopicAdminClient"
+                                                 :group       :topic-administration}
+                                                {:ns          'gcp.pubsub.SubscriptionAdmin
+                                                 :alias       'SubscriptionAdmin
+                                                 :client-def  'subscription-admin-client
+                                                 :client-fqcn "com.google.cloud.pubsub.v1.SubscriptionAdminClient"
+                                                 :group       :subscription-administration}
+                                                {:ns          'gcp.pubsub.SchemaService
+                                                 :alias       'SchemaService
+                                                 :client-def  'schema-service-client
+                                                 :client-fqcn "com.google.cloud.pubsub.v1.SchemaServiceClient"
+                                                 :group       :schema-administration}]}]
    :api-roots               ["com.google.cloud.pubsub.v1.TopicAdminClient"
                              "com.google.cloud.pubsub.v1.TopicAdminSettings"
                              "com.google.cloud.pubsub.v1.SubscriptionAdminClient"

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.developer-knowledge
-  {:gcp.dev/facade-hash "1cb2f273-a0ed-58c6-a98f-87378ad7dbdf"}
+  {:gcp.dev/facade-hash "000955b3-d3b2-5b06-83b0-99c6d62d53ff"}
   (:require
    [gcp.developer-knowledge.core :as core]
    [gcp.global.discovery :as discovery]
@@ -53,6 +53,10 @@ Parameters:
 Returns:
   :gcp.developer-knowledge.v1/AnswerQueryResponse.
 
+Examples:
+  ;; Answer a developer query with an optional search filter
+  (gcp.developer-knowledge/answer-query {:query \"How do I query tables?\" :filter \"data_source = \\\"docs.cloud.google.com\\\"\"})
+
 See Also:
   Validate:     (gcp.developer-knowledge/discover :validate 'answer-query [...])
   Schemas:      (gcp.developer-knowledge/discover :schema :gcp.developer-knowledge.core/AnswerQuery {:depth 2})
@@ -101,6 +105,12 @@ Parameters:
 
 Returns:
   lazy-seq of :gcp.developer-knowledge.v1/DocumentChunk.
+
+Examples:
+  ;; Search document chunks using a simple query string
+  (gcp.developer-knowledge/search-document-chunks \"bigquery architecture\")
+  ;; Search document chunks with a request map specifying page size
+  (gcp.developer-knowledge/search-document-chunks {:request {:query \"bigquery\" :pageSize 5}})
 
 See Also:
   Validate:     (gcp.developer-knowledge/discover :validate 'search-document-chunks [...])
@@ -151,6 +161,10 @@ Parameters:
 Returns:
   :gcp.developer-knowledge.v1/BatchGetDocumentsResponse.
 
+Examples:
+  ;; Batch get documents by their resource names
+  (gcp.developer-knowledge/batch-get-documents [\"documents/docs.cloud.google.com/storage/docs/creating-buckets\"])
+
 See Also:
   Validate:     (gcp.developer-knowledge/discover :validate 'batch-get-documents [...])
   Schemas:      (gcp.developer-knowledge/discover :schema :gcp.developer-knowledge.core/BatchGetDocuments {:depth 2})
@@ -196,6 +210,12 @@ Parameters:
 
 Returns:
   :gcp.developer-knowledge.v1/Document.
+
+Examples:
+  ;; Retrieve a document by name using default client
+  (gcp.developer-knowledge/get-document \"documents/docs.cloud.google.com/storage/docs/creating-buckets\")
+  ;; Retrieve a document with an explicit view setting
+  (gcp.developer-knowledge/get-document {:name \"documents/docs.cloud.google.com/storage/docs/creating-buckets\" :view \"DOCUMENT_VIEW_FULL\"})
 
 See Also:
   Validate:     (gcp.developer-knowledge/discover :validate 'get-document [...])

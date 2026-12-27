@@ -5,13 +5,13 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.pubsub.v1.PullRequest"
    :gcp.dev/certification
-     {:base-seed 1797003956021
-      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
+     {:base-seed 1798407806557
+      :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1797003956021 :standard 1797003956022 :stress 1797003956023}
+        {:smoke 1798407806557 :standard 1798407806558 :stress 1798407806559}
       :protocol-hash
-        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
-      :timestamp "2026-12-11T15:45:56.979801284Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:43:35.129782208Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 PullRequest PullRequest$Builder]))
 

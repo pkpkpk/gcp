@@ -5,13 +5,13 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.decisions.ScoreQuestion"
    :gcp.dev/certification
-     {:base-seed 1797598523320
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406118355
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598523320 :standard 1797598523321 :stress 1797598523322}
+        {:smoke 1798406118355 :standard 1798406118356 :stress 1798406118357}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:55:24.244690796Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:15:20.723918779Z"}}
   (:require [gcp.genai.gaos.models.decisions.ScoreQuestionInstructions :as
              ScoreQuestionInstructions]
             [gcp.global :as global])
@@ -24,7 +24,7 @@
   [arg]
   (global/strict! :gcp.genai.gaos.models.decisions/ScoreQuestion arg :from-edn)
   (let [builder (ScoreQuestion/builder)]
-    (when (some? (get arg :criteria))
+    (when (seq (get arg :criteria))
       (.criteria builder (seq (get arg :criteria))))
     (when (some? (get arg :instructions))
       (.instructions builder

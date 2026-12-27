@@ -1,0 +1,35 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:pipeline/version "v1",
+ :verified-at "2026-12",
+ :emitters
+ {:discovery {:ns gcp.dev.toolchain.emit.discovery, :version "v1"},
+  :facade {:ns gcp.dev.toolchain.emit.facade, :version "v1"}},
+ :models
+ {:triage {:model "gemini-decision-1", :api-version "v1beta"},
+  :qa-grade {:model "gemini-decision-1", :api-version "v1beta"},
+  :batch {:model "gemini-3.5-flash-lite", :mode :inline-batch},
+  :escalation {:model "gemini-3.5-flash", :mode :generate-content},
+  :prototype
+  {:model "gemma-4-26b-a4b-it",
+   :notes
+   "Direct generateContent only; emits {:thought true} parts; no batchGenerateContent."},
+  :retired
+  {"gemini-2.5-flash"
+   "404 NOT_FOUND for new users; replaced by gemini-3.5-flash.",
+   "gemini-2.5-flash-lite"
+   "404 NOT_FOUND for new users; replaced by gemini-3.5-flash-lite."}},
+ :prompts
+ {:triage "triage-v1",
+  :qa-grade "grade-v1",
+  :enrich "enrich-v1",
+  :dk-filter "dk-filter-v1"},
+ :thresholds
+ {:triage-confidence 0.75,
+  :first-try-agent-sufficiency 3.0,
+  :qa-noul-min 0.5},
+ :cache
+ {:konserve-doc-store "gcp-doc-cache",
+  :konserve-batch-store "gcp-doc-batches",
+  :seed-layout "dev/state/<pkg>/doc-cache.edn",
+  :review-layout "dev/state/<pkg>/doc-review.edn"},
+ :config-hash "35be2768-0cae-548f-970f-8099c64f14f3"}

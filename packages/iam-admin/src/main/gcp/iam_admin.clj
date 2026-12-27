@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-admin
-  {:gcp.dev/facade-hash "2d4278f7-43b5-5802-b83b-be1730c8234a"}
+  {:gcp.dev/facade-hash "16451e11-f150-5b44-a6e7-0ce73fea9ac2"}
   (:require
    [gcp.iam-admin.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,12 +22,13 @@
 #! IAM-POLICY
 
 (defn get-iam-policy
-  "Invokes gcp.iam-admin/get-iam-policy.
+  "Gets the IAM policy attached to a resource such as a ServiceAccount.
 
 Semantics: Sync/Blocking · Read-only · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/get-iam-policy {:request {:resource \"example\"}})
+  (gcp.iam-admin/get-iam-policy \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\")
+  (gcp.iam-admin/get-iam-policy {:resource \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"})
 
 Arities:
   1 arg:
@@ -47,6 +48,12 @@ Parameters:
 Returns:
   :gcp.foreign.com.google.iam.v1/Policy.
 
+Examples:
+  ;; Get IAM policy for a service account by resource string
+  (gcp.iam-admin/get-iam-policy \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\")
+  ;; Get IAM policy using a request map
+  (gcp.iam-admin/get-iam-policy {:request {:resource \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"}})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'get-iam-policy [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest {:depth 2})
@@ -54,17 +61,23 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/GetIamPolicy {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/GetIamPolicy)
-                (gcp.global/explain :gcp.iam-admin.core/GetIamPolicy <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/GetIamPolicy <args>)
+  Docs:         https://cloud.google.com/resource-manager/reference/rest/v1/projects/getIamPolicy
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->GetIamPolicy (vec args))))
 
 (defn lint-policy
-  "Invokes gcp.iam-admin/lint-policy.
+  "Lints and validates an IAM policy, checking condition expressions for role bindings.
 
 Semantics: Sync/Blocking · Read-only · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/lint-policy {:request {}})
+  (gcp.iam-admin/lint-policy {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\"})
+  (gcp.iam-admin/lint-policy nil {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\"})
+
+Pitfalls:
+  - Returns a successful HTTP 200 response even when linter issues or policy errors are detected.
 
 Arities:
   1 arg:
@@ -81,6 +94,10 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/LintPolicyResponse.
 
+Examples:
+  ;; Lint an IAM policy for a GCP project resource
+  (gcp.iam-admin/lint-policy {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'lint-policy [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/LintPolicy {:depth 2})
@@ -88,14 +105,23 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/LintPolicyRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/LintPolicyResponse {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/LintPolicy)
-                (gcp.global/explain :gcp.iam-admin.core/LintPolicy <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/LintPolicy <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->LintPolicy (vec args))))
 
 (defn set-iam-policy
-  "Invokes gcp.iam-admin/set-iam-policy.
+  "Sets the IAM policy attached to a ServiceAccount, granting or revoking access.
 
 Semantics: Sync/Blocking · Update/Mutate · Admin/IAM
+
+Preferred:
+  (gcp.iam-admin/set-iam-policy \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" {:etag \"etag-value\" :version 1})
+  (gcp.iam-admin/set-iam-policy nil \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" {:etag \"etag-value\" :version 1})
+
+Pitfalls:
+  - The policy is limited to a few tens of kilobytes; empty policies may be rejected by certain services.
+  - Requires correct formatting of the resource name (e.g., projects/-/serviceAccounts/[ACCOUNT]).
 
 Arities:
   1 arg:
@@ -117,6 +143,12 @@ Parameters:
 Returns:
   :gcp.foreign.com.google.iam.v1/Policy.
 
+Examples:
+  ;; Set IAM policy on a service account
+  (gcp.iam-admin/set-iam-policy
+   \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"
+   {:etag \"CgUIAhIDGgQ=\" :version 1 :bindings []})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'set-iam-policy [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.foreign.com.google.iam.v1/Policy {:depth 2})
@@ -124,14 +156,20 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/SetIamPolicy {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/SetIamPolicy)
-                (gcp.global/explain :gcp.iam-admin.core/SetIamPolicy <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/SetIamPolicy <args>)
+  Docs:         https://cloud.google.com/iam/help/access/manage-other-resources
+                https://cloud.google.com/iam/help/service-accounts/granting-access-to-service-accounts
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->SetIamPolicy (vec args))))
 
 (defn test-iam-permissions
-  "Invokes gcp.iam-admin/test-iam-permissions.
+  "Tests whether the caller has the specified permissions on a ServiceAccount resource.
 
 Semantics: Sync/Blocking · Read-only · Admin/IAM
+
+Preferred:
+  (gcp.iam-admin/test-iam-permissions \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" [\"iam.serviceAccounts.get\"])
 
 Arities:
   1 arg:
@@ -153,6 +191,10 @@ Parameters:
 Returns:
   :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse.
 
+Examples:
+  (gcp.iam-admin/test-iam-permissions \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" [\"iam.serviceAccounts.get\"])
+  ;; => {:permissions [\"iam.serviceAccounts.get\"]}
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'test-iam-permissions [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest {:depth 2})
@@ -160,7 +202,9 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/TestIamPermissions {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/TestIamPermissions)
-                (gcp.global/explain :gcp.iam-admin.core/TestIamPermissions <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/TestIamPermissions <args>)
+  Docs:         https://cloud.google.com/iam/docs/overview#permissions
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->TestIamPermissions (vec args))))
 
@@ -168,12 +212,17 @@ See Also:
 #! KEYS
 
 (defn create-service-account-key
-  "Invokes gcp.iam-admin/create-service-account-key.
+  "Creates a new service account key for a specified service account.
 
 Semantics: Sync/Blocking · Create/Write · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/create-service-account-key {:request {:name \"example\"}})
+  (gcp.iam-admin/create-service-account-key {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"})
+  (gcp.iam-admin/create-service-account-key nil {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\", :privateKeyType \"TYPE_GOOGLE_CREDENTIALS_FILE\", :keyAlgorithm \"KEY_ALG_RSA_2048\"})
+
+Pitfalls:
+  - The private key data is returned only once upon creation; store it securely immediately as it cannot be retrieved later.
+  - Map keys must be camelCase (e.g., :privateKeyType, :keyAlgorithm).
 
 Arities:
   1 arg:
@@ -193,6 +242,12 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/ServiceAccountKey.
 
+Examples:
+  ;; Create a service account key using request map
+  (gcp.iam-admin/create-service-account-key {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"})
+  ;; Create a service account key specifying client, key type, and algorithm
+  (gcp.iam-admin/create-service-account-key nil {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\", :privateKeyType \"TYPE_GOOGLE_CREDENTIALS_FILE\", :keyAlgorithm \"KEY_ALG_RSA_2048\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'create-service-account-key [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/CreateServiceAccountKey {:depth 2})
@@ -200,17 +255,22 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/CreateServiceAccountKeyRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ServiceAccountKey {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/CreateServiceAccountKey)
-                (gcp.global/explain :gcp.iam-admin.core/CreateServiceAccountKey <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/CreateServiceAccountKey <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->CreateServiceAccountKey (vec args))))
 
 (defn delete-service-account-key
-  "Invokes gcp.iam-admin/delete-service-account-key.
+  "Deletes a ServiceAccountKey. Does not revoke short-lived credentials issued based on the key.
 
 Semantics: Sync/Blocking · Destructive · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/delete-service-account-key {:request {:name \"example\"}})
+  (gcp.iam-admin/delete-service-account-key \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com/keys/my-key\")
+  (gcp.iam-admin/delete-service-account-key {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com/keys/my-key\"})
+
+Pitfalls:
+  - Deleting a service account key does not revoke short-lived credentials already issued.
 
 Arities:
   1 arg:
@@ -230,23 +290,34 @@ Parameters:
 Returns:
   any — nil.
 
+Examples:
+  ;; Delete a service account key by resource name string
+  (gcp.iam-admin/delete-service-account-key \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com/keys/my-key\")
+  ;; Delete a service account key using a request map
+  (gcp.iam-admin/delete-service-account-key {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com/keys/my-key\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'delete-service-account-key [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/DeleteServiceAccountKey {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/client {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/DeleteServiceAccountKeyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/DeleteServiceAccountKey)
-                (gcp.global/explain :gcp.iam-admin.core/DeleteServiceAccountKey <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/DeleteServiceAccountKey <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->DeleteServiceAccountKey (vec args))))
 
 (defn disable-service-account-key
-  "Invokes gcp.iam-admin/disable-service-account-key.
+  "Disables a service account key. A disabled key can be re-enabled using enable-service-account-key.
 
 Semantics: Sync/Blocking · Update/Mutate · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/disable-service-account-key {:request {:name \"example\"}})
+  (gcp.iam-admin/disable-service-account-key \"projects/my-project/serviceAccounts/sa@my-project.iam.gserviceaccount.com/keys/1234567890\")
+  (gcp.iam-admin/disable-service-account-key {:name \"projects/my-project/serviceAccounts/sa@my-project.iam.gserviceaccount.com/keys/1234567890\"})
+
+Pitfalls:
+  - Disabling a key immediately revokes authentication capabilities for any application using that key.
 
 Arities:
   1 arg:
@@ -266,23 +337,33 @@ Parameters:
 Returns:
   any — nil.
 
+Examples:
+  ;; Disable a service account key by key resource name
+  (gcp.iam-admin/disable-service-account-key
+    \"projects/my-project/serviceAccounts/sa@my-project.iam.gserviceaccount.com/keys/1234567890\")
+  ;; Disable a service account key using a request map
+  (gcp.iam-admin/disable-service-account-key
+    {:name \"projects/my-project/serviceAccounts/sa@my-project.iam.gserviceaccount.com/keys/1234567890\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'disable-service-account-key [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/DisableServiceAccountKey {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/client {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/DisableServiceAccountKeyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/DisableServiceAccountKey)
-                (gcp.global/explain :gcp.iam-admin.core/DisableServiceAccountKey <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/DisableServiceAccountKey <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->DisableServiceAccountKey (vec args))))
 
 (defn enable-service-account-key
-  "Invokes gcp.iam-admin/enable-service-account-key.
+  "Enable a ServiceAccountKey.
 
 Semantics: Sync/Blocking · Update/Mutate · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/enable-service-account-key {:request {:name \"example\"}})
+  (gcp.iam-admin/enable-service-account-key \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/my-key\")
+  (gcp.iam-admin/enable-service-account-key {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/my-key\"})
 
 Arities:
   1 arg:
@@ -302,23 +383,31 @@ Parameters:
 Returns:
   any — nil.
 
+Examples:
+  ;; Enable a service account key by resource name string
+  (gcp.iam-admin/enable-service-account-key \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/my-key\")
+  ;; Enable a service account key using a request map
+  (gcp.iam-admin/enable-service-account-key {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/my-key\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'enable-service-account-key [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/EnableServiceAccountKey {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/client {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/EnableServiceAccountKeyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/EnableServiceAccountKey)
-                (gcp.global/explain :gcp.iam-admin.core/EnableServiceAccountKey <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/EnableServiceAccountKey <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->EnableServiceAccountKey (vec args))))
 
 (defn get-service-account-key
-  "Invokes gcp.iam-admin/get-service-account-key.
+  "Gets a service account key.
 
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.iam-admin/get-service-account-key {:request {:name \"example\"}})
+  (gcp.iam-admin/get-service-account-key {:name \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/123\"})
+  (gcp.iam-admin/get-service-account-key \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/123\")
 
 Arities:
   1 arg:
@@ -338,6 +427,12 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/ServiceAccountKey.
 
+Examples:
+  ;; Get a service account key by its resource name
+  (gcp.iam-admin/get-service-account-key \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/123\")
+  ;; Get a service account key with an explicit public key type
+  (gcp.iam-admin/get-service-account-key {:name \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/123\" :publicKeyType \"TYPE_X509_PEM_FILE\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'get-service-account-key [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/GetServiceAccountKey {:depth 2})
@@ -345,17 +440,19 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/GetServiceAccountKeyRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ServiceAccountKey {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/GetServiceAccountKey)
-                (gcp.global/explain :gcp.iam-admin.core/GetServiceAccountKey <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/GetServiceAccountKey <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->GetServiceAccountKey (vec args))))
 
 (defn list-service-account-keys
-  "Invokes gcp.iam-admin/list-service-account-keys.
+  "Lists every ServiceAccountKey for a service account.
 
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.iam-admin/list-service-account-keys {:request {:name \"example\"}})
+  (gcp.iam-admin/list-service-account-keys \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
+  (gcp.iam-admin/list-service-account-keys {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\" :keyTypes [\"USER_MANAGED\"]})
 
 Arities:
   1 arg:
@@ -375,6 +472,12 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/ListServiceAccountKeysResponse.
 
+Examples:
+  ;; List all keys for a service account
+  (gcp.iam-admin/list-service-account-keys \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
+  ;; List only user-managed keys for a service account using a request map
+  (gcp.iam-admin/list-service-account-keys {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\" :keyTypes [\"USER_MANAGED\"]})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'list-service-account-keys [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/ListServiceAccountKeys {:depth 2})
@@ -382,17 +485,23 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ListServiceAccountKeysRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ListServiceAccountKeysResponse {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/ListServiceAccountKeys)
-                (gcp.global/explain :gcp.iam-admin.core/ListServiceAccountKeys <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/ListServiceAccountKeys <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->ListServiceAccountKeys (vec args))))
 
 (defn upload-service-account-key
-  "Invokes gcp.iam-admin/upload-service-account-key.
+  "Uploads the public key portion of a user-managed key pair wrapped in an X.509 v3 certificate and associates it with a service account.
 
 Semantics: Sync/Blocking · Create/Write · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/upload-service-account-key {:request {}})
+  (gcp.iam-admin/upload-service-account-key {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\", :publicKeyData \"-----BEGIN CERTIFICATE-----\\n...\\n-----END CERTIFICATE-----\"})
+  (gcp.iam-admin/upload-service-account-key {:endpoint \"iam.googleapis.com:443\"} {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\", :publicKeyData \"-----BEGIN CERTIFICATE-----\\n...\\n-----END CERTIFICATE-----\"})
+
+Pitfalls:
+  - :publicKeyData must be an RSA public key wrapped in an X.509 v3 certificate, including header and footer lines.
+  - Map keys use camelCase (:name, :publicKeyData).
 
 Arities:
   1 arg:
@@ -409,6 +518,17 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/ServiceAccountKey.
 
+Examples:
+  ;; Upload an RSA public certificate to a service account using 1-arity request
+  (gcp.iam-admin/upload-service-account-key
+    {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"
+     :publicKeyData \"-----BEGIN CERTIFICATE-----\\nMIIC...\\n-----END CERTIFICATE-----\"})
+  ;; Upload with explicit client settings using 2-arity (client request)
+  (gcp.iam-admin/upload-service-account-key
+    {:endpoint \"iam.googleapis.com:443\"}
+    {:name \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"
+     :publicKeyData \"-----BEGIN CERTIFICATE-----\\nMIIC...\\n-----END CERTIFICATE-----\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'upload-service-account-key [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/UploadServiceAccountKey {:depth 2})
@@ -416,7 +536,8 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ServiceAccountKey {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/UploadServiceAccountKeyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/UploadServiceAccountKey)
-                (gcp.global/explain :gcp.iam-admin.core/UploadServiceAccountKey <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/UploadServiceAccountKey <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->UploadServiceAccountKey (vec args))))
 
@@ -424,12 +545,13 @@ See Also:
 #! QUERY
 
 (defn query-auditable-services
-  "Invokes gcp.iam-admin/query-auditable-services.
+  "Returns a list of services that allow you to opt into audit logs that are not generated by default.
 
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.iam-admin/query-auditable-services {:request {:fullResourceName \"example\"}})
+  (gcp.iam-admin/query-auditable-services \"//cloudresourcemanager.googleapis.com/projects/my-project\")
+  (gcp.iam-admin/query-auditable-services {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\"})
 
 Arities:
   1 arg:
@@ -449,6 +571,10 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/QueryAuditableServicesResponse.
 
+Examples:
+  ;; Query auditable services for a GCP project resource
+  (gcp.iam-admin/query-auditable-services \"//cloudresourcemanager.googleapis.com/projects/my-project\")
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'query-auditable-services [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/QueryAuditableServices {:depth 2})
@@ -456,17 +582,20 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/QueryAuditableServicesRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/QueryAuditableServicesResponse {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/QueryAuditableServices)
-                (gcp.global/explain :gcp.iam-admin.core/QueryAuditableServices <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/QueryAuditableServices <args>)
+  Docs:         https://cloud.google.com/logging/docs/audit
+                https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->QueryAuditableServices (vec args))))
 
 (defn query-grantable-roles
-  "Invokes gcp.iam-admin/query-grantable-roles.
+  "Lists roles that can be granted on a Google Cloud resource.
 
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.iam-admin/query-grantable-roles {:request {:fullResourceName \"example\"}})
+  (gcp.iam-admin/query-grantable-roles \"//cloudresourcemanager.googleapis.com/projects/my-project\")
+  (gcp.iam-admin/query-grantable-roles {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\"})
 
 Arities:
   1 arg:
@@ -486,6 +615,12 @@ Parameters:
 Returns:
   lazy-seq of :gcp.iam-admin.v1/Role.
 
+Examples:
+  ;; Query grantable roles by full resource name
+  (gcp.iam-admin/query-grantable-roles \"//cloudresourcemanager.googleapis.com/projects/my-project\")
+  ;; Query grantable roles with a request map
+  (gcp.iam-admin/query-grantable-roles {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\" :pageSize 50 :view \"BASIC\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'query-grantable-roles [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/QueryGrantableRoles {:depth 2})
@@ -493,17 +628,19 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/QueryGrantableRolesRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/Role {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/QueryGrantableRoles)
-                (gcp.global/explain :gcp.iam-admin.core/QueryGrantableRoles <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/QueryGrantableRoles <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->QueryGrantableRoles (vec args))))
 
 (defn query-testable-permissions
-  "Invokes gcp.iam-admin/query-testable-permissions.
+  "Lists every permission that you can test on a resource (where you can check whether a principal has that permission).
 
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.iam-admin/query-testable-permissions {:request {:fullResourceName \"example\"}})
+  (gcp.iam-admin/query-testable-permissions \"//cloudresourcemanager.googleapis.com/projects/my-project\")
+  (gcp.iam-admin/query-testable-permissions {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\" :pageSize 100})
 
 Arities:
   1 arg:
@@ -523,6 +660,10 @@ Parameters:
 Returns:
   lazy-seq of :gcp.iam-admin.v1/Permission.
 
+Examples:
+  ;; Query testable permissions for a specific GCP project resource
+  (gcp.iam-admin/query-testable-permissions \"//cloudresourcemanager.googleapis.com/projects/my-project\")
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'query-testable-permissions [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/QueryTestablePermissions {:depth 2})
@@ -530,7 +671,8 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/Permission {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/QueryTestablePermissionsRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/QueryTestablePermissions)
-                (gcp.global/explain :gcp.iam-admin.core/QueryTestablePermissions <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/QueryTestablePermissions <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->QueryTestablePermissions (vec args))))
 
@@ -538,12 +680,12 @@ See Also:
 #! ROLES
 
 (defn create-role
-  "Invokes gcp.iam-admin/create-role.
+  "Creates a new custom role at the project or organization level.
 
 Semantics: Sync/Blocking · Create/Write · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/create-role {:request {}})
+  (gcp.iam-admin/create-role {:parent \"projects/my-project\" :roleId \"myRoleId\" :role {:title \"My Role\"}})
 
 Arities:
   1 arg:
@@ -560,6 +702,9 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/Role.
 
+Examples:
+  (gcp.iam-admin/create-role {:parent \"projects/my-project\" :roleId \"customRole\" :role {:title \"Custom Admin\" :description \"Custom description\"}}) ;; => {:name \"projects/my-project/roles/customRole\" ...}
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'create-role [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/CreateRole {:depth 2})
@@ -567,17 +712,23 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/CreateRoleRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/Role {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/CreateRole)
-                (gcp.global/explain :gcp.iam-admin.core/CreateRole <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/CreateRole <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->CreateRole (vec args))))
 
 (defn delete-role
-  "Invokes gcp.iam-admin/delete-role.
+  "Deletes a custom IAM role at the project or organization level. Deleted roles enter a 7-day soft-delete window before permanent removal.
 
 Semantics: Sync/Blocking · Destructive · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/delete-role {:request {}})
+  (gcp.iam-admin/delete-role \"projects/my-project/roles/customRole\")
+  (gcp.iam-admin/delete-role {:request {:name \"projects/my-project/roles/customRole\"}})
+
+Pitfalls:
+  - Only deletes custom roles; predefined GCP roles cannot be deleted.
+  - Custom roles enter a 7-day soft-deleted state during which they can be undeleted before permanent removal.
 
 Arities:
   1 arg:
@@ -597,6 +748,12 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/Role.
 
+Examples:
+  ;; Delete a custom role by name string
+  (gcp.iam-admin/delete-role \"projects/my-project/roles/customRole\")
+  ;; Delete a custom role using a request map
+  (gcp.iam-admin/delete-role {:name \"projects/my-project/roles/customRole\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'delete-role [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/DeleteRole {:depth 2})
@@ -604,17 +761,19 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/DeleteRoleRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/Role {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/DeleteRole)
-                (gcp.global/explain :gcp.iam-admin.core/DeleteRole <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/DeleteRole <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->DeleteRole (vec args))))
 
 (defn get-role
-  "Invokes gcp.iam-admin/get-role.
+  "Gets the definition of an IAM role.
 
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.iam-admin/get-role {:request {}})
+  (gcp.iam-admin/get-role \"roles/viewer\")
+  (gcp.iam-admin/get-role nil {:name \"roles/viewer\"})
 
 Arities:
   1 arg:
@@ -634,6 +793,12 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/Role.
 
+Examples:
+  ;; Get a predefined IAM role definition
+  (gcp.iam-admin/get-role \"roles/viewer\")
+  ;; Get a project custom role definition using a request map
+  (gcp.iam-admin/get-role nil {:name \"projects/my-project-id/roles/my-custom-role\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'get-role [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/GetRole {:depth 2})
@@ -641,17 +806,22 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/GetRoleRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/Role {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/GetRole)
-                (gcp.global/explain :gcp.iam-admin.core/GetRole <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/GetRole <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->GetRole (vec args))))
 
 (defn list-roles
-  "Invokes gcp.iam-admin/list-roles.
+  "Lists predefined IAM roles or custom roles defined for an organization or project.
 
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.iam-admin/list-roles {:request {}})
+  (gcp.iam-admin/list-roles {:parent \"projects/my-project-id\"})
+
+Pitfalls:
+  - The parent parameter format dictates the response: empty string \"\" returns predefined IAM roles, \"projects/{PROJECT_ID}\" returns project custom roles, and \"organizations/{ORGANIZATION_ID}\" returns organization custom roles. Wildcards are invalid.
+  - By default view is \"BASIC\". Set view to \"FULL\" to include the includedPermissions list for each role.
 
 Arities:
   1 arg:
@@ -671,6 +841,10 @@ Parameters:
 Returns:
   lazy-seq of :gcp.iam-admin.v1/Role.
 
+Examples:
+  ;; List custom roles for a project
+  (gcp.iam-admin/list-roles {:parent \"projects/my-project-id\", :pageSize 100})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'list-roles [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/ListRoles {:depth 2})
@@ -678,17 +852,19 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ListRolesRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/Role {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/ListRoles)
-                (gcp.global/explain :gcp.iam-admin.core/ListRoles <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/ListRoles <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->ListRoles (vec args))))
 
 (defn undelete-role
-  "Invokes gcp.iam-admin/undelete-role.
+  "Undeletes a custom IAM role.
 
 Semantics: Sync/Blocking · Update/Mutate · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/undelete-role {:request {}})
+  (gcp.iam-admin/undelete-role \"projects/my-project/roles/my_custom_role\")
+  (gcp.iam-admin/undelete-role nil {:name \"projects/my-project/roles/my_custom_role\"})
 
 Arities:
   1 arg:
@@ -708,6 +884,12 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/Role.
 
+Examples:
+  ;; Undelete a project-level custom role by name
+  (gcp.iam-admin/undelete-role \"projects/my-project/roles/my_custom_role\")
+  ;; Undelete an organization-level custom role using a request map
+  (gcp.iam-admin/undelete-role {:name \"organizations/123456/roles/my_custom_role\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'undelete-role [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/UndeleteRole {:depth 2})
@@ -715,17 +897,23 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/Role {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/UndeleteRoleRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/UndeleteRole)
-                (gcp.global/explain :gcp.iam-admin.core/UndeleteRole <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/UndeleteRole <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->UndeleteRole (vec args))))
 
 (defn update-role
-  "Invokes gcp.iam-admin/update-role.
+  "Updates the definition of a custom IAM role.
 
 Semantics: Sync/Blocking · Update/Mutate · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/update-role {:request {}})
+  (gcp.iam-admin/update-role {:name \"projects/my-project/roles/myRole\" :role {:title \"Updated Role Title\"} :updateMask [\"title\"]})
+  (gcp.iam-admin/update-role {:request {:name \"projects/my-project/roles/myRole\" :role {:title \"Updated Role Title\"} :updateMask [\"title\"]}})
+
+Pitfalls:
+  - The name parameter must be a full project or organization role path: projects/{PROJECT_ID}/roles/{ROLE_ID} or organizations/{ORG_ID}/roles/{ROLE_ID}.
+  - The updateMask field expects a vector of string field paths (e.g. [\"title\" \"description\"]), not a FieldMask map.
 
 Arities:
   1 arg:
@@ -742,6 +930,14 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/Role.
 
+Examples:
+  (comment
+    ;; Update a custom role's title using an update mask
+    (gcp.iam-admin/update-role
+      {:name \"projects/my-project/roles/myRole\"
+       :role {:title \"Updated Role Title\"}
+       :updateMask [\"title\"]}))
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'update-role [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/UpdateRole {:depth 2})
@@ -749,7 +945,8 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/Role {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/UpdateRoleRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/UpdateRole)
-                (gcp.global/explain :gcp.iam-admin.core/UpdateRole <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/UpdateRole <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->UpdateRole (vec args))))
 
@@ -757,12 +954,16 @@ See Also:
 #! SERVICE-ACCOUNTS
 
 (defn create-service-account
-  "Invokes gcp.iam-admin/create-service-account.
+  "Creates a ServiceAccount.
 
 Semantics: Sync/Blocking · Create/Write · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/create-service-account {:request {:accountId \"example\", :name \"example\"}})
+  (gcp.iam-admin/create-service-account \"projects/my-project\" \"my-account-id\")
+  (gcp.iam-admin/create-service-account {:name \"projects/my-project\" :accountId \"my-account-id\"})
+
+Pitfalls:
+  - Requires 6-30 characters matching `[a-z]([-a-z0-9]*[a-z0-9])` for the accountId.
 
 Arities:
   1 arg:
@@ -784,6 +985,9 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/ServiceAccount.
 
+Examples:
+  (gcp.iam-admin/create-service-account \"projects/my-project\" \"my-account-id\")
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'create-service-account [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/CreateServiceAccount {:depth 2})
@@ -791,17 +995,23 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/CreateServiceAccountRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ServiceAccount {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/CreateServiceAccount)
-                (gcp.global/explain :gcp.iam-admin.core/CreateServiceAccount <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/CreateServiceAccount <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->CreateServiceAccount (vec args))))
 
 (defn delete-service-account
-  "Invokes gcp.iam-admin/delete-service-account.
+  "Deletes a ServiceAccount. Warning: Deleted service accounts are permanently removed after 30 days and cannot be recovered.
 
 Semantics: Sync/Blocking · Destructive · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/delete-service-account {:request {:name \"example\"}})
+  (gcp.iam-admin/delete-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
+  (gcp.iam-admin/delete-service-account {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})
+
+Pitfalls:
+  - Deleted service accounts are permanently removed by IAM after 30 days; consider using disable-service-account first.
+  - Using '-' as a wildcard for PROJECT_ID in the name infers the project from the account.
 
 Arities:
   1 arg:
@@ -821,23 +1031,34 @@ Parameters:
 Returns:
   any — nil.
 
+Examples:
+  ;; Delete a service account by its resource name string
+  (gcp.iam-admin/delete-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
+  ;; Delete a service account using a request map
+  (gcp.iam-admin/delete-service-account {:request {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"}})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'delete-service-account [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/DeleteServiceAccount {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/client {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/DeleteServiceAccountRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/DeleteServiceAccount)
-                (gcp.global/explain :gcp.iam-admin.core/DeleteServiceAccount <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/DeleteServiceAccount <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->DeleteServiceAccount (vec args))))
 
 (defn disable-service-account
-  "Invokes gcp.iam-admin/disable-service-account.
+  "Disables a service account immediately, preventing its use for authentication and API access.
 
 Semantics: Sync/Blocking · Update/Mutate · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/disable-service-account {:request {}})
+  (gcp.iam-admin/disable-service-account \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
+  (gcp.iam-admin/disable-service-account {:name \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})
+
+Pitfalls:
+  - Destructive action: disables the service account immediately; any applications using it will lose access to Google Cloud resources.
 
 Arities:
   1 arg:
@@ -857,23 +1078,33 @@ Parameters:
 Returns:
   any — nil.
 
+Examples:
+  (gcp.iam-admin/disable-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
+  (gcp.iam-admin/disable-service-account {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'disable-service-account [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/DisableServiceAccount {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/client {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/DisableServiceAccountRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/DisableServiceAccount)
-                (gcp.global/explain :gcp.iam-admin.core/DisableServiceAccount <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/DisableServiceAccount <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->DisableServiceAccount (vec args))))
 
 (defn enable-service-account
-  "Invokes gcp.iam-admin/enable-service-account.
+  "Enables a disabled IAM service account. No-op if already enabled.
 
 Semantics: Sync/Blocking · Update/Mutate · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/enable-service-account {:request {}})
+  (gcp.iam-admin/enable-service-account \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
+  (gcp.iam-admin/enable-service-account {:name \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})
+
+Pitfalls:
+  - Cannot enable service accounts disabled by Google (e.g. due to compromise).
+  - Using '-' as a wildcard for PROJECT_ID infers the project from the account name.
 
 Arities:
   1 arg:
@@ -893,23 +1124,29 @@ Parameters:
 Returns:
   any — nil.
 
+Examples:
+  ;; Enable a service account by name
+  (gcp.iam-admin/enable-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'enable-service-account [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/EnableServiceAccount {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/client {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/EnableServiceAccountRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/EnableServiceAccount)
-                (gcp.global/explain :gcp.iam-admin.core/EnableServiceAccount <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/EnableServiceAccount <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->EnableServiceAccount (vec args))))
 
 (defn get-service-account
-  "Invokes gcp.iam-admin/get-service-account.
+  "Gets a ServiceAccount by its resource name.
 
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.iam-admin/get-service-account {:request {:name \"example\"}})
+  (gcp.iam-admin/get-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
+  (gcp.iam-admin/get-service-account {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})
 
 Arities:
   1 arg:
@@ -929,6 +1166,11 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/ServiceAccount.
 
+Examples:
+  ;; Get service account by resource name string
+  (gcp.iam-admin/get-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
+  (gcp.iam-admin/get-service-account {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'get-service-account [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/GetServiceAccount {:depth 2})
@@ -936,17 +1178,19 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/GetServiceAccountRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ServiceAccount {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/GetServiceAccount)
-                (gcp.global/explain :gcp.iam-admin.core/GetServiceAccount <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/GetServiceAccount <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->GetServiceAccount (vec args))))
 
 (defn list-service-accounts
-  "Invokes gcp.iam-admin/list-service-accounts.
+  "Lists every ServiceAccount that belongs to a specific project.
 
 Semantics: Lazy seq · Read-only
 
 Preferred:
-  (gcp.iam-admin/list-service-accounts {:request {:name \"example\"}})
+  (gcp.iam-admin/list-service-accounts \"projects/my-project-123\")
+  (gcp.iam-admin/list-service-accounts {:name \"projects/my-project-123\"})
 
 Arities:
   1 arg:
@@ -966,6 +1210,12 @@ Parameters:
 Returns:
   lazy-seq of :gcp.iam-admin.v1/ServiceAccount.
 
+Examples:
+  ;; List service accounts for a project using just the name string
+  (gcp.iam-admin/list-service-accounts \"projects/my-project-123\")
+  ;; List service accounts using a request map with pagination
+  (gcp.iam-admin/list-service-accounts {:name \"projects/my-project-123\" :pageSize 50})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'list-service-accounts [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/ListServiceAccounts {:depth 2})
@@ -973,17 +1223,22 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ListServiceAccountsRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ServiceAccount {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/ListServiceAccounts)
-                (gcp.global/explain :gcp.iam-admin.core/ListServiceAccounts <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/ListServiceAccounts <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->ListServiceAccounts (vec args))))
 
 (defn patch-service-account
-  "Invokes gcp.iam-admin/patch-service-account.
+  "Patches a ServiceAccount.
 
 Semantics: Sync/Blocking · Update/Mutate · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/patch-service-account {:request {}})
+  (gcp.iam-admin/patch-service-account {:request {:serviceAccount {:name \"projects/-/serviceAccounts/example@example.com\" :displayName \"New Name\"} :updateMask [\"display_name\"]}})
+  (gcp.iam-admin/patch-service-account nil {:serviceAccount {:name \"projects/-/serviceAccounts/example@example.com\" :description \"New Description\"} :updateMask [\"description\"]})
+
+Pitfalls:
+  - You can patch only the `display_name` and `description` fields. You must use the `update_mask` field to specify which of these fields you want to patch.
 
 Arities:
   1 arg:
@@ -1000,6 +1255,15 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/ServiceAccount.
 
+Examples:
+  ;; Patch a service account display name
+  (gcp.iam-admin/patch-service-account
+    {:request
+     {:serviceAccount
+      {:name \"projects/my-project/serviceAccounts/sa@my-project.iam.gserviceaccount.com\"
+       :displayName \"Updated Name\"}
+      :updateMask [\"display_name\"]}})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'patch-service-account [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/PatchServiceAccount {:depth 2})
@@ -1007,17 +1271,23 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/PatchServiceAccountRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ServiceAccount {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/PatchServiceAccount)
-                (gcp.global/explain :gcp.iam-admin.core/PatchServiceAccount <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/PatchServiceAccount <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->PatchServiceAccount (vec args))))
 
 (defn undelete-service-account
-  "Invokes gcp.iam-admin/undelete-service-account.
+  "Restores a deleted service account. Note that restoration is not always possible and deleted accounts are permanently removed after 30 days.
 
 Semantics: Sync/Blocking · Update/Mutate · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/undelete-service-account {:request {}})
+  (gcp.iam-admin/undelete-service-account \"projects/my-project/serviceAccounts/123456789\")
+  (gcp.iam-admin/undelete-service-account nil {:name \"projects/my-project/serviceAccounts/123456789\"})
+
+Pitfalls:
+  - It is not always possible to restore a deleted service account; use as a last resort.
+  - Service accounts are permanently removed by IAM 30 days after deletion and cannot be restored thereafter.
 
 Arities:
   1 arg:
@@ -1037,6 +1307,10 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/UndeleteServiceAccountResponse.
 
+Examples:
+  ;; Undelete a service account using its resource name
+  (gcp.iam-admin/undelete-service-account \"projects/my-project/serviceAccounts/123456789\")
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'undelete-service-account [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/UndeleteServiceAccount {:depth 2})
@@ -1044,17 +1318,23 @@ See Also:
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/UndeleteServiceAccountRequest {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/UndeleteServiceAccountResponse {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/UndeleteServiceAccount)
-                (gcp.global/explain :gcp.iam-admin.core/UndeleteServiceAccount <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/UndeleteServiceAccount <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->UndeleteServiceAccount (vec args))))
 
 (defn update-service-account
-  "Invokes gcp.iam-admin/update-service-account.
+  "Updates a ServiceAccount resource. Note: This method is deprecated; use PatchServiceAccount instead.
 
 Semantics: Sync/Blocking · Update/Mutate · Admin/IAM
 
 Preferred:
-  (gcp.iam-admin/update-service-account {:request {}})
+  (gcp.iam-admin/update-service-account {:request {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" :displayName \"new-name\"}})
+  (gcp.iam-admin/update-service-account nil {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" :displayName \"new-name\"})
+
+Pitfalls:
+  - Note that this method is in the process of deprecation; use PatchServiceAccount instead.
+  - You can update only the `display_name` field.
 
 Arities:
   1 arg:
@@ -1071,12 +1351,24 @@ Parameters:
 Returns:
   :gcp.iam-admin.v1/ServiceAccount.
 
+Examples:
+  ;; Update a service account's display name
+  (gcp.iam-admin/update-service-account
+    {:request {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"
+               :displayName \"Updated Name\"}})
+  ;; Update using an explicit client
+  (gcp.iam-admin/update-service-account
+    nil
+    {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"
+     :displayName \"Updated Name\"})
+
 See Also:
   Validate:     (gcp.iam-admin/discover :validate 'update-service-account [...])
   Schemas:      (gcp.iam-admin/discover :schema :gcp.iam-admin.core/UpdateServiceAccount {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.core/client {:depth 2})
                 (gcp.iam-admin/discover :schema :gcp.iam-admin.v1/ServiceAccount {:depth 2})
                 (gcp.global/get-schema :gcp.iam-admin.core/UpdateServiceAccount)
-                (gcp.global/explain :gcp.iam-admin.core/UpdateServiceAccount <args>)"
+                (gcp.global/explain :gcp.iam-admin.core/UpdateServiceAccount <args>)
+  Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->UpdateServiceAccount (vec args))))

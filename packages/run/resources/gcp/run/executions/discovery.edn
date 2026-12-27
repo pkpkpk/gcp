@@ -1,0 +1,87 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.run.executions,
+ :service "executions",
+ :sdk-version "0.106.0",
+ :ops
+ {gcp.run.executions/cancel-execution-async
+  {:cmd :gcp.run.executions.core/CancelExecutionAsync,
+   :group :executions,
+   :semantics #{:async :update},
+   :returns {:doc "OperationFuture<Execution, Execution>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.ExecutionsClient",
+    :method "cancelExecutionAsync"},
+   :summary
+   "Cancels an Execution asynchronously and returns an OperationFuture.",
+   :preferred
+   ["(gcp.run.executions/cancel-execution-async {:name \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\"})"
+    "(gcp.run.executions/cancel-execution-async nil {:name \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\"})"],
+   :examples-code
+   [";; Cancel an execution asynchronously by resource name string\n(gcp.run.executions/cancel-execution-async \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\")"
+    ";; Cancel an execution with a request map containing validation options\n(gcp.run.executions/cancel-execution-async {:name \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\" :validateOnly true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.executions/delete-execution-async
+  {:cmd :gcp.run.executions.core/DeleteExecutionAsync,
+   :group :executions,
+   :semantics #{:async :destructive},
+   :returns {:doc "OperationFuture<Execution, Execution>"},
+   :java/method
+   {:class "com.google.cloud.run.v2.ExecutionsClient",
+    :method "deleteExecutionAsync"},
+   :summary
+   "Deletes an Execution asynchronously, returning an OperationFuture that polls for completion.",
+   :preferred
+   ["(gcp.run.executions/delete-execution-async \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\")"
+    "(gcp.run.executions/delete-execution-async {:name \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\" :validateOnly true})"],
+   :examples-code
+   ["(comment\n    ;; Delete an execution asynchronously by resource name string\n    (gcp.run.executions/delete-execution-async \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\"))"
+    "(comment\n    ;; Delete an execution asynchronously with request map and explicit client settings\n    (gcp.run.executions/delete-execution-async\n      {:endpoint \"run.googleapis.com:443\"}\n      {:name \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\"\n       :validateOnly false}))"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/long-running-operations"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
+    "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.executions/get-execution
+  {:cmd :gcp.run.executions.core/GetExecution,
+   :group :executions,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.run.v2/Execution},
+   :java/method
+   {:class "com.google.cloud.run.v2.ExecutionsClient",
+    :method "getExecution"},
+   :summary "Gets information about an execution.",
+   :preferred
+   ["(gcp.run.executions/get-execution \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\")"
+    "(gcp.run.executions/get-execution nil {:name \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\"})"],
+   :examples-code
+   [";; Get an execution by its full resource name\n(gcp.run.executions/get-execution \"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+  gcp.run.executions/list-executions
+  {:cmd :gcp.run.executions.core/ListExecutions,
+   :group :executions,
+   :semantics #{:lazy :read-only},
+   :returns {:lazy-seq :gcp.run.v2/Execution},
+   :java/method
+   {:class "com.google.cloud.run.v2.ExecutionsClient",
+    :method "listExecutions"},
+   :summary
+   "Lists Executions from a Job, sorted by descending creation time.",
+   :pitfalls
+   ["Returns a lazy sequence that performs network calls as pages are consumed; underlying client errors will surface during iteration."],
+   :preferred
+   ["(gcp.run.executions/list-executions \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    "(gcp.run.executions/list-executions nil {:parent \"projects/my-project/locations/us-central1/jobs/my-job\" :pageSize 50})"],
+   :examples-code
+   [";; List executions for a specific Cloud Run Job\n(gcp.run.executions/list-executions \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    ";; List executions with pagination parameters and explicit client options\n(gcp.run.executions/list-executions nil {:parent \"projects/my-project/locations/us-central1/jobs/my-job\" :pageSize 10 :showDeleted true})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "3d3ef60b-8880-5765-b505-49445f639cc2"}}

@@ -5,13 +5,13 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.decisions.ChoiceQuestion"
    :gcp.dev/certification
-     {:base-seed 1797598509777
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406100516
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598509777 :standard 1797598509778 :stress 1797598509779}
+        {:smoke 1798406100516 :standard 1798406100517 :stress 1798406100518}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:55:10.730009065Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:15:02.883643658Z"}}
   (:require [gcp.genai.gaos.models.decisions.ChoiceQuestionInstructions :as
              ChoiceQuestionInstructions]
             [gcp.global :as global])
@@ -24,7 +24,7 @@
   [arg]
   (global/strict! :gcp.genai.gaos.models.decisions/ChoiceQuestion arg :from-edn)
   (let [builder (ChoiceQuestion/builder)]
-    (when (some? (get arg :criteria))
+    (when (seq (get arg :criteria))
       (.criteria builder
                  (into {} (map (fn [[k v]] [(name k) v])) (get arg :criteria))))
     (when (some? (get arg :instructions))

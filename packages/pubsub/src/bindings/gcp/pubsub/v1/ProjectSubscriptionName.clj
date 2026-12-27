@@ -4,13 +4,13 @@
    :file-git-sha "5f5f2e49fb01d916e8a9d45abfe67b4c9027d260"
    :fqcn "com.google.pubsub.v1.ProjectSubscriptionName"
    :gcp.dev/certification
-     {:base-seed 1797003937034
-      :manifest "086e6190-7195-5c7c-9be9-edb37e240f17"
+     {:base-seed 1798407651668
+      :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1797003937034 :standard 1797003937035 :stress 1797003937036}
+        {:smoke 1798407651668 :standard 1798407651669 :stress 1798407651670}
       :protocol-hash
-        "c34adfccf0ff859bfde15de5a914b89adc9f93c0b0f9c8c6cd3b8022fa8810b4"
-      :timestamp "2026-12-11T15:45:38.013711310Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:41:05.104798563Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 ProjectSubscriptionName
             ProjectSubscriptionName$Builder]))

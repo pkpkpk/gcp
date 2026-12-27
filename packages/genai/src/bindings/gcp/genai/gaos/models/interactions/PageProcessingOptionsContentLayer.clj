@@ -6,13 +6,13 @@
    :fqcn
      "com.google.genai.gaos.models.interactions.PageProcessingOptionsContentLayer"
    :gcp.dev/certification
-     {:base-seed 1797598544962
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798406198378
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797598544962 :standard 1797598544963 :stress 1797598544964}
+        {:smoke 1798406198378 :standard 1798406198379 :stress 1798406198380}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T12:55:45.827702902Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:16:41.189075731Z"}}
   (:require [gcp.global :as global])
   (:import
     [com.google.genai.gaos.models.interactions PageProcessingOptionsContentLayer

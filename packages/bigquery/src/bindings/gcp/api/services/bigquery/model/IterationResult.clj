@@ -5,13 +5,13 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.IterationResult"
    :gcp.dev/certification
-     {:base-seed 1796746120515
+     {:base-seed 1798404810771
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1796746120515 :standard 1796746120516 :stress 1796746120517}
+        {:smoke 1798404810771 :standard 1798404810772 :stress 1798404810773}
       :protocol-hash
-        "f6b3935defcad6843ad113c52a48e7354723da00c54c90203ad25226e2de3482"
-      :timestamp "2026-12-08T16:08:42.100927174Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:53:32.123427982Z"}}
   (:require [gcp.api.services.bigquery.model.ArimaResult :as ArimaResult]
             [gcp.api.services.bigquery.model.ClusterInfo :as ClusterInfo]
             [gcp.api.services.bigquery.model.PrincipalComponentInfo :as

@@ -1,0 +1,1510 @@
+[{:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "createRule",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9695085282962527,
+    :noul 0.9695085282962527,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:destructive 0.0016156439084628461,
+     :admin_iam 0.003383211665754802,
+     :update_or_mutate 0.026328849675207336,
+     :read_only 0.00155462701844406,
+     :create_or_write 0.9671176677321309},
+    :confidence 0.9671176677321309,
+    :type "choice"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:adequate 0.19884769334269428,
+     :rich 0.1261989415836938,
+     :minimal 0.2850927141447903,
+     :stub_or_missing 0.38986065092882166},
+    :confidence 0.38986065092882166,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.6371559647301712,
+    :noul 0.3628440352698287,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8741496983938658,
+    :noul 0.12585030160613417,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 1.4629200541985252E-4,
+     :sync_blocking 0.9590336431151727,
+     :streaming_channel 6.024844826569572E-4,
+     :lazy_paged 0.0013426954980746836,
+     :async_future 0.038874884898675896},
+    :confidence 0.9590336431151727,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.8051284401001652,
+    :noul 0.8051284401001652,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9863324680310143,
+    :noul 0.01366753196898577,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:10.850731686Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "createTag",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_non_obvious_precondition
+   {:confidence 0.9811466123195496,
+    :noul 0.018853387680450452,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.3754573167831346,
+     :rich 0.06838433867404108,
+     :adequate 0.14172226541374736,
+     :stub_or_missing 0.4144360791290769},
+    :confidence 0.4144360791290769,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.8006631026088125,
+    :noul 0.8006631026088125,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.5334623803388843,
+    :noul 0.4665376196611157,
+    :type "noul"},
+   :side_effect_class
+   {:choice "create_or_write",
+    :probabilities
+    {:destructive 3.85332883626333E-4,
+     :admin_iam 6.941080524445797E-4,
+     :create_or_write 0.9819135310813116,
+     :read_only 4.89811946081372E-4,
+     :update_or_mutate 0.016517216036535966},
+    :confidence 0.9819135310813116,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8896383512221578,
+    :noul 0.11036164877784219,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 5.117448424129782E-4,
+     :async_future 0.003693146748205758,
+     :sync_blocking 0.9955811139146231,
+     :pure_local 1.1593349961132317E-4,
+     :streaming_channel 9.806099514684814E-5},
+    :confidence 0.9955811139146231,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9766333573640175,
+    :noul 0.9766333573640175,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:11.370322435Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "deleteRule",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:side_effect_class
+   {:choice "destructive",
+    :probabilities
+    {:update_or_mutate 0.0027486562785415457,
+     :admin_iam 4.818099280995581E-4,
+     :read_only 2.707283819506931E-4,
+     :destructive 0.9960096423211752,
+     :create_or_write 4.891630902329134E-4},
+    :confidence 0.9960096423211752,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 3.8598503360319215E-4,
+     :streaming_channel 2.2517442680533754E-4,
+     :pure_local 2.1765996755251056E-4,
+     :async_future 0.01733148557918137,
+     :sync_blocking 0.9818396949928576},
+    :confidence 0.9818396949928576,
+    :type "choice"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.0912269170657261,
+     :stub_or_missing 0.42257387952178554,
+     :minimal 0.3400214031719215,
+     :adequate 0.14617780024056704},
+    :confidence 0.42257387952178554,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.840092931480666,
+    :noul 0.15990706851933398,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8440398316249615,
+    :noul 0.8440398316249615,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.601287746918814,
+    :noul 0.3987122530811859,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9604028663830654,
+    :noul 0.9604028663830654,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.960065723005098,
+    :noul 0.03993427699490199,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:13.823771091Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "getDockerImage",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.8410809195352102,
+    :noul 0.8410809195352102,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.694944674818415,
+    :noul 0.30505532518158496,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9684556300789944,
+    :noul 0.03154436992100568,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.7549154383251177E-4,
+     :sync_blocking 0.9961971114295727,
+     :pure_local 2.673018835598655E-4,
+     :lazy_paged 6.197270200719503E-4,
+     :async_future 0.002740368122963076},
+    :confidence 0.9961971114295727,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8690990526790181,
+    :noul 0.13090094732098195,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:minimal 0.3595409031105447,
+     :adequate 0.2800881889224266,
+     :rich 0.1258811054935909,
+     :stub_or_missing 0.23448980247343781},
+    :confidence 0.3595409031105447,
+    :type "choice"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 5.037704118077841E-4,
+     :destructive 4.2227389136890185E-5,
+     :update_or_mutate 3.0974713390406836E-4,
+     :read_only 0.9990329179237244,
+     :admin_iam 1.1133714142709899E-4},
+    :confidence 0.9990329179237244,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9730130788607744,
+    :noul 0.9730130788607744,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:16.190211961Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "getLocation",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.703368126606063,
+    :noul 0.296631873393937,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.2633162660961484,
+     :stub_or_missing 0.6953342906099992,
+     :adequate 0.02499125726214665,
+     :rich 0.016358186031705784},
+    :confidence 0.6953342906099992,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9639213380760386,
+    :noul 0.9639213380760386,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.001223450525878887,
+     :sync_blocking 0.9966556323967547,
+     :pure_local 2.758728128449805E-4,
+     :async_future 0.0016987515970483089,
+     :streaming_channel 1.4629266747302551E-4},
+    :confidence 0.9966556323967547,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.99, :noul 0.01, :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6295612810460556,
+    :noul 0.37043871895394437,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.6087992153024728,
+    :noul 0.3912007846975272,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 4.8124642633676776E-4,
+     :create_or_write 8.885103255566324E-4,
+     :destructive 4.964162810718834E-5,
+     :read_only 0.9984089611954173,
+     :admin_iam 1.7164042458205122E-4},
+    :confidence 0.9984089611954173,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:46:17.405351041Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "getMavenArtifact",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_non_obvious_precondition
+   {:confidence 0.9748887885761066,
+    :noul 0.025111211423893432,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9709403065477125,
+    :noul 0.9709403065477125,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6370311752808684,
+    :noul 0.6370311752808684,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7636736640322865,
+    :noul 0.2363263359677135,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:stub_or_missing 0.4795878559328572,
+     :adequate 0.13248785237763414,
+     :minimal 0.24208281690416197,
+     :rich 0.1458414747853467},
+    :confidence 0.4795878559328572,
+    :type "choice"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9985519958973917,
+     :create_or_write 9.292878257074086E-4,
+     :update_or_mutate 4.035270016734045E-4,
+     :destructive 5.093007011768602E-5,
+     :admin_iam 6.425920510990821E-5},
+    :confidence 0.9985519958973917,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:sync_blocking 0.9973259234130266,
+     :lazy_paged 5.67976689347029E-4,
+     :async_future 0.0018943483266558835,
+     :pure_local 1.1671158491141732E-4,
+     :streaming_channel 9.503998605908556E-5},
+    :confidence 0.9973259234130266,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8502293014141854,
+    :noul 0.14977069858581463,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:17.917675063Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "getNpmPackage",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.30981782975669886,
+     :adequate 0.11384242712973575,
+     :rich 0.12234073425866138,
+     :stub_or_missing 0.4539990088549041},
+    :confidence 0.4539990088549041,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9638067312179632,
+    :noul 0.9638067312179632,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8484154804900848,
+    :noul 0.1515845195099153,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 4.0695693791235714E-5,
+     :pure_local 6.782825927769845E-5,
+     :lazy_paged 1.8901383627938694E-4,
+     :sync_blocking 0.9991806078864179,
+     :async_future 5.218543242338187E-4},
+    :confidence 0.9991806078864179,
+    :type "choice"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 1.9363715161673764E-4,
+     :read_only 0.9996602966248768,
+     :update_or_mutate 9.893678204013473E-5,
+     :admin_iam 2.0663454466464978E-5,
+     :destructive 2.6465986999910507E-5},
+    :confidence 0.9996602966248768,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.6712968569587521,
+    :noul 0.3287031430412479,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6774756541028004,
+    :noul 0.6774756541028004,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9713676363295993,
+    :noul 0.028632363670400632,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:18.428637408Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "getProjectSettings",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_example
+   {:confidence 0.9658254411177821,
+    :noul 0.9658254411177821,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8744350509775025,
+    :noul 0.8744350509775025,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.6561227573110726,
+    :noul 0.3438772426889274,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 2.09316210941105E-4,
+     :pure_local 4.224520816981105E-5,
+     :async_future 6.386758664693395E-4,
+     :sync_blocking 0.9990849202206881,
+     :streaming_channel 2.4842493731566716E-5},
+    :confidence 0.9990849202206881,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8748134367043725,
+    :noul 0.12518656329562755,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9886712664353196,
+    :noul 0.011328733564680485,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:stub_or_missing 0.2042999239202307,
+     :rich 0.06766715533704137,
+     :adequate 0.33832098505687624,
+     :minimal 0.38971193568585166},
+    :confidence 0.38971193568585166,
+    :type "choice"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 0.0019368154479363462,
+     :read_only 0.9933423098186442,
+     :update_or_mutate 0.003840842367448282,
+     :create_or_write 7.615395084214723E-4,
+     :destructive 1.1849285754968705E-4},
+    :confidence 0.9933423098186442,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:46:19.353545499Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "getPythonPackage",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.6638796271095495,
+    :noul 0.6638796271095495,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.970931226197181,
+    :noul 0.970931226197181,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 3.000563113740506E-4,
+     :destructive 2.645194778933377E-5,
+     :admin_iam 3.713108448652236E-5,
+     :update_or_mutate 3.352213070878899E-4,
+     :read_only 0.999301139349262},
+    :confidence 0.999301139349262,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9569716189185867,
+    :noul 0.04302838108141332,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.3035041805671352,
+     :stub_or_missing 0.5104666617578726,
+     :rich 0.09785539061034546,
+     :adequate 0.08817376706464683},
+    :confidence 0.5104666617578726,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 1.9399669466829185E-4,
+     :pure_local 3.133549628264201E-5,
+     :streaming_channel 3.0111438049843367E-5,
+     :async_future 2.600075551849429E-4,
+     :sync_blocking 0.9994845488158143},
+    :confidence 0.9994845488158143,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.7341136741710605,
+    :noul 0.26588632582893945,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8933912318555295,
+    :noul 0.1066087681444705,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:19.760423149Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "getRepository",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 7.799378434920236E-5,
+     :sync_blocking 0.9966673494415664,
+     :pure_local 1.1756208579776712E-4,
+     :async_future 0.0025967228187510362,
+     :lazy_paged 5.403718695355639E-4},
+    :confidence 0.9966673494415664,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.8884260005118655,
+    :noul 0.8884260005118655,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9631250848990341,
+    :noul 0.9631250848990341,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.969250145341169,
+    :noul 0.030749854658830955,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 3.48692726046741E-5,
+     :update_or_mutate 2.611624045619236E-4,
+     :read_only 0.99914376861593,
+     :create_or_write 4.8813435249013597E-4,
+     :admin_iam 7.206535441345156E-5},
+    :confidence 0.99914376861593,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.7338501676641471,
+    :noul 0.2661498323358528,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8632776091229089,
+    :noul 0.13672239087709118,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.09267141446907305,
+     :stub_or_missing 0.4308711391482749,
+     :adequate 0.1666608466853839,
+     :minimal 0.3097965996972682},
+    :confidence 0.4308711391482749,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:46:20.172033667Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "getTag",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_java_example
+   {:confidence 0.9654750134883466,
+    :noul 0.9654750134883466,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9663025703885612,
+    :noul 0.033697429611438796,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6076434546573575,
+    :noul 0.6076434546573575,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 3.0140956864844733E-5,
+     :update_or_mutate 1.9879074481586262E-4,
+     :read_only 0.9994244697701149,
+     :create_or_write 3.194963228325125E-4,
+     :destructive 2.7102205371838722E-5},
+    :confidence 0.9994244697701149,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 5.12084877477537E-5,
+     :lazy_paged 7.449519442199028E-4,
+     :streaming_channel 9.238199959558058E-5,
+     :sync_blocking 0.9947320252505195,
+     :async_future 0.004379432317917193},
+    :confidence 0.9947320252505195,
+    :type "choice"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:stub_or_missing 0.645616725870983,
+     :rich 0.019786340393475023,
+     :minimal 0.27774198331082584,
+     :adequate 0.056854950424716194},
+    :confidence 0.645616725870983,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8793240466527578,
+    :noul 0.12067595334724227,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.8458246926643633,
+    :noul 0.15417530733563664,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:21.091314539Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "getVersion",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:has_non_obvious_precondition
+   {:confidence 0.9740857378190648,
+    :noul 0.02591426218093515,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8890098633250421,
+    :noul 0.110990136674958,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.5735372019850038,
+    :noul 0.5735372019850038,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 0.0017507760995768113,
+     :streaming_channel 8.662317681932207E-5,
+     :pure_local 1.422471152037621E-4,
+     :sync_blocking 0.9953455298715785,
+     :async_future 0.0026748237368216803},
+    :confidence 0.9953455298715785,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.8331698826026082,
+    :noul 0.16683011739739187,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.015126654391260055,
+     :adequate 0.026141749937767904,
+     :stub_or_missing 0.7174338594851979,
+     :minimal 0.24129773618577421},
+    :confidence 0.7174338594851979,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.975386475299378,
+    :noul 0.975386475299378,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 9.422213819003463E-4,
+     :read_only 0.9985053091326036,
+     :update_or_mutate 4.449771007503233E-4,
+     :destructive 4.3069675906989345E-5,
+     :admin_iam 6.442270883872643E-5},
+    :confidence 0.9985053091326036,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:46:21.449702140Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "listDockerImages",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 1.356814369965432E-4,
+     :admin_iam 6.471465287790384E-5,
+     :read_only 0.99948890366899,
+     :destructive 3.866043010324473E-5,
+     :create_or_write 2.720398110322407E-4},
+    :confidence 0.99948890366899,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.8147199772281406,
+    :noul 0.1852800227718594,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.002270503398030019,
+     :streaming_channel 0.0010311099049800274,
+     :sync_blocking 0.02846362785021768,
+     :pure_local 1.307127179551563E-4,
+     :lazy_paged 0.9681040461288171},
+    :confidence 0.9681040461288171,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.7330189118541688,
+    :noul 0.7330189118541688,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:minimal 0.21664762378361116,
+     :rich 0.020520500627733272,
+     :adequate 0.023139334813420433,
+     :stub_or_missing 0.739692540775235},
+    :confidence 0.739692540775235,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8691932977521469,
+    :noul 0.13080670224785307,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9680595755379005,
+    :noul 0.9680595755379005,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9737978328435106,
+    :noul 0.02620216715648937,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:23.599395567Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "listFiles",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 3.0968029191986236E-4,
+     :destructive 9.91309127714759E-5,
+     :admin_iam 4.058512517419325E-5,
+     :read_only 0.9993184974500672,
+     :update_or_mutate 2.321062200673075E-4},
+    :confidence 0.9993184974500672,
+    :type "choice"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:stub_or_missing 0.8040015285239953,
+     :rich 0.020010574997977548,
+     :minimal 0.15175763602758324,
+     :adequate 0.024230260450443852},
+    :confidence 0.8040015285239953,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.8965830658639822,
+    :noul 0.10341693413601782,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9877778138318826,
+    :noul 0.012222186168117453,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6931924902506947,
+    :noul 0.30680750974930526,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:pure_local 3.3653014556761214E-4,
+     :async_future 0.0033327768130349926,
+     :lazy_paged 0.9651704296993333,
+     :sync_blocking 0.030055317628240288,
+     :streaming_channel 0.0011049457138239934},
+    :confidence 0.9651704296993333,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9756977563271966,
+    :noul 0.9756977563271966,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.9371305055282717,
+    :noul 0.06286949447172825,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:24.163721811Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "listLocations",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:example_needs_prose
+   {:confidence 0.7846214933275854,
+    :noul 0.21537850667241462,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9068389203708869,
+    :noul 0.09316107962911312,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7718668266626162,
+    :noul 0.7718668266626162,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.550230914996782,
+    :noul 0.550230914996782,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 8.929243348454901E-5,
+     :admin_iam 1.6709377225740705E-4,
+     :create_or_write 3.6761893217872126E-4,
+     :read_only 0.999198191289225,
+     :update_or_mutate 1.778035728542905E-4},
+    :confidence 0.999198191289225,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9669374466805734,
+    :noul 0.9669374466805734,
+    :type "noul"},
+   :doc_quality
+   {:choice "adequate",
+    :probabilities
+    {:adequate 0.4328125023791385,
+     :stub_or_missing 0.03873662711256318,
+     :rich 0.36172771941994614,
+     :minimal 0.1667231510883521},
+    :confidence 0.4328125023791385,
+    :type "choice"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 7.888191111425171E-4,
+     :sync_blocking 0.041083921276512766,
+     :async_future 0.004074451653710482,
+     :lazy_paged 0.9538393168801083,
+     :pure_local 2.1349107852614417E-4},
+    :confidence 0.9538393168801083,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:46:24.777916034Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "listMavenArtifacts",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:stub_or_missing 0.6221518512257294,
+     :rich 0.04954125986829369,
+     :adequate 0.0808867288571757,
+     :minimal 0.2474201600488012},
+    :confidence 0.6221518512257294,
+    :type "choice"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:admin_iam 3.6956836808700624E-5,
+     :destructive 4.22918537695066E-5,
+     :create_or_write 1.0751550869808817E-4,
+     :update_or_mutate 2.0505267437063662E-4,
+     :read_only 0.999608183126353},
+    :confidence 0.999608183126353,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9692029973154519,
+    :noul 0.9692029973154519,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:lazy_paged 0.9774782974953208,
+     :sync_blocking 0.019471966404022392,
+     :streaming_channel 5.710256985598941E-4,
+     :async_future 0.0021972015003965282,
+     :pure_local 2.815089017004549E-4},
+    :confidence 0.9774782974953208,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8723656521732326,
+    :noul 0.12763434782676736,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9784998742560193,
+    :noul 0.021500125743980726,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7146775072794089,
+    :noul 0.7146775072794089,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.881709057445168,
+    :noul 0.11829094255483197,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:25.290301073Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "listNpmPackages",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:requires_llm_rewrite
+   {:confidence 0.590773824279113,
+    :noul 0.40922617572088704,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:async_future 0.002438713454199049,
+     :lazy_paged 0.9676613541859823,
+     :streaming_channel 0.0010289711330050992,
+     :sync_blocking 0.028643745893152404,
+     :pure_local 2.2721533366096072E-4},
+    :confidence 0.9676613541859823,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9023900446555199,
+    :noul 0.09760995534448011,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9688734779049588,
+    :noul 0.031126522095041215,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.870178006256266,
+    :noul 0.870178006256266,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.1048097495715631,
+     :adequate 0.09494162369487238,
+     :stub_or_missing 0.5599919036053016,
+     :minimal 0.240256723128263},
+    :confidence 0.5599919036053016,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9628163845141616,
+    :noul 0.9628163845141616,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 2.094985410281955E-4,
+     :destructive 7.046050330676863E-5,
+     :create_or_write 2.105962746929217E-4,
+     :read_only 0.9994044990797478,
+     :admin_iam 1.0494560122429522E-4},
+    :confidence 0.9994044990797478,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:46:25.799836619Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "listPackages",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:requires_llm_rewrite
+   {:confidence 0.9094296523692434,
+    :noul 0.0905703476307566,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:stub_or_missing 0.7515654000813097,
+     :adequate 0.04329065784903448,
+     :rich 0.01951862115221731,
+     :minimal 0.18562532091743858},
+    :confidence 0.7515654000813097,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9677731940763704,
+    :noul 0.9677731940763704,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:sync_blocking 0.028657614082385242,
+     :pure_local 1.8223558008576305E-4,
+     :streaming_channel 9.782147511909192E-4,
+     :async_future 0.004613469911059123,
+     :lazy_paged 0.9655684656752788},
+    :confidence 0.9655684656752788,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8926230553107497,
+    :noul 0.10737694468925028,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9866396929252935,
+    :noul 0.013360307074706474,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:read_only 0.9988956823747803,
+     :admin_iam 1.354416929811266E-4,
+     :destructive 6.754524548563935E-5,
+     :create_or_write 4.5500305932896003E-4,
+     :update_or_mutate 4.4632762742403856E-4},
+    :confidence 0.9988956823747803,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.7019404176211425,
+    :noul 0.7019404176211425,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:26.314357971Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "listRepositories",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 1.627897576196425E-4,
+     :lazy_paged 0.9830366225963548,
+     :sync_blocking 0.015249676785044419,
+     :pure_local 6.391264903233206E-5,
+     :async_future 0.0014869982119485447},
+    :confidence 0.9830366225963548,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.7029487986945597,
+    :noul 0.7029487986945597,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:stub_or_missing 0.5883037573664653,
+     :adequate 0.09119489211549234,
+     :minimal 0.2538310998312546,
+     :rich 0.0666702506867877},
+    :confidence 0.5883037573664653,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.8207577988722072,
+    :noul 0.17924220112779277,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:destructive 3.3025307573497666E-5,
+     :create_or_write 1.381358581128091E-4,
+     :read_only 0.9996477051830464,
+     :update_or_mutate 1.3299505668365908E-4,
+     :admin_iam 4.813859458361773E-5},
+    :confidence 0.9996477051830464,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9698118984641668,
+    :noul 0.9698118984641668,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8961083726971668,
+    :noul 0.10389162730283313,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9782536979446846,
+    :noul 0.021746302055315324,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:27.235390818Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "listRules",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:example_needs_prose
+   {:confidence 0.8766948729665225,
+    :noul 0.12330512703347751,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.7903729530274307,
+    :noul 0.7903729530274307,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 7.103286712078548E-4,
+     :destructive 1.5427289217493978E-4,
+     :admin_iam 3.3953019354751476E-4,
+     :read_only 0.9981265354096385,
+     :update_or_mutate 6.693328334312349E-4},
+    :confidence 0.9981265354096385,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9755505613650682,
+    :noul 0.9755505613650682,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9618746543841028,
+    :noul 0.038125345615897144,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:lazy_paged 0.9745969625293766,
+     :sync_blocking 0.021768057853307494,
+     :streaming_channel 4.392427380893963E-4,
+     :pure_local 1.8541142523964842E-4,
+     :async_future 0.003010325453987053},
+    :confidence 0.9745969625293766,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.7073097531559825,
+    :noul 0.29269024684401745,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.04830600947661813,
+     :stub_or_missing 0.6364040054849938,
+     :minimal 0.22936930209783787,
+     :adequate 0.08592068294055025},
+    :confidence 0.6364040054849938,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:46:27.746759254Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "listVersions",
+  :low-confidence [:has_java_only_caveats],
+  :answers
+  {:requires_llm_rewrite
+   {:confidence 0.7528998890313763,
+    :noul 0.24710011096862372,
+    :type "noul"},
+   :execution_semantics
+   {:choice "lazy_paged",
+    :probabilities
+    {:streaming_channel 0.0010045003105764953,
+     :pure_local 1.9021605964101242E-4,
+     :lazy_paged 0.9660384620856766,
+     :sync_blocking 0.02993216714682325,
+     :async_future 0.0028346543972828635},
+    :confidence 0.9660384620856766,
+    :type "choice"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:adequate 0.025472257866802784,
+     :stub_or_missing 0.7899860147457072,
+     :rich 0.02129423738417735,
+     :minimal 0.16324749000331262},
+    :confidence 0.7899860147457072,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9763063322351844,
+    :noul 0.023693667764815636,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:update_or_mutate 1.2274587991692316E-4,
+     :admin_iam 4.925820930615852E-5,
+     :read_only 0.9996966915919419,
+     :destructive 3.7911709242664995E-5,
+     :create_or_write 9.339260959236224E-5},
+    :confidence 0.9996966915919419,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.6967739560601008,
+    :noul 0.6967739560601008,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9648672343395833,
+    :noul 0.9648672343395833,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.9118777776910584,
+    :noul 0.08812222230894164,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:28.771237711Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "testIamPermissions",
+  :low-confidence [:has_java_only_caveats :requires_llm_rewrite],
+  :answers
+  {:execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:pure_local 1.1010579453712967E-4,
+     :lazy_paged 5.32031294201931E-4,
+     :streaming_channel 1.405272048686714E-4,
+     :async_future 0.0016800100658974607,
+     :sync_blocking 0.9975373256404949},
+    :confidence 0.9975373256404949,
+    :type "choice"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:adequate 0.09312980302141984,
+     :rich 0.03886043103888099,
+     :stub_or_missing 0.449456660760674,
+     :minimal 0.41855310517902505},
+    :confidence 0.449456660760674,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9474787018813962,
+    :noul 0.052521298118603885,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9709561125167777,
+    :noul 0.9709561125167777,
+    :type "noul"},
+   :side_effect_class
+   {:choice "read_only",
+    :probabilities
+    {:create_or_write 0.001602970111644799,
+     :admin_iam 0.20870078561673813,
+     :destructive 6.930386902584498E-4,
+     :update_or_mutate 0.004945035317430008,
+     :read_only 0.7840581702639287},
+    :confidence 0.7840581702639287,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.6282617911399029,
+    :noul 0.37173820886009706,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8312749425622785,
+    :noul 0.16872505743772148,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.6360510575866498,
+    :noul 0.36394894241335013,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:29.697215176Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "updateFile",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:example_needs_prose
+   {:confidence 0.8818625068722776,
+    :noul 0.11813749312772243,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.06101715462584656,
+     :stub_or_missing 0.4014968529918741,
+     :minimal 0.3726101572638361,
+     :adequate 0.16487583511844317},
+    :confidence 0.4014968529918741,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.5884467482455082,
+    :noul 0.4115532517544918,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:read_only 5.941971746147844E-4,
+     :create_or_write 0.022257780471735218,
+     :update_or_mutate 0.9763967999259826,
+     :destructive 3.545136941410544E-4,
+     :admin_iam 3.9670873352625076E-4},
+    :confidence 0.9763967999259826,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9773057502831334,
+    :noul 0.9773057502831334,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9685705782732531,
+    :noul 0.03142942172674692,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 8.702203441074853E-4,
+     :streaming_channel 3.0041346329753827E-4,
+     :async_future 0.007753305253001535,
+     :pure_local 3.6103821055141554E-4,
+     :sync_blocking 0.9907150227290421},
+    :confidence 0.9907150227290421,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.9287787187987341,
+    :noul 0.9287787187987341,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:30.207125749Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "updatePackage",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_java_only_caveats
+   {:confidence 0.9553116024030298,
+    :noul 0.9553116024030298,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9809114060159462,
+    :noul 0.9809114060159462,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9790654135174961,
+    :noul 0.02093458648250387,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:async_future 0.008975816827981365,
+     :pure_local 9.326227360338877E-5,
+     :sync_blocking 0.9901565496022455,
+     :streaming_channel 1.2724970953418928E-4,
+     :lazy_paged 6.471215866354389E-4},
+    :confidence 0.9901565496022455,
+    :type "choice"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:rich 0.13547547948816271,
+     :adequate 0.21800452832516742,
+     :stub_or_missing 0.2842024640444441,
+     :minimal 0.36231752814222573},
+    :confidence 0.36231752814222573,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8493890473387512,
+    :noul 0.15061095266124877,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 6.448655352664776E-4,
+     :create_or_write 0.025850462436902193,
+     :update_or_mutate 0.9722820717192128,
+     :read_only 7.198139975464717E-4,
+     :admin_iam 5.027863110721723E-4},
+    :confidence 0.9722820717192128,
+    :type "choice"},
+   :requires_llm_rewrite
+   {:confidence 0.554934363556618,
+    :noul 0.4450656364433821,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:30.717452803Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "updateRepository",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:minimal 0.4293108086354385,
+     :stub_or_missing 0.31937704374759285,
+     :rich 0.06201748058347698,
+     :adequate 0.18929466703349165},
+    :confidence 0.4293108086354385,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:lazy_paged 4.3515949156295794E-4,
+     :streaming_channel 1.5660356425781824E-4,
+     :sync_blocking 0.9779645035829155,
+     :pure_local 6.641923365960131E-5,
+     :async_future 0.021377314127604175},
+    :confidence 0.9779645035829155,
+    :type "choice"},
+   :has_java_example
+   {:confidence 0.9726784560038941,
+    :noul 0.9726784560038941,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.678184748018485,
+    :noul 0.3218152519815149,
+    :type "noul"},
+   :has_java_only_caveats
+   {:confidence 0.8652093559646522,
+    :noul 0.8652093559646522,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:update_or_mutate 0.9724203030088487,
+     :destructive 4.060152187878485E-4,
+     :create_or_write 0.026397123326208374,
+     :read_only 2.9347832172955967E-4,
+     :admin_iam 4.830801244255476E-4},
+    :confidence 0.9724203030088487,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.8888127494134752,
+    :noul 0.11118725058652476,
+    :type "noul"},
+   :has_non_obvious_precondition
+   {:confidence 0.9787978365147585,
+    :noul 0.021202163485241475,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:31.744111356Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "updateTag",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:requires_llm_rewrite
+   {:confidence 0.6405279713403769,
+    :noul 0.35947202865962313,
+    :type "noul"},
+   :doc_quality
+   {:choice "stub_or_missing",
+    :probabilities
+    {:rich 0.056924635532182424,
+     :adequate 0.11468799406615872,
+     :stub_or_missing 0.4928599840175158,
+     :minimal 0.33552738638414326},
+    :confidence 0.4928599840175158,
+    :type "choice"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 6.72748293567642E-5,
+     :lazy_paged 2.4124828748211922E-4,
+     :sync_blocking 0.9955273854793016,
+     :async_future 0.004122657388537091,
+     :pure_local 4.1434015322486305E-5},
+    :confidence 0.9955273854793016,
+    :type "choice"},
+   :has_non_obvious_precondition
+   {:confidence 0.9601503009147077,
+    :noul 0.03984969908529233,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9851135374500227,
+    :noul 0.9851135374500227,
+    :type "noul"},
+   :example_needs_prose
+   {:confidence 0.8822137851704978,
+    :noul 0.11778621482950223,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:destructive 6.307258294566731E-4,
+     :update_or_mutate 0.9390581097540749,
+     :create_or_write 0.05978299237690034,
+     :read_only 2.712459297013916E-4,
+     :admin_iam 2.5692610986678964E-4},
+    :confidence 0.9390581097540749,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.9103588711112545,
+    :noul 0.9103588711112545,
+    :type "noul"}},
+  :recorded-at "2026-12-27T20:46:32.768623575Z"}
+ {:stage :triage,
+  :fqcn
+  "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
+  :method "updateVPCSCConfig",
+  :low-confidence [:requires_llm_rewrite],
+  :answers
+  {:has_non_obvious_precondition
+   {:confidence 0.9792492600788739,
+    :noul 0.020750739921126124,
+    :type "noul"},
+   :has_java_example
+   {:confidence 0.9661237129064364,
+    :noul 0.9661237129064364,
+    :type "noul"},
+   :requires_llm_rewrite
+   {:confidence 0.7375271518764619,
+    :noul 0.26247284812353816,
+    :type "noul"},
+   :execution_semantics
+   {:choice "sync_blocking",
+    :probabilities
+    {:streaming_channel 1.3552298637538852E-4,
+     :lazy_paged 3.520256108722264E-4,
+     :async_future 0.0024943043442613995,
+     :sync_blocking 0.9969381615718845,
+     :pure_local 7.998548660633373E-5},
+    :confidence 0.9969381615718845,
+    :type "choice"},
+   :example_needs_prose
+   {:confidence 0.9322686910431492,
+    :noul 0.06773130895685077,
+    :type "noul"},
+   :side_effect_class
+   {:choice "update_or_mutate",
+    :probabilities
+    {:create_or_write 0.034579575370682465,
+     :destructive 0.0024806123459076945,
+     :admin_iam 0.021013855235390965,
+     :read_only 0.0021487696934826468,
+     :update_or_mutate 0.9397771873545362},
+    :confidence 0.9397771873545362,
+    :type "choice"},
+   :has_java_only_caveats
+   {:confidence 0.7647938337207296,
+    :noul 0.7647938337207296,
+    :type "noul"},
+   :doc_quality
+   {:choice "minimal",
+    :probabilities
+    {:adequate 0.26600874095438637,
+     :rich 0.060270530598349525,
+     :minimal 0.40331518889424806,
+     :stub_or_missing 0.270405539553016},
+    :confidence 0.40331518889424806,
+    :type "choice"}},
+  :recorded-at "2026-12-27T20:46:33.894371475Z"}]

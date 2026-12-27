@@ -4,13 +4,13 @@
    :file-git-sha "e0fe2fa71024889dfc47b91f8c9bbacf5540d7d8"
    :fqcn "com.google.cloud.bigquery.GoogleSheetsOptions"
    :gcp.dev/certification
-     {:base-seed 1796744951456
-      :manifest "27bdcb22-0283-5b0c-8fb3-ca87c9caf408"
+     {:base-seed 1798404772757
+      :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1796744951456 :standard 1796744951457 :stress 1796744951458}
+        {:smoke 1798404772757 :standard 1798404772758 :stress 1798404772759}
       :protocol-hash
-        "5186199d8f30ae372fbee3872a8b87e4cea4e0bffe05c322afd7ce8927164b9d"
-      :timestamp "2026-12-08T15:49:13.007639945Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T20:52:54.000028629Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery GoogleSheetsOptions
             GoogleSheetsOptions$Builder]))

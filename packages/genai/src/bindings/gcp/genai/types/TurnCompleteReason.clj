@@ -4,13 +4,13 @@
    :file-git-sha "8e8146a3a8d6d37e8fe691a6f96e7fd2b055d988"
    :fqcn "com.google.genai.types.TurnCompleteReason"
    :gcp.dev/certification
-     {:base-seed 1797599950131
-      :manifest "3130ea42-e561-5b18-8ade-50e38a13a39e"
+     {:base-seed 1798405836760
+      :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1797599950131 :standard 1797599950132 :stress 1797599950133}
+        {:smoke 1798405836760 :standard 1798405836761 :stress 1798405836762}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-18T13:19:11.074010546Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T21:10:38.995675089Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.genai.types TurnCompleteReason
             TurnCompleteReason$Known]))

@@ -10,7 +10,15 @@
    :returns {:schema :gcp.iam-admin.v1/Role},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "createRole"}},
+    :method "createRole"},
+   :summary
+   "Creates a new custom role at the project or organization level.",
+   :preferred
+   ["(gcp.iam-admin/create-role {:parent \"projects/my-project\" :roleId \"myRoleId\" :role {:title \"My Role\"}})"],
+   :examples-code
+   ["(gcp.iam-admin/create-role {:parent \"projects/my-project\" :roleId \"customRole\" :role {:title \"Custom Admin\" :description \"Custom description\"}}) ;; => {:name \"projects/my-project/roles/customRole\" ...}"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/create-service-account
   {:cmd :gcp.iam-admin.core/CreateServiceAccount,
    :group :service-accounts,
@@ -18,7 +26,17 @@
    :returns {:schema :gcp.iam-admin.v1/ServiceAccount},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "createServiceAccount"}},
+    :method "createServiceAccount"},
+   :summary "Creates a ServiceAccount.",
+   :pitfalls
+   ["Requires 6-30 characters matching `[a-z]([-a-z0-9]*[a-z0-9])` for the accountId."],
+   :preferred
+   ["(gcp.iam-admin/create-service-account \"projects/my-project\" \"my-account-id\")"
+    "(gcp.iam-admin/create-service-account {:name \"projects/my-project\" :accountId \"my-account-id\"})"],
+   :examples-code
+   ["(gcp.iam-admin/create-service-account \"projects/my-project\" \"my-account-id\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/create-service-account-key
   {:cmd :gcp.iam-admin.core/CreateServiceAccountKey,
    :group :keys,
@@ -26,7 +44,20 @@
    :returns {:schema :gcp.iam-admin.v1/ServiceAccountKey},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "createServiceAccountKey"}},
+    :method "createServiceAccountKey"},
+   :summary
+   "Creates a new service account key for a specified service account.",
+   :pitfalls
+   ["The private key data is returned only once upon creation; store it securely immediately as it cannot be retrieved later."
+    "Map keys must be camelCase (e.g., :privateKeyType, :keyAlgorithm)."],
+   :preferred
+   ["(gcp.iam-admin/create-service-account-key {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"})"
+    "(gcp.iam-admin/create-service-account-key nil {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\", :privateKeyType \"TYPE_GOOGLE_CREDENTIALS_FILE\", :keyAlgorithm \"KEY_ALG_RSA_2048\"})"],
+   :examples-code
+   [";; Create a service account key using request map\n(gcp.iam-admin/create-service-account-key {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"})"
+    ";; Create a service account key specifying client, key type, and algorithm\n(gcp.iam-admin/create-service-account-key nil {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\", :privateKeyType \"TYPE_GOOGLE_CREDENTIALS_FILE\", :keyAlgorithm \"KEY_ALG_RSA_2048\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/delete-role
   {:cmd :gcp.iam-admin.core/DeleteRole,
    :group :roles,
@@ -34,7 +65,20 @@
    :returns {:schema :gcp.iam-admin.v1/Role},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "deleteRole"}},
+    :method "deleteRole"},
+   :summary
+   "Deletes a custom IAM role at the project or organization level. Deleted roles enter a 7-day soft-delete window before permanent removal.",
+   :pitfalls
+   ["Only deletes custom roles; predefined GCP roles cannot be deleted."
+    "Custom roles enter a 7-day soft-deleted state during which they can be undeleted before permanent removal."],
+   :preferred
+   ["(gcp.iam-admin/delete-role \"projects/my-project/roles/customRole\")"
+    "(gcp.iam-admin/delete-role {:request {:name \"projects/my-project/roles/customRole\"}})"],
+   :examples-code
+   [";; Delete a custom role by name string\n(gcp.iam-admin/delete-role \"projects/my-project/roles/customRole\")"
+    ";; Delete a custom role using a request map\n(gcp.iam-admin/delete-role {:name \"projects/my-project/roles/customRole\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/delete-service-account
   {:cmd :gcp.iam-admin.core/DeleteServiceAccount,
    :group :service-accounts,
@@ -42,7 +86,20 @@
    :returns {:doc "nil"},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "deleteServiceAccount"}},
+    :method "deleteServiceAccount"},
+   :summary
+   "Deletes a ServiceAccount. Warning: Deleted service accounts are permanently removed after 30 days and cannot be recovered.",
+   :pitfalls
+   ["Deleted service accounts are permanently removed by IAM after 30 days; consider using disable-service-account first."
+    "Using '-' as a wildcard for PROJECT_ID in the name infers the project from the account."],
+   :preferred
+   ["(gcp.iam-admin/delete-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")"
+    "(gcp.iam-admin/delete-service-account {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})"],
+   :examples-code
+   [";; Delete a service account by its resource name string\n(gcp.iam-admin/delete-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")"
+    ";; Delete a service account using a request map\n(gcp.iam-admin/delete-service-account {:request {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/delete-service-account-key
   {:cmd :gcp.iam-admin.core/DeleteServiceAccountKey,
    :group :keys,
@@ -50,7 +107,19 @@
    :returns {:doc "nil"},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "deleteServiceAccountKey"}},
+    :method "deleteServiceAccountKey"},
+   :summary
+   "Deletes a ServiceAccountKey. Does not revoke short-lived credentials issued based on the key.",
+   :pitfalls
+   ["Deleting a service account key does not revoke short-lived credentials already issued."],
+   :preferred
+   ["(gcp.iam-admin/delete-service-account-key \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com/keys/my-key\")"
+    "(gcp.iam-admin/delete-service-account-key {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com/keys/my-key\"})"],
+   :examples-code
+   [";; Delete a service account key by resource name string\n(gcp.iam-admin/delete-service-account-key \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com/keys/my-key\")"
+    ";; Delete a service account key using a request map\n(gcp.iam-admin/delete-service-account-key {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com/keys/my-key\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/disable-service-account
   {:cmd :gcp.iam-admin.core/DisableServiceAccount,
    :group :service-accounts,
@@ -58,7 +127,19 @@
    :returns {:doc "nil"},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "disableServiceAccount"}},
+    :method "disableServiceAccount"},
+   :summary
+   "Disables a service account immediately, preventing its use for authentication and API access.",
+   :pitfalls
+   ["Destructive action: disables the service account immediately; any applications using it will lose access to Google Cloud resources."],
+   :preferred
+   ["(gcp.iam-admin/disable-service-account \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")"
+    "(gcp.iam-admin/disable-service-account {:name \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})"],
+   :examples-code
+   ["(gcp.iam-admin/disable-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")"
+    "(gcp.iam-admin/disable-service-account {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/disable-service-account-key
   {:cmd :gcp.iam-admin.core/DisableServiceAccountKey,
    :group :keys,
@@ -66,7 +147,19 @@
    :returns {:doc "nil"},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "disableServiceAccountKey"}},
+    :method "disableServiceAccountKey"},
+   :summary
+   "Disables a service account key. A disabled key can be re-enabled using enable-service-account-key.",
+   :pitfalls
+   ["Disabling a key immediately revokes authentication capabilities for any application using that key."],
+   :preferred
+   ["(gcp.iam-admin/disable-service-account-key \"projects/my-project/serviceAccounts/sa@my-project.iam.gserviceaccount.com/keys/1234567890\")"
+    "(gcp.iam-admin/disable-service-account-key {:name \"projects/my-project/serviceAccounts/sa@my-project.iam.gserviceaccount.com/keys/1234567890\"})"],
+   :examples-code
+   [";; Disable a service account key by key resource name\n(gcp.iam-admin/disable-service-account-key\n  \"projects/my-project/serviceAccounts/sa@my-project.iam.gserviceaccount.com/keys/1234567890\")"
+    ";; Disable a service account key using a request map\n(gcp.iam-admin/disable-service-account-key\n  {:name \"projects/my-project/serviceAccounts/sa@my-project.iam.gserviceaccount.com/keys/1234567890\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/enable-service-account
   {:cmd :gcp.iam-admin.core/EnableServiceAccount,
    :group :service-accounts,
@@ -74,7 +167,19 @@
    :returns {:doc "nil"},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "enableServiceAccount"}},
+    :method "enableServiceAccount"},
+   :summary
+   "Enables a disabled IAM service account. No-op if already enabled.",
+   :pitfalls
+   ["Cannot enable service accounts disabled by Google (e.g. due to compromise)."
+    "Using '-' as a wildcard for PROJECT_ID infers the project from the account name."],
+   :preferred
+   ["(gcp.iam-admin/enable-service-account \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")"
+    "(gcp.iam-admin/enable-service-account {:name \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})"],
+   :examples-code
+   [";; Enable a service account by name\n(gcp.iam-admin/enable-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/enable-service-account-key
   {:cmd :gcp.iam-admin.core/EnableServiceAccountKey,
    :group :keys,
@@ -82,7 +187,16 @@
    :returns {:doc "nil"},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "enableServiceAccountKey"}},
+    :method "enableServiceAccountKey"},
+   :summary "Enable a ServiceAccountKey.",
+   :preferred
+   ["(gcp.iam-admin/enable-service-account-key \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/my-key\")"
+    "(gcp.iam-admin/enable-service-account-key {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/my-key\"})"],
+   :examples-code
+   [";; Enable a service account key by resource name string\n(gcp.iam-admin/enable-service-account-key \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/my-key\")"
+    ";; Enable a service account key using a request map\n(gcp.iam-admin/enable-service-account-key {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/my-key\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/get-iam-policy
   {:cmd :gcp.iam-admin.core/GetIamPolicy,
    :group :iam-policy,
@@ -90,7 +204,18 @@
    :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "getIamPolicy"}},
+    :method "getIamPolicy"},
+   :summary
+   "Gets the IAM policy attached to a resource such as a ServiceAccount.",
+   :preferred
+   ["(gcp.iam-admin/get-iam-policy \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\")"
+    "(gcp.iam-admin/get-iam-policy {:resource \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"})"],
+   :examples-code
+   [";; Get IAM policy for a service account by resource string\n(gcp.iam-admin/get-iam-policy \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\")"
+    ";; Get IAM policy using a request map\n(gcp.iam-admin/get-iam-policy {:request {:resource \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"}})"],
+   :urls
+   ["https://cloud.google.com/resource-manager/reference/rest/v1/projects/getIamPolicy"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/get-role
   {:cmd :gcp.iam-admin.core/GetRole,
    :group :roles,
@@ -98,7 +223,16 @@
    :returns {:schema :gcp.iam-admin.v1/Role},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "getRole"}},
+    :method "getRole"},
+   :summary "Gets the definition of an IAM role.",
+   :preferred
+   ["(gcp.iam-admin/get-role \"roles/viewer\")"
+    "(gcp.iam-admin/get-role nil {:name \"roles/viewer\"})"],
+   :examples-code
+   [";; Get a predefined IAM role definition\n(gcp.iam-admin/get-role \"roles/viewer\")"
+    ";; Get a project custom role definition using a request map\n(gcp.iam-admin/get-role nil {:name \"projects/my-project-id/roles/my-custom-role\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/get-service-account
   {:cmd :gcp.iam-admin.core/GetServiceAccount,
    :group :service-accounts,
@@ -106,7 +240,16 @@
    :returns {:schema :gcp.iam-admin.v1/ServiceAccount},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "getServiceAccount"}},
+    :method "getServiceAccount"},
+   :summary "Gets a ServiceAccount by its resource name.",
+   :preferred
+   ["(gcp.iam-admin/get-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")"
+    "(gcp.iam-admin/get-service-account {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})"],
+   :examples-code
+   [";; Get service account by resource name string\n(gcp.iam-admin/get-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")"
+    "(gcp.iam-admin/get-service-account {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/get-service-account-key
   {:cmd :gcp.iam-admin.core/GetServiceAccountKey,
    :group :keys,
@@ -114,7 +257,16 @@
    :returns {:schema :gcp.iam-admin.v1/ServiceAccountKey},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "getServiceAccountKey"}},
+    :method "getServiceAccountKey"},
+   :summary "Gets a service account key.",
+   :preferred
+   ["(gcp.iam-admin/get-service-account-key {:name \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/123\"})"
+    "(gcp.iam-admin/get-service-account-key \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/123\")"],
+   :examples-code
+   [";; Get a service account key by its resource name\n(gcp.iam-admin/get-service-account-key \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/123\")"
+    ";; Get a service account key with an explicit public key type\n(gcp.iam-admin/get-service-account-key {:name \"projects/-/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/123\" :publicKeyType \"TYPE_X509_PEM_FILE\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/lint-policy
   {:cmd :gcp.iam-admin.core/LintPolicy,
    :group :iam-policy,
@@ -122,7 +274,18 @@
    :returns {:schema :gcp.iam-admin.v1/LintPolicyResponse},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "lintPolicy"}},
+    :method "lintPolicy"},
+   :summary
+   "Lints and validates an IAM policy, checking condition expressions for role bindings.",
+   :pitfalls
+   ["Returns a successful HTTP 200 response even when linter issues or policy errors are detected."],
+   :preferred
+   ["(gcp.iam-admin/lint-policy {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\"})"
+    "(gcp.iam-admin/lint-policy nil {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\"})"],
+   :examples-code
+   [";; Lint an IAM policy for a GCP project resource\n(gcp.iam-admin/lint-policy {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/list-roles
   {:cmd :gcp.iam-admin.core/ListRoles,
    :group :roles,
@@ -130,7 +293,18 @@
    :returns {:collection :lazy-seq, :schema :gcp.iam-admin.v1/Role},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "listRoles"}},
+    :method "listRoles"},
+   :summary
+   "Lists predefined IAM roles or custom roles defined for an organization or project.",
+   :pitfalls
+   ["The parent parameter format dictates the response: empty string \"\" returns predefined IAM roles, \"projects/{PROJECT_ID}\" returns project custom roles, and \"organizations/{ORGANIZATION_ID}\" returns organization custom roles. Wildcards are invalid."
+    "By default view is \"BASIC\". Set view to \"FULL\" to include the includedPermissions list for each role."],
+   :preferred
+   ["(gcp.iam-admin/list-roles {:parent \"projects/my-project-id\"})"],
+   :examples-code
+   [";; List custom roles for a project\n(gcp.iam-admin/list-roles {:parent \"projects/my-project-id\", :pageSize 100})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/list-service-account-keys
   {:cmd :gcp.iam-admin.core/ListServiceAccountKeys,
    :group :keys,
@@ -138,7 +312,16 @@
    :returns {:schema :gcp.iam-admin.v1/ListServiceAccountKeysResponse},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "listServiceAccountKeys"}},
+    :method "listServiceAccountKeys"},
+   :summary "Lists every ServiceAccountKey for a service account.",
+   :preferred
+   ["(gcp.iam-admin/list-service-account-keys \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")"
+    "(gcp.iam-admin/list-service-account-keys {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\" :keyTypes [\"USER_MANAGED\"]})"],
+   :examples-code
+   [";; List all keys for a service account\n(gcp.iam-admin/list-service-account-keys \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")"
+    ";; List only user-managed keys for a service account using a request map\n(gcp.iam-admin/list-service-account-keys {:name \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\" :keyTypes [\"USER_MANAGED\"]})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/list-service-accounts
   {:cmd :gcp.iam-admin.core/ListServiceAccounts,
    :group :service-accounts,
@@ -147,7 +330,17 @@
    {:collection :lazy-seq, :schema :gcp.iam-admin.v1/ServiceAccount},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "listServiceAccounts"}},
+    :method "listServiceAccounts"},
+   :summary
+   "Lists every ServiceAccount that belongs to a specific project.",
+   :preferred
+   ["(gcp.iam-admin/list-service-accounts \"projects/my-project-123\")"
+    "(gcp.iam-admin/list-service-accounts {:name \"projects/my-project-123\"})"],
+   :examples-code
+   [";; List service accounts for a project using just the name string\n(gcp.iam-admin/list-service-accounts \"projects/my-project-123\")"
+    ";; List service accounts using a request map with pagination\n(gcp.iam-admin/list-service-accounts {:name \"projects/my-project-123\" :pageSize 50})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/patch-service-account
   {:cmd :gcp.iam-admin.core/PatchServiceAccount,
    :group :service-accounts,
@@ -155,7 +348,17 @@
    :returns {:schema :gcp.iam-admin.v1/ServiceAccount},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "patchServiceAccount"}},
+    :method "patchServiceAccount"},
+   :summary "Patches a ServiceAccount.",
+   :pitfalls
+   ["You can patch only the `display_name` and `description` fields. You must use the `update_mask` field to specify which of these fields you want to patch."],
+   :preferred
+   ["(gcp.iam-admin/patch-service-account {:request {:serviceAccount {:name \"projects/-/serviceAccounts/example@example.com\" :displayName \"New Name\"} :updateMask [\"display_name\"]}})"
+    "(gcp.iam-admin/patch-service-account nil {:serviceAccount {:name \"projects/-/serviceAccounts/example@example.com\" :description \"New Description\"} :updateMask [\"description\"]})"],
+   :examples-code
+   [";; Patch a service account display name\n(gcp.iam-admin/patch-service-account\n  {:request\n   {:serviceAccount\n    {:name \"projects/my-project/serviceAccounts/sa@my-project.iam.gserviceaccount.com\"\n     :displayName \"Updated Name\"}\n    :updateMask [\"display_name\"]}})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/query-auditable-services
   {:cmd :gcp.iam-admin.core/QueryAuditableServices,
    :group :query,
@@ -163,7 +366,17 @@
    :returns {:schema :gcp.iam-admin.v1/QueryAuditableServicesResponse},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "queryAuditableServices"}},
+    :method "queryAuditableServices"},
+   :summary
+   "Returns a list of services that allow you to opt into audit logs that are not generated by default.",
+   :preferred
+   ["(gcp.iam-admin/query-auditable-services \"//cloudresourcemanager.googleapis.com/projects/my-project\")"
+    "(gcp.iam-admin/query-auditable-services {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\"})"],
+   :examples-code
+   [";; Query auditable services for a GCP project resource\n(gcp.iam-admin/query-auditable-services \"//cloudresourcemanager.googleapis.com/projects/my-project\")"],
+   :urls
+   ["https://cloud.google.com/logging/docs/audit"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/query-grantable-roles
   {:cmd :gcp.iam-admin.core/QueryGrantableRoles,
    :group :query,
@@ -171,7 +384,17 @@
    :returns {:collection :lazy-seq, :schema :gcp.iam-admin.v1/Role},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "queryGrantableRoles"}},
+    :method "queryGrantableRoles"},
+   :summary
+   "Lists roles that can be granted on a Google Cloud resource.",
+   :preferred
+   ["(gcp.iam-admin/query-grantable-roles \"//cloudresourcemanager.googleapis.com/projects/my-project\")"
+    "(gcp.iam-admin/query-grantable-roles {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\"})"],
+   :examples-code
+   [";; Query grantable roles by full resource name\n(gcp.iam-admin/query-grantable-roles \"//cloudresourcemanager.googleapis.com/projects/my-project\")"
+    ";; Query grantable roles with a request map\n(gcp.iam-admin/query-grantable-roles {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\" :pageSize 50 :view \"BASIC\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/query-testable-permissions
   {:cmd :gcp.iam-admin.core/QueryTestablePermissions,
    :group :query,
@@ -180,7 +403,16 @@
    {:collection :lazy-seq, :schema :gcp.iam-admin.v1/Permission},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "queryTestablePermissions"}},
+    :method "queryTestablePermissions"},
+   :summary
+   "Lists every permission that you can test on a resource (where you can check whether a principal has that permission).",
+   :preferred
+   ["(gcp.iam-admin/query-testable-permissions \"//cloudresourcemanager.googleapis.com/projects/my-project\")"
+    "(gcp.iam-admin/query-testable-permissions {:fullResourceName \"//cloudresourcemanager.googleapis.com/projects/my-project\" :pageSize 100})"],
+   :examples-code
+   [";; Query testable permissions for a specific GCP project resource\n(gcp.iam-admin/query-testable-permissions \"//cloudresourcemanager.googleapis.com/projects/my-project\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/set-iam-policy
   {:cmd :gcp.iam-admin.core/SetIamPolicy,
    :group :iam-policy,
@@ -188,7 +420,21 @@
    :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "setIamPolicy"}},
+    :method "setIamPolicy"},
+   :summary
+   "Sets the IAM policy attached to a ServiceAccount, granting or revoking access.",
+   :pitfalls
+   ["The policy is limited to a few tens of kilobytes; empty policies may be rejected by certain services."
+    "Requires correct formatting of the resource name (e.g., projects/-/serviceAccounts/[ACCOUNT])."],
+   :preferred
+   ["(gcp.iam-admin/set-iam-policy \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" {:etag \"etag-value\" :version 1})"
+    "(gcp.iam-admin/set-iam-policy nil \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" {:etag \"etag-value\" :version 1})"],
+   :examples-code
+   [";; Set IAM policy on a service account\n(gcp.iam-admin/set-iam-policy\n \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"\n {:etag \"CgUIAhIDGgQ=\" :version 1 :bindings []})"],
+   :urls
+   ["https://cloud.google.com/iam/help/access/manage-other-resources"
+    "https://cloud.google.com/iam/help/service-accounts/granting-access-to-service-accounts"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/test-iam-permissions
   {:cmd :gcp.iam-admin.core/TestIamPermissions,
    :group :iam-policy,
@@ -197,7 +443,16 @@
    {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "testIamPermissions"}},
+    :method "testIamPermissions"},
+   :summary
+   "Tests whether the caller has the specified permissions on a ServiceAccount resource.",
+   :preferred
+   ["(gcp.iam-admin/test-iam-permissions \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" [\"iam.serviceAccounts.get\"])"],
+   :examples-code
+   ["(gcp.iam-admin/test-iam-permissions \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" [\"iam.serviceAccounts.get\"])\n;; => {:permissions [\"iam.serviceAccounts.get\"]}"],
+   :urls
+   ["https://cloud.google.com/iam/docs/overview#permissions"
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/undelete-role
   {:cmd :gcp.iam-admin.core/UndeleteRole,
    :group :roles,
@@ -205,7 +460,16 @@
    :returns {:schema :gcp.iam-admin.v1/Role},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "undeleteRole"}},
+    :method "undeleteRole"},
+   :summary "Undeletes a custom IAM role.",
+   :preferred
+   ["(gcp.iam-admin/undelete-role \"projects/my-project/roles/my_custom_role\")"
+    "(gcp.iam-admin/undelete-role nil {:name \"projects/my-project/roles/my_custom_role\"})"],
+   :examples-code
+   [";; Undelete a project-level custom role by name\n(gcp.iam-admin/undelete-role \"projects/my-project/roles/my_custom_role\")"
+    ";; Undelete an organization-level custom role using a request map\n(gcp.iam-admin/undelete-role {:name \"organizations/123456/roles/my_custom_role\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/undelete-service-account
   {:cmd :gcp.iam-admin.core/UndeleteServiceAccount,
    :group :service-accounts,
@@ -213,7 +477,20 @@
    :returns {:schema :gcp.iam-admin.v1/UndeleteServiceAccountResponse},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "undeleteServiceAccount"}},
+    :method "undeleteServiceAccount"},
+   :summary
+   "Restores a deleted service account. Note that restoration is not always possible and deleted accounts are permanently removed after 30 days.",
+   :pitfalls
+   ["It is not always possible to restore a deleted service account; use as a last resort."
+    "Service accounts are permanently removed by IAM 30 days after deletion and cannot be restored thereafter."],
+   :preferred
+   ["(gcp.iam-admin/undelete-service-account \"projects/my-project/serviceAccounts/123456789\")"
+    "(gcp.iam-admin/undelete-service-account nil {:name \"projects/my-project/serviceAccounts/123456789\"})"],
+   :examples-code
+   [";; Undelete a service account using its resource name"
+    "(gcp.iam-admin/undelete-service-account \"projects/my-project/serviceAccounts/123456789\")"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/update-role
   {:cmd :gcp.iam-admin.core/UpdateRole,
    :group :roles,
@@ -221,7 +498,18 @@
    :returns {:schema :gcp.iam-admin.v1/Role},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "updateRole"}},
+    :method "updateRole"},
+   :summary "Updates the definition of a custom IAM role.",
+   :pitfalls
+   ["The name parameter must be a full project or organization role path: projects/{PROJECT_ID}/roles/{ROLE_ID} or organizations/{ORG_ID}/roles/{ROLE_ID}."
+    "The updateMask field expects a vector of string field paths (e.g. [\"title\" \"description\"]), not a FieldMask map."],
+   :preferred
+   ["(gcp.iam-admin/update-role {:name \"projects/my-project/roles/myRole\" :role {:title \"Updated Role Title\"} :updateMask [\"title\"]})"
+    "(gcp.iam-admin/update-role {:request {:name \"projects/my-project/roles/myRole\" :role {:title \"Updated Role Title\"} :updateMask [\"title\"]}})"],
+   :examples-code
+   ["(comment\n  ;; Update a custom role's title using an update mask\n  (gcp.iam-admin/update-role\n    {:name \"projects/my-project/roles/myRole\"\n     :role {:title \"Updated Role Title\"}\n     :updateMask [\"title\"]}))"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/update-service-account
   {:cmd :gcp.iam-admin.core/UpdateServiceAccount,
    :group :service-accounts,
@@ -229,7 +517,20 @@
    :returns {:schema :gcp.iam-admin.v1/ServiceAccount},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "updateServiceAccount"}},
+    :method "updateServiceAccount"},
+   :summary
+   "Updates a ServiceAccount resource. Note: This method is deprecated; use PatchServiceAccount instead.",
+   :pitfalls
+   ["Note that this method is in the process of deprecation; use PatchServiceAccount instead."
+    "You can update only the `display_name` field."],
+   :preferred
+   ["(gcp.iam-admin/update-service-account {:request {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" :displayName \"new-name\"}})"
+    "(gcp.iam-admin/update-service-account nil {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\" :displayName \"new-name\"})"],
+   :examples-code
+   [";; Update a service account's display name\n(gcp.iam-admin/update-service-account\n  {:request {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"\n             :displayName \"Updated Name\"}})"
+    ";; Update using an explicit client\n(gcp.iam-admin/update-service-account\n  nil\n  {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"\n   :displayName \"Updated Name\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
   gcp.iam-admin/upload-service-account-key
   {:cmd :gcp.iam-admin.core/UploadServiceAccountKey,
    :group :keys,
@@ -237,8 +538,21 @@
    :returns {:schema :gcp.iam-admin.v1/ServiceAccountKey},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
-    :method "uploadServiceAccountKey"}}},
+    :method "uploadServiceAccountKey"},
+   :summary
+   "Uploads the public key portion of a user-managed key pair wrapped in an X.509 v3 certificate and associates it with a service account.",
+   :pitfalls
+   [":publicKeyData must be an RSA public key wrapped in an X.509 v3 certificate, including header and footer lines."
+    "Map keys use camelCase (:name, :publicKeyData)."],
+   :preferred
+   ["(gcp.iam-admin/upload-service-account-key {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\", :publicKeyData \"-----BEGIN CERTIFICATE-----\\n...\\n-----END CERTIFICATE-----\"})"
+    "(gcp.iam-admin/upload-service-account-key {:endpoint \"iam.googleapis.com:443\"} {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\", :publicKeyData \"-----BEGIN CERTIFICATE-----\\n...\\n-----END CERTIFICATE-----\"})"],
+   :examples-code
+   [";; Upload an RSA public certificate to a service account using 1-arity request\n(gcp.iam-admin/upload-service-account-key\n  {:name \"projects/my-project/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"\n   :publicKeyData \"-----BEGIN CERTIFICATE-----\\nMIIC...\\n-----END CERTIFICATE-----\"})"
+    ";; Upload with explicit client settings using 2-arity (client request)\n(gcp.iam-admin/upload-service-account-key\n  {:endpoint \"iam.googleapis.com:443\"}\n  {:name \"projects/-/serviceAccounts/my-sa@my-project.iam.gserviceaccount.com\"\n   :publicKeyData \"-----BEGIN CERTIFICATE-----\\nMIIC...\\n-----END CERTIFICATE-----\"})"],
+   :urls
+   ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2a701ad6-8f99-5878-afdc-9e357bbdc7dc"}}
+  :hash "33539100-7ff5-5938-8009-379b63b86782"}}

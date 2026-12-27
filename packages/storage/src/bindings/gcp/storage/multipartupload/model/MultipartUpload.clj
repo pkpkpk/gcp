@@ -4,13 +4,13 @@
    :file-git-sha "b30df9103075fc9fef1b9d0247288d924541af1d"
    :fqcn "com.google.cloud.storage.multipartupload.model.MultipartUpload"
    :gcp.dev/certification
-     {:base-seed 1797174530079
-      :manifest "327e08ee-f348-581a-a49a-afb43d061c07"
+     {:base-seed 1798410549718
+      :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1797174530079 :standard 1797174530080 :stress 1797174530081}
+        {:smoke 1798410549718 :standard 1798410549719 :stress 1798410549720}
       :protocol-hash
-        "78709c4e0145804af9cdad2d3bab72375b09d5675cfabe9f0fde9c14781897b7"
-      :timestamp "2026-12-13T15:08:51.095108928Z"}}
+        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+      :timestamp "2026-12-27T22:29:12.956480232Z"}}
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage StorageClass]
            [com.google.cloud.storage.multipartupload.model MultipartUpload
@@ -74,8 +74,10 @@
        "The storage class of the object.\n\n@return The storage class.\n@since 2.61.0",
      :setter-doc
        "Sets the storage class of the object.\n\n@param storageClass The storage class.\n@return This builder.\n@since 2.61.0"}
-    [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE" "REGIONAL"
-     "MULTI_REGIONAL" "DURABLE_REDUCED_AVAILABILITY"]]
+    [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE"
+     "STANDARD_ENTERPRISE" "LR_STANDARD_ENTERPRISE"
+     "STANDARD_FLEXBACKUP_ENTERPRISE" "REGIONAL" "MULTI_REGIONAL"
+     "DURABLE_REDUCED_AVAILABILITY"]]
    [:uploadId
     {:optional true,
      :getter-doc
