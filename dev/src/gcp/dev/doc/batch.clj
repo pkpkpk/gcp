@@ -49,9 +49,17 @@
        :submitted-count 0
        :cache-keys      (mapv :cache-key keyed)}
       (let [inlined (mapv (fn [{:keys [cache-key request]}]
-                            (cond-> {:contents (:contents request)
-                                     :metadata (assoc (:metadata request) :cache-key cache-key)}
-                              (:config request) (assoc :config (:config request))))
+                            ;; InlinedRequest/from-edn treats a bare String :contents as a
+                            ;; sequential of Characters, emitting empty Content objects that
+                            ;; fail server-side with INVALID_ARGUMENT (code 3). Always wrap
+                            ;; string prompts in a single user Content map.
+                            (let [raw-contents (:contents request)
+                                  contents     (if (string? raw-contents)
+                                                 [{:role "user" :parts [{:text raw-contents}]}]
+                                                 raw-contents)]
+                              (cond-> {:contents contents
+                                       :metadata (assoc (:metadata request) :cache-key cache-key)}
+                                (:config request) (assoc :config (:config request)))))
                           misses)
             job     (batches/create client model {:inlinedRequests inlined})
             bname   (:name job)]

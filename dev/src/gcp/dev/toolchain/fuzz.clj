@@ -2,6 +2,7 @@
   "Toolchain component for certifying generated bindings via property-based fuzzing.
    Implements a multi-stage fuzz protocol to verify correctness before emission."
   (:require
+   [clojure.edn :as edn]
    [clojure.java.io :as io]
    [clojure.string :as string]
    [clojure.test.check :as tc]
@@ -75,10 +76,11 @@
           ns-form (first forms)
           _ (assert (and (seq? ns-form) (= 'ns (first ns-form))))
           ns-name (second ns-form)]
-      (eval ns-form)
-      (doseq [f (rest forms)]
-        (eval `(do (in-ns '~(symbol (name ns-name))) ~f)))
-      (require ns-name))
+      (binding [g/*verify-schemas* true]
+        (eval ns-form)
+        (doseq [f (rest forms)]
+          (eval `(do (in-ns '~(symbol (name ns-name))) ~f)))
+        (require ns-name)))
     (catch Exception e
       (tel/log! :error ["Failed to load code for" fqcn ":" (.getMessage e)])
       (throw e))))
@@ -142,6 +144,39 @@
               :else nil)))
         children))
 
+(def ^:private oneof-msg-prefix "Only one of these keys may be present: ")
+
+(defn- oneof-and-gen
+  "Returns a direct test.check generator for :union-protobuf-oneof [:and [:map ...] [:fn ...]]
+   schemas so large oneof groups (e.g. 7+ branches) never exhaust Malli's such-that retry limit."
+  [children options]
+  (when (and (>= (count children) 2)
+             (= :map (m/type (first children))))
+    (let [constraints (rest children)
+          groups      (keep (fn [child]
+                              (let [msg (:error/message (m/properties child options))]
+                                (when (and (string? msg)
+                                           (string/starts-with? msg oneof-msg-prefix))
+                                  (let [ks (try (edn/read-string (subs msg (count oneof-msg-prefix)))
+                                                (catch Exception _ nil))]
+                                    (when (and (set? ks) (seq ks))
+                                      ks)))))
+                            constraints)]
+      (when (= (count groups) (count constraints))
+        (let [base-gen (gen/generator (first children) {:gen/elements 3})
+              idx-gen  (tgen/vector tgen/nat (count groups))]
+          (tgen/fmap
+            (fn [[m idxs]]
+              (reduce (fn [acc [ks idx]]
+                        (let [present (vec (sort (filter #(contains? acc %) ks)))]
+                          (if (> (count present) 1)
+                            (let [keep-k (nth present (mod idx (count present)))]
+                              (apply dissoc acc (remove #{keep-k} present)))
+                            acc)))
+                      m
+                      (map vector groups idxs)))
+            (tgen/tuple base-gen idx-gen)))))))
+
 (defn- prune-read-only-walker [schema _ children options]
   (let [type (m/type schema)
         props (g/properties schema)
@@ -193,7 +228,8 @@
               (m/into-schema type props valid options)))
           ::pruned)
         (let [props' (if (= :and type)
-                       (if-let [g (bounded-and-gen children options)]
+                       (if-let [g (or (bounded-and-gen children options)
+                                      (oneof-and-gen children options))]
                          (assoc props :gen/gen g)
                          props)
                        props)]
@@ -271,7 +307,8 @@
        (let [original-ns *ns*]
          (try
            (println "requiring " ns-sym)
-           (require :reload ns-sym)
+           (binding [g/*verify-schemas* true]
+             (require :reload ns-sym))
            (println "successfully required " ns-sym)
            (let [node          (pkg/analyze-class fqcn)
                  category      (:category node)
@@ -377,7 +414,8 @@
    Returns a map of Type -> CertificationMetadata."
   [ns-sym options]
   (tel/log! :info ["Certifying foreign namespace" ns-sym])
-  (require ns-sym :reload)
+  (binding [g/*verify-schemas* true]
+    (require ns-sym :reload))
   (let [source-hash (digest/compute-foreign-source-hash ns-sym)
         vars (u/foreign-vars ns-sym)
         registry (try (ns-resolve ns-sym 'registry) (catch Exception _ nil))

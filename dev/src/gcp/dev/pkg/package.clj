@@ -412,6 +412,7 @@
                      com.google.api.gax.rpc.ServerStreamingCallSettings.Builder
                      com.google.api.gax.rpc.StreamingCallSettings.Builder
                      com.google.api.HttpBody.Builder
+                     com.google.longrunning.Operation.Builder
                      com.google.rpc.Status.Builder
                      #!---------------------------------------
                      com.google.type.CalendarPeriod

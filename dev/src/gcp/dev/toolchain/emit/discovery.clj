@@ -49,7 +49,7 @@
         (dissoc m :gcp.dev/generated)))))
 
 (defn- build-ops-map
-  [commands existing-ops overrides]
+  [commands existing-ops overrides enriched-ops prefer-enriched?]
   (let [live-by-facade (into {}
                              (map (fn [cmd]
                                     [(:facade cmd)
@@ -60,23 +60,39 @@
         all-keys       (into (sorted-set)
                              (concat (keys live-by-facade)
                                      (keys existing-ops)
+                                     (keys enriched-ops)
                                      (keys overrides)))]
     (into (sorted-map)
           (map (fn [op-sym]
-                 [op-sym (compact-map
-                           (merge (get existing-ops op-sym)
-                                  (get live-by-facade op-sym)
-                                  (get overrides op-sym)))]))
+                 (let [existing-op (or (get existing-ops op-sym) {})
+                       enriched-op (or (get enriched-ops op-sym) {})
+                       live-op     (or (get live-by-facade op-sym) {})
+                       override-op (or (get overrides op-sym) {})
+                       ;; 4-layer merge precedence (rightmost wins; nil keys omitted via compact-map):
+                       ;;   prefer-enriched? = true  (default, stub-replacement packages):
+                       ;;     existing-op < enriched-op < live-op < override-op
+                       ;;   prefer-enriched? = false (hand-curated packages: bigquery, developer-knowledge):
+                       ;;     enriched-op < existing-op < live-op < override-op
+                       ;; So live defdwim structural fields and explicit :ops-overrides always win,
+                       ;; while hand-curated prose/pitfalls/urls survive when prefer-enriched? is false.
+                       merged      (if prefer-enriched?
+                                     (merge (if (contains? enriched-ops op-sym)
+                                              (dissoc existing-op :preferred :examples-code)
+                                              existing-op)
+                                            enriched-op live-op override-op)
+                                     (merge enriched-op existing-op live-op override-op))]
+                   [op-sym (compact-map merged)])))
           all-keys)))
 
 (defn build-discovery-map
   "Builds a canonical discovery.edn map omitting absent/nil optional keys
    and attaching deterministic :gcp.dev/generated metadata."
-  [{:keys [pkg facade-entry commands existing-disc]}]
+  [{:keys [pkg facade-entry commands existing-disc enriched-ops prefer-enriched?]
+    :or   {prefer-enriched? true}}]
   (let [facade-ns    (:facade-ns facade-entry)
         existing-ops (or (:ops existing-disc) {})
         overrides    (or (:ops-overrides facade-entry) {})
-        ops-map      (build-ops-map commands existing-ops overrides)
+        ops-map      (build-ops-map commands existing-ops overrides (or enriched-ops {}) prefer-enriched?)
         service      (or (:service facade-entry)
                          (:service existing-disc)
                          (last (string/split (name facade-ns) #"\.")))
@@ -136,26 +152,29 @@
 (defn emit-discovery!
   "Emits discovery.edn for every facade declared in (:facades (p/as-pkg pkg-key)).
    When :preserve-existing? is true (default), preserves curated per-op metadata,
-   :groups, :dk-filter, and optional OOB slots from any existing discovery.edn."
-  [pkg-key & [{:keys [preserve-existing?] :or {preserve-existing? true}}]]
+   :groups, :dk-filter, and optional OOB slots from any existing discovery.edn.
+   Optional :enriched-ops maps {facade-ns {op-sym meta-map}}.
+   When :prefer-enriched? is false, existing per-op keys win over :enriched-ops."
+  [pkg-key & [{:keys [preserve-existing? enriched-ops prefer-enriched?]
+               :or   {preserve-existing? true prefer-enriched? true}}]]
   (let [pkg     (p/as-pkg pkg-key)
         facades (:facades pkg)]
     (assert (seq facades) (str "No :facades declared on package " pkg-key))
     (vec
-      (for [{:keys [facade-ns core-ns] :as entry} facades
-            :let [commands (when core-ns
-                             (try
-                               (require core-ns)
-                               (facade/dwim-commands core-ns)
-                               (catch Exception _ [])))
+      (for [{:keys [facade-ns] :as entry} facades
+            :let [commands (try
+                             (facade/collect-facade-commands entry)
+                             (catch Exception _ []))
                   ^File f  (discovery-file pkg facade-ns)
                   existing (when preserve-existing?
                              (read-existing-discovery f))
                   {:keys [edn-map hash code]} (render-discovery-edn
-                                                {:pkg           pkg
-                                                 :facade-entry  entry
-                                                 :commands      commands
-                                                 :existing-disc existing})]]
+                                                {:pkg              pkg
+                                                 :facade-entry     entry
+                                                 :commands         commands
+                                                 :existing-disc    existing
+                                                 :enriched-ops     (get enriched-ops facade-ns)
+                                                 :prefer-enriched? prefer-enriched?})]]
         (do
           (io/make-parents f)
           (spit f code)

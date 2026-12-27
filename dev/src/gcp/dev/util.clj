@@ -182,7 +182,12 @@
    ["com.google.cloud.iam.admin" "gcp.iam-admin"]
    ["com.google.iam.admin" "gcp.iam-admin"]
    ["com.google.iam.v2" "gcp.iam-policy.v2"]
-   ["com.google.iam.v3" "gcp.iam-policy.v3"]])
+   ["com.google.iam.v3" "gcp.iam-policy.v3"]
+   ["com.google.cloud.run" "gcp.run"]
+   ["com.google.cloud.scheduler" "gcp.scheduler"]
+   ["com.google.cloud.secretmanager" "gcp.secretmanager"]
+   ["com.google.cloud.tasks" "gcp.tasks"]
+   ["com.google.devtools.artifactregistry" "gcp.artifact-registry"]])
 
 (defn- fqcn->gcp-prefix [fqcn]
   (let [{:keys [package]} (split-fqcn fqcn)

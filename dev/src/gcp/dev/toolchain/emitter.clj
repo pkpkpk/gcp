@@ -19,14 +19,28 @@
    [gcp.global :as g]
    [zprint.core :as zp]))
 
+(defn- default-import-collision?
+  "Returns true if the unqualified Java class name collides with Clojure's
+   automatically imported java.lang.* classes (clojure.lang.RT/DEFAULT_IMPORTS),
+   e.g. com.google.devtools.artifactregistry.v1.Package vs java.lang.Package."
+  [fqcn]
+  (let [{:keys [package class]} (u/split-fqcn (str fqcn))
+        simple (string/replace class "." "$")]
+    (and (not= package "java.lang")
+         (contains? clojure.lang.RT/DEFAULT_IMPORTS (symbol simple)))))
+
 (defn- short-java-name [t]
-  (let [{:keys [class]} (u/split-fqcn (name t))]
-    (string/replace class "." "$")))
+  (let [{:keys [package class]} (u/split-fqcn (name t))
+        simple (string/replace class "." "$")]
+    (if (default-import-collision? t)
+      (str package "." simple)
+      simple)))
 
 (defn- group-imports [fqcns]
   (->> fqcns
        (keep (fn [x] (when x (string/trim (str x)))))
        (map #(string/replace % "$" "."))
+       (remove default-import-collision?)
        set
        (group-by (fn [fqcn] (:package (u/split-fqcn fqcn))))
        (map (fn [[pkg classes]]
@@ -38,10 +52,13 @@
        (sort-by (comp str first))))
 
 (defn class-sym [node]
-  (let [{class-component :class} (u/split-fqcn (:fqcn node))]
-    (if (= class-component (:className node))
-      (symbol class-component)
-      (symbol (string/replace class-component "." "$")))))
+  (let [{:keys [package] class-component :class} (u/split-fqcn (:fqcn node))
+        simple (if (= class-component (:className node))
+                 class-component
+                 (string/replace class-component "." "$"))]
+    (if (default-import-collision? (:fqcn node))
+      (symbol (str package "." simple))
+      (symbol simple))))
 
 (defn var-name [node postfix]
   (let [{:keys [class nested]} (u/split-fqcn (:fqcn node))]
@@ -1432,7 +1449,7 @@
                 ~@(map
                     (fn [[k method]]
                       (list 'when (list 'some? (list 'get 'arg k))
-                            (invoke-instance-method-from-edn deps method 'builder)))
+                            (invoke-instance-method-from-edn deps method 'builder k)))
                     (:setters-by-key node))
                 (~'.build ~'builder))]
     (defn-from-edn node body)))
@@ -1465,7 +1482,7 @@
                      (let [; form `(~'when-some [~'val (~'get ~'arg ~k)])
                            ;; TODO (when-some-invoke-method-from-edn ...)
                            form `(~'when (~'some? (~'get ~'arg ~k))
-                                   ~(invoke-instance-method-from-edn deps m 'o))]
+                                   ~(invoke-instance-method-from-edn deps m 'o k))]
                        (conj acc form)))
                    []
                    getter-setters-by-key)
@@ -1608,7 +1625,7 @@
                 ~@(map
                     (fn [[k method]]
                       (list 'when (from-edn-key-branch-test deps method k 'arg)
-                        (invoke-instance-method-from-edn deps method 'builder)))
+                        (invoke-instance-method-from-edn deps method 'builder k)))
                     non-union-setters)
                 ~@(map
                     (fn [[union-key {:keys [variants]}]]
@@ -1617,7 +1634,7 @@
                              (fn [[variant-key _]]
                                (let [method (get setters-by-key variant-key)]
                                  [`(~'contains? ~'arg ~variant-key)
-                                  (invoke-instance-method-from-edn deps method 'builder)]))
+                                  (invoke-instance-method-from-edn deps method 'builder variant-key)]))
                              variants)))
                     unions)
                 (~'.build ~'builder))]
@@ -1857,7 +1874,7 @@
      `(~'ns ~(:gcp/ns node)
         ~metadata
         (:require ~@requires)
-        (:import ~@imports)))))
+        ~@(when (seq imports) [`(:import ~@imports)])))))
 
 (defn- compile-class-forms
   "Compiles a class node into a sequence of Clojure forms.

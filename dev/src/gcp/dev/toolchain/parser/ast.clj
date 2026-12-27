@@ -1383,7 +1383,8 @@
                            ;; builder-only add* methods (e.g. ComposeRequest.Builder.addSource) are
                            ;; extracted separately via extract-builder-adders.
                            (and (string/starts-with? methodName "add")
-                                (not (string/starts-with? methodName "addAll")))
+                                (not (string/starts-with? methodName "addAll"))
+                                (not (string/ends-with? (.getNameAsString type-decl) "Client")))
                            (string/includes? methodName "$")
                            (and (not (.isStatic m))
                                 (string/includes? methodName "Builder")))))))

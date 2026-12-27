@@ -16,6 +16,7 @@
    [gcp.dev.toolchain.emit.facade :as facade]
    [gcp.dev.toolchain.fuzz :as fuzz]
    [gcp.dev.util :as u]
+   [gcp.global :as g]
    [taoensso.telemere :as tel]))
 
 (defn inspect
@@ -77,6 +78,12 @@
           (throw t))))
     order))
 
+(defn- package-certify-roots
+  [pkg]
+  (or (seq (concat (:certify-roots pkg)
+                   (mapcat #(:certify-roots (p/as-pkg %)) (:support-packages pkg))))
+      (:api-roots pkg)))
+
 (defn regenerate!
   "Executes tier-gated binding regeneration and fuzz certification for pkg-key.
    Asserts the REPL runtime matches manifest.edn before touching any bindings.
@@ -90,7 +97,7 @@
         _ (sync/assert-worktree-ready! pkg)
         h (sync/handoff pkg)
         tier (:tier h)
-        roots (or (seq (:certify-roots pkg)) (:api-roots pkg))]
+        roots (package-certify-roots pkg)]
     (cond
       (seq fqcns)
       (let [certified (apply certify-graph fqcns)]
@@ -149,9 +156,7 @@
    (let [pkg (p/as-pkg pkg-key)
          _ (sync/assert-runtime-sdk! pkg)
          _ (sync/assert-worktree-ready! pkg)
-         roots (or (seq (:certify-roots pkg))
-                   (seq (mapcat #(:certify-roots (p/as-pkg %)) (:support-packages pkg)))
-                   (:api-roots pkg))
+         roots (package-certify-roots pkg)
          order (if (seq roots) (p/topological-order-many roots) [])
          {:keys [missing stale]}
          (reduce (fn [acc fqcn]
@@ -166,16 +171,19 @@
                        :else acc)))
                  {:missing [] :stale []}
                  order)]
-     (doseq [ns-sym main-namespaces]
-       (require :reload ns-sym))
-     (let [stale-facades (when (seq (:facades pkg))
+     (binding [g/*verify-schemas* true]
+       (doseq [ns-sym main-namespaces]
+         (require :reload ns-sym)))
+     (let [verified      (g/verify-registry! (name (:name pkg)))
+           stale-facades (when (seq (:facades pkg))
                            (facade/package-facades-stale? pkg-key))]
-       (cond-> {:package  (:name pkg)
-                :status   (if (and (empty? missing) (empty? stale) (not stale-facades)) :ok :stale)
-                :total    (count order)
-                :missing  missing
-                :stale    stale
-                :reloaded (vec main-namespaces)}
+       (cond-> {:package          (:name pkg)
+                :status           (if (and (empty? missing) (empty? stale) (not stale-facades)) :ok :stale)
+                :total            (count order)
+                :verified-schemas (:verified verified)
+                :missing          missing
+                :stale            stale
+                :reloaded         (vec main-namespaces)}
          stale-facades (assoc :stale-facades stale-facades))))))
 
 (defn release-status

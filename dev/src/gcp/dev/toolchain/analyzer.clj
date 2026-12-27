@@ -1270,9 +1270,19 @@
          (let [base (subs n 0 (- (count n) 5))]
            (contains? all-method-names base)))))
 
+(defn- protobuf-count-method? [m all-method-names]
+  (let [n (:name m)]
+    (and (string/starts-with? n "get")
+         (string/ends-with? n "Count")
+         (> (count n) 8)
+         (let [base (subs n 0 (- (count n) 5))]
+           (or (contains? all-method-names (str base "List"))
+               (contains? all-method-names (str base "Map")))))))
+
 (defn- redundant-protobuf-method? [m names]
   (or (protobuf-value-method? m names)
-      (protobuf-bytes-method? m names)))
+      (protobuf-bytes-method? m names)
+      (protobuf-count-method? m names)))
 
 (defn analyze-union-protobuf-oneof
   [{:keys [deps nested] :as node}]
@@ -1381,7 +1391,6 @@
                                          (remove :union)
                                          (filter #(or (string/starts-with? (:name %) "get")
                                                       (string/starts-with? (:name %) "is")))
-                                         (remove #(string/ends-with? (:name %) "Count"))
                                          (remove #(redundant-protobuf-method? % all-instance-method-names))
                                          (map (fn [m] [(extract-key m) (clean-getter m)]))
                                          (remove #(#{:serializedSize :defaultInstance} (first %))))
@@ -1518,7 +1527,6 @@
                              (comp
                                (filter #(or (string/starts-with? (:name %) "get")
                                             (string/starts-with? (:name %) "is")))
-                               (remove #(string/ends-with? (:name %) "Count"))
                                (remove #(redundant-protobuf-method? % all-method-names))
                                (map (fn [m] [(extract-key m) (clean-getter m)]))
                                (remove #(#{:serializedSize :defaultInstance} (first %))))

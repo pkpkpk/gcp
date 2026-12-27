@@ -95,6 +95,8 @@
                    com.google.iam.v1.SetIamPolicyRequest                               gcp.foreign.com.google.iam.v1
                    com.google.iam.v1.TestIamPermissionsRequest                         gcp.foreign.com.google.iam.v1
                    com.google.iam.v1.TestIamPermissionsResponse                        gcp.foreign.com.google.iam.v1
+                   com.google.iam.v1.ResourcePolicyMember                              gcp.foreign.com.google.iam.v1
+                   com.google.iam.v1.ResourcePolicyMember.Builder                      gcp.foreign.com.google.iam.v1
 
                    com.google.auth.Credentials                                         gcp.foreign.com.google.auth
                    com.google.auth.ServiceAccountSigner                                gcp.foreign.com.google.auth

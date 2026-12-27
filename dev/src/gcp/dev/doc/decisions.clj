@@ -22,14 +22,18 @@
   (io/file layout/state-root (name pkg-key) "doc-review.edn"))
 
 (defn quarantine-review!
-  "Appends a review item to dev/state/<pkg>/doc-review.edn."
+  "Upserts a review item in dev/state/<pkg>/doc-review.edn, deduplicating by
+   [stage fqcn method facade]."
   [pkg-key item]
   (let [^File f (review-file pkg-key)
+        item-key (fn [x] [(:stage x) (:fqcn x) (:method x) (:facade x)])
+        k        (item-key item)
         existing (if (.exists f)
                    (with-open [r (PushbackReader. (io/reader f))]
                      (vec (or (edn/read r) [])))
                    [])
-        updated  (conj existing (assoc item :recorded-at (str (java.time.Instant/now))))]
+        deduped  (filterv #(not= k (item-key %)) existing)
+        updated  (conj deduped (assoc item :recorded-at (str (java.time.Instant/now))))]
     (io/make-parents f)
     (with-open [w (io/writer f)]
       (binding [*print-namespace-maps* false]

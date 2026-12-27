@@ -1,6 +1,19 @@
 (ns gcp.dev.doc.cache
   "Success-only konserve + hasch cache for LLM and Decisions API calls,
-   with pending batch handle persistence and git-tracked EDN seed export/read."
+   with pending batch handle persistence and git-tracked EDN seed export/read.
+
+   Two-tier lookup hierarchy:
+     L1 — Local konserve filestore (`gcp-doc-cache`, under `gcp.dev.store/root`).
+     L2 — Read-only git-tracked seed file (`dev/state/<pkg>/doc-cache.edn`).
+
+   Key invariants:
+     - Only non-error, non-blocked responses are persisted (`success-response?`).
+     - Responses pass through `sanitize-for-cache` before konserve writes to strip
+       `:thoughtSignature` byte vectors (which fail Fressian serialization) and
+       normalize stray `java.lang.Byte` values.
+     - `*touched-keys*` / `with-key-tracking` records every cache key read or written
+       during a pipeline run so `export-seed!` persists the exact minimal closure
+       needed for 0-LLM-call regeneration on fresh clones."
   (:require
     [clojure.edn :as edn]
     [clojure.java.io :as io]
@@ -15,6 +28,20 @@
 (def batch-store-name "gcp-doc-batches")
 
 (defonce *seed-cache* (atom {}))
+(def ^:dynamic *touched-keys* nil)
+
+(defn track-key!
+  "Records `k` in `*touched-keys*` when dynamic key tracking is active."
+  [k]
+  (when (and *touched-keys* k)
+    (swap! *touched-keys* conj k))
+  k)
+
+(defmacro with-key-tracking
+  "Executes `body` while recording all accessed/stored cache keys into `keys-atom`."
+  [keys-atom & body]
+  `(binding [*touched-keys* ~keys-atom]
+     ~@body))
 
 (defn cache-key
   "Computes a deterministic content hash for a full canonical request map
@@ -64,15 +91,37 @@
   ([k pkg-key]
    (let [v (store/get doc-store-name k)]
      (if (some? v)
-       v
+       (do (track-key! k) v)
        (when pkg-key
-         (get (load-seed pkg-key) k))))))
+         (when-some [sv (get (load-seed pkg-key) k)]
+           (track-key! k)
+           sv))))))
+
+(defn sanitize-for-cache
+  "Removes non-Fressian / bulky binary fields (such as :thoughtSignature byte vectors)
+   and normalizes any stray java.lang.Byte values so konserve serialization always succeeds."
+  [x]
+  (cond
+    (map? x)
+    (reduce-kv (fn [acc k v]
+                 (if (= k :thoughtSignature)
+                   acc
+                   (assoc acc k (sanitize-for-cache v))))
+               {}
+               x)
+
+    (vector? x) (mapv sanitize-for-cache x)
+    (set? x)    (into #{} (map sanitize-for-cache) x)
+    (sequential? x) (doall (map sanitize-for-cache x))
+    (instance? Byte x) (long x)
+    :else x))
 
 (defn put-cached!
   "Persists value to konserve only when it passes `success-response?`."
   [k value]
   (when (success-response? value)
-    (store/put! doc-store-name k value)
+    (store/put! doc-store-name k (sanitize-for-cache value))
+    (track-key! k)
     true))
 
 (defn evict!
@@ -90,10 +139,11 @@
    (let [k      (cache-key req-map)
          cached (get-cached k pkg-key)]
      (if (some? cached)
-       cached
+       (do (track-key! k) cached)
        (let [res (compute-fn)]
          (when (valid? res)
-           (store/put! doc-store-name k res))
+           (store/put! doc-store-name k (sanitize-for-cache res))
+           (track-key! k))
          res)))))
 
 (defn save-pending-batch!
@@ -116,24 +166,33 @@
   "Returns a map of {batch-name metadata} for all pending batch handles."
   []
   (into (sorted-map)
-        (map (fn [k] [k (store/get batch-store-name k)]))
+        (keep (fn [entry]
+                (let [k (if (map? entry) (:key entry) entry)]
+                  (when k
+                    [k (store/get batch-store-name k)]))))
         (try
           (store/list-keys batch-store-name)
           (catch Exception _ []))))
 
 (defn export-seed!
-  "Exports present entries for `cache-keys` from konserve into a sorted EDN seed file
-   at dev/state/<pkg>/doc-cache.edn. Returns {:file File :count N}."
-  [pkg-key cache-keys]
-  (let [entries (into (sorted-map)
-                      (keep (fn [k]
-                              (when-some [v (store/get doc-store-name k)]
-                                [k v])))
-                      cache-keys)
-        ^File f (seed-file pkg-key)]
-    (io/make-parents f)
-    (with-open [w (io/writer f)]
-      (binding [*print-namespace-maps* false]
-        (pprint/pprint entries w)))
-    (swap! *seed-cache* assoc (keyword (name pkg-key)) entries)
-    {:file f :count (count entries)}))
+  "Exports present entries for `cache-keys` from konserve (falling back to existing seed)
+   into a sorted EDN seed file at dev/state/<pkg>/doc-cache.edn.
+   When :merge? is true (default), preserves previously exported seed entries.
+   Returns {:file File :count N}."
+  ([pkg-key cache-keys]
+   (export-seed! pkg-key cache-keys nil))
+  ([pkg-key cache-keys {:keys [merge?] :or {merge? true}}]
+   (let [base    (if merge? (or (load-seed pkg-key) {}) {})
+         fresh   (into {}
+                       (keep (fn [k]
+                               (when-some [v (get-cached k pkg-key)]
+                                 [k v])))
+                       cache-keys)
+         entries (into (sorted-map) (merge base fresh))
+         ^File f (seed-file pkg-key)]
+     (io/make-parents f)
+     (with-open [w (io/writer f)]
+       (binding [*print-namespace-maps* false]
+         (pprint/pprint entries w)))
+     (swap! *seed-cache* assoc (keyword (name pkg-key)) entries)
+     {:file f :count (count entries)})))

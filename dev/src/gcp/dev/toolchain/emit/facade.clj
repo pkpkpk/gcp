@@ -42,6 +42,34 @@
        (map deref)
        (sort-by (comp str :facade))))
 
+(defn collect-facade-commands
+  "Loads core namespace(s) for `facade-entry` (supporting both single :core-ns and
+   multi-core :core-namespaces) and returns sorted defdwim command maps.
+   For :core-namespaces entries, attaches ::core-alias and default :group (if absent)."
+  ;; Single-core facades (e.g. gcp.storage) declare :core-ns -> aliased as `core`.
+  ;; Multi-core facades (e.g. gcp.pubsub: TopicAdmin, SubscriptionAdmin, SchemaService)
+  ;; declare :core-namespaces so each defdwim var dispatches through its own core alias
+  ;; and exposes its own client var (topic-admin-client, etc.).
+  [{:keys [core-ns core-namespaces]}]
+  (cond
+    (seq core-namespaces)
+    (->> core-namespaces
+         (mapcat (fn [{:keys [ns alias group]}]
+                   (require ns)
+                   (map (fn [cmd]
+                          (cond-> (assoc cmd ::core-alias (or alias ns))
+                            (and group (nil? (:group cmd))) (assoc :group group)))
+                        (dwim-commands ns))))
+         (sort-by (comp str :facade))
+         vec)
+
+    core-ns
+    (do
+      (require core-ns)
+      (vec (dwim-commands core-ns)))
+
+    :else []))
+
 (defn facade-hash
   "Computes a deterministic hash over emitter version, facade namespace,
    command structural metadata/arities, and discovery metadata."
@@ -332,6 +360,15 @@
 
       :else nil)))
 
+;; Prefixes every non-blank line with `prefix` so multi-line Preferred:/Examples:
+;; blocks remain strictly indented under their section heading and cannot prematurely
+;; terminate `extract-section-body` during docstring verification.
+(defn- indent-block
+  [prefix s]
+  (->> (string/split-lines (str s))
+       (map #(if (string/blank? %) "" (str prefix %)))
+       (string/join "\n")))
+
 (defn compose-docstring
   "Composes the canonical agent-first docstring (§3.2) for a defdwim command.
    Optional sections are omitted when absent."
@@ -444,12 +481,12 @@
         sections
         (cond-> [summary]
           semantics      (conj (str "Semantics: " semantics))
-          (seq preferred) (conj (string/join "\n" (cons "Preferred:" (map #(str "  " %) preferred))))
+          (seq preferred) (conj (string/join "\n" (cons "Preferred:" (map #(indent-block "  " %) preferred))))
           (seq pitfalls) (conj (string/join "\n" (cons "Pitfalls:" (map #(str "  - " %) pitfalls))))
           (seq arity-lines) (conj (string/join "\n" arity-lines))
           (seq param-lines) (conj (string/join "\n" param-lines))
           returns-str    (conj (str "Returns:\n  " returns-str))
-          (seq examples) (conj (string/join "\n" (cons "Examples:" (map #(str "  " %) examples))))
+          (seq examples) (conj (string/join "\n" (cons "Examples:" (map #(indent-block "  " %) examples))))
           true           (conj (string/join "\n" see-lines)))]
     (string/join "\n\n" sections)))
 
@@ -505,6 +542,7 @@
   (let [facade     (:facade cmd)
         op-name    (name facade)
         impl-name  (name (:impl cmd))
+        core-alias (or (::core-alias cmd) 'core)
         ret-tag    (:return-tag cmd)
         aliases    (:aliases cmd)
         doc-str    (compose-docstring cmd op-meta disc-meta)
@@ -520,7 +558,7 @@
      :code (str "(defn " sym-header "\n"
                 "  " (format-edn-string doc-str) "\n"
                 "  [& args]\n"
-                "  (core/execute! (core/" impl-name " (vec args))))"
+                "  (" core-alias "/execute! (" core-alias "/" impl-name " (vec args))))"
                 alias-defs)}))
 
 (defn render-facade-clj
@@ -528,12 +566,14 @@
    commands and optional discovery.edn metadata.
 
    Options:
-     :facade-ns    — symbol (e.g. 'gcp.developer-knowledge)
-     :core-ns      — symbol (e.g. 'gcp.developer-knowledge.core)
-     :commands     — seq of defdwim command maps
-     :disc-meta    — optional discovery.edn map
-     :skip-verify? — when true, skip edamame/arity docstring verification"
-  [{:keys [facade-ns core-ns commands disc-meta skip-verify?]
+     :facade-ns       — symbol (e.g. 'gcp.developer-knowledge)
+     :core-ns         — symbol (e.g. 'gcp.developer-knowledge.core)
+     :core-namespaces — optional vector of {:ns :alias :client-def :client-fqcn :group}
+                        for multi-core facades (e.g. gcp.pubsub)
+     :commands        — seq of defdwim command maps
+     :disc-meta       — optional discovery.edn map
+     :skip-verify?    — when true, skip edamame/arity docstring verification"
+  [{:keys [facade-ns core-ns core-namespaces commands disc-meta skip-verify?]
     :or   {skip-verify? false}}]
   (let [cmds    (vec (sort-by (comp str :facade) commands))
         ops-m   (or (:ops disc-meta) {})
@@ -572,6 +612,17 @@
                                          (or (:aliases cmd) []))))
                          cmds)
         excludes   (vec (sort (filter core-pub op-syms)))
+        req-lines  (if (seq core-namespaces)
+                     (sort (map (fn [{:keys [ns alias]}]
+                                  (str "   [" ns " :as " (or alias ns) "]"))
+                                core-namespaces))
+                     [(str "   [" core-ns " :as core]")])
+        client-defs (if (seq core-namespaces)
+                      (keep (fn [{:keys [alias client-def ns]}]
+                              (when client-def
+                                (str "(def " client-def " " (or alias ns) "/client)")))
+                            core-namespaces)
+                      ["(def client core/client)"])
         code
         (str ";; THIS FILE IS GENERATED; DO NOT EDIT\n"
              "(ns " facade-ns "\n"
@@ -579,10 +630,13 @@
              (when (seq excludes)
                (str "  (:refer-clojure :exclude [" (string/join " " excludes) "])\n"))
              "  (:require\n"
-             "   [" core-ns " :as core]\n"
-             "   [gcp.global.discovery :as discovery]\n"
-             "   [gcp.global.manifest :as manifest]))\n\n"
-             "(def client core/client)\n\n"
+             (string/join "\n"
+                          (concat req-lines
+                                  ["   [gcp.global.discovery :as discovery]"
+                                   "   [gcp.global.manifest :as manifest]))"]))
+             "\n\n"
+             (when (seq client-defs)
+               (str (string/join "\n\n" client-defs) "\n\n"))
              "(defn discover\n"
              "  \"Unified discovery & validation entry point for " facade-ns ".\"\n"
              "  ([] (discovery/discover '" facade-ns "))\n"
@@ -598,16 +652,17 @@
      :ops-count (count cmds)}))
 
 (defn emit-facade!
-  "Loads `core-ns`, collects its defdwim commands, renders the full facade with
-   agent-first docstrings, verifies Preferred:/Examples: blocks, and writes `target-file`."
-  [{:keys [facade-ns core-ns target-file disc-meta skip-verify?]}]
-  (require core-ns)
-  (let [cmds (dwim-commands core-ns)
-        {:keys [code hash ops-count]} (render-facade-clj {:facade-ns    facade-ns
-                                                          :core-ns      core-ns
-                                                          :commands     cmds
-                                                          :disc-meta    disc-meta
-                                                          :skip-verify? skip-verify?})
+  "Loads core namespace(s) (supporting :core-ns or :core-namespaces), collects defdwim
+   commands, renders the full facade with agent-first docstrings, verifies
+   Preferred:/Examples: blocks, and writes `target-file`."
+  [{:keys [facade-ns core-ns core-namespaces target-file disc-meta skip-verify?] :as spec}]
+  (let [cmds (collect-facade-commands spec)
+        {:keys [code hash ops-count]} (render-facade-clj {:facade-ns       facade-ns
+                                                          :core-ns         core-ns
+                                                          :core-namespaces core-namespaces
+                                                          :commands        cmds
+                                                          :disc-meta       disc-meta
+                                                          :skip-verify?    skip-verify?})
         ^File f (io/file target-file)]
     (io/make-parents f)
     (spit f code)
@@ -642,15 +697,16 @@
         facades (:facades pkg)]
     (assert (seq facades) (str "No :facades declared on package " pkg-key))
     (vec
-      (for [{:keys [facade-ns core-ns generated?] :or {generated? true}} facades
+      (for [{:keys [facade-ns core-ns core-namespaces generated?] :or {generated? true}} facades
             :when generated?
             :let [disc-meta   (read-discovery-edn (facade-discovery-file pkg facade-ns))
                   target-file (facade-target-file pkg facade-ns)]]
-        (emit-facade! {:facade-ns    facade-ns
-                       :core-ns      core-ns
-                       :target-file  target-file
-                       :disc-meta    disc-meta
-                       :skip-verify? skip-verify?})))))
+        (emit-facade! {:facade-ns       facade-ns
+                       :core-ns         core-ns
+                       :core-namespaces core-namespaces
+                       :target-file     target-file
+                       :disc-meta       disc-meta
+                       :skip-verify?    skip-verify?})))))
 
 (defn package-facades-stale?
   "Returns a map of {facade-ns stale?} for every generated facade declared in (:facades pkg),
@@ -659,11 +715,10 @@
   (let [pkg     (p/as-pkg pkg-key)
         facades (:facades pkg)
         checks  (into (sorted-map)
-                      (for [{:keys [facade-ns core-ns generated?] :or {generated? true}} facades
+                      (for [{:keys [facade-ns generated?] :or {generated? true} :as entry} facades
                             :when generated?
-                            :let [_         (require core-ns)
+                            :let [cmds      (collect-facade-commands entry)
                                   _         (try (require facade-ns :reload) (catch Throwable _ nil))
-                                  cmds      (dwim-commands core-ns)
                                   disc-meta (read-discovery-edn (facade-discovery-file pkg facade-ns))
                                   expected  (facade-hash {:facade-ns facade-ns
                                                           :commands  cmds
@@ -676,7 +731,7 @@
 (def ^:private generated-header ";; THIS FILE IS GENERATED; DO NOT EDIT")
 
 (defn- verify-single-generated-facade
-  [pkg {:keys [facade-ns core-ns]} {:keys [delete-regen?]}]
+  [pkg {:keys [facade-ns core-ns core-namespaces] :as entry} {:keys [delete-regen?]}]
   (let [fails       (atom [])
         fail!       (fn [check detail] (swap! fails conj {:facade facade-ns :check check :detail detail}))
         disc-file   (facade-discovery-file pkg facade-ns)
@@ -693,9 +748,9 @@
     (when delete-regen?
       (try
         (when (.exists target-file) (io/delete-file target-file))
-        (let [e1 (emit-facade! {:facade-ns facade-ns :core-ns core-ns :target-file target-file :disc-meta disc-meta})
+        (let [e1 (emit-facade! {:facade-ns facade-ns :core-ns core-ns :core-namespaces core-namespaces :target-file target-file :disc-meta disc-meta})
               _  (io/delete-file target-file)
-              e2 (emit-facade! {:facade-ns facade-ns :core-ns core-ns :target-file target-file :disc-meta disc-meta})]
+              e2 (emit-facade! {:facade-ns facade-ns :core-ns core-ns :core-namespaces core-namespaces :target-file target-file :disc-meta disc-meta})]
           (when (not= (:hash e1) (:hash e2))
             (fail! :delete-regen {:hash-1 (:hash e1) :hash-2 (:hash e2)})))
         (catch Exception e
@@ -705,8 +760,7 @@
       (let [first-line (first (string/split-lines (slurp target-file)))]
         (when (not= generated-header first-line)
           (fail! :header {:expected generated-header :actual first-line}))))
-    (require core-ns)
-    (let [cmds     (dwim-commands core-ns)
+    (let [cmds     (collect-facade-commands entry)
           expected (facade-hash {:facade-ns facade-ns :commands cmds :disc-meta disc-meta})]
       (require facade-ns :reload)
       (when-let [res-path (str (string/replace (name facade-ns) "." "/") "/discovery.edn")]
@@ -717,7 +771,10 @@
         (fail! :facade-stale {:expected expected
                               :actual   (:gcp.dev/facade-hash (meta (find-ns facade-ns)))}))
       (let [pubs        (ns-publics (find-ns facade-ns))
-            req-syms    (into ['client 'discover 'build-info]
+            client-syms (if (seq core-namespaces)
+                          (keep :client-def core-namespaces)
+                          ['client])
+            req-syms    (into (into (vec client-syms) ['discover 'build-info])
                               (mapcat (fn [cmd]
                                         (cons (symbol (name (:facade cmd)))
                                               (or (:aliases cmd) [])))

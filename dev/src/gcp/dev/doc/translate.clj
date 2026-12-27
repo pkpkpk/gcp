@@ -10,9 +10,16 @@
     [gcp.genai :as genai]
     [gcp.global.discovery :as disc]))
 
+;; Verified 2026-12 GenAI model ladder:
+;; - `prototype-model`  (gemma-4-26b-a4b-it): local/direct prototyping only; emits
+;;   {:thought true} parts and does NOT support batchGenerateContent.
+;; - `batch-model`      (gemini-3.5-flash-lite): bulk inline Batch API (50% discount).
+;; - `escalation-model` (gemini-3.5-flash): single retry on parse/verify/QA failure.
+;; Note: gemini-2.5-flash and gemini-2.5-flash-lite return 404 NOT_FOUND for new users
+;; and must NOT be used.
 (def prototype-model "gemma-4-26b-a4b-it")
 (def batch-model "gemini-3.5-flash-lite")
-(def escalation-model "gemini-2.5-flash")
+(def escalation-model "gemini-3.5-flash")
 
 (defn extract-response-text
   "Extracts non-thought answer text from a GenerateContentResponse EDN map."
