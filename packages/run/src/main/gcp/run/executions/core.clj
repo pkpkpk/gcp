@@ -82,7 +82,7 @@
    :cmd         :gcp.run.executions.core/CancelExecutionAsync
    :group       :executions
    :semantics   #{:async :update}
-   :returns     {:schema :gcp.run.v2/Execution :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution)"}
+   :returns     {:future :operation-future :schema :gcp.run.v2/Execution :metadata :gcp.run.v2/Execution}
    :java/method {:class "com.google.cloud.run.v2.ExecutionsClient" :method "cancelExecutionAsync"}
    :arities     CancelExecutionAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -115,7 +115,7 @@
    :cmd         :gcp.run.executions.core/DeleteExecutionAsync
    :group       :executions
    :semantics   #{:async :destructive}
-   :returns     {:schema :gcp.run.v2/Execution :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution)"}
+   :returns     {:future :operation-future :schema :gcp.run.v2/Execution :metadata :gcp.run.v2/Execution}
    :java/method {:class "com.google.cloud.run.v2.ExecutionsClient" :method "deleteExecutionAsync"}
    :arities     DeleteExecutionAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -179,7 +179,7 @@
    :cmd         :gcp.run.executions.core/ListExecutions
    :group       :executions
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.run.v2/Execution}
+   :returns     {:collection :lazy-seq :schema :gcp.run.v2/Execution}
    :java/method {:class "com.google.cloud.run.v2.ExecutionsClient" :method "listExecutions"}
    :arities     ListExecutions-arities
    :normalize   (fn [{:keys [cmd client request parent]}]

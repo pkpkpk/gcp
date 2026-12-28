@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.worker-pools
-  {:gcp.dev/facade-hash "1638ecd0-91e8-54fd-8cfb-6bf47d7d582c"}
+  {:gcp.dev/facade-hash "276e7a9f-d5e9-5efb-84e7-94f27c4211ad"}
   (:require
    [gcp.run.worker-pools.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -63,8 +64,13 @@ See Also:
                 (gcp.global/get-schema :gcp.run.worker-pools.core/GetIamPolicy)
                 (gcp.global/explain :gcp.run.worker-pools.core/GetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetIamPolicy (vec args))))
+  {:gcp/cmd :gcp.run.worker-pools.core/GetIamPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/GetIamPolicy-command)
+                    (core/execute! (core/->GetIamPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetIamPolicy-command)
+                    (core/execute! (core/->GetIamPolicy [client request])))))
 
 (defn set-iam-policy
   "Sets the IAM access control policy for the specified WorkerPool, overwriting any existing policy.
@@ -111,8 +117,13 @@ See Also:
                 (gcp.global/get-schema :gcp.run.worker-pools.core/SetIamPolicy)
                 (gcp.global/explain :gcp.run.worker-pools.core/SetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->SetIamPolicy (vec args))))
+  {:gcp/cmd :gcp.run.worker-pools.core/SetIamPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/SetIamPolicy-command)
+                    (core/execute! (core/->SetIamPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/SetIamPolicy-command)
+                    (core/execute! (core/->SetIamPolicy [client request])))))
 
 (defn test-iam-permissions
   "Tests caller permissions for a Cloud Run worker pool resource.
@@ -159,8 +170,13 @@ See Also:
                 (gcp.global/get-schema :gcp.run.worker-pools.core/TestIamPermissions)
                 (gcp.global/explain :gcp.run.worker-pools.core/TestIamPermissions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->TestIamPermissions (vec args))))
+  {:gcp/cmd :gcp.run.worker-pools.core/TestIamPermissions}
+  ([cmd]
+   (g/check-return! (:returns core/TestIamPermissions-command)
+                    (core/execute! (core/->TestIamPermissions [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/TestIamPermissions-command)
+                    (core/execute! (core/->TestIamPermissions [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! WORKER-POOLS
@@ -192,7 +208,7 @@ Parameters:
   <request> :gcp.run.v2/CreateWorkerPoolRequest — Request message for creating a WorkerPool.
 
 Returns:
-  :gcp.run.v2/WorkerPool — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool).
+  wrapped OperationFuture (@fut -> :gcp.run.v2/WorkerPool; g/operation-metadata -> :gcp.run.v2/WorkerPool).
 
 Examples:
   ;; Create a Cloud Run worker pool asynchronously using a command map
@@ -213,8 +229,13 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateWorkerPoolAsync (vec args))))
+  {:gcp/cmd :gcp.run.worker-pools.core/CreateWorkerPoolAsync}
+  ([cmd]
+   (g/check-return! (:returns core/CreateWorkerPoolAsync-command)
+                    (core/execute! (core/->CreateWorkerPoolAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateWorkerPoolAsync-command)
+                    (core/execute! (core/->CreateWorkerPoolAsync [client request])))))
 
 (defn delete-worker-pool-async
   "Deletes a WorkerPool asynchronously, returning a wrapped OperationFuture that yields the deleted worker pool as EDN on @fut.
@@ -241,7 +262,7 @@ Parameters:
   <request> :gcp.run.v2/DeleteWorkerPoolRequest — Request message to delete a WorkerPool by its full name.
 
 Returns:
-  :gcp.run.v2/WorkerPool — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool).
+  wrapped OperationFuture (@fut -> :gcp.run.v2/WorkerPool; g/operation-metadata -> :gcp.run.v2/WorkerPool).
 
 Examples:
   ;; Delete a worker pool by its full resource name
@@ -259,8 +280,13 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteWorkerPoolAsync (vec args))))
+  {:gcp/cmd :gcp.run.worker-pools.core/DeleteWorkerPoolAsync}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteWorkerPoolAsync-command)
+                    (core/execute! (core/->DeleteWorkerPoolAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteWorkerPoolAsync-command)
+                    (core/execute! (core/->DeleteWorkerPoolAsync [client request])))))
 
 (defn get-worker-pool
   "Gets information about a WorkerPool.
@@ -302,8 +328,13 @@ See Also:
                 (gcp.global/get-schema :gcp.run.worker-pools.core/GetWorkerPool)
                 (gcp.global/explain :gcp.run.worker-pools.core/GetWorkerPool <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetWorkerPool (vec args))))
+  {:gcp/cmd :gcp.run.worker-pools.core/GetWorkerPool}
+  ([cmd]
+   (g/check-return! (:returns core/GetWorkerPool-command)
+                    (core/execute! (core/->GetWorkerPool [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetWorkerPool-command)
+                    (core/execute! (core/->GetWorkerPool [client request])))))
 
 (defn list-worker-pools
   "Lists WorkerPools, sorted by creation time descending.
@@ -330,7 +361,7 @@ Parameters:
   <request> :gcp.run.v2/ListWorkerPoolsRequest — Request message for retrieving a list of WorkerPools.
 
 Returns:
-  any.
+  lazy-seq of :gcp.run.v2/WorkerPool.
 
 Examples:
   ;; List worker pools by parent location string
@@ -341,13 +372,19 @@ Examples:
 See Also:
   Validate:     (gcp.run.worker-pools/discover :validate 'list-worker-pools [...])
   Schemas:      (gcp.run.worker-pools/discover :schema :gcp.run.v2/ListWorkerPoolsRequest {:depth 2})
+                (gcp.run.worker-pools/discover :schema :gcp.run.v2/WorkerPool {:depth 2})
                 (gcp.run.worker-pools/discover :schema :gcp.run.worker-pools.core/ListWorkerPools {:depth 2})
                 (gcp.run.worker-pools/discover :schema :gcp.run.worker-pools.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.run.worker-pools.core/ListWorkerPools)
                 (gcp.global/explain :gcp.run.worker-pools.core/ListWorkerPools <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListWorkerPools (vec args))))
+  {:gcp/cmd :gcp.run.worker-pools.core/ListWorkerPools}
+  ([cmd]
+   (g/check-return! (:returns core/ListWorkerPools-command)
+                    (core/execute! (core/->ListWorkerPools [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListWorkerPools-command)
+                    (core/execute! (core/->ListWorkerPools [client request])))))
 
 (defn update-worker-pool-async
   "Updates a Cloud Run worker pool asynchronously, returning a wrapped OperationFuture that yields the updated worker pool as EDN on @fut.
@@ -375,7 +412,7 @@ Parameters:
   <request> :gcp.run.v2/UpdateWorkerPoolRequest — Request message for updating a worker pool.
 
 Returns:
-  :gcp.run.v2/WorkerPool — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool).
+  wrapped OperationFuture (@fut -> :gcp.run.v2/WorkerPool; g/operation-metadata -> :gcp.run.v2/WorkerPool).
 
 Examples:
   ;; Asynchronously update a Cloud Run worker pool image
@@ -395,5 +432,10 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateWorkerPoolAsync (vec args))))
+  {:gcp/cmd :gcp.run.worker-pools.core/UpdateWorkerPoolAsync}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateWorkerPoolAsync-command)
+                    (core/execute! (core/->UpdateWorkerPoolAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateWorkerPoolAsync-command)
+                    (core/execute! (core/->UpdateWorkerPoolAsync [client request])))))

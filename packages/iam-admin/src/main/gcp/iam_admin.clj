@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-admin
-  {:gcp.dev/facade-hash "16451e11-f150-5b44-a6e7-0ce73fea9ac2"}
+  {:gcp.dev/facade-hash "2a78e6d3-94cb-55cc-bcc6-baa7c041e686"}
   (:require
    [gcp.iam-admin.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -64,8 +65,13 @@ See Also:
                 (gcp.global/explain :gcp.iam-admin.core/GetIamPolicy <args>)
   Docs:         https://cloud.google.com/resource-manager/reference/rest/v1/projects/getIamPolicy
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetIamPolicy (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/GetIamPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/GetIamPolicy-command)
+                    (core/execute! (core/->GetIamPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetIamPolicy-command)
+                    (core/execute! (core/->GetIamPolicy [client request])))))
 
 (defn lint-policy
   "Lints and validates an IAM policy, checking condition expressions for role bindings.
@@ -107,8 +113,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/LintPolicy)
                 (gcp.global/explain :gcp.iam-admin.core/LintPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->LintPolicy (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/LintPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/LintPolicy-command)
+                    (core/execute! (core/->LintPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/LintPolicy-command)
+                    (core/execute! (core/->LintPolicy [client request])))))
 
 (defn set-iam-policy
   "Sets the IAM policy attached to a ServiceAccount, granting or revoking access.
@@ -160,8 +171,16 @@ See Also:
   Docs:         https://cloud.google.com/iam/help/access/manage-other-resources
                 https://cloud.google.com/iam/help/service-accounts/granting-access-to-service-accounts
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->SetIamPolicy (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/SetIamPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/SetIamPolicy-command)
+                    (core/execute! (core/->SetIamPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/SetIamPolicy-command)
+                    (core/execute! (core/->SetIamPolicy [client request]))))
+  ([client resource policy]
+   (g/check-return! (:returns core/SetIamPolicy-command)
+                    (core/execute! (core/->SetIamPolicy [client resource policy])))))
 
 (defn test-iam-permissions
   "Tests whether the caller has the specified permissions on a ServiceAccount resource.
@@ -205,8 +224,16 @@ See Also:
                 (gcp.global/explain :gcp.iam-admin.core/TestIamPermissions <args>)
   Docs:         https://cloud.google.com/iam/docs/overview#permissions
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->TestIamPermissions (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/TestIamPermissions}
+  ([cmd]
+   (g/check-return! (:returns core/TestIamPermissions-command)
+                    (core/execute! (core/->TestIamPermissions [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/TestIamPermissions-command)
+                    (core/execute! (core/->TestIamPermissions [client request]))))
+  ([client resource permissions]
+   (g/check-return! (:returns core/TestIamPermissions-command)
+                    (core/execute! (core/->TestIamPermissions [client resource permissions])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! KEYS
@@ -257,8 +284,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/CreateServiceAccountKey)
                 (gcp.global/explain :gcp.iam-admin.core/CreateServiceAccountKey <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateServiceAccountKey (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/CreateServiceAccountKey}
+  ([cmd]
+   (g/check-return! (:returns core/CreateServiceAccountKey-command)
+                    (core/execute! (core/->CreateServiceAccountKey [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateServiceAccountKey-command)
+                    (core/execute! (core/->CreateServiceAccountKey [client request])))))
 
 (defn delete-service-account-key
   "Deletes a ServiceAccountKey. Does not revoke short-lived credentials issued based on the key.
@@ -288,7 +320,7 @@ Parameters:
   <request> :gcp.iam-admin.v1/DeleteServiceAccountKeyRequest — The service account key delete request.
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   ;; Delete a service account key by resource name string
@@ -304,8 +336,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/DeleteServiceAccountKey)
                 (gcp.global/explain :gcp.iam-admin.core/DeleteServiceAccountKey <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteServiceAccountKey (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/DeleteServiceAccountKey}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteServiceAccountKey-command)
+                    (core/execute! (core/->DeleteServiceAccountKey [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteServiceAccountKey-command)
+                    (core/execute! (core/->DeleteServiceAccountKey [client request])))))
 
 (defn disable-service-account-key
   "Disables a service account key. A disabled key can be re-enabled using enable-service-account-key.
@@ -335,7 +372,7 @@ Parameters:
   <request> :gcp.iam-admin.v1/DisableServiceAccountKeyRequest — The service account key disable request.
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   ;; Disable a service account key by key resource name
@@ -353,8 +390,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/DisableServiceAccountKey)
                 (gcp.global/explain :gcp.iam-admin.core/DisableServiceAccountKey <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DisableServiceAccountKey (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/DisableServiceAccountKey}
+  ([cmd]
+   (g/check-return! (:returns core/DisableServiceAccountKey-command)
+                    (core/execute! (core/->DisableServiceAccountKey [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DisableServiceAccountKey-command)
+                    (core/execute! (core/->DisableServiceAccountKey [client request])))))
 
 (defn enable-service-account-key
   "Enable a ServiceAccountKey.
@@ -381,7 +423,7 @@ Parameters:
   <request> :gcp.iam-admin.v1/EnableServiceAccountKeyRequest — The service account key enable request.
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   ;; Enable a service account key by resource name string
@@ -397,8 +439,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/EnableServiceAccountKey)
                 (gcp.global/explain :gcp.iam-admin.core/EnableServiceAccountKey <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->EnableServiceAccountKey (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/EnableServiceAccountKey}
+  ([cmd]
+   (g/check-return! (:returns core/EnableServiceAccountKey-command)
+                    (core/execute! (core/->EnableServiceAccountKey [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/EnableServiceAccountKey-command)
+                    (core/execute! (core/->EnableServiceAccountKey [client request])))))
 
 (defn get-service-account-key
   "Gets a service account key.
@@ -442,8 +489,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/GetServiceAccountKey)
                 (gcp.global/explain :gcp.iam-admin.core/GetServiceAccountKey <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetServiceAccountKey (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/GetServiceAccountKey}
+  ([cmd]
+   (g/check-return! (:returns core/GetServiceAccountKey-command)
+                    (core/execute! (core/->GetServiceAccountKey [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetServiceAccountKey-command)
+                    (core/execute! (core/->GetServiceAccountKey [client request])))))
 
 (defn list-service-account-keys
   "Lists every ServiceAccountKey for a service account.
@@ -487,8 +539,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/ListServiceAccountKeys)
                 (gcp.global/explain :gcp.iam-admin.core/ListServiceAccountKeys <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListServiceAccountKeys (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/ListServiceAccountKeys}
+  ([cmd]
+   (g/check-return! (:returns core/ListServiceAccountKeys-command)
+                    (core/execute! (core/->ListServiceAccountKeys [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListServiceAccountKeys-command)
+                    (core/execute! (core/->ListServiceAccountKeys [client request])))))
 
 (defn upload-service-account-key
   "Uploads the public key portion of a user-managed key pair wrapped in an X.509 v3 certificate and associates it with a service account.
@@ -538,8 +595,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/UploadServiceAccountKey)
                 (gcp.global/explain :gcp.iam-admin.core/UploadServiceAccountKey <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UploadServiceAccountKey (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/UploadServiceAccountKey}
+  ([cmd]
+   (g/check-return! (:returns core/UploadServiceAccountKey-command)
+                    (core/execute! (core/->UploadServiceAccountKey [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UploadServiceAccountKey-command)
+                    (core/execute! (core/->UploadServiceAccountKey [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! QUERY
@@ -585,8 +647,13 @@ See Also:
                 (gcp.global/explain :gcp.iam-admin.core/QueryAuditableServices <args>)
   Docs:         https://cloud.google.com/logging/docs/audit
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->QueryAuditableServices (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/QueryAuditableServices}
+  ([cmd]
+   (g/check-return! (:returns core/QueryAuditableServices-command)
+                    (core/execute! (core/->QueryAuditableServices [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/QueryAuditableServices-command)
+                    (core/execute! (core/->QueryAuditableServices [client request])))))
 
 (defn query-grantable-roles
   "Lists roles that can be granted on a Google Cloud resource.
@@ -630,8 +697,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/QueryGrantableRoles)
                 (gcp.global/explain :gcp.iam-admin.core/QueryGrantableRoles <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->QueryGrantableRoles (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/QueryGrantableRoles}
+  ([cmd]
+   (g/check-return! (:returns core/QueryGrantableRoles-command)
+                    (core/execute! (core/->QueryGrantableRoles [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/QueryGrantableRoles-command)
+                    (core/execute! (core/->QueryGrantableRoles [client request])))))
 
 (defn query-testable-permissions
   "Lists every permission that you can test on a resource (where you can check whether a principal has that permission).
@@ -673,8 +745,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/QueryTestablePermissions)
                 (gcp.global/explain :gcp.iam-admin.core/QueryTestablePermissions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->QueryTestablePermissions (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/QueryTestablePermissions}
+  ([cmd]
+   (g/check-return! (:returns core/QueryTestablePermissions-command)
+                    (core/execute! (core/->QueryTestablePermissions [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/QueryTestablePermissions-command)
+                    (core/execute! (core/->QueryTestablePermissions [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ROLES
@@ -714,8 +791,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/CreateRole)
                 (gcp.global/explain :gcp.iam-admin.core/CreateRole <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateRole (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/CreateRole}
+  ([cmd]
+   (g/check-return! (:returns core/CreateRole-command)
+                    (core/execute! (core/->CreateRole [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateRole-command)
+                    (core/execute! (core/->CreateRole [client request])))))
 
 (defn delete-role
   "Deletes a custom IAM role at the project or organization level. Deleted roles enter a 7-day soft-delete window before permanent removal.
@@ -763,8 +845,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/DeleteRole)
                 (gcp.global/explain :gcp.iam-admin.core/DeleteRole <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteRole (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/DeleteRole}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteRole-command)
+                    (core/execute! (core/->DeleteRole [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteRole-command)
+                    (core/execute! (core/->DeleteRole [client request])))))
 
 (defn get-role
   "Gets the definition of an IAM role.
@@ -808,8 +895,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/GetRole)
                 (gcp.global/explain :gcp.iam-admin.core/GetRole <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetRole (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/GetRole}
+  ([cmd]
+   (g/check-return! (:returns core/GetRole-command)
+                    (core/execute! (core/->GetRole [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetRole-command)
+                    (core/execute! (core/->GetRole [client request])))))
 
 (defn list-roles
   "Lists predefined IAM roles or custom roles defined for an organization or project.
@@ -854,8 +946,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/ListRoles)
                 (gcp.global/explain :gcp.iam-admin.core/ListRoles <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListRoles (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/ListRoles}
+  ([cmd]
+   (g/check-return! (:returns core/ListRoles-command)
+                    (core/execute! (core/->ListRoles [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListRoles-command)
+                    (core/execute! (core/->ListRoles [client request])))))
 
 (defn undelete-role
   "Undeletes a custom IAM role.
@@ -899,8 +996,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/UndeleteRole)
                 (gcp.global/explain :gcp.iam-admin.core/UndeleteRole <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UndeleteRole (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/UndeleteRole}
+  ([cmd]
+   (g/check-return! (:returns core/UndeleteRole-command)
+                    (core/execute! (core/->UndeleteRole [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UndeleteRole-command)
+                    (core/execute! (core/->UndeleteRole [client request])))))
 
 (defn update-role
   "Updates the definition of a custom IAM role.
@@ -947,8 +1049,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/UpdateRole)
                 (gcp.global/explain :gcp.iam-admin.core/UpdateRole <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateRole (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/UpdateRole}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateRole-command)
+                    (core/execute! (core/->UpdateRole [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateRole-command)
+                    (core/execute! (core/->UpdateRole [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SERVICE-ACCOUNTS
@@ -997,8 +1104,16 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/CreateServiceAccount)
                 (gcp.global/explain :gcp.iam-admin.core/CreateServiceAccount <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateServiceAccount (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/CreateServiceAccount}
+  ([cmd]
+   (g/check-return! (:returns core/CreateServiceAccount-command)
+                    (core/execute! (core/->CreateServiceAccount [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateServiceAccount-command)
+                    (core/execute! (core/->CreateServiceAccount [client request]))))
+  ([client name accountId]
+   (g/check-return! (:returns core/CreateServiceAccount-command)
+                    (core/execute! (core/->CreateServiceAccount [client name accountId])))))
 
 (defn delete-service-account
   "Deletes a ServiceAccount. Warning: Deleted service accounts are permanently removed after 30 days and cannot be recovered.
@@ -1029,7 +1144,7 @@ Parameters:
   <request> :gcp.iam-admin.v1/DeleteServiceAccountRequest — The service account delete request.
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   ;; Delete a service account by its resource name string
@@ -1045,8 +1160,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/DeleteServiceAccount)
                 (gcp.global/explain :gcp.iam-admin.core/DeleteServiceAccount <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteServiceAccount (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/DeleteServiceAccount}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteServiceAccount-command)
+                    (core/execute! (core/->DeleteServiceAccount [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteServiceAccount-command)
+                    (core/execute! (core/->DeleteServiceAccount [client request])))))
 
 (defn disable-service-account
   "Disables a service account immediately, preventing its use for authentication and API access.
@@ -1076,7 +1196,7 @@ Parameters:
   <request> :gcp.iam-admin.v1/DisableServiceAccountRequest — The service account disable request.
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   (gcp.iam-admin/disable-service-account \"projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com\")
@@ -1090,8 +1210,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/DisableServiceAccount)
                 (gcp.global/explain :gcp.iam-admin.core/DisableServiceAccount <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DisableServiceAccount (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/DisableServiceAccount}
+  ([cmd]
+   (g/check-return! (:returns core/DisableServiceAccount-command)
+                    (core/execute! (core/->DisableServiceAccount [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DisableServiceAccount-command)
+                    (core/execute! (core/->DisableServiceAccount [client request])))))
 
 (defn enable-service-account
   "Enables a disabled IAM service account. No-op if already enabled.
@@ -1122,7 +1247,7 @@ Parameters:
   <request> :gcp.iam-admin.v1/EnableServiceAccountRequest — The service account enable request.
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   ;; Enable a service account by name
@@ -1136,8 +1261,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/EnableServiceAccount)
                 (gcp.global/explain :gcp.iam-admin.core/EnableServiceAccount <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->EnableServiceAccount (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/EnableServiceAccount}
+  ([cmd]
+   (g/check-return! (:returns core/EnableServiceAccount-command)
+                    (core/execute! (core/->EnableServiceAccount [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/EnableServiceAccount-command)
+                    (core/execute! (core/->EnableServiceAccount [client request])))))
 
 (defn get-service-account
   "Gets a ServiceAccount by its resource name.
@@ -1180,8 +1310,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/GetServiceAccount)
                 (gcp.global/explain :gcp.iam-admin.core/GetServiceAccount <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetServiceAccount (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/GetServiceAccount}
+  ([cmd]
+   (g/check-return! (:returns core/GetServiceAccount-command)
+                    (core/execute! (core/->GetServiceAccount [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetServiceAccount-command)
+                    (core/execute! (core/->GetServiceAccount [client request])))))
 
 (defn list-service-accounts
   "Lists every ServiceAccount that belongs to a specific project.
@@ -1225,8 +1360,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/ListServiceAccounts)
                 (gcp.global/explain :gcp.iam-admin.core/ListServiceAccounts <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListServiceAccounts (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/ListServiceAccounts}
+  ([cmd]
+   (g/check-return! (:returns core/ListServiceAccounts-command)
+                    (core/execute! (core/->ListServiceAccounts [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListServiceAccounts-command)
+                    (core/execute! (core/->ListServiceAccounts [client request])))))
 
 (defn patch-service-account
   "Patches a ServiceAccount.
@@ -1273,8 +1413,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/PatchServiceAccount)
                 (gcp.global/explain :gcp.iam-admin.core/PatchServiceAccount <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->PatchServiceAccount (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/PatchServiceAccount}
+  ([cmd]
+   (g/check-return! (:returns core/PatchServiceAccount-command)
+                    (core/execute! (core/->PatchServiceAccount [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/PatchServiceAccount-command)
+                    (core/execute! (core/->PatchServiceAccount [client request])))))
 
 (defn undelete-service-account
   "Restores a deleted service account. Note that restoration is not always possible and deleted accounts are permanently removed after 30 days.
@@ -1320,8 +1465,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/UndeleteServiceAccount)
                 (gcp.global/explain :gcp.iam-admin.core/UndeleteServiceAccount <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UndeleteServiceAccount (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/UndeleteServiceAccount}
+  ([cmd]
+   (g/check-return! (:returns core/UndeleteServiceAccount-command)
+                    (core/execute! (core/->UndeleteServiceAccount [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UndeleteServiceAccount-command)
+                    (core/execute! (core/->UndeleteServiceAccount [client request])))))
 
 (defn update-service-account
   "Updates a ServiceAccount resource. Note: This method is deprecated; use PatchServiceAccount instead.
@@ -1370,5 +1520,10 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-admin.core/UpdateServiceAccount)
                 (gcp.global/explain :gcp.iam-admin.core/UpdateServiceAccount <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateServiceAccount (vec args))))
+  {:gcp/cmd :gcp.iam-admin.core/UpdateServiceAccount}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateServiceAccount-command)
+                    (core/execute! (core/->UpdateServiceAccount [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateServiceAccount-command)
+                    (core/execute! (core/->UpdateServiceAccount [client request])))))

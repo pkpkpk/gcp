@@ -1,0 +1,14 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.scheduler
+    {create-job {:arities {}},
+     delete-job {:arities {}},
+     get-job {:arities {}},
+     get-location {:arities {}},
+     list-jobs {:arities {}},
+     list-locations {:arities {}},
+     pause-job {:arities {}},
+     resume-job {:arities {}},
+     run-job {:arities {}},
+     update-job {:arities {}}}}}}}

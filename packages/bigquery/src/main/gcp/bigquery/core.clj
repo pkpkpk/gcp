@@ -1601,7 +1601,7 @@
                :cmd         :gcp.bigquery/IamPolicyGet
                :group       :iam
                :semantics   #{:sync :blocking :read-only}
-               :returns     {:schema :gcp.cloud/Policy}
+               :returns     {:schema :gcp.foreign.com.google.cloud/Policy}
                :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "getIamPolicy"}
                :arities     IamPolicyGet-arities
                :normalize (fn [{:keys [cmd client table opts] :as parsed}]
@@ -1650,7 +1650,7 @@
                :cmd         :gcp.bigquery/IamPolicySet
                :group       :iam
                :semantics   #{:sync :blocking :admin-iam}
-               :returns     {:schema :gcp.cloud/Policy}
+               :returns     {:schema :gcp.foreign.com.google.cloud/Policy}
                :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "setIamPolicy"}
                :arities     IamPolicySet-arities
                :normalize (fn [{:keys [cmd client table policy opts] :as parsed}]
@@ -2029,7 +2029,7 @@
                :cmd         :gcp.bigquery/QueryWithTimeout
                :group       :jobs
                :semantics   #{:sync :blocking :read-only}
-               :returns     {:schema :gcp.bigquery/TableResult}
+               :returns     {:handle true :class 'com.google.cloud.bigquery.TableResult :doc "Raw BigQuery TableResult handle"}
                :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "queryWithTimeoutMs"}
                :arities     QueryWithTimeout-arities
                :normalize (fn [{:keys [cmd client configuration query
@@ -2082,7 +2082,7 @@
                :cmd         :gcp.bigquery/ConnectionCreate
                :group       :connections
                :semantics   #{:sync :blocking :create}
-               :returns     {:schema :gcp.bigquery/Connection}
+               :returns     {:handle true :class 'com.google.cloud.bigquery.Connection :doc "Raw BigQuery Connection handle"}
                :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "createConnection"}
                :arities     ConnectionCreate-arities
                :normalize (fn [{:keys [cmd client connectionSettings]}]
@@ -2123,7 +2123,7 @@
                :cmd         :gcp.bigquery/Writer
                :group       :connections
                :semantics   #{:streaming :write}
-               :returns     {:doc "TableDataWriteChannel for streaming load writes"}
+               :returns     {:handle true :class 'com.google.cloud.bigquery.TableDataWriteChannel :doc "TableDataWriteChannel for streaming load writes"}
                :java/method {:class "com.google.cloud.bigquery.BigQuery" :method "writer"}
                :arities     Writer-arities
                :normalize (fn [{:keys [cmd client job writeChannelConfiguration]}]

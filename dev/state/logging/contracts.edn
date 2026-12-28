@@ -1,0 +1,313 @@
+{gcp.logging/create-exclusion
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/ExclusionCreate]]]
+    [:exclusion [:catn [:exclusion :gcp.logging/Exclusion]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:exclusion :gcp.logging/Exclusion]]},
+  :returns {:schema :gcp.logging/Exclusion}},
+ gcp.logging/create-metric
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/MetricCreate]]]
+    [:metric [:catn [:metric :gcp.logging/MetricInfo]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:metric :gcp.logging/MetricInfo]]},
+  :returns {:schema :gcp.logging/MetricInfo}},
+ gcp.logging/create-sink
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/SinkCreate]]]
+    [:sink [:catn [:sink :gcp.logging/SinkInfo]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:sink :gcp.logging/SinkInfo]]},
+  :returns {:schema :gcp.logging/SinkInfo}},
+ gcp.logging/delete-exclusion
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/ExclusionDelete]]]
+    [:name [:catn [:name :non-empty-string]]]],
+   2 [:catn [:client :gcp.logging/client] [:name :non-empty-string]]},
+  :returns {:schema :boolean}},
+ gcp.logging/delete-log
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/LogDelete]]]
+    [:log [:catn [:log :non-empty-string]]]],
+   2
+   [:altn
+    [:client-log
+     [:catn [:client :gcp.logging/client] [:log :non-empty-string]]]
+    [:log-dest
+     [:catn
+      [:log :non-empty-string]
+      [:destination :gcp.logging/LogDestinationName]]]],
+   3
+   [:catn
+    [:client :gcp.logging/client]
+    [:log :non-empty-string]
+    [:destination :gcp.logging/LogDestinationName]]},
+  :returns {:schema :boolean}},
+ gcp.logging/delete-metric
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/MetricDelete]]]
+    [:name [:catn [:name :non-empty-string]]]],
+   2 [:catn [:client :gcp.logging/client] [:name :non-empty-string]]},
+  :returns {:schema :boolean}},
+ gcp.logging/delete-sink
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/SinkDelete]]]
+    [:name [:catn [:name :non-empty-string]]]],
+   2 [:catn [:client :gcp.logging/client] [:name :non-empty-string]]},
+  :returns {:schema :boolean}},
+ gcp.logging/flush
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/Flush]]]
+    [:client [:catn [:client :gcp.logging/client]]]]},
+  :returns {:schema :nil}},
+ gcp.logging/get-exclusion
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/ExclusionGet]]]
+    [:name [:catn [:name :non-empty-string]]]],
+   2 [:catn [:client :gcp.logging/client] [:name :non-empty-string]]},
+  :returns {:schema :gcp.logging/Exclusion, :nullable? true}},
+ gcp.logging/get-flush-severity
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/FlushSeverityGet]]]
+    [:client [:catn [:client :gcp.logging/client]]]]},
+  :returns {:schema :string}},
+ gcp.logging/get-metric
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/MetricGet]]]
+    [:name [:catn [:name :non-empty-string]]]],
+   2 [:catn [:client :gcp.logging/client] [:name :non-empty-string]]},
+  :returns {:schema :gcp.logging/MetricInfo, :nullable? true}},
+ gcp.logging/get-sink
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/SinkGet]]]
+    [:name [:catn [:name :non-empty-string]]]],
+   2 [:catn [:client :gcp.logging/client] [:name :non-empty-string]]},
+  :returns {:schema :gcp.logging/SinkInfo, :nullable? true}},
+ gcp.logging/get-write-synchronicity
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/WriteSynchronicityGet]]]
+    [:client [:catn [:client :gcp.logging/client]]]]},
+  :returns {:schema :string}},
+ gcp.logging/list-MRDs
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/MonitoredResourceDescriptorList]]]
+    [:client [:catn [:client :gcp.logging/client]]]
+    [:opts [:catn [:opts :gcp.logging/Logging.ListOption]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:opts :gcp.logging/Logging.ListOption]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.foreign.com.google.cloud/MonitoredResourceDescriptor}},
+ gcp.logging/list-exclusions
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/ExclusionList]]]
+    [:client [:catn [:client :gcp.logging/client]]]
+    [:opts [:catn [:opts :gcp.logging/Logging.ListOption]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:opts :gcp.logging/Logging.ListOption]]},
+  :returns {:collection :lazy-seq, :schema :gcp.logging/Exclusion}},
+ gcp.logging/list-log-entries
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/LogEntryList]]]
+    [:client [:catn [:client :gcp.logging/client]]]
+    [:opts [:catn [:opts :gcp.logging/Logging.EntryListOption]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:opts :gcp.logging/Logging.EntryListOption]]},
+  :returns {:collection :lazy-seq, :schema :gcp.logging/LogEntry}},
+ gcp.logging/list-logs
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/LogList]]]
+    [:client [:catn [:client :gcp.logging/client]]]
+    [:opts [:catn [:opts :gcp.logging/Logging.ListOption]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:opts :gcp.logging/Logging.ListOption]]},
+  :returns {:collection :lazy-seq, :schema :string, :nullable? true}},
+ gcp.logging/list-metrics
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/MetricList]]]
+    [:client [:catn [:client :gcp.logging/client]]]
+    [:opts [:catn [:opts :gcp.logging/Logging.ListOption]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:opts :gcp.logging/Logging.ListOption]]},
+  :returns {:collection :lazy-seq, :schema :gcp.logging/MetricInfo}},
+ gcp.logging/list-sinks
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/SinkList]]]
+    [:client [:catn [:client :gcp.logging/client]]]
+    [:opts [:catn [:opts :gcp.logging/Logging.ListOption]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:opts :gcp.logging/Logging.ListOption]]},
+  :returns {:collection :lazy-seq, :schema :gcp.logging/SinkInfo}},
+ gcp.logging/populate-metadata
+ {:arities
+  {1 [:catn [:cmd :gcp.logging/PopulateMetadata]],
+   3
+   [:catn
+    [:entries [:sequential :gcp.logging/LogEntry]]
+    [:resource :gcp.foreign.com.google.cloud/MonitoredResource]
+    [:exclusionPaths [:sequential :string]]],
+   4
+   [:catn
+    [:client :gcp.logging/client]
+    [:entries [:sequential :gcp.logging/LogEntry]]
+    [:resource :gcp.foreign.com.google.cloud/MonitoredResource]
+    [:exclusionPaths [:sequential :string]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.logging/LogEntry}},
+ gcp.logging/set-flush-severity
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/FlushSeveritySet]]]
+    [:severity [:catn [:severity :gcp.logging/Severity]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:severity :gcp.logging/Severity]]},
+  :returns {:schema :nil}},
+ gcp.logging/set-write-synchronicity
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/WriteSynchronicitySet]]]
+    [:synchronicity
+     [:catn [:synchronicity :gcp.logging/Synchronicity]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:synchronicity :gcp.logging/Synchronicity]]},
+  :returns {:schema :nil}},
+ gcp.logging/tail-log-entries
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/LogEntryTail]]]
+    [:client [:catn [:client :gcp.logging/client]]]
+    [:opts [:catn [:opts :gcp.logging/Logging.TailOption]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:opts :gcp.logging/Logging.TailOption]]},
+  :returns
+  {:handle true,
+   :class com.google.cloud.logging.LogEntryServerStream}},
+ gcp.logging/update-exclusion
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/ExclusionUpdate]]]
+    [:exclusion [:catn [:exclusion :gcp.logging/Exclusion]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:exclusion :gcp.logging/Exclusion]]},
+  :returns {:schema :gcp.logging/Exclusion}},
+ gcp.logging/update-metric
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/MetricUpdate]]]
+    [:metric [:catn [:metric :gcp.logging/MetricInfo]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:metric :gcp.logging/MetricInfo]]},
+  :returns {:schema :gcp.logging/MetricInfo}},
+ gcp.logging/update-sink
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/SinkUpdate]]]
+    [:sink [:catn [:sink :gcp.logging/SinkInfo]]]],
+   2
+   [:catn
+    [:client :gcp.logging/client]
+    [:sink :gcp.logging/SinkInfo]]},
+  :returns {:schema :gcp.logging/SinkInfo}},
+ gcp.logging/write
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.logging/LogEntryWrite]]]
+    [:entries [:catn [:entries [:sequential :gcp.logging/LogEntry]]]]],
+   2
+   [:altn
+    [:client-entries
+     [:catn
+      [:client :gcp.logging/client]
+      [:entries [:sequential :gcp.logging/LogEntry]]]]
+    [:entries-opts
+     [:catn
+      [:entries [:sequential :gcp.logging/LogEntry]]
+      [:opts :gcp.logging/Logging.WriteOption]]]],
+   3
+   [:catn
+    [:client :gcp.logging/client]
+    [:entries [:sequential :gcp.logging/LogEntry]]
+    [:opts :gcp.logging/Logging.WriteOption]]},
+  :returns {:schema :nil}}}

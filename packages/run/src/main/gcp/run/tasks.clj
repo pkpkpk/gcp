@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.tasks
-  {:gcp.dev/facade-hash "1e117293-0c9a-5284-92aa-7fc5312e1d32"}
+  {:gcp.dev/facade-hash "30a4a812-dca8-529f-8b36-d12a5b19fac4"}
   (:require
    [gcp.run.tasks.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -64,8 +65,13 @@ See Also:
                 (gcp.global/get-schema :gcp.run.tasks.core/GetTask)
                 (gcp.global/explain :gcp.run.tasks.core/GetTask <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetTask (vec args))))
+  {:gcp/cmd :gcp.run.tasks.core/GetTask}
+  ([cmd]
+   (g/check-return! (:returns core/GetTask-command)
+                    (core/execute! (core/->GetTask [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetTask-command)
+                    (core/execute! (core/->GetTask [client request])))))
 
 (defn list-tasks
   "Lists Tasks from an Execution of a Job.
@@ -92,7 +98,7 @@ Parameters:
   <request> :gcp.run.v2/ListTasksRequest — Request message for retrieving a list of Tasks.
 
 Returns:
-  any.
+  lazy-seq of :gcp.run.v2/Task.
 
 Examples:
   ;; List tasks for a specific execution
@@ -104,8 +110,14 @@ See Also:
   Schemas:      (gcp.run.tasks/discover :schema :gcp.run.tasks.core/ListTasks {:depth 2})
                 (gcp.run.tasks/discover :schema :gcp.run.tasks.core/client {:depth 2})
                 (gcp.run.tasks/discover :schema :gcp.run.v2/ListTasksRequest {:depth 2})
+                (gcp.run.tasks/discover :schema :gcp.run.v2/Task {:depth 2})
                 (gcp.global/get-schema :gcp.run.tasks.core/ListTasks)
                 (gcp.global/explain :gcp.run.tasks.core/ListTasks <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListTasks (vec args))))
+  {:gcp/cmd :gcp.run.tasks.core/ListTasks}
+  ([cmd]
+   (g/check-return! (:returns core/ListTasks-command)
+                    (core/execute! (core/->ListTasks [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListTasks-command)
+                    (core/execute! (core/->ListTasks [client request])))))

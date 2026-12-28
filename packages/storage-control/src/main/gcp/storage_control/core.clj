@@ -337,7 +337,7 @@
 (dwim/defdwim ->CreateAnywhereCacheAsync
   {:facade    gcp.storage-control/create-anywhere-cache-async
    :cmd       :gcp.storage-control.core/CreateAnywhereCacheAsync
-   :returns   {:schema :gcp.storage.control.v2/AnywhereCache :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateAnywhereCacheMetadata)"}
+   :returns   {:future :operation-future :schema :gcp.storage.control.v2/AnywhereCache :metadata :gcp.storage.control.v2/CreateAnywhereCacheMetadata}
    :arities   CreateAnywhereCacheAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/CreateAnywhereCacheAsync))
@@ -365,6 +365,7 @@
 (dwim/defdwim ->CreateFolder
   {:facade    gcp.storage-control/create-folder
    :cmd       :gcp.storage-control.core/CreateFolder
+   :returns   {:schema :gcp.storage.control.v2/Folder}
    :arities   CreateFolder-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/CreateFolder))
@@ -390,6 +391,7 @@
 (dwim/defdwim ->CreateManagedFolder
   {:facade    gcp.storage-control/create-managed-folder
    :cmd       :gcp.storage-control.core/CreateManagedFolder
+   :returns   {:schema :gcp.storage.control.v2/ManagedFolder}
    :arities   CreateManagedFolder-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/CreateManagedFolder))
@@ -415,7 +417,7 @@
 (dwim/defdwim ->CreateRapidCacheAsync
   {:facade    gcp.storage-control/create-rapid-cache-async
    :cmd       :gcp.storage-control.core/CreateRapidCacheAsync
-   :returns   {:schema :gcp.storage.control.v2/RapidCache :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateRapidCacheMetadata)"}
+   :returns   {:future :operation-future :schema :gcp.storage.control.v2/RapidCache :metadata :gcp.storage.control.v2/CreateRapidCacheMetadata}
    :arities   CreateRapidCacheAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/CreateRapidCacheAsync))
@@ -443,6 +445,7 @@
 (dwim/defdwim ->DeleteFolder
   {:facade    gcp.storage-control/delete-folder
    :cmd       :gcp.storage-control.core/DeleteFolder
+   :returns   {:schema :nil}
    :arities   DeleteFolder-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/DeleteFolder))
@@ -468,7 +471,7 @@
 (dwim/defdwim ->DeleteFolderRecursiveAsync
   {:facade    gcp.storage-control/delete-folder-recursive-async
    :cmd       :gcp.storage-control.core/DeleteFolderRecursiveAsync
-   :returns   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.storage.control.v2/DeleteFolderRecursiveMetadata)"
+   :returns   {:future :operation-future :schema :nil :metadata :gcp.storage.control.v2/DeleteFolderRecursiveMetadata}
    :arities   DeleteFolderRecursiveAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/DeleteFolderRecursiveAsync))
@@ -496,6 +499,7 @@
 (dwim/defdwim ->DeleteManagedFolder
   {:facade    gcp.storage-control/delete-managed-folder
    :cmd       :gcp.storage-control.core/DeleteManagedFolder
+   :returns   {:schema :nil}
    :arities   DeleteManagedFolder-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/DeleteManagedFolder))
@@ -521,6 +525,7 @@
 (dwim/defdwim ->DisableAnywhereCache
   {:facade    gcp.storage-control/disable-anywhere-cache
    :cmd       :gcp.storage-control.core/DisableAnywhereCache
+   :returns   {:schema :gcp.storage.control.v2/AnywhereCache}
    :arities   DisableAnywhereCache-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/DisableAnywhereCache))
@@ -546,7 +551,7 @@
 (dwim/defdwim ->DisableRapidCacheAsync
   {:facade    gcp.storage-control/disable-rapid-cache-async
    :cmd       :gcp.storage-control.core/DisableRapidCacheAsync
-   :returns   {:schema :gcp.storage.control.v2/RapidCache :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/DisableRapidCacheMetadata)"}
+   :returns   {:future :operation-future :schema :gcp.storage.control.v2/RapidCache :metadata :gcp.storage.control.v2/DisableRapidCacheMetadata}
    :arities   DisableRapidCacheAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/DisableRapidCacheAsync))
@@ -574,6 +579,7 @@
 (dwim/defdwim ->GetAnywhereCache
   {:facade    gcp.storage-control/get-anywhere-cache
    :cmd       :gcp.storage-control.core/GetAnywhereCache
+   :returns   {:schema :gcp.storage.control.v2/AnywhereCache}
    :arities   GetAnywhereCache-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetAnywhereCache))
@@ -599,6 +605,7 @@
 (dwim/defdwim ->GetFolder
   {:facade    gcp.storage-control/get-folder
    :cmd       :gcp.storage-control.core/GetFolder
+   :returns   {:schema :gcp.storage.control.v2/Folder}
    :arities   GetFolder-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetFolder))
@@ -624,6 +631,7 @@
 (dwim/defdwim ->GetFolderIntelligenceConfig
   {:facade    gcp.storage-control/get-folder-intelligence-config
    :cmd       :gcp.storage-control.core/GetFolderIntelligenceConfig
+   :returns   {:schema :gcp.storage.control.v2/IntelligenceConfig}
    :arities   GetFolderIntelligenceConfig-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetFolderIntelligenceConfig))
@@ -701,6 +709,7 @@
 (dwim/defdwim ->GetIntelligenceFindingRevision
   {:facade    gcp.storage-control/get-intelligence-finding-revision
    :cmd       :gcp.storage-control.core/GetIntelligenceFindingRevision
+   :returns   {:schema :gcp.storage.control.v2/IntelligenceFindingRevision}
    :arities   GetIntelligenceFindingRevision-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetIntelligenceFindingRevision))
@@ -726,6 +735,7 @@
 (dwim/defdwim ->GetManagedFolder
   {:facade    gcp.storage-control/get-managed-folder
    :cmd       :gcp.storage-control.core/GetManagedFolder
+   :returns   {:schema :gcp.storage.control.v2/ManagedFolder}
    :arities   GetManagedFolder-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetManagedFolder))
@@ -751,6 +761,7 @@
 (dwim/defdwim ->GetOrganizationIntelligenceConfig
   {:facade    gcp.storage-control/get-organization-intelligence-config
    :cmd       :gcp.storage-control.core/GetOrganizationIntelligenceConfig
+   :returns   {:schema :gcp.storage.control.v2/IntelligenceConfig}
    :arities   GetOrganizationIntelligenceConfig-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetOrganizationIntelligenceConfig))
@@ -776,6 +787,7 @@
 (dwim/defdwim ->GetProjectIntelligenceConfig
   {:facade    gcp.storage-control/get-project-intelligence-config
    :cmd       :gcp.storage-control.core/GetProjectIntelligenceConfig
+   :returns   {:schema :gcp.storage.control.v2/IntelligenceConfig}
    :arities   GetProjectIntelligenceConfig-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetProjectIntelligenceConfig))
@@ -801,6 +813,7 @@
 (dwim/defdwim ->GetRapidCache
   {:facade    gcp.storage-control/get-rapid-cache
    :cmd       :gcp.storage-control.core/GetRapidCache
+   :returns   {:schema :gcp.storage.control.v2/RapidCache}
    :arities   GetRapidCache-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetRapidCache))
@@ -826,6 +839,7 @@
 (dwim/defdwim ->GetStorageLayout
   {:facade    gcp.storage-control/get-storage-layout
    :cmd       :gcp.storage-control.core/GetStorageLayout
+   :returns   {:schema :gcp.storage.control.v2/StorageLayout}
    :arities   GetStorageLayout-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetStorageLayout))
@@ -1007,6 +1021,7 @@
 (dwim/defdwim ->PauseAnywhereCache
   {:facade    gcp.storage-control/pause-anywhere-cache
    :cmd       :gcp.storage-control.core/PauseAnywhereCache
+   :returns   {:schema :gcp.storage.control.v2/AnywhereCache}
    :arities   PauseAnywhereCache-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/PauseAnywhereCache))
@@ -1032,7 +1047,7 @@
 (dwim/defdwim ->RenameFolderAsync
   {:facade    gcp.storage-control/rename-folder-async
    :cmd       :gcp.storage-control.core/RenameFolderAsync
-   :returns   {:schema :gcp.storage.control.v2/Folder :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/RenameFolderMetadata)"}
+   :returns   {:future :operation-future :schema :gcp.storage.control.v2/Folder :metadata :gcp.storage.control.v2/RenameFolderMetadata}
    :arities   RenameFolderAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/RenameFolderAsync))
@@ -1060,6 +1075,7 @@
 (dwim/defdwim ->ResumeAnywhereCache
   {:facade    gcp.storage-control/resume-anywhere-cache
    :cmd       :gcp.storage-control.core/ResumeAnywhereCache
+   :returns   {:schema :gcp.storage.control.v2/AnywhereCache}
    :arities   ResumeAnywhereCache-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/ResumeAnywhereCache))
@@ -1163,7 +1179,7 @@
 (dwim/defdwim ->UpdateAnywhereCacheAsync
   {:facade    gcp.storage-control/update-anywhere-cache-async
    :cmd       :gcp.storage-control.core/UpdateAnywhereCacheAsync
-   :returns   {:schema :gcp.storage.control.v2/AnywhereCache :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateAnywhereCacheMetadata)"}
+   :returns   {:future :operation-future :schema :gcp.storage.control.v2/AnywhereCache :metadata :gcp.storage.control.v2/UpdateAnywhereCacheMetadata}
    :arities   UpdateAnywhereCacheAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/UpdateAnywhereCacheAsync))
@@ -1191,6 +1207,7 @@
 (dwim/defdwim ->UpdateFolderIntelligenceConfig
   {:facade    gcp.storage-control/update-folder-intelligence-config
    :cmd       :gcp.storage-control.core/UpdateFolderIntelligenceConfig
+   :returns   {:schema :gcp.storage.control.v2/IntelligenceConfig}
    :arities   UpdateFolderIntelligenceConfig-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/UpdateFolderIntelligenceConfig))
@@ -1216,6 +1233,7 @@
 (dwim/defdwim ->UpdateManagedFolder
   {:facade    gcp.storage-control/update-managed-folder
    :cmd       :gcp.storage-control.core/UpdateManagedFolder
+   :returns   {:schema :gcp.storage.control.v2/ManagedFolder}
    :arities   UpdateManagedFolder-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/UpdateManagedFolder))
@@ -1241,6 +1259,7 @@
 (dwim/defdwim ->UpdateOrganizationIntelligenceConfig
   {:facade    gcp.storage-control/update-organization-intelligence-config
    :cmd       :gcp.storage-control.core/UpdateOrganizationIntelligenceConfig
+   :returns   {:schema :gcp.storage.control.v2/IntelligenceConfig}
    :arities   UpdateOrganizationIntelligenceConfig-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/UpdateOrganizationIntelligenceConfig))
@@ -1266,6 +1285,7 @@
 (dwim/defdwim ->UpdateProjectIntelligenceConfig
   {:facade    gcp.storage-control/update-project-intelligence-config
    :cmd       :gcp.storage-control.core/UpdateProjectIntelligenceConfig
+   :returns   {:schema :gcp.storage.control.v2/IntelligenceConfig}
    :arities   UpdateProjectIntelligenceConfig-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/UpdateProjectIntelligenceConfig))
@@ -1291,7 +1311,7 @@
 (dwim/defdwim ->UpdateRapidCacheAsync
   {:facade    gcp.storage-control/update-rapid-cache-async
    :cmd       :gcp.storage-control.core/UpdateRapidCacheAsync
-   :returns   {:schema :gcp.storage.control.v2/RapidCache :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateRapidCacheMetadata)"}
+   :returns   {:future :operation-future :schema :gcp.storage.control.v2/RapidCache :metadata :gcp.storage.control.v2/UpdateRapidCacheMetadata}
    :arities   UpdateRapidCacheAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/UpdateRapidCacheAsync))
@@ -1319,6 +1339,7 @@
 (dwim/defdwim ->ViewObjectFullContext
   {:facade    gcp.storage-control/view-object-full-context
    :cmd       :gcp.storage-control.core/ViewObjectFullContext
+   :returns   {:schema :gcp.storage.control.v2/ObjectFullContext}
    :arities   ViewObjectFullContext-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/ViewObjectFullContext))

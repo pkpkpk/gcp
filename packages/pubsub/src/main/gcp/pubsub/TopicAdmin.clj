@@ -253,6 +253,7 @@
 (dwim/defdwim ->TopicList
               {:facade    gcp.pubsub/list-topics
                :cmd       :gcp.pubsub.TopicAdmin/TopicList
+               :returns   {:collection :lazy-seq, :schema :gcp.pubsub.v1/Topic}
                :arities   TopicList-arities
                :normalize (fn [{:keys [cmd client project projectName request]}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicList))
@@ -298,6 +299,7 @@
 (dwim/defdwim ->TopicGet
               {:facade    gcp.pubsub/get-topic
                :cmd       :gcp.pubsub.TopicAdmin/TopicGet
+               :returns   {:schema :gcp.pubsub.v1/Topic, :nullable? true}
                :arities   TopicGet-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicGet))
@@ -335,6 +337,7 @@
 (dwim/defdwim ->TopicListSubscriptions
               {:facade    gcp.pubsub/list-topic-subscriptions
                :cmd       :gcp.pubsub.TopicAdmin/TopicListSubscriptions
+               :returns   {:collection :lazy-seq, :schema :string, :nullable? true}
                :arities   TopicListSubscriptions-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicListSubscriptions))
@@ -372,6 +375,7 @@
 (dwim/defdwim ->TopicCreate
               {:facade    gcp.pubsub/create-topic
                :cmd       :gcp.pubsub.TopicAdmin/TopicCreate
+               :returns   {:schema :gcp.pubsub.v1/Topic}
                :arities   TopicCreate-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicCreate))
@@ -407,6 +411,7 @@
 (dwim/defdwim ->TopicDelete
               {:facade    gcp.pubsub/delete-topic
                :cmd       :gcp.pubsub.TopicAdmin/TopicDelete
+               :returns   {:schema :nil}
                :arities   TopicDelete-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicDelete))
@@ -440,6 +445,7 @@
 (dwim/defdwim ->TopicUpdate
               {:facade    gcp.pubsub/update-topic
                :cmd       :gcp.pubsub.TopicAdmin/TopicUpdate
+               :returns   {:schema :gcp.pubsub.v1/Topic}
                :arities   TopicUpdate-arities
                :normalize (fn [{:keys [cmd client request topic updateMask]}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicUpdate))
@@ -485,6 +491,7 @@
 (dwim/defdwim ->TopicPublish
               {:facade    gcp.pubsub/publish
                :cmd       :gcp.pubsub.TopicAdmin/TopicPublish
+               :returns   {:schema :gcp.pubsub.v1/PublishResponse}
                :arities   TopicPublish-arities
                :normalize (fn [{:keys [cmd client request messages] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicPublish))
@@ -520,6 +527,7 @@
 (dwim/defdwim ->TopicListSnapshots
               {:facade    gcp.pubsub/list-topic-snapshots
                :cmd       :gcp.pubsub.TopicAdmin/TopicListSnapshots
+               :returns   {:collection :lazy-seq, :schema :string, :nullable? true}
                :arities   TopicListSnapshots-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicListSnapshots))
@@ -570,6 +578,7 @@
 (dwim/defdwim ->SubscriptionDetach
               {:facade    gcp.pubsub/detach-subscription
                :cmd       :gcp.pubsub.TopicAdmin/SubscriptionDetach
+               :returns   {:schema :gcp.pubsub.v1/DetachSubscriptionResponse}
                :arities   SubscriptionDetach-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/SubscriptionDetach))
@@ -604,6 +613,7 @@
 (dwim/defdwim ->TopicGetIamPolicy
               {:facade    gcp.pubsub/get-topic-iam-policy
                :cmd       :gcp.pubsub.TopicAdmin/TopicGetIamPolicy
+               :returns   {:schema :gcp.foreign.com.google.iam.v1/Policy}
                :arities   TopicGetIamPolicy-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicGetIamPolicy))
@@ -640,6 +650,7 @@
 (dwim/defdwim ->TopicSetIamPolicy
               {:facade    gcp.pubsub/set-topic-iam-policy
                :cmd       :gcp.pubsub.TopicAdmin/TopicSetIamPolicy
+               :returns   {:schema :gcp.foreign.com.google.iam.v1/Policy}
                :arities   TopicSetIamPolicy-arities
                :normalize (fn [{:keys [cmd client request policy] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicSetIamPolicy))
@@ -677,6 +688,7 @@
 (dwim/defdwim ->TopicTestIamPermissions
               {:facade    gcp.pubsub/test-topic-iam-permissions
                :cmd       :gcp.pubsub.TopicAdmin/TopicTestIamPermissions
+               :returns   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}
                :arities   TopicTestIamPermissions-arities
                :normalize (fn [{:keys [cmd client request permissions] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.TopicAdmin/TopicTestIamPermissions))

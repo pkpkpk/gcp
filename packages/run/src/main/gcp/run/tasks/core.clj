@@ -99,7 +99,7 @@
    :cmd         :gcp.run.tasks.core/ListTasks
    :group       :tasks
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.run.v2/Task}
+   :returns     {:collection :lazy-seq :schema :gcp.run.v2/Task}
    :java/method {:class "com.google.cloud.run.v2.TasksClient" :method "listTasks"}
    :arities     ListTasks-arities
    :normalize   (fn [{:keys [cmd client request parent]}]

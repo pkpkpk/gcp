@@ -208,7 +208,7 @@
    :cmd         :gcp.tasks.core/BatchCreateTasksAsync
    :group       :tasks
    :semantics   #{:async :create}
-   :returns     {:schema :gcp.tasks.v2/BatchCreateTasksResponse :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.tasks.v2/BatchCreateTasksMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.tasks.v2/BatchCreateTasksResponse :metadata :gcp.tasks.v2/BatchCreateTasksMetadata}
    :java/method {:class "com.google.cloud.tasks.v2.CloudTasksClient" :method "batchCreateTasksAsync"}
    :arities     BatchCreateTasksAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -239,7 +239,7 @@
    :cmd         :gcp.tasks.core/BatchDeleteTasksAsync
    :group       :tasks
    :semantics   #{:async :destructive}
-   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.tasks.v2/BatchDeleteTasksMetadata)"
+   :returns     {:future :operation-future :schema :nil :metadata :gcp.tasks.v2/BatchDeleteTasksMetadata}
    :java/method {:class "com.google.cloud.tasks.v2.CloudTasksClient" :method "batchDeleteTasksAsync"}
    :arities     BatchDeleteTasksAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -330,7 +330,7 @@
    :cmd         :gcp.tasks.core/DeleteQueue
    :group       :queues
    :semantics   #{:sync :blocking :destructive}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.cloud.tasks.v2.CloudTasksClient" :method "deleteQueue"}
    :arities     DeleteQueue-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -361,7 +361,7 @@
    :cmd         :gcp.tasks.core/DeleteTask
    :group       :tasks
    :semantics   #{:sync :blocking :destructive}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.cloud.tasks.v2.CloudTasksClient" :method "deleteTask"}
    :arities     DeleteTask-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -545,7 +545,7 @@
    :cmd         :gcp.tasks.core/ListLocations
    :group       :locations
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.foreign.com.google.cloud.location/Location}
+   :returns     {:collection :lazy-seq :schema :gcp.foreign.com.google.cloud.location/Location}
    :java/method {:class "com.google.cloud.tasks.v2.CloudTasksClient" :method "listLocations"}
    :arities     ListLocations-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -576,7 +576,7 @@
    :cmd         :gcp.tasks.core/ListQueues
    :group       :queues
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.tasks.v2/Queue}
+   :returns     {:collection :lazy-seq :schema :gcp.tasks.v2/Queue}
    :java/method {:class "com.google.cloud.tasks.v2.CloudTasksClient" :method "listQueues"}
    :arities     ListQueues-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -607,7 +607,7 @@
    :cmd         :gcp.tasks.core/ListTasks
    :group       :tasks
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.tasks.v2/Task}
+   :returns     {:collection :lazy-seq :schema :gcp.tasks.v2/Task}
    :java/method {:class "com.google.cloud.tasks.v2.CloudTasksClient" :method "listTasks"}
    :arities     ListTasks-arities
    :normalize   (fn [{:keys [cmd client request parent]}]

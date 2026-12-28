@@ -1,0 +1,26 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.tasks
+    {batch-create-tasks-async {:arities {}},
+     batch-delete-tasks-async {:arities {}},
+     create-queue {:arities {}},
+     create-task {:arities {}},
+     delete-queue {:arities {}},
+     delete-task {:arities {}},
+     get-cmek-config {:arities {}},
+     get-iam-policy {:arities {}},
+     get-location {:arities {}},
+     get-queue {:arities {}},
+     get-task {:arities {}},
+     list-locations {:arities {}},
+     list-queues {:arities {}},
+     list-tasks {:arities {}},
+     pause-queue {:arities {}},
+     purge-queue {:arities {}},
+     resume-queue {:arities {}},
+     run-task {:arities {}},
+     set-iam-policy {:arities {}},
+     test-iam-permissions {:arities {}},
+     update-cmek-config {:arities {}},
+     update-queue {:arities {}}}}}}}

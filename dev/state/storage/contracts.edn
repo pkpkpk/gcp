@@ -1,0 +1,1615 @@
+{gcp.storage/batch
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/Batch]]]
+    [:client [:catn [:client :gcp.storage/client]]]
+    [:ops [:catn [:ops :gcp.storage/batch-ops]]]],
+   2
+   [:catn
+    [:client :gcp.storage/client]
+    [:ops :gcp.storage/batch-ops]]},
+  :returns
+  {:schema :any,
+   :doc
+   "StorageBatch handle when :ops is empty, otherwise vector of EDN BlobInfo or boolean results."}},
+ gcp.storage/blob-appendable-upload
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobAppendableUpload]]]
+    [:blobInfo [:catn [:blobInfo :gcp.storage/BlobInfo]]]],
+   2
+   [:altn
+    [:client-info
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]]]
+    [:info-cfg
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:uploadConfig :gcp.storage/appendable-upload-config]]]],
+   3
+   [:altn
+    [:client-info-cfg
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:uploadConfig :gcp.storage/appendable-upload-config]]]
+    [:info-cfg-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:uploadConfig :gcp.storage/appendable-upload-config]
+      [:opts :gcp.storage/Storage.BlobWriteOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:uploadConfig :gcp.storage/appendable-upload-config]
+    [:opts :gcp.storage/Storage.BlobWriteOption]]},
+  :returns
+  {:handle true,
+   :class com.google.cloud.storage.BlobAppendableUpload}},
+ gcp.storage/blob-read-session
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobReadSession]]]
+    [:blobId [:catn [:blobId :gcp.storage/BlobId]]]],
+   2
+   [:altn
+    [:bucket-name
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]]]
+    [:id-opts
+     [:catn
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]
+    [:client-id
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]]]],
+   3
+   [:altn
+    [:client-bucket-name
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]]]
+    [:bucket-name-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]
+    [:client-id-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:name :non-empty-string]
+    [:opts :gcp.storage/Storage.BlobSourceOption]]},
+  :returns
+  {:handle true, :class com.google.cloud.storage.BlobReadSession}},
+ gcp.storage/blob-write-session
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobWriteSession]]]
+    [:blobInfo [:catn [:blobInfo :gcp.storage/BlobInfo]]]],
+   2
+   [:altn
+    [:info-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:opts :gcp.storage/Storage.BlobWriteOption]]]
+    [:client-info
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:opts :gcp.storage/Storage.BlobWriteOption]]},
+  :returns
+  {:handle true, :class com.google.cloud.storage.BlobWriteSession}},
+ gcp.storage/compose-blobs
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobCompose]]]
+    [:request [:catn [:request :gcp.storage/compose-request]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage/client]
+      [:request :gcp.storage/compose-request]]]
+    [:sources-target
+     [:catn
+      [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]]
+      [:target :gcp.storage/BlobInfo]]]],
+   3
+   [:altn
+    [:client-sources-target
+     [:catn
+      [:client :gcp.storage/client]
+      [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]]
+      [:target :gcp.storage/BlobInfo]]]
+    [:sources-target-opts
+     [:catn
+      [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]]
+      [:target :gcp.storage/BlobInfo]
+      [:targetOptions :gcp.storage/Storage.BlobTargetOption]]]
+    [:bucket-sources-target
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]]
+      [:targetName :non-empty-string]]]],
+   4
+   [:altn
+    [:client-sources-target-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]]
+      [:target :gcp.storage/BlobInfo]
+      [:targetOptions :gcp.storage/Storage.BlobTargetOption]]]
+    [:client-bucket-sources-target
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]]
+      [:targetName :non-empty-string]]]
+    [:bucket-sources-target-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]]
+      [:targetName :non-empty-string]
+      [:targetOptions :gcp.storage/Storage.BlobTargetOption]]]],
+   5
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:sourceBlobs [:sequential {:min 1} :gcp.storage/compose-source]]
+    [:targetName :non-empty-string]
+    [:targetOptions :gcp.storage/Storage.BlobTargetOption]]},
+  :returns {:schema :gcp.storage/BlobInfo}},
+ gcp.storage/copy-blob
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobCopy]]]
+    [:request [:catn [:request :gcp.storage/copy-request]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage/client]
+      [:request :gcp.storage/copy-request]]]
+    [:source-target
+     [:catn
+      [:source :gcp.storage/BlobId]
+      [:target :gcp.storage/copy-target]]]],
+   3
+   [:altn
+    [:client-source-target
+     [:catn
+      [:client :gcp.storage/client]
+      [:source :gcp.storage/BlobId]
+      [:target :gcp.storage/copy-target]]]
+    [:source-target-opts
+     [:catn
+      [:source :gcp.storage/BlobId]
+      [:target :gcp.storage/copy-target]
+      [:targetOptions :gcp.storage/Storage.BlobTargetOption]]]],
+   4
+   [:altn
+    [:client-source-target-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:source :gcp.storage/BlobId]
+      [:target :gcp.storage/copy-target]
+      [:targetOptions :gcp.storage/Storage.BlobTargetOption]]]
+    [:bucket-names
+     [:catn
+      [:sourceBucket :gcp.storage/bucket-name]
+      [:sourceName :non-empty-string]
+      [:targetBucket :gcp.storage/bucket-name]
+      [:targetName :non-empty-string]]]],
+   5
+   [:catn
+    [:client :gcp.storage/client]
+    [:sourceBucket :gcp.storage/bucket-name]
+    [:sourceName :non-empty-string]
+    [:targetBucket :gcp.storage/bucket-name]
+    [:targetName :non-empty-string]]},
+  :returns {:handle true, :class com.google.cloud.storage.CopyWriter}},
+ gcp.storage/create-acl
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/AclCreate]],
+   2
+   [:altn
+    [:blobId-acl
+     [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
+    [:bucket-acl
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:acl :gcp.storage/Acl]]]],
+   3
+   [:altn
+    [:client-blobId-acl
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:acl :gcp.storage/Acl]]]
+    [:client-bucket-acl
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:acl :gcp.storage/Acl]]]
+    [:bucket-acl-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:acl :gcp.storage/Acl]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:acl :gcp.storage/Acl]
+    [:opts :gcp.storage/Storage.BucketSourceOption]]},
+  :returns {:schema :gcp.storage/Acl}},
+ gcp.storage/create-blob
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobCreate]]]
+    [:blobInfo [:catn [:blobInfo :gcp.storage/BlobInfo]]]],
+   2
+   [:altn
+    [:info-content
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content :gcp.storage/blob-content]]]
+    [:info-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:opts :gcp.storage/blob-create-opts]]]
+    [:client-info
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]]]],
+   3
+   [:altn
+    [:client-info-content
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content :gcp.storage/blob-content]]]
+    [:client-info-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:opts :gcp.storage/blob-create-opts]]]
+    [:info-content-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content :gcp.storage/blob-content]
+      [:opts :gcp.storage/blob-create-opts]]]
+    [:info-source-buf
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content :gcp.storage/blob-stream-source]
+      [:bufferSize :int]]]],
+   4
+   [:altn
+    [:client-info-content-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content :gcp.storage/blob-content]
+      [:opts :gcp.storage/blob-create-opts]]]
+    [:info-content-off-len
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content bytes?]
+      [:offset :int]
+      [:length :int]]]
+    [:client-info-source-buf
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content :gcp.storage/blob-stream-source]
+      [:bufferSize :int]]]
+    [:info-source-buf-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content :gcp.storage/blob-stream-source]
+      [:bufferSize :int]
+      [:opts :gcp.storage/Storage.BlobWriteOption]]]],
+   5
+   [:altn
+    [:client-info-content-off-len
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content bytes?]
+      [:offset :int]
+      [:length :int]]]
+    [:info-content-off-len-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content bytes?]
+      [:offset :int]
+      [:length :int]
+      [:opts :gcp.storage/Storage.BlobTargetOption]]]
+    [:client-info-source-buf-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:content :gcp.storage/blob-stream-source]
+      [:bufferSize :int]
+      [:opts :gcp.storage/Storage.BlobWriteOption]]]],
+   6
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:content bytes?]
+    [:offset :int]
+    [:length :int]
+    [:opts :gcp.storage/Storage.BlobTargetOption]]},
+  :returns {:schema :gcp.storage/BlobInfo}},
+ gcp.storage/create-bucket
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BucketCreate]]]
+    [:bucketInfo [:catn [:bucketInfo :gcp.storage/BucketInfo]]]],
+   2
+   [:altn
+    [:info-opts
+     [:catn
+      [:bucketInfo :gcp.storage/BucketInfo]
+      [:opts :gcp.storage/Storage.BucketTargetOption]]]
+    [:client-info
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucketInfo :gcp.storage/BucketInfo]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucketInfo :gcp.storage/BucketInfo]
+    [:opts :gcp.storage/Storage.BucketTargetOption]]},
+  :returns {:schema :gcp.storage/BucketInfo}},
+ gcp.storage/create-default-acl
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/DefaultAclCreate]],
+   2
+   [:catn [:bucket :gcp.storage/bucket-name] [:acl :gcp.storage/Acl]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:acl :gcp.storage/Acl]]},
+  :returns {:schema :gcp.storage/Acl}},
+ gcp.storage/create-hmac-key
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/HmacKeyCreate]]]
+    [:serviceAccount
+     [:catn [:serviceAccount :gcp.storage/ServiceAccount]]]],
+   2
+   [:altn
+    [:sa-opts
+     [:catn
+      [:serviceAccount :gcp.storage/ServiceAccount]
+      [:opts :gcp.storage/Storage.CreateHmacKeyOption]]]
+    [:client-sa
+     [:catn
+      [:client :gcp.storage/client]
+      [:serviceAccount :gcp.storage/ServiceAccount]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:serviceAccount :gcp.storage/ServiceAccount]
+    [:opts :gcp.storage/Storage.CreateHmacKeyOption]]},
+  :returns {:schema :gcp.storage/HmacKey}},
+ gcp.storage/create-notification
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/NotificationCreate]],
+   2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:notificationInfo :gcp.storage/NotificationInfo]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:notificationInfo :gcp.storage/NotificationInfo]]},
+  :returns {:schema :gcp.storage/NotificationInfo}},
+ gcp.storage/delete-acl
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/AclDelete]],
+   2
+   [:altn
+    [:blobId-entity
+     [:catn
+      [:blobId :gcp.storage/BlobId]
+      [:entity :gcp.storage/Acl.Entity]]]
+    [:bucket-entity
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:entity :gcp.storage/Acl.Entity]]]],
+   3
+   [:altn
+    [:client-blobId-entity
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:entity :gcp.storage/Acl.Entity]]]
+    [:client-bucket-entity
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:entity :gcp.storage/Acl.Entity]]]
+    [:bucket-entity-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:entity :gcp.storage/Acl.Entity]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:entity :gcp.storage/Acl.Entity]
+    [:opts :gcp.storage/Storage.BucketSourceOption]]},
+  :returns {:schema :boolean}},
+ gcp.storage/delete-blob
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobDelete]]]
+    [:blobId [:catn [:blobId :gcp.storage/BlobId]]]],
+   2
+   [:altn
+    [:bucket-name
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]]]
+    [:id-opts
+     [:catn
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]
+    [:client-id
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]]]],
+   3
+   [:altn
+    [:client-bucket-name
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]]]
+    [:bucket-name-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]
+    [:client-id-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:name :non-empty-string]
+    [:opts :gcp.storage/Storage.BlobSourceOption]]},
+  :returns {:schema :boolean}},
+ gcp.storage/delete-bucket
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BucketDelete]]]
+    [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]],
+   2
+   [:altn
+    [:bucket-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]]
+    [:client-bucket
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:opts :gcp.storage/Storage.BucketSourceOption]]},
+  :returns {:schema :boolean}},
+ gcp.storage/delete-default-acl
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/DefaultAclDelete]],
+   2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:entity :gcp.storage/Acl.Entity]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:entity :gcp.storage/Acl.Entity]]},
+  :returns {:schema :boolean}},
+ gcp.storage/delete-hmac-key
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/HmacKeyDelete]]]
+    [:hmacKeyMetadata
+     [:catn [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]]]],
+   2
+   [:altn
+    [:meta-opts
+     [:catn
+      [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
+      [:opts :gcp.storage/Storage.DeleteHmacKeyOption]]]
+    [:client-meta
+     [:catn
+      [:client :gcp.storage/client]
+      [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
+    [:opts :gcp.storage/Storage.DeleteHmacKeyOption]]},
+  :returns {:schema :boolean}},
+ gcp.storage/delete-many-blobs
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobDeleteMany]]]
+    [:blobIds [:catn [:blobIds [:sequential :gcp.storage/BlobId]]]]],
+   2
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobIds [:sequential :gcp.storage/BlobId]]]},
+  :returns {:collection :sequential, :schema :boolean}},
+ gcp.storage/delete-notification
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/NotificationDelete]],
+   2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:notificationId :non-empty-string]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:notificationId :non-empty-string]]},
+  :returns {:schema :boolean}},
+ gcp.storage/download-blob
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/BlobDownload]],
+   2
+   [:catn
+    [:blobId :gcp.storage/BlobId]
+    [:destination :gcp.storage/blob-destination]],
+   3
+   [:altn
+    [:client-id-dest
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:destination :gcp.storage/blob-destination]]]
+    [:id-dest-opts
+     [:catn
+      [:blobId :gcp.storage/BlobId]
+      [:destination :gcp.storage/blob-destination]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobId :gcp.storage/BlobId]
+    [:destination :gcp.storage/blob-destination]
+    [:opts :gcp.storage/Storage.BlobSourceOption]]},
+  :returns {:schema :nil}},
+ gcp.storage/get-acl
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/AclGet]],
+   2
+   [:altn
+    [:blobId-entity
+     [:catn
+      [:blobId :gcp.storage/BlobId]
+      [:entity :gcp.storage/Acl.Entity]]]
+    [:bucket-entity
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:entity :gcp.storage/Acl.Entity]]]],
+   3
+   [:altn
+    [:client-blobId-entity
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:entity :gcp.storage/Acl.Entity]]]
+    [:client-bucket-entity
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:entity :gcp.storage/Acl.Entity]]]
+    [:bucket-entity-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:entity :gcp.storage/Acl.Entity]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:entity :gcp.storage/Acl.Entity]
+    [:opts :gcp.storage/Storage.BucketSourceOption]]},
+  :returns {:schema :gcp.storage/Acl, :nullable? true}},
+ gcp.storage/get-blob
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobGet]]]
+    [:blobId [:catn [:blobId :gcp.storage/BlobId]]]],
+   2
+   [:altn
+    [:bucket-name
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]]]
+    [:id-opts
+     [:catn
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobGetOption]]]
+    [:client-id
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]]]],
+   3
+   [:altn
+    [:client-bucket-name
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]]]
+    [:bucket-name-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobGetOption]]]
+    [:client-id-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobGetOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:name :non-empty-string]
+    [:opts :gcp.storage/Storage.BlobGetOption]]},
+  :returns {:schema :gcp.storage/BlobInfo, :nullable? true}},
+ gcp.storage/get-bucket
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BucketGet]]]
+    [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]],
+   2
+   [:altn
+    [:bucket-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:opts :gcp.storage/Storage.BucketGetOption]]]
+    [:client-bucket
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:opts :gcp.storage/Storage.BucketGetOption]]},
+  :returns {:schema :gcp.storage/BucketInfo, :nullable? true}},
+ gcp.storage/get-default-acl
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/DefaultAclGet]],
+   2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:entity :gcp.storage/Acl.Entity]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:entity :gcp.storage/Acl.Entity]]},
+  :returns {:schema :gcp.storage/Acl, :nullable? true}},
+ gcp.storage/get-hmac-key
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/HmacKeyGet]]]
+    [:accessId [:catn [:accessId :non-empty-string]]]],
+   2
+   [:altn
+    [:id-opts
+     [:catn
+      [:accessId :non-empty-string]
+      [:opts :gcp.storage/Storage.GetHmacKeyOption]]]
+    [:client-id
+     [:catn
+      [:client :gcp.storage/client]
+      [:accessId :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:accessId :non-empty-string]
+    [:opts :gcp.storage/Storage.GetHmacKeyOption]]},
+  :returns
+  {:schema :gcp.storage/HmacKey.HmacKeyMetadata, :nullable? true}},
+ gcp.storage/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/IamPolicyGet]]]
+    [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]],
+   2
+   [:altn
+    [:bucket-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]]
+    [:client-bucket
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:opts :gcp.storage/Storage.BucketSourceOption]]},
+  :returns
+  {:schema :gcp.foreign.com.google.cloud/Policy, :nullable? true}},
+ gcp.storage/get-many-blobs
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobGetMany]]]
+    [:blobIds [:catn [:blobIds [:sequential :gcp.storage/BlobId]]]]],
+   2
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobIds [:sequential :gcp.storage/BlobId]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.storage/BlobInfo}},
+ gcp.storage/get-notification
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/NotificationGet]],
+   2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:notificationId :non-empty-string]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:notificationId :non-empty-string]]},
+  :returns {:schema :gcp.storage/NotificationInfo, :nullable? true}},
+ gcp.storage/get-service-account
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/ServiceAccountGet]]]
+    [:project [:catn [:projectId :non-empty-string]]]],
+   2
+   [:catn
+    [:client :gcp.storage/client]
+    [:projectId :non-empty-string]]},
+  :returns {:schema :gcp.storage/ServiceAccount}},
+ gcp.storage/list-acls
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/AclList]]]
+    [:blobId [:catn [:blobId :gcp.storage/BlobId]]]
+    [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]],
+   2
+   [:altn
+    [:client-blobId
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]]]
+    [:client-bucket
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]]]
+    [:bucket-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:opts :gcp.storage/Storage.BucketSourceOption]]},
+  :returns {:collection :lazy-seq, :schema :gcp.storage/Acl}},
+ gcp.storage/list-blobs
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobList]]]
+    [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]],
+   2
+   [:altn
+    [:bucket-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:opts :gcp.storage/Storage.BlobListOption]]]
+    [:client-bucket
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:opts :gcp.storage/Storage.BlobListOption]]},
+  :returns {:collection :lazy-seq, :schema :gcp.storage/BlobInfo}},
+ gcp.storage/list-buckets
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BucketList]]]
+    [:opts [:catn [:opts :gcp.storage/Storage.BucketListOption]]]
+    [:client [:catn [:client :gcp.storage/client]]]],
+   2
+   [:catn
+    [:client :gcp.storage/client]
+    [:opts :gcp.storage/Storage.BucketListOption]]},
+  :returns {:collection :lazy-seq, :schema :gcp.storage/BucketInfo}},
+ gcp.storage/list-default-acls
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/DefaultAclList]]]
+    [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]],
+   2
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]]},
+  :returns {:collection :lazy-seq, :schema :gcp.storage/Acl}},
+ gcp.storage/list-hmac-keys
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/HmacKeysList]]]
+    [:opts [:catn [:opts :gcp.storage/Storage.ListHmacKeysOption]]]
+    [:client [:catn [:client :gcp.storage/client]]]],
+   2
+   [:catn
+    [:client :gcp.storage/client]
+    [:opts :gcp.storage/Storage.ListHmacKeysOption]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.storage/HmacKey.HmacKeyMetadata}},
+ gcp.storage/list-notifications
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/NotificationsList]]]
+    [:bucket [:catn [:bucket :gcp.storage/bucket-name]]]],
+   2
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.storage/NotificationInfo}},
+ gcp.storage/lock-retention-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BucketLockRetentionPolicy]]]
+    [:bucketInfo [:catn [:bucketInfo :gcp.storage/BucketInfo]]]],
+   2
+   [:altn
+    [:info-opts
+     [:catn
+      [:bucketInfo :gcp.storage/BucketInfo]
+      [:opts :gcp.storage/Storage.BucketTargetOption]]]
+    [:client-info
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucketInfo :gcp.storage/BucketInfo]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucketInfo :gcp.storage/BucketInfo]
+    [:opts :gcp.storage/Storage.BucketTargetOption]]},
+  :returns {:schema :gcp.storage/BucketInfo}},
+ gcp.storage/move-blob
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobMove]]]
+    [:request
+     [:catn [:request :gcp.storage/Storage.MoveBlobRequest]]]],
+   2
+   [:catn
+    [:client :gcp.storage/client]
+    [:request :gcp.storage/Storage.MoveBlobRequest]]},
+  :returns {:schema :gcp.storage/BlobInfo}},
+ gcp.storage/read-blob
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobRead]]]
+    [:blobId [:catn [:blobId :gcp.storage/BlobId]]]],
+   2
+   [:altn
+    [:bucket-name
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]]]
+    [:id-opts
+     [:catn
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]
+    [:client-id
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]]]],
+   3
+   [:altn
+    [:client-bucket-name
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]]]
+    [:bucket-name-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]
+    [:client-id-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:name :non-empty-string]
+    [:opts :gcp.storage/Storage.BlobSourceOption]]},
+  :returns {:schema :bytes}},
+ gcp.storage/reader
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobReader]]]
+    [:blobId [:catn [:blobId :gcp.storage/BlobId]]]],
+   2
+   [:altn
+    [:bucket-name
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]]]
+    [:id-opts
+     [:catn
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]
+    [:client-id
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]]]],
+   3
+   [:altn
+    [:client-bucket-name
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]]]
+    [:bucket-name-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:name :non-empty-string]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]
+    [:client-id-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobSourceOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:name :non-empty-string]
+    [:opts :gcp.storage/Storage.BlobSourceOption]]},
+  :returns {:handle true, :class com.google.cloud.ReadChannel}},
+ gcp.storage/restore-blob
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobRestore]]]
+    [:blobId [:catn [:blobId :gcp.storage/BlobId]]]],
+   2
+   [:altn
+    [:id-opts
+     [:catn
+      [:blobId :gcp.storage/BlobId]
+      [:opts :gcp.storage/Storage.BlobRestoreOption]]]
+    [:client-id
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobId :gcp.storage/BlobId]
+    [:opts :gcp.storage/Storage.BlobRestoreOption]]},
+  :returns {:schema :gcp.storage/BlobInfo}},
+ gcp.storage/set-iam-policy
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/IamPolicySet]],
+   2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:policy :gcp.foreign.com.google.cloud/Policy]],
+   3
+   [:altn
+    [:bucket-policy-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:policy :gcp.foreign.com.google.cloud/Policy]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]]
+    [:client-bucket-policy
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:policy :gcp.foreign.com.google.cloud/Policy]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:policy :gcp.foreign.com.google.cloud/Policy]
+    [:opts :gcp.storage/Storage.BucketSourceOption]]},
+  :returns
+  {:schema :gcp.foreign.com.google.cloud/Policy, :nullable? true}},
+ gcp.storage/sign-blob-url
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/BlobSignUrl]],
+   3
+   [:catn
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:duration :int]
+    [:unit
+     [:fn
+      {:error/message
+       "not an instance of java.util.concurrent.TimeUnit",
+       :gcp/outer-type :scalar}
+      (fn [v] (instance? java.util.concurrent.TimeUnit v))]]],
+   4
+   [:altn
+    [:client-info-dur-unit
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit
+       [:fn
+        {:error/message
+         "not an instance of java.util.concurrent.TimeUnit",
+         :gcp/outer-type :scalar}
+        (fn [v] (instance? java.util.concurrent.TimeUnit v))]]]]
+    [:info-dur-unit-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit
+       [:fn
+        {:error/message
+         "not an instance of java.util.concurrent.TimeUnit",
+         :gcp/outer-type :scalar}
+        (fn [v] (instance? java.util.concurrent.TimeUnit v))]]
+      [:opts :gcp.storage/Storage.SignUrlOption]]]],
+   5
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:duration :int]
+    [:unit
+     [:fn
+      {:error/message
+       "not an instance of java.util.concurrent.TimeUnit",
+       :gcp/outer-type :scalar}
+      (fn [v] (instance? java.util.concurrent.TimeUnit v))]]
+    [:opts :gcp.storage/Storage.SignUrlOption]]},
+  :returns {:handle true, :class java.net.URL}},
+ gcp.storage/sign-post-policy-v4
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/BlobSignPostPolicyV4]],
+   3
+   [:catn
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:duration :int]
+    [:unit :gcp.storage/time-unit]],
+   4
+   [:altn
+    [:client-info-dur-unit
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]]]
+    [:info-dur-unit-fields
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]]]
+    [:info-dur-unit-conditions
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]]]
+    [:info-dur-unit-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:opts :gcp.storage/Storage.PostPolicyV4Option]]]],
+   5
+   [:altn
+    [:client-info-dur-unit-fields
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]]]
+    [:client-info-dur-unit-conditions
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]]]
+    [:client-info-dur-unit-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:opts :gcp.storage/Storage.PostPolicyV4Option]]]
+    [:info-dur-unit-fields-conditions
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+      [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]]]
+    [:info-dur-unit-fields-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+      [:opts :gcp.storage/Storage.PostPolicyV4Option]]]
+    [:info-dur-unit-conditions-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]
+      [:opts :gcp.storage/Storage.PostPolicyV4Option]]]],
+   6
+   [:altn
+    [:client-info-dur-unit-fields-conditions
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+      [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]]]
+    [:client-info-dur-unit-fields-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+      [:opts :gcp.storage/Storage.PostPolicyV4Option]]]
+    [:client-info-dur-unit-conditions-opts
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]
+      [:opts :gcp.storage/Storage.PostPolicyV4Option]]]
+    [:info-dur-unit-fields-conditions-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:duration :int]
+      [:unit :gcp.storage/time-unit]
+      [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+      [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]
+      [:opts :gcp.storage/Storage.PostPolicyV4Option]]]],
+   7
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:duration :int]
+    [:unit :gcp.storage/time-unit]
+    [:fields :gcp.storage/PostPolicyV4.PostFieldsV4]
+    [:conditions :gcp.storage/PostPolicyV4.PostConditionsV4]
+    [:opts :gcp.storage/Storage.PostPolicyV4Option]]},
+  :returns {:schema :gcp.storage/PostPolicyV4}},
+ gcp.storage/test-iam-permissions
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/IamPermissionsTest]],
+   2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:permissions [:sequential :string]]],
+   3
+   [:altn
+    [:bucket-perms-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:permissions [:sequential :string]]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]]
+    [:client-bucket-perms
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:permissions [:sequential :string]]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:permissions [:sequential :string]]
+    [:opts :gcp.storage/Storage.BucketSourceOption]]},
+  :returns {:collection :vector, :schema :boolean}},
+ gcp.storage/update-acl
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/AclUpdate]],
+   2
+   [:altn
+    [:blobId-acl
+     [:catn [:blobId :gcp.storage/BlobId] [:acl :gcp.storage/Acl]]]
+    [:bucket-acl
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:acl :gcp.storage/Acl]]]],
+   3
+   [:altn
+    [:client-blobId-acl
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobId :gcp.storage/BlobId]
+      [:acl :gcp.storage/Acl]]]
+    [:client-bucket-acl
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucket :gcp.storage/bucket-name]
+      [:acl :gcp.storage/Acl]]]
+    [:bucket-acl-opts
+     [:catn
+      [:bucket :gcp.storage/bucket-name]
+      [:acl :gcp.storage/Acl]
+      [:opts :gcp.storage/Storage.BucketSourceOption]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:acl :gcp.storage/Acl]
+    [:opts :gcp.storage/Storage.BucketSourceOption]]},
+  :returns {:schema :gcp.storage/Acl}},
+ gcp.storage/update-blob
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobUpdate]]]
+    [:blobInfo [:catn [:blobInfo :gcp.storage/BlobInfo]]]],
+   2
+   [:altn
+    [:info-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:opts :gcp.storage/Storage.BlobTargetOption]]]
+    [:client-info
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:opts :gcp.storage/Storage.BlobTargetOption]]},
+  :returns {:schema :gcp.storage/BlobInfo}},
+ gcp.storage/update-bucket
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BucketUpdate]]]
+    [:bucketInfo [:catn [:bucketInfo :gcp.storage/BucketInfo]]]],
+   2
+   [:altn
+    [:info-opts
+     [:catn
+      [:bucketInfo :gcp.storage/BucketInfo]
+      [:opts :gcp.storage/Storage.BucketTargetOption]]]
+    [:client-info
+     [:catn
+      [:client :gcp.storage/client]
+      [:bucketInfo :gcp.storage/BucketInfo]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucketInfo :gcp.storage/BucketInfo]
+    [:opts :gcp.storage/Storage.BucketTargetOption]]},
+  :returns {:schema :gcp.storage/BucketInfo}},
+ gcp.storage/update-default-acl
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/DefaultAclUpdate]],
+   2
+   [:catn [:bucket :gcp.storage/bucket-name] [:acl :gcp.storage/Acl]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:acl :gcp.storage/Acl]]},
+  :returns {:schema :gcp.storage/Acl}},
+ gcp.storage/update-hmac-key
+ {:arities
+  {1 [:catn [:cmd :gcp.storage/HmacKeyUpdate]],
+   2
+   [:catn
+    [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
+    [:state :gcp.storage/HmacKey.HmacKeyState]],
+   3
+   [:altn
+    [:meta-state-opts
+     [:catn
+      [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
+      [:state :gcp.storage/HmacKey.HmacKeyState]
+      [:opts :gcp.storage/Storage.UpdateHmacKeyOption]]]
+    [:client-meta-state
+     [:catn
+      [:client :gcp.storage/client]
+      [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
+      [:state :gcp.storage/HmacKey.HmacKeyState]]]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:hmacKeyMetadata :gcp.storage/HmacKey.HmacKeyMetadata]
+    [:state :gcp.storage/HmacKey.HmacKeyState]
+    [:opts :gcp.storage/Storage.UpdateHmacKeyOption]]},
+  :returns {:schema :gcp.storage/HmacKey.HmacKeyMetadata}},
+ gcp.storage/update-many-blobs
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobUpdateMany]]]
+    [:blobInfos
+     [:catn [:blobInfos [:sequential :gcp.storage/BlobInfo]]]]],
+   2
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobInfos [:sequential :gcp.storage/BlobInfo]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.storage/BlobInfo}},
+ gcp.storage/writer
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage/BlobWriter]]]
+    [:blobInfo [:catn [:blobInfo :gcp.storage/BlobInfo]]]
+    [:signedURL [:catn [:signedURL :gcp.storage/signed-url]]]],
+   2
+   [:altn
+    [:info-opts
+     [:catn
+      [:blobInfo :gcp.storage/BlobInfo]
+      [:opts :gcp.storage/Storage.BlobWriteOption]]]
+    [:client-info
+     [:catn
+      [:client :gcp.storage/client]
+      [:blobInfo :gcp.storage/BlobInfo]]]
+    [:client-url
+     [:catn
+      [:client :gcp.storage/client]
+      [:signedURL :gcp.storage/signed-url]]]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:blobInfo :gcp.storage/BlobInfo]
+    [:opts :gcp.storage/Storage.BlobWriteOption]]},
+  :returns {:handle true, :class com.google.cloud.WriteChannel}},
+ gcp.storage.multipart-upload/abort-multipart-upload
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.storage.multipart-upload.core/AbortMultipartUpload]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.multipartupload.model/AbortMultipartUploadRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage.multipart-upload.core/client]
+      [:request
+       :gcp.storage.multipartupload.model/AbortMultipartUploadRequest]]]]},
+  :returns
+  {:schema
+   :gcp.storage.multipartupload.model/AbortMultipartUploadResponse}},
+ gcp.storage.multipart-upload/complete-multipart-upload
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.storage.multipart-upload.core/CompleteMultipartUpload]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.multipartupload.model/CompleteMultipartUploadRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage.multipart-upload.core/client]
+      [:request
+       :gcp.storage.multipartupload.model/CompleteMultipartUploadRequest]]]]},
+  :returns
+  {:schema
+   :gcp.storage.multipartupload.model/CompleteMultipartUploadResponse}},
+ gcp.storage.multipart-upload/create-multipart-upload
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.storage.multipart-upload.core/CreateMultipartUpload]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.multipartupload.model/CreateMultipartUploadRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage.multipart-upload.core/client]
+      [:request
+       :gcp.storage.multipartupload.model/CreateMultipartUploadRequest]]]]},
+  :returns
+  {:schema
+   :gcp.storage.multipartupload.model/CreateMultipartUploadResponse}},
+ gcp.storage.multipart-upload/list-multipart-uploads
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.storage.multipart-upload.core/ListMultipartUploads]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.multipartupload.model/ListMultipartUploadsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage.multipart-upload.core/client]
+      [:request
+       :gcp.storage.multipartupload.model/ListMultipartUploadsRequest]]]]},
+  :returns
+  {:schema
+   :gcp.storage.multipartupload.model/ListMultipartUploadsResponse}},
+ gcp.storage.multipart-upload/list-parts
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage.multipart-upload.core/ListParts]]]
+    [:listPartsRequest
+     [:catn
+      [:listPartsRequest
+       :gcp.storage.multipartupload.model/ListPartsRequest]]]],
+   2
+   [:altn
+    [:client-listPartsRequest
+     [:catn
+      [:client :gcp.storage.multipart-upload.core/client]
+      [:listPartsRequest
+       :gcp.storage.multipartupload.model/ListPartsRequest]]]]},
+  :returns
+  {:schema :gcp.storage.multipartupload.model/ListPartsResponse}},
+ gcp.storage.multipart-upload/upload-part
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage.multipart-upload.core/UploadPart]]]],
+   2
+   [:altn
+    [:params
+     [:catn
+      [:request :gcp.storage.multipartupload.model/UploadPartRequest]
+      [:requestBody :gcp.storage/RequestBody]]]],
+   3
+   [:altn
+    [:client-params
+     [:catn
+      [:client :gcp.storage.multipart-upload.core/client]
+      [:request :gcp.storage.multipartupload.model/UploadPartRequest]
+      [:requestBody :gcp.storage/RequestBody]]]]},
+  :returns
+  {:schema :gcp.storage.multipartupload.model/UploadPartResponse}},
+ gcp.storage.transfer-manager/download-blobs
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage.transfer-manager.core/DownloadBlobs]]]],
+   2
+   [:altn
+    [:params
+     [:catn
+      [:blobs [:sequential :gcp.storage/BlobInfo]]
+      [:config :gcp.storage.transfermanager/ParallelDownloadConfig]]]],
+   3
+   [:altn
+    [:client-params
+     [:catn
+      [:client :gcp.storage.transfer-manager.core/client]
+      [:blobs [:sequential :gcp.storage/BlobInfo]]
+      [:config
+       :gcp.storage.transfermanager/ParallelDownloadConfig]]]]},
+  :returns {:schema :gcp.storage.transfermanager/DownloadJob}},
+ gcp.storage.transfer-manager/upload-files
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage.transfer-manager.core/UploadFiles]]]],
+   2
+   [:altn
+    [:params
+     [:catn
+      [:files
+       [:sequential
+        [:ref :gcp.storage.transfer-manager.core/file-path]]]
+      [:config :gcp.storage.transfermanager/ParallelUploadConfig]]]],
+   3
+   [:altn
+    [:client-params
+     [:catn
+      [:client :gcp.storage.transfer-manager.core/client]
+      [:files
+       [:sequential
+        [:ref :gcp.storage.transfer-manager.core/file-path]]]
+      [:config :gcp.storage.transfermanager/ParallelUploadConfig]]]]},
+  :returns {:schema :gcp.storage.transfermanager/UploadJob}}}

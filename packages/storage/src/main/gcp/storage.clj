@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage
-  {:gcp.dev/facade-hash "09c7fcc1-4781-5132-a79d-ba1914716527"}
+  {:gcp.dev/facade-hash "26140358-aad9-5558-a095-a6edd2d69456"}
   (:require
    [gcp.storage.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -48,6 +49,9 @@ Parameters:
   <cmd>    :gcp.storage/Batch — {:op {:= :gcp.storage/Batch} (opt), :ops :gcp.storage/batch-ops (opt), :storage :gcp.storage/client (opt)}
   <ops>    :gcp.storage/batch-ops
 
+Returns:
+  :any — StorageBatch handle when :ops is empty, otherwise vector of EDN BlobInfo or boolean results..
+
 Examples:
   ;; Batch delete and get operations in a single RPC request
   (gcp.storage/batch [{:op :delete :blobId {:bucket \"my-bucket\" :name \"old.json\"}} {:op :get :blobId {:bucket \"my-bucket\" :name \"new.json\"}}])
@@ -63,8 +67,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"batch\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->Batch (vec args))))
+  {:gcp/cmd :gcp.storage/Batch}
+  ([]
+   (g/check-return! (:returns core/Batch-command)
+                    (core/execute! (core/->Batch []))))
+  ([cmd]
+   (g/check-return! (:returns core/Batch-command)
+                    (core/execute! (core/->Batch [cmd]))))
+  ([client ops]
+   (g/check-return! (:returns core/Batch-command)
+                    (core/execute! (core/->Batch [client ops])))))
 
 (defn blob-appendable-upload
   "Creates a new appendable upload session (`BlobAppendableUpload`) for the specified blob metadata and options.
@@ -114,6 +126,9 @@ Parameters:
                    :userProject            :string (opt) — Returns an option for blob's billing user project.
   <uploadConfig> :gcp.storage/appendable-upload-config — A BlobAppendableUploadConfig instance or :gcp.storage/BlobAppendableUploadConfig map.
 
+Returns:
+  handle com.google.cloud.storage.BlobAppendableUpload.
+
 Examples:
   ;; Create an appendable upload session for a blob info map
   (gcp.storage/blob-appendable-upload
@@ -136,8 +151,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"blob-appendable-upload\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobAppendableUpload (vec args))))
+  {:gcp/cmd :gcp.storage/BlobAppendableUpload}
+  ([cmd]
+   (g/check-return! (:returns core/BlobAppendableUpload-command)
+                    (core/execute! (core/->BlobAppendableUpload [cmd]))))
+  ([client blobInfo]
+   (g/check-return! (:returns core/BlobAppendableUpload-command)
+                    (core/execute! (core/->BlobAppendableUpload [client blobInfo]))))
+  ([client blobInfo uploadConfig]
+   (g/check-return! (:returns core/BlobAppendableUpload-command)
+                    (core/execute! (core/->BlobAppendableUpload [client blobInfo uploadConfig]))))
+  ([client blobInfo uploadConfig opts]
+   (g/check-return! (:returns core/BlobAppendableUpload-command)
+                    (core/execute! (core/->BlobAppendableUpload [client blobInfo uploadConfig opts])))))
 
 (defn blob-read-session
   "Asynchronously sets up a new blob read session for the specified object and options, returning a session that can be used to read multiple times from a single object generation.
@@ -183,6 +209,9 @@ Parameters:
              :shouldReturnRawInputStream :boolean (opt) — Returns an option for whether the request should return the raw input stream, instead of automatically decompressing the content.
              :userProject                :string (opt) — Returns an option for blob's billing user project.
 
+Returns:
+  handle com.google.cloud.storage.BlobReadSession.
+
 Examples:
   ;; Read a blob read session using bucket and name strings
   (gcp.storage/blob-read-session \"my-bucket\" \"my-object.txt\")
@@ -202,8 +231,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"blob-read-session\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobReadSession (vec args))))
+  {:gcp/cmd :gcp.storage/BlobReadSession}
+  ([cmd]
+   (g/check-return! (:returns core/BlobReadSession-command)
+                    (core/execute! (core/->BlobReadSession [cmd]))))
+  ([bucket name]
+   (g/check-return! (:returns core/BlobReadSession-command)
+                    (core/execute! (core/->BlobReadSession [bucket name]))))
+  ([client bucket name]
+   (g/check-return! (:returns core/BlobReadSession-command)
+                    (core/execute! (core/->BlobReadSession [client bucket name]))))
+  ([client bucket name opts]
+   (g/check-return! (:returns core/BlobReadSession-command)
+                    (core/execute! (core/->BlobReadSession [client bucket name opts])))))
 
 (defn blob-write-session
   "Creates a new BlobWriteSession to write a single object version to Google Cloud Storage.
@@ -248,6 +288,9 @@ Parameters:
                :predefinedAcl          enum \"AUTHENTICATED_READ\" | \"ALL_AUTHENTICATED_USERS\" | \"PRIVATE\" | \"PROJECT_PRIVATE\" | \"PUBLIC_READ\" | \"PUBLIC_READ_WRITE\" | \"BUCKET_OWNER_READ\" | \"BUCKET_OWNER_FULL_CONTROL\" (opt) — Returns an option for specifying blob's predefined ACL configuration.
                :userProject            :string (opt) — Returns an option for blob's billing user project.
 
+Returns:
+  handle com.google.cloud.storage.BlobWriteSession.
+
 Examples:
   ;; Create a write session for a blob with a precondition that it does not exist
   (gcp.storage/blob-write-session
@@ -266,8 +309,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"blob-write-session\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobWriteSession (vec args))))
+  {:gcp/cmd :gcp.storage/BlobWriteSession}
+  ([cmd]
+   (g/check-return! (:returns core/BlobWriteSession-command)
+                    (core/execute! (core/->BlobWriteSession [cmd]))))
+  ([blobInfo opts]
+   (g/check-return! (:returns core/BlobWriteSession-command)
+                    (core/execute! (core/->BlobWriteSession [blobInfo opts]))))
+  ([client blobInfo opts]
+   (g/check-return! (:returns core/BlobWriteSession-command)
+                    (core/execute! (core/->BlobWriteSession [client blobInfo opts])))))
 
 (defn compose-blobs
   "Composes multiple source blobs in Google Cloud Storage into a single target blob.
@@ -323,6 +374,9 @@ Parameters:
                     :predefinedAcl             enum \"AUTHENTICATED_READ\" | \"ALL_AUTHENTICATED_USERS\" | \"PRIVATE\" | \"PROJECT_PRIVATE\" | \"PUBLIC_READ\" | \"PUBLIC_READ_WRITE\" | \"BUCKET_OWNER_READ\" | \"BUCKET_OWNER_FULL_CONTROL\" (opt) — Returns an option for specifying blob's predefined ACL configuration.
                     :userProject               :string (opt) — Returns an option for blob's billing user project.
 
+Returns:
+  :gcp.storage/BlobInfo.
+
 Examples:
   ;; Compose two blobs into a single destination blob within the same bucket
   (gcp.storage/compose-blobs \"my-bucket\" [\"part-1.txt\" \"part-2.txt\"] \"merged.txt\")
@@ -341,8 +395,22 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"compose-blobs\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobCompose (vec args))))
+  {:gcp/cmd :gcp.storage/BlobCompose}
+  ([cmd]
+   (g/check-return! (:returns core/BlobCompose-command)
+                    (core/execute! (core/->BlobCompose [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/BlobCompose-command)
+                    (core/execute! (core/->BlobCompose [client request]))))
+  ([client sourceBlobs target]
+   (g/check-return! (:returns core/BlobCompose-command)
+                    (core/execute! (core/->BlobCompose [client sourceBlobs target]))))
+  ([client sourceBlobs target targetOptions]
+   (g/check-return! (:returns core/BlobCompose-command)
+                    (core/execute! (core/->BlobCompose [client sourceBlobs target targetOptions]))))
+  ([client bucket sourceBlobs targetName targetOptions]
+   (g/check-return! (:returns core/BlobCompose-command)
+                    (core/execute! (core/->BlobCompose [client bucket sourceBlobs targetName targetOptions])))))
 
 (defn copy-blob
   "Sends a copy request to duplicate blob data and metadata within Cloud Storage. Returns a CopyWriter instance to perform or complete the operation.
@@ -397,6 +465,9 @@ Parameters:
                     :predefinedAcl             enum \"AUTHENTICATED_READ\" | \"ALL_AUTHENTICATED_USERS\" | \"PRIVATE\" | \"PROJECT_PRIVATE\" | \"PUBLIC_READ\" | \"PUBLIC_READ_WRITE\" | \"BUCKET_OWNER_READ\" | \"BUCKET_OWNER_FULL_CONTROL\" (opt) — Returns an option for specifying blob's predefined ACL configuration.
                     :userProject               :string (opt) — Returns an option for blob's billing user project.
 
+Returns:
+  handle com.google.cloud.storage.CopyWriter.
+
 Examples:
   ;; Copy a blob within the same bucket using BlobId maps
   (gcp.storage/copy-blob {:bucket \"my-bucket\" :name \"source.txt\"} {:bucket \"my-bucket\" :name \"copy.txt\"})
@@ -419,8 +490,22 @@ See Also:
                   {:query \"copy-blob\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://cloud.google.com/storage/docs/json_api/v1/objects/rewrite"
-  [& args]
-  (core/execute! (core/->BlobCopy (vec args))))
+  {:gcp/cmd :gcp.storage/BlobCopy}
+  ([cmd]
+   (g/check-return! (:returns core/BlobCopy-command)
+                    (core/execute! (core/->BlobCopy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/BlobCopy-command)
+                    (core/execute! (core/->BlobCopy [client request]))))
+  ([client source target]
+   (g/check-return! (:returns core/BlobCopy-command)
+                    (core/execute! (core/->BlobCopy [client source target]))))
+  ([client source target targetOptions]
+   (g/check-return! (:returns core/BlobCopy-command)
+                    (core/execute! (core/->BlobCopy [client source target targetOptions]))))
+  ([client sourceBucket sourceName targetBucket targetName]
+   (g/check-return! (:returns core/BlobCopy-command)
+                    (core/execute! (core/->BlobCopy [client sourceBucket sourceName targetBucket targetName])))))
 
 (defn create-acl
   "Creates a new Access Control List (ACL) entry on a specified bucket or blob.
@@ -457,6 +542,9 @@ Parameters:
              :requestedPolicyVersion :int (opt)
              :userProject            :string (opt) — Returns an option for bucket's billing user project.
 
+Returns:
+  :gcp.storage/Acl.
+
 See Also:
   Validate:     (gcp.storage/discover :validate 'create-acl [...])
   Schemas:      (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})
@@ -471,8 +559,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"create-acl\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->AclCreate (vec args))))
+  {:gcp/cmd :gcp.storage/AclCreate}
+  ([cmd]
+   (g/check-return! (:returns core/AclCreate-command)
+                    (core/execute! (core/->AclCreate [cmd]))))
+  ([blobId acl]
+   (g/check-return! (:returns core/AclCreate-command)
+                    (core/execute! (core/->AclCreate [blobId acl]))))
+  ([client blobId acl]
+   (g/check-return! (:returns core/AclCreate-command)
+                    (core/execute! (core/->AclCreate [client blobId acl]))))
+  ([client bucket acl opts]
+   (g/check-return! (:returns core/AclCreate-command)
+                    (core/execute! (core/->AclCreate [client bucket acl opts])))))
 
 (defn create-blob
   "Creates a blob in Google Cloud Storage from a BlobInfo specification, command map, or byte content.
@@ -527,6 +626,9 @@ Parameters:
                (in branches marked <opts:Storage.BlobWriteOption>: :gcp.storage/Storage.BlobWriteOption — Class for specifying blob write options.)
                (in branches marked <opts:Storage.BlobTargetOption>: :gcp.storage/Storage.BlobTargetOption — Class for specifying blob target options.)
 
+Returns:
+  :gcp.storage/BlobInfo.
+
 Examples:
   ;; Create an empty blob with content-type metadata
   (gcp.storage/create-blob {:blobId {:bucket \"my-bucket\" :name \"my-blob\"} :contentType \"text/plain\"})
@@ -551,8 +653,25 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://cloud.google.com/storage/docs/hashes-etags
                 https://cloud.google.com/storage/docs/metadata#fixed"
-  [& args]
-  (core/execute! (core/->BlobCreate (vec args))))
+  {:gcp/cmd :gcp.storage/BlobCreate}
+  ([cmd]
+   (g/check-return! (:returns core/BlobCreate-command)
+                    (core/execute! (core/->BlobCreate [cmd]))))
+  ([blobInfo content]
+   (g/check-return! (:returns core/BlobCreate-command)
+                    (core/execute! (core/->BlobCreate [blobInfo content]))))
+  ([client blobInfo content]
+   (g/check-return! (:returns core/BlobCreate-command)
+                    (core/execute! (core/->BlobCreate [client blobInfo content]))))
+  ([client blobInfo content opts]
+   (g/check-return! (:returns core/BlobCreate-command)
+                    (core/execute! (core/->BlobCreate [client blobInfo content opts]))))
+  ([client blobInfo content offset length]
+   (g/check-return! (:returns core/BlobCreate-command)
+                    (core/execute! (core/->BlobCreate [client blobInfo content offset length]))))
+  ([client blobInfo content offset length opts]
+   (g/check-return! (:returns core/BlobCreate-command)
+                    (core/execute! (core/->BlobCreate [client blobInfo content offset length opts])))))
 
 (defn create-bucket
   "Creates a new Google Cloud Storage bucket with optional target options.
@@ -587,6 +706,9 @@ Parameters:
                  :projection                 :string (opt) — Returns an option to define the projection in the API request.
                  :userProject                :string (opt) — Returns an option to define the billing user project.
 
+Returns:
+  :gcp.storage/BucketInfo.
+
 Examples:
   ;; Create a basic bucket
   (gcp.storage/create-bucket {:bucketInfo {:name \"my-unique-bucket\"}})
@@ -607,8 +729,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         http://g.co/cloud/storage/docs/bucket-locations#location-mr
                 http://g.co/cloud/storage/docs/storage-classes"
-  [& args]
-  (core/execute! (core/->BucketCreate (vec args))))
+  {:gcp/cmd :gcp.storage/BucketCreate}
+  ([cmd]
+   (g/check-return! (:returns core/BucketCreate-command)
+                    (core/execute! (core/->BucketCreate [cmd]))))
+  ([bucketInfo opts]
+   (g/check-return! (:returns core/BucketCreate-command)
+                    (core/execute! (core/->BucketCreate [bucketInfo opts]))))
+  ([client bucketInfo opts]
+   (g/check-return! (:returns core/BucketCreate-command)
+                    (core/execute! (core/->BucketCreate [client bucketInfo opts])))))
 
 (defn create-default-acl
   "Creates a new default blob ACL entry on the specified bucket.
@@ -633,6 +763,9 @@ Parameters:
   <client> :gcp.storage/client — A Storage client instance, StorageOptions map/instance, or nil for the default client.
   <cmd>    :gcp.storage/DefaultAclCreate — {:acl :gcp.storage/Acl (req), :bucket :gcp.storage/bucket-name (req), :op {:= :gcp.storage/DefaultAclCreate} (opt), :storage :gcp.storage/client (opt)}
 
+Returns:
+  :gcp.storage/Acl.
+
 Examples:
   ;; Create a new default ACL entry on a bucket
   (gcp.storage/create-default-acl \"my-unique-bucket\" {:entity {:type \"USER\", :email \"user@example.com\"}, :role \"READER\"})
@@ -649,8 +782,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"create-default-acl\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->DefaultAclCreate (vec args))))
+  {:gcp/cmd :gcp.storage/DefaultAclCreate}
+  ([cmd]
+   (g/check-return! (:returns core/DefaultAclCreate-command)
+                    (core/execute! (core/->DefaultAclCreate [cmd]))))
+  ([bucket acl]
+   (g/check-return! (:returns core/DefaultAclCreate-command)
+                    (core/execute! (core/->DefaultAclCreate [bucket acl]))))
+  ([client bucket acl]
+   (g/check-return! (:returns core/DefaultAclCreate-command)
+                    (core/execute! (core/->DefaultAclCreate [client bucket acl])))))
 
 (defn create-hmac-key
   "Creates a new HMAC key for the provided service account, returning both the key metadata and the secret key (which is only returned upon creation).
@@ -680,13 +821,17 @@ Parameters:
                      :userProject  :string (opt) — Returns an option to specify the project to be billed for this request.
   <serviceAccount> :gcp.storage/ServiceAccount — A service account, with its specified scopes, authorized for this instance.
 
+Returns:
+  :gcp.storage/HmacKey.
+
 Examples:
   ;; Create an HMAC key for a service account
   (gcp.storage/create-hmac-key \"my-service-account@google.com\")
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'create-hmac-key [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/HmacKeyCreate {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/HmacKey {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/HmacKeyCreate {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/ServiceAccount {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.CreateHmacKeyOption {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
@@ -696,8 +841,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"create-hmac-key\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->HmacKeyCreate (vec args))))
+  {:gcp/cmd :gcp.storage/HmacKeyCreate}
+  ([cmd]
+   (g/check-return! (:returns core/HmacKeyCreate-command)
+                    (core/execute! (core/->HmacKeyCreate [cmd]))))
+  ([serviceAccount opts]
+   (g/check-return! (:returns core/HmacKeyCreate-command)
+                    (core/execute! (core/->HmacKeyCreate [serviceAccount opts]))))
+  ([client serviceAccount opts]
+   (g/check-return! (:returns core/HmacKeyCreate-command)
+                    (core/execute! (core/->HmacKeyCreate [client serviceAccount opts])))))
 
 (defn create-notification
   "Creates a Pub/Sub notification configuration for a Cloud Storage bucket.
@@ -726,6 +879,9 @@ Parameters:
   <cmd>              :gcp.storage/NotificationCreate — {:bucket :gcp.storage/bucket-name (req), :notificationInfo :gcp.storage/NotificationInfo (req), :op {:= :gcp.storage/NotificationCreate} (opt), :storage :gcp.storage/client (opt)}
   <notificationInfo> :gcp.storage/NotificationInfo — The class representing Pub/Sub Notification metadata for the Storage.
 
+Returns:
+  :gcp.storage/NotificationInfo.
+
 Examples:
   ;; Create a notification configuration on a bucket using a command map
   (gcp.storage/create-notification
@@ -747,8 +903,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"create-notification\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->NotificationCreate (vec args))))
+  {:gcp/cmd :gcp.storage/NotificationCreate}
+  ([cmd]
+   (g/check-return! (:returns core/NotificationCreate-command)
+                    (core/execute! (core/->NotificationCreate [cmd]))))
+  ([bucket notificationInfo]
+   (g/check-return! (:returns core/NotificationCreate-command)
+                    (core/execute! (core/->NotificationCreate [bucket notificationInfo]))))
+  ([client bucket notificationInfo]
+   (g/check-return! (:returns core/NotificationCreate-command)
+                    (core/execute! (core/->NotificationCreate [client bucket notificationInfo])))))
 
 (defn delete-acl
   "Deletes the ACL entry for the specified entity on a Cloud Storage bucket or blob.
@@ -785,6 +949,9 @@ Parameters:
              :requestedPolicyVersion :int (opt)
              :userProject            :string (opt) — Returns an option for bucket's billing user project.
 
+Returns:
+  :boolean.
+
 Examples:
   ;; Delete an ACL entry for all authenticated users on a bucket
   (gcp.storage/delete-acl \"my-unique-bucket\" {:email \"allAuthenticatedUsers\" :type \"GROUP\"})
@@ -805,8 +972,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"delete-acl\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->AclDelete (vec args))))
+  {:gcp/cmd :gcp.storage/AclDelete}
+  ([cmd]
+   (g/check-return! (:returns core/AclDelete-command)
+                    (core/execute! (core/->AclDelete [cmd]))))
+  ([blobId entity]
+   (g/check-return! (:returns core/AclDelete-command)
+                    (core/execute! (core/->AclDelete [blobId entity]))))
+  ([client blobId entity]
+   (g/check-return! (:returns core/AclDelete-command)
+                    (core/execute! (core/->AclDelete [client blobId entity]))))
+  ([client bucket entity opts]
+   (g/check-return! (:returns core/AclDelete-command)
+                    (core/execute! (core/->AclDelete [client bucket entity opts])))))
 
 (defn delete-blob
   "Deletes the specified Cloud Storage blob. Returns true if deleted, or false if the blob was not found.
@@ -852,6 +1030,9 @@ Parameters:
              :shouldReturnRawInputStream :boolean (opt) — Returns an option for whether the request should return the raw input stream, instead of automatically decompressing the content.
              :userProject                :string (opt) — Returns an option for blob's billing user project.
 
+Returns:
+  :boolean.
+
 Examples:
   ;; Delete a blob by bucket and object name
   (gcp.storage/delete-blob \"my-bucket\" \"path/to/file.txt\")
@@ -873,8 +1054,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"delete-blob\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobDelete (vec args))))
+  {:gcp/cmd :gcp.storage/BlobDelete}
+  ([cmd]
+   (g/check-return! (:returns core/BlobDelete-command)
+                    (core/execute! (core/->BlobDelete [cmd]))))
+  ([bucket name]
+   (g/check-return! (:returns core/BlobDelete-command)
+                    (core/execute! (core/->BlobDelete [bucket name]))))
+  ([client bucket name]
+   (g/check-return! (:returns core/BlobDelete-command)
+                    (core/execute! (core/->BlobDelete [client bucket name]))))
+  ([client bucket name opts]
+   (g/check-return! (:returns core/BlobDelete-command)
+                    (core/execute! (core/->BlobDelete [client bucket name opts])))))
 
 (defn delete-bucket
   "Deletes the requested Google Cloud Storage bucket.
@@ -910,6 +1102,9 @@ Parameters:
              :requestedPolicyVersion :int (opt)
              :userProject            :string (opt) — Returns an option for bucket's billing user project.
 
+Returns:
+  :boolean.
+
 Examples:
   ;; Delete a bucket by name
   (gcp.storage/delete-bucket \"my-unique-bucket\")
@@ -926,8 +1121,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"delete-bucket\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BucketDelete (vec args))))
+  {:gcp/cmd :gcp.storage/BucketDelete}
+  ([cmd]
+   (g/check-return! (:returns core/BucketDelete-command)
+                    (core/execute! (core/->BucketDelete [cmd]))))
+  ([bucket opts]
+   (g/check-return! (:returns core/BucketDelete-command)
+                    (core/execute! (core/->BucketDelete [bucket opts]))))
+  ([client bucket opts]
+   (g/check-return! (:returns core/BucketDelete-command)
+                    (core/execute! (core/->BucketDelete [client bucket opts])))))
 
 (defn delete-default-acl
   "Deletes the default object ACL entry for the specified entity on a bucket.
@@ -952,6 +1155,9 @@ Parameters:
   <cmd>    :gcp.storage/DefaultAclDelete — {:bucket :gcp.storage/bucket-name (req), :entity :gcp.storage/Acl.Entity (req), :op {:= :gcp.storage/DefaultAclDelete} (opt), :storage :gcp.storage/client (opt)}
   <entity> :gcp.storage/Acl.Entity — Base class for Access Control List entities.
 
+Returns:
+  :boolean.
+
 Examples:
   ;; Delete a default object ACL entry for a user email on a bucket
   (gcp.storage/delete-default-acl \"my-unique-bucket\" {:type \"USER\" :email \"user@example.com\"})
@@ -968,8 +1174,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"delete-default-acl\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->DefaultAclDelete (vec args))))
+  {:gcp/cmd :gcp.storage/DefaultAclDelete}
+  ([cmd]
+   (g/check-return! (:returns core/DefaultAclDelete-command)
+                    (core/execute! (core/->DefaultAclDelete [cmd]))))
+  ([bucket entity]
+   (g/check-return! (:returns core/DefaultAclDelete-command)
+                    (core/execute! (core/->DefaultAclDelete [bucket entity]))))
+  ([client bucket entity]
+   (g/check-return! (:returns core/DefaultAclDelete-command)
+                    (core/execute! (core/->DefaultAclDelete [client bucket entity])))))
 
 (defn delete-hmac-key
   "Deletes an HMAC key. Note that only an INACTIVE key can be deleted.
@@ -1002,6 +1216,9 @@ Parameters:
                       :extraHeaders {map-of simple-keyword? | :string :string} (opt) — A set of extra headers to be set for all requests performed within the scope of the operation this option is passed to (a get, read, resumable upload etc).
                       :userProject  :string (opt) — Returns an option to specify the project to be billed for this request.
 
+Returns:
+  :boolean.
+
 Examples:
   ;; Delete an inactive HMAC key
   (gcp.storage/delete-hmac-key {:hmacKeyMetadata {:serviceAccount \"service-account@my-project.iam.gserviceaccount.com\" :accessId \"GOOG1234567890\"}})
@@ -1020,8 +1237,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"delete-hmac-key\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->HmacKeyDelete (vec args))))
+  {:gcp/cmd :gcp.storage/HmacKeyDelete}
+  ([cmd]
+   (g/check-return! (:returns core/HmacKeyDelete-command)
+                    (core/execute! (core/->HmacKeyDelete [cmd]))))
+  ([hmacKeyMetadata opts]
+   (g/check-return! (:returns core/HmacKeyDelete-command)
+                    (core/execute! (core/->HmacKeyDelete [hmacKeyMetadata opts]))))
+  ([client hmacKeyMetadata opts]
+   (g/check-return! (:returns core/HmacKeyDelete-command)
+                    (core/execute! (core/->HmacKeyDelete [client hmacKeyMetadata opts])))))
 
 (defn delete-many-blobs
   "Deletes multiple requested blobs in a single batch request, returning a list of booleans indicating success per blob.
@@ -1047,6 +1272,9 @@ Parameters:
   <client>  :gcp.storage/client — A Storage client instance, StorageOptions map/instance, or nil for the default client.
   <cmd>     :gcp.storage/BlobDeleteMany — {:blobIds [:sequential :gcp.storage/BlobId] (req), :op {:= :gcp.storage/BlobDeleteMany} (opt), :storage :gcp.storage/client (opt)}
 
+Returns:
+  sequential of :boolean.
+
 Examples:
   ;; Delete multiple blobs using a batch request via default client
   (gcp.storage/delete-many-blobs [{:bucket \"my-unique-bucket\" :name \"my-blob-name1\"}
@@ -1063,8 +1291,13 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"delete-many-blobs\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobDeleteMany (vec args))))
+  {:gcp/cmd :gcp.storage/BlobDeleteMany}
+  ([cmd]
+   (g/check-return! (:returns core/BlobDeleteMany-command)
+                    (core/execute! (core/->BlobDeleteMany [cmd]))))
+  ([client blobIds]
+   (g/check-return! (:returns core/BlobDeleteMany-command)
+                    (core/execute! (core/->BlobDeleteMany [client blobIds])))))
 
 (defn delete-notification
   "Deletes the Cloud Storage bucket notification with the specified ID. Returns true if deleted, or false if the notification was not found.
@@ -1089,6 +1322,9 @@ Parameters:
   <cmd>            :gcp.storage/NotificationDelete — {:bucket :gcp.storage/bucket-name (req), :notificationId :string (req), :op {:= :gcp.storage/NotificationDelete} (opt), :storage :gcp.storage/client (opt)}
   <notificationId> :non-empty-string — Non-empty string.
 
+Returns:
+  :boolean.
+
 Examples:
   ;; Delete a notification by bucket and notification ID
   (gcp.storage/delete-notification \"my-unique-bucket\" \"my-unique-notification-id\")
@@ -1105,8 +1341,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"delete-notification\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->NotificationDelete (vec args))))
+  {:gcp/cmd :gcp.storage/NotificationDelete}
+  ([cmd]
+   (g/check-return! (:returns core/NotificationDelete-command)
+                    (core/execute! (core/->NotificationDelete [cmd]))))
+  ([bucket notificationId]
+   (g/check-return! (:returns core/NotificationDelete-command)
+                    (core/execute! (core/->NotificationDelete [bucket notificationId]))))
+  ([client bucket notificationId]
+   (g/check-return! (:returns core/NotificationDelete-command)
+                    (core/execute! (core/->NotificationDelete [client bucket notificationId])))))
 
 (defn download-blob
   "Downloads the specified storage blob to a local file path or output stream.
@@ -1143,6 +1387,9 @@ Parameters:
                   :shouldReturnRawInputStream :boolean (opt) — Returns an option for whether the request should return the raw input stream, instead of automatically decompressing the content.
                   :userProject                :string (opt) — Returns an option for blob's billing user project.
 
+Returns:
+  nil.
+
 Examples:
   (let [dest (java.nio.file.Paths/get \"downloaded.txt\" (into-array String []))]
      (gcp.storage/download-blob {:bucket \"my-bucket\" :name \"my-blob.txt\"} dest))
@@ -1161,8 +1408,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"download-blob\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobDownload (vec args))))
+  {:gcp/cmd :gcp.storage/BlobDownload}
+  ([cmd]
+   (g/check-return! (:returns core/BlobDownload-command)
+                    (core/execute! (core/->BlobDownload [cmd]))))
+  ([blobId destination]
+   (g/check-return! (:returns core/BlobDownload-command)
+                    (core/execute! (core/->BlobDownload [blobId destination]))))
+  ([client blobId destination]
+   (g/check-return! (:returns core/BlobDownload-command)
+                    (core/execute! (core/->BlobDownload [client blobId destination]))))
+  ([client blobId destination opts]
+   (g/check-return! (:returns core/BlobDownload-command)
+                    (core/execute! (core/->BlobDownload [client blobId destination opts])))))
 
 (defn get-acl
   "Returns the Access Control List (ACL) entry for the specified entity on a bucket or blob, or nil if not found.
@@ -1203,6 +1461,9 @@ Parameters:
              :requestedPolicyVersion :int (opt)
              :userProject            :string (opt) — Returns an option for bucket's billing user project.
 
+Returns:
+  :gcp.storage/Acl or nil.
+
 Examples:
   ;; Get the ACL entry for all authenticated users on a bucket
   (gcp.storage/get-acl \"my-unique-bucket\" {:type \"DOMAIN\" :domain \"example.com\"})
@@ -1213,7 +1474,8 @@ Examples:
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'get-acl [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/Acl.Entity {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/Acl.Entity {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/AclGet {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/BlobId {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.BucketSourceOption {:depth 2})
@@ -1226,8 +1488,19 @@ See Also:
                   {:query \"get-acl\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://cloud.google.com/storage/docs/uniform-bucket-level-access"
-  [& args]
-  (core/execute! (core/->AclGet (vec args))))
+  {:gcp/cmd :gcp.storage/AclGet}
+  ([cmd]
+   (g/check-return! (:returns core/AclGet-command)
+                    (core/execute! (core/->AclGet [cmd]))))
+  ([blobId entity]
+   (g/check-return! (:returns core/AclGet-command)
+                    (core/execute! (core/->AclGet [blobId entity]))))
+  ([client blobId entity]
+   (g/check-return! (:returns core/AclGet-command)
+                    (core/execute! (core/->AclGet [client blobId entity]))))
+  ([client bucket entity opts]
+   (g/check-return! (:returns core/AclGet-command)
+                    (core/execute! (core/->AclGet [client bucket entity opts])))))
 
 (defn get-blob
   "Returns the requested blob, or nil if not found, with optional get options.
@@ -1274,6 +1547,9 @@ Parameters:
              :softDeleted                :boolean (opt) — Returns an option for whether the request should return a soft-deleted object.
              :userProject                :string (opt) — Returns an option for blob's billing user project.
 
+Returns:
+  :gcp.storage/BlobInfo or nil.
+
 Examples:
   ;; Get a blob by bucket and name
   (gcp.storage/get-blob \"my-unique-bucket\" \"my-blob-name\")
@@ -1284,6 +1560,7 @@ See Also:
   Validate:     (gcp.storage/discover :validate 'get-blob [...])
   Schemas:      (gcp.storage/discover :schema :gcp.storage/BlobGet {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/BlobId {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/BlobInfo {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.BlobGetOption {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
@@ -1294,8 +1571,19 @@ See Also:
                   {:query \"get-blob\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://cloud.google.com/storage/docs/encryption/customer-supplied-keys#encrypted-elements"
-  [& args]
-  (core/execute! (core/->BlobGet (vec args))))
+  {:gcp/cmd :gcp.storage/BlobGet}
+  ([cmd]
+   (g/check-return! (:returns core/BlobGet-command)
+                    (core/execute! (core/->BlobGet [cmd]))))
+  ([bucket name]
+   (g/check-return! (:returns core/BlobGet-command)
+                    (core/execute! (core/->BlobGet [bucket name]))))
+  ([client bucket name]
+   (g/check-return! (:returns core/BlobGet-command)
+                    (core/execute! (core/->BlobGet [client bucket name]))))
+  ([client bucket name opts]
+   (g/check-return! (:returns core/BlobGet-command)
+                    (core/execute! (core/->BlobGet [client bucket name opts])))))
 
 (defn get-bucket
   "Returns the requested bucket or nil if not found, accepting optional get options like metageneration matching or user project billing.
@@ -1330,6 +1618,9 @@ Parameters:
              :metagenerationNotMatch :int (opt) — Returns an option for bucket's metageneration mismatch.
              :userProject            :string (opt) — Returns an option for bucket's billing user project.
 
+Returns:
+  :gcp.storage/BucketInfo or nil.
+
 Examples:
   ;; Get a bucket by name
   (gcp.storage/get-bucket \"my-unique-bucket\")
@@ -1339,6 +1630,7 @@ Examples:
 See Also:
   Validate:     (gcp.storage/discover :validate 'get-bucket [...])
   Schemas:      (gcp.storage/discover :schema :gcp.storage/BucketGet {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/BucketInfo {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.BucketGetOption {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
@@ -1348,8 +1640,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"get-bucket\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BucketGet (vec args))))
+  {:gcp/cmd :gcp.storage/BucketGet}
+  ([cmd]
+   (g/check-return! (:returns core/BucketGet-command)
+                    (core/execute! (core/->BucketGet [cmd]))))
+  ([bucket opts]
+   (g/check-return! (:returns core/BucketGet-command)
+                    (core/execute! (core/->BucketGet [bucket opts]))))
+  ([client bucket opts]
+   (g/check-return! (:returns core/BucketGet-command)
+                    (core/execute! (core/->BucketGet [client bucket opts])))))
 
 (defn get-default-acl
   "Returns the default object ACL entry for the specified entity on the given bucket, or nil if not found.
@@ -1377,13 +1677,17 @@ Parameters:
   <cmd>    :gcp.storage/DefaultAclGet — {:bucket :gcp.storage/bucket-name (req), :entity :gcp.storage/Acl.Entity (req), :op {:= :gcp.storage/DefaultAclGet} (opt), :storage :gcp.storage/client (opt)}
   <entity> :gcp.storage/Acl.Entity — Base class for Access Control List entities.
 
+Returns:
+  :gcp.storage/Acl or nil.
+
 Examples:
   ;; Get default ACL entry for a specific user on a bucket
   (gcp.storage/get-default-acl \"my-unique-bucket\" {:type \"USER\" :email \"user@example.com\"})
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'get-default-acl [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/Acl.Entity {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/Acl.Entity {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/DefaultAclGet {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
@@ -1394,8 +1698,16 @@ See Also:
                   {:query \"get-default-acl\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://cloud.google.com/storage/docs/uniform-bucket-level-access"
-  [& args]
-  (core/execute! (core/->DefaultAclGet (vec args))))
+  {:gcp/cmd :gcp.storage/DefaultAclGet}
+  ([cmd]
+   (g/check-return! (:returns core/DefaultAclGet-command)
+                    (core/execute! (core/->DefaultAclGet [cmd]))))
+  ([bucket entity]
+   (g/check-return! (:returns core/DefaultAclGet-command)
+                    (core/execute! (core/->DefaultAclGet [bucket entity]))))
+  ([client bucket entity]
+   (g/check-return! (:returns core/DefaultAclGet-command)
+                    (core/execute! (core/->DefaultAclGet [client bucket entity])))))
 
 (defn get-hmac-key
   "Gets an HMAC key metadata object given its access ID (does not return the secret key).
@@ -1425,6 +1737,9 @@ Parameters:
                :projectId    :string (opt) — Returns an option to specify the Project ID for this request.
                :userProject  :string (opt) — Returns an option to specify the project to be billed for this request.
 
+Returns:
+  :gcp.storage/HmacKey.HmacKeyMetadata or nil.
+
 Examples:
   ;; Get HMAC key metadata by access ID
   (gcp.storage/get-hmac-key \"GOOG1EEXAMPLEACCESSID\")
@@ -1433,7 +1748,8 @@ Examples:
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'get-hmac-key [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/HmacKeyGet {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/HmacKey.HmacKeyMetadata {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/HmacKeyGet {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.GetHmacKeyOption {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage/HmacKeyGet)
@@ -1442,8 +1758,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"get-hmac-key\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->HmacKeyGet (vec args))))
+  {:gcp/cmd :gcp.storage/HmacKeyGet}
+  ([cmd]
+   (g/check-return! (:returns core/HmacKeyGet-command)
+                    (core/execute! (core/->HmacKeyGet [cmd]))))
+  ([accessId opts]
+   (g/check-return! (:returns core/HmacKeyGet-command)
+                    (core/execute! (core/->HmacKeyGet [accessId opts]))))
+  ([client accessId opts]
+   (g/check-return! (:returns core/HmacKeyGet-command)
+                    (core/execute! (core/->HmacKeyGet [client accessId opts])))))
 
 (defn get-iam-policy
   "Gets the IAM policy for the provided Cloud Storage bucket.
@@ -1475,6 +1799,9 @@ Parameters:
              :requestedPolicyVersion :int (opt)
              :userProject            :string (opt) — Returns an option for bucket's billing user project.
 
+Returns:
+  :gcp.foreign.com.google.cloud/Policy or nil.
+
 Examples:
   ;; Get the IAM policy for a bucket
   (gcp.storage/get-iam-policy \"my-unique-bucket\")
@@ -1483,7 +1810,8 @@ Examples:
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'get-iam-policy [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/IamPolicyGet {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.foreign.com.google.cloud/Policy {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/IamPolicyGet {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.BucketSourceOption {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
@@ -1493,8 +1821,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"get-iam-policy\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->IamPolicyGet (vec args))))
+  {:gcp/cmd :gcp.storage/IamPolicyGet}
+  ([cmd]
+   (g/check-return! (:returns core/IamPolicyGet-command)
+                    (core/execute! (core/->IamPolicyGet [cmd]))))
+  ([bucket opts]
+   (g/check-return! (:returns core/IamPolicyGet-command)
+                    (core/execute! (core/->IamPolicyGet [bucket opts]))))
+  ([client bucket opts]
+   (g/check-return! (:returns core/IamPolicyGet-command)
+                    (core/execute! (core/->IamPolicyGet [client bucket opts])))))
 
 (defn get-many-blobs
   "Gets the requested blobs using a batch request.
@@ -1520,6 +1856,9 @@ Parameters:
   <client>  :gcp.storage/client — A Storage client instance, StorageOptions map/instance, or nil for the default client.
   <cmd>     :gcp.storage/BlobGetMany — {:blobIds [:sequential :gcp.storage/BlobId] (req), :op {:= :gcp.storage/BlobGetMany} (opt), :storage :gcp.storage/client (opt)}
 
+Returns:
+  lazy-seq of :gcp.storage/BlobInfo.
+
 Examples:
   ;; Get multiple blobs via batch request
   (gcp.storage/get-many-blobs [{:bucket \"my-unique-bucket\" :name \"my-blob-name1\"}
@@ -1528,6 +1867,7 @@ Examples:
 See Also:
   Validate:     (gcp.storage/discover :validate 'get-many-blobs [...])
   Schemas:      (gcp.storage/discover :schema :gcp.storage/BlobGetMany {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/BlobInfo {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage/BlobGetMany)
                 (gcp.global/explain :gcp.storage/BlobGetMany <args>)
@@ -1535,8 +1875,13 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"get-many-blobs\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobGetMany (vec args))))
+  {:gcp/cmd :gcp.storage/BlobGetMany}
+  ([cmd]
+   (g/check-return! (:returns core/BlobGetMany-command)
+                    (core/execute! (core/->BlobGetMany [cmd]))))
+  ([client blobIds]
+   (g/check-return! (:returns core/BlobGetMany-command)
+                    (core/execute! (core/->BlobGetMany [client blobIds])))))
 
 (defn get-notification
   "Gets the notification configuration with the specified ID from a Cloud Storage bucket.
@@ -1561,6 +1906,9 @@ Parameters:
   <cmd>            :gcp.storage/NotificationGet — {:bucket :gcp.storage/bucket-name (req), :notificationId :string (req), :op {:= :gcp.storage/NotificationGet} (opt), :storage :gcp.storage/client (opt)}
   <notificationId> :non-empty-string — Non-empty string.
 
+Returns:
+  :gcp.storage/NotificationInfo or nil.
+
 Examples:
   ;; Get a bucket notification configuration by its ID
   (gcp.storage/get-notification \"my-unique-bucket\" \"my-unique-notification-id\")
@@ -1568,6 +1916,7 @@ Examples:
 See Also:
   Validate:     (gcp.storage/discover :validate 'get-notification [...])
   Schemas:      (gcp.storage/discover :schema :gcp.storage/NotificationGet {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/NotificationInfo {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage/NotificationGet)
@@ -1576,8 +1925,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"get-notification\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->NotificationGet (vec args))))
+  {:gcp/cmd :gcp.storage/NotificationGet}
+  ([cmd]
+   (g/check-return! (:returns core/NotificationGet-command)
+                    (core/execute! (core/->NotificationGet [cmd]))))
+  ([bucket notificationId]
+   (g/check-return! (:returns core/NotificationGet-command)
+                    (core/execute! (core/->NotificationGet [bucket notificationId]))))
+  ([client bucket notificationId]
+   (g/check-return! (:returns core/NotificationGet-command)
+                    (core/execute! (core/->NotificationGet [client bucket notificationId])))))
 
 (defn get-service-account
   "Returns the service account associated with the given project.
@@ -1600,6 +1957,9 @@ Parameters:
   <cmd>       :gcp.storage/ServiceAccountGet — {:op {:= :gcp.storage/ServiceAccountGet} (opt), :projectId :string (req), :storage :gcp.storage/client (opt)}
   <projectId> :non-empty-string — Non-empty string.
 
+Returns:
+  :gcp.storage/ServiceAccount.
+
 Examples:
   ;; Get service account by project ID string
   (gcp.storage/get-service-account \"my-project-id\")
@@ -1608,7 +1968,8 @@ Examples:
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'get-service-account [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/ServiceAccountGet {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/ServiceAccount {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/ServiceAccountGet {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage/ServiceAccountGet)
                 (gcp.global/explain :gcp.storage/ServiceAccountGet <args>)
@@ -1616,8 +1977,13 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"get-service-account\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->ServiceAccountGet (vec args))))
+  {:gcp/cmd :gcp.storage/ServiceAccountGet}
+  ([cmd]
+   (g/check-return! (:returns core/ServiceAccountGet-command)
+                    (core/execute! (core/->ServiceAccountGet [cmd]))))
+  ([client projectId]
+   (g/check-return! (:returns core/ServiceAccountGet-command)
+                    (core/execute! (core/->ServiceAccountGet [client projectId])))))
 
 (defn list-acls
   "Lists the Access Control List (ACL) entries for a specified Cloud Storage bucket or blob.
@@ -1655,6 +2021,9 @@ Parameters:
              :requestedPolicyVersion :int (opt)
              :userProject            :string (opt) — Returns an option for bucket's billing user project.
 
+Returns:
+  lazy-seq of :gcp.storage/Acl.
+
 Examples:
   ;; List ACL entries for a bucket
   (gcp.storage/list-acls \"my-unique-bucket\")
@@ -1663,7 +2032,8 @@ Examples:
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'list-acls [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/AclList {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/AclList {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/BlobId {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.BucketSourceOption {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})
@@ -1675,8 +2045,16 @@ See Also:
                   {:query \"list-acls\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://cloud.google.com/storage/docs/uniform-bucket-level-access"
-  [& args]
-  (core/execute! (core/->AclList (vec args))))
+  {:gcp/cmd :gcp.storage/AclList}
+  ([cmd]
+   (g/check-return! (:returns core/AclList-command)
+                    (core/execute! (core/->AclList [cmd]))))
+  ([client blobId]
+   (g/check-return! (:returns core/AclList-command)
+                    (core/execute! (core/->AclList [client blobId]))))
+  ([client bucket opts]
+   (g/check-return! (:returns core/AclList-command)
+                    (core/execute! (core/->AclList [client bucket opts])))))
 
 (defn list-blobs
   "Lists blobs in a Cloud Storage bucket, supporting optional filtering, pagination, and directory-like grouping.
@@ -1722,6 +2100,9 @@ Parameters:
              :userProject              :string (opt) — Returns an option to define the billing user project.
              :versions                 :boolean (opt) — If set to `true`, lists all versions of a blob.
 
+Returns:
+  lazy-seq of :gcp.storage/BlobInfo.
+
 Examples:
   ;; List all blobs in a bucket
   (gcp.storage/list-blobs \"my-unique-bucket\")
@@ -1730,7 +2111,8 @@ Examples:
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'list-blobs [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/BlobList {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/BlobInfo {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/BlobList {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.BlobListOption {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
@@ -1740,8 +2122,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"list-blobs\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobList (vec args))))
+  {:gcp/cmd :gcp.storage/BlobList}
+  ([cmd]
+   (g/check-return! (:returns core/BlobList-command)
+                    (core/execute! (core/->BlobList [cmd]))))
+  ([bucket opts]
+   (g/check-return! (:returns core/BlobList-command)
+                    (core/execute! (core/->BlobList [bucket opts]))))
+  ([client bucket opts]
+   (g/check-return! (:returns core/BlobList-command)
+                    (core/execute! (core/->BlobList [client bucket opts])))))
 
 (defn list-buckets
   "Lists the project's buckets, returning a Page of bucket resources.
@@ -1778,6 +2168,9 @@ Parameters:
              :returnPartialSuccess :boolean (opt)
              :userProject          :string (opt) — Returns an option for bucket's billing user project.
 
+Returns:
+  lazy-seq of :gcp.storage/BucketInfo.
+
 Examples:
   ;; List all buckets in the default project
   (gcp.storage/list-buckets)
@@ -1786,7 +2179,8 @@ Examples:
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'list-buckets [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/BucketList {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/BucketInfo {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/BucketList {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.BucketListOption {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage/BucketList)
@@ -1795,8 +2189,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"list-buckets\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BucketList (vec args))))
+  {:gcp/cmd :gcp.storage/BucketList}
+  ([]
+   (g/check-return! (:returns core/BucketList-command)
+                    (core/execute! (core/->BucketList []))))
+  ([cmd]
+   (g/check-return! (:returns core/BucketList-command)
+                    (core/execute! (core/->BucketList [cmd]))))
+  ([client opts]
+   (g/check-return! (:returns core/BucketList-command)
+                    (core/execute! (core/->BucketList [client opts])))))
 
 (defn list-default-acls
   "Lists the default blob ACL entries for the provided Cloud Storage bucket.
@@ -1822,13 +2224,17 @@ Parameters:
   <client> :gcp.storage/client — A Storage client instance, StorageOptions map/instance, or nil for the default client.
   <cmd>    :gcp.storage/DefaultAclList — {:bucket :gcp.storage/bucket-name (req), :op {:= :gcp.storage/DefaultAclList} (opt), :storage :gcp.storage/client (opt)}
 
+Returns:
+  lazy-seq of :gcp.storage/Acl.
+
 Examples:
   ;; List default ACL entries for a bucket
   (gcp.storage/list-default-acls \"my-unique-bucket\")
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'list-default-acls [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/DefaultAclList {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/DefaultAclList {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage/DefaultAclList)
@@ -1838,8 +2244,13 @@ See Also:
                   {:query \"list-default-acls\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://cloud.google.com/storage/docs/uniform-bucket-level-access"
-  [& args]
-  (core/execute! (core/->DefaultAclList (vec args))))
+  {:gcp/cmd :gcp.storage/DefaultAclList}
+  ([cmd]
+   (g/check-return! (:returns core/DefaultAclList-command)
+                    (core/execute! (core/->DefaultAclList [cmd]))))
+  ([client bucket]
+   (g/check-return! (:returns core/DefaultAclList-command)
+                    (core/execute! (core/->DefaultAclList [client bucket])))))
 
 (defn list-hmac-keys
   "Lists HMAC key metadata for Google Cloud Storage. Returns a page of metadata objects which do not contain secret keys.
@@ -1876,6 +2287,9 @@ Parameters:
              :showDeletedKeys :boolean (opt) — Returns an option to specify whether to show deleted keys in the result.
              :userProject     :string (opt) — Returns an option to specify the project to be billed for this request.
 
+Returns:
+  lazy-seq of :gcp.storage/HmacKey.HmacKeyMetadata.
+
 Examples:
   ;; List HMAC keys for a project, including deleted keys
   (gcp.storage/list-hmac-keys {:projectId \"my-project-id\", :showDeletedKeys true})
@@ -1884,7 +2298,8 @@ Examples:
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'list-hmac-keys [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/HmacKeysList {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/HmacKey.HmacKeyMetadata {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/HmacKeysList {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.ListHmacKeysOption {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage/HmacKeysList)
@@ -1893,8 +2308,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"list-hmac-keys\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->HmacKeysList (vec args))))
+  {:gcp/cmd :gcp.storage/HmacKeysList}
+  ([]
+   (g/check-return! (:returns core/HmacKeysList-command)
+                    (core/execute! (core/->HmacKeysList []))))
+  ([cmd]
+   (g/check-return! (:returns core/HmacKeysList-command)
+                    (core/execute! (core/->HmacKeysList [cmd]))))
+  ([client opts]
+   (g/check-return! (:returns core/HmacKeysList-command)
+                    (core/execute! (core/->HmacKeysList [client opts])))))
 
 (defn list-notifications
   "Retrieves the list of Pub/Sub notifications associated with a Cloud Storage bucket.
@@ -1920,6 +2343,9 @@ Parameters:
   <client> :gcp.storage/client — A Storage client instance, StorageOptions map/instance, or nil for the default client.
   <cmd>    :gcp.storage/NotificationsList — {:bucket :gcp.storage/bucket-name (req), :op {:= :gcp.storage/NotificationsList} (opt), :storage :gcp.storage/client (opt)}
 
+Returns:
+  lazy-seq of :gcp.storage/NotificationInfo.
+
 Examples:
   ;; List notifications for a bucket by name
   (gcp.storage/list-notifications \"my-unique-bucket\")
@@ -1928,7 +2354,8 @@ Examples:
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'list-notifications [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/NotificationsList {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/NotificationInfo {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/NotificationsList {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/bucket-name {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage/NotificationsList)
@@ -1937,8 +2364,13 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"list-notifications\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->NotificationsList (vec args))))
+  {:gcp/cmd :gcp.storage/NotificationsList}
+  ([cmd]
+   (g/check-return! (:returns core/NotificationsList-command)
+                    (core/execute! (core/->NotificationsList [cmd]))))
+  ([client bucket]
+   (g/check-return! (:returns core/NotificationsList-command)
+                    (core/execute! (core/->NotificationsList [client bucket])))))
 
 (defn lock-retention-policy
   "Locks a Google Cloud Storage bucket retention policy. Once locked, the policy cannot be unlocked, removed, or shortened.
@@ -1976,6 +2408,9 @@ Parameters:
                  :projection                 :string (opt) — Returns an option to define the projection in the API request.
                  :userProject                :string (opt) — Returns an option to define the billing user project.
 
+Returns:
+  :gcp.storage/BucketInfo.
+
 Examples:
   ;; Lock a retention policy on a bucket using metageneration matching
   (gcp.storage/lock-retention-policy {:name \"my-bucket\" :metageneration 1} {:metagenerationMatch true})
@@ -1992,8 +2427,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"lock-retention-policy\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->LockRetentionPolicy (vec args))))
+  {:gcp/cmd :gcp.storage/BucketLockRetentionPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/BucketLockRetentionPolicy-command)
+                    (core/execute! (core/->LockRetentionPolicy [cmd]))))
+  ([bucketInfo opts]
+   (g/check-return! (:returns core/BucketLockRetentionPolicy-command)
+                    (core/execute! (core/->LockRetentionPolicy [bucketInfo opts]))))
+  ([client bucketInfo opts]
+   (g/check-return! (:returns core/BucketLockRetentionPolicy-command)
+                    (core/execute! (core/->LockRetentionPolicy [client bucketInfo opts])))))
 
 (defn move-blob
   "Atomically moves a Google Cloud Storage object from a source blob ID to a target blob ID.
@@ -2019,6 +2462,9 @@ Parameters:
   <cmd>     :gcp.storage/BlobMove — {:op {:= :gcp.storage/BlobMove} (opt), :request :gcp.storage/Storage.MoveBlobRequest (req), :storage :gcp.storage/client (opt)}
   <request> :gcp.storage/Storage.MoveBlobRequest — A class to contain all information needed for a Google Cloud Storage Object Move.
 
+Returns:
+  :gcp.storage/BlobInfo.
+
 Examples:
   ;; Atomically move a blob to a new path within a bucket using the default client
   (gcp.storage/move-blob {:source {:bucket \"my-bucket\" :name \"drafts/doc.txt\"}
@@ -2026,7 +2472,8 @@ Examples:
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'move-blob [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/BlobMove {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/BlobInfo {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/BlobMove {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.MoveBlobRequest {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage/BlobMove)
@@ -2035,8 +2482,13 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"move-blob\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobMove (vec args))))
+  {:gcp/cmd :gcp.storage/BlobMove}
+  ([cmd]
+   (g/check-return! (:returns core/BlobMove-command)
+                    (core/execute! (core/->BlobMove [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/BlobMove-command)
+                    (core/execute! (core/->BlobMove [client request])))))
 
 (defn read-blob
   "Reads all the bytes from a storage blob.
@@ -2078,6 +2530,9 @@ Parameters:
              :shouldReturnRawInputStream :boolean (opt) — Returns an option for whether the request should return the raw input stream, instead of automatically decompressing the content.
              :userProject                :string (opt) — Returns an option for blob's billing user project.
 
+Returns:
+  :bytes.
+
 Examples:
   ;; Read all bytes from a blob using bucket and name
   (gcp.storage/read-blob \"my-unique-bucket\" \"my-blob-name\")
@@ -2096,8 +2551,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"read-blob\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobRead (vec args))))
+  {:gcp/cmd :gcp.storage/BlobRead}
+  ([cmd]
+   (g/check-return! (:returns core/BlobRead-command)
+                    (core/execute! (core/->BlobRead [cmd]))))
+  ([bucket name]
+   (g/check-return! (:returns core/BlobRead-command)
+                    (core/execute! (core/->BlobRead [bucket name]))))
+  ([client bucket name]
+   (g/check-return! (:returns core/BlobRead-command)
+                    (core/execute! (core/->BlobRead [client bucket name]))))
+  ([client bucket name opts]
+   (g/check-return! (:returns core/BlobRead-command)
+                    (core/execute! (core/->BlobRead [client bucket name opts])))))
 
 (defn reader
   "Returns a ReadChannel for reading the blob's content. If generation is set, reads that version; otherwise reads the latest generation.
@@ -2143,6 +2609,9 @@ Parameters:
              :shouldReturnRawInputStream :boolean (opt) — Returns an option for whether the request should return the raw input stream, instead of automatically decompressing the content.
              :userProject                :string (opt) — Returns an option for blob's billing user project.
 
+Returns:
+  handle com.google.cloud.ReadChannel.
+
 Examples:
   ;; Read blob content using bucket and name
   (let [reader (gcp.storage/reader \"my-unique-bucket\" \"my-blob-name\")]
@@ -2161,8 +2630,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"reader\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobReader (vec args))))
+  {:gcp/cmd :gcp.storage/BlobReader}
+  ([cmd]
+   (g/check-return! (:returns core/BlobReader-command)
+                    (core/execute! (core/->BlobReader [cmd]))))
+  ([bucket name]
+   (g/check-return! (:returns core/BlobReader-command)
+                    (core/execute! (core/->BlobReader [bucket name]))))
+  ([client bucket name]
+   (g/check-return! (:returns core/BlobReader-command)
+                    (core/execute! (core/->BlobReader [client bucket name]))))
+  ([client bucket name opts]
+   (g/check-return! (:returns core/BlobReader-command)
+                    (core/execute! (core/->BlobReader [client bucket name opts])))))
 
 (defn restore-blob
   "Restores a soft-deleted object to full object status, returning the restored blob. Requires specifying a generation.
@@ -2197,6 +2677,9 @@ Parameters:
              :metagenerationMatch    :int (opt) — Returns an option for blob's metageneration match.
              :metagenerationNotMatch :int (opt) — Returns an option for blob's metageneration mismatch.
 
+Returns:
+  :gcp.storage/BlobInfo.
+
 Examples:
   ;; Restore a soft-deleted blob specifying generation
   (gcp.storage/restore-blob {:blobId {:bucket \"my-unique-bucket\" :name \"my-blob-name\" :generation 1640995200000}})
@@ -2204,6 +2687,7 @@ Examples:
 See Also:
   Validate:     (gcp.storage/discover :validate 'restore-blob [...])
   Schemas:      (gcp.storage/discover :schema :gcp.storage/BlobId {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/BlobInfo {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/BlobRestore {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.BlobRestoreOption {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
@@ -2213,8 +2697,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"restore-blob\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobRestore (vec args))))
+  {:gcp/cmd :gcp.storage/BlobRestore}
+  ([cmd]
+   (g/check-return! (:returns core/BlobRestore-command)
+                    (core/execute! (core/->BlobRestore [cmd]))))
+  ([blobId opts]
+   (g/check-return! (:returns core/BlobRestore-command)
+                    (core/execute! (core/->BlobRestore [blobId opts]))))
+  ([client blobId opts]
+   (g/check-return! (:returns core/BlobRestore-command)
+                    (core/execute! (core/->BlobRestore [client blobId opts])))))
 
 (defn set-iam-policy
   "Updates the IAM policy on a Cloud Storage bucket using optimistic concurrency control with the policy's etag.
@@ -2252,6 +2744,9 @@ Parameters:
              :userProject            :string (opt) — Returns an option for bucket's billing user project.
   <policy> :gcp.foreign.com.google.cloud/Policy — Class for Identity and Access Management (IAM) policies.
 
+Returns:
+  :gcp.foreign.com.google.cloud/Policy or nil.
+
 Examples:
   ;; Update bucket IAM policy with optimistic concurrency control using etag
   (gcp.storage/set-iam-policy
@@ -2282,8 +2777,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"set-iam-policy\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->IamPolicySet (vec args))))
+  {:gcp/cmd :gcp.storage/IamPolicySet}
+  ([cmd]
+   (g/check-return! (:returns core/IamPolicySet-command)
+                    (core/execute! (core/->IamPolicySet [cmd]))))
+  ([bucket policy]
+   (g/check-return! (:returns core/IamPolicySet-command)
+                    (core/execute! (core/->IamPolicySet [bucket policy]))))
+  ([bucket policy opts]
+   (g/check-return! (:returns core/IamPolicySet-command)
+                    (core/execute! (core/->IamPolicySet [bucket policy opts]))))
+  ([client bucket policy opts]
+   (g/check-return! (:returns core/IamPolicySet-command)
+                    (core/execute! (core/->IamPolicySet [client bucket policy opts])))))
 
 (defn sign-blob-url
   "Generates a signed URL for a blob, allowing temporary access without requiring authentication.
@@ -2329,6 +2835,9 @@ Parameters:
                :withVirtualHostedStyle  :boolean (opt) — Use a virtual hosted-style hostname, which adds the bucket into the host portion of the URI rather than the path, e.g.
   <unit>     [:fn {:error/message \"not an instance of java.util.concurrent.TimeUnit\", :gcp/outer-type :scalar} (fn [v] (instance? java.util.concurrent.TimeUnit v))]
 
+Returns:
+  handle java.net.URL.
+
 Examples:
   ;; Generate a V4 signed URL valid for 7 days
   (gcp.storage/sign-blob-url
@@ -2351,8 +2860,19 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://cloud.google.com/storage/docs/access-control#Signed-URLs
                 https://cloud.google.com/storage/docs/access-control/signed-urls"
-  [& args]
-  (core/execute! (core/->BlobSignUrl (vec args))))
+  {:gcp/cmd :gcp.storage/BlobSignUrl}
+  ([cmd]
+   (g/check-return! (:returns core/BlobSignUrl-command)
+                    (core/execute! (core/->BlobSignUrl [cmd]))))
+  ([blobInfo duration unit]
+   (g/check-return! (:returns core/BlobSignUrl-command)
+                    (core/execute! (core/->BlobSignUrl [blobInfo duration unit]))))
+  ([client blobInfo duration unit]
+   (g/check-return! (:returns core/BlobSignUrl-command)
+                    (core/execute! (core/->BlobSignUrl [client blobInfo duration unit]))))
+  ([client blobInfo duration unit opts]
+   (g/check-return! (:returns core/BlobSignUrl-command)
+                    (core/execute! (core/->BlobSignUrl [client blobInfo duration unit opts])))))
 
 (defn sign-post-policy-v4
   "Generates a signed V4 POST policy URL and form fields for HTTP POST uploads to Google Cloud Storage.
@@ -2405,6 +2925,9 @@ Parameters:
                  :withVirtualHostedStyle  :boolean (opt) — Use a virtual hosted-style hostname, which adds the bucket into the host portion of the URI rather than the path, e.g.
   <unit>       :gcp.storage/time-unit
 
+Returns:
+  :gcp.storage/PostPolicyV4.
+
 Examples:
   ;; Generate a signed V4 POST policy valid for 7 days
   (gcp.storage/sign-post-policy-v4
@@ -2416,6 +2939,7 @@ See Also:
   Validate:     (gcp.storage/discover :validate 'sign-post-policy-v4 [...])
   Schemas:      (gcp.storage/discover :schema :gcp.storage/BlobInfo {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/BlobSignPostPolicyV4 {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/PostPolicyV4 {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/PostPolicyV4.PostConditionsV4 {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/PostPolicyV4.PostFieldsV4 {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/Storage.PostPolicyV4Option {:depth 2})
@@ -2428,8 +2952,25 @@ See Also:
                   {:query \"sign-post-policy-v4\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://cloud.google.com/storage/docs/xml-api/post-object#usage_and_examples"
-  [& args]
-  (core/execute! (core/->BlobSignPostPolicyV4 (vec args))))
+  {:gcp/cmd :gcp.storage/BlobSignPostPolicyV4}
+  ([cmd]
+   (g/check-return! (:returns core/BlobSignPostPolicyV4-command)
+                    (core/execute! (core/->BlobSignPostPolicyV4 [cmd]))))
+  ([blobInfo duration unit]
+   (g/check-return! (:returns core/BlobSignPostPolicyV4-command)
+                    (core/execute! (core/->BlobSignPostPolicyV4 [blobInfo duration unit]))))
+  ([client blobInfo duration unit]
+   (g/check-return! (:returns core/BlobSignPostPolicyV4-command)
+                    (core/execute! (core/->BlobSignPostPolicyV4 [client blobInfo duration unit]))))
+  ([client blobInfo duration unit fields]
+   (g/check-return! (:returns core/BlobSignPostPolicyV4-command)
+                    (core/execute! (core/->BlobSignPostPolicyV4 [client blobInfo duration unit fields]))))
+  ([client blobInfo duration unit fields conditions]
+   (g/check-return! (:returns core/BlobSignPostPolicyV4-command)
+                    (core/execute! (core/->BlobSignPostPolicyV4 [client blobInfo duration unit fields conditions]))))
+  ([client blobInfo duration unit fields conditions opts]
+   (g/check-return! (:returns core/BlobSignPostPolicyV4-command)
+                    (core/execute! (core/->BlobSignPostPolicyV4 [client blobInfo duration unit fields conditions opts])))))
 
 (defn test-iam-permissions
   "Tests whether the caller holds the specified IAM permissions on a bucket, returning a list of booleans corresponding to each permission's order.
@@ -2462,6 +3003,9 @@ Parameters:
                   :userProject            :string (opt) — Returns an option for bucket's billing user project.
   <permissions> [:string ...]
 
+Returns:
+  vector of :boolean.
+
 Examples:
   ;; Test IAM permissions on a bucket
   (gcp.storage/test-iam-permissions \"my-bucket\" [\"storage.buckets.get\"])
@@ -2478,8 +3022,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"test-iam-permissions\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->IamPermissionsTest (vec args))))
+  {:gcp/cmd :gcp.storage/IamPermissionsTest}
+  ([cmd]
+   (g/check-return! (:returns core/IamPermissionsTest-command)
+                    (core/execute! (core/->IamPermissionsTest [cmd]))))
+  ([bucket permissions]
+   (g/check-return! (:returns core/IamPermissionsTest-command)
+                    (core/execute! (core/->IamPermissionsTest [bucket permissions]))))
+  ([bucket permissions opts]
+   (g/check-return! (:returns core/IamPermissionsTest-command)
+                    (core/execute! (core/->IamPermissionsTest [bucket permissions opts]))))
+  ([client bucket permissions opts]
+   (g/check-return! (:returns core/IamPermissionsTest-command)
+                    (core/execute! (core/->IamPermissionsTest [client bucket permissions opts])))))
 
 (defn update-acl
   "Updates an Access Control List (ACL) entry on a specified Cloud Storage bucket or object.
@@ -2515,6 +3070,9 @@ Parameters:
              :requestedPolicyVersion :int (opt)
              :userProject            :string (opt) — Returns an option for bucket's billing user project.
 
+Returns:
+  :gcp.storage/Acl.
+
 See Also:
   Validate:     (gcp.storage/discover :validate 'update-acl [...])
   Schemas:      (gcp.storage/discover :schema :gcp.storage/Acl {:depth 2})
@@ -2529,8 +3087,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"update-acl\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->AclUpdate (vec args))))
+  {:gcp/cmd :gcp.storage/AclUpdate}
+  ([cmd]
+   (g/check-return! (:returns core/AclUpdate-command)
+                    (core/execute! (core/->AclUpdate [cmd]))))
+  ([blobId acl]
+   (g/check-return! (:returns core/AclUpdate-command)
+                    (core/execute! (core/->AclUpdate [blobId acl]))))
+  ([client blobId acl]
+   (g/check-return! (:returns core/AclUpdate-command)
+                    (core/execute! (core/->AclUpdate [client blobId acl]))))
+  ([client bucket acl opts]
+   (g/check-return! (:returns core/AclUpdate-command)
+                    (core/execute! (core/->AclUpdate [client bucket acl opts])))))
 
 (defn update-blob
   "Updates properties of a Google Cloud Storage blob, optionally enforcing precondition options.
@@ -2573,6 +3142,9 @@ Parameters:
                :predefinedAcl             enum \"AUTHENTICATED_READ\" | \"ALL_AUTHENTICATED_USERS\" | \"PRIVATE\" | \"PROJECT_PRIVATE\" | \"PUBLIC_READ\" | \"PUBLIC_READ_WRITE\" | \"BUCKET_OWNER_READ\" | \"BUCKET_OWNER_FULL_CONTROL\" (opt) — Returns an option for specifying blob's predefined ACL configuration.
                :userProject               :string (opt) — Returns an option for blob's billing user project.
 
+Returns:
+  :gcp.storage/BlobInfo.
+
 Examples:
   ;; Update the content type of an existing blob
   (gcp.storage/update-blob
@@ -2598,8 +3170,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://cloud.google.com/storage/docs/json_api/v1/objects/update
                 https://cloud.google.com/storage/docs/json_api/v1/objects/update</a"
-  [& args]
-  (core/execute! (core/->BlobUpdate (vec args))))
+  {:gcp/cmd :gcp.storage/BlobUpdate}
+  ([cmd]
+   (g/check-return! (:returns core/BlobUpdate-command)
+                    (core/execute! (core/->BlobUpdate [cmd]))))
+  ([blobInfo opts]
+   (g/check-return! (:returns core/BlobUpdate-command)
+                    (core/execute! (core/->BlobUpdate [blobInfo opts]))))
+  ([client blobInfo opts]
+   (g/check-return! (:returns core/BlobUpdate-command)
+                    (core/execute! (core/->BlobUpdate [client blobInfo opts])))))
 
 (defn update-bucket
   "Updates configuration and metadata for an existing Google Cloud Storage bucket.
@@ -2638,6 +3218,9 @@ Parameters:
                  :projection                 :string (opt) — Returns an option to define the projection in the API request.
                  :userProject                :string (opt) — Returns an option to define the billing user project.
 
+Returns:
+  :gcp.storage/BucketInfo.
+
 Examples:
   ;; Enable versioning on a bucket
   (gcp.storage/update-bucket {:name \"my-bucket\" :versioningEnabled true})
@@ -2654,8 +3237,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"update-bucket\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BucketUpdate (vec args))))
+  {:gcp/cmd :gcp.storage/BucketUpdate}
+  ([cmd]
+   (g/check-return! (:returns core/BucketUpdate-command)
+                    (core/execute! (core/->BucketUpdate [cmd]))))
+  ([bucketInfo opts]
+   (g/check-return! (:returns core/BucketUpdate-command)
+                    (core/execute! (core/->BucketUpdate [bucketInfo opts]))))
+  ([client bucketInfo opts]
+   (g/check-return! (:returns core/BucketUpdate-command)
+                    (core/execute! (core/->BucketUpdate [client bucketInfo opts])))))
 
 (defn update-default-acl
   "Updates a default blob ACL entry on the specified Cloud Storage bucket.
@@ -2680,6 +3271,9 @@ Parameters:
   <client> :gcp.storage/client — A Storage client instance, StorageOptions map/instance, or nil for the default client.
   <cmd>    :gcp.storage/DefaultAclUpdate — {:acl :gcp.storage/Acl (req), :bucket :gcp.storage/bucket-name (req), :op {:= :gcp.storage/DefaultAclUpdate} (opt), :storage :gcp.storage/client (opt)}
 
+Returns:
+  :gcp.storage/Acl.
+
 Examples:
   [;; Update a default ACL entry on a bucket
     (gcp.storage/update-default-acl \"my-unique-bucket\" {:entity {:type \"USER\", :email \"user@example.com\"}, :role \"OWNER\"})]
@@ -2696,8 +3290,16 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"update-default-acl\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->DefaultAclUpdate (vec args))))
+  {:gcp/cmd :gcp.storage/DefaultAclUpdate}
+  ([cmd]
+   (g/check-return! (:returns core/DefaultAclUpdate-command)
+                    (core/execute! (core/->DefaultAclUpdate [cmd]))))
+  ([bucket acl]
+   (g/check-return! (:returns core/DefaultAclUpdate-command)
+                    (core/execute! (core/->DefaultAclUpdate [bucket acl]))))
+  ([client bucket acl]
+   (g/check-return! (:returns core/DefaultAclUpdate-command)
+                    (core/execute! (core/->DefaultAclUpdate [client bucket acl])))))
 
 (defn update-hmac-key
   "Updates the state of an HMAC key and returns the updated metadata.
@@ -2728,6 +3330,9 @@ Parameters:
                       :userProject  :string (opt) — Returns an option to specify the project to be billed for this request.
   <state>           :gcp.storage/HmacKey.HmacKeyState
 
+Returns:
+  :gcp.storage/HmacKey.HmacKeyMetadata.
+
 Examples:
   ;; Update the state of an HMAC key to INACTIVE
   (gcp.storage/update-hmac-key
@@ -2748,8 +3353,19 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"update-hmac-key\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->HmacKeyUpdate (vec args))))
+  {:gcp/cmd :gcp.storage/HmacKeyUpdate}
+  ([cmd]
+   (g/check-return! (:returns core/HmacKeyUpdate-command)
+                    (core/execute! (core/->HmacKeyUpdate [cmd]))))
+  ([hmacKeyMetadata state]
+   (g/check-return! (:returns core/HmacKeyUpdate-command)
+                    (core/execute! (core/->HmacKeyUpdate [hmacKeyMetadata state]))))
+  ([hmacKeyMetadata state opts]
+   (g/check-return! (:returns core/HmacKeyUpdate-command)
+                    (core/execute! (core/->HmacKeyUpdate [hmacKeyMetadata state opts]))))
+  ([client hmacKeyMetadata state opts]
+   (g/check-return! (:returns core/HmacKeyUpdate-command)
+                    (core/execute! (core/->HmacKeyUpdate [client hmacKeyMetadata state opts])))))
 
 (defn update-many-blobs
   "Updates multiple blobs in a single batch request, merging original properties with the provided BlobInfo objects.
@@ -2772,13 +3388,17 @@ Parameters:
   <client>    :gcp.storage/client — A Storage client instance, StorageOptions map/instance, or nil for the default client.
   <cmd>       :gcp.storage/BlobUpdateMany — {:blobInfos [:sequential :gcp.storage/BlobInfo] (req), :op {:= :gcp.storage/BlobUpdateMany} (opt), :storage :gcp.storage/client (opt)}
 
+Returns:
+  lazy-seq of :gcp.storage/BlobInfo.
+
 Examples:
   ;; Update content type for multiple blobs in bucket my-unique-bucket
   (gcp.storage/update-many-blobs [{:blobId {:bucket \"my-unique-bucket\" :name \"blob1\"} :contentType \"text/plain\"} {:blobId {:bucket \"my-unique-bucket\" :name \"blob2\"} :contentType \"text/plain\"}])
 
 See Also:
   Validate:     (gcp.storage/discover :validate 'update-many-blobs [...])
-  Schemas:      (gcp.storage/discover :schema :gcp.storage/BlobUpdateMany {:depth 2})
+  Schemas:      (gcp.storage/discover :schema :gcp.storage/BlobInfo {:depth 2})
+                (gcp.storage/discover :schema :gcp.storage/BlobUpdateMany {:depth 2})
                 (gcp.storage/discover :schema :gcp.storage/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage/BlobUpdateMany)
                 (gcp.global/explain :gcp.storage/BlobUpdateMany <args>)
@@ -2786,8 +3406,13 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"update-many-blobs\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobUpdateMany (vec args))))
+  {:gcp/cmd :gcp.storage/BlobUpdateMany}
+  ([cmd]
+   (g/check-return! (:returns core/BlobUpdateMany-command)
+                    (core/execute! (core/->BlobUpdateMany [cmd]))))
+  ([client blobInfos]
+   (g/check-return! (:returns core/BlobUpdateMany-command)
+                    (core/execute! (core/->BlobUpdateMany [client blobInfos])))))
 
 (defn writer
   "Creates a write channel for uploading content to a Google Cloud Storage blob or via a signed URL.
@@ -2835,6 +3460,9 @@ Parameters:
                 :userProject            :string (opt) — Returns an option for blob's billing user project.
   <signedURL> :gcp.storage/signed-url — Signed URL as a java.net.URL or http(s) URL string.
 
+Returns:
+  handle com.google.cloud.WriteChannel.
+
 Examples:
   ;; Obtain a write channel for creating a new text blob
   (gcp.storage/writer {:blobId {:bucket \"my-bucket\", :name \"logs/app.log\"}, :contentType \"text/plain\"})
@@ -2854,5 +3482,13 @@ See Also:
                 (gcp.developer-knowledge/search-document-chunks
                   {:query \"writer\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->BlobWriter (vec args))))
+  {:gcp/cmd :gcp.storage/BlobWriter}
+  ([cmd]
+   (g/check-return! (:returns core/BlobWriter-command)
+                    (core/execute! (core/->BlobWriter [cmd]))))
+  ([blobInfo opts]
+   (g/check-return! (:returns core/BlobWriter-command)
+                    (core/execute! (core/->BlobWriter [blobInfo opts]))))
+  ([client blobInfo opts]
+   (g/check-return! (:returns core/BlobWriter-command)
+                    (core/execute! (core/->BlobWriter [client blobInfo opts])))))

@@ -51,8 +51,39 @@
             `((swap! *classes assoc '~class-symbol (Class/forName ~(.getName ^Class array-class)))))
         [:fn ~props (quote (~'fn [~'v] (~'instance? ~class-symbol ~'v)))]))))
 
+(import '(java.util.concurrent CompletableFuture)
+        '(java.util.function Function))
+
+(def return-contract-schema
+  "Closed, EDN-safe Malli meta-schema for canonical defdwim / :gcp/contract :returns maps."
+  [:or
+   [:map {:closed true}
+    [:schema :any]
+    [:nullable? {:optional true} :boolean]
+    [:doc {:optional true} :string]]
+   [:map {:closed true}
+    [:collection [:enum :lazy-seq :vector :set :sequential]]
+    [:schema :any]
+    [:nullable? {:optional true} :boolean]
+    [:doc {:optional true} :string]]
+   [:map {:closed true}
+    [:future [:= :operation-future]]
+    [:schema :any]
+    [:metadata {:optional true} :any]
+    [:doc {:optional true} :string]]
+   [:map {:closed true}
+    [:future [:= :completable-future]]
+    [:schema :any]
+    [:doc {:optional true} :string]]
+   [:map {:closed true}
+    [:handle [:= true]]
+    [:class {:optional true} 'symbol?]
+    [:nullable? {:optional true} :boolean]
+    [:doc {:optional true} :string]]])
+
 (def built-in-schemas
   {:non-empty-string [:string {:min 1 :doc "Non-empty string."}]
+   :gcp.global/ReturnContract return-contract-schema
    :bigint           (instance-schema java.math.BigInteger)
    :bigdec         'decimal?
    :regexp         (instance-schema java.util.regex.Pattern)
@@ -914,3 +945,333 @@
          (convert-meta (unwrap-maybe-future (invoke-op-method fut "getMetadata"))))
        (peek-operation-metadata [_]
          (convert-meta (unwrap-maybe-future (invoke-op-method fut "peekMetadata"))))))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! Return Contracts, Deferred Validation, & Malli Instrumentation
+
+(defn valid-return-contract?
+  "Returns true when `x` conforms to `return-contract-schema`."
+  [x]
+  (m/validate return-contract-schema x (mopts)))
+
+(defn normalize-return-contract
+  "Normalizes legacy :returns shapes ({:lazy-seq S}, {:doc \"nil\"}, wrapped OperationFuture
+   strings/maps) into canonical `return-contract-schema` maps. Leaves canonical maps intact."
+  [x]
+  (cond
+    (nil? x) nil
+
+    (and (map? x)
+         (not (contains? x :future))
+         (string? (:doc x))
+         (string/includes? (:doc x) "OperationFuture"))
+    (let [doc-s   (:doc x)
+          meta-kw (some-> (re-find #"g/operation-metadata\s*->\s*(:[^\s\)\;]+)" doc-s)
+                          second
+                          (subs 1)
+                          keyword)
+          nil?    (boolean (string/includes? doc-s "@fut -> nil"))]
+      (cond-> {:future :operation-future
+               :schema (if nil? :nil (or (:schema x) :any))}
+        meta-kw (assoc :metadata meta-kw)))
+
+    (valid-return-contract? x) x
+
+    (keyword? x) {:schema x}
+
+    (string? x)
+    (if (string/includes? x "OperationFuture")
+      (let [meta-kw (some-> (re-find #"g/operation-metadata\s*->\s*(:[^\s\)\;]+)" x)
+                            second
+                            (subs 1)
+                            keyword)
+            nil?    (boolean (string/includes? x "@fut -> nil"))]
+        (cond-> {:future :operation-future
+                 :schema (if nil? :nil :any)}
+          meta-kw (assoc :metadata meta-kw)))
+      {:schema :any :doc x})
+
+    (map? x)
+    (cond
+      (contains? x :lazy-seq)
+      (cond-> {:collection :lazy-seq
+               :schema     (:lazy-seq x)}
+        (:nullable? x) (assoc :nullable? true)
+        (:doc x)       (assoc :doc (:doc x)))
+
+      (and (= "nil" (:doc x)) (nil? (:schema x)) (nil? (:collection x)) (nil? (:future x)))
+      {:schema :nil}
+
+      :else x)
+
+    :else x))
+
+(defn return-contract->malli-schema
+  "Converts a canonical :returns contract map into a pure EDN Malli output schema form."
+  [contract]
+  (let [c (normalize-return-contract contract)]
+    (cond
+      (nil? c) :any
+      (:handle c) (if (:nullable? c) [:maybe :any] :any)
+      (:future c) :any
+      (:collection c)
+      (let [coll-t (case (:collection c)
+                     :vector     :vector
+                     :set        :set
+                     :lazy-seq   :sequential
+                     :sequential :sequential
+                     :sequential)
+            base   [coll-t (:schema c)]]
+        (if (:nullable? c) [:maybe base] base))
+      (= :nil (:schema c)) :nil
+      (:nullable? c) [:maybe (:schema c)]
+      (:schema c) (:schema c)
+      :else :any)))
+
+(defn- handle-contract-violation!
+  [mode contract res msg]
+  (case mode
+    :throw
+    (throw (ex-info msg {:contract contract
+                         :actual   (if (nil? res) nil (.getName (class res)))}))
+    :warn
+    (try
+      (*strict-warning-handler*
+        {:schema                (or (:schema contract) (:future contract) (:class contract) :return-contract)
+         :direction             :to-edn
+         :error-summary         msg
+         :anonymized-edn        (if (nil? res) "nil" (str "<" (.getName (class res)) ">"))
+         :equivalence-verified? false
+         :issue-url             (build-schema-mismatch-issue-url
+                                  {:schema                (or (:schema contract) (:future contract) :return-contract)
+                                   :direction             :to-edn
+                                   :error-summary         msg
+                                   :anonymized-edn        (if (nil? res) "nil" (str "<" (.getName (class res)) ">"))
+                                   :equivalence-verified? false})})
+      (catch Throwable _ nil))
+    nil))
+
+(defn- validate-return-value!
+  [schema val nullable? mode contract]
+  (cond
+    (= :nil schema)
+    (when (some? val)
+      (strict-check! :nil val :to-edn))
+
+    (nil? val)
+    (when-not nullable?
+      (handle-contract-violation! mode contract val
+                                  (str "Return contract violation: expected " (pr-str schema) " but got nil")))
+
+    (= :any schema)
+    true
+
+    :else
+    (strict-check! schema val :to-edn))
+  val)
+
+(defn- wrap-checked-operation-future
+  [op-fut contract mode]
+  (let [resp-schema (:schema contract)
+        meta-schema (:metadata contract)
+        check-resp  (fn [v]
+                      (validate-return-value! resp-schema v (= :nil resp-schema) mode contract))
+        check-meta  (fn [m]
+                      (when (and meta-schema (some? m))
+                        (strict-check! meta-schema m :to-edn))
+                      m)]
+    (reify
+      IDeref
+      (deref [_] (check-resp (deref op-fut)))
+
+      IBlockingDeref
+      (deref [_ timeout-ms timeout-val]
+        (let [sentinel ::__timeout__
+              v        (deref op-fut timeout-ms sentinel)]
+          (if (identical? v sentinel)
+            timeout-val
+            (check-resp v))))
+
+      IPending
+      (isRealized [_] (realized? op-fut))
+
+      Future
+      (cancel [_ may-interrupt?] (.cancel ^Future op-fut (boolean may-interrupt?)))
+      (isCancelled [_] (.isCancelled ^Future op-fut))
+      (isDone [_] (.isDone ^Future op-fut))
+      (get [_] (check-resp (.get ^Future op-fut)))
+      (get [_ timeout unit] (check-resp (.get ^Future op-fut (long timeout) ^TimeUnit unit)))
+
+      IOperationFuture
+      (operation-future [_] (operation-future op-fut))
+      (operation-name [_] (operation-name op-fut))
+      (operation-metadata [_] (check-meta (operation-metadata op-fut)))
+      (peek-operation-metadata [_] (check-meta (peek-operation-metadata op-fut))))))
+
+(defn- check-return-active!
+  [contract res mode]
+  (cond
+    (:handle contract)
+    (if (and (:nullable? contract) (nil? res))
+      res
+      (if-let [cls-sym (:class contract)]
+        (let [^Class c (Class/forName (str cls-sym))]
+          (when-not (instance? c res)
+            (handle-contract-violation! mode contract res
+                                        (str "Expected handle instance of " cls-sym
+                                             " but got " (if (nil? res) "nil" (.getName (class res))))))
+          res)
+        res))
+
+    (= :operation-future (:future contract))
+    (if-not (satisfies? IOperationFuture res)
+      (do
+        (handle-contract-violation! mode contract res
+                                    (str "Expected wrapped OperationFuture satisfying gcp.global/IOperationFuture"
+                                         " but got " (if (nil? res) "nil" (.getName (class res)))))
+        res)
+      (wrap-checked-operation-future res contract mode))
+
+    (= :completable-future (:future contract))
+    (if-not (instance? CompletableFuture res)
+      (do
+        (handle-contract-violation! mode contract res
+                                    (str "Expected CompletableFuture but got "
+                                         (if (nil? res) "nil" (.getName (class res)))))
+        res)
+      (let [resp-schema (:schema contract)]
+        (.thenApply ^CompletableFuture res
+                    (reify Function
+                      (apply [_ v]
+                        (validate-return-value! resp-schema v (= :nil resp-schema) mode contract))))))
+
+    (= :lazy-seq (:collection contract))
+    (if (and (:nullable? contract) (nil? res))
+      nil
+      (if-not (or (nil? res) (sequential? res))
+        (do
+          (handle-contract-violation! mode contract res
+                                      (str "Expected lazy sequential collection of " (pr-str (:schema contract))
+                                           " but got " (.getName (class res))))
+          res)
+        (let [item-schema (:schema contract)]
+          (map (fn [item]
+                 (validate-return-value! item-schema item false mode contract))
+               res))))
+
+    (:collection contract)
+    (let [coll-t (case (:collection contract)
+                   :vector     :vector
+                   :set        :set
+                   :sequential :sequential
+                   :sequential)
+          schema [coll-t (:schema contract)]]
+      (validate-return-value! schema res (boolean (:nullable? contract)) mode contract))
+
+    :else
+    (validate-return-value! (:schema contract) res (boolean (:nullable? contract)) mode contract)))
+
+(defn check-return!
+  "Validates a facade function return value against its canonical :returns contract
+   when g/*strict-mode* is active (:warn or :throw). Zero overhead when :off."
+  [contract res]
+  (let [mode (effective-strict-mode *strict-mode* :to-edn)]
+    (if (or (= :off mode) (nil? contract))
+      res
+      (check-return-active! contract res mode))))
+
+(defn- synthesize-arities-from-arglists
+  [arglists]
+  (when (seq arglists)
+    (into (sorted-map)
+          (keep (fn [al]
+                  (when (and (vector? al) (not-any? #{'&} al))
+                    [(count al)
+                     (into [:catn]
+                           (map-indexed (fn [i p]
+                                          [(keyword (if (symbol? p) (name p) (str "arg" i)))
+                                           :any])
+                                        al))])))
+          arglists)))
+
+(defn- collect-malli-var!
+  [v]
+  (let [{:keys [ns name arglists] :as m} (meta v)]
+    (when (and ns name)
+      (let [ns-sym (ns-name ns)
+            facade-sym (symbol (clojure.core/name ns-sym) (clojure.core/name name))
+            raw-schema (cond
+                         (:malli/schema m)
+                         (:malli/schema m)
+
+                         (:gcp/cmd m)
+                         (let [cmd-by-facade (requiring-resolve 'gcp.dwim/command-by-facade)
+                               cmd->fn-schema (requiring-resolve 'gcp.dwim/command->fn-schema)]
+                           (when-let [cmd (cmd-by-facade facade-sym)]
+                             (cmd->fn-schema cmd)))
+
+                         (:gcp/contract m)
+                         (let [c (:gcp/contract m)
+                               cmd->fn-schema (requiring-resolve 'gcp.dwim/command->fn-schema)
+                               contract (cond-> (assoc c :facade facade-sym)
+                                          (and (nil? (:arities c)) (seq arglists))
+                                          (assoc :arities (synthesize-arities-from-arglists arglists)))]
+                           (cmd->fn-schema contract)))]
+        (when raw-schema
+          (let [compiled (m/schema raw-schema (mopts))]
+            (m/-register-function-schema! ns-sym name compiled (m/-unlift-keys m "malli"))))))))
+
+(defn- normalize-ns-syms
+  [ns-opt]
+  (when ns-opt
+    (let [xs (if (coll? ns-opt) ns-opt [ns-opt])]
+      (mapv (fn [x] (if (instance? clojure.lang.Namespace x) (ns-name x) x)) xs))))
+
+(defn- instrument-filter-opts
+  [opts]
+  (let [ns-syms (normalize-ns-syms (:ns opts))
+        base    (dissoc opts :ns)]
+    (if (and (seq ns-syms) (nil? (:filters base)))
+      (let [filter-ns (requiring-resolve 'malli.instrument/-filter-ns)]
+        (assoc base :filters (mapv filter-ns ns-syms)))
+      base)))
+
+(defn instrument!
+  "Collects and instruments function vars using (gcp.global/mopts) so :gcp.*
+   schema references and SCI predicates resolve correctly.
+
+   Supports :ns (namespace symbol or collection of symbols) as a shorthand for
+   malli.instrument's :filters, and discovers :malli/schema, :gcp/cmd (defdwim),
+   and :gcp/contract metadata."
+  [& [opts]]
+  (let [ns-syms   (normalize-ns-syms (:ns opts))
+        filters   (:filters opts)
+        target-vs (cond
+                    (seq ns-syms)
+                    (mapcat (fn [ns-sym]
+                              (when-let [ns-obj (find-ns ns-sym)]
+                                (vals (ns-interns ns-obj))))
+                            ns-syms)
+
+                    (seq filters)
+                    (for [ns-obj (all-ns)
+                          [sym v] (ns-interns ns-obj)
+                          :when (some #(% (ns-name ns-obj) sym nil) filters)]
+                      v)
+
+                    :else
+                    (for [ns-obj (all-ns)
+                          :when (.startsWith (clojure.core/name (ns-name ns-obj)) "gcp.")
+                          v (vals (ns-interns ns-obj))]
+                      v))]
+    (doseq [v target-vs]
+      (collect-malli-var! v))
+    (let [f (requiring-resolve 'malli.instrument/instrument!)]
+      (f (instrument-filter-opts opts)))))
+
+(defn unstrument!
+  "Thin wrapper around malli.instrument/unstrument! matching `instrument!`.
+   Supports :ns shorthand in addition to standard malli.instrument options."
+  [& [opts]]
+  (let [f (requiring-resolve 'malli.instrument/unstrument!)]
+    (if opts (f (instrument-filter-opts opts)) (f))))

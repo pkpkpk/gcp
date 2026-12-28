@@ -96,7 +96,7 @@
    :cmd         :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync
    :group       :pab-policies
    :semantics   #{:async :create :admin-iam}
-   :returns     {:schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy :metadata :gcp.iam-policy.v3/OperationMetadata}
    :java/method {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient" :method "createPrincipalAccessBoundaryPolicyAsync"}
    :arities     CreatePrincipalAccessBoundaryPolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -129,7 +129,7 @@
    :cmd         :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync
    :group       :pab-policies
    :semantics   #{:async :destructive :admin-iam}
-   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"
+   :returns     {:future :operation-future :schema :nil :metadata :gcp.iam-policy.v3/OperationMetadata}
    :java/method {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient" :method "deletePrincipalAccessBoundaryPolicyAsync"}
    :arities     DeletePrincipalAccessBoundaryPolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -253,7 +253,7 @@
    :cmd         :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync
    :group       :pab-policies
    :semantics   #{:async :update :admin-iam}
-   :returns     {:schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy :metadata :gcp.iam-policy.v3/OperationMetadata}
    :java/method {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient" :method "updatePrincipalAccessBoundaryPolicyAsync"}
    :arities     UpdatePrincipalAccessBoundaryPolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]

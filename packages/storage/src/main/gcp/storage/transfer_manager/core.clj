@@ -86,6 +86,7 @@
 (dwim/defdwim ->DownloadBlobs
   {:facade    gcp.storage.transfer-manager/download-blobs
    :cmd       :gcp.storage.transfer-manager.core/DownloadBlobs
+   :returns   {:schema :gcp.storage.transfermanager/DownloadJob}
    :arities   DownloadBlobs-arities
    :normalize (fn [{:keys [cmd client blobs config]}]
                 (or (some-> cmd (assoc :op :gcp.storage.transfer-manager.core/DownloadBlobs))
@@ -115,6 +116,7 @@
 (dwim/defdwim ->UploadFiles
   {:facade    gcp.storage.transfer-manager/upload-files
    :cmd       :gcp.storage.transfer-manager.core/UploadFiles
+   :returns   {:schema :gcp.storage.transfermanager/UploadJob}
    :arities   UploadFiles-arities
    :normalize (fn [{:keys [cmd client files config]}]
                 (or (some-> cmd (assoc :op :gcp.storage.transfer-manager.core/UploadFiles))

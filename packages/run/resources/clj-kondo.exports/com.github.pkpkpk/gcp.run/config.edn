@@ -1,0 +1,54 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.run.builds {submit-build {:arities {}}},
+    gcp.run.executions
+    {cancel-execution-async {:arities {}},
+     delete-execution-async {:arities {}},
+     get-execution {:arities {}},
+     list-executions {:arities {}}},
+    gcp.run.instances
+    {create-instance-async {:arities {}},
+     delete-instance-async {:arities {}},
+     get-iam-policy {:arities {}},
+     get-instance {:arities {}},
+     list-instances {:arities {}},
+     set-iam-policy {:arities {}},
+     start-instance-async {:arities {}},
+     stop-instance-async {:arities {}},
+     test-iam-permissions {:arities {}},
+     update-instance-async {:arities {}}},
+    gcp.run.jobs
+    {create-job-async {:arities {}},
+     delete-job-async {:arities {}},
+     get-iam-policy {:arities {}},
+     get-job {:arities {}},
+     list-jobs {:arities {}},
+     run-job-async {:arities {}},
+     set-iam-policy {:arities {}},
+     test-iam-permissions {:arities {}},
+     update-job-async {:arities {}}},
+    gcp.run.revisions
+    {delete-revision-async {:arities {}},
+     get-revision {:arities {}},
+     list-revisions {:arities {}}},
+    gcp.run.services
+    {create-service-async {:arities {}},
+     delete-service-async {:arities {}},
+     get-iam-policy {:arities {}},
+     get-service {:arities {}},
+     list-services {:arities {}},
+     set-iam-policy {:arities {}},
+     test-iam-permissions {:arities {}},
+     update-service-async {:arities {}}},
+    gcp.run.source-upload {upload-source {:arities {}}},
+    gcp.run.tasks {get-task {:arities {}}, list-tasks {:arities {}}},
+    gcp.run.worker-pools
+    {create-worker-pool-async {:arities {}},
+     delete-worker-pool-async {:arities {}},
+     get-iam-policy {:arities {}},
+     get-worker-pool {:arities {}},
+     list-worker-pools {:arities {}},
+     set-iam-policy {:arities {}},
+     test-iam-permissions {:arities {}},
+     update-worker-pool-async {:arities {}}}}}}}

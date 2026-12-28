@@ -24,7 +24,7 @@
   {:cmd :gcp.run.tasks.core/ListTasks,
    :group :tasks,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.run.v2/Task},
+   :returns {:collection :lazy-seq, :schema :gcp.run.v2/Task},
    :java/method
    {:class "com.google.cloud.run.v2.TasksClient", :method "listTasks"},
    :summary "Lists Tasks from an Execution of a Job.",
@@ -39,4 +39,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "33840d08-b8e8-5603-9d62-220ef6a7534a"}}
+  :hash "2308556a-c5ce-5c87-b672-41c2b33c42ae"}}

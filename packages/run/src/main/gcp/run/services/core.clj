@@ -106,7 +106,7 @@
    :cmd         :gcp.run.services.core/CreateServiceAsync
    :group       :services
    :semantics   #{:async :create}
-   :returns     {:schema :gcp.run.v2/Service :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service)"}
+   :returns     {:future :operation-future :schema :gcp.run.v2/Service :metadata :gcp.run.v2/Service}
    :java/method {:class "com.google.cloud.run.v2.ServicesClient" :method "createServiceAsync"}
    :arities     CreateServiceAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -139,7 +139,7 @@
    :cmd         :gcp.run.services.core/DeleteServiceAsync
    :group       :services
    :semantics   #{:async :destructive}
-   :returns     {:schema :gcp.run.v2/Service :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service)"}
+   :returns     {:future :operation-future :schema :gcp.run.v2/Service :metadata :gcp.run.v2/Service}
    :java/method {:class "com.google.cloud.run.v2.ServicesClient" :method "deleteServiceAsync"}
    :arities     DeleteServiceAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -234,7 +234,7 @@
    :cmd         :gcp.run.services.core/ListServices
    :group       :services
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.run.v2/Service}
+   :returns     {:collection :lazy-seq :schema :gcp.run.v2/Service}
    :java/method {:class "com.google.cloud.run.v2.ServicesClient" :method "listServices"}
    :arities     ListServices-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -321,7 +321,7 @@
    :cmd         :gcp.run.services.core/UpdateServiceAsync
    :group       :services
    :semantics   #{:async :update}
-   :returns     {:schema :gcp.run.v2/Service :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service)"}
+   :returns     {:future :operation-future :schema :gcp.run.v2/Service :metadata :gcp.run.v2/Service}
    :java/method {:class "com.google.cloud.run.v2.ServicesClient" :method "updateServiceAsync"}
    :arities     UpdateServiceAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]

@@ -1,0 +1,8 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.developer-knowledge
+    {answer-query {:arities {}},
+     batch-get-documents {:arities {}},
+     get-document {:arities {}},
+     search-document-chunks {:arities {}}}}}}}

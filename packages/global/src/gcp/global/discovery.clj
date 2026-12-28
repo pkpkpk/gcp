@@ -660,6 +660,45 @@
       {:query  q-str
        :filter (:dk-filter disc)})))
 
+(defn contract
+  "Returns pure-data contract metadata and lazily derived Malli [:function ...] form
+   for a defdwim command or non-defdwim facade var carrying :gcp/contract metadata."
+  [pkg-sym op-sym-or-kw]
+  (let [sym      (pkg->sym pkg-sym)
+        resolved (or (resolve-op-key sym (ops sym) op-sym-or-kw)
+                     (if (and (symbol? op-sym-or-kw) (not (namespace op-sym-or-kw)))
+                       (symbol (name sym) (name op-sym-or-kw))
+                       op-sym-or-kw))
+        cmd      (or (when (symbol? resolved) (dwim/command-by-facade resolved))
+                     (when (symbol? resolved)
+                       (when-let [v (try (requiring-resolve resolved) (catch Throwable _ nil))]
+                         (when-let [c (:gcp/contract (meta v))]
+                           (let [arglists (:arglists (meta v))]
+                             (cond-> (assoc c :facade resolved)
+                               (and (nil? (:arities c)) (seq arglists))
+                               (assoc :arities
+                                      (into (sorted-map)
+                                            (keep (fn [al]
+                                                    (when (and (vector? al) (not-any? #{'&} al))
+                                                      [(count al)
+                                                       (into [:catn]
+                                                             (map-indexed (fn [i p]
+                                                                            [(keyword (if (symbol? p) (name p) (str "arg" i)))
+                                                                             :any])
+                                                                          al))])))
+                                            arglists))))))))]
+    (if-not cmd
+      {:status  :not-found
+       :package sym
+       :op      op-sym-or-kw
+       :message "No contract found for operation."}
+      (compact-map
+        {:facade    (:facade cmd)
+         :cmd       (:cmd cmd)
+         :arities   (:arities cmd)
+         :returns   (some-> (:returns cmd) g/normalize-return-contract)
+         :fn-schema (dwim/command->fn-schema cmd)}))))
+
 (defn discover
   "Unified Design A multi-arity discovery dispatcher for gcp package facades.
 
@@ -668,6 +707,7 @@
      (discover pkg :primer)
      (discover pkg :ops)
      (discover pkg :op op-sym-or-kw)
+     (discover pkg :contract op-sym-or-kw)
      (discover pkg :search query & [opts])
      (discover pkg :schemas & [query-or-opts])
      (discover pkg :schema schema-kw & [opts])
@@ -685,6 +725,7 @@
        :primer   (primer sym)
        :ops      (ops sym)
        :op       (op sym (first args))
+       :contract (contract sym (first args))
        :search   (apply search sym args)
        :schemas  (apply schemas sym args)
        :schema   (apply expand-schema args)
@@ -702,5 +743,5 @@
        (throw (ex-info (str "Unknown discover action: " (pr-str action))
                        {:package sym
                         :action  action
-                        :valid   [:primer :ops :op :search :schemas :schema
+                        :valid   [:primer :ops :op :contract :search :schemas :schema
                                   :validate :guides :guide :examples :example :links]}))))))

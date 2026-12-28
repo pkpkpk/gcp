@@ -262,7 +262,7 @@
    :cmd         :gcp.secretmanager.core/DeleteSecret
    :group       :secrets
    :semantics   #{:sync :blocking :destructive}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.cloud.secretmanager.v1.SecretManagerServiceClient" :method "deleteSecret"}
    :arities     DeleteSecret-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -508,7 +508,7 @@
    :cmd         :gcp.secretmanager.core/ListSecretVersions
    :group       :versions
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.secretmanager.v1/SecretVersion}
+   :returns     {:collection :lazy-seq :schema :gcp.secretmanager.v1/SecretVersion}
    :java/method {:class "com.google.cloud.secretmanager.v1.SecretManagerServiceClient" :method "listSecretVersions"}
    :arities     ListSecretVersions-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -539,7 +539,7 @@
    :cmd         :gcp.secretmanager.core/ListSecrets
    :group       :secrets
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.secretmanager.v1/Secret}
+   :returns     {:collection :lazy-seq :schema :gcp.secretmanager.v1/Secret}
    :java/method {:class "com.google.cloud.secretmanager.v1.SecretManagerServiceClient" :method "listSecrets"}
    :arities     ListSecrets-arities
    :normalize   (fn [{:keys [cmd client request parent]}]

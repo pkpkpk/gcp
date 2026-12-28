@@ -8,9 +8,9 @@
    :group :access-policies,
    :semantics #{:async :create :admin-iam},
    :returns
-   {:schema :gcp.iam-policy.v3/AccessPolicy,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.iam-policy.v3/AccessPolicy,
+    :metadata :gcp.iam-policy.v3/OperationMetadata},
    :java/method
    {:class "com.google.iam.v3.AccessPoliciesClient",
     :method "createAccessPolicyAsync"},
@@ -34,7 +34,9 @@
    :group :access-policies,
    :semantics #{:async :destructive :admin-iam},
    :returns
-   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)",
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.iam-policy.v3/OperationMetadata},
    :java/method
    {:class "com.google.iam.v3.AccessPoliciesClient",
     :method "deleteAccessPolicyAsync"},
@@ -121,9 +123,9 @@
    :group :access-policies,
    :semantics #{:async :update :admin-iam},
    :returns
-   {:schema :gcp.iam-policy.v3/AccessPolicy,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.iam-policy.v3/AccessPolicy,
+    :metadata :gcp.iam-policy.v3/OperationMetadata},
    :java/method
    {:class "com.google.iam.v3.AccessPoliciesClient",
     :method "updateAccessPolicyAsync"},
@@ -146,4 +148,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "192e5ff6-d2a0-56d9-b568-3c1eff79d7d9"}}
+  :hash "39f5b89c-9a95-5050-95d1-12e7167baf23"}}

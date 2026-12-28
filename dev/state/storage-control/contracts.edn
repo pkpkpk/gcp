@@ -1,0 +1,685 @@
+{gcp.storage-control/create-anywhere-cache-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage-control.core/CreateAnywhereCacheAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/CreateAnywhereCacheRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/CreateAnywhereCacheRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.storage.control.v2/AnywhereCache,
+   :metadata :gcp.storage.control.v2/CreateAnywhereCacheMetadata}},
+ gcp.storage-control/create-folder
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/CreateFolder]]]
+    [:request
+     [:catn [:request :gcp.storage.control.v2/CreateFolderRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/CreateFolderRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/Folder}},
+ gcp.storage-control/create-managed-folder
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/CreateManagedFolder]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/CreateManagedFolderRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/CreateManagedFolderRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/ManagedFolder}},
+ gcp.storage-control/create-rapid-cache-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage-control.core/CreateRapidCacheAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/CreateRapidCacheRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/CreateRapidCacheRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.storage.control.v2/RapidCache,
+   :metadata :gcp.storage.control.v2/CreateRapidCacheMetadata}},
+ gcp.storage-control/delete-folder
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/DeleteFolder]]]
+    [:request
+     [:catn [:request :gcp.storage.control.v2/DeleteFolderRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/DeleteFolderRequest]]]]},
+  :returns {:schema :nil}},
+ gcp.storage-control/delete-folder-recursive-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.storage-control.core/DeleteFolderRecursiveAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/DeleteFolderRecursiveRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/DeleteFolderRecursiveRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.storage.control.v2/DeleteFolderRecursiveMetadata}},
+ gcp.storage-control/delete-managed-folder
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/DeleteManagedFolder]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/DeleteManagedFolderRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/DeleteManagedFolderRequest]]]]},
+  :returns {:schema :nil}},
+ gcp.storage-control/disable-anywhere-cache
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage-control.core/DisableAnywhereCache]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/DisableAnywhereCacheRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/DisableAnywhereCacheRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/AnywhereCache}},
+ gcp.storage-control/disable-rapid-cache-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage-control.core/DisableRapidCacheAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/DisableRapidCacheRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/DisableRapidCacheRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.storage.control.v2/RapidCache,
+   :metadata :gcp.storage.control.v2/DisableRapidCacheMetadata}},
+ gcp.storage-control/get-anywhere-cache
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/GetAnywhereCache]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/GetAnywhereCacheRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/GetAnywhereCacheRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/AnywhereCache}},
+ gcp.storage-control/get-folder
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/GetFolder]]]
+    [:request
+     [:catn [:request :gcp.storage.control.v2/GetFolderRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/GetFolderRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/Folder}},
+ gcp.storage-control/get-folder-intelligence-config
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.storage-control.core/GetFolderIntelligenceConfig]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/GetFolderIntelligenceConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/GetFolderIntelligenceConfigRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
+ gcp.storage-control/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/GetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.storage-control/get-intelligence-finding
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage-control.core/GetIntelligenceFinding]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/GetIntelligenceFindingRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/GetIntelligenceFindingRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/IntelligenceFinding}},
+ gcp.storage-control/get-intelligence-finding-revision
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.storage-control.core/GetIntelligenceFindingRevision]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/GetIntelligenceFindingRevisionRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/GetIntelligenceFindingRevisionRequest]]]]},
+  :returns
+  {:schema :gcp.storage.control.v2/IntelligenceFindingRevision}},
+ gcp.storage-control/get-managed-folder
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/GetManagedFolder]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/GetManagedFolderRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/GetManagedFolderRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/ManagedFolder}},
+ gcp.storage-control/get-organization-intelligence-config
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.storage-control.core/GetOrganizationIntelligenceConfig]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/GetOrganizationIntelligenceConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/GetOrganizationIntelligenceConfigRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
+ gcp.storage-control/get-project-intelligence-config
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.storage-control.core/GetProjectIntelligenceConfig]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/GetProjectIntelligenceConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/GetProjectIntelligenceConfigRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
+ gcp.storage-control/get-rapid-cache
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/GetRapidCache]]]
+    [:request
+     [:catn [:request :gcp.storage.control.v2/GetRapidCacheRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/GetRapidCacheRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/RapidCache}},
+ gcp.storage-control/get-storage-layout
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/GetStorageLayout]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/GetStorageLayoutRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/GetStorageLayoutRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/StorageLayout}},
+ gcp.storage-control/list-anywhere-caches
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/ListAnywhereCaches]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/ListAnywhereCachesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/ListAnywhereCachesRequest]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.storage.control.v2/AnywhereCache}},
+ gcp.storage-control/list-folders
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/ListFolders]]]
+    [:request
+     [:catn [:request :gcp.storage.control.v2/ListFoldersRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/ListFoldersRequest]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.storage.control.v2/Folder}},
+ gcp.storage-control/list-intelligence-finding-revisions
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.storage-control.core/ListIntelligenceFindingRevisions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/ListIntelligenceFindingRevisionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/ListIntelligenceFindingRevisionsRequest]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.storage.control.v2/IntelligenceFindingRevision}},
+ gcp.storage-control/list-intelligence-findings
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage-control.core/ListIntelligenceFindings]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/ListIntelligenceFindingsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/ListIntelligenceFindingsRequest]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.storage.control.v2/IntelligenceFinding}},
+ gcp.storage-control/list-managed-folders
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/ListManagedFolders]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/ListManagedFoldersRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/ListManagedFoldersRequest]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.storage.control.v2/ManagedFolder}},
+ gcp.storage-control/list-rapid-caches
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/ListRapidCaches]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/ListRapidCachesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/ListRapidCachesRequest]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.storage.control.v2/RapidCache}},
+ gcp.storage-control/pause-anywhere-cache
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/PauseAnywhereCache]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/PauseAnywhereCacheRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/PauseAnywhereCacheRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/AnywhereCache}},
+ gcp.storage-control/rename-folder-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/RenameFolderAsync]]]
+    [:request
+     [:catn [:request :gcp.storage.control.v2/RenameFolderRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/RenameFolderRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.storage.control.v2/Folder,
+   :metadata :gcp.storage.control.v2/RenameFolderMetadata}},
+ gcp.storage-control/resume-anywhere-cache
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/ResumeAnywhereCache]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/ResumeAnywhereCacheRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/ResumeAnywhereCacheRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/AnywhereCache}},
+ gcp.storage-control/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/SetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.storage-control/summarize-intelligence-findings
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.storage-control.core/SummarizeIntelligenceFindings]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/SummarizeIntelligenceFindingsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/SummarizeIntelligenceFindingsRequest]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.storage.control.v2/FindingSummary}},
+ gcp.storage-control/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.storage-control/update-anywhere-cache-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage-control.core/UpdateAnywhereCacheAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/UpdateAnywhereCacheRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/UpdateAnywhereCacheRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.storage.control.v2/AnywhereCache,
+   :metadata :gcp.storage.control.v2/UpdateAnywhereCacheMetadata}},
+ gcp.storage-control/update-folder-intelligence-config
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.storage-control.core/UpdateFolderIntelligenceConfig]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/UpdateFolderIntelligenceConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/UpdateFolderIntelligenceConfigRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
+ gcp.storage-control/update-managed-folder
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.storage-control.core/UpdateManagedFolder]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/UpdateManagedFolderRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/UpdateManagedFolderRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/ManagedFolder}},
+ gcp.storage-control/update-organization-intelligence-config
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.storage-control.core/UpdateOrganizationIntelligenceConfig]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/UpdateOrganizationIntelligenceConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/UpdateOrganizationIntelligenceConfigRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
+ gcp.storage-control/update-project-intelligence-config
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.storage-control.core/UpdateProjectIntelligenceConfig]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/UpdateProjectIntelligenceConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/UpdateProjectIntelligenceConfigRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
+ gcp.storage-control/update-rapid-cache-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage-control.core/UpdateRapidCacheAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.storage.control.v2/UpdateRapidCacheRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request :gcp.storage.control.v2/UpdateRapidCacheRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.storage.control.v2/RapidCache,
+   :metadata :gcp.storage.control.v2/UpdateRapidCacheMetadata}},
+ gcp.storage-control/view-object-full-context
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.storage-control.core/ViewObjectFullContext]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.storage.control.v2/ViewObjectFullContextRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.storage-control.core/client]
+      [:request
+       :gcp.storage.control.v2/ViewObjectFullContextRequest]]]]},
+  :returns {:schema :gcp.storage.control.v2/ObjectFullContext}}}

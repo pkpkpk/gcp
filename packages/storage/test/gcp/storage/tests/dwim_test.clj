@@ -670,7 +670,7 @@
     (is (instance? com.google.cloud.storage.ReadAsChannel
                    (gcp.storage.ReadProjectionConfigs/from-edn {:asChannel nil})))
     (is (instance? com.google.cloud.storage.ReadAsChannel
-                   (gcp.storage.ReadProjectionConfigs/from-edn {:asChannel {:crc32cValidationEnabled true}})))
+                   (gcp.storage.ReadProjectionConfigs/from-edn {:asChannel {:range {:begin 0 :maxLength 1024}}})))
     (is (instance? com.google.cloud.storage.ReadAsFutureBytes
                    (gcp.storage.ReadProjectionConfigs/from-edn {:asFutureBytes nil}))))
   (testing "BlobWriteSessionConfigs supports nil and fluent with* tuning maps"

@@ -1,0 +1,21 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.secretmanager
+    {access-secret-version {:arities {}},
+     add-secret-version {:arities {}},
+     create-secret {:arities {}},
+     delete-secret {:arities {}},
+     destroy-secret-version {:arities {}},
+     disable-secret-version {:arities {}},
+     enable-managed-rotation {:arities {}},
+     enable-secret-version {:arities {}},
+     get-iam-policy {:arities {}},
+     get-secret {:arities {}},
+     get-secret-version {:arities {}},
+     list-secret-versions {:arities {}},
+     list-secrets {:arities {}},
+     rotate-secret {:arities {}},
+     set-iam-policy {:arities {}},
+     test-iam-permissions {:arities {}},
+     update-secret {:arities {}}}}}}}

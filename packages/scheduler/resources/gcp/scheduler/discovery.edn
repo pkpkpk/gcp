@@ -27,7 +27,7 @@
   {:cmd :gcp.scheduler.core/DeleteJob,
    :group :jobs,
    :semantics #{:sync :destructive :blocking},
-   :returns {:doc "nil"},
+   :returns {:schema :nil},
    :java/method
    {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
     :method "deleteJob"},
@@ -76,7 +76,7 @@
   {:cmd :gcp.scheduler.core/ListJobs,
    :group :jobs,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.scheduler.v1/Job},
+   :returns {:collection :lazy-seq, :schema :gcp.scheduler.v1/Job},
    :java/method
    {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
     :method "listJobs"},
@@ -94,7 +94,8 @@
    :group :locations,
    :semantics #{:lazy :read-only},
    :returns
-   {:lazy-seq :gcp.foreign.com.google.cloud.location/Location},
+   {:collection :lazy-seq,
+    :schema :gcp.foreign.com.google.cloud.location/Location},
    :java/method
    {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient",
     :method "listLocations"},
@@ -185,4 +186,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "13154801-52e7-50b9-b6fb-578d8f400cde"}}
+  :hash "1a7781e4-5860-5aa7-9416-e657cb606f97"}}

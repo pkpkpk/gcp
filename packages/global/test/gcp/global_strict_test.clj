@@ -3,7 +3,10 @@
     [clojure.string :as string]
     [clojure.test :refer :all]
     [gcp.dwim :as dwim]
-    [gcp.global :as g]))
+    [gcp.global :as g]
+    [gcp.global.discovery :as disc])
+  (:import
+    (java.util.concurrent CompletableFuture ExecutionException Future TimeUnit)))
 
 (defn- dummy-to-edn-nil
   [x]
@@ -210,3 +213,133 @@
           "concurrent include-registry! calls must not lose updates")
       (finally
         (alter-var-root #'g/*registry* (constantly orig-reg))))))
+
+(deftest return-contract-schema-and-normalize-test
+  (testing "canonical shapes validate"
+    (doseq [c [{:schema :gcp.test/Item}
+               {:schema :gcp.test/Item :nullable? true :doc "may be nil"}
+               {:schema :nil}
+               {:collection :lazy-seq :schema :gcp.test/Item}
+               {:collection :vector :schema :string}
+               {:future :operation-future :schema :gcp.test/Resp :metadata :gcp.test/Meta}
+               {:future :operation-future :schema :nil}
+               {:future :completable-future :schema :gcp.test/Resp}
+               {:handle true :class 'java.io.InputStream :doc "raw stream"}]]
+      (is (true? (g/valid-return-contract? c)) (pr-str c))))
+  (testing "legacy shapes do not pass canonical schema but normalize cleanly"
+    (is (false? (g/valid-return-contract? {:lazy-seq :gcp.test/Item})))
+    (is (= {:collection :lazy-seq :schema :gcp.test/Item}
+           (g/normalize-return-contract {:lazy-seq :gcp.test/Item})))
+    (is (= {:schema :nil}
+           (g/normalize-return-contract {:doc "nil"})))
+    (is (= {:future :operation-future :schema :nil :metadata :gcp.test/Meta}
+           (g/normalize-return-contract
+             "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.test/Meta)")))
+    (is (= {:future :operation-future :schema :gcp.test/Resp :metadata :gcp.test/Meta}
+           (g/normalize-return-contract
+             {:schema :gcp.test/Resp
+              :doc    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.test/Meta)"})))))
+
+(deftest check-return-runtime-modes-and-deferred-test
+  (let [reg (malli.registry/composite-registry
+              (g/get-all-schemas)
+              {:gcp.test/Item [:map {:closed true} [:id :int]]
+               :gcp.test/Meta [:map {:closed true} [:pct :int]]})]
+    (binding [g/*registry* reg]
+      (testing ":off is a zero-overhead passthrough"
+        (binding [g/*strict-mode* :off]
+          (is (= :raw (g/check-return! {:schema :gcp.test/Item} :raw)))
+          (let [s (list :bad)]
+            (is (identical? s (g/check-return! {:collection :lazy-seq :schema :gcp.test/Item} s))))))
+
+      (testing "unary and :nil under :throw"
+        (binding [g/*strict-mode* :throw]
+          (is (= {:id 1} (g/check-return! {:schema :gcp.test/Item} {:id 1})))
+          (is (nil? (g/check-return! {:schema :gcp.test/Item :nullable? true} nil)))
+          (is (nil? (g/check-return! {:schema :nil} nil)))
+          (is (thrown? clojure.lang.ExceptionInfo
+                (g/check-return! {:schema :gcp.test/Item} nil)))
+          (is (thrown? clojure.lang.ExceptionInfo
+                (g/check-return! {:schema :gcp.test/Item} {:id "nope"})))
+          (is (thrown? clojure.lang.ExceptionInfo
+                (g/check-return! {:schema :nil} {:id 1})))))
+
+      (testing ":lazy-seq stays lazy and validates elements only on consumption"
+        (binding [g/*strict-mode* :throw]
+          (let [seen (atom 0)
+                make-src (fn step [i]
+                           (lazy-seq
+                             (when (< i 3)
+                               (swap! seen inc)
+                               (cons (if (= i 1) {:id "bad"} {:id i})
+                                     (step (inc i))))))
+                wrapped (g/check-return! {:collection :lazy-seq :schema :gcp.test/Item} (make-src 0))]
+            (is (= 0 @seen) "must not realize eagerly")
+            (is (= {:id 0} (first wrapped)))
+            (is (= 1 @seen))
+            (is (thrown? clojure.lang.ExceptionInfo (second wrapped))))))
+
+      (testing ":operation-future checks IOperationFuture immediately and validates deref + metadata lazily"
+        (binding [g/*strict-mode* :throw]
+          (is (thrown? clojure.lang.ExceptionInfo
+                (g/check-return! {:future :operation-future :schema :gcp.test/Item}
+                                 (CompletableFuture/completedFuture {:id 1}))))
+          (let [make-op (fn [v m]
+                          (let [cf (CompletableFuture/completedFuture v)]
+                            (reify
+                              clojure.lang.IDeref (deref [_] (.get cf))
+                              clojure.lang.IBlockingDeref (deref [_ _ _] (.get cf))
+                              clojure.lang.IPending (isRealized [_] true)
+                              Future
+                              (cancel [_ _] false)
+                              (isCancelled [_] false)
+                              (isDone [_] true)
+                              (get [_] (.get cf))
+                              (get [_ _ _] (.get cf))
+                              g/IOperationFuture
+                              (operation-future [_] cf)
+                              (operation-name [_] "ops/1")
+                              (operation-metadata [_] m)
+                              (peek-operation-metadata [_] m))))
+                good-op (make-op {:id 1} {:pct 50})
+                wrapped (g/check-return! {:future :operation-future :schema :gcp.test/Item :metadata :gcp.test/Meta}
+                                         good-op)
+                bad-op  (make-op {:id "bad"} {:pct "nope"})
+                wrapped-bad (g/check-return! {:future :operation-future :schema :gcp.test/Item :metadata :gcp.test/Meta}
+                                             bad-op)]
+            (is (satisfies? g/IOperationFuture wrapped))
+            (is (= {:id 1} @wrapped))
+            (is (= {:pct 50} (g/operation-metadata wrapped)))
+            (is (thrown? clojure.lang.ExceptionInfo @wrapped-bad))
+            (is (thrown? clojure.lang.ExceptionInfo (g/operation-metadata wrapped-bad))))))
+
+      (testing ":completable-future checks type immediately and validates on completion"
+        (binding [g/*strict-mode* :throw]
+          (is (thrown? clojure.lang.ExceptionInfo
+                (g/check-return! {:future :completable-future :schema :gcp.test/Item} :not-a-future)))
+          (let [ok-fut (g/check-return! {:future :completable-future :schema :gcp.test/Item}
+                                        (CompletableFuture/completedFuture {:id 7}))]
+            (is (= {:id 7} (.get ok-fut))))
+          (let [bad-fut (g/check-return! {:future :completable-future :schema :gcp.test/Item}
+                                         (CompletableFuture/completedFuture {:id "bad"}))]
+            (is (thrown? ExecutionException (.get bad-fut))))))
+
+      (testing ":handle validates class instance"
+        (binding [g/*strict-mode* :throw]
+          (is (= "ok" (g/check-return! {:handle true :class 'java.lang.String} "ok")))
+          (is (thrown? clojure.lang.ExceptionInfo
+                (g/check-return! {:handle true :class 'java.lang.Integer} "nope"))))))))
+
+(deftest command-fn-schema-and-discover-contract-test
+  (let [cmd {:facade  'gcp.test/sample-op
+             :cmd     :gcp.test/SampleOp
+             :arities {0 [:catn]
+                       1 [:altn
+                          [:by-id [:catn [:id :int]]]
+                          [:by-name [:catn [:name :string]]]]}
+             :returns {:schema :gcp.test/Item :nullable? true}}
+        fn-s (dwim/command->fn-schema cmd)]
+    (is (= [:function
+            [:=> [:cat] [:maybe :gcp.test/Item]]
+            [:=> [:cat [:or :int :string]] [:maybe :gcp.test/Item]]]
+           fn-s))))

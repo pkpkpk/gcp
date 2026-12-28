@@ -1,0 +1,151 @@
+{gcp.genai.async/compute-tokens
+ {:returns
+  {:future :completable-future,
+   :schema :gcp.genai.types/ComputeTokensResponse},
+  :arities
+  {2 [:catn [:model :any] [:contents :any]],
+   3 [:catn [:model :any] [:contents :any] [:config :any]],
+   4
+   [:catn [:cli :any] [:model :any] [:contents :any] [:config :any]]}},
+ gcp.genai.async/count-tokens
+ {:returns
+  {:future :completable-future,
+   :schema :gcp.genai.types/CountTokensResponse},
+  :arities
+  {2 [:catn [:model :any] [:contents :any]],
+   3 [:catn [:model :any] [:contents :any] [:config :any]],
+   4
+   [:catn [:cli :any] [:model :any] [:contents :any] [:config :any]]}},
+ gcp.genai.async/create-auth-token
+ {:returns
+  {:future :completable-future, :schema :gcp.genai.types/AuthToken},
+  :arities
+  {0 [:catn],
+   1 [:catn [:config :any]],
+   2 [:catn [:cli :any] [:config :any]]}},
+ gcp.genai.async/create-batch
+ {:returns
+  {:future :completable-future, :schema :gcp.genai.types/BatchJob},
+  :arities
+  {2 [:catn [:model :any] [:src :any]],
+   3 [:catn [:model :any] [:src :any] [:config :any]],
+   4 [:catn [:cli :any] [:model :any] [:src :any] [:config :any]]}},
+ gcp.genai.async/create-cache
+ {:returns
+  {:future :completable-future,
+   :schema :gcp.genai.types/CachedContent},
+  :arities
+  {1 [:catn [:model :any]],
+   2 [:catn [:model :any] [:config :any]],
+   3 [:catn [:cli :any] [:model :any] [:config :any]]}},
+ gcp.genai.async/create-chat
+ {:returns
+  {:handle true,
+   :class com.google.genai.AsyncChat,
+   :doc "Stateful async chat session handle."},
+  :arities
+  {1 [:catn [:model :any]],
+   2 [:catn [:model :any] [:config :any]],
+   3 [:catn [:cli :any] [:model :any] [:config :any]]}},
+ gcp.genai.async/create-decision
+ {:returns
+  {:future :completable-future,
+   :schema :gcp.genai.gaos.models.decisions/CreateDecisionResponse},
+  :arities
+  {1 [:catn [:request :any]],
+   2 [:catn [:cli-or-request :any] [:request-or-opts :any]],
+   3 [:catn [:cli :any] [:request :any] [:opts :any]]}},
+ gcp.genai.async/embed-content
+ {:returns
+  {:future :completable-future,
+   :schema :gcp.genai.types/EmbedContentResponse},
+  :arities
+  {2 [:catn [:model :any] [:contents :any]],
+   3 [:catn [:model :any] [:contents :any] [:config :any]],
+   4
+   [:catn [:cli :any] [:model :any] [:contents :any] [:config :any]]}},
+ gcp.genai.async/generate-content
+ {:returns
+  {:future :completable-future,
+   :schema :gcp.genai.types/GenerateContentResponse},
+  :arities
+  {2 [:catn [:model :any] [:contents :any]],
+   3 [:catn [:model :any] [:contents :any] [:config :any]],
+   4
+   [:catn [:cli :any] [:model :any] [:contents :any] [:config :any]]}},
+ gcp.genai.async/generate-videos
+ {:returns
+  {:future :completable-future,
+   :schema :gcp.genai.types/GenerateVideosOperation},
+  :arities
+  {2 [:catn [:model :any] [:source :any]],
+   3 [:catn [:model :any] [:source :any] [:config :any]],
+   4 [:catn [:cli :any] [:model :any] [:source :any] [:config :any]]}},
+ gcp.genai.async/get-batch
+ {:returns
+  {:future :completable-future, :schema :gcp.genai.types/BatchJob},
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:name :any] [:config :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.genai.async/get-cache
+ {:returns
+  {:future :completable-future,
+   :schema :gcp.genai.types/CachedContent},
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:name :any] [:config :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.genai.async/get-file
+ {:returns
+  {:future :completable-future, :schema :gcp.genai.types/File},
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:name :any] [:config :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.genai.async/get-file-search-store
+ {:returns
+  {:future :completable-future,
+   :schema :gcp.genai.types/FileSearchStore},
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:name :any] [:config :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.genai.async/get-tuning-job
+ {:returns
+  {:future :completable-future,
+   :schema :any,
+   :doc "CompletableFuture of com.google.genai.types.TuningJob."},
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:name :any] [:config :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.genai.async/get-videos-operation
+ {:returns
+  {:future :completable-future,
+   :schema :gcp.genai.types/GenerateVideosOperation},
+  :arities
+  {1 [:catn [:op :any]],
+   2 [:catn [:op :any] [:config :any]],
+   3 [:catn [:cli :any] [:op :any] [:config :any]]}},
+ gcp.genai.async/tune
+ {:returns
+  {:future :completable-future,
+   :schema :any,
+   :doc "CompletableFuture of com.google.genai.types.TuningJob."},
+  :arities
+  {2 [:catn [:base-model :any] [:dataset :any]],
+   3 [:catn [:base-model :any] [:dataset :any] [:config :any]],
+   4
+   [:catn
+    [:cli :any]
+    [:base-model :any]
+    [:dataset :any]
+    [:config :any]]}},
+ gcp.genai.decisions/create
+ {:returns
+  {:schema :gcp.genai.gaos.models.decisions/CreateDecisionResponse},
+  :arities
+  {1 [:catn [:request :any]],
+   2 [:catn [:cli-or-request :any] [:request-or-opts :any]],
+   3 [:catn [:cli :any] [:request :any] [:opts :any]]}}}

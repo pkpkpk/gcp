@@ -49,6 +49,7 @@
    [clojure.java.io :as io]
    [clojure.string :as string]
    [clojure.tools.build.api :as b]
+   [gcp.build.contracts :as contracts]
    [gcp.build.global :as global]
    [gcp.build.publishability :as pub]
    [gcp.build.util :as util]
@@ -171,6 +172,7 @@
         stale (stale-bindings pkg)
         cl-st (changelog/changelog-status pkg (:version pkg-info))
         lint-res (pub/lint-package pkg)
+        cd-st (contracts/contract-diff-status pkg)
         repo-root (dev-util/get-gcp-repo-root)
         branch (git/current-branch repo-root)
         on-main? (= "main" branch)
@@ -191,6 +193,7 @@
              :bindings-fresh? (empty? stale)
              :changelog-ready? (:ready? cl-st)
              :lint-ok? (:ok? lint-res)
+             :contracts-compatible? (:compatible? cd-st)
              :global (dissoc global-st :hash)
              :ready? (boolean
                        (and on-main?
@@ -199,12 +202,14 @@
                             manifest-aligned?
                             (empty? stale)
                             (:ready? cl-st)
-                            (:ok? lint-res)))}
+                            (:ok? lint-res)
+                            (:compatible? cd-st)))}
       manifest-ver (assoc :manifest-version manifest-ver)
       current-version (assoc :current-version current-version)
       (seq stale) (assoc :stale-bindings stale)
       (not (:ready? cl-st)) (assoc :changelog cl-st)
-      (not (:ok? lint-res)) (assoc :lint-violations (:violations lint-res)))))
+      (not (:ok? lint-res)) (assoc :lint-violations (:violations lint-res))
+      (or (seq (:breaking cd-st)) (seq (:additive cd-st))) (assoc :contract-diff cd-st))))
 
 (defn write-state!
   "Persists deployment.edn for pkg after a successful remote deploy."

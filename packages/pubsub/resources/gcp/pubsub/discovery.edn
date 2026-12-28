@@ -37,7 +37,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "acknowledge"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionAcknowledge,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :nil}},
   gcp.pubsub/commit-schema
   {:summary "Commits a new schema revision to an existing schema.",
    :pitfalls
@@ -55,7 +56,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "commitSchema"},
    :cmd :gcp.pubsub.SchemaService/SchemaCommit,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:schema :gcp.pubsub.v1/Schema}},
   gcp.pubsub/create-schema
   {:summary "Creates a Pub/Sub schema within the specified project.",
    :pitfalls
@@ -71,7 +73,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "createSchema"},
    :cmd :gcp.pubsub.SchemaService/SchemaCreate,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:schema :gcp.pubsub.v1/Schema}},
   gcp.pubsub/create-snapshot
   {:summary
    "Creates a snapshot from an existing Pub/Sub subscription to retain its backlog state for bulk message acknowledgment and replay operations.",
@@ -94,7 +97,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "createSnapshot"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SnapshotCreate,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :gcp.pubsub.v1/Snapshot}},
   gcp.pubsub/create-subscription
   {:summary
    "Creates a Pub/Sub subscription to a given topic. See the resource name rules.",
@@ -112,7 +116,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "createSubscription"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :gcp.pubsub.v1/Subscription}},
   gcp.pubsub/create-topic
   {:summary "Creates the given topic with the given name.",
    :preferred
@@ -130,7 +135,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "createTopic"},
    :cmd :gcp.pubsub.TopicAdmin/TopicCreate,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:schema :gcp.pubsub.v1/Topic}},
   gcp.pubsub/delete-schema
   {:summary "Deletes a Pub/Sub schema by name or resource reference.",
    :preferred
@@ -146,7 +152,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "deleteSchema"},
    :cmd :gcp.pubsub.SchemaService/SchemaDelete,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:schema :nil}},
   gcp.pubsub/delete-schema-revision
   {:summary "Deletes a specific schema revision.",
    :preferred
@@ -161,7 +168,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "deleteSchemaRevision"},
    :cmd :gcp.pubsub.SchemaService/SchemaDeleteRevision,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:schema :gcp.pubsub.v1/Schema}},
   gcp.pubsub/delete-snapshot
   {:summary
    "Removes an existing Pub/Sub snapshot. All messages retained in the snapshot are immediately dropped.",
@@ -181,7 +189,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "deleteSnapshot"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SnapshotDelete,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :nil}},
   gcp.pubsub/delete-subscription
   {:summary
    "Deletes an existing Pub/Sub subscription, immediately dropping all retained messages.",
@@ -200,7 +209,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "deleteSubscription"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :nil}},
   gcp.pubsub/delete-topic
   {:summary
    "Deletes the specified Pub/Sub topic. Returns `NOT_FOUND` if the topic does not exist.",
@@ -220,7 +230,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "deleteTopic"},
    :cmd :gcp.pubsub.TopicAdmin/TopicDelete,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:schema :nil}},
   gcp.pubsub/detach-subscription
   {:summary
    "Detaches a subscription from its topic. All retained messages in the subscription are dropped.",
@@ -239,7 +250,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "detachSubscription"},
    :cmd :gcp.pubsub.TopicAdmin/SubscriptionDetach,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:schema :gcp.pubsub.v1/DetachSubscriptionResponse}},
   gcp.pubsub/get-schema
   {:summary "Gets a Pub/Sub schema by name or resource reference.",
    :preferred
@@ -255,7 +267,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "getSchema"},
    :cmd :gcp.pubsub.SchemaService/SchemaGet,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:schema :gcp.pubsub.v1/Schema, :nullable? true}},
   gcp.pubsub/get-schema-iam-policy
   {:summary
    "Gets the access control policy for a Pub/Sub schema. Returns an empty policy if the resource exists and has no policy set.",
@@ -272,7 +285,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "getIamPolicy"},
    :cmd :gcp.pubsub.SchemaService/SchemaGetIamPolicy,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
   gcp.pubsub/get-snapshot
   {:summary
    "Gets the configuration details of a Pub/Sub snapshot used in bulk message acknowledgment and seek operations.",
@@ -290,7 +304,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "getSnapshot"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SnapshotGet,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :gcp.pubsub.v1/Snapshot, :nullable? true}},
   gcp.pubsub/get-subscription
   {:summary
    "Gets the configuration details of a Pub/Sub subscription.",
@@ -307,7 +322,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "getSubscription"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionGet,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :gcp.pubsub.v1/Subscription, :nullable? true}},
   gcp.pubsub/get-subscription-iam-policy
   {:summary
    "Gets the access control policy for a Pub/Sub subscription. Returns an empty policy if the resource exists and does not have a policy set.",
@@ -325,7 +341,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "getIamPolicy"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionGetIamPolicy,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
   gcp.pubsub/get-topic
   {:summary "Gets the configuration of a Pub/Sub topic.",
    :preferred
@@ -341,7 +358,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "getTopic"},
    :cmd :gcp.pubsub.TopicAdmin/TopicGet,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:schema :gcp.pubsub.v1/Topic, :nullable? true}},
   gcp.pubsub/get-topic-iam-policy
   {:summary
    "Gets the access control policy for a Pub/Sub topic, returning an empty policy if none is set.",
@@ -358,7 +376,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "getIamPolicy"},
    :cmd :gcp.pubsub.TopicAdmin/TopicGetIamPolicy,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
   gcp.pubsub/list-schema-revisions
   {:summary "Lists all schema revisions for the named schema.",
    :preferred
@@ -374,7 +393,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "listSchemaRevisions"},
    :cmd :gcp.pubsub.SchemaService/SchemaListRevisions,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:collection :lazy-seq, :schema :gcp.pubsub.v1/Schema}},
   gcp.pubsub/list-schemas
   {:summary "Lists schemas in a specified GCP project.",
    :pitfalls
@@ -393,7 +413,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "listSchemas"},
    :cmd :gcp.pubsub.SchemaService/SchemaList,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:collection :lazy-seq, :schema :gcp.pubsub.v1/Schema}},
   gcp.pubsub/list-snapshots
   {:summary
    "Lists existing snapshots in a GCP project, which are used in Seek operations to manage message acknowledgments in bulk.",
@@ -414,7 +435,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "listSnapshots"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SnapshotList,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:collection :lazy-seq, :schema :gcp.pubsub.v1/Snapshot}},
   gcp.pubsub/list-subscriptions
   {:summary "Lists matching subscriptions within a project.",
    :pitfalls
@@ -431,7 +453,9 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "listSubscriptions"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionList,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns
+   {:collection :lazy-seq, :schema :gcp.pubsub.v1/Subscription}},
   gcp.pubsub/list-topic-snapshots
   {:summary
    "Lists the names of the snapshots attached to a Pub/Sub topic.",
@@ -451,7 +475,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "listTopicSnapshots"},
    :cmd :gcp.pubsub.TopicAdmin/TopicListSnapshots,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:collection :lazy-seq, :schema :string, :nullable? true}},
   gcp.pubsub/list-topic-subscriptions
   {:summary
    "Lists the names of the attached subscriptions on this topic.",
@@ -468,7 +493,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "listTopicSubscriptions"},
    :cmd :gcp.pubsub.TopicAdmin/TopicListSubscriptions,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:collection :lazy-seq, :schema :string, :nullable? true}},
   gcp.pubsub/list-topics
   {:summary "Lists matching topics for a given project.",
    :pitfalls
@@ -485,7 +511,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "listTopics"},
    :cmd :gcp.pubsub.TopicAdmin/TopicList,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:collection :lazy-seq, :schema :gcp.pubsub.v1/Topic}},
   gcp.pubsub/modify-ack-deadline
   {:summary
    "Modifies the acknowledgement deadline for a specific set of messages on a Pub/Sub subscription.",
@@ -502,7 +529,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "modifyAckDeadline"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyAckDeadline,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :nil}},
   gcp.pubsub/modify-push-config
   {:summary
    "Modifies the PushConfig for a specified subscription, allowing toggling between push and pull delivery or updating endpoint attributes.",
@@ -519,7 +547,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "modifyPushConfig"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyPushConfig,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :nil}},
   gcp.pubsub/publish
   {:summary "Adds one or more messages to a Pub/Sub topic.",
    :pitfalls
@@ -538,7 +567,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "publish"},
    :cmd :gcp.pubsub.TopicAdmin/TopicPublish,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:schema :gcp.pubsub.v1/PublishResponse}},
   gcp.pubsub/pull
   {:summary
    "Pulls messages from the server for a Pub/Sub subscription.",
@@ -556,7 +586,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "pull"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionPull,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :gcp.pubsub.v1/PullResponse}},
   gcp.pubsub/rollback-schema
   {:summary
    "Creates a new schema revision that is a copy of the provided revision ID.",
@@ -573,7 +604,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "rollbackSchema"},
    :cmd :gcp.pubsub.SchemaService/SchemaRollback,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:schema :gcp.pubsub.v1/Schema}},
   gcp.pubsub/seek
   {:summary
    "Seeks an existing subscription to a point in time or to a given snapshot.",
@@ -594,7 +626,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "seek"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionSeek,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :gcp.pubsub.v1/SeekResponse}},
   gcp.pubsub/set-schema-iam-policy
   {:summary
    "Sets the IAM access control policy on a Pub/Sub schema resource, replacing any existing policy.",
@@ -614,7 +647,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "setIamPolicy"},
    :cmd :gcp.pubsub.SchemaService/SchemaSetIamPolicy,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
   gcp.pubsub/set-subscription-iam-policy
   {:summary
    "Sets the IAM access control policy on a Pub/Sub subscription, replacing any existing policy.",
@@ -633,7 +667,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "setIamPolicy"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionSetIamPolicy,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
   gcp.pubsub/set-topic-iam-policy
   {:summary
    "Sets the IAM access control policy on a Pub/Sub topic, replacing any existing policy.",
@@ -652,7 +687,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "setIamPolicy"},
    :cmd :gcp.pubsub.TopicAdmin/TopicSetIamPolicy,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
   gcp.pubsub/test-schema-iam-permissions
   {:summary
    "Tests whether the caller has the specified IAM permissions on a Pub/Sub schema.",
@@ -669,7 +705,10 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "testIamPermissions"},
    :cmd :gcp.pubsub.SchemaService/SchemaTestIamPermissions,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns
+   {:schema
+    :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
   gcp.pubsub/test-subscription-iam-permissions
   {:summary
    "Returns the IAM permissions that a caller has on the specified subscription. Returns an empty set if the subscription does not exist.",
@@ -686,7 +725,10 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "testIamPermissions"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionTestIamPermissions,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns
+   {:schema
+    :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
   gcp.pubsub/test-topic-iam-permissions
   {:summary
    "Returns permissions that a caller has on the specified topic. Returns an empty set if the topic does not exist rather than raising a NOT_FOUND error.",
@@ -703,7 +745,10 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "testIamPermissions"},
    :cmd :gcp.pubsub.TopicAdmin/TopicTestIamPermissions,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns
+   {:schema
+    :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
   gcp.pubsub/update-snapshot
   {:summary
    "Updates an existing Pub/Sub snapshot using the specified update mask.",
@@ -720,7 +765,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "updateSnapshot"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SnapshotUpdate,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :gcp.pubsub.v1/Snapshot}},
   gcp.pubsub/update-subscription
   {:summary
    "Updates specified mutable fields of an existing Pub/Sub subscription using an update mask.",
@@ -740,7 +786,8 @@
    {:class "com.google.cloud.pubsub.v1.SubscriptionAdminClient",
     :method "updateSubscription"},
    :cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionUpdate,
-   :group :subscription-administration},
+   :group :subscription-administration,
+   :returns {:schema :gcp.pubsub.v1/Subscription}},
   gcp.pubsub/update-topic
   {:summary
    "Updates an existing Pub/Sub topic using the specified topic resource and update mask. Note that certain topic properties are not modifiable.",
@@ -758,7 +805,8 @@
    {:class "com.google.cloud.pubsub.v1.TopicAdminClient",
     :method "updateTopic"},
    :cmd :gcp.pubsub.TopicAdmin/TopicUpdate,
-   :group :topic-administration},
+   :group :topic-administration,
+   :returns {:schema :gcp.pubsub.v1/Topic}},
   gcp.pubsub/validate-message
   {:summary "Validates a message against a Pub/Sub schema.",
    :preferred
@@ -773,7 +821,8 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "validateMessage"},
    :cmd :gcp.pubsub.SchemaService/MessageValidate,
-   :group :schema-administration},
+   :group :schema-administration,
+   :returns {:schema :gcp.pubsub.v1/ValidateMessageResponse}},
   gcp.pubsub/validate-schema
   {:summary "Validates a Pub/Sub schema within the specified project.",
    :preferred
@@ -788,8 +837,9 @@
    {:class "com.google.cloud.pubsub.v1.SchemaServiceClient",
     :method "validateSchema"},
    :cmd :gcp.pubsub.SchemaService/SchemaValidate,
-   :group :schema-administration}},
+   :group :schema-administration,
+   :returns {:schema :gcp.pubsub.v1/ValidateSchemaResponse}}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0bda714a-e539-54b1-bca9-dcd320658c8f"}}
+  :hash "2a820968-ce4c-5666-a638-6f7c5f6b3f8f"}}

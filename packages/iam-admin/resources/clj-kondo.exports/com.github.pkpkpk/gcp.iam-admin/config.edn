@@ -1,0 +1,33 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.iam-admin
+    {create-role {:arities {}},
+     create-service-account {:arities {}},
+     create-service-account-key {:arities {}},
+     delete-role {:arities {}},
+     delete-service-account {:arities {}},
+     delete-service-account-key {:arities {}},
+     disable-service-account {:arities {}},
+     disable-service-account-key {:arities {}},
+     enable-service-account {:arities {}},
+     enable-service-account-key {:arities {}},
+     get-iam-policy {:arities {}},
+     get-role {:arities {}},
+     get-service-account {:arities {}},
+     get-service-account-key {:arities {}},
+     lint-policy {:arities {}},
+     list-roles {:arities {}},
+     list-service-account-keys {:arities {}},
+     list-service-accounts {:arities {}},
+     patch-service-account {:arities {}},
+     query-auditable-services {:arities {}},
+     query-grantable-roles {:arities {}},
+     query-testable-permissions {:arities {}},
+     set-iam-policy {:arities {}},
+     test-iam-permissions {:arities {}},
+     undelete-role {:arities {}},
+     undelete-service-account {:arities {}},
+     update-role {:arities {}},
+     update-service-account {:arities {}},
+     upload-service-account-key {:arities {}}}}}}}

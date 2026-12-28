@@ -106,7 +106,7 @@
    :cmd         :gcp.run.worker-pools.core/CreateWorkerPoolAsync
    :group       :worker-pools
    :semantics   #{:async :create}
-   :returns     {:schema :gcp.run.v2/WorkerPool :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool)"}
+   :returns     {:future :operation-future :schema :gcp.run.v2/WorkerPool :metadata :gcp.run.v2/WorkerPool}
    :java/method {:class "com.google.cloud.run.v2.WorkerPoolsClient" :method "createWorkerPoolAsync"}
    :arities     CreateWorkerPoolAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -139,7 +139,7 @@
    :cmd         :gcp.run.worker-pools.core/DeleteWorkerPoolAsync
    :group       :worker-pools
    :semantics   #{:async :destructive}
-   :returns     {:schema :gcp.run.v2/WorkerPool :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool)"}
+   :returns     {:future :operation-future :schema :gcp.run.v2/WorkerPool :metadata :gcp.run.v2/WorkerPool}
    :java/method {:class "com.google.cloud.run.v2.WorkerPoolsClient" :method "deleteWorkerPoolAsync"}
    :arities     DeleteWorkerPoolAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -234,7 +234,7 @@
    :cmd         :gcp.run.worker-pools.core/ListWorkerPools
    :group       :worker-pools
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.run.v2/WorkerPool}
+   :returns     {:collection :lazy-seq :schema :gcp.run.v2/WorkerPool}
    :java/method {:class "com.google.cloud.run.v2.WorkerPoolsClient" :method "listWorkerPools"}
    :arities     ListWorkerPools-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -321,7 +321,7 @@
    :cmd         :gcp.run.worker-pools.core/UpdateWorkerPoolAsync
    :group       :worker-pools
    :semantics   #{:async :update}
-   :returns     {:schema :gcp.run.v2/WorkerPool :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool)"}
+   :returns     {:future :operation-future :schema :gcp.run.v2/WorkerPool :metadata :gcp.run.v2/WorkerPool}
    :java/method {:class "com.google.cloud.run.v2.WorkerPoolsClient" :method "updateWorkerPoolAsync"}
    :arities     UpdateWorkerPoolAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]

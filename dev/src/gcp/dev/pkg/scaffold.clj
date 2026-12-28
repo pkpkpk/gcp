@@ -838,19 +838,32 @@
                                            "      [:client-params [:catn [:client :" core-ns "/client] " catn-entries "]]]}"))
                         java-args (string/join " " (for [{:keys [name to-java]} params]
                                                      (to-java name)))
-                        meta-doc (when-let [mk (:schema-kw meta-conv)]
-                                   (str "; g/operation-metadata -> " (pr-str mk)))
-                        returns-line (when op-future?
-                                       (cond
-                                         (:empty? resp-conv)
-                                         (str "   :returns   \"wrapped OperationFuture (@fut -> nil" meta-doc ")\"\n")
+                        returns-line (cond
+                                       op-future?
+                                       (let [resp-kw (cond
+                                                       (:empty? resp-conv) ":nil"
+                                                       (:schema-kw resp-conv) (pr-str (:schema-kw resp-conv))
+                                                       :else ":any")
+                                             meta-kw (when-let [mk (:schema-kw meta-conv)]
+                                                       (str " :metadata " (pr-str mk)))]
+                                         (str "   :returns   {:future :operation-future :schema " resp-kw meta-kw "}\n"))
 
-                                         (:schema-kw resp-conv)
-                                         (str "   :returns   {:schema " (pr-str (:schema-kw resp-conv))
-                                              " :doc \"wrapped OperationFuture (@fut -> EDN" meta-doc ")\"}\n")
+                                       paged?
+                                       "   :returns   {:collection :lazy-seq :schema :any} ;; TODO: set item schema\n"
 
-                                         :else
-                                         (str "   :returns   \"wrapped OperationFuture (@fut -> EDN" meta-doc ")\"\n")))]]
+                                       (= "void" ret-fqcn)
+                                       "   :returns   {:schema :nil}\n"
+
+                                       (= "com.google.protobuf.Empty" ret-fqcn)
+                                       "   :returns   {:schema :nil}\n"
+
+                                       (or ret-binding? ret-foreign-alias)
+                                       (if-let [sk (:schema-kw resp-conv)]
+                                         (str "   :returns   {:schema " (pr-str sk) "}\n")
+                                         (str "   :returns   {:schema :any}\n"))
+
+                                       :else
+                                       (str "   :returns   {:handle true :class '" ret-fqcn "}\n"))]]
               (str "#!----------------------------------------------------------------------------------------------------------------------\n"
                    "#! " op-name "\n\n"
                    "(def ^:private " op-name "-arities\n"

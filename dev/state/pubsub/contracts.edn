@@ -1,0 +1,1807 @@
+{gcp.pubsub/acknowledge
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionAcknowledge]]]
+    [:request
+     [:catn
+      [:request :gcp.pubsub.SubscriptionAdmin/AcknowledgeRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.SubscriptionAdmin/AcknowledgeRequest]]]
+    [:subName-acks
+     [:catn
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:ackIds [:sequential :non-empty-string]]]]
+    [:subRef-acks
+     [:catn
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:ackIds [:sequential :non-empty-string]]]]],
+   3
+   [:altn
+    [:client-subName-acks
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:ackIds [:sequential :non-empty-string]]]]
+    [:client-subRef-acks
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:ackIds [:sequential :non-empty-string]]]]
+    [:project-sub-acks
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:ackIds [:sequential :non-empty-string]]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:subscription :non-empty-string]
+    [:ackIds [:sequential :non-empty-string]]]},
+  :returns {:schema :nil}},
+ gcp.pubsub/commit-schema
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/SchemaCommit]]]
+    [:request [:catn [:request :gcp.pubsub.v1/CommitSchemaRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request :gcp.pubsub.v1/CommitSchemaRequest]]]
+    [:schemaName-schema
+     [:catn
+      [:schemaName :gcp.pubsub.v1/SchemaName]
+      [:schema :gcp.pubsub.v1/Schema]]]
+    [:schemaRef-schema
+     [:catn
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]
+      [:schema :gcp.pubsub.v1/Schema]]]],
+   3
+   [:altn
+    [:client-schemaName-schema
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaName :gcp.pubsub.v1/SchemaName]
+      [:schema :gcp.pubsub.v1/Schema]]]
+    [:client-schemaRef-schema
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]
+      [:schema :gcp.pubsub.v1/Schema]]]
+    [:project-schema-def
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schemaId :non-empty-string]
+      [:schema :gcp.pubsub.v1/Schema]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:project :gcp.pubsub.SchemaService/project-id]
+    [:schemaId :non-empty-string]
+    [:schema :gcp.pubsub.v1/Schema]]},
+  :returns {:schema :gcp.pubsub.v1/Schema}},
+ gcp.pubsub/create-schema
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/SchemaCreate]]]
+    [:request [:catn [:request :gcp.pubsub.v1/CreateSchemaRequest]]]],
+   2
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:request :gcp.pubsub.v1/CreateSchemaRequest]],
+   3
+   [:altn
+    [:projectName-schema-id
+     [:catn
+      [:projectName :gcp.pubsub.v1/ProjectName]
+      [:schema :gcp.pubsub.v1/Schema]
+      [:schemaId :non-empty-string]]]
+    [:projectPath-schema-id
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-path]
+      [:schema :gcp.pubsub.v1/Schema]
+      [:schemaId :non-empty-string]]]
+    [:project-schema-id
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :gcp.pubsub.v1/Schema]
+      [:schemaId :non-empty-string]]]],
+   4
+   [:altn
+    [:client-projectName-schema-id
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:projectName :gcp.pubsub.v1/ProjectName]
+      [:schema :gcp.pubsub.v1/Schema]
+      [:schemaId :non-empty-string]]]
+    [:client-projectPath-schema-id
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:project :gcp.pubsub.SchemaService/project-path]
+      [:schema :gcp.pubsub.v1/Schema]
+      [:schemaId :non-empty-string]]]
+    [:client-project-schema-id
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :gcp.pubsub.v1/Schema]
+      [:schemaId :non-empty-string]]]]},
+  :returns {:schema :gcp.pubsub.v1/Schema}},
+ gcp.pubsub/create-snapshot
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SnapshotCreate]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.pubsub.SubscriptionAdmin/CreateSnapshotRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.SubscriptionAdmin/CreateSnapshotRequest]]]
+    [:snapName-subName
+     [:catn
+      [:snapshotName :gcp.pubsub.v1/SnapshotName]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:snapRef-subRef
+     [:catn
+      [:snapshotRef :gcp.pubsub.SubscriptionAdmin/snapshot-ref]
+      [:subscriptionRef
+       :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]],
+   3
+   [:altn
+    [:client-snapName-subName
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:snapshotName :gcp.pubsub.v1/SnapshotName]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:client-snapRef-subRef
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:snapshotRef :gcp.pubsub.SubscriptionAdmin/snapshot-ref]
+      [:subscriptionRef
+       :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]
+    [:project-snap-sub
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:snapshot :non-empty-string]
+      [:subscription :non-empty-string]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:snapshot :non-empty-string]
+    [:subscription :non-empty-string]]},
+  :returns {:schema :gcp.pubsub.v1/Snapshot}},
+ gcp.pubsub/create-subscription
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.pubsub.SubscriptionAdmin/CreateSubscriptionRequest]]]
+    [:subscriptionName
+     [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:subscriptionRef
+     [:catn
+      [:subscriptionRef
+       :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request
+       :gcp.pubsub.SubscriptionAdmin/CreateSubscriptionRequest]]]
+    [:client-subscriptionName
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:client-subscriptionRef
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef
+       :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]
+    [:subscription-topic
+     [:catn
+      [:subscription :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:topic :gcp.pubsub.SubscriptionAdmin/topic-ref]]]
+    [:project-subscription
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]]]],
+   3
+   [:altn
+    [:client-project-subscription
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]]]
+    [:client-subscription-topic
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscription :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:topic :gcp.pubsub.SubscriptionAdmin/topic-ref]]]
+    [:project-subscription-topic
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:topic :non-empty-string]]]],
+   4
+   [:altn
+    [:client-project-subscription-topic
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:topic :non-empty-string]]]
+    [:project-subscription-topic-push
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:topic :non-empty-string]
+      [:pushConfig :gcp.pubsub.v1/PushConfig]]]],
+   5
+   [:altn
+    [:client-project-subscription-topic-push
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:topic :non-empty-string]
+      [:pushConfig :gcp.pubsub.v1/PushConfig]]]
+    [:project-subscription-topic-push-ack
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:topic :non-empty-string]
+      [:pushConfig :gcp.pubsub.v1/PushConfig]
+      [:ackDeadlineSeconds :i32]]]],
+   6
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:subscription :non-empty-string]
+    [:topic :non-empty-string]
+    [:pushConfig :gcp.pubsub.v1/PushConfig]
+    [:ackDeadlineSeconds :i32]]},
+  :returns {:schema :gcp.pubsub.v1/Subscription}},
+ gcp.pubsub/create-topic
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicCreate]]]
+    [:request [:catn [:request :gcp.pubsub.v1/Topic]]]
+    [:topicName [:catn [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:topicRef [:catn [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.pubsub.v1/Topic]]]
+    [:client-topicName
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:client-topicRef
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]
+    [:project-topic
+     [:catn
+      [:project :gcp.pubsub.TopicAdmin/project-id]
+      [:topic :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:project :gcp.pubsub.TopicAdmin/project-id]
+    [:topic :non-empty-string]]},
+  :returns {:schema :gcp.pubsub.v1/Topic}},
+ gcp.pubsub/delete-schema
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/SchemaDelete]]]
+    [:request
+     [:catn [:request :gcp.pubsub.SchemaService/DeleteSchemaRequest]]]
+    [:schemaName [:catn [:schemaName :gcp.pubsub.v1/SchemaName]]]
+    [:schemaRef
+     [:catn [:schemaRef :gcp.pubsub.SchemaService/schema-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request :gcp.pubsub.SchemaService/DeleteSchemaRequest]]]
+    [:client-schemaName
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaName :gcp.pubsub.v1/SchemaName]]]
+    [:client-schemaRef
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]]]
+    [:project-schema
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:project :gcp.pubsub.SchemaService/project-id]
+    [:schema :non-empty-string]]},
+  :returns {:schema :nil}},
+ gcp.pubsub/delete-schema-revision
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.pubsub.SchemaService/SchemaDeleteRevision]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.pubsub.SchemaService/DeleteSchemaRevisionRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request
+       :gcp.pubsub.SchemaService/DeleteSchemaRevisionRequest]]]
+    [:schemaName-rev
+     [:catn
+      [:schemaName :gcp.pubsub.v1/SchemaName]
+      [:revisionId :non-empty-string]]]
+    [:schemaRef-rev
+     [:catn
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]
+      [:revisionId :non-empty-string]]]],
+   3
+   [:altn
+    [:client-schemaName-rev
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaName :gcp.pubsub.v1/SchemaName]
+      [:revisionId :non-empty-string]]]
+    [:client-schemaRef-rev
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]
+      [:revisionId :non-empty-string]]]
+    [:project-schema-rev
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :non-empty-string]
+      [:revisionId :non-empty-string]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:project :gcp.pubsub.SchemaService/project-id]
+    [:schema :non-empty-string]
+    [:revisionId :non-empty-string]]},
+  :returns {:schema :gcp.pubsub.v1/Schema}},
+ gcp.pubsub/delete-snapshot
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SnapshotDelete]]]
+    [:request
+     [:catn
+      [:request :gcp.pubsub.SubscriptionAdmin/DeleteSnapshotRequest]]]
+    [:snapshotName [:catn [:snapshotName :gcp.pubsub.v1/SnapshotName]]]
+    [:snapshotRef
+     [:catn
+      [:snapshotRef :gcp.pubsub.SubscriptionAdmin/snapshot-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.SubscriptionAdmin/DeleteSnapshotRequest]]]
+    [:client-snapshotName
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:snapshotName :gcp.pubsub.v1/SnapshotName]]]
+    [:client-snapshotRef
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:snapshotRef :gcp.pubsub.SubscriptionAdmin/snapshot-ref]]]
+    [:project-snapshot
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:snapshot :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:snapshot :non-empty-string]]},
+  :returns {:schema :nil}},
+ gcp.pubsub/delete-subscription
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.pubsub.SubscriptionAdmin/DeleteSubscriptionRequest]]]
+    [:subscriptionName
+     [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:subscriptionRef
+     [:catn
+      [:subscriptionRef
+       :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request
+       :gcp.pubsub.SubscriptionAdmin/DeleteSubscriptionRequest]]]
+    [:client-subscriptionName
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:client-subscriptionRef
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef
+       :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]
+    [:project-subscription
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:subscription :non-empty-string]]},
+  :returns {:schema :nil}},
+ gcp.pubsub/delete-topic
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicDelete]]]
+    [:request
+     [:catn [:request :gcp.pubsub.TopicAdmin/DeleteTopicRequest]]]
+    [:topicName [:catn [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:topicRef [:catn [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.pubsub.TopicAdmin/DeleteTopicRequest]]]
+    [:client-topicName
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:client-topicRef
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]
+    [:project-topic
+     [:catn
+      [:project :gcp.pubsub.TopicAdmin/project-id]
+      [:topic :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:project :gcp.pubsub.TopicAdmin/project-id]
+    [:topic :non-empty-string]]},
+  :returns {:schema :nil}},
+ gcp.pubsub/detach-subscription
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/SubscriptionDetach]]]
+    [:request
+     [:catn
+      [:request :gcp.pubsub.TopicAdmin/DetachSubscriptionRequest]]]
+    [:subscriptionName
+     [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:subscriptionRef
+     [:catn
+      [:subscriptionRef :gcp.pubsub.TopicAdmin/subscription-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.pubsub.TopicAdmin/DetachSubscriptionRequest]]]
+    [:client-subscriptionName
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:client-subscriptionRef
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:subscriptionRef :gcp.pubsub.TopicAdmin/subscription-ref]]]
+    [:project-subscription
+     [:catn
+      [:project :gcp.pubsub.TopicAdmin/project-id]
+      [:subscription :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:project :gcp.pubsub.TopicAdmin/project-id]
+    [:subscription :non-empty-string]]},
+  :returns {:schema :gcp.pubsub.v1/DetachSubscriptionResponse}},
+ gcp.pubsub/get-schema
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/SchemaGet]]]
+    [:request
+     [:catn [:request :gcp.pubsub.SchemaService/GetSchemaRequest]]]
+    [:schemaName [:catn [:schemaName :gcp.pubsub.v1/SchemaName]]]
+    [:schemaRef
+     [:catn [:schemaRef :gcp.pubsub.SchemaService/schema-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request :gcp.pubsub.SchemaService/GetSchemaRequest]]]
+    [:client-schemaName
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaName :gcp.pubsub.v1/SchemaName]]]
+    [:client-schemaRef
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]]]
+    [:project-schema
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:project :gcp.pubsub.SchemaService/project-id]
+    [:schema :non-empty-string]]},
+  :returns {:schema :gcp.pubsub.v1/Schema, :nullable? true}},
+ gcp.pubsub/get-schema-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/SchemaGetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:schemaName [:catn [:schemaName :gcp.pubsub.v1/SchemaName]]]
+    [:schemaRef
+     [:catn [:schemaRef :gcp.pubsub.SchemaService/schema-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-schemaName
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaName :gcp.pubsub.v1/SchemaName]]]
+    [:client-schemaRef
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]]]
+    [:project-schema
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:project :gcp.pubsub.SchemaService/project-id]
+    [:schema :non-empty-string]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.pubsub/get-snapshot
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SnapshotGet]]]
+    [:request
+     [:catn
+      [:request :gcp.pubsub.SubscriptionAdmin/GetSnapshotRequest]]]
+    [:snapshotName [:catn [:snapshotName :gcp.pubsub.v1/SnapshotName]]]
+    [:snapshotRef
+     [:catn
+      [:snapshotRef :gcp.pubsub.SubscriptionAdmin/snapshot-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.SubscriptionAdmin/GetSnapshotRequest]]]
+    [:client-snapshotName
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:snapshotName :gcp.pubsub.v1/SnapshotName]]]
+    [:client-snapshotRef
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:snapshotRef :gcp.pubsub.SubscriptionAdmin/snapshot-ref]]]
+    [:project-snapshot
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:snapshot :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:snapshot :non-empty-string]]},
+  :returns {:schema :gcp.pubsub.v1/Snapshot, :nullable? true}},
+ gcp.pubsub/get-subscription
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionGet]]]
+    [:request
+     [:catn
+      [:request :gcp.pubsub.SubscriptionAdmin/GetSubscriptionRequest]]]
+    [:subscriptionName
+     [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:subscriptionRef
+     [:catn
+      [:subscriptionRef
+       :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.SubscriptionAdmin/GetSubscriptionRequest]]]
+    [:client-subscriptionName
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:client-subscriptionRef
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef
+       :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]
+    [:project-subscription
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:subscription :non-empty-string]]},
+  :returns {:schema :gcp.pubsub.v1/Subscription, :nullable? true}},
+ gcp.pubsub/get-subscription-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionGetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:subscriptionName
+     [:catn [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:subscriptionRef
+     [:catn
+      [:subscriptionRef
+       :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-subscriptionName
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]]]
+    [:client-subscriptionRef
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef
+       :gcp.pubsub.SubscriptionAdmin/subscription-ref]]]
+    [:project-subscription
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:subscription :non-empty-string]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.pubsub/get-topic
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicGet]]]
+    [:request
+     [:catn [:request :gcp.pubsub.TopicAdmin/GetTopicRequest]]]
+    [:topicName [:catn [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:topicRef [:catn [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.pubsub.TopicAdmin/GetTopicRequest]]]
+    [:client-topicName
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:client-topicRef
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]
+    [:project-topic
+     [:catn
+      [:project :gcp.pubsub.TopicAdmin/project-id]
+      [:topic :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:project :gcp.pubsub.TopicAdmin/project-id]
+    [:topic :non-empty-string]]},
+  :returns {:schema :gcp.pubsub.v1/Topic, :nullable? true}},
+ gcp.pubsub/get-topic-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicGetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:topicName [:catn [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:topicRef [:catn [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-topicName
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:client-topicRef
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]
+    [:project-topic
+     [:catn
+      [:project :gcp.pubsub.TopicAdmin/project-id]
+      [:topic :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:project :gcp.pubsub.TopicAdmin/project-id]
+    [:topic :non-empty-string]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.pubsub/list-schema-revisions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/SchemaListRevisions]]]
+    [:request
+     [:catn
+      [:request :gcp.pubsub.SchemaService/ListSchemaRevisionsRequest]]]
+    [:schemaName [:catn [:schemaName :gcp.pubsub.v1/SchemaName]]]
+    [:schemaRef
+     [:catn [:schemaRef :gcp.pubsub.SchemaService/schema-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request :gcp.pubsub.SchemaService/ListSchemaRevisionsRequest]]]
+    [:client-schemaName
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaName :gcp.pubsub.v1/SchemaName]]]
+    [:client-schemaRef
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]]]
+    [:project-schema
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:project :gcp.pubsub.SchemaService/project-id]
+    [:schema :non-empty-string]]},
+  :returns {:collection :lazy-seq, :schema :gcp.pubsub.v1/Schema}},
+ gcp.pubsub/list-schemas
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/SchemaList]]]
+    [:request [:catn [:request :gcp.pubsub.v1/ListSchemasRequest]]]
+    [:projectName [:catn [:projectName :gcp.pubsub.v1/ProjectName]]]
+    [:projectPath
+     [:catn [:project :gcp.pubsub.SchemaService/project-path]]]
+    [:project
+     [:catn [:project :gcp.pubsub.SchemaService/project-id]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request :gcp.pubsub.v1/ListSchemasRequest]]]
+    [:client-projectName
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:projectName :gcp.pubsub.v1/ProjectName]]]
+    [:client-projectPath
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:project :gcp.pubsub.SchemaService/project-path]]]
+    [:client-project
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:project :gcp.pubsub.SchemaService/project-id]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.pubsub.v1/Schema}},
+ gcp.pubsub/list-snapshots
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SnapshotList]]]
+    [:request [:catn [:request :gcp.pubsub.v1/ListSnapshotsRequest]]]
+    [:projectName [:catn [:projectName :gcp.pubsub.v1/ProjectName]]]
+    [:projectPath
+     [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-path]]]
+    [:project
+     [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-id]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.v1/ListSnapshotsRequest]]]
+    [:client-projectName
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:projectName :gcp.pubsub.v1/ProjectName]]]
+    [:client-projectPath
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-path]]]
+    [:client-project
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.pubsub.v1/Snapshot}},
+ gcp.pubsub/list-subscriptions
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionList]]]
+    [:request
+     [:catn [:request :gcp.pubsub.v1/ListSubscriptionsRequest]]]
+    [:projectName [:catn [:projectName :gcp.pubsub.v1/ProjectName]]]
+    [:projectPath
+     [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-path]]]
+    [:project
+     [:catn [:project :gcp.pubsub.SubscriptionAdmin/project-id]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.v1/ListSubscriptionsRequest]]]
+    [:client-projectName
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:projectName :gcp.pubsub.v1/ProjectName]]]
+    [:client-projectPath
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-path]]]
+    [:client-project
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.pubsub.v1/Subscription}},
+ gcp.pubsub/list-topic-snapshots
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicListSnapshots]]]
+    [:request
+     [:catn
+      [:request :gcp.pubsub.TopicAdmin/ListTopicSnapshotsRequest]]]
+    [:topicName [:catn [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:topicRef [:catn [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.pubsub.TopicAdmin/ListTopicSnapshotsRequest]]]
+    [:client-topicName
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:client-topicRef
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]
+    [:project-topic
+     [:catn
+      [:project :gcp.pubsub.TopicAdmin/project-id]
+      [:topic :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:project :gcp.pubsub.TopicAdmin/project-id]
+    [:topic :non-empty-string]]},
+  :returns {:collection :lazy-seq, :schema :string, :nullable? true}},
+ gcp.pubsub/list-topic-subscriptions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicListSubscriptions]]]
+    [:request
+     [:catn
+      [:request :gcp.pubsub.TopicAdmin/ListTopicSubscriptionsRequest]]]
+    [:topicName [:catn [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:topicRef [:catn [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.pubsub.TopicAdmin/ListTopicSubscriptionsRequest]]]
+    [:client-topicName
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicName :gcp.pubsub.v1/TopicName]]]
+    [:client-topicRef
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]]]
+    [:project-topic
+     [:catn
+      [:project :gcp.pubsub.TopicAdmin/project-id]
+      [:topic :non-empty-string]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:project :gcp.pubsub.TopicAdmin/project-id]
+    [:topic :non-empty-string]]},
+  :returns {:collection :lazy-seq, :schema :string, :nullable? true}},
+ gcp.pubsub/list-topics
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicList]]]
+    [:request [:catn [:request :gcp.pubsub.v1/ListTopicsRequest]]]
+    [:projectName [:catn [:projectName :gcp.pubsub.v1/ProjectName]]]
+    [:projectPath
+     [:catn [:project :gcp.pubsub.TopicAdmin/project-path]]]
+    [:project [:catn [:project :gcp.pubsub.TopicAdmin/project-id]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.pubsub.v1/ListTopicsRequest]]]
+    [:client-projectName
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:projectName :gcp.pubsub.v1/ProjectName]]]
+    [:client-projectPath
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:project :gcp.pubsub.TopicAdmin/project-path]]]
+    [:client-project
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:project :gcp.pubsub.TopicAdmin/project-id]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.pubsub.v1/Topic}},
+ gcp.pubsub/modify-ack-deadline
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyAckDeadline]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.pubsub.SubscriptionAdmin/ModifyAckDeadlineRequest]]]],
+   2
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:request :gcp.pubsub.SubscriptionAdmin/ModifyAckDeadlineRequest]],
+   3
+   [:altn
+    [:subName-acks-deadline
+     [:catn
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:ackIds [:sequential :non-empty-string]]
+      [:ackDeadlineSeconds :i32]]]
+    [:subRef-acks-deadline
+     [:catn
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:ackIds [:sequential :non-empty-string]]
+      [:ackDeadlineSeconds :i32]]]],
+   4
+   [:altn
+    [:client-subName-acks-deadline
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:ackIds [:sequential :non-empty-string]]
+      [:ackDeadlineSeconds :i32]]]
+    [:client-subRef-acks-deadline
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:ackIds [:sequential :non-empty-string]]
+      [:ackDeadlineSeconds :i32]]]
+    [:project-sub-acks-deadline
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:ackIds [:sequential :non-empty-string]]
+      [:ackDeadlineSeconds :i32]]]],
+   5
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:subscription :non-empty-string]
+    [:ackIds [:sequential :non-empty-string]]
+    [:ackDeadlineSeconds :i32]]},
+  :returns {:schema :nil}},
+ gcp.pubsub/modify-push-config
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyPushConfig]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.pubsub.SubscriptionAdmin/ModifyPushConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request
+       :gcp.pubsub.SubscriptionAdmin/ModifyPushConfigRequest]]]
+    [:subName-push
+     [:catn
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:pushConfig :gcp.pubsub.v1/PushConfig]]]
+    [:subRef-push
+     [:catn
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:pushConfig :gcp.pubsub.v1/PushConfig]]]],
+   3
+   [:altn
+    [:client-subName-push
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:pushConfig :gcp.pubsub.v1/PushConfig]]]
+    [:client-subRef-push
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:pushConfig :gcp.pubsub.v1/PushConfig]]]
+    [:project-sub-push
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:pushConfig :gcp.pubsub.v1/PushConfig]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:subscription :non-empty-string]
+    [:pushConfig :gcp.pubsub.v1/PushConfig]]},
+  :returns {:schema :nil}},
+ gcp.pubsub/publish
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicPublish]]]
+    [:request
+     [:catn [:request :gcp.pubsub.TopicAdmin/PublishRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.pubsub.TopicAdmin/PublishRequest]]]
+    [:topicName-messages
+     [:catn
+      [:topicName :gcp.pubsub.v1/TopicName]
+      [:messages [:sequential :gcp.pubsub.v1/PubsubMessage]]]]
+    [:topicRef-messages
+     [:catn
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]
+      [:messages [:sequential :gcp.pubsub.v1/PubsubMessage]]]]],
+   3
+   [:altn
+    [:client-topicName-messages
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicName :gcp.pubsub.v1/TopicName]
+      [:messages [:sequential :gcp.pubsub.v1/PubsubMessage]]]]
+    [:client-topicRef-messages
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]
+      [:messages [:sequential :gcp.pubsub.v1/PubsubMessage]]]]
+    [:project-topic-messages
+     [:catn
+      [:project :gcp.pubsub.TopicAdmin/project-id]
+      [:topic :non-empty-string]
+      [:messages [:sequential :gcp.pubsub.v1/PubsubMessage]]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:project :gcp.pubsub.TopicAdmin/project-id]
+    [:topic :non-empty-string]
+    [:messages [:sequential :gcp.pubsub.v1/PubsubMessage]]]},
+  :returns {:schema :gcp.pubsub.v1/PublishResponse}},
+ gcp.pubsub/pull
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionPull]]]
+    [:request
+     [:catn [:request :gcp.pubsub.SubscriptionAdmin/PullRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.SubscriptionAdmin/PullRequest]]]
+    [:subName-max
+     [:catn
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:maxMessages :i32]]]
+    [:subRef-max
+     [:catn
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:maxMessages :i32]]]],
+   3
+   [:altn
+    [:client-subName-max
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:maxMessages :i32]]]
+    [:client-subRef-max
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:maxMessages :i32]]]
+    [:project-sub-max
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:maxMessages :i32]]]
+    [:subName-imm-max
+     [:catn
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:returnImmediately :boolean]
+      [:maxMessages :i32]]]
+    [:subRef-imm-max
+     [:catn
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:returnImmediately :boolean]
+      [:maxMessages :i32]]]],
+   4
+   [:altn
+    [:client-project-sub-max
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:maxMessages :i32]]]
+    [:client-subName-imm-max
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:returnImmediately :boolean]
+      [:maxMessages :i32]]]
+    [:client-subRef-imm-max
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:returnImmediately :boolean]
+      [:maxMessages :i32]]]
+    [:project-sub-imm-max
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:returnImmediately :boolean]
+      [:maxMessages :i32]]]],
+   5
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:subscription :non-empty-string]
+    [:returnImmediately :boolean]
+    [:maxMessages :i32]]},
+  :returns {:schema :gcp.pubsub.v1/PullResponse}},
+ gcp.pubsub/rollback-schema
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/SchemaRollback]]]
+    [:request
+     [:catn
+      [:request :gcp.pubsub.SchemaService/RollbackSchemaRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request :gcp.pubsub.SchemaService/RollbackSchemaRequest]]]
+    [:schemaName-rev
+     [:catn
+      [:schemaName :gcp.pubsub.v1/SchemaName]
+      [:revisionId :non-empty-string]]]
+    [:schemaRef-rev
+     [:catn
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]
+      [:revisionId :non-empty-string]]]],
+   3
+   [:altn
+    [:client-schemaName-rev
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaName :gcp.pubsub.v1/SchemaName]
+      [:revisionId :non-empty-string]]]
+    [:client-schemaRef-rev
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]
+      [:revisionId :non-empty-string]]]
+    [:project-schema-rev
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :non-empty-string]
+      [:revisionId :non-empty-string]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:project :gcp.pubsub.SchemaService/project-id]
+    [:schema :non-empty-string]
+    [:revisionId :non-empty-string]]},
+  :returns {:schema :gcp.pubsub.v1/Schema}},
+ gcp.pubsub/seek
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionSeek]]]
+    [:request [:catn [:request :gcp.pubsub.v1/SeekRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.v1/SeekRequest]]]
+    [:subName-snapName
+     [:catn
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:snapshotName :gcp.pubsub.v1/SnapshotName]]]
+    [:subRef-snapRef
+     [:catn
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:snapshotRef :gcp.pubsub.SubscriptionAdmin/snapshot-ref]]]
+    [:subRef-time
+     [:catn
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:time :gcp.foreign.com.google.protobuf/Timestamp]]]],
+   3
+   [:altn
+    [:client-subName-snapName
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:snapshotName :gcp.pubsub.v1/SnapshotName]]]
+    [:client-subRef-snapRef
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:snapshotRef :gcp.pubsub.SubscriptionAdmin/snapshot-ref]]]
+    [:client-subRef-time
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:time :gcp.foreign.com.google.protobuf/Timestamp]]]]},
+  :returns {:schema :gcp.pubsub.v1/SeekResponse}},
+ gcp.pubsub/set-schema-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/SchemaSetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]
+    [:schemaName-policy
+     [:catn
+      [:schemaName :gcp.pubsub.v1/SchemaName]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]
+    [:schemaRef-policy
+     [:catn
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]],
+   3
+   [:altn
+    [:client-schemaName-policy
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaName :gcp.pubsub.v1/SchemaName]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]
+    [:client-schemaRef-policy
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]
+    [:project-schema-policy
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :non-empty-string]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:project :gcp.pubsub.SchemaService/project-id]
+    [:schema :non-empty-string]
+    [:policy :gcp.foreign.com.google.iam.v1/Policy]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.pubsub/set-subscription-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionSetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]
+    [:subName-policy
+     [:catn
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]
+    [:subRef-policy
+     [:catn
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]],
+   3
+   [:altn
+    [:client-subName-policy
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]
+    [:client-subRef-policy
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]
+    [:project-sub-policy
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:subscription :non-empty-string]
+    [:policy :gcp.foreign.com.google.iam.v1/Policy]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.pubsub/set-topic-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicSetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]
+    [:topicName-policy
+     [:catn
+      [:topicName :gcp.pubsub.v1/TopicName]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]
+    [:topicRef-policy
+     [:catn
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]],
+   3
+   [:altn
+    [:client-topicName-policy
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicName :gcp.pubsub.v1/TopicName]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]
+    [:client-topicRef-policy
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]
+    [:project-topic-policy
+     [:catn
+      [:project :gcp.pubsub.TopicAdmin/project-id]
+      [:topic :non-empty-string]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:project :gcp.pubsub.TopicAdmin/project-id]
+    [:topic :non-empty-string]
+    [:policy :gcp.foreign.com.google.iam.v1/Policy]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.pubsub/test-schema-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.pubsub.SchemaService/SchemaTestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]
+    [:schemaName-perms
+     [:catn
+      [:schemaName :gcp.pubsub.v1/SchemaName]
+      [:permissions [:sequential :string]]]]
+    [:schemaRef-perms
+     [:catn
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]
+      [:permissions [:sequential :string]]]]],
+   3
+   [:altn
+    [:client-schemaName-perms
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaName :gcp.pubsub.v1/SchemaName]
+      [:permissions [:sequential :string]]]]
+    [:client-schemaRef-perms
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:schemaRef :gcp.pubsub.SchemaService/schema-ref]
+      [:permissions [:sequential :string]]]]
+    [:project-schema-perms
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :non-empty-string]
+      [:permissions [:sequential :string]]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:project :gcp.pubsub.SchemaService/project-id]
+    [:schema :non-empty-string]
+    [:permissions [:sequential :string]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.pubsub/test-subscription-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.pubsub.SubscriptionAdmin/SubscriptionTestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]
+    [:subName-perms
+     [:catn
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:permissions [:sequential :string]]]]
+    [:subRef-perms
+     [:catn
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:permissions [:sequential :string]]]]],
+   3
+   [:altn
+    [:client-subName-perms
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionName :gcp.pubsub.v1/SubscriptionName]
+      [:permissions [:sequential :string]]]]
+    [:client-subRef-perms
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:subscriptionRef :gcp.pubsub.SubscriptionAdmin/subscription-ref]
+      [:permissions [:sequential :string]]]]
+    [:project-sub-perms
+     [:catn
+      [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+      [:subscription :non-empty-string]
+      [:permissions [:sequential :string]]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:project :gcp.pubsub.SubscriptionAdmin/project-id]
+    [:subscription :non-empty-string]
+    [:permissions [:sequential :string]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.pubsub/test-topic-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicTestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]
+    [:topicName-perms
+     [:catn
+      [:topicName :gcp.pubsub.v1/TopicName]
+      [:permissions [:sequential :string]]]]
+    [:topicRef-perms
+     [:catn
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]
+      [:permissions [:sequential :string]]]]],
+   3
+   [:altn
+    [:client-topicName-perms
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicName :gcp.pubsub.v1/TopicName]
+      [:permissions [:sequential :string]]]]
+    [:client-topicRef-perms
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:topicRef :gcp.pubsub.TopicAdmin/topic-ref]
+      [:permissions [:sequential :string]]]]
+    [:project-topic-perms
+     [:catn
+      [:project :gcp.pubsub.TopicAdmin/project-id]
+      [:topic :non-empty-string]
+      [:permissions [:sequential :string]]]]],
+   4
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:project :gcp.pubsub.TopicAdmin/project-id]
+    [:topic :non-empty-string]
+    [:permissions [:sequential :string]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.pubsub/update-snapshot
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SnapshotUpdate]]]
+    [:request
+     [:catn [:request :gcp.pubsub.v1/UpdateSnapshotRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.v1/UpdateSnapshotRequest]]]
+    [:snap-mask
+     [:catn
+      [:snapshot :gcp.pubsub.v1/Snapshot]
+      [:updateMask
+       [:or
+        [:fn
+         {:error/message
+          "not an instance of com.google.protobuf.FieldMask",
+          :gcp/outer-type :scalar}
+         (fn [v] (instance? com.google.protobuf.FieldMask v))]
+        [:sequential {:min 1} :non-empty-string]]]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:snapshot :gcp.pubsub.v1/Snapshot]
+    [:updateMask
+     [:or
+      [:fn
+       {:error/message
+        "not an instance of com.google.protobuf.FieldMask",
+        :gcp/outer-type :scalar}
+       (fn [v] (instance? com.google.protobuf.FieldMask v))]
+      [:sequential {:min 1} :non-empty-string]]]]},
+  :returns {:schema :gcp.pubsub.v1/Snapshot}},
+ gcp.pubsub/update-subscription
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionUpdate]]]
+    [:request
+     [:catn [:request :gcp.pubsub.v1/UpdateSubscriptionRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SubscriptionAdmin/client]
+      [:request :gcp.pubsub.v1/UpdateSubscriptionRequest]]]
+    [:sub-mask
+     [:catn
+      [:subscription :gcp.pubsub.v1/Subscription]
+      [:updateMask
+       [:or
+        [:fn
+         {:error/message
+          "not an instance of com.google.protobuf.FieldMask",
+          :gcp/outer-type :scalar}
+         (fn [v] (instance? com.google.protobuf.FieldMask v))]
+        [:sequential {:min 1} :non-empty-string]]]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.SubscriptionAdmin/client]
+    [:subscription :gcp.pubsub.v1/Subscription]
+    [:updateMask
+     [:or
+      [:fn
+       {:error/message
+        "not an instance of com.google.protobuf.FieldMask",
+        :gcp/outer-type :scalar}
+       (fn [v] (instance? com.google.protobuf.FieldMask v))]
+      [:sequential {:min 1} :non-empty-string]]]]},
+  :returns {:schema :gcp.pubsub.v1/Subscription}},
+ gcp.pubsub/update-topic
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.TopicAdmin/TopicUpdate]]]
+    [:request [:catn [:request :gcp.pubsub.v1/UpdateTopicRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.TopicAdmin/client]
+      [:request :gcp.pubsub.v1/UpdateTopicRequest]]]
+    [:topic-mask
+     [:catn
+      [:topic :gcp.pubsub.v1/Topic]
+      [:updateMask
+       [:or
+        [:fn
+         {:error/message
+          "not an instance of com.google.protobuf.FieldMask",
+          :gcp/outer-type :scalar}
+         (fn [v] (instance? com.google.protobuf.FieldMask v))]
+        [:sequential {:min 1} :non-empty-string]]]]]],
+   3
+   [:catn
+    [:client :gcp.pubsub.TopicAdmin/client]
+    [:topic :gcp.pubsub.v1/Topic]
+    [:updateMask
+     [:or
+      [:fn
+       {:error/message
+        "not an instance of com.google.protobuf.FieldMask",
+        :gcp/outer-type :scalar}
+       (fn [v] (instance? com.google.protobuf.FieldMask v))]
+      [:sequential {:min 1} :non-empty-string]]]]},
+  :returns {:schema :gcp.pubsub.v1/Topic}},
+ gcp.pubsub/validate-message
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/MessageValidate]]]
+    [:request
+     [:catn [:request :gcp.pubsub.v1/ValidateMessageRequest]]]],
+   2
+   [:catn
+    [:client :gcp.pubsub.SchemaService/client]
+    [:request :gcp.pubsub.v1/ValidateMessageRequest]]},
+  :returns {:schema :gcp.pubsub.v1/ValidateMessageResponse}},
+ gcp.pubsub/validate-schema
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.pubsub.SchemaService/SchemaValidate]]]
+    [:request
+     [:catn [:request :gcp.pubsub.v1/ValidateSchemaRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:request :gcp.pubsub.v1/ValidateSchemaRequest]]]
+    [:projectName-schema
+     [:catn
+      [:projectName :gcp.pubsub.v1/ProjectName]
+      [:schema :gcp.pubsub.v1/Schema]]]
+    [:projectPath-schema
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-path]
+      [:schema :gcp.pubsub.v1/Schema]]]
+    [:project-schema
+     [:catn
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :gcp.pubsub.v1/Schema]]]],
+   3
+   [:altn
+    [:client-projectName-schema
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:projectName :gcp.pubsub.v1/ProjectName]
+      [:schema :gcp.pubsub.v1/Schema]]]
+    [:client-projectPath-schema
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:project :gcp.pubsub.SchemaService/project-path]
+      [:schema :gcp.pubsub.v1/Schema]]]
+    [:client-project-schema
+     [:catn
+      [:client :gcp.pubsub.SchemaService/client]
+      [:project :gcp.pubsub.SchemaService/project-id]
+      [:schema :gcp.pubsub.v1/Schema]]]]},
+  :returns {:schema :gcp.pubsub.v1/ValidateSchemaResponse}}}

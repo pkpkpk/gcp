@@ -1,0 +1,1009 @@
+{gcp.artifact-registry/batch-delete-versions-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.artifact-registry.core/BatchDeleteVersionsAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.artifact-registry.v1/BatchDeleteVersionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request
+       :gcp.artifact-registry.v1/BatchDeleteVersionsRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata}},
+ gcp.artifact-registry/create-attachment-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/CreateAttachmentAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/CreateAttachmentRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/CreateAttachmentRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.artifact-registry.v1/Attachment,
+   :metadata :gcp.artifact-registry.v1/OperationMetadata}},
+ gcp.artifact-registry/create-repository-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/CreateRepositoryAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/CreateRepositoryRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/CreateRepositoryRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.artifact-registry.v1/Repository,
+   :metadata :gcp.artifact-registry.v1/OperationMetadata}},
+ gcp.artifact-registry/create-rule
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/CreateRule]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/CreateRuleRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/CreateRuleRequest]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Rule}},
+ gcp.artifact-registry/create-tag
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/CreateTag]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/CreateTagRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/CreateTagRequest]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Tag}},
+ gcp.artifact-registry/delete-attachment-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/DeleteAttachmentAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/DeleteAttachmentRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/DeleteAttachmentRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.artifact-registry.v1/OperationMetadata}},
+ gcp.artifact-registry/delete-file-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/DeleteFileAsync]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/DeleteFileRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/DeleteFileRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.artifact-registry.v1/OperationMetadata}},
+ gcp.artifact-registry/delete-package-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/DeletePackageAsync]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/DeletePackageRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/DeletePackageRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.artifact-registry.v1/OperationMetadata}},
+ gcp.artifact-registry/delete-repository-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/DeleteRepositoryAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/DeleteRepositoryRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/DeleteRepositoryRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.artifact-registry.v1/OperationMetadata}},
+ gcp.artifact-registry/delete-rule
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/DeleteRule]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/DeleteRuleRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/DeleteRuleRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.artifact-registry/delete-tag
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/DeleteTag]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/DeleteTagRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/DeleteTagRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.artifact-registry/delete-version-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/DeleteVersionAsync]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/DeleteVersionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/DeleteVersionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.artifact-registry.v1/OperationMetadata}},
+ gcp.artifact-registry/export-artifact-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/ExportArtifactAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/ExportArtifactRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ExportArtifactRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.artifact-registry.v1/ExportArtifactResponse,
+   :metadata :gcp.artifact-registry.v1/ExportArtifactMetadata}},
+ gcp.artifact-registry/get-attachment
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetAttachment]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/GetAttachmentRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetAttachmentRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Attachment}},
+ gcp.artifact-registry/get-docker-image
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetDockerImage]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/GetDockerImageRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetDockerImageRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/DockerImage}},
+ gcp.artifact-registry/get-file
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetFile]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/GetFileRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetFileRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/File}},
+ gcp.artifact-registry/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:resource [:catn [:resource :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-resource
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:resource :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.artifact-registry/get-location
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetLocation]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.cloud.location/GetLocationRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request
+       :gcp.foreign.com.google.cloud.location/GetLocationRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.cloud.location/Location}},
+ gcp.artifact-registry/get-maven-artifact
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetMavenArtifact]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/GetMavenArtifactRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetMavenArtifactRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/MavenArtifact}},
+ gcp.artifact-registry/get-npm-package
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetNpmPackage]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/GetNpmPackageRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetNpmPackageRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/NpmPackage}},
+ gcp.artifact-registry/get-package
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetPackage]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/GetPackageRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetPackageRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Package}},
+ gcp.artifact-registry/get-project-settings
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/GetProjectSettings]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/GetProjectSettingsRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetProjectSettingsRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/ProjectSettings}},
+ gcp.artifact-registry/get-python-package
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetPythonPackage]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/GetPythonPackageRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetPythonPackageRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/PythonPackage}},
+ gcp.artifact-registry/get-repository
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetRepository]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/GetRepositoryRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetRepositoryRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Repository}},
+ gcp.artifact-registry/get-rule
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetRule]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/GetRuleRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetRuleRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Rule}},
+ gcp.artifact-registry/get-tag
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetTag]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/GetTagRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetTagRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Tag}},
+ gcp.artifact-registry/get-version
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetVersion]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/GetVersionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetVersionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Version}},
+ gcp.artifact-registry/get-vpcsc-config
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/GetVPCSCConfig]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/GetVPCSCConfigRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/GetVPCSCConfigRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/VPCSCConfig}},
+ gcp.artifact-registry/import-apt-artifacts-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.artifact-registry.core/ImportAptArtifactsAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.artifact-registry.v1/ImportAptArtifactsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request
+       :gcp.artifact-registry.v1/ImportAptArtifactsRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.artifact-registry.v1/ImportAptArtifactsResponse,
+   :metadata :gcp.artifact-registry.v1/ImportAptArtifactsMetadata}},
+ gcp.artifact-registry/import-yum-artifacts-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.artifact-registry.core/ImportYumArtifactsAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.artifact-registry.v1/ImportYumArtifactsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request
+       :gcp.artifact-registry.v1/ImportYumArtifactsRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.artifact-registry.v1/ImportYumArtifactsResponse,
+   :metadata :gcp.artifact-registry.v1/ImportYumArtifactsMetadata}},
+ gcp.artifact-registry/list-attachments
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/ListAttachments]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/ListAttachmentsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListAttachmentsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.artifact-registry.v1/Attachment}},
+ gcp.artifact-registry/list-docker-images
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/ListDockerImages]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/ListDockerImagesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListDockerImagesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.artifact-registry.v1/DockerImage}},
+ gcp.artifact-registry/list-files
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/ListFiles]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/ListFilesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListFilesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.artifact-registry.v1/File}},
+ gcp.artifact-registry/list-locations
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/ListLocations]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.cloud.location/ListLocationsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request
+       :gcp.foreign.com.google.cloud.location/ListLocationsRequest]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.foreign.com.google.cloud.location/Location}},
+ gcp.artifact-registry/list-maven-artifacts
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/ListMavenArtifacts]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/ListMavenArtifactsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListMavenArtifactsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.artifact-registry.v1/MavenArtifact}},
+ gcp.artifact-registry/list-npm-packages
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/ListNpmPackages]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/ListNpmPackagesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListNpmPackagesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.artifact-registry.v1/NpmPackage}},
+ gcp.artifact-registry/list-packages
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/ListPackages]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/ListPackagesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListPackagesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.artifact-registry.v1/Package}},
+ gcp.artifact-registry/list-python-packages
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/ListPythonPackages]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/ListPythonPackagesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListPythonPackagesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.artifact-registry.v1/PythonPackage}},
+ gcp.artifact-registry/list-repositories
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/ListRepositories]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/ListRepositoriesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListRepositoriesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.artifact-registry.v1/Repository}},
+ gcp.artifact-registry/list-rules
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/ListRules]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/ListRulesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListRulesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.artifact-registry.v1/Rule}},
+ gcp.artifact-registry/list-tags
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/ListTags]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/ListTagsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListTagsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.artifact-registry.v1/Tag}},
+ gcp.artifact-registry/list-versions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/ListVersions]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/ListVersionsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/ListVersionsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.artifact-registry.v1/Version}},
+ gcp.artifact-registry/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/SetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.artifact-registry/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.artifact-registry/update-file
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/UpdateFile]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/UpdateFileRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/UpdateFileRequest]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/File}},
+ gcp.artifact-registry/update-package
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/UpdatePackage]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/UpdatePackageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/UpdatePackageRequest]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Package}},
+ gcp.artifact-registry/update-project-settings
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.artifact-registry.core/UpdateProjectSettings]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.artifact-registry.v1/UpdateProjectSettingsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request
+       :gcp.artifact-registry.v1/UpdateProjectSettingsRequest]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/ProjectSettings}},
+ gcp.artifact-registry/update-repository
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/UpdateRepository]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/UpdateRepositoryRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/UpdateRepositoryRequest]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Repository}},
+ gcp.artifact-registry/update-rule
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/UpdateRule]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/UpdateRuleRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/UpdateRuleRequest]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Rule}},
+ gcp.artifact-registry/update-tag
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/UpdateTag]]]
+    [:request
+     [:catn [:request :gcp.artifact-registry.v1/UpdateTagRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/UpdateTagRequest]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Tag}},
+ gcp.artifact-registry/update-version
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/UpdateVersion]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/UpdateVersionRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request :gcp.artifact-registry.v1/UpdateVersionRequest]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/Version}},
+ gcp.artifact-registry/update-vpcsc-config
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.artifact-registry.core/UpdateVPCSCConfig]]]
+    [:request
+     [:catn
+      [:request :gcp.artifact-registry.v1/UpdateVPCSCConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.artifact-registry.core/client]
+      [:request
+       :gcp.artifact-registry.v1/UpdateVPCSCConfigRequest]]]]},
+  :returns {:schema :gcp.artifact-registry.v1/VPCSCConfig}}}

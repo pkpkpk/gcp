@@ -152,7 +152,7 @@
    :cmd         :gcp.scheduler.core/DeleteJob
    :group       :jobs
    :semantics   #{:sync :blocking :destructive}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient" :method "deleteJob"}
    :arities     DeleteJob-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -245,7 +245,7 @@
    :cmd         :gcp.scheduler.core/ListJobs
    :group       :jobs
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.scheduler.v1/Job}
+   :returns     {:collection :lazy-seq :schema :gcp.scheduler.v1/Job}
    :java/method {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient" :method "listJobs"}
    :arities     ListJobs-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -274,7 +274,7 @@
    :cmd         :gcp.scheduler.core/ListLocations
    :group       :locations
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.foreign.com.google.cloud.location/Location}
+   :returns     {:collection :lazy-seq :schema :gcp.foreign.com.google.cloud.location/Location}
    :java/method {:class "com.google.cloud.scheduler.v1.CloudSchedulerClient" :method "listLocations"}
    :arities     ListLocations-arities
    :normalize   (fn [{:keys [cmd client request]}]

@@ -555,6 +555,7 @@
 (dwim/defdwim ->BucketList
               {:facade    gcp.storage/list-buckets
                :cmd       :gcp.storage/BucketList
+               :returns   {:collection :lazy-seq, :schema :gcp.storage/BucketInfo}
                :arities   BucketList-arities
                :normalize (fn [{:keys [cmd client opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BucketList))
@@ -586,6 +587,7 @@
 (dwim/defdwim ->BucketGet
               {:facade    gcp.storage/get-bucket
                :cmd       :gcp.storage/BucketGet
+               :returns   {:schema :gcp.storage/BucketInfo, :nullable? true}
                :arities   BucketGet-arities
                :normalize (fn [{:keys [cmd client bucket opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BucketGet))
@@ -617,6 +619,7 @@
 (dwim/defdwim ->BucketCreate
               {:facade    gcp.storage/create-bucket
                :cmd       :gcp.storage/BucketCreate
+               :returns   {:schema :gcp.storage/BucketInfo}
                :arities   BucketCreate-arities
                :normalize (fn [{:keys [cmd client bucketInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BucketCreate))
@@ -649,6 +652,7 @@
 (dwim/defdwim ->BucketUpdate
               {:facade    gcp.storage/update-bucket
                :cmd       :gcp.storage/BucketUpdate
+               :returns   {:schema :gcp.storage/BucketInfo}
                :arities   BucketUpdate-arities
                :normalize (fn [{:keys [cmd client bucketInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BucketUpdate))
@@ -681,6 +685,7 @@
 (dwim/defdwim ->BucketDelete
               {:facade    gcp.storage/delete-bucket
                :cmd       :gcp.storage/BucketDelete
+               :returns   {:schema :boolean}
                :arities   BucketDelete-arities
                :normalize (fn [{:keys [cmd client bucket opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BucketDelete))
@@ -712,6 +717,7 @@
 (dwim/defdwim ->LockRetentionPolicy
               {:facade    gcp.storage/lock-retention-policy
                :cmd       :gcp.storage/BucketLockRetentionPolicy
+               :returns   {:schema :gcp.storage/BucketInfo}
                :arities   BucketLockRetentionPolicy-arities
                :normalize (fn [{:keys [cmd client bucketInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BucketLockRetentionPolicy))
@@ -744,6 +750,7 @@
 (dwim/defdwim ->BlobList
               {:facade    gcp.storage/list-blobs
                :cmd       :gcp.storage/BlobList
+               :returns   {:collection :lazy-seq, :schema :gcp.storage/BlobInfo}
                :arities   BlobList-arities
                :normalize (fn [{:keys [cmd client bucket opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobList))
@@ -782,6 +789,7 @@
 (dwim/defdwim ->BlobGet
               {:facade    gcp.storage/get-blob
                :cmd       :gcp.storage/BlobGet
+               :returns   {:schema :gcp.storage/BlobInfo, :nullable? true}
                :arities   BlobGet-arities
                :normalize (fn [{:keys [cmd client bucket name blobId opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobGet))
@@ -811,6 +819,7 @@
 (dwim/defdwim ->BlobGetMany
               {:facade    gcp.storage/get-many-blobs
                :cmd       :gcp.storage/BlobGetMany
+               :returns   {:collection :lazy-seq, :schema :gcp.storage/BlobInfo}
                :arities   BlobGetMany-arities
                :normalize (fn [{:keys [cmd client blobIds]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobGetMany))
@@ -859,6 +868,7 @@
 (dwim/defdwim ->BlobCreate
               {:facade    gcp.storage/create-blob
                :cmd       :gcp.storage/BlobCreate
+               :returns   {:schema :gcp.storage/BlobInfo}
                :arities   BlobCreate-arities
                :normalize (fn [{:keys [cmd client blobInfo content opts offset length bufferSize]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobCreate))
@@ -910,6 +920,7 @@
 (dwim/defdwim ->BlobWriteSession
               {:facade    gcp.storage/blob-write-session
                :cmd       :gcp.storage/BlobWriteSession
+               :returns   {:handle true :class 'com.google.cloud.storage.BlobWriteSession}
                :arities   BlobWriteSession-arities
                :normalize (fn [{:keys [cmd client blobInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobWriteSession))
@@ -942,6 +953,7 @@
 (dwim/defdwim ->BlobUpdate
               {:facade    gcp.storage/update-blob
                :cmd       :gcp.storage/BlobUpdate
+               :returns   {:schema :gcp.storage/BlobInfo}
                :arities   BlobUpdate-arities
                :normalize (fn [{:keys [cmd client blobInfo opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobUpdate))
@@ -970,6 +982,7 @@
 (dwim/defdwim ->BlobUpdateMany
               {:facade    gcp.storage/update-many-blobs
                :cmd       :gcp.storage/BlobUpdateMany
+               :returns   {:collection :lazy-seq, :schema :gcp.storage/BlobInfo}
                :arities   BlobUpdateMany-arities
                :normalize (fn [{:keys [cmd client blobInfos]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobUpdateMany))
@@ -1006,6 +1019,7 @@
 (dwim/defdwim ->BlobDelete
               {:facade    gcp.storage/delete-blob
                :cmd       :gcp.storage/BlobDelete
+               :returns   {:schema :boolean}
                :arities   BlobDelete-arities
                :normalize (fn [{:keys [cmd client bucket name blobId opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobDelete))
@@ -1035,6 +1049,7 @@
 (dwim/defdwim ->BlobDeleteMany
               {:facade    gcp.storage/delete-many-blobs
                :cmd       :gcp.storage/BlobDeleteMany
+               :returns   {:collection :sequential, :schema :boolean}
                :arities   BlobDeleteMany-arities
                :normalize (fn [{:keys [cmd client blobIds]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobDeleteMany))
@@ -1045,7 +1060,7 @@
 (defmethod execute! :gcp.storage/BlobDeleteMany [{:keys [storage blobIds]}]
   (let [client (client storage)
         ids (into-array com.google.cloud.storage.BlobId (map BlobId/from-edn blobIds))]
-    (.delete client ids)))
+    (into [] (.delete client ids))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BlobRead
@@ -1071,6 +1086,7 @@
 (dwim/defdwim ->BlobRead
               {:facade    gcp.storage/read-blob
                :cmd       :gcp.storage/BlobRead
+               :returns   {:schema :bytes}
                :arities   BlobRead-arities
                :normalize (fn [{:keys [cmd client bucket name blobId opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobRead))
@@ -1100,6 +1116,7 @@
 (dwim/defdwim ->BlobMove
               {:facade    gcp.storage/move-blob
                :cmd       :gcp.storage/BlobMove
+               :returns   {:schema :gcp.storage/BlobInfo}
                :arities   BlobMove-arities
                :normalize (fn [{:keys [cmd client request]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobMove))
@@ -1132,6 +1149,7 @@
 (dwim/defdwim ->BlobDownload
               {:facade    gcp.storage/download-blob
                :cmd       :gcp.storage/BlobDownload
+               :returns   {:schema :nil}
                :arities   BlobDownload-arities
                :normalize (fn [{:keys [cmd client blobId destination opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobDownload))
@@ -1165,6 +1183,7 @@
 (dwim/defdwim ->BlobRestore
               {:facade    gcp.storage/restore-blob
                :cmd       :gcp.storage/BlobRestore
+               :returns   {:schema :gcp.storage/BlobInfo}
                :arities   BlobRestore-arities
                :normalize (fn [{:keys [cmd client blobId opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobRestore))
@@ -1201,6 +1220,7 @@
 (dwim/defdwim ->BlobSignUrl
               {:facade    gcp.storage/sign-blob-url
                :cmd       :gcp.storage/BlobSignUrl
+               :returns   {:handle true :class 'java.net.URL}
                :arities   BlobSignUrl-arities
                :normalize (fn [{:keys [cmd client blobInfo duration unit opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobSignUrl))
@@ -1237,6 +1257,7 @@
 (dwim/defdwim ->AclList
               {:facade    gcp.storage/list-acls
                :cmd       :gcp.storage/AclList
+               :returns   {:collection :lazy-seq, :schema :gcp.storage/Acl}
                :arities   AclList-arities
                :normalize (fn [{:keys [cmd client bucket blobId opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/AclList))
@@ -1275,6 +1296,7 @@
 (dwim/defdwim ->AclCreate
               {:facade    gcp.storage/create-acl
                :cmd       :gcp.storage/AclCreate
+               :returns   {:schema :gcp.storage/Acl}
                :arities   AclCreate-arities
                :normalize (fn [{:keys [cmd client bucket blobId acl opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/AclCreate))
@@ -1315,6 +1337,7 @@
 (dwim/defdwim ->AclGet
               {:facade    gcp.storage/get-acl
                :cmd       :gcp.storage/AclGet
+               :returns   {:schema :gcp.storage/Acl, :nullable? true}
                :arities   AclGet-arities
                :normalize (fn [{:keys [cmd client bucket blobId entity opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/AclGet))
@@ -1355,6 +1378,7 @@
 (dwim/defdwim ->AclDelete
               {:facade    gcp.storage/delete-acl
                :cmd       :gcp.storage/AclDelete
+               :returns   {:schema :boolean}
                :arities   AclDelete-arities
                :normalize (fn [{:keys [cmd client bucket blobId entity opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/AclDelete))
@@ -1395,6 +1419,7 @@
 (dwim/defdwim ->AclUpdate
               {:facade    gcp.storage/update-acl
                :cmd       :gcp.storage/AclUpdate
+               :returns   {:schema :gcp.storage/Acl}
                :arities   AclUpdate-arities
                :normalize (fn [{:keys [cmd client bucket blobId acl opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/AclUpdate))
@@ -1428,6 +1453,7 @@
 (dwim/defdwim ->DefaultAclList
               {:facade    gcp.storage/list-default-acls
                :cmd       :gcp.storage/DefaultAclList
+               :returns   {:collection :lazy-seq, :schema :gcp.storage/Acl}
                :arities   DefaultAclList-arities
                :normalize (fn [{:keys [cmd client bucket]}]
                             (or (some-> cmd (assoc :op :gcp.storage/DefaultAclList))
@@ -1455,6 +1481,7 @@
 (dwim/defdwim ->DefaultAclGet
               {:facade    gcp.storage/get-default-acl
                :cmd       :gcp.storage/DefaultAclGet
+               :returns   {:schema :gcp.storage/Acl, :nullable? true}
                :arities   DefaultAclGet-arities
                :normalize (fn [{:keys [cmd client bucket entity]}]
                             (or (some-> cmd (assoc :op :gcp.storage/DefaultAclGet))
@@ -1484,6 +1511,7 @@
 (dwim/defdwim ->DefaultAclCreate
               {:facade    gcp.storage/create-default-acl
                :cmd       :gcp.storage/DefaultAclCreate
+               :returns   {:schema :gcp.storage/Acl}
                :arities   DefaultAclCreate-arities
                :normalize (fn [{:keys [cmd client bucket acl]}]
                             (or (some-> cmd (assoc :op :gcp.storage/DefaultAclCreate))
@@ -1513,6 +1541,7 @@
 (dwim/defdwim ->DefaultAclUpdate
               {:facade    gcp.storage/update-default-acl
                :cmd       :gcp.storage/DefaultAclUpdate
+               :returns   {:schema :gcp.storage/Acl}
                :arities   DefaultAclUpdate-arities
                :normalize (fn [{:keys [cmd client bucket acl]}]
                             (or (some-> cmd (assoc :op :gcp.storage/DefaultAclUpdate))
@@ -1542,6 +1571,7 @@
 (dwim/defdwim ->DefaultAclDelete
               {:facade    gcp.storage/delete-default-acl
                :cmd       :gcp.storage/DefaultAclDelete
+               :returns   {:schema :boolean}
                :arities   DefaultAclDelete-arities
                :normalize (fn [{:keys [cmd client bucket entity]}]
                             (or (some-> cmd (assoc :op :gcp.storage/DefaultAclDelete))
@@ -1571,6 +1601,7 @@
 (dwim/defdwim ->HmacKeysList
               {:facade    gcp.storage/list-hmac-keys
                :cmd       :gcp.storage/HmacKeysList
+               :returns   {:collection :lazy-seq, :schema :gcp.storage/HmacKey.HmacKeyMetadata}
                :arities   HmacKeysList-arities
                :normalize (fn [{:keys [cmd client opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/HmacKeysList))
@@ -1602,6 +1633,7 @@
 (dwim/defdwim ->HmacKeyGet
               {:facade    gcp.storage/get-hmac-key
                :cmd       :gcp.storage/HmacKeyGet
+               :returns   {:schema :gcp.storage/HmacKey.HmacKeyMetadata, :nullable? true}
                :arities   HmacKeyGet-arities
                :normalize (fn [{:keys [cmd client accessId opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/HmacKeyGet))
@@ -1633,6 +1665,7 @@
 (dwim/defdwim ->HmacKeyCreate
               {:facade    gcp.storage/create-hmac-key
                :cmd       :gcp.storage/HmacKeyCreate
+               :returns   {:schema :gcp.storage/HmacKey}
                :arities   HmacKeyCreate-arities
                :normalize (fn [{:keys [cmd client serviceAccount opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/HmacKeyCreate))
@@ -1667,6 +1700,7 @@
 (dwim/defdwim ->HmacKeyUpdate
               {:facade    gcp.storage/update-hmac-key
                :cmd       :gcp.storage/HmacKeyUpdate
+               :returns   {:schema :gcp.storage/HmacKey.HmacKeyMetadata}
                :arities   HmacKeyUpdate-arities
                :normalize (fn [{:keys [cmd client hmacKeyMetadata state opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/HmacKeyUpdate))
@@ -1701,6 +1735,7 @@
 (dwim/defdwim ->HmacKeyDelete
               {:facade    gcp.storage/delete-hmac-key
                :cmd       :gcp.storage/HmacKeyDelete
+               :returns   {:schema :boolean}
                :arities   HmacKeyDelete-arities
                :normalize (fn [{:keys [cmd client hmacKeyMetadata opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/HmacKeyDelete))
@@ -1729,6 +1764,7 @@
 (dwim/defdwim ->NotificationsList
               {:facade    gcp.storage/list-notifications
                :cmd       :gcp.storage/NotificationsList
+               :returns   {:collection :lazy-seq, :schema :gcp.storage/NotificationInfo}
                :arities   NotificationsList-arities
                :normalize (fn [{:keys [cmd client bucket]}]
                             (or (some-> cmd (assoc :op :gcp.storage/NotificationsList))
@@ -1756,6 +1792,7 @@
 (dwim/defdwim ->NotificationGet
               {:facade    gcp.storage/get-notification
                :cmd       :gcp.storage/NotificationGet
+               :returns   {:schema :gcp.storage/NotificationInfo, :nullable? true}
                :arities   NotificationGet-arities
                :normalize (fn [{:keys [cmd client bucket notificationId]}]
                             (or (some-> cmd (assoc :op :gcp.storage/NotificationGet))
@@ -1784,6 +1821,7 @@
 (dwim/defdwim ->NotificationCreate
               {:facade    gcp.storage/create-notification
                :cmd       :gcp.storage/NotificationCreate
+               :returns   {:schema :gcp.storage/NotificationInfo}
                :arities   NotificationCreate-arities
                :normalize (fn [{:keys [cmd client bucket notificationInfo]}]
                             (or (some-> cmd (assoc :op :gcp.storage/NotificationCreate))
@@ -1813,6 +1851,7 @@
 (dwim/defdwim ->NotificationDelete
               {:facade    gcp.storage/delete-notification
                :cmd       :gcp.storage/NotificationDelete
+               :returns   {:schema :boolean}
                :arities   NotificationDelete-arities
                :normalize (fn [{:keys [cmd client bucket notificationId]}]
                             (or (some-> cmd (assoc :op :gcp.storage/NotificationDelete))
@@ -1843,6 +1882,7 @@
 (dwim/defdwim ->IamPolicyGet
               {:facade    gcp.storage/get-iam-policy
                :cmd       :gcp.storage/IamPolicyGet
+               :returns   {:schema :gcp.foreign.com.google.cloud/Policy, :nullable? true}
                :arities   IamPolicyGet-arities
                :normalize (fn [{:keys [cmd client bucket opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/IamPolicyGet))
@@ -1876,6 +1916,7 @@
 (dwim/defdwim ->IamPolicySet
               {:facade    gcp.storage/set-iam-policy
                :cmd       :gcp.storage/IamPolicySet
+               :returns   {:schema :gcp.foreign.com.google.cloud/Policy, :nullable? true}
                :arities   IamPolicySet-arities
                :normalize (fn [{:keys [cmd client bucket policy opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/IamPolicySet))
@@ -1911,6 +1952,7 @@
 (dwim/defdwim ->IamPermissionsTest
               {:facade    gcp.storage/test-iam-permissions
                :cmd       :gcp.storage/IamPermissionsTest
+               :returns   {:collection :vector, :schema :boolean}
                :arities   IamPermissionsTest-arities
                :normalize (fn [{:keys [cmd client bucket permissions opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/IamPermissionsTest))
@@ -1940,6 +1982,7 @@
 (dwim/defdwim ->ServiceAccountGet
               {:facade    gcp.storage/get-service-account
                :cmd       :gcp.storage/ServiceAccountGet
+               :returns   {:schema :gcp.storage/ServiceAccount}
                :arities   ServiceAccountGet-arities
                :normalize (fn [{:keys [cmd client projectId]}]
                             (or (some-> cmd (assoc :op :gcp.storage/ServiceAccountGet))
@@ -1979,6 +2022,7 @@
 (dwim/defdwim ->BlobCompose
               {:facade    gcp.storage/compose-blobs
                :cmd       :gcp.storage/BlobCompose
+               :returns   {:schema :gcp.storage/BlobInfo}
                :arities   BlobCompose-arities
                :normalize (fn [{:keys [cmd client request bucket sourceBlobs target targetName targetOptions]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobCompose))
@@ -2022,6 +2066,7 @@
 (dwim/defdwim ->BlobReader
               {:facade    gcp.storage/reader
                :cmd       :gcp.storage/BlobReader
+               :returns   {:handle true :class 'com.google.cloud.ReadChannel}
                :arities   BlobReader-arities
                :normalize (fn [{:keys [cmd client bucket name blobId opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobReader))
@@ -2057,6 +2102,7 @@
 (dwim/defdwim ->BlobWriter
               {:facade    gcp.storage/writer
                :cmd       :gcp.storage/BlobWriter
+               :returns   {:handle true :class 'com.google.cloud.WriteChannel}
                :arities   BlobWriter-arities
                :normalize (fn [{:keys [cmd client blobInfo signedURL opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobWriter))
@@ -2101,6 +2147,7 @@
 (dwim/defdwim ->BlobCopy
               {:facade    gcp.storage/copy-blob
                :cmd       :gcp.storage/BlobCopy
+               :returns   {:handle true :class 'com.google.cloud.storage.CopyWriter}
                :arities   BlobCopy-arities
                :normalize (fn [{:keys [cmd client request source sourceBucket sourceName target targetBucket targetName targetOptions]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobCopy))
@@ -2137,6 +2184,7 @@
 (dwim/defdwim ->Batch
               {:facade    gcp.storage/batch
                :cmd       :gcp.storage/Batch
+               :returns   {:schema :any, :doc "StorageBatch handle when :ops is empty, otherwise vector of EDN BlobInfo or boolean results."}
                :arities   Batch-arities
                :normalize (fn [{:keys [cmd client ops]}]
                             (or (some-> cmd (assoc :op :gcp.storage/Batch))
@@ -2191,6 +2239,7 @@
 (dwim/defdwim ->BlobReadSession
               {:facade    gcp.storage/blob-read-session
                :cmd       :gcp.storage/BlobReadSession
+               :returns   {:handle true :class 'com.google.cloud.storage.BlobReadSession}
                :arities   BlobReadSession-arities
                :normalize (fn [{:keys [cmd client bucket name blobId opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobReadSession))
@@ -2328,6 +2377,7 @@
 (dwim/defdwim ->BlobSignPostPolicyV4
               {:facade    gcp.storage/sign-post-policy-v4
                :cmd       :gcp.storage/BlobSignPostPolicyV4
+               :returns   {:schema :gcp.storage/PostPolicyV4}
                :arities   BlobSignPostPolicyV4-arities
                :normalize (fn [{:keys [cmd client blobInfo duration unit fields conditions opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobSignPostPolicyV4))
@@ -2390,6 +2440,7 @@
 (dwim/defdwim ->BlobAppendableUpload
               {:facade    gcp.storage/blob-appendable-upload
                :cmd       :gcp.storage/BlobAppendableUpload
+               :returns   {:handle true :class 'com.google.cloud.storage.BlobAppendableUpload}
                :arities   BlobAppendableUpload-arities
                :normalize (fn [{:keys [cmd client blobInfo uploadConfig opts]}]
                             (or (some-> cmd (assoc :op :gcp.storage/BlobAppendableUpload))

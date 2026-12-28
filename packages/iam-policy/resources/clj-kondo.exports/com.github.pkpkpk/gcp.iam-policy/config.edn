@@ -1,0 +1,30 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.iam-policy.access-policies
+    {create-access-policy-async {:arities {}},
+     delete-access-policy-async {:arities {}},
+     get-access-policy {:arities {}},
+     list-access-policies {:arities {}},
+     search-access-policy-bindings {:arities {}},
+     update-access-policy-async {:arities {}}},
+    gcp.iam-policy.policies
+    {create-policy-async {:arities {}},
+     delete-policy-async {:arities {}},
+     get-policy {:arities {}},
+     list-policies {:arities {}},
+     update-policy-async {:arities {}}},
+    gcp.iam-policy.policy-bindings
+    {create-policy-binding-async {:arities {}},
+     delete-policy-binding-async {:arities {}},
+     get-policy-binding {:arities {}},
+     list-policy-bindings {:arities {}},
+     search-target-policy-bindings {:arities {}},
+     update-policy-binding-async {:arities {}}},
+    gcp.iam-policy.principal-access-boundary-policies
+    {create-principal-access-boundary-policy-async {:arities {}},
+     delete-principal-access-boundary-policy-async {:arities {}},
+     get-principal-access-boundary-policy {:arities {}},
+     list-principal-access-boundary-policies {:arities {}},
+     search-principal-access-boundary-policy-bindings {:arities {}},
+     update-principal-access-boundary-policy-async {:arities {}}}}}}}

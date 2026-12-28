@@ -21,9 +21,9 @@
    ["(gcp.storage-control/create-anywhere-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})"
     "(gcp.storage-control/create-anywhere-cache-async nil {:parent \"projects/my-project/buckets/my-bucket\" :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}})"],
    :returns
-   {:schema :gcp.storage.control.v2/AnywhereCache,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateAnywhereCacheMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.storage.control.v2/AnywhereCache,
+    :metadata :gcp.storage.control.v2/CreateAnywhereCacheMetadata},
    :pitfalls
    ["Requires nested maps with exact camelCase EDN keys such as `:anywhereCache`, `:parent`, and `:admissionPolicy`."
     "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
@@ -48,7 +48,8 @@
     "(gcp.storage-control/create-folder nil {:parent \"projects/my-project/buckets/my-hns-bucket\" :folder {} :folderId \"books/scifi/\"})"],
    :examples-code
    [";; Create a folder in a hierarchical namespace bucket\n(gcp.storage-control/create-folder\n {:parent \"projects/my-project/buckets/my-hns-bucket\"\n  :folder {}\n  :folderId \"books/biographies/\"})\n;; => {:name \"projects/my-project/buckets/my-hns-bucket/folders/books/biographies/\", :metageneration 1}"
-    ";; Create nested missing ancestor folders atomically using recursive mode\n(gcp.storage-control/create-folder\n {:endpoint \"storage.googleapis.com:443\"}\n {:parent \"projects/my-project/buckets/my-hns-bucket\"\n  :folder {}\n  :folderId \"books/scifi/dune/\"\n  :recursive true})"]},
+    ";; Create nested missing ancestor folders atomically using recursive mode\n(gcp.storage-control/create-folder\n {:endpoint \"storage.googleapis.com:443\"}\n {:parent \"projects/my-project/buckets/my-hns-bucket\"\n  :folder {}\n  :folderId \"books/scifi/dune/\"\n  :recursive true})"],
+   :returns {:schema :gcp.storage.control.v2/Folder}},
   gcp.storage-control/create-managed-folder
   {:cmd :gcp.storage-control.core/CreateManagedFolder,
    :summary
@@ -67,7 +68,8 @@
    :examples-code
    [";; Create a managed folder using a direct request map\n(gcp.storage-control/create-managed-folder {:parent \"projects/_/buckets/my-bucket\"\n                                            :managedFolderId \"my-folder/\"\n                                            :managedFolder {}})"
     "\\n"
-    ";; Create a managed folder using explicit client and request maps\n(gcp.storage-control/create-managed-folder nil {:parent \"projects/_/buckets/my-bucket\"\n                                                :managedFolderId \"my-folder/\"\n                                                :managedFolder {}})"]},
+    ";; Create a managed folder using explicit client and request maps\n(gcp.storage-control/create-managed-folder nil {:parent \"projects/_/buckets/my-bucket\"\n                                                :managedFolderId \"my-folder/\"\n                                                :managedFolder {}})"],
+   :returns {:schema :gcp.storage.control.v2/ManagedFolder}},
   gcp.storage-control/create-rapid-cache-async
   {:cmd :gcp.storage-control.core/CreateRapidCacheAsync,
    :summary
@@ -84,9 +86,9 @@
    :preferred
    ["(gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})"],
    :returns
-   {:schema :gcp.storage.control.v2/RapidCache,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateRapidCacheMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.storage.control.v2/RapidCache,
+    :metadata :gcp.storage.control.v2/CreateRapidCacheMetadata},
    :examples-code
    [";; Create a rapid cache asynchronously\n(gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})"]},
   gcp.storage-control/delete-folder
@@ -107,7 +109,8 @@
     "(gcp.storage-control/delete-folder nil {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"})"],
    :examples-code
    [";; Delete an empty folder using request map\n(gcp.storage-control/delete-folder {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"})"
-    ";; Delete an empty folder conditionally using metageneration precondition\n(gcp.storage-control/delete-folder nil {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\" :ifMetagenerationMatch 1})"]},
+    ";; Delete an empty folder conditionally using metageneration precondition\n(gcp.storage-control/delete-folder nil {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\" :ifMetagenerationMatch 1})"],
+   :returns {:schema :nil}},
   gcp.storage-control/delete-folder-recursive-async
   {:cmd :gcp.storage-control.core/DeleteFolderRecursiveAsync,
    :summary
@@ -124,7 +127,9 @@
    :preferred
    ["(gcp.storage-control/delete-folder-recursive-async {:request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"}})"],
    :returns
-   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.storage.control.v2/DeleteFolderRecursiveMetadata)",
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.storage.control.v2/DeleteFolderRecursiveMetadata},
    :pitfalls
    ["Only applicable to buckets with hierarchical namespace enabled."
     "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
@@ -148,7 +153,8 @@
     "(gcp.storage-control/delete-managed-folder nil {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\", :allowNonEmpty true})"],
    :examples-code
    [";; Permanently delete an empty managed folder\n(gcp.storage-control/delete-managed-folder\n  {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"})\n;; => nil"
-    ";; Delete a managed folder including non-empty child managed folders/objects\n(gcp.storage-control/delete-managed-folder\n  nil\n  {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"\n   :allowNonEmpty true})\n;; => nil"]},
+    ";; Delete a managed folder including non-empty child managed folders/objects\n(gcp.storage-control/delete-managed-folder\n  nil\n  {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"\n   :allowNonEmpty true})\n;; => nil"],
+   :returns {:schema :nil}},
   gcp.storage-control/disable-anywhere-cache
   {:cmd :gcp.storage-control.core/DisableAnywhereCache,
    :summary
@@ -165,7 +171,8 @@
    ["(gcp.storage-control/disable-anywhere-cache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"
     "(gcp.storage-control/disable-anywhere-cache nil {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
    :examples-code
-   [";; Disable an Anywhere Cache instance by resource name\n(gcp.storage-control/disable-anywhere-cache\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"]},
+   [";; Disable an Anywhere Cache instance by resource name\n(gcp.storage-control/disable-anywhere-cache\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
+   :returns {:schema :gcp.storage.control.v2/AnywhereCache}},
   gcp.storage-control/disable-rapid-cache-async
   {:cmd :gcp.storage-control.core/DisableRapidCacheAsync,
    :summary
@@ -183,9 +190,9 @@
    ["(gcp.storage-control/disable-rapid-cache-async {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"
     "(gcp.storage-control/disable-rapid-cache-async nil {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"],
    :returns
-   {:schema :gcp.storage.control.v2/RapidCache,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/DisableRapidCacheMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.storage.control.v2/RapidCache,
+    :metadata :gcp.storage.control.v2/DisableRapidCacheMetadata},
    :examples-code
    [";; Disable a Rapid Cache instance asynchronously\n   (gcp.storage-control/disable-rapid-cache-async\n     {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"\n      :requestId \"req-123\"})"]},
   gcp.storage-control/get-anywhere-cache
@@ -206,7 +213,8 @@
     "(gcp.storage-control/get-anywhere-cache nil {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
    :examples-code
    [";; Get an Anywhere Cache instance by resource name\n(gcp.storage-control/get-anywhere-cache\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"
-    ";; Get an Anywhere Cache instance with custom client settings and requestId\n(gcp.storage-control/get-anywhere-cache\n  {:endpoint \"storage.googleapis.com:443\"}\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"\n   :requestId \"req-123\"})"]},
+    ";; Get an Anywhere Cache instance with custom client settings and requestId\n(gcp.storage-control/get-anywhere-cache\n  {:endpoint \"storage.googleapis.com:443\"}\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"\n   :requestId \"req-123\"})"],
+   :returns {:schema :gcp.storage.control.v2/AnywhereCache}},
   gcp.storage-control/get-folder
   {:cmd :gcp.storage-control.core/GetFolder,
    :summary
@@ -224,7 +232,8 @@
     "(gcp.storage-control/get-folder nil {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"})"],
    :examples-code
    [";; Fetch folder metadata by folder resource name\n(gcp.storage-control/get-folder {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"})"
-    ";; Get folder metadata using a command map with client options\n(gcp.storage-control/get-folder {:client {:quotaProjectId \"my-project\"}, :request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"}})"]},
+    ";; Get folder metadata using a command map with client options\n(gcp.storage-control/get-folder {:client {:quotaProjectId \"my-project\"}, :request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"}})"],
+   :returns {:schema :gcp.storage.control.v2/Folder}},
   gcp.storage-control/get-folder-intelligence-config
   {:cmd :gcp.storage-control.core/GetFolderIntelligenceConfig,
    :summary
@@ -242,7 +251,8 @@
     "(gcp.storage-control/get-folder-intelligence-config nil {:name \"folders/123456789/locations/global/intelligenceConfig\"})"],
    :examples-code
    [";; Retrieve the intelligence config for a folder by resource name\n(gcp.storage-control/get-folder-intelligence-config\n  {:name \"folders/123456789/locations/global/intelligenceConfig\"})"
-    ";; Retrieve using a command map\n(gcp.storage-control/get-folder-intelligence-config\n  {:request {:name \"folders/123456789/locations/global/intelligenceConfig\"}})"]},
+    ";; Retrieve using a command map\n(gcp.storage-control/get-folder-intelligence-config\n  {:request {:name \"folders/123456789/locations/global/intelligenceConfig\"}})"],
+   :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
   gcp.storage-control/get-iam-policy
   {:cmd :gcp.storage-control.core/GetIamPolicy,
    :summary
@@ -297,7 +307,9 @@
    ["(gcp.storage-control/get-intelligence-finding-revision {:name \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding/revisions/rev1\"})"
     "(gcp.storage-control/get-intelligence-finding-revision {:request {:name \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding/revisions/rev1\"}})"],
    :examples-code
-   [";; Retrieve an IntelligenceFindingRevision resource by name\n(gcp.storage-control/get-intelligence-finding-revision\n {:name \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding/revisions/rev1\"})"]},
+   [";; Retrieve an IntelligenceFindingRevision resource by name\n(gcp.storage-control/get-intelligence-finding-revision\n {:name \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding/revisions/rev1\"})"],
+   :returns
+   {:schema :gcp.storage.control.v2/IntelligenceFindingRevision}},
   gcp.storage-control/get-managed-folder
   {:cmd :gcp.storage-control.core/GetManagedFolder,
    :summary "Returns metadata for the specified managed folder.",
@@ -311,7 +323,8 @@
    ["(gcp.storage-control/get-managed-folder {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"})"
     "(gcp.storage-control/get-managed-folder nil {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"})"],
    :examples-code
-   [";; Get managed folder metadata with conditional metageneration checks\n(gcp.storage-control/get-managed-folder\n  {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"\n   :ifMetagenerationMatch 1043427781\n   :ifMetagenerationNotMatch 1025430873\n   :requestId \"requestId693933066\"})"]},
+   [";; Get managed folder metadata with conditional metageneration checks\n(gcp.storage-control/get-managed-folder\n  {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"\n   :ifMetagenerationMatch 1043427781\n   :ifMetagenerationNotMatch 1025430873\n   :requestId \"requestId693933066\"})"],
+   :returns {:schema :gcp.storage.control.v2/ManagedFolder}},
   gcp.storage-control/get-organization-intelligence-config
   {:cmd :gcp.storage-control.core/GetOrganizationIntelligenceConfig,
    :summary
@@ -325,7 +338,8 @@
    :preferred
    ["(gcp.storage-control/get-organization-intelligence-config {:request {:name \"organizations/123456/locations/global/intelligenceConfig\"}})"],
    :examples-code
-   ["(gcp.storage-control/get-organization-intelligence-config {:request {:name \"organizations/123456/locations/global/intelligenceConfig\"}})\n;; => {:name \"organizations/123456/locations/global/intelligenceConfig\"}"]},
+   ["(gcp.storage-control/get-organization-intelligence-config {:request {:name \"organizations/123456/locations/global/intelligenceConfig\"}})\n;; => {:name \"organizations/123456/locations/global/intelligenceConfig\"}"],
+   :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
   gcp.storage-control/get-project-intelligence-config
   {:cmd :gcp.storage-control.core/GetProjectIntelligenceConfig,
    :summary
@@ -343,7 +357,8 @@
     "(gcp.storage-control/get-project-intelligence-config nil {:name \"projects/my-project/locations/global/intelligenceConfig\"})"],
    :examples-code
    [";; Fetch the IntelligenceConfig resource for a project\n(gcp.storage-control/get-project-intelligence-config\n  {:name \"projects/my-project/locations/global/intelligenceConfig\"})"
-    ";; Fetch using explicit client (nil uses default) and request map\n(gcp.storage-control/get-project-intelligence-config\n  nil\n  {:name \"projects/my-project/locations/global/intelligenceConfig\"})"]},
+    ";; Fetch using explicit client (nil uses default) and request map\n(gcp.storage-control/get-project-intelligence-config\n  nil\n  {:name \"projects/my-project/locations/global/intelligenceConfig\"})"],
+   :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
   gcp.storage-control/get-rapid-cache
   {:cmd :gcp.storage-control.core/GetRapidCache,
    :summary "Gets details for a Storage Control Rapid Cache instance.",
@@ -360,7 +375,8 @@
    ["(gcp.storage-control/get-rapid-cache {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"
     "(gcp.storage-control/get-rapid-cache nil {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\", :requestId \"req-123\"})"],
    :examples-code
-   [";; Get Rapid Cache details by resource name\n(gcp.storage-control/get-rapid-cache\n  {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"]},
+   [";; Get Rapid Cache details by resource name\n(gcp.storage-control/get-rapid-cache\n  {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"],
+   :returns {:schema :gcp.storage.control.v2/RapidCache}},
   gcp.storage-control/get-storage-layout
   {:cmd :gcp.storage-control.core/GetStorageLayout,
    :summary
@@ -377,7 +393,8 @@
    ["(gcp.storage-control/get-storage-layout {:name \"projects/my-project/buckets/my-bucket/storageLayout\"})"
     "(gcp.storage-control/get-storage-layout nil {:name \"projects/my-project/buckets/my-bucket/storageLayout\"})"],
    :examples-code
-   [";; Fetch storage layout configuration for a bucket\n(gcp.storage-control/get-storage-layout\n  {:name \"projects/my-project/buckets/my-bucket/storageLayout\"})"]},
+   [";; Fetch storage layout configuration for a bucket\n(gcp.storage-control/get-storage-layout\n  {:name \"projects/my-project/buckets/my-bucket/storageLayout\"})"],
+   :returns {:schema :gcp.storage.control.v2/StorageLayout}},
   gcp.storage-control/list-anywhere-caches
   {:cmd :gcp.storage-control.core/ListAnywhereCaches,
    :summary "Lists Anywhere Cache instances for a given bucket.",
@@ -514,7 +531,8 @@
    ["(gcp.storage-control/pause-anywhere-cache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"
     "(gcp.storage-control/pause-anywhere-cache nil {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
    :examples-code
-   [";; Pause an Anywhere Cache instance by resource name\n(gcp.storage-control/pause-anywhere-cache\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"]},
+   [";; Pause an Anywhere Cache instance by resource name\n(gcp.storage-control/pause-anywhere-cache\n  {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
+   :returns {:schema :gcp.storage.control.v2/AnywhereCache}},
   gcp.storage-control/rename-folder-async
   {:cmd :gcp.storage-control.core/RenameFolderAsync,
    :summary
@@ -532,9 +550,9 @@
    ["(gcp.storage-control/rename-folder-async {:name \"projects/my-project/buckets/my-bucket/folders/source-folder\" :destinationFolderId \"destination-folder\"})"
     "(gcp.storage-control/rename-folder-async nil {:name \"projects/my-project/buckets/my-bucket/folders/source-folder\" :destinationFolderId \"destination-folder\"})"],
    :returns
-   {:schema :gcp.storage.control.v2/Folder,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/RenameFolderMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.storage.control.v2/Folder,
+    :metadata :gcp.storage.control.v2/RenameFolderMetadata},
    :pitfalls
    ["Only applicable to buckets with hierarchical namespace enabled."
     "Source and destination folders are locked until the long-running operation completes."
@@ -555,7 +573,8 @@
    ["(gcp.storage-control/resume-anywhere-cache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"
     "(gcp.storage-control/resume-anywhere-cache nil {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
    :examples-code
-   [";; Resume a paused Anywhere Cache instance\n(gcp.storage-control/resume-anywhere-cache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"]},
+   [";; Resume a paused Anywhere Cache instance\n(gcp.storage-control/resume-anywhere-cache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\"})"],
+   :returns {:schema :gcp.storage.control.v2/AnywhereCache}},
   gcp.storage-control/set-iam-policy
   {:cmd :gcp.storage-control.core/SetIamPolicy,
    :summary
@@ -636,9 +655,9 @@
    ["(gcp.storage-control/update-anywhere-cache-async {:request {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]}})"
     "(gcp.storage-control/update-anywhere-cache-async {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]})"],
    :returns
-   {:schema :gcp.storage.control.v2/AnywhereCache,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateAnywhereCacheMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.storage.control.v2/AnywhereCache,
+    :metadata :gcp.storage.control.v2/UpdateAnywhereCacheMetadata},
    :pitfalls
    ["`updateMask` is required and must be passed as a vector of field paths (e.g., `[\"ttl\"]`), not a Protobuf map."
     "Field names in `updateMask` use camelCase strings corresponding to the request fields."
@@ -663,7 +682,8 @@
    ["(gcp.storage-control/update-folder-intelligence-config {:request {:intelligenceConfig {:name \"folders/123456/locations/global/intelligenceConfig\" :editionConfig \"STANDARD\"} :updateMask [\"edition_config\"]}})"
     "(gcp.storage-control/update-folder-intelligence-config nil {:intelligenceConfig {:name \"folders/123456/locations/global/intelligenceConfig\" :editionConfig \"STANDARD\"} :updateMask [\"edition_config\"]})"],
    :examples-code
-   [";; Update folder intelligence config using the single-arg cmd map format\n(gcp.storage-control/update-folder-intelligence-config\n  {:request {:intelligenceConfig {:name \"folders/123456/locations/global/intelligenceConfig\"\n                                   :editionConfig \"STANDARD\"}\n             :updateMask [\"edition_config\"]}})"]},
+   [";; Update folder intelligence config using the single-arg cmd map format\n(gcp.storage-control/update-folder-intelligence-config\n  {:request {:intelligenceConfig {:name \"folders/123456/locations/global/intelligenceConfig\"\n                                   :editionConfig \"STANDARD\"}\n             :updateMask [\"edition_config\"]}})"],
+   :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
   gcp.storage-control/update-managed-folder
   {:cmd :gcp.storage-control.core/UpdateManagedFolder,
    :summary
@@ -675,7 +695,8 @@
    {:class "com.google.storage.control.v2.StorageControlClient",
     :method "updateManagedFolder"},
    :preferred
-   ["(gcp.storage-control/update-managed-folder {:request {:managedFolder {:name \"projects/_/buckets/my-bucket/managedFolders/my-folder\"}}})"]},
+   ["(gcp.storage-control/update-managed-folder {:request {:managedFolder {:name \"projects/_/buckets/my-bucket/managedFolders/my-folder\"}}})"],
+   :returns {:schema :gcp.storage.control.v2/ManagedFolder}},
   gcp.storage-control/update-organization-intelligence-config
   {:cmd :gcp.storage-control.core/UpdateOrganizationIntelligenceConfig,
    :summary
@@ -694,7 +715,8 @@
     "(gcp.storage-control/update-organization-intelligence-config nil {:intelligenceConfig {:name \"organizations/123456789/locations/global/intelligenceConfig\" :editionConfig \"STANDARD\"} :updateMask [\"edition_config\"]})"],
    :examples-code
    [";; Update organization intelligence config using a command map\n(gcp.storage-control/update-organization-intelligence-config\n  {:request {:intelligenceConfig {:name \"organizations/123456789/locations/global/intelligenceConfig\"\n                                   :editionConfig \"STANDARD\"}\n             :updateMask [\"edition_config\"]\n             :requestId \"req-123\"}})"
-    ";; Update organization intelligence config using explicit client settings and request map\n(gcp.storage-control/update-organization-intelligence-config\n  {:endpoint \"storage.googleapis.com:443\"}\n  {:intelligenceConfig {:name \"organizations/123456789/locations/global/intelligenceConfig\"\n                        :editionConfig \"STANDARD\"}\n   :updateMask [\"edition_config\"]})"]},
+    ";; Update organization intelligence config using explicit client settings and request map\n(gcp.storage-control/update-organization-intelligence-config\n  {:endpoint \"storage.googleapis.com:443\"}\n  {:intelligenceConfig {:name \"organizations/123456789/locations/global/intelligenceConfig\"\n                        :editionConfig \"STANDARD\"}\n   :updateMask [\"edition_config\"]})"],
+   :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
   gcp.storage-control/update-project-intelligence-config
   {:cmd :gcp.storage-control.core/UpdateProjectIntelligenceConfig,
    :summary
@@ -704,7 +726,8 @@
    ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
    :java/method
    {:class "com.google.storage.control.v2.StorageControlClient",
-    :method "updateProjectIntelligenceConfig"}},
+    :method "updateProjectIntelligenceConfig"},
+   :returns {:schema :gcp.storage.control.v2/IntelligenceConfig}},
   gcp.storage-control/update-rapid-cache-async
   {:cmd :gcp.storage-control.core/UpdateRapidCacheAsync,
    :summary
@@ -719,9 +742,9 @@
    {:class "com.google.storage.control.v2.StorageControlClient",
     :method "updateRapidCacheAsync"},
    :returns
-   {:schema :gcp.storage.control.v2/RapidCache,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateRapidCacheMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.storage.control.v2/RapidCache,
+    :metadata :gcp.storage.control.v2/UpdateRapidCacheMetadata},
    :pitfalls
    ["Not specifying any fields in `updateMask` is an error."
     "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."]},
@@ -743,8 +766,9 @@
     "(gcp.storage-control/view-object-full-context nil {:contextKey \"my-context-key\" :generation 1000 :name \"projects/my-project/buckets/my-bucket/objects/my-object\"})"],
    :examples-code
    [";; Retrieve full object context using a request map\n(gcp.storage-control/view-object-full-context {:contextKey \"custom-context-1\" :name \"projects/my-project/buckets/my-bucket/objects/file.txt\"})"
-    ";; Retrieve full context for a specific generation using default client\n(gcp.storage-control/view-object-full-context nil {:contextKey \"custom-context-1\" :generation 1000 :name \"projects/my-project/buckets/my-bucket/objects/file.txt\"})"]}},
+    ";; Retrieve full context for a specific generation using default client\n(gcp.storage-control/view-object-full-context nil {:contextKey \"custom-context-1\" :generation 1000 :name \"projects/my-project/buckets/my-bucket/objects/file.txt\"})"],
+   :returns {:schema :gcp.storage.control.v2/ObjectFullContext}}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0cc22605-f2e5-559e-92fc-4bdfc02af4b8"}}
+  :hash "34fcc5b6-ab89-506c-80f1-e88cd8c5f549"}}

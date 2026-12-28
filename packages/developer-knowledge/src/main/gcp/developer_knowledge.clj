@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.developer-knowledge
-  {:gcp.dev/facade-hash "000955b3-d3b2-5b06-83b0-99c6d62d53ff"}
+  {:gcp.dev/facade-hash "3c50f582-a20a-56b0-8985-795208adeaef"}
   (:require
    [gcp.developer-knowledge.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -68,8 +69,13 @@ See Also:
   Related ops:  search-document-chunks, get-document, batch-get-documents
   Keywords:     \"Developer Knowledge answerQuery\", \"AIP-160 filter\"
   Docs:         https://developers.google.com/knowledge/reference/rest/v1/TopLevel/answerQuery"
-  [& args]
-  (core/execute! (core/->AnswerQuery (vec args))))
+  {:gcp/cmd :gcp.developer-knowledge.core/AnswerQuery}
+  ([cmd]
+   (g/check-return! (:returns core/AnswerQuery-command)
+                    (core/execute! (core/->AnswerQuery [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/AnswerQuery-command)
+                    (core/execute! (core/->AnswerQuery [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SEARCH https://developers.google.com/knowledge/reference/rest/v1/TopLevel/searchDocumentChunks
@@ -124,8 +130,13 @@ See Also:
   Keywords:     \"Developer Knowledge searchDocumentChunks\", \"AIP-160 uri filter\"
   Docs:         https://developers.google.com/knowledge/reference/rest/v1/TopLevel/searchDocumentChunks
                 https://google.aip.dev/160"
-  [& args]
-  (core/execute! (core/->SearchDocumentChunks (vec args))))
+  {:gcp/cmd :gcp.developer-knowledge.core/SearchDocumentChunks}
+  ([cmd]
+   (g/check-return! (:returns core/SearchDocumentChunks-command)
+                    (core/execute! (core/->SearchDocumentChunks [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/SearchDocumentChunks-command)
+                    (core/execute! (core/->SearchDocumentChunks [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DOCUMENTS https://developers.google.com/knowledge/reference/rest/v1/documents/get
@@ -175,8 +186,13 @@ See Also:
                 (gcp.global/explain :gcp.developer-knowledge.core/BatchGetDocuments <args>)
   Related ops:  get-document, search-document-chunks
   Docs:         https://developers.google.com/knowledge/reference/rest/v1/documents/batchGet"
-  [& args]
-  (core/execute! (core/->BatchGetDocuments (vec args))))
+  {:gcp/cmd :gcp.developer-knowledge.core/BatchGetDocuments}
+  ([cmd]
+   (g/check-return! (:returns core/BatchGetDocuments-command)
+                    (core/execute! (core/->BatchGetDocuments [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/BatchGetDocuments-command)
+                    (core/execute! (core/->BatchGetDocuments [client request])))))
 
 (defn get-document
   "Retrieves a single developer documentation page by resource name.
@@ -228,5 +244,10 @@ See Also:
                 (gcp.global/explain :gcp.developer-knowledge.core/GetDocument <args>)
   Related ops:  batch-get-documents, search-document-chunks
   Docs:         https://developers.google.com/knowledge/reference/rest/v1/documents/get"
-  [& args]
-  (core/execute! (core/->GetDocument (vec args))))
+  {:gcp/cmd :gcp.developer-knowledge.core/GetDocument}
+  ([cmd]
+   (g/check-return! (:returns core/GetDocument-command)
+                    (core/execute! (core/->GetDocument [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetDocument-command)
+                    (core/execute! (core/->GetDocument [client request])))))

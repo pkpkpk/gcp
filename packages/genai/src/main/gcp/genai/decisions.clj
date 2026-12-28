@@ -6,7 +6,8 @@
   (:import
    [com.google.genai Client]))
 
-(defn create
+(defn ^{:gcp/contract {:returns {:schema :gcp.genai.gaos.models.decisions/CreateDecisionResponse}}}
+  create
   "Evaluates a batch of structured decision questions against a shared context state
   (`totalOutputTokens` = 0).
 

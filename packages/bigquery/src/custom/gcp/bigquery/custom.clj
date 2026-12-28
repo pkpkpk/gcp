@@ -1106,4 +1106,8 @@
                       :gcp.bigquery/QueryParameterValue          QueryParameterValue-schema
                       :gcp.bigquery/InsertAllRequest$RowValue    InsertAllRequest$RowValue-schema
                       :gcp.bigquery/InsertAllRequest$RowToInsert InsertAllRequest$RowToInsert-schema
-                      :gcp.bigquery/InsertAllRequest             InsertAllRequest-schema})
+                      :gcp.bigquery/InsertAllRequest             InsertAllRequest-schema
+                      :gcp.bigquery/TableResult                  [:or
+                                                                  {:doc "Lazy sequence of EDN row maps when schema is present, or raw TableResult when schema is nil."}
+                                                                  'sequential?
+                                                                  (g/instance-schema com.google.cloud.bigquery.TableResult)]})

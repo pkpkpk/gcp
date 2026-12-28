@@ -9,9 +9,9 @@
    :group :pab-policies,
    :semantics #{:async :create :admin-iam},
    :returns
-   {:schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy,
+    :metadata :gcp.iam-policy.v3/OperationMetadata},
    :java/method
    {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
     :method "createPrincipalAccessBoundaryPolicyAsync"},
@@ -37,7 +37,9 @@
    :group :pab-policies,
    :semantics #{:async :destructive :admin-iam},
    :returns
-   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)",
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.iam-policy.v3/OperationMetadata},
    :java/method
    {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
     :method "deletePrincipalAccessBoundaryPolicyAsync"},
@@ -122,9 +124,9 @@
    :group :pab-policies,
    :semantics #{:async :update :admin-iam},
    :returns
-   {:schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy,
+    :metadata :gcp.iam-policy.v3/OperationMetadata},
    :java/method
    {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
     :method "updatePrincipalAccessBoundaryPolicyAsync"},
@@ -143,4 +145,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "3973349b-19b7-5d5f-bbe6-47006be4a378"}}
+  :hash "2fbfa69d-850e-57f8-a91a-399774c3dda0"}}

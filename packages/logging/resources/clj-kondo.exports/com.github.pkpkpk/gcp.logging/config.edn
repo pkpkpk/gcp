@@ -1,0 +1,31 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.logging
+    {create-exclusion {:arities {}},
+     create-metric {:arities {}},
+     create-sink {:arities {}},
+     delete-exclusion {:arities {}},
+     delete-log {:arities {}},
+     delete-metric {:arities {}},
+     delete-sink {:arities {}},
+     flush {:arities {}},
+     get-exclusion {:arities {}},
+     get-flush-severity {:arities {}},
+     get-metric {:arities {}},
+     get-sink {:arities {}},
+     get-write-synchronicity {:arities {}},
+     list-MRDs {:arities {}},
+     list-exclusions {:arities {}},
+     list-log-entries {:arities {}},
+     list-logs {:arities {}},
+     list-metrics {:arities {}},
+     list-sinks {:arities {}},
+     populate-metadata {:arities {}},
+     set-flush-severity {:arities {}},
+     set-write-synchronicity {:arities {}},
+     tail-log-entries {:arities {}},
+     update-exclusion {:arities {}},
+     update-metric {:arities {}},
+     update-sink {:arities {}},
+     write {:arities {}}}}}}}

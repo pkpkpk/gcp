@@ -69,7 +69,7 @@
   {:cmd :gcp.secretmanager.core/DeleteSecret,
    :group :secrets,
    :semantics #{:sync :destructive :blocking},
-   :returns {:doc "nil"},
+   :returns {:schema :nil},
    :java/method
    {:class
     "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
@@ -222,7 +222,9 @@
   {:cmd :gcp.secretmanager.core/ListSecretVersions,
    :group :versions,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.secretmanager.v1/SecretVersion},
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.secretmanager.v1/SecretVersion},
    :java/method
    {:class
     "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
@@ -241,7 +243,8 @@
   {:cmd :gcp.secretmanager.core/ListSecrets,
    :group :secrets,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.secretmanager.v1/Secret},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.secretmanager.v1/Secret},
    :java/method
    {:class
     "com.google.cloud.secretmanager.v1.SecretManagerServiceClient",
@@ -335,4 +338,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "07c7711c-af72-5316-8eac-85c0853d1b79"}}
+  :hash "1d9939fa-d884-5057-9ccf-9ba88b01984a"}}

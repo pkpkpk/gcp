@@ -1,0 +1,1497 @@
+{gcp.bigquery/cancel-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/JobCancel]]]
+    [:job [:catn [:job :gcp.bigquery/job]]]],
+   2 [:catn [:client :gcp.bigquery/client] [:job :gcp.bigquery/job]]},
+  :returns {:schema :boolean}},
+ gcp.bigquery/create-connection
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/ConnectionCreate]]]
+    [:client [:catn [:client :gcp.bigquery/client]]]
+    [:connectionSettings
+     [:catn [:connectionSettings :gcp.bigquery/ConnectionSettings]]]],
+   2
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:connectionSettings :gcp.bigquery/ConnectionSettings]]},
+  :returns
+  {:handle true,
+   :class com.google.cloud.bigquery.Connection,
+   :doc "Raw BigQuery Connection handle"}},
+ gcp.bigquery/create-dataset
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/DatasetCreate]]]
+    [:dataset [:catn [:dataset :gcp.bigquery/dataset]]]],
+   2
+   [:altn
+    [:dataset-opts
+     [:catn
+      [:dataset :gcp.bigquery/dataset]
+      [:opts :gcp.bigquery/BigQuery.DatasetOption]]]
+    [:client-dataset
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :gcp.bigquery/dataset]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:dataset :gcp.bigquery/dataset]
+    [:opts :gcp.bigquery/BigQuery.DatasetOption]]},
+  :returns {:schema :gcp.bigquery/DatasetInfo}},
+ gcp.bigquery/create-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/JobCreate]]]
+    [:jobInfo
+     [:catn
+      [:jobInfo
+       [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]]]]],
+   2
+   [:altn
+    [:client-jobInfo
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:jobInfo
+       [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]]]]
+    [:jobInfo-opts
+     [:catn
+      [:jobInfo
+       [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:jobInfo
+     [:or :gcp.bigquery/JobInfo :gcp.bigquery/JobConfiguration]]
+    [:opts :gcp.bigquery/BigQuery.JobOption]]},
+  :returns {:schema :gcp.bigquery/JobInfo}},
+ gcp.bigquery/create-routine
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/RoutineCreate]]]
+    [:routineInfo [:catn [:routineInfo :gcp.bigquery/RoutineInfo]]]],
+   2
+   [:altn
+    [:client-routineInfo
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:routineInfo :gcp.bigquery/RoutineInfo]]]
+    [:routineInfo-opts
+     [:catn
+      [:routineInfo :gcp.bigquery/RoutineInfo]
+      [:opts :gcp.bigquery/BigQuery.RoutineOption]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:routineInfo :gcp.bigquery/RoutineInfo]
+    [:opts :gcp.bigquery/BigQuery.RoutineOption]]},
+  :returns {:schema :gcp.bigquery/RoutineInfo}},
+ gcp.bigquery/create-table
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/TableCreate]]]
+    [:tableInfo [:catn [:tableInfo :gcp.bigquery/TableInfo]]]],
+   2
+   [:altn
+    [:client-tableInfo
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:tableInfo :gcp.bigquery/TableInfo]]]
+    [:tableInfo-opts
+     [:catn
+      [:tableInfo :gcp.bigquery/TableInfo]
+      [:opts :gcp.bigquery/BigQuery.TableOption]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:tableInfo :gcp.bigquery/TableInfo]
+    [:opts :gcp.bigquery/BigQuery.TableOption]]},
+  :returns {:schema :gcp.bigquery/TableInfo}},
+ gcp.bigquery/delete-dataset
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/DatasetDelete]]]
+    [:dataset [:catn [:dataset :gcp.bigquery/dataset]]]],
+   2
+   [:altn
+    [:dataset-opts
+     [:catn
+      [:dataset :gcp.bigquery/dataset]
+      [:opts :gcp.bigquery/BigQuery.DatasetDeleteOption]]]
+    [:client-dataset
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :gcp.bigquery/dataset]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:dataset :gcp.bigquery/dataset]
+    [:opts :gcp.bigquery/BigQuery.DatasetDeleteOption]]},
+  :returns {:schema :boolean}},
+ gcp.bigquery/delete-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/JobDelete]]]
+    [:job [:catn [:job :gcp.bigquery/job]]]],
+   2 [:catn [:client :gcp.bigquery/client] [:job :gcp.bigquery/job]]},
+  :returns {:schema :boolean}},
+ gcp.bigquery/delete-model
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/ModelDelete]]]
+    [:model [:catn [:model :gcp.bigquery/model]]]],
+   2
+   [:altn
+    [:client-model
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:model :gcp.bigquery/model]]]
+    [:dataset-model
+     [:catn [:dataset :non-empty-string] [:model :non-empty-string]]]],
+   3
+   [:altn
+    [:client-dataset-model
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:model :non-empty-string]]]
+    [:project-dataset-model
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:model :non-empty-string]]]],
+   4
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:model :non-empty-string]]},
+  :returns {:schema :boolean}},
+ gcp.bigquery/delete-routine
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/RoutineDelete]]]
+    [:routine [:catn [:routine :gcp.bigquery/routine]]]],
+   2
+   [:altn
+    [:client-routine
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:routine :gcp.bigquery/routine]]]
+    [:dataset-routine
+     [:catn
+      [:dataset :non-empty-string]
+      [:routine :non-empty-string]]]],
+   3
+   [:altn
+    [:client-dataset-routine
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:routine :non-empty-string]]]
+    [:project-dataset-routine
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:routine :non-empty-string]]]],
+   4
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:routine :non-empty-string]]},
+  :returns {:schema :boolean}},
+ gcp.bigquery/delete-table
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/TableDelete]]]
+    [:table [:catn [:table :gcp.bigquery/table]]]],
+   2
+   [:altn
+    [:client-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]]]
+    [:dataset-table
+     [:catn [:dataset :non-empty-string] [:table :non-empty-string]]]],
+   3
+   [:altn
+    [:client-dataset-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:project-dataset-table
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]],
+   4
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]]},
+  :returns {:schema :boolean}},
+ gcp.bigquery/done?
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/JobIsDone]]]
+    [:job [:catn [:job :gcp.bigquery/job]]]],
+   2
+   [:altn
+    [:client-job
+     [:catn [:client :gcp.bigquery/client] [:job :gcp.bigquery/job]]]
+    [:job-opts
+     [:catn
+      [:job :gcp.bigquery/job]
+      [:opts
+       [:map
+        {:closed true}
+        [:bigQueryRetryConfig
+         {:optional true}
+         :gcp.bigquery/BigQueryRetryConfig]]]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:job :gcp.bigquery/job]
+    [:opts
+     [:map
+      {:closed true}
+      [:bigQueryRetryConfig
+       {:optional true}
+       :gcp.bigquery/BigQueryRetryConfig]]]]},
+  :returns {:schema :boolean}},
+ gcp.bigquery/get-dataset
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/DatasetGet]]]
+    [:dataset [:catn [:dataset :gcp.bigquery/dataset]]]],
+   2
+   [:altn
+    [:dataset-opts
+     [:catn
+      [:dataset :gcp.bigquery/dataset]
+      [:opts :gcp.bigquery/BigQuery.DatasetOption]]]
+    [:client-dataset
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :gcp.bigquery/dataset]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:dataset :gcp.bigquery/dataset]
+    [:opts :gcp.bigquery/BigQuery.DatasetOption]]},
+  :returns {:schema :gcp.bigquery/DatasetInfo, :nullable? true}},
+ gcp.bigquery/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/IamPolicyGet]]]
+    [:table [:catn [:table :gcp.bigquery/table]]]],
+   2
+   [:altn
+    [:client-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]]]
+    [:dataset-table
+     [:catn [:dataset :non-empty-string] [:table :non-empty-string]]]
+    [:table-opts
+     [:catn
+      [:table :gcp.bigquery/table]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]],
+   3
+   [:altn
+    [:client-dataset-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:client-table-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]
+    [:project-dataset-table
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:dataset-table-opts
+     [:catn
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]],
+   4
+   [:altn
+    [:client-project-dataset-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:client-dataset-table-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]],
+   5
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:opts :gcp.bigquery/BigQuery.IAMOption]]},
+  :returns {:schema :gcp.foreign.com.google.cloud/Policy}},
+ gcp.bigquery/get-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/JobGet]]]
+    [:job [:catn [:job :gcp.bigquery/job]]]],
+   2
+   [:altn
+    [:job-opts
+     [:catn
+      [:job :gcp.bigquery/job]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:client-job
+     [:catn [:client :gcp.bigquery/client] [:job :gcp.bigquery/job]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:job :gcp.bigquery/job]
+    [:opts :gcp.bigquery/BigQuery.JobOption]]},
+  :returns {:schema :gcp.bigquery/JobInfo, :nullable? true}},
+ gcp.bigquery/get-model
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/ModelGet]]]
+    [:model [:catn [:model :gcp.bigquery/model]]]],
+   2
+   [:altn
+    [:client-model
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:model :gcp.bigquery/model]]]
+    [:dataset-model
+     [:catn [:dataset :non-empty-string] [:model :non-empty-string]]]
+    [:model-opts
+     [:catn
+      [:model :gcp.bigquery/model]
+      [:opts :gcp.bigquery/BigQuery.ModelOption]]]],
+   3
+   [:altn
+    [:client-dataset-model
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:model :non-empty-string]]]
+    [:client-model-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:model :gcp.bigquery/model]
+      [:opts :gcp.bigquery/BigQuery.ModelOption]]]
+    [:project-dataset-model
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:model :non-empty-string]]]
+    [:dataset-model-opts
+     [:catn
+      [:dataset :non-empty-string]
+      [:model :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.ModelOption]]]],
+   4
+   [:altn
+    [:client-project-dataset-model
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:model :non-empty-string]]]
+    [:client-dataset-model-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:model :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.ModelOption]]]],
+   5
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:model :non-empty-string]
+    [:opts :gcp.bigquery/BigQuery.ModelOption]]},
+  :returns {:schema :gcp.bigquery/ModelInfo, :nullable? true}},
+ gcp.bigquery/get-routine
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/RoutineGet]]]
+    [:routine [:catn [:routine :gcp.bigquery/routine]]]],
+   2
+   [:altn
+    [:client-routine
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:routine :gcp.bigquery/routine]]]
+    [:dataset-routine
+     [:catn [:dataset :non-empty-string] [:routine :non-empty-string]]]
+    [:routine-opts
+     [:catn
+      [:routine :gcp.bigquery/routine]
+      [:opts :gcp.bigquery/BigQuery.RoutineOption]]]],
+   3
+   [:altn
+    [:client-dataset-routine
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:routine :non-empty-string]]]
+    [:client-routine-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:routine :gcp.bigquery/routine]
+      [:opts :gcp.bigquery/BigQuery.RoutineOption]]]
+    [:project-dataset-routine
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:routine :non-empty-string]]]
+    [:dataset-routine-opts
+     [:catn
+      [:dataset :non-empty-string]
+      [:routine :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.RoutineOption]]]],
+   4
+   [:altn
+    [:client-project-dataset-routine
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:routine :non-empty-string]]]
+    [:client-dataset-routine-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:routine :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.RoutineOption]]]],
+   5
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:routine :non-empty-string]
+    [:opts :gcp.bigquery/BigQuery.RoutineOption]]},
+  :returns {:schema :gcp.bigquery/RoutineInfo, :nullable? true}},
+ gcp.bigquery/get-table
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/TableGet]]]
+    [:table [:catn [:table :gcp.bigquery/table]]]],
+   2
+   [:altn
+    [:dataset-table-name
+     [:catn
+      [:dataset :gcp.bigquery/dataset]
+      [:table :non-empty-string]]]
+    [:table-opts
+     [:catn
+      [:table :gcp.bigquery/table]
+      [:opts :gcp.bigquery/BigQuery.TableOption]]]
+    [:client-tableId
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]]]],
+   3
+   [:altn
+    [:project-dataset-table
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:dataset-table-opts
+     [:catn
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.TableOption]]]
+    [:client-dataset-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:client-tableId-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]
+      [:opts :gcp.bigquery/BigQuery.TableOption]]]],
+   4
+   [:altn
+    [:project-dataset-table-opts
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.TableOption]]]
+    [:client-project-dataset-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:client-dataset-table-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.TableOption]]]],
+   5
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:opts :gcp.bigquery/BigQuery.TableOption]]},
+  :returns {:schema :gcp.bigquery/TableInfo, :nullable? true}},
+ gcp.bigquery/insert-all
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/InsertAll]]]
+    [:insertAllRequest
+     [:catn [:insertAllRequest :gcp.bigquery/InsertAllRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:insertAllRequest :gcp.bigquery/InsertAllRequest]]]
+    [:table-rows
+     [:catn
+      [:table :gcp.bigquery/table]
+      [:rows :gcp.bigquery/insert-rows]]]],
+   3
+   [:altn
+    [:client-table-rows
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]
+      [:rows :gcp.bigquery/insert-rows]]]
+    [:dataset-table-rows
+     [:catn
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:rows :gcp.bigquery/insert-rows]]]],
+   4
+   [:altn
+    [:client-dataset-table-rows
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:rows :gcp.bigquery/insert-rows]]]
+    [:project-dataset-table-rows
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:rows :gcp.bigquery/insert-rows]]]],
+   5
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:rows :gcp.bigquery/insert-rows]]},
+  :returns {:schema :gcp.bigquery/InsertAllResponse}},
+ gcp.bigquery/list-datasets
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/DatasetList]]]
+    [:project [:catn [:projectId :string]]]
+    [:opts [:catn [:opts :gcp.bigquery/BigQuery.DatasetListOption]]]
+    [:client [:catn [:client :gcp.bigquery/client]]]],
+   2
+   [:altn
+    [:project-opts
+     [:catn
+      [:projectId :string]
+      [:opts :gcp.bigquery/BigQuery.DatasetListOption]]]
+    [:client-project
+     [:catn [:client :gcp.bigquery/client] [:projectId :string]]]
+    [:client-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:opts :gcp.bigquery/BigQuery.DatasetListOption]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:projectId :string]
+    [:opts :gcp.bigquery/BigQuery.DatasetListOption]]},
+  :returns {:schema :gcp.bigquery/DatasetInfo, :collection :lazy-seq}},
+ gcp.bigquery/list-jobs
+ {:arities
+  {0 [:catn],
+   1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/JobList]]]
+    [:client [:catn [:client :gcp.bigquery/client]]]
+    [:opts [:catn [:opts :gcp.bigquery/BigQuery.JobListOption]]]],
+   2
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:opts :gcp.bigquery/BigQuery.JobListOption]]},
+  :returns {:schema :gcp.bigquery/JobInfo, :collection :lazy-seq}},
+ gcp.bigquery/list-models
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/ModelList]]]
+    [:dataset [:catn [:dataset :gcp.bigquery/dataset]]]],
+   2
+   [:altn
+    [:project-dataset
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :gcp.bigquery/dataset]]]
+    [:client-dataset
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :gcp.bigquery/dataset]]]
+    [:dataset-opts
+     [:catn
+      [:dataset :gcp.bigquery/dataset]
+      [:opts :gcp.bigquery/BigQuery.ModelListOption]]]],
+   3
+   [:altn
+    [:client-project-dataset
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :gcp.bigquery/dataset]]]
+    [:client-dataset-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :gcp.bigquery/dataset]
+      [:opts :gcp.bigquery/BigQuery.ModelListOption]]]
+    [:project-dataset-opts
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :gcp.bigquery/dataset]
+      [:opts :gcp.bigquery/BigQuery.ModelListOption]]]],
+   4
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:opts :gcp.bigquery/BigQuery.ModelListOption]]},
+  :returns {:schema :gcp.bigquery/ModelInfo, :collection :lazy-seq}},
+ gcp.bigquery/list-partitions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/TableListPartitions]]]
+    [:table [:catn [:table :gcp.bigquery/table]]]],
+   2
+   [:altn
+    [:client-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]]]
+    [:dataset-table
+     [:catn [:dataset :non-empty-string] [:table :non-empty-string]]]],
+   3
+   [:altn
+    [:client-dataset-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:project-dataset-table
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]],
+   4
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]]},
+  :returns {:schema :string, :collection :vector}},
+ gcp.bigquery/list-routines
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/RoutineList]]]
+    [:dataset [:catn [:dataset :gcp.bigquery/dataset]]]],
+   2
+   [:altn
+    [:project-dataset
+     [:catn [:project :non-empty-string] [:dataset :non-empty-string]]]
+    [:dataset-opts
+     [:catn
+      [:dataset :gcp.bigquery/dataset]
+      [:opts :gcp.bigquery/BigQuery.RoutineListOption]]]
+    [:client-dataset
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :gcp.bigquery/dataset]]]],
+   3
+   [:altn
+    [:client-project-dataset
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]]]
+    [:client-dataset-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :gcp.bigquery/dataset]
+      [:opts :gcp.bigquery/BigQuery.RoutineListOption]]]
+    [:project-dataset-opts
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.RoutineListOption]]]],
+   4
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:opts :gcp.bigquery/BigQuery.RoutineListOption]]},
+  :returns {:schema :gcp.bigquery/RoutineInfo, :collection :lazy-seq}},
+ gcp.bigquery/list-table-data
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/TableListData]]]
+    [:tableId [:catn [:table :gcp.bigquery/table]]]],
+   2
+   [:altn
+    [:client-tableId
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]]]
+    [:dataset-table
+     [:catn [:dataset :non-empty-string] [:table :non-empty-string]]]
+    [:tableId-schema
+     [:catn
+      [:table :gcp.bigquery/table]
+      [:schema :gcp.bigquery/Schema]]]
+    [:tableId-opts
+     [:catn
+      [:table :gcp.bigquery/table]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]],
+   3
+   [:altn
+    [:client-dataset-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:client-tableId-schema
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]
+      [:schema :gcp.bigquery/Schema]]]
+    [:client-tableId-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+    [:project-dataset-table
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:dataset-table-schema
+     [:catn
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:schema :gcp.bigquery/Schema]]]
+    [:dataset-table-opts
+     [:catn
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+    [:tableId-schema-opts
+     [:catn
+      [:table :gcp.bigquery/table]
+      [:schema :gcp.bigquery/Schema]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]],
+   4
+   [:altn
+    [:client-project-dataset-table
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]]]
+    [:client-dataset-table-schema
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:schema :gcp.bigquery/Schema]]]
+    [:client-dataset-table-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+    [:client-tableId-schema-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]
+      [:schema :gcp.bigquery/Schema]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+    [:project-dataset-table-schema
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:schema :gcp.bigquery/Schema]]]
+    [:project-dataset-table-opts
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+    [:dataset-table-schema-opts
+     [:catn
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:schema :gcp.bigquery/Schema]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]],
+   5
+   [:altn
+    [:client-project-dataset-table-schema
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:schema :gcp.bigquery/Schema]]]
+    [:client-project-dataset-table-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+    [:client-dataset-table-schema-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:schema :gcp.bigquery/Schema]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]
+    [:project-dataset-table-schema-opts
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:schema :gcp.bigquery/Schema]
+      [:opts :gcp.bigquery/BigQuery.TableDataListOption]]]],
+   6
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:schema :gcp.bigquery/Schema]
+    [:opts :gcp.bigquery/BigQuery.TableDataListOption]]},
+  :returns
+  {:schema :gcp.bigquery/TableResult,
+   :doc
+   "EDN rows when schema provided, or raw TableResult otherwise"}},
+ gcp.bigquery/list-tables
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/TableList]]]
+    [:dataset [:catn [:dataset :gcp.bigquery/dataset]]]],
+   2
+   [:altn
+    [:project-dataset
+     [:catn [:project :non-empty-string] [:dataset :non-empty-string]]]
+    [:dataset-opts
+     [:catn
+      [:dataset :gcp.bigquery/dataset]
+      [:opts :gcp.bigquery/BigQuery.TableListOption]]]
+    [:client-dataset
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :gcp.bigquery/dataset]]]],
+   3
+   [:altn
+    [:project-dataset-opts
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:opts :gcp.bigquery/BigQuery.TableListOption]]]
+    [:client-project-dataset
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]]]
+    [:client-dataset-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :gcp.bigquery/dataset]
+      [:opts :gcp.bigquery/BigQuery.TableListOption]]]],
+   4
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:opts :gcp.bigquery/BigQuery.TableListOption]]},
+  :returns {:schema :gcp.bigquery/TableInfo, :collection :lazy-seq}},
+ gcp.bigquery/query
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/Query]]]
+    [:query [:catn [:query :gcp.bigquery/query-string]]]
+    [:configuration
+     [:catn [:configuration :gcp.bigquery/QueryJobConfiguration]]]],
+   2
+   [:altn
+    [:configuration-jobId
+     [:catn
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:job :gcp.bigquery/job]]]
+    [:configuration-opts
+     [:catn
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:client-configuration
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:configuration :gcp.bigquery/QueryJobConfiguration]]]
+    [:client-query
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]]]
+    [:query-positionalParams
+     [:catn
+      [:query :gcp.bigquery/query-string]
+      [:positionalParameters :gcp.bigquery/PositionalParameters]]]
+    [:query-namedParams
+     [:catn
+      [:query :gcp.bigquery/query-string]
+      [:namedParameters :gcp.bigquery/NamedParameters]]]
+    [:query-opts
+     [:catn
+      [:query :gcp.bigquery/query-string]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]],
+   3
+   [:altn
+    [:configuration-job-opts
+     [:catn
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:job :gcp.bigquery/job]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:client-configuration-job
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:job :gcp.bigquery/job]]]
+    [:client-configuration-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:client-query-positionalParams
+     [:catn
+      {:error/example
+       ["<client>"
+        "SELECT * FROM users WHERE name = ? AND age > ?"
+        ["Ada" 21]]}
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]
+      [:positionalParameters :gcp.bigquery/PositionalParameters]]]
+    [:client-query-namedParams
+     [:catn
+      {:error/example
+       ["<client>"
+        "SELECT * FROM users WHERE name = @name AND age > @age"
+        {:name "Ada", :age 21}]}
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]
+      [:namedParameters :gcp.bigquery/NamedParameters]]]
+    [:client-query-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:query-positionalParams-opts
+     [:catn
+      [:query :gcp.bigquery/query-string]
+      [:positionalParameters :gcp.bigquery/PositionalParameters]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:query-namedParams-opts
+     [:catn
+      [:query :gcp.bigquery/query-string]
+      [:namedParameters :gcp.bigquery/NamedParameters]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]],
+   4
+   [:altn
+    [:client-configuration-jobId-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:job :gcp.bigquery/job]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:client-query-positionalParams-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]
+      [:positionalParameters :gcp.bigquery/PositionalParameters]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:client-query-namedParams-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]
+      [:namedParameters :gcp.bigquery/NamedParameters]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]]},
+  :returns {:schema :gcp.bigquery/TableResult}},
+ gcp.bigquery/query-with-timeout
+ {:arities
+  {1 [:catn [:cmd :gcp.bigquery/QueryWithTimeout]],
+   2
+   [:altn
+    [:query-timeout
+     [:catn [:query :gcp.bigquery/query-string] [:timeoutMs :int]]]],
+   3
+   [:altn
+    [:configuration-job-timeout
+     [:catn
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:job :gcp.bigquery/job]
+      [:timeoutMs :int]]]
+    [:query-positionalParameters-timeout
+     [:catn
+      [:query :gcp.bigquery/query-string]
+      [:positionalParameters :gcp.bigquery/PositionalParameters]
+      [:timeoutMs :int]]]
+    [:query-namedParameters-timeout
+     [:catn
+      [:query :gcp.bigquery/query-string]
+      [:namedParameters :gcp.bigquery/NamedParameters]
+      [:timeoutMs :int]]]
+    [:client-query-timeout
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]
+      [:timeoutMs :int]]]],
+   4
+   [:altn
+    [:client-configuration-job-timeout
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:job :gcp.bigquery/job]
+      [:timeoutMs :int]]]
+    [:configuration-job-timeout-opts
+     [:catn
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:job :gcp.bigquery/job]
+      [:timeoutMs :int]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:query-positionalParameters-timeout-opts
+     [:catn
+      [:query :gcp.bigquery/query-string]
+      [:positionalParameters :gcp.bigquery/PositionalParameters]
+      [:timeoutMs :int]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:query-namedParameters-timeout-opts
+     [:catn
+      [:query :gcp.bigquery/query-string]
+      [:namedParameters :gcp.bigquery/NamedParameters]
+      [:timeoutMs :int]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:client-query-positionalParameters-timeout
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]
+      [:positionalParameters :gcp.bigquery/PositionalParameters]
+      [:timeoutMs :int]]]
+    [:client-query-namedParameters-timeout
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]
+      [:namedParameters :gcp.bigquery/NamedParameters]
+      [:timeoutMs :int]]]
+    [:client-configuration-timeout-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:timeoutMs :int]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]],
+   5
+   [:altn
+    [:client-configuration-job-timeout-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:configuration :gcp.bigquery/QueryJobConfiguration]
+      [:job :gcp.bigquery/job]
+      [:timeoutMs :int]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:client-query-positionalParameters-timeout-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]
+      [:positionalParameters :gcp.bigquery/PositionalParameters]
+      [:timeoutMs :int]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]
+    [:client-query-namedParameters-timeout-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:query :gcp.bigquery/query-string]
+      [:namedParameters :gcp.bigquery/NamedParameters]
+      [:timeoutMs :int]
+      [:opts :gcp.bigquery/BigQuery.JobOption]]]]},
+  :returns
+  {:handle true,
+   :class com.google.cloud.bigquery.TableResult,
+   :doc "Raw BigQuery TableResult handle"}},
+ gcp.bigquery/set-iam-policy
+ {:arities
+  {1 [:catn [:cmd :gcp.bigquery/IamPolicySet]],
+   2
+   [:catn
+    [:table :gcp.bigquery/table]
+    [:policy :gcp.foreign.com.google.cloud/Policy]],
+   3
+   [:altn
+    [:client-tableId-policy
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]
+      [:policy :gcp.foreign.com.google.cloud/Policy]]]
+    [:dataset-table-policy
+     [:catn
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:policy :gcp.foreign.com.google.cloud/Policy]]]
+    [:tableId-policy-opts
+     [:catn
+      [:table :gcp.bigquery/table]
+      [:policy :gcp.foreign.com.google.cloud/Policy]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]],
+   4
+   [:altn
+    [:client-dataset-table-policy
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:policy :gcp.foreign.com.google.cloud/Policy]]]
+    [:project-dataset-table-policy
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:policy :gcp.foreign.com.google.cloud/Policy]]]
+    [:client-table-policy-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]
+      [:policy :gcp.foreign.com.google.cloud/Policy]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]],
+   5
+   [:altn
+    [:client-project-dataset-table-policy
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:policy :gcp.foreign.com.google.cloud/Policy]]]
+    [:client-dataset-table-policy-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:policy :gcp.foreign.com.google.cloud/Policy]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]
+    [:project-dataset-table-policy-opts
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:policy :gcp.foreign.com.google.cloud/Policy]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]],
+   6
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:policy :gcp.foreign.com.google.cloud/Policy]
+    [:opts :gcp.bigquery/BigQuery.IAMOption]]},
+  :returns {:schema :gcp.foreign.com.google.cloud/Policy}},
+ gcp.bigquery/test-iam-permissions
+ {:arities
+  {1 [:catn [:cmd :gcp.bigquery/IamPermissionsTest]],
+   2
+   [:catn
+    [:table :gcp.bigquery/table]
+    [:permissions [:sequential :string]]],
+   3
+   [:altn
+    [:client-table-perms
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]
+      [:permissions [:sequential :string]]]]
+    [:dataset-table-perms
+     [:catn
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:permissions [:sequential :string]]]]
+    [:table-perms-opts
+     [:catn
+      [:table :gcp.bigquery/table]
+      [:permissions [:sequential :string]]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]],
+   4
+   [:altn
+    [:client-dataset-table-perms
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:permissions [:sequential :string]]]]
+    [:project-dataset-table-perms
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:permissions [:sequential :string]]]]
+    [:client-table-perms-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:table :gcp.bigquery/table]
+      [:permissions [:sequential :string]]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]
+    [:dataset-table-perms-opts
+     [:catn
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:permissions [:sequential :string]]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]],
+   5
+   [:altn
+    [:client-project-dataset-table-perms
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:permissions [:sequential :string]]]]
+    [:client-dataset-table-perms-opts
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:permissions [:sequential :string]]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]
+    [:project-dataset-table-perms-opts
+     [:catn
+      [:project :non-empty-string]
+      [:dataset :non-empty-string]
+      [:table :non-empty-string]
+      [:permissions [:sequential :string]]
+      [:opts :gcp.bigquery/BigQuery.IAMOption]]]],
+   6
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:project :non-empty-string]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:permissions [:sequential :string]]
+    [:opts :gcp.bigquery/BigQuery.IAMOption]]},
+  :returns {:schema :string, :collection :vector}},
+ gcp.bigquery/update-dataset
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/DatasetUpdate]]]
+    [:datasetInfo [:catn [:datasetInfo :gcp.bigquery/DatasetInfo]]]],
+   2
+   [:altn
+    [:datasetInfo-opts
+     [:catn
+      [:datasetInfo :gcp.bigquery/DatasetInfo]
+      [:opts :gcp.bigquery/BigQuery.DatasetOption]]]
+    [:client-datasetInfo
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:datasetInfo :gcp.bigquery/DatasetInfo]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:datasetInfo :gcp.bigquery/DatasetInfo]
+    [:opts :gcp.bigquery/BigQuery.DatasetOption]]},
+  :returns {:schema :gcp.bigquery/DatasetInfo}},
+ gcp.bigquery/update-model
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/ModelUpdate]]]
+    [:modelInfo [:catn [:modelInfo :gcp.bigquery/ModelInfo]]]],
+   2
+   [:altn
+    [:client-modelInfo
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:modelInfo :gcp.bigquery/ModelInfo]]]
+    [:modelInfo-opts
+     [:catn
+      [:modelInfo :gcp.bigquery/ModelInfo]
+      [:opts :gcp.bigquery/BigQuery.ModelOption]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:modelInfo :gcp.bigquery/ModelInfo]
+    [:opts :gcp.bigquery/BigQuery.ModelOption]]},
+  :returns {:schema :gcp.bigquery/ModelInfo}},
+ gcp.bigquery/update-routine
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/RoutineUpdate]]]
+    [:routineInfo [:catn [:routineInfo :gcp.bigquery/RoutineInfo]]]],
+   2
+   [:altn
+    [:client-routineInfo
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:routineInfo :gcp.bigquery/RoutineInfo]]]
+    [:routineInfo-opts
+     [:catn
+      [:routineInfo :gcp.bigquery/RoutineInfo]
+      [:opts :gcp.bigquery/BigQuery.RoutineOption]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:routineInfo :gcp.bigquery/RoutineInfo]
+    [:opts :gcp.bigquery/BigQuery.RoutineOption]]},
+  :returns {:schema :gcp.bigquery/RoutineInfo}},
+ gcp.bigquery/update-table
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/TableUpdate]]]
+    [:tableInfo [:catn [:tableInfo :gcp.bigquery/TableInfo]]]],
+   2
+   [:altn
+    [:client-tableInfo
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:tableInfo :gcp.bigquery/TableInfo]]]
+    [:tableInfo-opts
+     [:catn
+      [:tableInfo :gcp.bigquery/TableInfo]
+      [:opts :gcp.bigquery/BigQuery.TableOption]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:tableInfo :gcp.bigquery/TableInfo]
+    [:opts :gcp.bigquery/BigQuery.TableOption]]},
+  :returns {:schema :gcp.bigquery/TableInfo}},
+ gcp.bigquery/wait-for
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/JobWaitFor]]]
+    [:job [:catn [:job :gcp.bigquery/job]]]],
+   2
+   [:altn
+    [:job-opts
+     [:catn
+      [:job :gcp.bigquery/job]
+      [:opts
+       [:map
+        {:closed true}
+        [:retryOptions
+         {:optional true}
+         [:sequential :gcp.foreign.com.google.cloud/RetryOption]]
+        [:bigQueryRetryConfig
+         {:optional true}
+         :gcp.bigquery/BigQueryRetryConfig]]]]]
+    [:client-job
+     [:catn [:client :gcp.bigquery/client] [:job :gcp.bigquery/job]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:job :gcp.bigquery/job]
+    [:opts
+     [:map
+      {:closed true}
+      [:retryOptions
+       {:optional true}
+       [:sequential :gcp.foreign.com.google.cloud/RetryOption]]
+      [:bigQueryRetryConfig
+       {:optional true}
+       :gcp.bigquery/BigQueryRetryConfig]]]]},
+  :returns {:schema :gcp.bigquery/JobInfo, :nullable? true}},
+ gcp.bigquery/writer
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.bigquery/Writer]]]
+    [:writeChannelConfiguration
+     [:catn
+      [:writeChannelConfiguration
+       :gcp.bigquery/WriteChannelConfiguration]]]],
+   2
+   [:altn
+    [:job-configuration
+     [:catn
+      [:job :gcp.bigquery/job]
+      [:writeChannelConfiguration
+       :gcp.bigquery/WriteChannelConfiguration]]]
+    [:client-configuration
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:writeChannelConfiguration
+       :gcp.bigquery/WriteChannelConfiguration]]]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:job :gcp.bigquery/job]
+    [:writeChannelConfiguration
+     :gcp.bigquery/WriteChannelConfiguration]]},
+  :returns
+  {:handle true,
+   :class com.google.cloud.bigquery.TableDataWriteChannel,
+   :doc "TableDataWriteChannel for streaming load writes"}}}

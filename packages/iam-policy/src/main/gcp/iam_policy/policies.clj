@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.policies
-  {:gcp.dev/facade-hash "38b4074a-0175-529b-8901-78fec80c89df"}
+  {:gcp.dev/facade-hash "1ae8d778-99eb-534c-ae8c-6fae113f89df"}
   (:require
    [gcp.iam-policy.policies.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -46,7 +47,7 @@ Parameters:
   <request> :gcp.iam-policy.v2/CreatePolicyRequest — Request message for `CreatePolicy`.
 
 Returns:
-  :gcp.iam-policy.v2/Policy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata).
+  wrapped OperationFuture (@fut -> :gcp.iam-policy.v2/Policy; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata).
 
 Examples:
   ;; Create a policy asynchronously using default client settings
@@ -58,14 +59,20 @@ See Also:
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/client {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/CreatePolicyRequest {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/Policy {:depth 2})
+                (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/PolicyOperationMetadata {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/CreatePolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.policies.core/CreatePolicyAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreatePolicyAsync (vec args))))
+  {:gcp/cmd :gcp.iam-policy.policies.core/CreatePolicyAsync}
+  ([cmd]
+   (g/check-return! (:returns core/CreatePolicyAsync-command)
+                    (core/execute! (core/->CreatePolicyAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreatePolicyAsync-command)
+                    (core/execute! (core/->CreatePolicyAsync [client request])))))
 
 (defn delete-policy-async
   "Deletes an IAM policy asynchronously, returning a wrapped OperationFuture that yields the deleted policy as EDN on @fut. Deletion is permanent.
@@ -98,7 +105,7 @@ Parameters:
   <request> :gcp.iam-policy.v2/DeletePolicyRequest — Request message for `DeletePolicy`.
 
 Returns:
-  :gcp.iam-policy.v2/Policy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata).
+  wrapped OperationFuture (@fut -> :gcp.iam-policy.v2/Policy; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata).
 
 Examples:
   ;; Delete an IAM policy asynchronously by resource name
@@ -112,14 +119,20 @@ See Also:
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/client {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/DeletePolicyRequest {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/Policy {:depth 2})
+                (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/PolicyOperationMetadata {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/DeletePolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.policies.core/DeletePolicyAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeletePolicyAsync (vec args))))
+  {:gcp/cmd :gcp.iam-policy.policies.core/DeletePolicyAsync}
+  ([cmd]
+   (g/check-return! (:returns core/DeletePolicyAsync-command)
+                    (core/execute! (core/->DeletePolicyAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeletePolicyAsync-command)
+                    (core/execute! (core/->DeletePolicyAsync [client request])))))
 
 (defn get-policy
   "Gets a policy.
@@ -164,8 +177,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/GetPolicy)
                 (gcp.global/explain :gcp.iam-policy.policies.core/GetPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetPolicy (vec args))))
+  {:gcp/cmd :gcp.iam-policy.policies.core/GetPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/GetPolicy-command)
+                    (core/execute! (core/->GetPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetPolicy-command)
+                    (core/execute! (core/->GetPolicy [client request])))))
 
 (defn list-policies
   "Retrieves the policies of the specified kind that are attached to a resource, returning only policy metadata.
@@ -214,8 +232,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/ListPolicies)
                 (gcp.global/explain :gcp.iam-policy.policies.core/ListPolicies <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListPolicies (vec args))))
+  {:gcp/cmd :gcp.iam-policy.policies.core/ListPolicies}
+  ([cmd]
+   (g/check-return! (:returns core/ListPolicies-command)
+                    (core/execute! (core/->ListPolicies [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListPolicies-command)
+                    (core/execute! (core/->ListPolicies [client request])))))
 
 (defn update-policy-async
   "Asynchronously updates a policy's rules and display name, returning a wrapped OperationFuture that yields the updated policy as EDN on @fut.
@@ -244,7 +267,7 @@ Parameters:
   <request> :gcp.iam-policy.v2/UpdatePolicyRequest — Request message for `UpdatePolicy`.
 
 Returns:
-  :gcp.iam-policy.v2/Policy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata).
+  wrapped OperationFuture (@fut -> :gcp.iam-policy.v2/Policy; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata).
 
 Examples:
   ;; Asynchronously update a policy with new display name and etag
@@ -269,6 +292,7 @@ See Also:
   Schemas:      (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/UpdatePolicyAsync {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/client {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/Policy {:depth 2})
+                (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/PolicyOperationMetadata {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/UpdatePolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/UpdatePolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.policies.core/UpdatePolicyAsync <args>)
@@ -276,5 +300,10 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdatePolicyAsync (vec args))))
+  {:gcp/cmd :gcp.iam-policy.policies.core/UpdatePolicyAsync}
+  ([cmd]
+   (g/check-return! (:returns core/UpdatePolicyAsync-command)
+                    (core/execute! (core/->UpdatePolicyAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdatePolicyAsync-command)
+                    (core/execute! (core/->UpdatePolicyAsync [client request])))))

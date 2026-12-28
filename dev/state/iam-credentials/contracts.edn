@@ -1,0 +1,95 @@
+{gcp.iam-credentials/generate-access-token
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-credentials.core/GenerateAccessToken]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-credentials.v1/GenerateAccessTokenRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-credentials.core/client]
+      [:request :gcp.iam-credentials.v1/GenerateAccessTokenRequest]]]
+    [:name-scope
+     [:catn [:name :string] [:scope [:sequential :string]]]]],
+   3
+   [:altn
+    [:client-name-scope
+     [:catn
+      [:client :gcp.iam-credentials.core/client]
+      [:name :string]
+      [:scope [:sequential :string]]]]]},
+  :returns
+  {:schema :gcp.iam-credentials.v1/GenerateAccessTokenResponse}},
+ gcp.iam-credentials/generate-id-token
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-credentials.core/GenerateIdToken]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-credentials.v1/GenerateIdTokenRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-credentials.core/client]
+      [:request :gcp.iam-credentials.v1/GenerateIdTokenRequest]]]
+    [:name-audience [:catn [:name :string] [:audience :string]]]],
+   3
+   [:altn
+    [:client-name-audience
+     [:catn
+      [:client :gcp.iam-credentials.core/client]
+      [:name :string]
+      [:audience :string]]]]},
+  :returns {:schema :gcp.iam-credentials.v1/GenerateIdTokenResponse}},
+ gcp.iam-credentials/sign-blob
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-credentials.core/SignBlob]]]
+    [:request
+     [:catn [:request :gcp.iam-credentials.v1/SignBlobRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-credentials.core/client]
+      [:request :gcp.iam-credentials.v1/SignBlobRequest]]]
+    [:name-payload
+     [:catn
+      [:name :string]
+      [:payload :gcp.foreign.com.google.protobuf/ByteString]]]],
+   3
+   [:altn
+    [:client-name-payload
+     [:catn
+      [:client :gcp.iam-credentials.core/client]
+      [:name :string]
+      [:payload :gcp.foreign.com.google.protobuf/ByteString]]]]},
+  :returns {:schema :gcp.iam-credentials.v1/SignBlobResponse}},
+ gcp.iam-credentials/sign-jwt
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-credentials.core/SignJwt]]]
+    [:request
+     [:catn [:request :gcp.iam-credentials.v1/SignJwtRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-credentials.core/client]
+      [:request :gcp.iam-credentials.v1/SignJwtRequest]]]
+    [:name-payload [:catn [:name :string] [:payload :string]]]],
+   3
+   [:altn
+    [:client-name-payload
+     [:catn
+      [:client :gcp.iam-credentials.core/client]
+      [:name :string]
+      [:payload :string]]]]},
+  :returns {:schema :gcp.iam-credentials.v1/SignJwtResponse}}}

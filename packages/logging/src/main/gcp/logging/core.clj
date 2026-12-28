@@ -225,6 +225,7 @@
 (dwim/defdwim ->ExclusionCreate
   {:facade    gcp.logging/create-exclusion
    :cmd       :gcp.logging/ExclusionCreate
+   :returns   {:schema :gcp.logging/Exclusion}
    :arities   ExclusionCreate-arities
    :normalize (fn [{:keys [cmd client exclusion]}]
                 (or (some-> cmd (assoc :op :gcp.logging/ExclusionCreate))
@@ -244,6 +245,7 @@
 (dwim/defdwim ->ExclusionGet
   {:facade    gcp.logging/get-exclusion
    :cmd       :gcp.logging/ExclusionGet
+   :returns   {:schema :gcp.logging/Exclusion, :nullable? true}
    :arities   ExclusionGet-arities
    :normalize (fn [{:keys [cmd client name]}]
                 (or (some-> cmd (assoc :op :gcp.logging/ExclusionGet))
@@ -263,6 +265,7 @@
 (dwim/defdwim ->ExclusionUpdate
   {:facade    gcp.logging/update-exclusion
    :cmd       :gcp.logging/ExclusionUpdate
+   :returns   {:schema :gcp.logging/Exclusion}
    :arities   ExclusionUpdate-arities
    :normalize (fn [{:keys [cmd client exclusion]}]
                 (or (some-> cmd (assoc :op :gcp.logging/ExclusionUpdate))
@@ -282,6 +285,7 @@
 (dwim/defdwim ->ExclusionDelete
   {:facade    gcp.logging/delete-exclusion
    :cmd       :gcp.logging/ExclusionDelete
+   :returns   {:schema :boolean}
    :arities   ExclusionDelete-arities
    :normalize (fn [{:keys [cmd client name]}]
                 (or (some-> cmd (assoc :op :gcp.logging/ExclusionDelete))
@@ -303,6 +307,7 @@
 (dwim/defdwim ->ExclusionList
   {:facade    gcp.logging/list-exclusions
    :cmd       :gcp.logging/ExclusionList
+   :returns   {:collection :lazy-seq, :schema :gcp.logging/Exclusion}
    :arities   ExclusionList-arities
    :normalize (fn [{:keys [cmd client opts]}]
                 (or (some-> cmd (assoc :op :gcp.logging/ExclusionList))
@@ -326,6 +331,7 @@
 (dwim/defdwim ->MetricCreate
   {:facade    gcp.logging/create-metric
    :cmd       :gcp.logging/MetricCreate
+   :returns   {:schema :gcp.logging/MetricInfo}
    :arities   MetricCreate-arities
    :normalize (fn [{:keys [cmd client metric]}]
                 (or (some-> cmd (assoc :op :gcp.logging/MetricCreate))
@@ -345,6 +351,7 @@
 (dwim/defdwim ->MetricGet
   {:facade    gcp.logging/get-metric
    :cmd       :gcp.logging/MetricGet
+   :returns   {:schema :gcp.logging/MetricInfo, :nullable? true}
    :arities   MetricGet-arities
    :normalize (fn [{:keys [cmd client name]}]
                 (or (some-> cmd (assoc :op :gcp.logging/MetricGet))
@@ -364,6 +371,7 @@
 (dwim/defdwim ->MetricUpdate
   {:facade    gcp.logging/update-metric
    :cmd       :gcp.logging/MetricUpdate
+   :returns   {:schema :gcp.logging/MetricInfo}
    :arities   MetricUpdate-arities
    :normalize (fn [{:keys [cmd client metric]}]
                 (or (some-> cmd (assoc :op :gcp.logging/MetricUpdate))
@@ -383,6 +391,7 @@
 (dwim/defdwim ->MetricDelete
   {:facade    gcp.logging/delete-metric
    :cmd       :gcp.logging/MetricDelete
+   :returns   {:schema :boolean}
    :arities   MetricDelete-arities
    :normalize (fn [{:keys [cmd client name]}]
                 (or (some-> cmd (assoc :op :gcp.logging/MetricDelete))
@@ -404,6 +413,7 @@
 (dwim/defdwim ->MetricList
   {:facade    gcp.logging/list-metrics
    :cmd       :gcp.logging/MetricList
+   :returns   {:collection :lazy-seq, :schema :gcp.logging/MetricInfo}
    :arities   MetricList-arities
    :normalize (fn [{:keys [cmd client opts]}]
                 (or (some-> cmd (assoc :op :gcp.logging/MetricList))
@@ -427,6 +437,7 @@
 (dwim/defdwim ->SinkCreate
   {:facade    gcp.logging/create-sink
    :cmd       :gcp.logging/SinkCreate
+   :returns   {:schema :gcp.logging/SinkInfo}
    :arities   SinkCreate-arities
    :normalize (fn [{:keys [cmd client sink]}]
                 (or (some-> cmd (assoc :op :gcp.logging/SinkCreate))
@@ -446,6 +457,7 @@
 (dwim/defdwim ->SinkGet
   {:facade    gcp.logging/get-sink
    :cmd       :gcp.logging/SinkGet
+   :returns   {:schema :gcp.logging/SinkInfo, :nullable? true}
    :arities   SinkGet-arities
    :normalize (fn [{:keys [cmd client name]}]
                 (or (some-> cmd (assoc :op :gcp.logging/SinkGet))
@@ -465,6 +477,7 @@
 (dwim/defdwim ->SinkUpdate
   {:facade    gcp.logging/update-sink
    :cmd       :gcp.logging/SinkUpdate
+   :returns   {:schema :gcp.logging/SinkInfo}
    :arities   SinkUpdate-arities
    :normalize (fn [{:keys [cmd client sink]}]
                 (or (some-> cmd (assoc :op :gcp.logging/SinkUpdate))
@@ -484,6 +497,7 @@
 (dwim/defdwim ->SinkDelete
   {:facade    gcp.logging/delete-sink
    :cmd       :gcp.logging/SinkDelete
+   :returns   {:schema :boolean}
    :arities   SinkDelete-arities
    :normalize (fn [{:keys [cmd client name]}]
                 (or (some-> cmd (assoc :op :gcp.logging/SinkDelete))
@@ -505,6 +519,7 @@
 (dwim/defdwim ->SinkList
   {:facade    gcp.logging/list-sinks
    :cmd       :gcp.logging/SinkList
+   :returns   {:collection :lazy-seq, :schema :gcp.logging/SinkInfo}
    :arities   SinkList-arities
    :normalize (fn [{:keys [cmd client opts]}]
                 (or (some-> cmd (assoc :op :gcp.logging/SinkList))
@@ -531,6 +546,7 @@
 (dwim/defdwim ->LogDelete
   {:facade    gcp.logging/delete-log
    :cmd       :gcp.logging/LogDelete
+   :returns   {:schema :boolean}
    :arities   LogDelete-arities
    :normalize (fn [{:keys [cmd client log destination]}]
                 (or (some-> cmd (assoc :op :gcp.logging/LogDelete))
@@ -555,6 +571,7 @@
 (dwim/defdwim ->LogList
   {:facade    gcp.logging/list-logs
    :cmd       :gcp.logging/LogList
+   :returns   {:collection :lazy-seq, :schema :string, :nullable? true}
    :arities   LogList-arities
    :normalize (fn [{:keys [cmd client opts]}]
                 (or (some-> cmd (assoc :op :gcp.logging/LogList))
@@ -577,6 +594,7 @@
 (dwim/defdwim ->LogEntryList
   {:facade    gcp.logging/list-log-entries
    :cmd       :gcp.logging/LogEntryList
+   :returns   {:collection :lazy-seq, :schema :gcp.logging/LogEntry}
    :arities   LogEntryList-arities
    :normalize (fn [{:keys [cmd client opts]}]
                 (or (some-> cmd (assoc :op :gcp.logging/LogEntryList))
@@ -600,6 +618,7 @@
 (dwim/defdwim ->LogEntryWrite
   {:facade    gcp.logging/write
    :cmd       :gcp.logging/LogEntryWrite
+   :returns   {:schema :nil}
    :arities   LogEntryWrite-arities
    :normalize (fn [{:keys [cmd client entries opts]}]
                 (or (some-> cmd (assoc :op :gcp.logging/LogEntryWrite))
@@ -624,6 +643,7 @@
 (dwim/defdwim ->LogEntryTail
   {:facade    gcp.logging/tail-log-entries
    :cmd       :gcp.logging/LogEntryTail
+   :returns   {:handle true :class 'com.google.cloud.logging.LogEntryServerStream}
    :arities   LogEntryTail-arities
    :normalize (fn [{:keys [cmd client opts]}]
                 (or (some-> cmd (assoc :op :gcp.logging/LogEntryTail))
@@ -645,6 +665,7 @@
 (dwim/defdwim ->MonitoredResourceDescriptorList
   {:facade    gcp.logging/list-MRDs
    :cmd       :gcp.logging/MonitoredResourceDescriptorList
+   :returns   {:collection :lazy-seq, :schema :gcp.foreign.com.google.cloud/MonitoredResourceDescriptor}
    :arities   MonitoredResourceDescriptorList-arities
    :normalize (fn [{:keys [cmd client opts]}]
                 (or (some-> cmd (assoc :op :gcp.logging/MonitoredResourceDescriptorList))
@@ -671,6 +692,7 @@
 (dwim/defdwim ->PopulateMetadata
   {:facade    gcp.logging/populate-metadata
    :cmd       :gcp.logging/PopulateMetadata
+   :returns   {:collection :lazy-seq, :schema :gcp.logging/LogEntry}
    :arities   PopulateMetadata-arities
    :normalize (fn [{:keys [cmd client entries resource exclusionPaths]}]
                 (or (some-> cmd (assoc :op :gcp.logging/PopulateMetadata))
@@ -699,6 +721,7 @@
 (dwim/defdwim ->Flush
   {:facade    gcp.logging/flush
    :cmd       :gcp.logging/Flush
+   :returns   {:schema :nil}
    :arities   Flush-arities
    :normalize (fn [{:keys [cmd client]}]
                 (or (some-> cmd (assoc :op :gcp.logging/Flush))
@@ -717,6 +740,7 @@
 (dwim/defdwim ->FlushSeverityGet
   {:facade    gcp.logging/get-flush-severity
    :cmd       :gcp.logging/FlushSeverityGet
+   :returns   {:schema :string}
    :arities   FlushSeverityGet-arities
    :normalize (fn [{:keys [cmd client]}]
                 (or (some-> cmd (assoc :op :gcp.logging/FlushSeverityGet))
@@ -735,6 +759,7 @@
 (dwim/defdwim ->FlushSeveritySet
   {:facade    gcp.logging/set-flush-severity
    :cmd       :gcp.logging/FlushSeveritySet
+   :returns   {:schema :nil}
    :arities   FlushSeveritySet-arities
    :normalize (fn [{:keys [cmd client severity]}]
                 (or (some-> cmd (assoc :op :gcp.logging/FlushSeveritySet))
@@ -754,6 +779,7 @@
 (dwim/defdwim ->WriteSynchronicityGet
   {:facade    gcp.logging/get-write-synchronicity
    :cmd       :gcp.logging/WriteSynchronicityGet
+   :returns   {:schema :string}
    :arities   WriteSynchronicityGet-arities
    :normalize (fn [{:keys [cmd client]}]
                 (or (some-> cmd (assoc :op :gcp.logging/WriteSynchronicityGet))
@@ -772,6 +798,7 @@
 (dwim/defdwim ->WriteSynchronicitySet
   {:facade    gcp.logging/set-write-synchronicity
    :cmd       :gcp.logging/WriteSynchronicitySet
+   :returns   {:schema :nil}
    :arities   WriteSynchronicitySet-arities
    :normalize (fn [{:keys [cmd client synchronicity]}]
                 (or (some-> cmd (assoc :op :gcp.logging/WriteSynchronicitySet))

@@ -1,0 +1,8 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.iam-credentials
+    {generate-access-token {:arities {}},
+     generate-id-token {:arities {}},
+     sign-blob {:arities {}},
+     sign-jwt {:arities {}}}}}}}

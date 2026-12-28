@@ -1,0 +1,354 @@
+{gcp.tasks/batch-create-tasks-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/BatchCreateTasksAsync]]]
+    [:request
+     [:catn [:request :gcp.tasks.v2/BatchCreateTasksRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/BatchCreateTasksRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.tasks.v2/BatchCreateTasksResponse,
+   :metadata :gcp.tasks.v2/BatchCreateTasksMetadata}},
+ gcp.tasks/batch-delete-tasks-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/BatchDeleteTasksAsync]]]
+    [:request
+     [:catn [:request :gcp.tasks.v2/BatchDeleteTasksRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/BatchDeleteTasksRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.tasks.v2/BatchDeleteTasksMetadata}},
+ gcp.tasks/create-queue
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/CreateQueue]]]
+    [:request [:catn [:request :gcp.tasks.v2/CreateQueueRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/CreateQueueRequest]]]]},
+  :returns {:schema :gcp.tasks.v2/Queue}},
+ gcp.tasks/create-task
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/CreateTask]]]
+    [:request [:catn [:request :gcp.tasks.v2/CreateTaskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/CreateTaskRequest]]]]},
+  :returns {:schema :gcp.tasks.v2/Task}},
+ gcp.tasks/delete-queue
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/DeleteQueue]]]
+    [:request [:catn [:request :gcp.tasks.v2/DeleteQueueRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/DeleteQueueRequest]]]
+    [:client-name
+     [:catn [:client :gcp.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.tasks/delete-task
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/DeleteTask]]]
+    [:request [:catn [:request :gcp.tasks.v2/DeleteTaskRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/DeleteTaskRequest]]]
+    [:client-name
+     [:catn [:client :gcp.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.tasks/get-cmek-config
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/GetCmekConfig]]]
+    [:request [:catn [:request :gcp.tasks.v2/GetCmekConfigRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/GetCmekConfigRequest]]]
+    [:client-name
+     [:catn [:client :gcp.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.tasks.v2/CmekConfig}},
+ gcp.tasks/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/GetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:resource [:catn [:resource :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-resource
+     [:catn [:client :gcp.tasks.core/client] [:resource :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.tasks/get-location
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/GetLocation]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.cloud.location/GetLocationRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request
+       :gcp.foreign.com.google.cloud.location/GetLocationRequest]]]
+    [:client-name
+     [:catn [:client :gcp.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.cloud.location/Location}},
+ gcp.tasks/get-queue
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/GetQueue]]]
+    [:request [:catn [:request :gcp.tasks.v2/GetQueueRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/GetQueueRequest]]]
+    [:client-name
+     [:catn [:client :gcp.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.tasks.v2/Queue}},
+ gcp.tasks/get-task
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/GetTask]]]
+    [:request [:catn [:request :gcp.tasks.v2/GetTaskRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/GetTaskRequest]]]
+    [:client-name
+     [:catn [:client :gcp.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.tasks.v2/Task}},
+ gcp.tasks/list-locations
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/ListLocations]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.cloud.location/ListLocationsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request
+       :gcp.foreign.com.google.cloud.location/ListLocationsRequest]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.foreign.com.google.cloud.location/Location}},
+ gcp.tasks/list-queues
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/ListQueues]]]
+    [:request [:catn [:request :gcp.tasks.v2/ListQueuesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/ListQueuesRequest]]]
+    [:client-parent
+     [:catn [:client :gcp.tasks.core/client] [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.tasks.v2/Queue}},
+ gcp.tasks/list-tasks
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/ListTasks]]]
+    [:request [:catn [:request :gcp.tasks.v2/ListTasksRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/ListTasksRequest]]]
+    [:client-parent
+     [:catn [:client :gcp.tasks.core/client] [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.tasks.v2/Task}},
+ gcp.tasks/pause-queue
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/PauseQueue]]]
+    [:request [:catn [:request :gcp.tasks.v2/PauseQueueRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/PauseQueueRequest]]]
+    [:client-name
+     [:catn [:client :gcp.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.tasks.v2/Queue}},
+ gcp.tasks/purge-queue
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/PurgeQueue]]]
+    [:request [:catn [:request :gcp.tasks.v2/PurgeQueueRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/PurgeQueueRequest]]]
+    [:client-name
+     [:catn [:client :gcp.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.tasks.v2/Queue}},
+ gcp.tasks/resume-queue
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/ResumeQueue]]]
+    [:request [:catn [:request :gcp.tasks.v2/ResumeQueueRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/ResumeQueueRequest]]]
+    [:client-name
+     [:catn [:client :gcp.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.tasks.v2/Queue}},
+ gcp.tasks/run-task
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/RunTask]]]
+    [:request [:catn [:request :gcp.tasks.v2/RunTaskRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/RunTaskRequest]]]
+    [:client-name
+     [:catn [:client :gcp.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.tasks.v2/Task}},
+ gcp.tasks/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/SetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.tasks/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.tasks/update-cmek-config
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/UpdateCmekConfig]]]
+    [:request
+     [:catn [:request :gcp.tasks.v2/UpdateCmekConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/UpdateCmekConfigRequest]]]]},
+  :returns {:schema :gcp.tasks.v2/CmekConfig}},
+ gcp.tasks/update-queue
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.tasks.core/UpdateQueue]]]
+    [:request [:catn [:request :gcp.tasks.v2/UpdateQueueRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.tasks.core/client]
+      [:request :gcp.tasks.v2/UpdateQueueRequest]]]]},
+  :returns {:schema :gcp.tasks.v2/Queue}}}

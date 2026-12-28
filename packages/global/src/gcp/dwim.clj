@@ -3468,3 +3468,68 @@
                         :failures failures})))
      {:verified total
       :target   target-label})))
+
+(defn- catn-entry-schemas
+  [catn-form]
+  (when (and (vector? catn-form) (= :catn (first catn-form)))
+    (mapv (fn [entry]
+            (cond
+              (and (vector? entry) (= 3 (count entry)) (map? (second entry))) (nth entry 2)
+              (and (vector? entry) (= 2 (count entry))) (second entry)
+              :else :any))
+          (rest catn-form))))
+
+(defn- arity-schema->branches
+  [schema]
+  (cond
+    (and (vector? schema) (= :catn (first schema)))
+    [(or (catn-entry-schemas schema) [])]
+
+    (and (vector? schema) (= :altn (first schema)))
+    (->> (rest schema)
+         (mapcat (fn [child]
+                   (let [branch (if (and (vector? child) (= 2 (count child)) (keyword? (first child)))
+                                  (second child)
+                                  (last child))]
+                     (arity-schema->branches branch))))
+         vec)
+
+    :else [[]]))
+
+(defn- merge-pos-schemas
+  [schemas]
+  (let [uniq (vec (distinct schemas))]
+    (cond
+      (= 1 (count uniq)) (first uniq)
+      (some #{:any} uniq) :any
+      :else (into [:or] uniq))))
+
+(defn- arity-form->input-cat
+  [arity schema]
+  (if (zero? arity)
+    [:cat]
+    (let [branches (arity-schema->branches schema)
+          pos-cats (mapv (fn [idx]
+                           (merge-pos-schemas (keep #(nth % idx nil) branches)))
+                         (range arity))]
+      (into [:cat] pos-cats))))
+
+(defn command->fn-schema
+  "Lazily derives a pure EDN Malli [:function [:=> input output] ...] schema form
+   from a defdwim command map, facade symbol, or var carrying :gcp/contract metadata."
+  [cmd-or-facade]
+  (let [cmd (cond
+              (map? cmd-or-facade) cmd-or-facade
+              (symbol? cmd-or-facade)
+              (or (command-by-facade cmd-or-facade)
+                  (when-let [v (try (resolve cmd-or-facade) (catch Throwable _ nil))]
+                    (when-let [c (:gcp/contract (meta v))]
+                      (assoc c :facade cmd-or-facade))))
+              :else nil)]
+    (when (map? cmd)
+      (let [out-schema (g/return-contract->malli-schema (:returns cmd))
+            arities    (:arities cmd)]
+        (when (seq arities)
+          (into [:function]
+                (for [[arity schema] (sort-by key arities)]
+                  [:=> (arity-form->input-cat arity schema) out-schema])))))))

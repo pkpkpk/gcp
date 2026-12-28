@@ -88,7 +88,7 @@
    :cmd         :gcp.iam-policy.policies.core/CreatePolicyAsync
    :group       :policies
    :semantics   #{:async :create :admin-iam}
-   :returns     {:schema :gcp.iam-policy.v2/Policy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.iam-policy.v2/Policy :metadata :gcp.iam-policy.v2/PolicyOperationMetadata}
    :java/method {:class "com.google.iam.v2.PoliciesClient" :method "createPolicyAsync"}
    :arities     CreatePolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -121,7 +121,7 @@
    :cmd         :gcp.iam-policy.policies.core/DeletePolicyAsync
    :group       :policies
    :semantics   #{:async :destructive :admin-iam}
-   :returns     {:schema :gcp.iam-policy.v2/Policy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.iam-policy.v2/Policy :metadata :gcp.iam-policy.v2/PolicyOperationMetadata}
    :java/method {:class "com.google.iam.v2.PoliciesClient" :method "deletePolicyAsync"}
    :arities     DeletePolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -214,7 +214,7 @@
    :cmd         :gcp.iam-policy.policies.core/UpdatePolicyAsync
    :group       :policies
    :semantics   #{:async :update :admin-iam}
-   :returns     {:schema :gcp.iam-policy.v2/Policy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.iam-policy.v2/Policy :metadata :gcp.iam-policy.v2/PolicyOperationMetadata}
    :java/method {:class "com.google.iam.v2.PoliciesClient" :method "updatePolicyAsync"}
    :arities     UpdatePolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]

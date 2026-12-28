@@ -19,7 +19,8 @@
     "(gcp.logging/create-exclusion nil {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket severity<ERROR\"})"],
    :examples-code
    [";; Create an exclusion using the default logging client\n(gcp.logging/create-exclusion {:exclusion {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket severity<ERROR\"}})"
-    ";; Create an exclusion with an explicit client\n(gcp.logging/create-exclusion nil {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket severity<ERROR\"})"]},
+    ";; Create an exclusion with an explicit client\n(gcp.logging/create-exclusion nil {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket severity<ERROR\"})"],
+   :returns {:schema :gcp.logging/Exclusion}},
   gcp.logging/create-metric
   {:cmd :gcp.logging/MetricCreate,
    :summary "Creates a new logs-based metric in Cloud Logging.",
@@ -31,7 +32,8 @@
     "(gcp.logging/create-metric nil {:name \"severe-errors\" :filter \"severity>=ERROR\"})"],
    :examples-code
    [";; Create a new logs-based metric with a filter for severity >= ERROR\n(gcp.logging/create-metric {:metric {:name \"severe-errors\" :filter \"severity>=ERROR\"}})"
-    ";; Create a metric using an explicit client\n(gcp.logging/create-metric nil {:name \"severe-errors\" :filter \"severity>=ERROR\"})"]},
+    ";; Create a metric using an explicit client\n(gcp.logging/create-metric nil {:name \"severe-errors\" :filter \"severity>=ERROR\"})"],
+   :returns {:schema :gcp.logging/MetricInfo}},
   gcp.logging/create-sink
   {:cmd :gcp.logging/SinkCreate,
    :summary
@@ -46,7 +48,8 @@
    [";; Create a logging sink exporting ERROR logs to a BigQuery dataset\n(gcp.logging/create-sink {:name \"error-logs-sink\" :destination {:type \"DATASET\" :dataset \"error_logs\"} :filter \"severity >= ERROR\"})"],
    :pitfalls
    ["Destination maps require an explicit discriminator type (\"DATASET\", \"BUCKET\", \"LOGGING_BUCKET\", or \"TOPIC\") along with their specific target keys."
-    "The destination resource must exist before sink creation, and proper writer identity permissions must be granted to the sink after creation."]},
+    "The destination resource must exist before sink creation, and proper writer identity permissions must be granted to the sink after creation."],
+   :returns {:schema :gcp.logging/SinkInfo}},
   gcp.logging/delete-exclusion
   {:cmd :gcp.logging/ExclusionDelete,
    :summary "Deletes the requested exclusion by name.",
@@ -58,7 +61,8 @@
    ["(gcp.logging/delete-exclusion \"my_exclusion_name\")"
     "(gcp.logging/delete-exclusion nil \"my_exclusion_name\")"],
    :examples-code
-   ["(gcp.logging/delete-exclusion \"my_exclusion_name\") ;; => true"]},
+   ["(gcp.logging/delete-exclusion \"my_exclusion_name\") ;; => true"],
+   :returns {:schema :boolean}},
   gcp.logging/delete-log
   {:cmd :gcp.logging/LogDelete,
    :summary
@@ -73,7 +77,8 @@
     "(gcp.logging/delete-log \\\" my_log_name \\\" \\\" projects/my_project \\\")"],
    :examples-code
    ["(gcp.logging/delete-log \"my_log_name\")"
-    "(gcp.logging/delete-log \"my_log_name\" {:folder \"my_folder\" :log \"my_log_name\"})"]},
+    "(gcp.logging/delete-log \"my_log_name\" {:folder \"my_folder\" :log \"my_log_name\"})"],
+   :returns {:schema :boolean}},
   gcp.logging/delete-metric
   {:cmd :gcp.logging/MetricDelete,
    :summary "Deletes the requested logs metric.",
@@ -84,7 +89,8 @@
    ["(gcp.logging/delete-metric \"my_metric_name\")"
     "(gcp.logging/delete-metric {:name \"my_metric_name\"})"],
    :examples-code
-   ["(gcp.logging/delete-metric \"my_metric_name\") ;; => true"]},
+   ["(gcp.logging/delete-metric \"my_metric_name\") ;; => true"],
+   :returns {:schema :boolean}},
   gcp.logging/delete-sink
   {:cmd :gcp.logging/SinkDelete,
    :summary
@@ -96,7 +102,8 @@
    ["(gcp.logging/delete-sink \"my-sink\")"
     "(gcp.logging/delete-sink nil \"my-sink\")"],
    :examples-code
-   [";; Delete a logging sink by name\n(gcp.logging/delete-sink \"my-sink\")\n;; => true"]},
+   [";; Delete a logging sink by name\n(gcp.logging/delete-sink \"my-sink\")\n;; => true"],
+   :returns {:schema :boolean}},
   gcp.logging/flush
   {:cmd :gcp.logging/Flush,
    :summary "Flushes any pending asynchronous logging writes.",
@@ -107,7 +114,8 @@
    ["(gcp.logging/flush)" "(gcp.logging/flush {:logging nil})"],
    :examples-code
    [";; Flush pending asynchronous log writes using the default client\n(gcp.logging/flush)"
-    ";; Flush using an explicit client configuration map\n(gcp.logging/flush {:logging {:projectId \"my-gcp-project\"}})"]},
+    ";; Flush using an explicit client configuration map\n(gcp.logging/flush {:logging {:projectId \"my-gcp-project\"}})"],
+   :returns {:schema :nil}},
   gcp.logging/get-exclusion
   {:cmd :gcp.logging/ExclusionGet,
    :summary
@@ -119,7 +127,8 @@
    ["(gcp.logging/get-exclusion \"my_exclusion_name\")"
     "(gcp.logging/get-exclusion nil \"my_exclusion_name\")"],
    :examples-code
-   ["(gcp.logging/get-exclusion \"my_exclusion_name\") ;; => exclusion map or nil"]},
+   ["(gcp.logging/get-exclusion \"my_exclusion_name\") ;; => exclusion map or nil"],
+   :returns {:schema :gcp.logging/Exclusion, :nullable? true}},
   gcp.logging/get-flush-severity
   {:cmd :gcp.logging/FlushSeverityGet,
    :java/method
@@ -132,7 +141,8 @@
    ["(gcp.logging/get-flush-severity)"
     "(gcp.logging/get-flush-severity {})"],
    :examples-code
-   [";; Get the flush severity using the default logging client\n(gcp.logging/get-flush-severity)\n;; => #object[com.google.cloud.logging.Severity ...]"]},
+   [";; Get the flush severity using the default logging client\n(gcp.logging/get-flush-severity)\n;; => #object[com.google.cloud.logging.Severity ...]"],
+   :returns {:schema :string}},
   gcp.logging/get-metric
   {:cmd :gcp.logging/MetricGet,
    :summary
@@ -145,7 +155,8 @@
     "(gcp.logging/get-metric {:name \"my_metric_name\"})"],
    :examples-code
    ["(gcp.logging/get-metric \"my_metric_name\") ;; => #object[com.google.cloud.logging.Metric ...]"
-    "(gcp.logging/get-metric {:name \"my_metric_name\"}) ;; => #object[com.google.cloud.logging.Metric ...]"]},
+    "(gcp.logging/get-metric {:name \"my_metric_name\"}) ;; => #object[com.google.cloud.logging.Metric ...]"],
+   :returns {:schema :gcp.logging/MetricInfo, :nullable? true}},
   gcp.logging/get-sink
   {:cmd :gcp.logging/SinkGet,
    :summary "Returns the requested logging sink, or nil if not found.",
@@ -158,7 +169,8 @@
    ["(gcp.logging/get-sink \"my-sink\")"
     "(gcp.logging/get-sink {:name \"my-sink\"})"],
    :examples-code
-   ["(gcp.logging/get-sink \"my-sink\") ;; => #com.google.cloud.logging.Sink{...}"]},
+   ["(gcp.logging/get-sink \"my-sink\") ;; => #com.google.cloud.logging.Sink{...}"],
+   :returns {:schema :gcp.logging/SinkInfo, :nullable? true}},
   gcp.logging/get-write-synchronicity
   {:cmd :gcp.logging/WriteSynchronicityGet,
    :summary
@@ -166,7 +178,8 @@
    :java/method
    {:class "com.google.cloud.logging.Logging",
     :method "getWriteSynchronicity"},
-   :semantics #{:pure-local :read-only}},
+   :semantics #{:pure-local :read-only},
+   :returns {:schema :string}},
   gcp.logging/list-MRDs
   {:cmd :gcp.logging/MonitoredResourceDescriptorList,
    :summary
@@ -180,7 +193,11 @@
     "(gcp.logging/list-MRDs {:pageSize 100})"],
    :examples-code
    ["(gcp.logging/list-MRDs {:pageSize 100})"
-    "; => #object[com.google.cloud.PageImpl ...]"]},
+    "; => #object[com.google.cloud.PageImpl ...]"],
+   :returns
+   {:collection :lazy-seq,
+    :schema
+    :gcp.foreign.com.google.cloud/MonitoredResourceDescriptor}},
   gcp.logging/list-exclusions
   {:cmd :gcp.logging/ExclusionList,
    :summary
@@ -193,7 +210,8 @@
    ["(gcp.logging/list-exclusions)"
     "(gcp.logging/list-exclusions {:pageSize 100})"],
    :examples-code
-   [";; List exclusions with a specified page size\n(gcp.logging/list-exclusions {:pageSize 100})"]},
+   [";; List exclusions with a specified page size\n(gcp.logging/list-exclusions {:pageSize 100})"],
+   :returns {:collection :lazy-seq, :schema :gcp.logging/Exclusion}},
   gcp.logging/list-log-entries
   {:cmd :gcp.logging/LogEntryList,
    :summary
@@ -209,7 +227,8 @@
    ["(gcp.logging/list-log-entries)"
     "(gcp.logging/list-log-entries {:filter \"logName=projects/my-project/logs/my-log\" :pageSize 50})"],
    :examples-code
-   [";; List log entries with a custom filter and page size\n(gcp.logging/list-log-entries {:filter \"severity>=ERROR\" :pageSize 10})"]},
+   [";; List log entries with a custom filter and page size\n(gcp.logging/list-log-entries {:filter \"severity>=ERROR\" :pageSize 10})"],
+   :returns {:collection :lazy-seq, :schema :gcp.logging/LogEntry}},
   gcp.logging/list-logs
   {:cmd :gcp.logging/LogList,
    :summary
@@ -223,7 +242,8 @@
    ["(gcp.logging/list-logs)"
     "(gcp.logging/list-logs {:pageSize 100})"],
    :examples-code
-   [";; List log names with a specified page size\n(gcp.logging/list-logs {:pageSize 100})"]},
+   [";; List log names with a specified page size\n(gcp.logging/list-logs {:pageSize 100})"],
+   :returns {:collection :lazy-seq, :schema :string, :nullable? true}},
   gcp.logging/list-metrics
   {:cmd :gcp.logging/MetricList,
    :summary
@@ -239,7 +259,8 @@
     "(gcp.logging/list-metrics nil {:pageSize 50})"],
    :examples-code
    ["(-> (gcp.logging/list-metrics {:pageSize 100}) .iterateAll seq)"
-    "(gcp.logging/list-metrics nil {:pageSize 10 :pageToken \"token-abc\"})"]},
+    "(gcp.logging/list-metrics nil {:pageSize 10 :pageToken \"token-abc\"})"],
+   :returns {:collection :lazy-seq, :schema :gcp.logging/MetricInfo}},
   gcp.logging/list-sinks
   {:cmd :gcp.logging/SinkList,
    :summary
@@ -254,7 +275,8 @@
     "(gcp.logging/list-sinks {:pageSize 100})"],
    :examples-code
    [";; List sinks with default options\n(gcp.logging/list-sinks)"
-    ";; List sinks with pagination size specified\n(gcp.logging/list-sinks {:pageSize 100})"]},
+    ";; List sinks with pagination size specified\n(gcp.logging/list-sinks {:pageSize 100})"],
+   :returns {:collection :lazy-seq, :schema :gcp.logging/SinkInfo}},
   gcp.logging/populate-metadata
   {:cmd :gcp.logging/PopulateMetadata,
    :summary
@@ -267,7 +289,8 @@
    ["(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\"com.example.Exclude\"] :resource {:type \"global\" :labels {}}})"
     "(gcp.logging/populate-metadata [] {:type \"global\" :labels {}} [\"com.example.Exclude\"])"],
    :examples-code
-   [";; Populate metadata for log entries using a map command\n(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\"com.example.Exclude\"] :resource {:type \"global\" :labels {}}})"]},
+   [";; Populate metadata for log entries using a map command\n(gcp.logging/populate-metadata {:entries [] :exclusionPaths [\"com.example.Exclude\"] :resource {:type \"global\" :labels {}}})"],
+   :returns {:collection :lazy-seq, :schema :gcp.logging/LogEntry}},
   gcp.logging/set-flush-severity
   {:cmd :gcp.logging/FlushSeveritySet,
    :summary
@@ -284,7 +307,8 @@
     "(gcp.logging/set-flush-severity {:severity \"ERROR\"})"],
    :examples-code
    [";; Set flush severity to ERROR for the default client\n(gcp.logging/set-flush-severity \"ERROR\")"
-    ";; Set flush severity using a command map with a specific client\n(gcp.logging/set-flush-severity {:logging nil :severity \"WARNING\"})"]},
+    ";; Set flush severity using a command map with a specific client\n(gcp.logging/set-flush-severity {:logging nil :severity \"WARNING\"})"],
+   :returns {:schema :nil}},
   gcp.logging/set-write-synchronicity
   {:cmd :gcp.logging/WriteSynchronicitySet,
    :summary
@@ -292,7 +316,8 @@
    :java/method
    {:class "com.google.cloud.logging.Logging",
     :method "setWriteSynchronicity"},
-   :semantics #{:update :pure-local}},
+   :semantics #{:update :pure-local},
+   :returns {:schema :nil}},
   gcp.logging/tail-log-entries
   {:cmd :gcp.logging/LogEntryTail,
    :summary
@@ -308,7 +333,10 @@
    ["(gcp.logging/tail-log-entries {:project \"my_project_id\"})"
     "(gcp.logging/tail-log-entries nil {:filter \"severity >= ERROR\"})"],
    :examples-code
-   ["(let [stream (gcp.logging/tail-log-entries {:project \"my_project_id\"})]\n   ;; iterate through the LogEntryServerStream\n   (.iterator stream))"]},
+   ["(let [stream (gcp.logging/tail-log-entries {:project \"my_project_id\"})]\n   ;; iterate through the LogEntryServerStream\n   (.iterator stream))"],
+   :returns
+   {:handle true,
+    :class com.google.cloud.logging.LogEntryServerStream}},
   gcp.logging/update-exclusion
   {:cmd :gcp.logging/ExclusionUpdate,
    :summary
@@ -326,7 +354,8 @@
     ";; Update an exclusion using an explicit client (or nil for default)\n(gcp.logging/update-exclusion nil {:name \"my-exclusion\" :filter \"resource.type=gcs_bucket\" :description \"Updated description\"})"],
    :pitfalls
    ["The name and filter properties are required when updating an exclusion."
-    "Requires roles/logging.admin or equivalent IAM permissions."]},
+    "Requires roles/logging.admin or equivalent IAM permissions."],
+   :returns {:schema :gcp.logging/Exclusion}},
   gcp.logging/update-metric
   {:cmd :gcp.logging/MetricUpdate,
    :summary
@@ -340,7 +369,8 @@
    ["(gcp.logging/update-metric {:metric {:name \"my-metric\" :filter \"severity>=ERROR\"}})"
     "(gcp.logging/update-metric nil {:name \"my-metric\" :filter \"severity>=ERROR\"})"],
    :examples-code
-   [";; Update or create a logs-based metric\n(gcp.logging/update-metric {:metric {:name \"severe-errors\" :filter \"severity>=ERROR\" :description \"Updated description\"}})"]},
+   [";; Update or create a logs-based metric\n(gcp.logging/update-metric {:metric {:name \"severe-errors\" :filter \"severity>=ERROR\" :description \"Updated description\"}})"],
+   :returns {:schema :gcp.logging/MetricInfo}},
   gcp.logging/update-sink
   {:cmd :gcp.logging/SinkUpdate,
    :summary
@@ -358,15 +388,17 @@
     "(gcp.logging/update-sink {:projectId \"my-project-id\"} {:name \"my-sink\", :destination {:type \"DATASET\", :dataset \"my_dataset\"}, :filter \"severity>=ERROR\"})"],
    :examples-code
    [";; Update an existing sink filter and destination\n(gcp.logging/update-sink\n {:name \"my-sink\"\n  :destination {:type \"DATASET\", :dataset \"my_dataset\"}\n  :filter \"severity>=ERROR\"})"
-    ";; Update a sink using explicit client options\n(gcp.logging/update-sink\n {:projectId \"my-project-id\"}\n {:name \"my-sink\"\n  :destination {:type \"TOPIC\", :topic \"my-topic\"}\n  :filter \"severity>=WARNING\"})"]},
+    ";; Update a sink using explicit client options\n(gcp.logging/update-sink\n {:projectId \"my-project-id\"}\n {:name \"my-sink\"\n  :destination {:type \"TOPIC\", :topic \"my-topic\"}\n  :filter \"severity>=WARNING\"})"],
+   :returns {:schema :gcp.logging/SinkInfo}},
   gcp.logging/write
   {:cmd :gcp.logging/LogEntryWrite,
    :summary
    "Sends one or more log entries to Cloud Logging, optionally specifying a client, write options, or log name.",
    :java/method
    {:class "com.google.cloud.logging.Logging", :method "write"},
-   :semantics #{:create :sync :blocking}}},
+   :semantics #{:create :sync :blocking},
+   :returns {:schema :nil}}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "007d9797-0b96-5b37-a108-875cfb9821ae"}}
+  :hash "2a570fb7-e7c3-568e-abc6-98e995a530ec"}}

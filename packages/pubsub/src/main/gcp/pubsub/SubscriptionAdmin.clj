@@ -362,6 +362,7 @@
 (dwim/defdwim ->SubscriptionList
               {:facade    gcp.pubsub/list-subscriptions
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionList
+               :returns   {:collection :lazy-seq, :schema :gcp.pubsub.v1/Subscription}
                :arities   SubscriptionList-arities
                :normalize (fn [{:keys [cmd client project projectName request]}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionList))
@@ -400,6 +401,7 @@
 (dwim/defdwim ->SubscriptionGet
               {:facade    gcp.pubsub/get-subscription
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionGet
+               :returns   {:schema :gcp.pubsub.v1/Subscription, :nullable? true}
                :arities   SubscriptionGet-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionGet))
@@ -452,6 +454,7 @@
 (dwim/defdwim ->SubscriptionCreate
               {:facade    gcp.pubsub/create-subscription
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate
+               :returns   {:schema :gcp.pubsub.v1/Subscription}
                :arities   SubscriptionCreate-arities
                :normalize (fn [{:keys [cmd client project topic pushConfig ackDeadlineSeconds request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate))
@@ -500,6 +503,7 @@
 (dwim/defdwim ->SubscriptionDelete
               {:facade    gcp.pubsub/delete-subscription
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete
+               :returns   {:schema :nil}
                :arities   SubscriptionDelete-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete))
@@ -557,6 +561,7 @@
 (dwim/defdwim ->SubscriptionUpdate
               {:facade    gcp.pubsub/update-subscription
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionUpdate
+               :returns   {:schema :gcp.pubsub.v1/Subscription}
                :arities   SubscriptionUpdate-arities
                :normalize (fn [{:keys [cmd client request subscription updateMask]}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionUpdate))
@@ -605,6 +610,7 @@
 (dwim/defdwim ->SubscriptionPull
               {:facade    gcp.pubsub/pull
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionPull
+               :returns   {:schema :gcp.pubsub.v1/PullResponse}
                :arities   SubscriptionPull-arities
                :normalize (fn [{:keys [cmd client request maxMessages returnImmediately] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionPull))
@@ -647,6 +653,7 @@
 (dwim/defdwim ->SubscriptionAcknowledge
               {:facade    gcp.pubsub/acknowledge
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionAcknowledge
+               :returns   {:schema :nil}
                :arities   SubscriptionAcknowledge-arities
                :normalize (fn [{:keys [cmd client request ackIds] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionAcknowledge))
@@ -687,6 +694,7 @@
 (dwim/defdwim ->SubscriptionModifyAckDeadline
               {:facade    gcp.pubsub/modify-ack-deadline
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyAckDeadline
+               :returns   {:schema :nil}
                :arities   SubscriptionModifyAckDeadline-arities
                :normalize (fn [{:keys [cmd client request ackIds ackDeadlineSeconds] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyAckDeadline))
@@ -725,6 +733,7 @@
 (dwim/defdwim ->SubscriptionModifyPushConfig
               {:facade    gcp.pubsub/modify-push-config
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyPushConfig
+               :returns   {:schema :nil}
                :arities   SubscriptionModifyPushConfig-arities
                :normalize (fn [{:keys [cmd client request pushConfig] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyPushConfig))
@@ -757,6 +766,7 @@
 (dwim/defdwim ->SnapshotList
               {:facade    gcp.pubsub/list-snapshots
                :cmd       :gcp.pubsub.SubscriptionAdmin/SnapshotList
+               :returns   {:collection :lazy-seq, :schema :gcp.pubsub.v1/Snapshot}
                :arities   SnapshotList-arities
                :normalize (fn [{:keys [cmd client project projectName request]}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SnapshotList))
@@ -795,6 +805,7 @@
 (dwim/defdwim ->SnapshotGet
               {:facade    gcp.pubsub/get-snapshot
                :cmd       :gcp.pubsub.SubscriptionAdmin/SnapshotGet
+               :returns   {:schema :gcp.pubsub.v1/Snapshot, :nullable? true}
                :arities   SnapshotGet-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SnapshotGet))
@@ -834,6 +845,7 @@
 (dwim/defdwim ->SnapshotCreate
               {:facade    gcp.pubsub/create-snapshot
                :cmd       :gcp.pubsub.SubscriptionAdmin/SnapshotCreate
+               :returns   {:schema :gcp.pubsub.v1/Snapshot}
                :arities   SnapshotCreate-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SnapshotCreate))
@@ -869,6 +881,7 @@
 (dwim/defdwim ->SnapshotUpdate
               {:facade    gcp.pubsub/update-snapshot
                :cmd       :gcp.pubsub.SubscriptionAdmin/SnapshotUpdate
+               :returns   {:schema :gcp.pubsub.v1/Snapshot}
                :arities   SnapshotUpdate-arities
                :normalize (fn [{:keys [cmd client request snapshot updateMask]}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SnapshotUpdate))
@@ -907,6 +920,7 @@
 (dwim/defdwim ->SnapshotDelete
               {:facade    gcp.pubsub/delete-snapshot
                :cmd       :gcp.pubsub.SubscriptionAdmin/SnapshotDelete
+               :returns   {:schema :nil}
                :arities   SnapshotDelete-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SnapshotDelete))
@@ -939,6 +953,7 @@
 (dwim/defdwim ->SubscriptionSeek
               {:facade    gcp.pubsub/seek
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionSeek
+               :returns   {:schema :gcp.pubsub.v1/SeekResponse}
                :arities   SubscriptionSeek-arities
                :normalize (fn [{:keys [cmd client request time] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionSeek))
@@ -976,6 +991,7 @@
 (dwim/defdwim ->SubscriptionGetIamPolicy
               {:facade    gcp.pubsub/get-subscription-iam-policy
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionGetIamPolicy
+               :returns   {:schema :gcp.foreign.com.google.iam.v1/Policy}
                :arities   SubscriptionGetIamPolicy-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionGetIamPolicy))
@@ -1012,6 +1028,7 @@
 (dwim/defdwim ->SubscriptionSetIamPolicy
               {:facade    gcp.pubsub/set-subscription-iam-policy
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionSetIamPolicy
+               :returns   {:schema :gcp.foreign.com.google.iam.v1/Policy}
                :arities   SubscriptionSetIamPolicy-arities
                :normalize (fn [{:keys [cmd client request policy] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionSetIamPolicy))
@@ -1049,6 +1066,7 @@
 (dwim/defdwim ->SubscriptionTestIamPermissions
               {:facade    gcp.pubsub/test-subscription-iam-permissions
                :cmd       :gcp.pubsub.SubscriptionAdmin/SubscriptionTestIamPermissions
+               :returns   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}
                :arities   SubscriptionTestIamPermissions-arities
                :normalize (fn [{:keys [cmd client request permissions] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SubscriptionAdmin/SubscriptionTestIamPermissions))

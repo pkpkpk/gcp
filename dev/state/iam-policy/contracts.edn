@@ -1,0 +1,528 @@
+{gcp.iam-policy.access-policies/create-access-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v3/CreateAccessPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.access-policies.core/client]
+      [:request :gcp.iam-policy.v3/CreateAccessPolicyRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.iam-policy.v3/AccessPolicy,
+   :metadata :gcp.iam-policy.v3/OperationMetadata}},
+ gcp.iam-policy.access-policies/delete-access-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v3/DeleteAccessPolicyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.access-policies.core/client]
+      [:request :gcp.iam-policy.v3/DeleteAccessPolicyRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.iam-policy.access-policies.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.iam-policy.v3/OperationMetadata}},
+ gcp.iam-policy.access-policies/get-access-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.iam-policy.access-policies.core/GetAccessPolicy]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v3/GetAccessPolicyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.access-policies.core/client]
+      [:request :gcp.iam-policy.v3/GetAccessPolicyRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.iam-policy.access-policies.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.iam-policy.v3/AccessPolicy}},
+ gcp.iam-policy.access-policies/list-access-policies
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.iam-policy.access-policies.core/ListAccessPolicies]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v3/ListAccessPoliciesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.access-policies.core/client]
+      [:request :gcp.iam-policy.v3/ListAccessPoliciesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.iam-policy.access-policies.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.iam-policy.v3/AccessPolicy}},
+ gcp.iam-policy.access-policies/search-access-policy-bindings
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.access-policies.core/SearchAccessPolicyBindings]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-policy.v3/SearchAccessPolicyBindingsRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.access-policies.core/client]
+      [:request :gcp.iam-policy.v3/SearchAccessPolicyBindingsRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.iam-policy.access-policies.core/client]
+      [:name :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.iam-policy.v3/PolicyBinding}},
+ gcp.iam-policy.access-policies/update-access-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v3/UpdateAccessPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.access-policies.core/client]
+      [:request :gcp.iam-policy.v3/UpdateAccessPolicyRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.iam-policy.v3/AccessPolicy,
+   :metadata :gcp.iam-policy.v3/OperationMetadata}},
+ gcp.iam-policy.policies/create-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.iam-policy.policies.core/CreatePolicyAsync]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v2/CreatePolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policies.core/client]
+      [:request :gcp.iam-policy.v2/CreatePolicyRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.iam-policy.v2/Policy,
+   :metadata :gcp.iam-policy.v2/PolicyOperationMetadata}},
+ gcp.iam-policy.policies/delete-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.iam-policy.policies.core/DeletePolicyAsync]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v2/DeletePolicyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policies.core/client]
+      [:request :gcp.iam-policy.v2/DeletePolicyRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.iam-policy.policies.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.iam-policy.v2/Policy,
+   :metadata :gcp.iam-policy.v2/PolicyOperationMetadata}},
+ gcp.iam-policy.policies/get-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-policy.policies.core/GetPolicy]]]
+    [:request [:catn [:request :gcp.iam-policy.v2/GetPolicyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policies.core/client]
+      [:request :gcp.iam-policy.v2/GetPolicyRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.iam-policy.policies.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.iam-policy.v2/Policy}},
+ gcp.iam-policy.policies/list-policies
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-policy.policies.core/ListPolicies]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v2/ListPoliciesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policies.core/client]
+      [:request :gcp.iam-policy.v2/ListPoliciesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.iam-policy.policies.core/client]
+      [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.iam-policy.v2/Policy}},
+ gcp.iam-policy.policies/update-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.iam-policy.policies.core/UpdatePolicyAsync]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v2/UpdatePolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policies.core/client]
+      [:request :gcp.iam-policy.v2/UpdatePolicyRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.iam-policy.v2/Policy,
+   :metadata :gcp.iam-policy.v2/PolicyOperationMetadata}},
+ gcp.iam-policy.policy-bindings/create-policy-binding-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-policy.v3/CreatePolicyBindingRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policy-bindings.core/client]
+      [:request :gcp.iam-policy.v3/CreatePolicyBindingRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.iam-policy.v3/PolicyBinding,
+   :metadata :gcp.iam-policy.v3/OperationMetadata}},
+ gcp.iam-policy.policy-bindings/delete-policy-binding-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v3/DeletePolicyBindingRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policy-bindings.core/client]
+      [:request :gcp.iam-policy.v3/DeletePolicyBindingRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.iam-policy.policy-bindings.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.iam-policy.v3/OperationMetadata}},
+ gcp.iam-policy.policy-bindings/get-policy-binding
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.iam-policy.policy-bindings.core/GetPolicyBinding]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v3/GetPolicyBindingRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policy-bindings.core/client]
+      [:request :gcp.iam-policy.v3/GetPolicyBindingRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.iam-policy.policy-bindings.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.iam-policy.v3/PolicyBinding}},
+ gcp.iam-policy.policy-bindings/list-policy-bindings
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.iam-policy.policy-bindings.core/ListPolicyBindings]]]
+    [:request
+     [:catn [:request :gcp.iam-policy.v3/ListPolicyBindingsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policy-bindings.core/client]
+      [:request :gcp.iam-policy.v3/ListPolicyBindingsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.iam-policy.policy-bindings.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.iam-policy.v3/PolicyBinding}},
+ gcp.iam-policy.policy-bindings/search-target-policy-bindings
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.policy-bindings.core/SearchTargetPolicyBindings]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.iam-policy.v3/SearchTargetPolicyBindingsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policy-bindings.core/client]
+      [:request :gcp.iam-policy.v3/SearchTargetPolicyBindingsRequest]]]
+    [:parent-target [:catn [:parent :string] [:target :string]]]],
+   3
+   [:altn
+    [:client-parent-target
+     [:catn
+      [:client :gcp.iam-policy.policy-bindings.core/client]
+      [:parent :string]
+      [:target :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.iam-policy.v3/PolicyBinding}},
+ gcp.iam-policy.policy-bindings/update-policy-binding-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-policy.v3/UpdatePolicyBindingRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-policy.policy-bindings.core/client]
+      [:request :gcp.iam-policy.v3/UpdatePolicyBindingRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.iam-policy.v3/PolicyBinding,
+   :metadata :gcp.iam-policy.v3/OperationMetadata}},
+ gcp.iam-policy.principal-access-boundary-policies/create-principal-access-boundary-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.iam-policy.v3/CreatePrincipalAccessBoundaryPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client
+       :gcp.iam-policy.principal-access-boundary-policies.core/client]
+      [:request
+       :gcp.iam-policy.v3/CreatePrincipalAccessBoundaryPolicyRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy,
+   :metadata :gcp.iam-policy.v3/OperationMetadata}},
+ gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.iam-policy.v3/DeletePrincipalAccessBoundaryPolicyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client
+       :gcp.iam-policy.principal-access-boundary-policies.core/client]
+      [:request
+       :gcp.iam-policy.v3/DeletePrincipalAccessBoundaryPolicyRequest]]]
+    [:client-name
+     [:catn
+      [:client
+       :gcp.iam-policy.principal-access-boundary-policies.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.iam-policy.v3/OperationMetadata}},
+ gcp.iam-policy.principal-access-boundary-policies/get-principal-access-boundary-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.iam-policy.v3/GetPrincipalAccessBoundaryPolicyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client
+       :gcp.iam-policy.principal-access-boundary-policies.core/client]
+      [:request
+       :gcp.iam-policy.v3/GetPrincipalAccessBoundaryPolicyRequest]]]
+    [:client-name
+     [:catn
+      [:client
+       :gcp.iam-policy.principal-access-boundary-policies.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy}},
+ gcp.iam-policy.principal-access-boundary-policies/list-principal-access-boundary-policies
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.iam-policy.v3/ListPrincipalAccessBoundaryPoliciesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client
+       :gcp.iam-policy.principal-access-boundary-policies.core/client]
+      [:request
+       :gcp.iam-policy.v3/ListPrincipalAccessBoundaryPoliciesRequest]]]
+    [:client-parent
+     [:catn
+      [:client
+       :gcp.iam-policy.principal-access-boundary-policies.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy}},
+ gcp.iam-policy.principal-access-boundary-policies/search-principal-access-boundary-policy-bindings
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.principal-access-boundary-policies.core/SearchPrincipalAccessBoundaryPolicyBindings]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.iam-policy.v3/SearchPrincipalAccessBoundaryPolicyBindingsRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client
+       :gcp.iam-policy.principal-access-boundary-policies.core/client]
+      [:request
+       :gcp.iam-policy.v3/SearchPrincipalAccessBoundaryPolicyBindingsRequest]]]
+    [:client-name
+     [:catn
+      [:client
+       :gcp.iam-policy.principal-access-boundary-policies.core/client]
+      [:name :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.iam-policy.v3/PolicyBinding}},
+ gcp.iam-policy.principal-access-boundary-policies/update-principal-access-boundary-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.iam-policy.v3/UpdatePrincipalAccessBoundaryPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client
+       :gcp.iam-policy.principal-access-boundary-policies.core/client]
+      [:request
+       :gcp.iam-policy.v3/UpdatePrincipalAccessBoundaryPolicyRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy,
+   :metadata :gcp.iam-policy.v3/OperationMetadata}}}

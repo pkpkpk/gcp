@@ -21,7 +21,8 @@
    ["(gcp.storage.transfer-manager/download-blobs {:blobs [{:blobId {:bucket \"my-bucket\" :name \"file.txt\"}}] :config {:bucketName \"my-bucket\" :downloadDirectory \"/tmp/downloads\"}})"
     "(gcp.storage.transfer-manager/download-blobs [{:blobId {:bucket \"my-bucket\" :name \"file.txt\"}}] {:bucketName \"my-bucket\" :downloadDirectory \"/tmp/downloads\"})"],
    :examples-code
-   [";; Download multiple blobs in parallel using a command map\n(gcp.storage.transfer-manager/download-blobs\n  {:blobs [{:blobId {:bucket \"my-bucket\" :name \"file1.txt\"}}\n           {:blobId {:bucket \"my-bucket\" :name \"file2.txt\"}}]\n   :config {:bucketName \"my-bucket\"\n            :downloadDirectory \"/tmp/downloads\"}})\n;; => #object[com.google.cloud.storage.transfermanager.DownloadJob ...]"]},
+   [";; Download multiple blobs in parallel using a command map\n(gcp.storage.transfer-manager/download-blobs\n  {:blobs [{:blobId {:bucket \"my-bucket\" :name \"file1.txt\"}}\n           {:blobId {:bucket \"my-bucket\" :name \"file2.txt\"}}]\n   :config {:bucketName \"my-bucket\"\n            :downloadDirectory \"/tmp/downloads\"}})\n;; => #object[com.google.cloud.storage.transfermanager.DownloadJob ...]"],
+   :returns {:schema :gcp.storage.transfermanager/DownloadJob}},
   gcp.storage.transfer-manager/upload-files
   {:cmd :gcp.storage.transfer-manager.core/UploadFiles,
    :summary
@@ -37,8 +38,9 @@
    ["(gcp.storage.transfer-manager/upload-files {:files [\"/path/to/file.txt\"] :config {:bucketName \"my-bucket\"}})"
     "(gcp.storage.transfer-manager/upload-files [\"/path/to/file.txt\"] {:bucketName \"my-bucket\"})"],
    :examples-code
-   [";; Upload a list of files in parallel using default TransferManager settings\n(gcp.storage.transfer-manager/upload-files [\"/path/to/file.txt\"] {:bucketName \"my-bucket\"})"]}},
+   [";; Upload a list of files in parallel using default TransferManager settings\n(gcp.storage.transfer-manager/upload-files [\"/path/to/file.txt\"] {:bucketName \"my-bucket\"})"],
+   :returns {:schema :gcp.storage.transfermanager/UploadJob}}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0c3c2b48-dd68-5cec-84fc-dbc26e9433d2"}}
+  :hash "35b6c7a1-30a9-56c0-aee7-266df34e91a1"}}

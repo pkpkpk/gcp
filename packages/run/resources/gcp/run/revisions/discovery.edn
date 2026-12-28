@@ -8,9 +8,9 @@
    :group :revisions,
    :semantics #{:async :destructive},
    :returns
-   {:schema :gcp.run.v2/Revision,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Revision)"},
+   {:future :operation-future,
+    :schema :gcp.run.v2/Revision,
+    :metadata :gcp.run.v2/Revision},
    :java/method
    {:class "com.google.cloud.run.v2.RevisionsClient",
     :method "deleteRevisionAsync"},
@@ -48,7 +48,7 @@
   {:cmd :gcp.run.revisions.core/ListRevisions,
    :group :revisions,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.run.v2/Revision},
+   :returns {:collection :lazy-seq, :schema :gcp.run.v2/Revision},
    :java/method
    {:class "com.google.cloud.run.v2.RevisionsClient",
     :method "listRevisions"},
@@ -65,4 +65,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "35636d22-4187-5c42-b0cb-6c1c5f473bbe"}}
+  :hash "048d6cf4-61a6-5ff3-91cb-d6689c6baba2"}}

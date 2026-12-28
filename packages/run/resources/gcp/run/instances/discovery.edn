@@ -8,9 +8,9 @@
    :group :instances,
    :semantics #{:async :create},
    :returns
-   {:schema :gcp.run.v2/Instance,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance)"},
+   {:future :operation-future,
+    :schema :gcp.run.v2/Instance,
+    :metadata :gcp.run.v2/Instance},
    :java/method
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "createInstanceAsync"},
@@ -33,9 +33,9 @@
    :group :instances,
    :semantics #{:async :destructive},
    :returns
-   {:schema :gcp.run.v2/Instance,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance)"},
+   {:future :operation-future,
+    :schema :gcp.run.v2/Instance,
+    :metadata :gcp.run.v2/Instance},
    :java/method
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "deleteInstanceAsync"},
@@ -92,7 +92,7 @@
   {:cmd :gcp.run.instances.core/ListInstances,
    :group :instances,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.run.v2/Instance},
+   :returns {:collection :lazy-seq, :schema :gcp.run.v2/Instance},
    :java/method
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "listInstances"},
@@ -130,9 +130,9 @@
    :group :instances,
    :semantics #{:async :update},
    :returns
-   {:schema :gcp.run.v2/Instance,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance)"},
+   {:future :operation-future,
+    :schema :gcp.run.v2/Instance,
+    :metadata :gcp.run.v2/Instance},
    :java/method
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "startInstanceAsync"},
@@ -154,9 +154,9 @@
    :group :instances,
    :semantics #{:async :update},
    :returns
-   {:schema :gcp.run.v2/Instance,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance)"},
+   {:future :operation-future,
+    :schema :gcp.run.v2/Instance,
+    :metadata :gcp.run.v2/Instance},
    :java/method
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "stopInstanceAsync"},
@@ -196,9 +196,9 @@
    :group :instances,
    :semantics #{:async :update},
    :returns
-   {:schema :gcp.run.v2/Instance,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance)"},
+   {:future :operation-future,
+    :schema :gcp.run.v2/Instance,
+    :metadata :gcp.run.v2/Instance},
    :java/method
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "updateInstanceAsync"},
@@ -221,4 +221,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2604b5cf-4497-5dd2-b0a3-97d840b82a9b"}}
+  :hash "0a288950-71c6-5cd2-91ad-ea046ff12ac7"}}

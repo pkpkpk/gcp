@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.principal-access-boundary-policies
-  {:gcp.dev/facade-hash "0286e510-8f48-5a25-8bc8-aa8fc7ac1283"}
+  {:gcp.dev/facade-hash "0fe5201f-baae-56d9-a772-701fb544f651"}
   (:require
    [gcp.iam-policy.principal-access-boundary-policies.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -47,7 +48,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/CreatePrincipalAccessBoundaryPolicyRequest — Request message for CreatePrincipalAccessBoundaryPolicyRequest method.
 
 Returns:
-  :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
+  wrapped OperationFuture (@fut -> :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
 
 Examples:
   ;; Create a principal access boundary policy asynchronously
@@ -61,6 +62,7 @@ See Also:
   Schemas:      (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.principal-access-boundary-policies.core/client {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/CreatePrincipalAccessBoundaryPolicyRequest {:depth 2})
+                (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/OperationMetadata {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync <args>)
@@ -68,8 +70,13 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreatePrincipalAccessBoundaryPolicyAsync (vec args))))
+  {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync}
+  ([cmd]
+   (g/check-return! (:returns core/CreatePrincipalAccessBoundaryPolicyAsync-command)
+                    (core/execute! (core/->CreatePrincipalAccessBoundaryPolicyAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreatePrincipalAccessBoundaryPolicyAsync-command)
+                    (core/execute! (core/->CreatePrincipalAccessBoundaryPolicyAsync [client request])))))
 
 (defn delete-principal-access-boundary-policy-async
   "Deletes a principal access boundary policy asynchronously, returning a wrapped OperationFuture (@fut yields nil).
@@ -99,7 +106,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/DeletePrincipalAccessBoundaryPolicyRequest — Request message for DeletePrincipalAccessBoundaryPolicy method.
 
 Returns:
-  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
 
 Examples:
   ;; Delete a principal access boundary policy asynchronously by name
@@ -112,14 +119,20 @@ See Also:
   Schemas:      (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.principal-access-boundary-policies.core/client {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/DeletePrincipalAccessBoundaryPolicyRequest {:depth 2})
+                (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/OperationMetadata {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeletePrincipalAccessBoundaryPolicyAsync (vec args))))
+  {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync}
+  ([cmd]
+   (g/check-return! (:returns core/DeletePrincipalAccessBoundaryPolicyAsync-command)
+                    (core/execute! (core/->DeletePrincipalAccessBoundaryPolicyAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeletePrincipalAccessBoundaryPolicyAsync-command)
+                    (core/execute! (core/->DeletePrincipalAccessBoundaryPolicyAsync [client request])))))
 
 (defn get-principal-access-boundary-policy
   "Gets a principal access boundary policy.
@@ -162,8 +175,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy)
                 (gcp.global/explain :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetPrincipalAccessBoundaryPolicy (vec args))))
+  {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/GetPrincipalAccessBoundaryPolicy-command)
+                    (core/execute! (core/->GetPrincipalAccessBoundaryPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetPrincipalAccessBoundaryPolicy-command)
+                    (core/execute! (core/->GetPrincipalAccessBoundaryPolicy [client request])))))
 
 (defn list-principal-access-boundary-policies
   "Lists principal access boundary policies for a given parent resource.
@@ -207,8 +225,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies)
                 (gcp.global/explain :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListPrincipalAccessBoundaryPolicies (vec args))))
+  {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies}
+  ([cmd]
+   (g/check-return! (:returns core/ListPrincipalAccessBoundaryPolicies-command)
+                    (core/execute! (core/->ListPrincipalAccessBoundaryPolicies [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListPrincipalAccessBoundaryPolicies-command)
+                    (core/execute! (core/->ListPrincipalAccessBoundaryPolicies [client request])))))
 
 (defn search-principal-access-boundary-policy-bindings
   "Returns all policy bindings that bind a specific principal access boundary policy if the user has searchPolicyBindings permission.
@@ -253,8 +276,13 @@ See Also:
                 (gcp.global/get-schema :gcp.iam-policy.principal-access-boundary-policies.core/SearchPrincipalAccessBoundaryPolicyBindings)
                 (gcp.global/explain :gcp.iam-policy.principal-access-boundary-policies.core/SearchPrincipalAccessBoundaryPolicyBindings <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->SearchPrincipalAccessBoundaryPolicyBindings (vec args))))
+  {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/SearchPrincipalAccessBoundaryPolicyBindings}
+  ([cmd]
+   (g/check-return! (:returns core/SearchPrincipalAccessBoundaryPolicyBindings-command)
+                    (core/execute! (core/->SearchPrincipalAccessBoundaryPolicyBindings [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/SearchPrincipalAccessBoundaryPolicyBindings-command)
+                    (core/execute! (core/->SearchPrincipalAccessBoundaryPolicyBindings [client request])))))
 
 (defn update-principal-access-boundary-policy-async
   "Updates a principal access boundary policy asynchronously, returning a wrapped OperationFuture that yields the updated policy as EDN on @fut.
@@ -277,7 +305,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/UpdatePrincipalAccessBoundaryPolicyRequest — Request message for UpdatePrincipalAccessBoundaryPolicy method.
 
 Returns:
-  :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
+  wrapped OperationFuture (@fut -> :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
 
 Examples:
   ;; Update a principal access boundary policy asynchronously
@@ -289,6 +317,7 @@ See Also:
   Validate:     (gcp.iam-policy.principal-access-boundary-policies/discover :validate 'update-principal-access-boundary-policy-async [...])
   Schemas:      (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.principal-access-boundary-policies.core/client {:depth 2})
+                (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/OperationMetadata {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/UpdatePrincipalAccessBoundaryPolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync)
@@ -297,5 +326,10 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdatePrincipalAccessBoundaryPolicyAsync (vec args))))
+  {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync}
+  ([cmd]
+   (g/check-return! (:returns core/UpdatePrincipalAccessBoundaryPolicyAsync-command)
+                    (core/execute! (core/->UpdatePrincipalAccessBoundaryPolicyAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdatePrincipalAccessBoundaryPolicyAsync-command)
+                    (core/execute! (core/->UpdatePrincipalAccessBoundaryPolicyAsync [client request])))))

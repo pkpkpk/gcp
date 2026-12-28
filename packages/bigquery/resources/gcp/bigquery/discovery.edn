@@ -80,7 +80,10 @@
    :related-ops [gcp.bigquery/writer],
    :urls
    ["https://docs.cloud.google.com/bigquery/docs/connections-api-intro"],
-   :returns {:schema :gcp.bigquery/Connection}},
+   :returns
+   {:handle true,
+    :class com.google.cloud.bigquery.Connection,
+    :doc "Raw BigQuery Connection handle"}},
   gcp.bigquery/create-dataset
   {:summary "Creates a new BigQuery dataset.",
    :preferred
@@ -314,7 +317,7 @@
    :urls
    ["https://docs.cloud.google.com/bigquery/docs/access-control"
     "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/getIamPolicy"],
-   :returns {:schema :gcp.cloud/Policy}},
+   :returns {:schema :gcp.foreign.com.google.cloud/Policy}},
   gcp.bigquery/get-job
   {:summary
    "Fetches metadata and status for a BigQuery job, or nil if absent.",
@@ -634,7 +637,10 @@
    :related-ops [gcp.bigquery/query gcp.bigquery/create-job],
    :urls
    ["https://docs.cloud.google.com/bigquery/docs/running-queries"],
-   :returns {:schema :gcp.bigquery/TableResult}},
+   :returns
+   {:handle true,
+    :class com.google.cloud.bigquery.TableResult,
+    :doc "Raw BigQuery TableResult handle"}},
   gcp.bigquery/set-iam-policy
   {:summary "Replaces the IAM policy on a BigQuery table.",
    :preferred
@@ -655,7 +661,7 @@
    :urls
    ["https://docs.cloud.google.com/bigquery/docs/access-control"
     "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/setIamPolicy"],
-   :returns {:schema :gcp.cloud/Policy}},
+   :returns {:schema :gcp.foreign.com.google.cloud/Policy}},
   gcp.bigquery/test-iam-permissions
   {:summary
    "Returns the subset of requested IAM permissions the caller holds on a table.",
@@ -787,8 +793,11 @@
    :related-ops
    [gcp.bigquery/create-connection gcp.bigquery/insert-all],
    :urls ["https://docs.cloud.google.com/bigquery/docs/loading-data"],
-   :returns {:doc "TableDataWriteChannel for streaming load writes"}}},
+   :returns
+   {:handle true,
+    :class com.google.cloud.bigquery.TableDataWriteChannel,
+    :doc "TableDataWriteChannel for streaming load writes"}}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "357d68e3-ebc3-524d-ad46-33a4aa98b094"}}
+  :hash "3881790b-979b-5d75-9005-60e4ce0e29b2"}}

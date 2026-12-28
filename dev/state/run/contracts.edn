@@ -1,0 +1,828 @@
+{gcp.run.builds/submit-build
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.builds.core/SubmitBuild]]]
+    [:request [:catn [:request :gcp.run.v2/SubmitBuildRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.builds.core/client]
+      [:request :gcp.run.v2/SubmitBuildRequest]]]]},
+  :returns {:schema :gcp.run.v2/SubmitBuildResponse}},
+ gcp.run.executions/cancel-execution-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.executions.core/CancelExecutionAsync]]]
+    [:request [:catn [:request :gcp.run.v2/CancelExecutionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.executions.core/client]
+      [:request :gcp.run.v2/CancelExecutionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.executions.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Execution,
+   :metadata :gcp.run.v2/Execution}},
+ gcp.run.executions/delete-execution-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.executions.core/DeleteExecutionAsync]]]
+    [:request [:catn [:request :gcp.run.v2/DeleteExecutionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.executions.core/client]
+      [:request :gcp.run.v2/DeleteExecutionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.executions.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Execution,
+   :metadata :gcp.run.v2/Execution}},
+ gcp.run.executions/get-execution
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.executions.core/GetExecution]]]
+    [:request [:catn [:request :gcp.run.v2/GetExecutionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.executions.core/client]
+      [:request :gcp.run.v2/GetExecutionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.executions.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.run.v2/Execution}},
+ gcp.run.executions/list-executions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.executions.core/ListExecutions]]]
+    [:request [:catn [:request :gcp.run.v2/ListExecutionsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.executions.core/client]
+      [:request :gcp.run.v2/ListExecutionsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.run.executions.core/client]
+      [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.run.v2/Execution}},
+ gcp.run.instances/create-instance-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.instances.core/CreateInstanceAsync]]]
+    [:request [:catn [:request :gcp.run.v2/CreateInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:request :gcp.run.v2/CreateInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Instance,
+   :metadata :gcp.run.v2/Instance}},
+ gcp.run.instances/delete-instance-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.instances.core/DeleteInstanceAsync]]]
+    [:request [:catn [:request :gcp.run.v2/DeleteInstanceRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:request :gcp.run.v2/DeleteInstanceRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Instance,
+   :metadata :gcp.run.v2/Instance}},
+ gcp.run.instances/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.instances.core/GetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:resource [:catn [:resource :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-resource
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:resource :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.run.instances/get-instance
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.instances.core/GetInstance]]]
+    [:request [:catn [:request :gcp.run.v2/GetInstanceRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:request :gcp.run.v2/GetInstanceRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.run.v2/Instance}},
+ gcp.run.instances/list-instances
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.instances.core/ListInstances]]]
+    [:request [:catn [:request :gcp.run.v2/ListInstancesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:request :gcp.run.v2/ListInstancesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.run.v2/Instance}},
+ gcp.run.instances/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.instances.core/SetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.run.instances/start-instance-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.instances.core/StartInstanceAsync]]]
+    [:request [:catn [:request :gcp.run.v2/StartInstanceRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:request :gcp.run.v2/StartInstanceRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Instance,
+   :metadata :gcp.run.v2/Instance}},
+ gcp.run.instances/stop-instance-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.instances.core/StopInstanceAsync]]]
+    [:request [:catn [:request :gcp.run.v2/StopInstanceRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:request :gcp.run.v2/StopInstanceRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Instance,
+   :metadata :gcp.run.v2/Instance}},
+ gcp.run.instances/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.instances.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.run.instances/update-instance-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.instances.core/UpdateInstanceAsync]]]
+    [:request [:catn [:request :gcp.run.v2/UpdateInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.instances.core/client]
+      [:request :gcp.run.v2/UpdateInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Instance,
+   :metadata :gcp.run.v2/Instance}},
+ gcp.run.jobs/create-job-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.jobs.core/CreateJobAsync]]]
+    [:request [:catn [:request :gcp.run.v2/CreateJobRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.jobs.core/client]
+      [:request :gcp.run.v2/CreateJobRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Job,
+   :metadata :gcp.run.v2/Job}},
+ gcp.run.jobs/delete-job-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.jobs.core/DeleteJobAsync]]]
+    [:request [:catn [:request :gcp.run.v2/DeleteJobRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.jobs.core/client]
+      [:request :gcp.run.v2/DeleteJobRequest]]]
+    [:client-name
+     [:catn [:client :gcp.run.jobs.core/client] [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Job,
+   :metadata :gcp.run.v2/Job}},
+ gcp.run.jobs/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.jobs.core/GetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:resource [:catn [:resource :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.jobs.core/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-resource
+     [:catn
+      [:client :gcp.run.jobs.core/client]
+      [:resource :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.run.jobs/get-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.jobs.core/GetJob]]]
+    [:request [:catn [:request :gcp.run.v2/GetJobRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.jobs.core/client]
+      [:request :gcp.run.v2/GetJobRequest]]]
+    [:client-name
+     [:catn [:client :gcp.run.jobs.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.run.v2/Job}},
+ gcp.run.jobs/list-jobs
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.jobs.core/ListJobs]]]
+    [:request [:catn [:request :gcp.run.v2/ListJobsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.jobs.core/client]
+      [:request :gcp.run.v2/ListJobsRequest]]]
+    [:client-parent
+     [:catn [:client :gcp.run.jobs.core/client] [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.run.v2/Job}},
+ gcp.run.jobs/run-job-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.jobs.core/RunJobAsync]]]
+    [:request [:catn [:request :gcp.run.v2/RunJobRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.jobs.core/client]
+      [:request :gcp.run.v2/RunJobRequest]]]
+    [:client-name
+     [:catn [:client :gcp.run.jobs.core/client] [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Execution,
+   :metadata :gcp.run.v2/Execution}},
+ gcp.run.jobs/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.jobs.core/SetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.jobs.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.run.jobs/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.jobs.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.jobs.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.run.jobs/update-job-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.jobs.core/UpdateJobAsync]]]
+    [:request [:catn [:request :gcp.run.v2/UpdateJobRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.jobs.core/client]
+      [:request :gcp.run.v2/UpdateJobRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Job,
+   :metadata :gcp.run.v2/Job}},
+ gcp.run.revisions/delete-revision-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.revisions.core/DeleteRevisionAsync]]]
+    [:request [:catn [:request :gcp.run.v2/DeleteRevisionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.revisions.core/client]
+      [:request :gcp.run.v2/DeleteRevisionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.revisions.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Revision,
+   :metadata :gcp.run.v2/Revision}},
+ gcp.run.revisions/get-revision
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.revisions.core/GetRevision]]]
+    [:request [:catn [:request :gcp.run.v2/GetRevisionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.revisions.core/client]
+      [:request :gcp.run.v2/GetRevisionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.revisions.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.run.v2/Revision}},
+ gcp.run.revisions/list-revisions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.revisions.core/ListRevisions]]]
+    [:request [:catn [:request :gcp.run.v2/ListRevisionsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.revisions.core/client]
+      [:request :gcp.run.v2/ListRevisionsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.run.revisions.core/client]
+      [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.run.v2/Revision}},
+ gcp.run.services/create-service-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.services.core/CreateServiceAsync]]]
+    [:request [:catn [:request :gcp.run.v2/CreateServiceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:request :gcp.run.v2/CreateServiceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Service,
+   :metadata :gcp.run.v2/Service}},
+ gcp.run.services/delete-service-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.services.core/DeleteServiceAsync]]]
+    [:request [:catn [:request :gcp.run.v2/DeleteServiceRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:request :gcp.run.v2/DeleteServiceRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Service,
+   :metadata :gcp.run.v2/Service}},
+ gcp.run.services/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.services.core/GetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:resource [:catn [:resource :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-resource
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:resource :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.run.services/get-service
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.services.core/GetService]]]
+    [:request [:catn [:request :gcp.run.v2/GetServiceRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:request :gcp.run.v2/GetServiceRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.run.v2/Service}},
+ gcp.run.services/list-services
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.services.core/ListServices]]]
+    [:request [:catn [:request :gcp.run.v2/ListServicesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:request :gcp.run.v2/ListServicesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.run.v2/Service}},
+ gcp.run.services/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.services.core/SetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.run.services/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.services.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.run.services/update-service-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.services.core/UpdateServiceAsync]]]
+    [:request [:catn [:request :gcp.run.v2/UpdateServiceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.services.core/client]
+      [:request :gcp.run.v2/UpdateServiceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/Service,
+   :metadata :gcp.run.v2/Service}},
+ gcp.run.source-upload/upload-source
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.source-upload.core/UploadSource]]]
+    [:request [:catn [:request :gcp.run.v2/UploadSourceRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.source-upload.core/client]
+      [:request :gcp.run.v2/UploadSourceRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.run.source-upload.core/client]
+      [:parent :string]]]]},
+  :returns {:schema :gcp.run.v2/UploadSourceResponse}},
+ gcp.run.tasks/get-task
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.tasks.core/GetTask]]]
+    [:request [:catn [:request :gcp.run.v2/GetTaskRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.tasks.core/client]
+      [:request :gcp.run.v2/GetTaskRequest]]]
+    [:client-name
+     [:catn [:client :gcp.run.tasks.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.run.v2/Task}},
+ gcp.run.tasks/list-tasks
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.tasks.core/ListTasks]]]
+    [:request [:catn [:request :gcp.run.v2/ListTasksRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.tasks.core/client]
+      [:request :gcp.run.v2/ListTasksRequest]]]
+    [:client-parent
+     [:catn [:client :gcp.run.tasks.core/client] [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.run.v2/Task}},
+ gcp.run.worker-pools/create-worker-pool-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.run.worker-pools.core/CreateWorkerPoolAsync]]]
+    [:request [:catn [:request :gcp.run.v2/CreateWorkerPoolRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:request :gcp.run.v2/CreateWorkerPoolRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/WorkerPool,
+   :metadata :gcp.run.v2/WorkerPool}},
+ gcp.run.worker-pools/delete-worker-pool-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.run.worker-pools.core/DeleteWorkerPoolAsync]]]
+    [:request [:catn [:request :gcp.run.v2/DeleteWorkerPoolRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:request :gcp.run.v2/DeleteWorkerPoolRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/WorkerPool,
+   :metadata :gcp.run.v2/WorkerPool}},
+ gcp.run.worker-pools/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.worker-pools.core/GetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:resource [:catn [:resource :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-resource
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:resource :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.run.worker-pools/get-worker-pool
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.worker-pools.core/GetWorkerPool]]]
+    [:request [:catn [:request :gcp.run.v2/GetWorkerPoolRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:request :gcp.run.v2/GetWorkerPoolRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.run.v2/WorkerPool}},
+ gcp.run.worker-pools/list-worker-pools
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.worker-pools.core/ListWorkerPools]]]
+    [:request [:catn [:request :gcp.run.v2/ListWorkerPoolsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:request :gcp.run.v2/ListWorkerPoolsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.run.v2/WorkerPool}},
+ gcp.run.worker-pools/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.worker-pools.core/SetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.run.worker-pools/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.run.worker-pools.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.run.worker-pools/update-worker-pool-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.run.worker-pools.core/UpdateWorkerPoolAsync]]]
+    [:request [:catn [:request :gcp.run.v2/UpdateWorkerPoolRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.run.worker-pools.core/client]
+      [:request :gcp.run.v2/UpdateWorkerPoolRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.run.v2/WorkerPool,
+   :metadata :gcp.run.v2/WorkerPool}}}

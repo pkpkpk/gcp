@@ -384,7 +384,7 @@
    :cmd         :gcp.iam-admin.core/DeleteServiceAccount
    :group       :service-accounts
    :semantics   #{:sync :blocking :destructive :admin-iam}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "deleteServiceAccount"}
    :arities     DeleteServiceAccount-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -415,7 +415,7 @@
    :cmd         :gcp.iam-admin.core/DeleteServiceAccountKey
    :group       :keys
    :semantics   #{:sync :blocking :destructive :admin-iam}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "deleteServiceAccountKey"}
    :arities     DeleteServiceAccountKey-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -446,7 +446,7 @@
    :cmd         :gcp.iam-admin.core/DisableServiceAccount
    :group       :service-accounts
    :semantics   #{:sync :blocking :update :admin-iam}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "disableServiceAccount"}
    :arities     DisableServiceAccount-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -477,7 +477,7 @@
    :cmd         :gcp.iam-admin.core/DisableServiceAccountKey
    :group       :keys
    :semantics   #{:sync :blocking :update :admin-iam}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "disableServiceAccountKey"}
    :arities     DisableServiceAccountKey-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -508,7 +508,7 @@
    :cmd         :gcp.iam-admin.core/EnableServiceAccount
    :group       :service-accounts
    :semantics   #{:sync :blocking :update :admin-iam}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "enableServiceAccount"}
    :arities     EnableServiceAccount-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -539,7 +539,7 @@
    :cmd         :gcp.iam-admin.core/EnableServiceAccountKey
    :group       :keys
    :semantics   #{:sync :blocking :update :admin-iam}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.cloud.iam.admin.v1.IAMClient" :method "enableServiceAccountKey"}
    :arities     EnableServiceAccountKey-arities
    :normalize   (fn [{:keys [cmd client request name]}]

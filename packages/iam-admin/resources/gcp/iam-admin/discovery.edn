@@ -83,7 +83,7 @@
   {:cmd :gcp.iam-admin.core/DeleteServiceAccount,
    :group :service-accounts,
    :semantics #{:sync :destructive :blocking :admin-iam},
-   :returns {:doc "nil"},
+   :returns {:schema :nil},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
     :method "deleteServiceAccount"},
@@ -104,7 +104,7 @@
   {:cmd :gcp.iam-admin.core/DeleteServiceAccountKey,
    :group :keys,
    :semantics #{:sync :destructive :blocking :admin-iam},
-   :returns {:doc "nil"},
+   :returns {:schema :nil},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
     :method "deleteServiceAccountKey"},
@@ -124,7 +124,7 @@
   {:cmd :gcp.iam-admin.core/DisableServiceAccount,
    :group :service-accounts,
    :semantics #{:update :sync :blocking :admin-iam},
-   :returns {:doc "nil"},
+   :returns {:schema :nil},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
     :method "disableServiceAccount"},
@@ -144,7 +144,7 @@
   {:cmd :gcp.iam-admin.core/DisableServiceAccountKey,
    :group :keys,
    :semantics #{:update :sync :blocking :admin-iam},
-   :returns {:doc "nil"},
+   :returns {:schema :nil},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
     :method "disableServiceAccountKey"},
@@ -164,7 +164,7 @@
   {:cmd :gcp.iam-admin.core/EnableServiceAccount,
    :group :service-accounts,
    :semantics #{:update :sync :blocking :admin-iam},
-   :returns {:doc "nil"},
+   :returns {:schema :nil},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
     :method "enableServiceAccount"},
@@ -184,7 +184,7 @@
   {:cmd :gcp.iam-admin.core/EnableServiceAccountKey,
    :group :keys,
    :semantics #{:update :sync :blocking :admin-iam},
-   :returns {:doc "nil"},
+   :returns {:schema :nil},
    :java/method
    {:class "com.google.cloud.iam.admin.v1.IAMClient",
     :method "enableServiceAccountKey"},
@@ -555,4 +555,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "33539100-7ff5-5938-8009-379b63b86782"}}
+  :hash "27adeaaf-5190-503f-b9eb-14dec1cf040d"}}

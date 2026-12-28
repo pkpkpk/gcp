@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.tasks
-  {:gcp.dev/facade-hash "302ef299-63cf-53b9-b005-9786ba1d3303"}
+  {:gcp.dev/facade-hash "15dfdccf-25db-5a7d-a177-465966a0aa98"}
   (:require
    [gcp.tasks.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -63,8 +64,13 @@ See Also:
                 (gcp.global/get-schema :gcp.tasks.core/GetCmekConfig)
                 (gcp.global/explain :gcp.tasks.core/GetCmekConfig <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetCmekConfig (vec args))))
+  {:gcp/cmd :gcp.tasks.core/GetCmekConfig}
+  ([cmd]
+   (g/check-return! (:returns core/GetCmekConfig-command)
+                    (core/execute! (core/->GetCmekConfig [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetCmekConfig-command)
+                    (core/execute! (core/->GetCmekConfig [client request])))))
 
 (defn update-cmek-config
   "Creates or updates the Customer Managed Encryption Key (CMEK) configuration for a Cloud Tasks location.
@@ -115,8 +121,13 @@ See Also:
                 (gcp.global/get-schema :gcp.tasks.core/UpdateCmekConfig)
                 (gcp.global/explain :gcp.tasks.core/UpdateCmekConfig <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateCmekConfig (vec args))))
+  {:gcp/cmd :gcp.tasks.core/UpdateCmekConfig}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateCmekConfig-command)
+                    (core/execute! (core/->UpdateCmekConfig [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateCmekConfig-command)
+                    (core/execute! (core/->UpdateCmekConfig [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! IAM
@@ -168,8 +179,13 @@ See Also:
                 (gcp.global/explain :gcp.tasks.core/GetIamPolicy <args>)
   Docs:         https://cloud.google.com/iam
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetIamPolicy (vec args))))
+  {:gcp/cmd :gcp.tasks.core/GetIamPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/GetIamPolicy-command)
+                    (core/execute! (core/->GetIamPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetIamPolicy-command)
+                    (core/execute! (core/->GetIamPolicy [client request])))))
 
 (defn set-iam-policy
   "Sets the IAM access control policy for a Cloud Tasks queue, replacing any existing policy.
@@ -218,8 +234,13 @@ See Also:
                 (gcp.global/explain :gcp.tasks.core/SetIamPolicy <args>)
   Docs:         https://cloud.google.com/iam
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->SetIamPolicy (vec args))))
+  {:gcp/cmd :gcp.tasks.core/SetIamPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/SetIamPolicy-command)
+                    (core/execute! (core/->SetIamPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/SetIamPolicy-command)
+                    (core/execute! (core/->SetIamPolicy [client request])))))
 
 (defn test-iam-permissions
   "Returns permissions that a caller has on a Cloud Tasks resource (such as a queue). Returns an empty set of permissions if the resource does not exist.
@@ -265,8 +286,13 @@ See Also:
                 (gcp.global/explain :gcp.tasks.core/TestIamPermissions <args>)
   Docs:         https://cloud.google.com/iam/docs/overview#permissions
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->TestIamPermissions (vec args))))
+  {:gcp/cmd :gcp.tasks.core/TestIamPermissions}
+  ([cmd]
+   (g/check-return! (:returns core/TestIamPermissions-command)
+                    (core/execute! (core/->TestIamPermissions [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/TestIamPermissions-command)
+                    (core/execute! (core/->TestIamPermissions [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! LOCATIONS
@@ -317,8 +343,13 @@ See Also:
                 (gcp.global/get-schema :gcp.tasks.core/GetLocation)
                 (gcp.global/explain :gcp.tasks.core/GetLocation <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetLocation (vec args))))
+  {:gcp/cmd :gcp.tasks.core/GetLocation}
+  ([cmd]
+   (g/check-return! (:returns core/GetLocation-command)
+                    (core/execute! (core/->GetLocation [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetLocation-command)
+                    (core/execute! (core/->GetLocation [client request])))))
 
 (defn list-locations
   "Lists information about the supported locations for Cloud Tasks in a project or globally.
@@ -345,7 +376,7 @@ Parameters:
   <request> :gcp.foreign.com.google.cloud.location/ListLocationsRequest
 
 Returns:
-  any.
+  lazy-seq of :gcp.foreign.com.google.cloud.location/Location.
 
 Examples:
   ;; List available Cloud Tasks locations for a project
@@ -354,13 +385,19 @@ Examples:
 See Also:
   Validate:     (gcp.tasks/discover :validate 'list-locations [...])
   Schemas:      (gcp.tasks/discover :schema :gcp.foreign.com.google.cloud.location/ListLocationsRequest {:depth 2})
+                (gcp.tasks/discover :schema :gcp.foreign.com.google.cloud.location/Location {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.core/ListLocations {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.tasks.core/ListLocations)
                 (gcp.global/explain :gcp.tasks.core/ListLocations <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListLocations (vec args))))
+  {:gcp/cmd :gcp.tasks.core/ListLocations}
+  ([cmd]
+   (g/check-return! (:returns core/ListLocations-command)
+                    (core/execute! (core/->ListLocations [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListLocations-command)
+                    (core/execute! (core/->ListLocations [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! QUEUES
@@ -411,8 +448,13 @@ See Also:
                 (gcp.global/explain :gcp.tasks.core/CreateQueue <args>)
   Docs:         https://cloud.google.com/tasks/docs/queue-yaml
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateQueue (vec args))))
+  {:gcp/cmd :gcp.tasks.core/CreateQueue}
+  ([cmd]
+   (g/check-return! (:returns core/CreateQueue-command)
+                    (core/execute! (core/->CreateQueue [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateQueue-command)
+                    (core/execute! (core/->CreateQueue [client request])))))
 
 (defn delete-queue
   "Deletes a queue, even if it contains tasks.
@@ -443,7 +485,7 @@ Parameters:
   <request> :gcp.tasks.v2/DeleteQueueRequest — Request message for [DeleteQueue][google.cloud.tasks.v2.CloudTasks.DeleteQueue].
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   ;; Delete a queue by its resource name string
@@ -459,8 +501,13 @@ See Also:
                 (gcp.global/explain :gcp.tasks.core/DeleteQueue <args>)
   Docs:         https://cloud.google.com/tasks/docs/queue-yaml
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteQueue (vec args))))
+  {:gcp/cmd :gcp.tasks.core/DeleteQueue}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteQueue-command)
+                    (core/execute! (core/->DeleteQueue [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteQueue-command)
+                    (core/execute! (core/->DeleteQueue [client request])))))
 
 (defn get-queue
   "Gets a queue by its resource name.
@@ -502,8 +549,13 @@ See Also:
                 (gcp.global/get-schema :gcp.tasks.core/GetQueue)
                 (gcp.global/explain :gcp.tasks.core/GetQueue <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetQueue (vec args))))
+  {:gcp/cmd :gcp.tasks.core/GetQueue}
+  ([cmd]
+   (g/check-return! (:returns core/GetQueue-command)
+                    (core/execute! (core/->GetQueue [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetQueue-command)
+                    (core/execute! (core/->GetQueue [client request])))))
 
 (defn list-queues
   "Lists queues in lexicographical order.
@@ -533,7 +585,7 @@ Parameters:
   <request> :gcp.tasks.v2/ListQueuesRequest — Request message for [ListQueues][google.cloud.tasks.v2.CloudTasks.ListQueues].
 
 Returns:
-  any.
+  lazy-seq of :gcp.tasks.v2/Queue.
 
 Examples:
   ;; List queues for a location
@@ -546,11 +598,17 @@ See Also:
   Schemas:      (gcp.tasks/discover :schema :gcp.tasks.core/ListQueues {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.core/client {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.v2/ListQueuesRequest {:depth 2})
+                (gcp.tasks/discover :schema :gcp.tasks.v2/Queue {:depth 2})
                 (gcp.global/get-schema :gcp.tasks.core/ListQueues)
                 (gcp.global/explain :gcp.tasks.core/ListQueues <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListQueues (vec args))))
+  {:gcp/cmd :gcp.tasks.core/ListQueues}
+  ([cmd]
+   (g/check-return! (:returns core/ListQueues-command)
+                    (core/execute! (core/->ListQueues [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListQueues-command)
+                    (core/execute! (core/->ListQueues [client request])))))
 
 (defn pause-queue
   "Pauses a Cloud Tasks queue. While paused, task execution stops until resumed, though new tasks can still be added to the queue.
@@ -597,8 +655,13 @@ See Also:
                 (gcp.global/get-schema :gcp.tasks.core/PauseQueue)
                 (gcp.global/explain :gcp.tasks.core/PauseQueue <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->PauseQueue (vec args))))
+  {:gcp/cmd :gcp.tasks.core/PauseQueue}
+  ([cmd]
+   (g/check-return! (:returns core/PauseQueue-command)
+                    (core/execute! (core/->PauseQueue [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/PauseQueue-command)
+                    (core/execute! (core/->PauseQueue [client request])))))
 
 (defn purge-queue
   "Purges a queue by permanently deleting all of its tasks. This operation is irreversible and can take up to one minute to take effect.
@@ -645,8 +708,13 @@ See Also:
                 (gcp.global/get-schema :gcp.tasks.core/PurgeQueue)
                 (gcp.global/explain :gcp.tasks.core/PurgeQueue <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->PurgeQueue (vec args))))
+  {:gcp/cmd :gcp.tasks.core/PurgeQueue}
+  ([cmd]
+   (g/check-return! (:returns core/PurgeQueue-command)
+                    (core/execute! (core/->PurgeQueue [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/PurgeQueue-command)
+                    (core/execute! (core/->PurgeQueue [client request])))))
 
 (defn resume-queue
   "Resumes a paused or disabled queue, setting its state to RUNNING.
@@ -694,8 +762,13 @@ See Also:
                 (gcp.global/explain :gcp.tasks.core/ResumeQueue <args>)
   Docs:         https://cloud.google.com/tasks/docs/manage-cloud-task-scaling
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ResumeQueue (vec args))))
+  {:gcp/cmd :gcp.tasks.core/ResumeQueue}
+  ([cmd]
+   (g/check-return! (:returns core/ResumeQueue-command)
+                    (core/execute! (core/->ResumeQueue [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ResumeQueue-command)
+                    (core/execute! (core/->ResumeQueue [client request])))))
 
 (defn update-queue
   "Updates a queue or creates it if it does not exist.
@@ -738,8 +811,13 @@ See Also:
                 (gcp.global/explain :gcp.tasks.core/UpdateQueue <args>)
   Docs:         https://cloud.google.com/tasks/docs/queue-yaml
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateQueue (vec args))))
+  {:gcp/cmd :gcp.tasks.core/UpdateQueue}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateQueue-command)
+                    (core/execute! (core/->UpdateQueue [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateQueue-command)
+                    (core/execute! (core/->UpdateQueue [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! TASKS
@@ -762,12 +840,13 @@ Parameters:
   <request> :gcp.tasks.v2/BatchCreateTasksRequest — Request message for [BatchCreateTasks].
 
 Returns:
-  :gcp.tasks.v2/BatchCreateTasksResponse — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.tasks.v2/BatchCreateTasksMetadata).
+  wrapped OperationFuture (@fut -> :gcp.tasks.v2/BatchCreateTasksResponse; g/operation-metadata -> :gcp.tasks.v2/BatchCreateTasksMetadata).
 
 See Also:
   Validate:     (gcp.tasks/discover :validate 'batch-create-tasks-async [...])
   Schemas:      (gcp.tasks/discover :schema :gcp.tasks.core/BatchCreateTasksAsync {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.core/client {:depth 2})
+                (gcp.tasks/discover :schema :gcp.tasks.v2/BatchCreateTasksMetadata {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.v2/BatchCreateTasksRequest {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.v2/BatchCreateTasksResponse {:depth 2})
                 (gcp.global/get-schema :gcp.tasks.core/BatchCreateTasksAsync)
@@ -776,8 +855,13 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->BatchCreateTasksAsync (vec args))))
+  {:gcp/cmd :gcp.tasks.core/BatchCreateTasksAsync}
+  ([cmd]
+   (g/check-return! (:returns core/BatchCreateTasksAsync-command)
+                    (core/execute! (core/->BatchCreateTasksAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/BatchCreateTasksAsync-command)
+                    (core/execute! (core/->BatchCreateTasksAsync [client request])))))
 
 (defn batch-delete-tasks-async
   "Deletes a batch of tasks asynchronously, returning a wrapped OperationFuture (@fut yields nil).
@@ -806,7 +890,7 @@ Parameters:
   <request> :gcp.tasks.v2/BatchDeleteTasksRequest — Request message for deleting a batch of tasks using [BatchDeleteTasks][google.cloud.tasks.v2.CloudTasks.BatchDeleteTasks].
 
 Returns:
-  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.tasks.v2/BatchDeleteTasksMetadata)
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.tasks.v2/BatchDeleteTasksMetadata).
 
 Examples:
   ;; Delete a batch of tasks asynchronously
@@ -819,6 +903,7 @@ See Also:
   Validate:     (gcp.tasks/discover :validate 'batch-delete-tasks-async [...])
   Schemas:      (gcp.tasks/discover :schema :gcp.tasks.core/BatchDeleteTasksAsync {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.core/client {:depth 2})
+                (gcp.tasks/discover :schema :gcp.tasks.v2/BatchDeleteTasksMetadata {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.v2/BatchDeleteTasksRequest {:depth 2})
                 (gcp.global/get-schema :gcp.tasks.core/BatchDeleteTasksAsync)
                 (gcp.global/explain :gcp.tasks.core/BatchDeleteTasksAsync <args>)
@@ -826,8 +911,13 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->BatchDeleteTasksAsync (vec args))))
+  {:gcp/cmd :gcp.tasks.core/BatchDeleteTasksAsync}
+  ([cmd]
+   (g/check-return! (:returns core/BatchDeleteTasksAsync-command)
+                    (core/execute! (core/->BatchDeleteTasksAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/BatchDeleteTasksAsync-command)
+                    (core/execute! (core/->BatchDeleteTasksAsync [client request])))))
 
 (defn create-task
   "Creates a task and adds it to a queue. Tasks cannot be updated after creation and have a maximum size of 100KB.
@@ -873,8 +963,13 @@ See Also:
                 (gcp.global/get-schema :gcp.tasks.core/CreateTask)
                 (gcp.global/explain :gcp.tasks.core/CreateTask <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateTask (vec args))))
+  {:gcp/cmd :gcp.tasks.core/CreateTask}
+  ([cmd]
+   (g/check-return! (:returns core/CreateTask-command)
+                    (core/execute! (core/->CreateTask [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateTask-command)
+                    (core/execute! (core/->CreateTask [client request])))))
 
 (defn delete-task
   "Deletes a scheduled or dispatched task.
@@ -905,7 +1000,7 @@ Parameters:
   <request> :gcp.tasks.v2/DeleteTaskRequest — Request message for deleting a task using [DeleteTask][google.cloud.tasks.v2.CloudTasks.DeleteTask].
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   ;; Delete a task by its resource name string
@@ -919,8 +1014,13 @@ See Also:
                 (gcp.global/get-schema :gcp.tasks.core/DeleteTask)
                 (gcp.global/explain :gcp.tasks.core/DeleteTask <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteTask (vec args))))
+  {:gcp/cmd :gcp.tasks.core/DeleteTask}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteTask-command)
+                    (core/execute! (core/->DeleteTask [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteTask-command)
+                    (core/execute! (core/->DeleteTask [client request])))))
 
 (defn get-task
   "Gets a task by name, returning its resource representation.
@@ -967,8 +1067,13 @@ See Also:
                 (gcp.global/get-schema :gcp.tasks.core/GetTask)
                 (gcp.global/explain :gcp.tasks.core/GetTask <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetTask (vec args))))
+  {:gcp/cmd :gcp.tasks.core/GetTask}
+  ([cmd]
+   (g/check-return! (:returns core/GetTask-command)
+                    (core/execute! (core/->GetTask [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetTask-command)
+                    (core/execute! (core/->GetTask [client request])))))
 
 (defn list-tasks
   "Lists tasks in a Cloud Tasks queue. Defaults to BASIC view unless FULL is explicitly requested.
@@ -1000,7 +1105,7 @@ Parameters:
   <request> :gcp.tasks.v2/ListTasksRequest — Request message for listing tasks using [ListTasks][google.cloud.tasks.v2.CloudTasks.ListTasks].
 
 Returns:
-  any.
+  lazy-seq of :gcp.tasks.v2/Task.
 
 Examples:
   ;; List tasks in a queue using a parent string
@@ -1013,11 +1118,17 @@ See Also:
   Schemas:      (gcp.tasks/discover :schema :gcp.tasks.core/ListTasks {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.core/client {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.v2/ListTasksRequest {:depth 2})
+                (gcp.tasks/discover :schema :gcp.tasks.v2/Task {:depth 2})
                 (gcp.global/get-schema :gcp.tasks.core/ListTasks)
                 (gcp.global/explain :gcp.tasks.core/ListTasks <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListTasks (vec args))))
+  {:gcp/cmd :gcp.tasks.core/ListTasks}
+  ([cmd]
+   (g/check-return! (:returns core/ListTasks-command)
+                    (core/execute! (core/->ListTasks [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListTasks-command)
+                    (core/execute! (core/->ListTasks [client request])))))
 
 (defn run-task
   "Forces a Cloud Task to run immediately, bypassing queue rate limits or paused status.
@@ -1066,5 +1177,10 @@ See Also:
                 (gcp.global/get-schema :gcp.tasks.core/RunTask)
                 (gcp.global/explain :gcp.tasks.core/RunTask <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->RunTask (vec args))))
+  {:gcp/cmd :gcp.tasks.core/RunTask}
+  ([cmd]
+   (g/check-return! (:returns core/RunTask-command)
+                    (core/execute! (core/->RunTask [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/RunTask-command)
+                    (core/execute! (core/->RunTask [client request])))))

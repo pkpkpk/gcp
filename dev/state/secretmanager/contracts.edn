@@ -1,0 +1,312 @@
+{gcp.secretmanager/access-secret-version
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/AccessSecretVersion]]]
+    [:request
+     [:catn
+      [:request :gcp.secretmanager.v1/AccessSecretVersionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/AccessSecretVersionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:name :string]]]]},
+  :returns
+  {:schema :gcp.secretmanager.v1/AccessSecretVersionResponse}},
+ gcp.secretmanager/add-secret-version
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/AddSecretVersion]]]
+    [:request
+     [:catn
+      [:request :gcp.secretmanager.v1/AddSecretVersionRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/AddSecretVersionRequest]]]]},
+  :returns {:schema :gcp.secretmanager.v1/SecretVersion}},
+ gcp.secretmanager/create-secret
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/CreateSecret]]]
+    [:request
+     [:catn [:request :gcp.secretmanager.v1/CreateSecretRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/CreateSecretRequest]]]]},
+  :returns {:schema :gcp.secretmanager.v1/Secret}},
+ gcp.secretmanager/delete-secret
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/DeleteSecret]]]
+    [:request
+     [:catn [:request :gcp.secretmanager.v1/DeleteSecretRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/DeleteSecretRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.secretmanager/destroy-secret-version
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/DestroySecretVersion]]]
+    [:request
+     [:catn
+      [:request :gcp.secretmanager.v1/DestroySecretVersionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/DestroySecretVersionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.secretmanager.v1/SecretVersion}},
+ gcp.secretmanager/disable-secret-version
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/DisableSecretVersion]]]
+    [:request
+     [:catn
+      [:request :gcp.secretmanager.v1/DisableSecretVersionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/DisableSecretVersionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.secretmanager.v1/SecretVersion}},
+ gcp.secretmanager/enable-managed-rotation
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/EnableManagedRotation]]]
+    [:request
+     [:catn
+      [:request :gcp.secretmanager.v1/EnableManagedRotationRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request
+       :gcp.secretmanager.v1/EnableManagedRotationRequest]]]]},
+  :returns {:schema :gcp.secretmanager.v1/SecretVersion}},
+ gcp.secretmanager/enable-secret-version
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/EnableSecretVersion]]]
+    [:request
+     [:catn
+      [:request :gcp.secretmanager.v1/EnableSecretVersionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/EnableSecretVersionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.secretmanager.v1/SecretVersion}},
+ gcp.secretmanager/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/GetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:resource [:catn [:resource :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-resource
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:resource :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.secretmanager/get-secret
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/GetSecret]]]
+    [:request
+     [:catn [:request :gcp.secretmanager.v1/GetSecretRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/GetSecretRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.secretmanager.v1/Secret}},
+ gcp.secretmanager/get-secret-version
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/GetSecretVersion]]]
+    [:request
+     [:catn [:request :gcp.secretmanager.v1/GetSecretVersionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/GetSecretVersionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.secretmanager.v1/SecretVersion}},
+ gcp.secretmanager/list-secret-versions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/ListSecretVersions]]]
+    [:request
+     [:catn
+      [:request :gcp.secretmanager.v1/ListSecretVersionsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/ListSecretVersionsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.secretmanager.v1/SecretVersion}},
+ gcp.secretmanager/list-secrets
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/ListSecrets]]]
+    [:request
+     [:catn [:request :gcp.secretmanager.v1/ListSecretsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/ListSecretsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.secretmanager.v1/Secret}},
+ gcp.secretmanager/rotate-secret
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/RotateSecret]]]
+    [:request
+     [:catn [:request :gcp.secretmanager.v1/RotateSecretRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/RotateSecretRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:parent :string]]]]},
+  :returns {:schema :gcp.secretmanager.v1/SecretVersion}},
+ gcp.secretmanager/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/SetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.secretmanager/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.secretmanager/update-secret
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.secretmanager.core/UpdateSecret]]]
+    [:request
+     [:catn [:request :gcp.secretmanager.v1/UpdateSecretRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.secretmanager.core/client]
+      [:request :gcp.secretmanager.v1/UpdateSecretRequest]]]]},
+  :returns {:schema :gcp.secretmanager.v1/Secret}}}

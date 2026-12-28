@@ -433,7 +433,7 @@
    :cmd         :gcp.artifact-registry.core/BatchDeleteVersionsAsync
    :group       :versions
    :semantics   #{:async :destructive}
-   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata)"
+   :returns     {:future :operation-future :schema :nil :metadata :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "batchDeleteVersionsAsync"}
    :arities     BatchDeleteVersionsAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -464,7 +464,7 @@
    :cmd         :gcp.artifact-registry.core/CreateAttachmentAsync
    :group       :attachments
    :semantics   #{:async :create}
-   :returns     {:schema :gcp.artifact-registry.v1/Attachment :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.artifact-registry.v1/Attachment :metadata :gcp.artifact-registry.v1/OperationMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "createAttachmentAsync"}
    :arities     CreateAttachmentAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -495,7 +495,7 @@
    :cmd         :gcp.artifact-registry.core/CreateRepositoryAsync
    :group       :repositories
    :semantics   #{:async :create}
-   :returns     {:schema :gcp.artifact-registry.v1/Repository :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.artifact-registry.v1/Repository :metadata :gcp.artifact-registry.v1/OperationMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "createRepositoryAsync"}
    :arities     CreateRepositoryAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -586,7 +586,7 @@
    :cmd         :gcp.artifact-registry.core/DeleteAttachmentAsync
    :group       :attachments
    :semantics   #{:async :destructive}
-   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"
+   :returns     {:future :operation-future :schema :nil :metadata :gcp.artifact-registry.v1/OperationMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deleteAttachmentAsync"}
    :arities     DeleteAttachmentAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -619,7 +619,7 @@
    :cmd         :gcp.artifact-registry.core/DeleteFileAsync
    :group       :files
    :semantics   #{:async :destructive}
-   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"
+   :returns     {:future :operation-future :schema :nil :metadata :gcp.artifact-registry.v1/OperationMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deleteFileAsync"}
    :arities     DeleteFileAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -652,7 +652,7 @@
    :cmd         :gcp.artifact-registry.core/DeletePackageAsync
    :group       :packages
    :semantics   #{:async :destructive}
-   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"
+   :returns     {:future :operation-future :schema :nil :metadata :gcp.artifact-registry.v1/OperationMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deletePackageAsync"}
    :arities     DeletePackageAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -685,7 +685,7 @@
    :cmd         :gcp.artifact-registry.core/DeleteRepositoryAsync
    :group       :repositories
    :semantics   #{:async :destructive}
-   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"
+   :returns     {:future :operation-future :schema :nil :metadata :gcp.artifact-registry.v1/OperationMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deleteRepositoryAsync"}
    :arities     DeleteRepositoryAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -718,7 +718,7 @@
    :cmd         :gcp.artifact-registry.core/DeleteRule
    :group       :rules
    :semantics   #{:sync :destructive :blocking}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deleteRule"}
    :arities     DeleteRule-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -749,7 +749,7 @@
    :cmd         :gcp.artifact-registry.core/DeleteTag
    :group       :tags
    :semantics   #{:sync :destructive :blocking}
-   :returns     {:doc "nil"}
+   :returns     {:schema :nil}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deleteTag"}
    :arities     DeleteTag-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -780,7 +780,7 @@
    :cmd         :gcp.artifact-registry.core/DeleteVersionAsync
    :group       :versions
    :semantics   #{:async :destructive}
-   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"
+   :returns     {:future :operation-future :schema :nil :metadata :gcp.artifact-registry.v1/OperationMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deleteVersionAsync"}
    :arities     DeleteVersionAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -811,7 +811,7 @@
    :cmd         :gcp.artifact-registry.core/ExportArtifactAsync
    :group       :artifacts
    :semantics   #{:async}
-   :returns     {:schema :gcp.artifact-registry.v1/ExportArtifactResponse :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ExportArtifactMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.artifact-registry.v1/ExportArtifactResponse :metadata :gcp.artifact-registry.v1/ExportArtifactMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "exportArtifactAsync"}
    :arities     ExportArtifactAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -1307,7 +1307,7 @@
    :cmd         :gcp.artifact-registry.core/ImportAptArtifactsAsync
    :group       :apt
    :semantics   #{:async :create}
-   :returns     {:schema :gcp.artifact-registry.v1/ImportAptArtifactsResponse :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportAptArtifactsMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.artifact-registry.v1/ImportAptArtifactsResponse :metadata :gcp.artifact-registry.v1/ImportAptArtifactsMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "importAptArtifactsAsync"}
    :arities     ImportAptArtifactsAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -1338,7 +1338,7 @@
    :cmd         :gcp.artifact-registry.core/ImportYumArtifactsAsync
    :group       :yum
    :semantics   #{:async :create}
-   :returns     {:schema :gcp.artifact-registry.v1/ImportYumArtifactsResponse :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportYumArtifactsMetadata)"}
+   :returns     {:future :operation-future :schema :gcp.artifact-registry.v1/ImportYumArtifactsResponse :metadata :gcp.artifact-registry.v1/ImportYumArtifactsMetadata}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "importYumArtifactsAsync"}
    :arities     ImportYumArtifactsAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -1371,7 +1371,7 @@
    :cmd         :gcp.artifact-registry.core/ListAttachments
    :group       :attachments
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/Attachment}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/Attachment}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listAttachments"}
    :arities     ListAttachments-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -1402,7 +1402,7 @@
    :cmd         :gcp.artifact-registry.core/ListDockerImages
    :group       :docker-images
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/DockerImage}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/DockerImage}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listDockerImages"}
    :arities     ListDockerImages-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -1433,7 +1433,7 @@
    :cmd         :gcp.artifact-registry.core/ListFiles
    :group       :files
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/File}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/File}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listFiles"}
    :arities     ListFiles-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -1462,7 +1462,7 @@
    :cmd         :gcp.artifact-registry.core/ListLocations
    :group       :locations
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.foreign.com.google.cloud.location/Location}
+   :returns     {:collection :lazy-seq :schema :gcp.foreign.com.google.cloud.location/Location}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listLocations"}
    :arities     ListLocations-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -1493,7 +1493,7 @@
    :cmd         :gcp.artifact-registry.core/ListMavenArtifacts
    :group       :maven-artifacts
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/MavenArtifact}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/MavenArtifact}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listMavenArtifacts"}
    :arities     ListMavenArtifacts-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -1524,7 +1524,7 @@
    :cmd         :gcp.artifact-registry.core/ListNpmPackages
    :group       :npm-packages
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/NpmPackage}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/NpmPackage}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listNpmPackages"}
    :arities     ListNpmPackages-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -1555,7 +1555,7 @@
    :cmd         :gcp.artifact-registry.core/ListPackages
    :group       :packages
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/Package}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/Package}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listPackages"}
    :arities     ListPackages-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -1586,7 +1586,7 @@
    :cmd         :gcp.artifact-registry.core/ListPythonPackages
    :group       :python-packages
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/PythonPackage}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/PythonPackage}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listPythonPackages"}
    :arities     ListPythonPackages-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -1617,7 +1617,7 @@
    :cmd         :gcp.artifact-registry.core/ListRepositories
    :group       :repositories
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/Repository}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/Repository}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listRepositories"}
    :arities     ListRepositories-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -1648,7 +1648,7 @@
    :cmd         :gcp.artifact-registry.core/ListRules
    :group       :rules
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/Rule}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/Rule}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listRules"}
    :arities     ListRules-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -1679,7 +1679,7 @@
    :cmd         :gcp.artifact-registry.core/ListTags
    :group       :tags
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/Tag}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/Tag}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listTags"}
    :arities     ListTags-arities
    :normalize   (fn [{:keys [cmd client request parent]}]
@@ -1710,7 +1710,7 @@
    :cmd         :gcp.artifact-registry.core/ListVersions
    :group       :versions
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.artifact-registry.v1/Version}
+   :returns     {:collection :lazy-seq :schema :gcp.artifact-registry.v1/Version}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "listVersions"}
    :arities     ListVersions-arities
    :normalize   (fn [{:keys [cmd client request parent]}]

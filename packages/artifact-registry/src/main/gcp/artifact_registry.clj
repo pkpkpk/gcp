@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry
-  {:gcp.dev/facade-hash "2461433b-ade3-52b2-95b1-5cff82bdb3ff"}
+  {:gcp.dev/facade-hash "06d4676e-1b1a-55d9-ae6a-0d02be24d1b2"}
   (:require
    [gcp.artifact-registry.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -47,7 +48,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ImportAptArtifactsRequest — The request to import new apt artifacts.
 
 Returns:
-  :gcp.artifact-registry.v1/ImportAptArtifactsResponse — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportAptArtifactsMetadata).
+  wrapped OperationFuture (@fut -> :gcp.artifact-registry.v1/ImportAptArtifactsResponse; g/operation-metadata -> :gcp.artifact-registry.v1/ImportAptArtifactsMetadata).
 
 Examples:
   ;; Import Apt package files from GCS into an Artifact Registry repository
@@ -64,6 +65,7 @@ See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'import-apt-artifacts-async [...])
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ImportAptArtifactsAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ImportAptArtifactsMetadata {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ImportAptArtifactsRequest {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ImportAptArtifactsResponse {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ImportAptArtifactsAsync)
@@ -72,8 +74,13 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ImportAptArtifactsAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ImportAptArtifactsAsync}
+  ([cmd]
+   (g/check-return! (:returns core/ImportAptArtifactsAsync-command)
+                    (core/execute! (core/->ImportAptArtifactsAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ImportAptArtifactsAsync-command)
+                    (core/execute! (core/->ImportAptArtifactsAsync [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ARTIFACTS
@@ -104,7 +111,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ExportArtifactRequest — The request for exporting an artifact to a destination.
 
 Returns:
-  :gcp.artifact-registry.v1/ExportArtifactResponse — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ExportArtifactMetadata).
+  wrapped OperationFuture (@fut -> :gcp.artifact-registry.v1/ExportArtifactResponse; g/operation-metadata -> :gcp.artifact-registry.v1/ExportArtifactMetadata).
 
 Examples:
   ;; Export an artifact using a source version
@@ -116,6 +123,7 @@ See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'export-artifact-async [...])
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ExportArtifactAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ExportArtifactMetadata {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ExportArtifactRequest {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ExportArtifactResponse {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ExportArtifactAsync)
@@ -124,8 +132,13 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ExportArtifactAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ExportArtifactAsync}
+  ([cmd]
+   (g/check-return! (:returns core/ExportArtifactAsync-command)
+                    (core/execute! (core/->ExportArtifactAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ExportArtifactAsync-command)
+                    (core/execute! (core/->ExportArtifactAsync [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ATTACHMENTS
@@ -156,7 +169,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/CreateAttachmentRequest — The request to create a new attachment.
 
 Returns:
-  :gcp.artifact-registry.v1/Attachment — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
+  wrapped OperationFuture (@fut -> :gcp.artifact-registry.v1/Attachment; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
   ;; Asynchronously create an attachment and dereference for the EDN result
@@ -173,14 +186,20 @@ See Also:
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/Attachment {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/CreateAttachmentRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/OperationMetadata {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/CreateAttachmentAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/CreateAttachmentAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateAttachmentAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/CreateAttachmentAsync}
+  ([cmd]
+   (g/check-return! (:returns core/CreateAttachmentAsync-command)
+                    (core/execute! (core/->CreateAttachmentAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateAttachmentAsync-command)
+                    (core/execute! (core/->CreateAttachmentAsync [client request])))))
 
 (defn delete-attachment-async
   "Deletes an attachment asynchronously, returning a wrapped OperationFuture (@fut yields nil).
@@ -210,7 +229,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeleteAttachmentRequest — The request to delete an attachment.
 
 Returns:
-  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
   ;; Delete an attachment by name asynchronously
@@ -221,14 +240,20 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/DeleteAttachmentAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/DeleteAttachmentRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/OperationMetadata {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/DeleteAttachmentAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/DeleteAttachmentAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteAttachmentAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/DeleteAttachmentAsync}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteAttachmentAsync-command)
+                    (core/execute! (core/->DeleteAttachmentAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteAttachmentAsync-command)
+                    (core/execute! (core/->DeleteAttachmentAsync [client request])))))
 
 (defn get-attachment
   "Gets an attachment.
@@ -270,8 +295,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetAttachment)
                 (gcp.global/explain :gcp.artifact-registry.core/GetAttachment <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetAttachment (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetAttachment}
+  ([cmd]
+   (g/check-return! (:returns core/GetAttachment-command)
+                    (core/execute! (core/->GetAttachment [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetAttachment-command)
+                    (core/execute! (core/->GetAttachment [client request])))))
 
 (defn list-attachments
   "Lists attachments.
@@ -298,7 +328,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListAttachmentsRequest — The request to list attachments.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/Attachment.
 
 Examples:
   ;; List attachments for a repository
@@ -310,12 +340,18 @@ See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'list-attachments [...])
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListAttachments {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/Attachment {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListAttachmentsRequest {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListAttachments)
                 (gcp.global/explain :gcp.artifact-registry.core/ListAttachments <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListAttachments (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListAttachments}
+  ([cmd]
+   (g/check-return! (:returns core/ListAttachments-command)
+                    (core/execute! (core/->ListAttachments [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListAttachments-command)
+                    (core/execute! (core/->ListAttachments [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DOCKER-IMAGES
@@ -360,8 +396,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetDockerImage)
                 (gcp.global/explain :gcp.artifact-registry.core/GetDockerImage <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetDockerImage (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetDockerImage}
+  ([cmd]
+   (g/check-return! (:returns core/GetDockerImage-command)
+                    (core/execute! (core/->GetDockerImage [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetDockerImage-command)
+                    (core/execute! (core/->GetDockerImage [client request])))))
 
 (defn list-docker-images
   "Lists docker images in the Artifact Registry.
@@ -388,7 +429,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListDockerImagesRequest — The request to list docker images.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/DockerImage.
 
 Examples:
   ;; List docker images by parent path string
@@ -400,12 +441,18 @@ See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'list-docker-images [...])
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListDockerImages {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/DockerImage {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListDockerImagesRequest {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListDockerImages)
                 (gcp.global/explain :gcp.artifact-registry.core/ListDockerImages <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListDockerImages (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListDockerImages}
+  ([cmd]
+   (g/check-return! (:returns core/ListDockerImages-command)
+                    (core/execute! (core/->ListDockerImages [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListDockerImages-command)
+                    (core/execute! (core/->ListDockerImages [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! FILES
@@ -438,7 +485,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeleteFileRequest — The request to delete a file.
 
 Returns:
-  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
   ;; Delete a file asynchronously using a request map
@@ -449,14 +496,20 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/DeleteFileAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/DeleteFileRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/OperationMetadata {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/DeleteFileAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/DeleteFileAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteFileAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/DeleteFileAsync}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteFileAsync-command)
+                    (core/execute! (core/->DeleteFileAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteFileAsync-command)
+                    (core/execute! (core/->DeleteFileAsync [client request])))))
 
 (defn get-file
   "Gets a file from Artifact Registry.
@@ -498,8 +551,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetFile)
                 (gcp.global/explain :gcp.artifact-registry.core/GetFile <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetFile (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetFile}
+  ([cmd]
+   (g/check-return! (:returns core/GetFile-command)
+                    (core/execute! (core/->GetFile [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetFile-command)
+                    (core/execute! (core/->GetFile [client request])))))
 
 (defn list-files
   "Lists files within an Artifact Registry repository.
@@ -530,7 +588,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListFilesRequest — The request to list files.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/File.
 
 Examples:
   ;; List files in a repository with a filter
@@ -540,12 +598,18 @@ See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'list-files [...])
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListFiles {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/File {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListFilesRequest {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListFiles)
                 (gcp.global/explain :gcp.artifact-registry.core/ListFiles <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListFiles (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListFiles}
+  ([cmd]
+   (g/check-return! (:returns core/ListFiles-command)
+                    (core/execute! (core/->ListFiles [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListFiles-command)
+                    (core/execute! (core/->ListFiles [client request])))))
 
 (defn update-file
   "Updates a file in Artifact Registry using an update mask to specify which fields to replace.
@@ -592,8 +656,13 @@ See Also:
                 (gcp.global/explain :gcp.artifact-registry.core/UpdateFile <args>)
   Docs:         https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateFile (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/UpdateFile}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateFile-command)
+                    (core/execute! (core/->UpdateFile [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateFile-command)
+                    (core/execute! (core/->UpdateFile [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! IAM
@@ -638,8 +707,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetIamPolicy)
                 (gcp.global/explain :gcp.artifact-registry.core/GetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetIamPolicy (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetIamPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/GetIamPolicy-command)
+                    (core/execute! (core/->GetIamPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetIamPolicy-command)
+                    (core/execute! (core/->GetIamPolicy [client request])))))
 
 (defn set-iam-policy
   "Updates the IAM policy for a specified Artifact Registry resource, replacing the existing policy.
@@ -685,8 +759,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/SetIamPolicy)
                 (gcp.global/explain :gcp.artifact-registry.core/SetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->SetIamPolicy (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/SetIamPolicy}
+  ([cmd]
+   (g/check-return! (:returns core/SetIamPolicy-command)
+                    (core/execute! (core/->SetIamPolicy [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/SetIamPolicy-command)
+                    (core/execute! (core/->SetIamPolicy [client request])))))
 
 (defn test-iam-permissions
   "Tests whether the caller holds the specified IAM permissions on an Artifact Registry resource.
@@ -731,8 +810,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/TestIamPermissions)
                 (gcp.global/explain :gcp.artifact-registry.core/TestIamPermissions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->TestIamPermissions (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/TestIamPermissions}
+  ([cmd]
+   (g/check-return! (:returns core/TestIamPermissions-command)
+                    (core/execute! (core/->TestIamPermissions [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/TestIamPermissions-command)
+                    (core/execute! (core/->TestIamPermissions [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! LOCATIONS
@@ -777,8 +861,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetLocation)
                 (gcp.global/explain :gcp.artifact-registry.core/GetLocation <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetLocation (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetLocation}
+  ([cmd]
+   (g/check-return! (:returns core/GetLocation-command)
+                    (core/execute! (core/->GetLocation [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetLocation-command)
+                    (core/execute! (core/->GetLocation [client request])))))
 
 (defn list-locations
   "Lists information about the supported locations for an Artifact Registry service.
@@ -807,7 +896,7 @@ Parameters:
   <request> :gcp.foreign.com.google.cloud.location/ListLocationsRequest
 
 Returns:
-  any.
+  lazy-seq of :gcp.foreign.com.google.cloud.location/Location.
 
 Examples:
   ;; List locations for a specific project
@@ -818,11 +907,17 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListLocations {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.foreign.com.google.cloud.location/ListLocationsRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.foreign.com.google.cloud.location/Location {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListLocations)
                 (gcp.global/explain :gcp.artifact-registry.core/ListLocations <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListLocations (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListLocations}
+  ([cmd]
+   (g/check-return! (:returns core/ListLocations-command)
+                    (core/execute! (core/->ListLocations [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListLocations-command)
+                    (core/execute! (core/->ListLocations [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! MAVEN-ARTIFACTS
@@ -867,8 +962,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetMavenArtifact)
                 (gcp.global/explain :gcp.artifact-registry.core/GetMavenArtifact <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetMavenArtifact (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetMavenArtifact}
+  ([cmd]
+   (g/check-return! (:returns core/GetMavenArtifact-command)
+                    (core/execute! (core/->GetMavenArtifact [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetMavenArtifact-command)
+                    (core/execute! (core/->GetMavenArtifact [client request])))))
 
 (defn list-maven-artifacts
   "Lists maven artifacts.
@@ -896,7 +996,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListMavenArtifactsRequest — The request to list maven artifacts.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/MavenArtifact.
 
 Examples:
   (gcp.artifact-registry/list-maven-artifacts \"projects/my-project/locations/us-central1/repositories/my-repo\")
@@ -907,11 +1007,17 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListMavenArtifacts {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListMavenArtifactsRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/MavenArtifact {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListMavenArtifacts)
                 (gcp.global/explain :gcp.artifact-registry.core/ListMavenArtifacts <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListMavenArtifacts (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListMavenArtifacts}
+  ([cmd]
+   (g/check-return! (:returns core/ListMavenArtifacts-command)
+                    (core/execute! (core/->ListMavenArtifacts [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListMavenArtifacts-command)
+                    (core/execute! (core/->ListMavenArtifacts [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! NPM-PACKAGES
@@ -958,8 +1064,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetNpmPackage)
                 (gcp.global/explain :gcp.artifact-registry.core/GetNpmPackage <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetNpmPackage (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetNpmPackage}
+  ([cmd]
+   (g/check-return! (:returns core/GetNpmPackage-command)
+                    (core/execute! (core/->GetNpmPackage [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetNpmPackage-command)
+                    (core/execute! (core/->GetNpmPackage [client request])))))
 
 (defn list-npm-packages
   "Lists npm packages.
@@ -990,7 +1101,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListNpmPackagesRequest — The request to list npm packages.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/NpmPackage.
 
 Examples:
   (let [packages (gcp.artifact-registry/list-npm-packages \"projects/my-project/locations/us-central1/repositories/my-repo\")]
@@ -1001,11 +1112,17 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListNpmPackages {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListNpmPackagesRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/NpmPackage {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListNpmPackages)
                 (gcp.global/explain :gcp.artifact-registry.core/ListNpmPackages <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListNpmPackages (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListNpmPackages}
+  ([cmd]
+   (g/check-return! (:returns core/ListNpmPackages-command)
+                    (core/execute! (core/->ListNpmPackages [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListNpmPackages-command)
+                    (core/execute! (core/->ListNpmPackages [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! PACKAGES
@@ -1039,7 +1156,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeletePackageRequest — The request to delete a package.
 
 Returns:
-  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
   ;; Delete a package by name string
@@ -1052,14 +1169,20 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/DeletePackageAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/DeletePackageRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/OperationMetadata {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/DeletePackageAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/DeletePackageAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeletePackageAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/DeletePackageAsync}
+  ([cmd]
+   (g/check-return! (:returns core/DeletePackageAsync-command)
+                    (core/execute! (core/->DeletePackageAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeletePackageAsync-command)
+                    (core/execute! (core/->DeletePackageAsync [client request])))))
 
 (defn get-package
   "Gets a package from Artifact Registry.
@@ -1101,8 +1224,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetPackage)
                 (gcp.global/explain :gcp.artifact-registry.core/GetPackage <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetPackage (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetPackage}
+  ([cmd]
+   (g/check-return! (:returns core/GetPackage-command)
+                    (core/execute! (core/->GetPackage [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetPackage-command)
+                    (core/execute! (core/->GetPackage [client request])))))
 
 (defn list-packages
   "Lists packages in an Artifact Registry repository.
@@ -1129,7 +1257,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListPackagesRequest — The request to list packages.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/Package.
 
 Examples:
   ;; List packages in a repository
@@ -1142,11 +1270,17 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListPackages {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListPackagesRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/Package {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListPackages)
                 (gcp.global/explain :gcp.artifact-registry.core/ListPackages <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListPackages (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListPackages}
+  ([cmd]
+   (g/check-return! (:returns core/ListPackages-command)
+                    (core/execute! (core/->ListPackages [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListPackages-command)
+                    (core/execute! (core/->ListPackages [client request])))))
 
 (defn update-package
   "Updates a package's metadata in Artifact Registry.
@@ -1191,8 +1325,13 @@ See Also:
                 (gcp.global/explain :gcp.artifact-registry.core/UpdatePackage <args>)
   Docs:         https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdatePackage (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/UpdatePackage}
+  ([cmd]
+   (g/check-return! (:returns core/UpdatePackage-command)
+                    (core/execute! (core/->UpdatePackage [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdatePackage-command)
+                    (core/execute! (core/->UpdatePackage [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! PYTHON-PACKAGES
@@ -1237,8 +1376,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetPythonPackage)
                 (gcp.global/explain :gcp.artifact-registry.core/GetPythonPackage <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetPythonPackage (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetPythonPackage}
+  ([cmd]
+   (g/check-return! (:returns core/GetPythonPackage-command)
+                    (core/execute! (core/->GetPythonPackage [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetPythonPackage-command)
+                    (core/execute! (core/->GetPythonPackage [client request])))))
 
 (defn list-python-packages
   "Lists python packages in an Artifact Registry repository.
@@ -1268,7 +1412,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListPythonPackagesRequest — The request to list python packages.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/PythonPackage.
 
 Examples:
   ;; List python packages by parent resource name string
@@ -1281,11 +1425,17 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListPythonPackages {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListPythonPackagesRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/PythonPackage {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListPythonPackages)
                 (gcp.global/explain :gcp.artifact-registry.core/ListPythonPackages <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListPythonPackages (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListPythonPackages}
+  ([cmd]
+   (g/check-return! (:returns core/ListPythonPackages-command)
+                    (core/execute! (core/->ListPythonPackages [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListPythonPackages-command)
+                    (core/execute! (core/->ListPythonPackages [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! REPOSITORIES
@@ -1316,7 +1466,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/CreateRepositoryRequest — The request to create a new repository.
 
 Returns:
-  :gcp.artifact-registry.v1/Repository — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
+  wrapped OperationFuture (@fut -> :gcp.artifact-registry.v1/Repository; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
   ;; Asynchronously create a Docker repository and dereference for the EDN result
@@ -1331,6 +1481,7 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/CreateRepositoryAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/CreateRepositoryRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/OperationMetadata {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/Repository {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/CreateRepositoryAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/CreateRepositoryAsync <args>)
@@ -1338,8 +1489,13 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateRepositoryAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/CreateRepositoryAsync}
+  ([cmd]
+   (g/check-return! (:returns core/CreateRepositoryAsync-command)
+                    (core/execute! (core/->CreateRepositoryAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateRepositoryAsync-command)
+                    (core/execute! (core/->CreateRepositoryAsync [client request])))))
 
 (defn delete-repository-async
   "Deletes a repository and all of its contents asynchronously, returning a wrapped OperationFuture (@fut yields nil).
@@ -1369,7 +1525,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeleteRepositoryRequest — The request to delete a repository.
 
 Returns:
-  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
   ;; Delete a repository by its resource name
@@ -1380,14 +1536,20 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/DeleteRepositoryAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/DeleteRepositoryRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/OperationMetadata {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/DeleteRepositoryAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/DeleteRepositoryAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteRepositoryAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/DeleteRepositoryAsync}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteRepositoryAsync-command)
+                    (core/execute! (core/->DeleteRepositoryAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteRepositoryAsync-command)
+                    (core/execute! (core/->DeleteRepositoryAsync [client request])))))
 
 (defn get-repository
   "Retrieves a repository from Artifact Registry.
@@ -1431,8 +1593,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetRepository)
                 (gcp.global/explain :gcp.artifact-registry.core/GetRepository <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetRepository (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetRepository}
+  ([cmd]
+   (g/check-return! (:returns core/GetRepository-command)
+                    (core/execute! (core/->GetRepository [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetRepository-command)
+                    (core/execute! (core/->GetRepository [client request])))))
 
 (defn list-repositories
   "Lists repositories under a parent resource.
@@ -1459,7 +1626,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListRepositoriesRequest — The request to list repositories.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/Repository.
 
 Examples:
   ;; List repositories in a region with a page size limit
@@ -1470,11 +1637,17 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListRepositories {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListRepositoriesRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/Repository {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListRepositories)
                 (gcp.global/explain :gcp.artifact-registry.core/ListRepositories <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListRepositories (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListRepositories}
+  ([cmd]
+   (g/check-return! (:returns core/ListRepositories-command)
+                    (core/execute! (core/->ListRepositories [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListRepositories-command)
+                    (core/execute! (core/->ListRepositories [client request])))))
 
 (defn update-repository
   "Updates an existing Artifact Registry repository according to the provided update mask.
@@ -1521,8 +1694,13 @@ See Also:
                 (gcp.global/explain :gcp.artifact-registry.core/UpdateRepository <args>)
   Docs:         https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateRepository (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/UpdateRepository}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateRepository-command)
+                    (core/execute! (core/->UpdateRepository [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateRepository-command)
+                    (core/execute! (core/->UpdateRepository [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! RULES
@@ -1565,8 +1743,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/CreateRule)
                 (gcp.global/explain :gcp.artifact-registry.core/CreateRule <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateRule (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/CreateRule}
+  ([cmd]
+   (g/check-return! (:returns core/CreateRule-command)
+                    (core/execute! (core/->CreateRule [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateRule-command)
+                    (core/execute! (core/->CreateRule [client request])))))
 
 (defn delete-rule
   "Deletes a rule.
@@ -1593,7 +1776,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeleteRuleRequest — The request to delete a rule.
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   ;; Delete an artifact registry rule by name
@@ -1607,8 +1790,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/DeleteRule)
                 (gcp.global/explain :gcp.artifact-registry.core/DeleteRule <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteRule (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/DeleteRule}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteRule-command)
+                    (core/execute! (core/->DeleteRule [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteRule-command)
+                    (core/execute! (core/->DeleteRule [client request])))))
 
 (defn get-rule
   "Gets a rule.
@@ -1650,8 +1838,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetRule)
                 (gcp.global/explain :gcp.artifact-registry.core/GetRule <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetRule (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetRule}
+  ([cmd]
+   (g/check-return! (:returns core/GetRule-command)
+                    (core/execute! (core/->GetRule [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetRule-command)
+                    (core/execute! (core/->GetRule [client request])))))
 
 (defn list-rules
   "Lists rules for a given repository parent.
@@ -1678,7 +1871,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListRulesRequest — The request to list rules.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/Rule.
 
 Examples:
   (gcp.artifact-registry/list-rules \"projects/p1/locations/us-central1/repositories/repo1\")
@@ -1689,11 +1882,17 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListRules {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListRulesRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/Rule {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListRules)
                 (gcp.global/explain :gcp.artifact-registry.core/ListRules <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListRules (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListRules}
+  ([cmd]
+   (g/check-return! (:returns core/ListRules-command)
+                    (core/execute! (core/->ListRules [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListRules-command)
+                    (core/execute! (core/->ListRules [client request])))))
 
 (defn update-rule
   "Updates a rule.
@@ -1732,8 +1931,13 @@ See Also:
                 (gcp.global/explain :gcp.artifact-registry.core/UpdateRule <args>)
   Docs:         https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateRule (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/UpdateRule}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateRule-command)
+                    (core/execute! (core/->UpdateRule [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateRule-command)
+                    (core/execute! (core/->UpdateRule [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SETTINGS
@@ -1780,8 +1984,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetProjectSettings)
                 (gcp.global/explain :gcp.artifact-registry.core/GetProjectSettings <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetProjectSettings (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetProjectSettings}
+  ([cmd]
+   (g/check-return! (:returns core/GetProjectSettings-command)
+                    (core/execute! (core/->GetProjectSettings [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetProjectSettings-command)
+                    (core/execute! (core/->GetProjectSettings [client request])))))
 
 (defn update-project-settings
   "Updates Artifact Registry settings for a GCP project, such as legacy GCR redirection state.
@@ -1833,8 +2042,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/UpdateProjectSettings)
                 (gcp.global/explain :gcp.artifact-registry.core/UpdateProjectSettings <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateProjectSettings (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/UpdateProjectSettings}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateProjectSettings-command)
+                    (core/execute! (core/->UpdateProjectSettings [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateProjectSettings-command)
+                    (core/execute! (core/->UpdateProjectSettings [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! TAGS
@@ -1880,8 +2094,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/CreateTag)
                 (gcp.global/explain :gcp.artifact-registry.core/CreateTag <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateTag (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/CreateTag}
+  ([cmd]
+   (g/check-return! (:returns core/CreateTag-command)
+                    (core/execute! (core/->CreateTag [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateTag-command)
+                    (core/execute! (core/->CreateTag [client request])))))
 
 (defn delete-tag
   "Deletes a tag from a package in Artifact Registry.
@@ -1912,7 +2131,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeleteTagRequest — The request to delete a tag.
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   ;; Delete a tag by tag resource name
@@ -1930,8 +2149,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/DeleteTag)
                 (gcp.global/explain :gcp.artifact-registry.core/DeleteTag <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteTag (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/DeleteTag}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteTag-command)
+                    (core/execute! (core/->DeleteTag [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteTag-command)
+                    (core/execute! (core/->DeleteTag [client request])))))
 
 (defn get-tag
   "Gets a tag by its resource name.
@@ -1973,8 +2197,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetTag)
                 (gcp.global/explain :gcp.artifact-registry.core/GetTag <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetTag (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetTag}
+  ([cmd]
+   (g/check-return! (:returns core/GetTag-command)
+                    (core/execute! (core/->GetTag [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetTag-command)
+                    (core/execute! (core/->GetTag [client request])))))
 
 (defn list-tags
   "Lists tags for a package in Artifact Registry.
@@ -2005,7 +2234,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListTagsRequest — The request to list tags.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/Tag.
 
 Examples:
   ;; List tags by parent resource name string
@@ -2018,11 +2247,17 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListTags {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListTagsRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/Tag {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListTags)
                 (gcp.global/explain :gcp.artifact-registry.core/ListTags <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListTags (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListTags}
+  ([cmd]
+   (g/check-return! (:returns core/ListTags-command)
+                    (core/execute! (core/->ListTags [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListTags-command)
+                    (core/execute! (core/->ListTags [client request])))))
 
 (defn update-tag
   "Updates a tag.
@@ -2061,8 +2296,13 @@ See Also:
                 (gcp.global/explain :gcp.artifact-registry.core/UpdateTag <args>)
   Docs:         https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateTag (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/UpdateTag}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateTag-command)
+                    (core/execute! (core/->UpdateTag [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateTag-command)
+                    (core/execute! (core/->UpdateTag [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! VERSIONS
@@ -2093,7 +2333,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/BatchDeleteVersionsRequest — The request to delete multiple versions across a repository.
 
 Returns:
-  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata)
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata).
 
 Examples:
   ;; Perform a dry-run validation before batch deleting artifact versions
@@ -2106,6 +2346,7 @@ See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'batch-delete-versions-async [...])
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/BatchDeleteVersionsAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/BatchDeleteVersionsRequest {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/BatchDeleteVersionsAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/BatchDeleteVersionsAsync <args>)
@@ -2113,8 +2354,13 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->BatchDeleteVersionsAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/BatchDeleteVersionsAsync}
+  ([cmd]
+   (g/check-return! (:returns core/BatchDeleteVersionsAsync-command)
+                    (core/execute! (core/->BatchDeleteVersionsAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/BatchDeleteVersionsAsync-command)
+                    (core/execute! (core/->BatchDeleteVersionsAsync [client request])))))
 
 (defn delete-version-async
   "Deletes a version and all of its content asynchronously, returning a wrapped OperationFuture (@fut yields nil).
@@ -2145,7 +2391,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeleteVersionRequest — The request to delete a version.
 
 Returns:
-  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
   ;; Delete a version by name asynchronously
@@ -2158,14 +2404,20 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/DeleteVersionAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/DeleteVersionRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/OperationMetadata {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/DeleteVersionAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/DeleteVersionAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteVersionAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/DeleteVersionAsync}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteVersionAsync-command)
+                    (core/execute! (core/->DeleteVersionAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteVersionAsync-command)
+                    (core/execute! (core/->DeleteVersionAsync [client request])))))
 
 (defn get-version
   "Retrieves a specified version of an artifact in Artifact Registry.
@@ -2209,8 +2461,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetVersion)
                 (gcp.global/explain :gcp.artifact-registry.core/GetVersion <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetVersion (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetVersion}
+  ([cmd]
+   (g/check-return! (:returns core/GetVersion-command)
+                    (core/execute! (core/->GetVersion [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetVersion-command)
+                    (core/execute! (core/->GetVersion [client request])))))
 
 (defn list-versions
   "Lists versions.
@@ -2237,7 +2494,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ListVersionsRequest — The request to list versions.
 
 Returns:
-  any.
+  lazy-seq of :gcp.artifact-registry.v1/Version.
 
 Examples:
   ;; List versions for a given parent resource
@@ -2250,11 +2507,17 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ListVersions {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ListVersionsRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/Version {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ListVersions)
                 (gcp.global/explain :gcp.artifact-registry.core/ListVersions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListVersions (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ListVersions}
+  ([cmd]
+   (g/check-return! (:returns core/ListVersions-command)
+                    (core/execute! (core/->ListVersions [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListVersions-command)
+                    (core/execute! (core/->ListVersions [client request])))))
 
 (defn update-version
   "Updates a package version resource in Artifact Registry.
@@ -2301,8 +2564,13 @@ See Also:
                 (gcp.global/explain :gcp.artifact-registry.core/UpdateVersion <args>)
   Docs:         https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateVersion (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/UpdateVersion}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateVersion-command)
+                    (core/execute! (core/->UpdateVersion [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateVersion-command)
+                    (core/execute! (core/->UpdateVersion [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! VPCSC
@@ -2349,8 +2617,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/GetVPCSCConfig)
                 (gcp.global/explain :gcp.artifact-registry.core/GetVPCSCConfig <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetVPCSCConfig (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/GetVPCSCConfig}
+  ([cmd]
+   (g/check-return! (:returns core/GetVPCSCConfig-command)
+                    (core/execute! (core/->GetVPCSCConfig [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetVPCSCConfig-command)
+                    (core/execute! (core/->GetVPCSCConfig [client request])))))
 
 (defn update-vpcsc-config
   "Updates the VPC Service Controls (VPC SC) configuration for a project in Artifact Registry.
@@ -2401,8 +2674,13 @@ See Also:
                 (gcp.global/get-schema :gcp.artifact-registry.core/UpdateVPCSCConfig)
                 (gcp.global/explain :gcp.artifact-registry.core/UpdateVPCSCConfig <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateVPCSCConfig (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/UpdateVPCSCConfig}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateVPCSCConfig-command)
+                    (core/execute! (core/->UpdateVPCSCConfig [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateVPCSCConfig-command)
+                    (core/execute! (core/->UpdateVPCSCConfig [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! YUM
@@ -2433,7 +2711,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ImportYumArtifactsRequest — The request to import new yum artifacts.
 
 Returns:
-  :gcp.artifact-registry.v1/ImportYumArtifactsResponse — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportYumArtifactsMetadata).
+  wrapped OperationFuture (@fut -> :gcp.artifact-registry.v1/ImportYumArtifactsResponse; g/operation-metadata -> :gcp.artifact-registry.v1/ImportYumArtifactsMetadata).
 
 Examples:
   ;; Asynchronously import RPM packages from GCS using wildcards
@@ -2446,6 +2724,7 @@ See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'import-yum-artifacts-async [...])
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ImportYumArtifactsAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ImportYumArtifactsMetadata {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ImportYumArtifactsRequest {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ImportYumArtifactsResponse {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ImportYumArtifactsAsync)
@@ -2454,5 +2733,10 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ImportYumArtifactsAsync (vec args))))
+  {:gcp/cmd :gcp.artifact-registry.core/ImportYumArtifactsAsync}
+  ([cmd]
+   (g/check-return! (:returns core/ImportYumArtifactsAsync-command)
+                    (core/execute! (core/->ImportYumArtifactsAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ImportYumArtifactsAsync-command)
+                    (core/execute! (core/->ImportYumArtifactsAsync [client request])))))

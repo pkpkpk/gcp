@@ -1,0 +1,22 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.genai.async
+    {compute-tokens {:arities {}},
+     count-tokens {:arities {}},
+     create-auth-token {:arities {}},
+     create-batch {:arities {}},
+     create-cache {:arities {}},
+     create-chat {:arities {}},
+     create-decision {:arities {}},
+     embed-content {:arities {}},
+     generate-content {:arities {}},
+     generate-videos {:arities {}},
+     get-batch {:arities {}},
+     get-cache {:arities {}},
+     get-file {:arities {}},
+     get-file-search-store {:arities {}},
+     get-tuning-job {:arities {}},
+     get-videos-operation {:arities {}},
+     tune {:arities {}}},
+    gcp.genai.decisions {create {:arities {}}}}}}}

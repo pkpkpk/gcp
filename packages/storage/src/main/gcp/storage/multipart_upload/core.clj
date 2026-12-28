@@ -99,6 +99,7 @@
 (dwim/defdwim ->AbortMultipartUpload
   {:facade    gcp.storage.multipart-upload/abort-multipart-upload
    :cmd       :gcp.storage.multipart-upload.core/AbortMultipartUpload
+   :returns   {:schema :gcp.storage.multipartupload.model/AbortMultipartUploadResponse}
    :arities   AbortMultipartUpload-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage.multipart-upload.core/AbortMultipartUpload))
@@ -124,6 +125,7 @@
 (dwim/defdwim ->CompleteMultipartUpload
   {:facade    gcp.storage.multipart-upload/complete-multipart-upload
    :cmd       :gcp.storage.multipart-upload.core/CompleteMultipartUpload
+   :returns   {:schema :gcp.storage.multipartupload.model/CompleteMultipartUploadResponse}
    :arities   CompleteMultipartUpload-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage.multipart-upload.core/CompleteMultipartUpload))
@@ -149,6 +151,7 @@
 (dwim/defdwim ->CreateMultipartUpload
   {:facade    gcp.storage.multipart-upload/create-multipart-upload
    :cmd       :gcp.storage.multipart-upload.core/CreateMultipartUpload
+   :returns   {:schema :gcp.storage.multipartupload.model/CreateMultipartUploadResponse}
    :arities   CreateMultipartUpload-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage.multipart-upload.core/CreateMultipartUpload))
@@ -174,6 +177,7 @@
 (dwim/defdwim ->ListMultipartUploads
   {:facade    gcp.storage.multipart-upload/list-multipart-uploads
    :cmd       :gcp.storage.multipart-upload.core/ListMultipartUploads
+   :returns   {:schema :gcp.storage.multipartupload.model/ListMultipartUploadsResponse}
    :arities   ListMultipartUploads-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage.multipart-upload.core/ListMultipartUploads))
@@ -199,6 +203,7 @@
 (dwim/defdwim ->ListParts
   {:facade    gcp.storage.multipart-upload/list-parts
    :cmd       :gcp.storage.multipart-upload.core/ListParts
+   :returns   {:schema :gcp.storage.multipartupload.model/ListPartsResponse}
    :arities   ListParts-arities
    :normalize (fn [{:keys [cmd client listPartsRequest]}]
                 (or (some-> cmd (assoc :op :gcp.storage.multipart-upload.core/ListParts))
@@ -225,6 +230,7 @@
 (dwim/defdwim ->UploadPart
   {:facade    gcp.storage.multipart-upload/upload-part
    :cmd       :gcp.storage.multipart-upload.core/UploadPart
+   :returns   {:schema :gcp.storage.multipartupload.model/UploadPartResponse}
    :arities   UploadPart-arities
    :normalize (fn [{:keys [cmd client request requestBody]}]
                 (or (some-> cmd (assoc :op :gcp.storage.multipart-upload.core/UploadPart))

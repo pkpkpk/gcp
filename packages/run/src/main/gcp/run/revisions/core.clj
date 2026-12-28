@@ -75,7 +75,7 @@
    :cmd         :gcp.run.revisions.core/DeleteRevisionAsync
    :group       :revisions
    :semantics   #{:async :destructive}
-   :returns     {:schema :gcp.run.v2/Revision :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Revision)"}
+   :returns     {:future :operation-future :schema :gcp.run.v2/Revision :metadata :gcp.run.v2/Revision}
    :java/method {:class "com.google.cloud.run.v2.RevisionsClient" :method "deleteRevisionAsync"}
    :arities     DeleteRevisionAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -139,7 +139,7 @@
    :cmd         :gcp.run.revisions.core/ListRevisions
    :group       :revisions
    :semantics   #{:lazy :read-only}
-   :returns     {:lazy-seq :gcp.run.v2/Revision}
+   :returns     {:collection :lazy-seq :schema :gcp.run.v2/Revision}
    :java/method {:class "com.google.cloud.run.v2.RevisionsClient" :method "listRevisions"}
    :arities     ListRevisions-arities
    :normalize   (fn [{:keys [cmd client request parent]}]

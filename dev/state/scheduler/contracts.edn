@@ -1,0 +1,161 @@
+{gcp.scheduler/create-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.scheduler.core/CreateJob]]]
+    [:request [:catn [:request :gcp.scheduler.v1/CreateJobRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.scheduler.core/client]
+      [:request :gcp.scheduler.v1/CreateJobRequest]]]]},
+  :returns {:schema :gcp.scheduler.v1/Job}},
+ gcp.scheduler/delete-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.scheduler.core/DeleteJob]]]
+    [:request [:catn [:request :gcp.scheduler.v1/DeleteJobRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.scheduler.core/client]
+      [:request :gcp.scheduler.v1/DeleteJobRequest]]]
+    [:client-name
+     [:catn [:client :gcp.scheduler.core/client] [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.scheduler/get-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.scheduler.core/GetJob]]]
+    [:request [:catn [:request :gcp.scheduler.v1/GetJobRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.scheduler.core/client]
+      [:request :gcp.scheduler.v1/GetJobRequest]]]
+    [:client-name
+     [:catn [:client :gcp.scheduler.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.scheduler.v1/Job}},
+ gcp.scheduler/get-location
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.scheduler.core/GetLocation]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.cloud.location/GetLocationRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.scheduler.core/client]
+      [:request
+       :gcp.foreign.com.google.cloud.location/GetLocationRequest]]]
+    [:client-name
+     [:catn [:client :gcp.scheduler.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.cloud.location/Location}},
+ gcp.scheduler/list-jobs
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.scheduler.core/ListJobs]]]
+    [:request [:catn [:request :gcp.scheduler.v1/ListJobsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.scheduler.core/client]
+      [:request :gcp.scheduler.v1/ListJobsRequest]]]
+    [:client-parent
+     [:catn [:client :gcp.scheduler.core/client] [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.scheduler.v1/Job}},
+ gcp.scheduler/list-locations
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.scheduler.core/ListLocations]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.cloud.location/ListLocationsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.scheduler.core/client]
+      [:request
+       :gcp.foreign.com.google.cloud.location/ListLocationsRequest]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.foreign.com.google.cloud.location/Location}},
+ gcp.scheduler/pause-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.scheduler.core/PauseJob]]]
+    [:request [:catn [:request :gcp.scheduler.v1/PauseJobRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.scheduler.core/client]
+      [:request :gcp.scheduler.v1/PauseJobRequest]]]
+    [:client-name
+     [:catn [:client :gcp.scheduler.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.scheduler.v1/Job}},
+ gcp.scheduler/resume-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.scheduler.core/ResumeJob]]]
+    [:request [:catn [:request :gcp.scheduler.v1/ResumeJobRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.scheduler.core/client]
+      [:request :gcp.scheduler.v1/ResumeJobRequest]]]
+    [:client-name
+     [:catn [:client :gcp.scheduler.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.scheduler.v1/Job}},
+ gcp.scheduler/run-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.scheduler.core/RunJob]]]
+    [:request [:catn [:request :gcp.scheduler.v1/RunJobRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.scheduler.core/client]
+      [:request :gcp.scheduler.v1/RunJobRequest]]]
+    [:client-name
+     [:catn [:client :gcp.scheduler.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.scheduler.v1/Job}},
+ gcp.scheduler/update-job
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.scheduler.core/UpdateJob]]]
+    [:request [:catn [:request :gcp.scheduler.v1/UpdateJobRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.scheduler.core/client]
+      [:request :gcp.scheduler.v1/UpdateJobRequest]]]]},
+  :returns {:schema :gcp.scheduler.v1/Job}}}

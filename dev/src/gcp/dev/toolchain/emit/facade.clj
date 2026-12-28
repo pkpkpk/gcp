@@ -15,7 +15,7 @@
   (:import
     (java.io File)))
 
-(def emitter-version "v1")
+(def emitter-version "v2")
 
 (defn clean-method [m]
   (-> (dissoc m :static? :private? :abstract? :beta? :parameter-mappings)
@@ -315,20 +315,41 @@
 
 (defn- format-returns
   [ret]
-  (cond
-    (nil? ret)     nil
-    (string? ret)  ret
-    (keyword? ret) (pr-str ret)
-    (map? ret)     (let [{:keys [schema nullable? collection doc]} ret
-                         base (cond
-                                collection (str (name collection) " of " (pr-str schema))
-                                schema     (pr-str schema)
-                                :else      "any")]
-                     (str base
-                          (when nullable? " or nil")
-                          (when doc (str " — " doc))
-                          "."))
-    :else          (pr-str ret)))
+  (let [c (g/normalize-return-contract ret)]
+    (cond
+      (nil? c) nil
+      (map? c)
+      (let [{:keys [schema nullable? collection future metadata handle class doc]} c
+            base (cond
+                   (= :operation-future future)
+                   (str "wrapped OperationFuture (@fut -> "
+                        (if (= :nil schema) "nil" (pr-str schema))
+                        (when metadata
+                          (str "; g/operation-metadata -> " (pr-str metadata)))
+                        ")")
+
+                   (= :completable-future future)
+                   (str "CompletableFuture of " (pr-str schema))
+
+                   handle
+                   (str "handle " (or class "Object"))
+
+                   collection
+                   (str (name collection) " of " (pr-str schema))
+
+                   (= :nil schema)
+                   "nil"
+
+                   schema
+                   (pr-str schema)
+
+                   :else
+                   "any")]
+        (str base
+             (when nullable? " or nil")
+             (when doc (str " — " doc))
+             "."))
+      :else (pr-str ret))))
 
 (defn- collect-schema-keys-from-cmd
   [cmd]
@@ -339,14 +360,14 @@
                      (keep (fn [{:keys [raw]}]
                              (when (and (keyword? raw) (namespace raw))
                                raw))))
-        ret-k   (let [r (:returns cmd)]
-                  (cond
-                    (and (keyword? r) (namespace r)) r
-                    (and (map? r) (keyword? (:schema r)) (namespace (:schema r))) (:schema r)))]
+        r       (some-> (:returns cmd) g/normalize-return-contract)
+        ret-ks  (when (map? r)
+                  (cond-> []
+                    (and (keyword? (:schema r)) (namespace (:schema r))) (conj (:schema r))
+                    (and (keyword? (:metadata r)) (namespace (:metadata r))) (conj (:metadata r))))]
     (into (sorted-set)
-          (cond-> (set ar-keys)
-            (and (keyword? (:cmd cmd)) (namespace (:cmd cmd))) (conj (:cmd cmd))
-            ret-k (conj ret-k)))))
+          (cond-> (into (set ar-keys) ret-ks)
+            (and (keyword? (:cmd cmd)) (namespace (:cmd cmd))) (conj (:cmd cmd))))))
 
 (defn- extract-preferred-lines
   [facade op-meta cmd-kw]
@@ -540,28 +561,64 @@
                 (string/join "\n"))
            "\""))))
 
+(defn- sanitize-param-sym
+  [raw idx used]
+  (let [base (-> (if (or (keyword? raw) (symbol? raw)) (name raw) (str raw))
+                 (string/replace #"[^a-zA-Z0-9_-]" "")
+                 (string/replace #"^-+" ""))
+        cand (if (or (string/blank? base)
+                     (Character/isDigit (.charAt ^String base 0))
+                     (contains? used base))
+               (str "arg" idx)
+               base)]
+    (if (contains? used cand)
+      (recur (str cand "_" idx) (inc idx) used)
+      cand)))
+
+(defn- arity-param-syms
+  [arity schema reserved]
+  (if (zero? arity)
+    []
+    (let [first-branch (first (extract-arity-branches schema))]
+      (loop [i 0 used reserved acc []]
+        (if (= i arity)
+          acc
+          (let [raw (or (:param (nth first-branch i nil)) (str "arg" i))
+                sym (sanitize-param-sym raw i used)]
+            (recur (inc i) (conj used sym) (conj acc sym))))))))
+
 (defn- render-defn
   [cmd op-meta disc-meta]
-  (let [facade     (:facade cmd)
-        op-name    (name facade)
-        impl-name  (name (:impl cmd))
-        core-alias (or (::core-alias cmd) 'core)
-        ret-tag    (:return-tag cmd)
-        aliases    (:aliases cmd)
-        doc-str    (compose-docstring cmd op-meta disc-meta)
-        sym-header (if ret-tag
-                     (str "^" ret-tag " " op-name)
-                     op-name)
-        alias-defs (when (seq aliases)
-                     (str "\n\n"
-                          (string/join "\n"
-                                       (map #(str "(def " % " " op-name ")")
-                                            aliases))))]
+  (let [facade      (:facade cmd)
+        op-name     (name facade)
+        impl-name   (name (:impl cmd))
+        cmd-kw      (:cmd cmd)
+        cmd-var     (str (name cmd-kw) "-command")
+        core-alias  (or (::core-alias cmd) 'core)
+        ret-tag     (:return-tag cmd)
+        aliases     (:aliases cmd)
+        doc-str     (compose-docstring cmd op-meta disc-meta)
+        sym-header  (if ret-tag
+                      (str "^" ret-tag " " op-name)
+                      op-name)
+        reserved    (set ["g" "core" (str core-alias) "discovery" "manifest"])
+        sorted-ar   (sort-by key (:arities cmd))
+        arity-forms (for [[arity schema] sorted-ar
+                          :let [psyms (arity-param-syms arity schema reserved)
+                                pvec  (string/join " " psyms)]]
+                      (str "  ([" pvec "]\n"
+                           "   (g/check-return! (:returns " core-alias "/" cmd-var ")\n"
+                           "                    (" core-alias "/execute! (" core-alias "/" impl-name " [" pvec "]))))"))
+        alias-defs  (when (seq aliases)
+                      (str "\n\n"
+                           (string/join "\n"
+                                        (map #(str "(def " % " " op-name ")")
+                                             aliases))))]
     {:doc  doc-str
      :code (str "(defn " sym-header "\n"
                 "  " (format-edn-string doc-str) "\n"
-                "  [& args]\n"
-                "  (" core-alias "/execute! (" core-alias "/" impl-name " (vec args))))"
+                "  {:gcp/cmd " (pr-str cmd-kw) "}\n"
+                (string/join "\n" arity-forms) ")"
                 alias-defs)}))
 
 (defn render-facade-clj
@@ -635,7 +692,8 @@
              "  (:require\n"
              (string/join "\n"
                           (concat req-lines
-                                  ["   [gcp.global.discovery :as discovery]"
+                                  ["   [gcp.global :as g]"
+                                   "   [gcp.global.discovery :as discovery]"
                                    "   [gcp.global.manifest :as manifest]))"]))
              "\n\n"
              (when (seq client-defs)
@@ -733,8 +791,61 @@
 
 (def ^:private generated-header ";; THIS FILE IS GENERATED; DO NOT EDIT")
 
+(defn- verify-cmd-contracts!
+  [cmds client-fqcn fail!]
+  (let [reg-map  (g/get-all-schemas)
+        methods  (when client-fqcn
+                   (try
+                     (let [cls (Class/forName (str client-fqcn))]
+                       (group-by #(.getName ^java.lang.reflect.Method %) (.getMethods cls)))
+                     (catch Throwable _ nil)))]
+    (doseq [cmd cmds
+            :let [op-sym (symbol (name (:facade cmd)))
+                  ret    (:returns cmd)]]
+      (cond
+        (nil? ret)
+        (fail! :missing-returns {:op op-sym})
+
+        (not (g/valid-return-contract? ret))
+        (fail! :invalid-returns {:op op-sym :returns ret})
+
+        :else
+        (do
+          ;; Verify every referenced namespaced schema keyword exists in g/*registry*
+          (doseq [sk (collect-schema-keys-from-cmd cmd)]
+            (when-not (contains? reg-map sk)
+              (fail! :unresolved-contract-schema {:op op-sym :schema sk})))
+          ;; Cross-check OperationFuture<Resp, Meta> generic return parameters when available
+          (when (and (= :operation-future (:future ret)) methods)
+            (let [jname (or (:java/method cmd)
+                            (when-let [s (re-find #"^(.+)-async$" (name op-sym))]
+                              (let [parts (string/split (second s) #"-")]
+                                (str (first parts)
+                                     (apply str (map string/capitalize (rest parts)))
+                                     "Async"))))]
+              (when-let [mths (when jname (get methods jname))]
+                (when-let [pt (some (fn [^java.lang.reflect.Method m]
+                                      (let [t (.getGenericReturnType m)]
+                                        (when (and (instance? java.lang.reflect.ParameterizedType t)
+                                                   (string/includes? (.getName ^Class (.getRawType ^java.lang.reflect.ParameterizedType t))
+                                                                     "OperationFuture"))
+                                          t)))
+                                    mths)]
+                  (let [targs     (.getActualTypeArguments ^java.lang.reflect.ParameterizedType pt)
+                        resp-cls  (when (>= (count targs) 1) (str (aget targs 0)))
+                        meta-cls  (when (>= (count targs) 2) (str (aget targs 1)))
+                        empty-r?  (and resp-cls (string/includes? resp-cls "com.google.protobuf.Empty"))
+                        meta-exp  (some-> meta-cls (string/split #"\.") last)]
+                    (when (and empty-r? (not= :nil (:schema ret)))
+                      (fail! :generic-param-mismatch {:op op-sym :expected :nil :actual (:schema ret) :java-resp resp-cls}))
+                    (when (and (not empty-r?) (= :nil (:schema ret)))
+                      (fail! :generic-param-mismatch {:op op-sym :expected-non-nil resp-cls :actual :nil}))
+                    (when (and meta-exp (keyword? (:metadata ret))
+                               (not= meta-exp (name (:metadata ret))))
+                      (fail! :generic-param-mismatch {:op op-sym :expected-meta meta-exp :actual (:metadata ret)}))))))))))))
+
 (defn- verify-single-generated-facade
-  [pkg {:keys [facade-ns core-ns core-namespaces] :as entry} {:keys [delete-regen?]}]
+  [pkg {:keys [facade-ns core-ns core-namespaces client-fqcn] :as entry} {:keys [delete-regen?]}]
   (let [fails       (atom [])
         fail!       (fn [check detail] (swap! fails conj {:facade facade-ns :check check :detail detail}))
         disc-file   (facade-discovery-file pkg facade-ns)
@@ -793,6 +904,7 @@
           (fail! :missing-publics (vec missing)))
         (when (seq empty-docs)
           (fail! :empty-docstrings (vec empty-docs)))
+        (verify-cmd-contracts! cmds client-fqcn fail!)
         (doseq [cmd cmds
                 :let [sym (symbol (name (:facade cmd)))
                       v   (get pubs sym)

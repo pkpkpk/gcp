@@ -1,0 +1,514 @@
+{gcp.iam-admin/create-role
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/CreateRole]]]
+    [:request [:catn [:request :gcp.iam-admin.v1/CreateRoleRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/CreateRoleRequest]]]]},
+  :returns {:schema :gcp.iam-admin.v1/Role}},
+ gcp.iam-admin/create-service-account
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/CreateServiceAccount]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-admin.v1/CreateServiceAccountRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/CreateServiceAccountRequest]]]
+    [:name-accountId [:catn [:name :string] [:accountId :string]]]],
+   3
+   [:altn
+    [:client-name-accountId
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:name :string]
+      [:accountId :string]]]]},
+  :returns {:schema :gcp.iam-admin.v1/ServiceAccount}},
+ gcp.iam-admin/create-service-account-key
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/CreateServiceAccountKey]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-admin.v1/CreateServiceAccountKeyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/CreateServiceAccountKeyRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.iam-admin.v1/ServiceAccountKey}},
+ gcp.iam-admin/delete-role
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/DeleteRole]]]
+    [:request [:catn [:request :gcp.iam-admin.v1/DeleteRoleRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/DeleteRoleRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.iam-admin.v1/Role}},
+ gcp.iam-admin/delete-service-account
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/DeleteServiceAccount]]]
+    [:request
+     [:catn [:request :gcp.iam-admin.v1/DeleteServiceAccountRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/DeleteServiceAccountRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.iam-admin/delete-service-account-key
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/DeleteServiceAccountKey]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-admin.v1/DeleteServiceAccountKeyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/DeleteServiceAccountKeyRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.iam-admin/disable-service-account
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/DisableServiceAccount]]]
+    [:request
+     [:catn [:request :gcp.iam-admin.v1/DisableServiceAccountRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/DisableServiceAccountRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.iam-admin/disable-service-account-key
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/DisableServiceAccountKey]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-admin.v1/DisableServiceAccountKeyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/DisableServiceAccountKeyRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.iam-admin/enable-service-account
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/EnableServiceAccount]]]
+    [:request
+     [:catn [:request :gcp.iam-admin.v1/EnableServiceAccountRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/EnableServiceAccountRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.iam-admin/enable-service-account-key
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/EnableServiceAccountKey]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-admin.v1/EnableServiceAccountKeyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/EnableServiceAccountKeyRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :nil}},
+ gcp.iam-admin/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/GetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:resource [:catn [:resource :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]
+    [:client-resource
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:resource :string]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.iam-admin/get-role
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/GetRole]]]
+    [:request [:catn [:request :gcp.iam-admin.v1/GetRoleRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/GetRoleRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.iam-admin.v1/Role}},
+ gcp.iam-admin/get-service-account
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/GetServiceAccount]]]
+    [:request
+     [:catn [:request :gcp.iam-admin.v1/GetServiceAccountRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/GetServiceAccountRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.iam-admin.v1/ServiceAccount}},
+ gcp.iam-admin/get-service-account-key
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/GetServiceAccountKey]]]
+    [:request
+     [:catn [:request :gcp.iam-admin.v1/GetServiceAccountKeyRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/GetServiceAccountKeyRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.iam-admin.v1/ServiceAccountKey}},
+ gcp.iam-admin/lint-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/LintPolicy]]]
+    [:request [:catn [:request :gcp.iam-admin.v1/LintPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/LintPolicyRequest]]]]},
+  :returns {:schema :gcp.iam-admin.v1/LintPolicyResponse}},
+ gcp.iam-admin/list-roles
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/ListRoles]]]
+    [:request [:catn [:request :gcp.iam-admin.v1/ListRolesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/ListRolesRequest]]]
+    [:client-parent
+     [:catn [:client :gcp.iam-admin.core/client] [:parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.iam-admin.v1/Role}},
+ gcp.iam-admin/list-service-account-keys
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/ListServiceAccountKeys]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-admin.v1/ListServiceAccountKeysRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/ListServiceAccountKeysRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.iam-admin.v1/ListServiceAccountKeysResponse}},
+ gcp.iam-admin/list-service-accounts
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/ListServiceAccounts]]]
+    [:request
+     [:catn [:request :gcp.iam-admin.v1/ListServiceAccountsRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/ListServiceAccountsRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.iam-admin.v1/ServiceAccount}},
+ gcp.iam-admin/patch-service-account
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/PatchServiceAccount]]]
+    [:request
+     [:catn [:request :gcp.iam-admin.v1/PatchServiceAccountRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/PatchServiceAccountRequest]]]]},
+  :returns {:schema :gcp.iam-admin.v1/ServiceAccount}},
+ gcp.iam-admin/query-auditable-services
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/QueryAuditableServices]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-admin.v1/QueryAuditableServicesRequest]]]
+    [:fullResourceName [:catn [:fullResourceName :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/QueryAuditableServicesRequest]]]
+    [:client-fullResourceName
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:fullResourceName :string]]]]},
+  :returns {:schema :gcp.iam-admin.v1/QueryAuditableServicesResponse}},
+ gcp.iam-admin/query-grantable-roles
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/QueryGrantableRoles]]]
+    [:request
+     [:catn [:request :gcp.iam-admin.v1/QueryGrantableRolesRequest]]]
+    [:fullResourceName [:catn [:fullResourceName :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/QueryGrantableRolesRequest]]]
+    [:client-fullResourceName
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:fullResourceName :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.iam-admin.v1/Role}},
+ gcp.iam-admin/query-testable-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/QueryTestablePermissions]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-admin.v1/QueryTestablePermissionsRequest]]]
+    [:fullResourceName [:catn [:fullResourceName :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/QueryTestablePermissionsRequest]]]
+    [:client-fullResourceName
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:fullResourceName :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.iam-admin.v1/Permission}},
+ gcp.iam-admin/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/SetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]
+    [:resource-policy
+     [:catn
+      [:resource :string]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]],
+   3
+   [:altn
+    [:client-resource-policy
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:resource :string]
+      [:policy :gcp.foreign.com.google.iam.v1/Policy]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.iam-admin/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]
+    [:resource-permissions
+     [:catn
+      [:resource :string]
+      [:permissions [:sequential :string]]]]],
+   3
+   [:altn
+    [:client-resource-permissions
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:resource :string]
+      [:permissions [:sequential :string]]]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.iam-admin/undelete-role
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/UndeleteRole]]]
+    [:request [:catn [:request :gcp.iam-admin.v1/UndeleteRoleRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/UndeleteRoleRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.iam-admin.v1/Role}},
+ gcp.iam-admin/undelete-service-account
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/UndeleteServiceAccount]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-admin.v1/UndeleteServiceAccountRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/UndeleteServiceAccountRequest]]]
+    [:client-name
+     [:catn [:client :gcp.iam-admin.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.iam-admin.v1/UndeleteServiceAccountResponse}},
+ gcp.iam-admin/update-role
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/UpdateRole]]]
+    [:request [:catn [:request :gcp.iam-admin.v1/UpdateRoleRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/UpdateRoleRequest]]]]},
+  :returns {:schema :gcp.iam-admin.v1/Role}},
+ gcp.iam-admin/update-service-account
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/UpdateServiceAccount]]]
+    [:request [:catn [:request :gcp.iam-admin.v1/ServiceAccount]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/ServiceAccount]]]]},
+  :returns {:schema :gcp.iam-admin.v1/ServiceAccount}},
+ gcp.iam-admin/upload-service-account-key
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.iam-admin.core/UploadServiceAccountKey]]]
+    [:request
+     [:catn
+      [:request :gcp.iam-admin.v1/UploadServiceAccountKeyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.iam-admin.core/client]
+      [:request :gcp.iam-admin.v1/UploadServiceAccountKeyRequest]]]]},
+  :returns {:schema :gcp.iam-admin.v1/ServiceAccountKey}}}

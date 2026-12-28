@@ -106,12 +106,13 @@
                        "(require 'clojure.test 'gcp.global 'gcp.dwim '" test-ns ") "
                        "(gcp.global/verify-registry!) "
                        "(gcp.dwim/verify-commands!) "
+                       "(binding [gcp.global/*strict-mode* :throw] "
                        "(let [r (if-let [f (resolve '" test-ns "/run-unit-tests)] "
                        "(f) "
                        "(clojure.test/run-tests '" test-ns "))] "
                        "(println \"" result-marker "\" (pr-str r)) "
                        "(shutdown-agents) "
-                       "(System/exit (if (and (zero? (:fail r 1)) (zero? (:error r 1))) 0 1))))")
+                       "(System/exit (if (and (zero? (:fail r 1)) (zero? (:error r 1))) 0 1)))))")
         cmd       (b/java-command {:basis     basis
                                    :main      'clojure.main
                                    :main-args ["-e" expr]})

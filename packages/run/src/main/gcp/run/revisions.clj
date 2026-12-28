@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.revisions
-  {:gcp.dev/facade-hash "1e0cb4c6-7f79-587a-9a9a-91223887f6d4"}
+  {:gcp.dev/facade-hash "2093cc3c-51f1-56d5-9cde-98df1467ebf1"}
   (:require
    [gcp.run.revisions.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -46,7 +47,7 @@ Parameters:
   <request> :gcp.run.v2/DeleteRevisionRequest — Request message for deleting a retired Revision.
 
 Returns:
-  :gcp.run.v2/Revision — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Revision).
+  wrapped OperationFuture (@fut -> :gcp.run.v2/Revision; g/operation-metadata -> :gcp.run.v2/Revision).
 
 Examples:
   ;; Delete a retired revision by name
@@ -66,8 +67,13 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteRevisionAsync (vec args))))
+  {:gcp/cmd :gcp.run.revisions.core/DeleteRevisionAsync}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteRevisionAsync-command)
+                    (core/execute! (core/->DeleteRevisionAsync [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteRevisionAsync-command)
+                    (core/execute! (core/->DeleteRevisionAsync [client request])))))
 
 (defn get-revision
   "Gets information about a Cloud Run revision.
@@ -111,8 +117,13 @@ See Also:
                 (gcp.global/get-schema :gcp.run.revisions.core/GetRevision)
                 (gcp.global/explain :gcp.run.revisions.core/GetRevision <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetRevision (vec args))))
+  {:gcp/cmd :gcp.run.revisions.core/GetRevision}
+  ([cmd]
+   (g/check-return! (:returns core/GetRevision-command)
+                    (core/execute! (core/->GetRevision [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetRevision-command)
+                    (core/execute! (core/->GetRevision [client request])))))
 
 (defn list-revisions
   "Lists Revisions from a given Service or location, sorted by creation time descending.
@@ -139,7 +150,7 @@ Parameters:
   <request> :gcp.run.v2/ListRevisionsRequest — Request message for retrieving a list of Revisions.
 
 Returns:
-  any.
+  lazy-seq of :gcp.run.v2/Revision.
 
 Examples:
   ;; List revisions for a service
@@ -152,8 +163,14 @@ See Also:
   Schemas:      (gcp.run.revisions/discover :schema :gcp.run.revisions.core/ListRevisions {:depth 2})
                 (gcp.run.revisions/discover :schema :gcp.run.revisions.core/client {:depth 2})
                 (gcp.run.revisions/discover :schema :gcp.run.v2/ListRevisionsRequest {:depth 2})
+                (gcp.run.revisions/discover :schema :gcp.run.v2/Revision {:depth 2})
                 (gcp.global/get-schema :gcp.run.revisions.core/ListRevisions)
                 (gcp.global/explain :gcp.run.revisions.core/ListRevisions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListRevisions (vec args))))
+  {:gcp/cmd :gcp.run.revisions.core/ListRevisions}
+  ([cmd]
+   (g/check-return! (:returns core/ListRevisions-command)
+                    (core/execute! (core/->ListRevisions [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListRevisions-command)
+                    (core/execute! (core/->ListRevisions [client request])))))

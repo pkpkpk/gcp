@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.source-upload
-  {:gcp.dev/facade-hash "24d9975f-b5cb-5dea-b287-d6b54c45b3cb"}
+  {:gcp.dev/facade-hash "3817fa26-b680-5e83-b0f5-def9f45b88b7"}
   (:require
    [gcp.run.source-upload.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -67,5 +68,10 @@ See Also:
                 (gcp.global/get-schema :gcp.run.source-upload.core/UploadSource)
                 (gcp.global/explain :gcp.run.source-upload.core/UploadSource <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UploadSource (vec args))))
+  {:gcp/cmd :gcp.run.source-upload.core/UploadSource}
+  ([cmd]
+   (g/check-return! (:returns core/UploadSource-command)
+                    (core/execute! (core/->UploadSource [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UploadSource-command)
+                    (core/execute! (core/->UploadSource [client request])))))

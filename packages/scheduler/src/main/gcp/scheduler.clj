@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.scheduler
-  {:gcp.dev/facade-hash "1b7bcf22-fe03-56d5-9113-1d11e2851ac5"}
+  {:gcp.dev/facade-hash "23564c5b-486d-5c76-a355-53e43cda8790"}
   (:require
    [gcp.scheduler.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -66,8 +67,13 @@ See Also:
                 (gcp.global/get-schema :gcp.scheduler.core/CreateJob)
                 (gcp.global/explain :gcp.scheduler.core/CreateJob <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->CreateJob (vec args))))
+  {:gcp/cmd :gcp.scheduler.core/CreateJob}
+  ([cmd]
+   (g/check-return! (:returns core/CreateJob-command)
+                    (core/execute! (core/->CreateJob [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/CreateJob-command)
+                    (core/execute! (core/->CreateJob [client request])))))
 
 (defn delete-job
   "Deletes a Cloud Scheduler job.
@@ -94,7 +100,7 @@ Parameters:
   <request> :gcp.scheduler.v1/DeleteJobRequest — Request message for deleting a job using [DeleteJob][google.cloud.scheduler.v1.CloudScheduler.DeleteJob].
 
 Returns:
-  any — nil.
+  nil.
 
 Examples:
   ;; Delete a job by name
@@ -108,8 +114,13 @@ See Also:
                 (gcp.global/get-schema :gcp.scheduler.core/DeleteJob)
                 (gcp.global/explain :gcp.scheduler.core/DeleteJob <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->DeleteJob (vec args))))
+  {:gcp/cmd :gcp.scheduler.core/DeleteJob}
+  ([cmd]
+   (g/check-return! (:returns core/DeleteJob-command)
+                    (core/execute! (core/->DeleteJob [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/DeleteJob-command)
+                    (core/execute! (core/->DeleteJob [client request])))))
 
 (defn get-job
   "Gets a Cloud Scheduler job by name.
@@ -153,8 +164,13 @@ See Also:
                 (gcp.global/get-schema :gcp.scheduler.core/GetJob)
                 (gcp.global/explain :gcp.scheduler.core/GetJob <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetJob (vec args))))
+  {:gcp/cmd :gcp.scheduler.core/GetJob}
+  ([cmd]
+   (g/check-return! (:returns core/GetJob-command)
+                    (core/execute! (core/->GetJob [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetJob-command)
+                    (core/execute! (core/->GetJob [client request])))))
 
 (defn list-jobs
   "Lists jobs in a given location.
@@ -181,7 +197,7 @@ Parameters:
   <request> :gcp.scheduler.v1/ListJobsRequest — Request message for listing jobs using [ListJobs][google.cloud.scheduler.v1.CloudScheduler.ListJobs].
 
 Returns:
-  any.
+  lazy-seq of :gcp.scheduler.v1/Job.
 
 Examples:
   ;; List jobs in a location
@@ -193,12 +209,18 @@ See Also:
   Validate:     (gcp.scheduler/discover :validate 'list-jobs [...])
   Schemas:      (gcp.scheduler/discover :schema :gcp.scheduler.core/ListJobs {:depth 2})
                 (gcp.scheduler/discover :schema :gcp.scheduler.core/client {:depth 2})
+                (gcp.scheduler/discover :schema :gcp.scheduler.v1/Job {:depth 2})
                 (gcp.scheduler/discover :schema :gcp.scheduler.v1/ListJobsRequest {:depth 2})
                 (gcp.global/get-schema :gcp.scheduler.core/ListJobs)
                 (gcp.global/explain :gcp.scheduler.core/ListJobs <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListJobs (vec args))))
+  {:gcp/cmd :gcp.scheduler.core/ListJobs}
+  ([cmd]
+   (g/check-return! (:returns core/ListJobs-command)
+                    (core/execute! (core/->ListJobs [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListJobs-command)
+                    (core/execute! (core/->ListJobs [client request])))))
 
 (defn pause-job
   "Pauses a Cloud Scheduler job, stopping execution until re-enabled via resume-job.
@@ -242,8 +264,13 @@ See Also:
                 (gcp.global/get-schema :gcp.scheduler.core/PauseJob)
                 (gcp.global/explain :gcp.scheduler.core/PauseJob <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->PauseJob (vec args))))
+  {:gcp/cmd :gcp.scheduler.core/PauseJob}
+  ([cmd]
+   (g/check-return! (:returns core/PauseJob-command)
+                    (core/execute! (core/->PauseJob [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/PauseJob-command)
+                    (core/execute! (core/->PauseJob [client request])))))
 
 (defn resume-job
   "Resume a paused job, re-enabling its schedule.
@@ -287,8 +314,13 @@ See Also:
                 (gcp.global/get-schema :gcp.scheduler.core/ResumeJob)
                 (gcp.global/explain :gcp.scheduler.core/ResumeJob <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ResumeJob (vec args))))
+  {:gcp/cmd :gcp.scheduler.core/ResumeJob}
+  ([cmd]
+   (g/check-return! (:returns core/ResumeJob-command)
+                    (core/execute! (core/->ResumeJob [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ResumeJob-command)
+                    (core/execute! (core/->ResumeJob [client request])))))
 
 (defn run-job
   "Forces a job to run now, dispatching it immediately even if already running.
@@ -332,8 +364,13 @@ See Also:
                 (gcp.global/get-schema :gcp.scheduler.core/RunJob)
                 (gcp.global/explain :gcp.scheduler.core/RunJob <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->RunJob (vec args))))
+  {:gcp/cmd :gcp.scheduler.core/RunJob}
+  ([cmd]
+   (g/check-return! (:returns core/RunJob-command)
+                    (core/execute! (core/->RunJob [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/RunJob-command)
+                    (core/execute! (core/->RunJob [client request])))))
 
 (defn update-job
   "Updates an existing Cloud Scheduler job with new properties and returns the updated job.
@@ -385,8 +422,13 @@ See Also:
                 (gcp.global/get-schema :gcp.scheduler.core/UpdateJob)
                 (gcp.global/explain :gcp.scheduler.core/UpdateJob <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->UpdateJob (vec args))))
+  {:gcp/cmd :gcp.scheduler.core/UpdateJob}
+  ([cmd]
+   (g/check-return! (:returns core/UpdateJob-command)
+                    (core/execute! (core/->UpdateJob [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/UpdateJob-command)
+                    (core/execute! (core/->UpdateJob [client request])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! LOCATIONS
@@ -431,8 +473,13 @@ See Also:
                 (gcp.global/get-schema :gcp.scheduler.core/GetLocation)
                 (gcp.global/explain :gcp.scheduler.core/GetLocation <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->GetLocation (vec args))))
+  {:gcp/cmd :gcp.scheduler.core/GetLocation}
+  ([cmd]
+   (g/check-return! (:returns core/GetLocation-command)
+                    (core/execute! (core/->GetLocation [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/GetLocation-command)
+                    (core/execute! (core/->GetLocation [client request])))))
 
 (defn list-locations
   "Lists information about the supported locations for this service.
@@ -458,7 +505,7 @@ Parameters:
   <request> :gcp.foreign.com.google.cloud.location/ListLocationsRequest
 
 Returns:
-  any.
+  lazy-seq of :gcp.foreign.com.google.cloud.location/Location.
 
 Examples:
   (let [locations (gcp.scheduler/list-locations {:name \"projects/my-project\" :filter \"\" :pageSize 10 :pageToken \"\"})]
@@ -468,10 +515,16 @@ Examples:
 See Also:
   Validate:     (gcp.scheduler/discover :validate 'list-locations [...])
   Schemas:      (gcp.scheduler/discover :schema :gcp.foreign.com.google.cloud.location/ListLocationsRequest {:depth 2})
+                (gcp.scheduler/discover :schema :gcp.foreign.com.google.cloud.location/Location {:depth 2})
                 (gcp.scheduler/discover :schema :gcp.scheduler.core/ListLocations {:depth 2})
                 (gcp.scheduler/discover :schema :gcp.scheduler.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.scheduler.core/ListLocations)
                 (gcp.global/explain :gcp.scheduler.core/ListLocations <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
-  [& args]
-  (core/execute! (core/->ListLocations (vec args))))
+  {:gcp/cmd :gcp.scheduler.core/ListLocations}
+  ([cmd]
+   (g/check-return! (:returns core/ListLocations-command)
+                    (core/execute! (core/->ListLocations [cmd]))))
+  ([client request]
+   (g/check-return! (:returns core/ListLocations-command)
+                    (core/execute! (core/->ListLocations [client request])))))

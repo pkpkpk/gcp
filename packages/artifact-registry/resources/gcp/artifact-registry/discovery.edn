@@ -10,7 +10,9 @@
    :group :versions,
    :semantics #{:async :destructive},
    :returns
-   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata)",
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -35,9 +37,9 @@
    :group :attachments,
    :semantics #{:async :create},
    :returns
-   {:schema :gcp.artifact-registry.v1/Attachment,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.artifact-registry.v1/Attachment,
+    :metadata :gcp.artifact-registry.v1/OperationMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -62,9 +64,9 @@
    :group :repositories,
    :semantics #{:async :create},
    :returns
-   {:schema :gcp.artifact-registry.v1/Repository,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.artifact-registry.v1/Repository,
+    :metadata :gcp.artifact-registry.v1/OperationMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -126,7 +128,9 @@
    :group :attachments,
    :semantics #{:async :destructive},
    :returns
-   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)",
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.artifact-registry.v1/OperationMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -150,7 +154,9 @@
    :group :files,
    :semantics #{:async :destructive},
    :returns
-   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)",
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.artifact-registry.v1/OperationMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -174,7 +180,9 @@
    :group :packages,
    :semantics #{:async :destructive},
    :returns
-   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)",
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.artifact-registry.v1/OperationMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -200,7 +208,9 @@
    :group :repositories,
    :semantics #{:async :destructive},
    :returns
-   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)",
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.artifact-registry.v1/OperationMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -223,7 +233,7 @@
   {:cmd :gcp.artifact-registry.core/DeleteRule,
    :group :rules,
    :semantics #{:sync :destructive :blocking},
-   :returns {:doc "nil"},
+   :returns {:schema :nil},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -240,7 +250,7 @@
   {:cmd :gcp.artifact-registry.core/DeleteTag,
    :group :tags,
    :semantics #{:sync :destructive :blocking},
-   :returns {:doc "nil"},
+   :returns {:schema :nil},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -262,7 +272,9 @@
    :group :versions,
    :semantics #{:async :destructive},
    :returns
-   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)",
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.artifact-registry.v1/OperationMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -288,9 +300,9 @@
    :group :artifacts,
    :semantics #{:async},
    :returns
-   {:schema :gcp.artifact-registry.v1/ExportArtifactResponse,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ExportArtifactMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.artifact-registry.v1/ExportArtifactResponse,
+    :metadata :gcp.artifact-registry.v1/ExportArtifactMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -580,9 +592,9 @@
    :group :apt,
    :semantics #{:async :create},
    :returns
-   {:schema :gcp.artifact-registry.v1/ImportAptArtifactsResponse,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportAptArtifactsMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.artifact-registry.v1/ImportAptArtifactsResponse,
+    :metadata :gcp.artifact-registry.v1/ImportAptArtifactsMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -608,9 +620,9 @@
    :group :yum,
    :semantics #{:async :create},
    :returns
-   {:schema :gcp.artifact-registry.v1/ImportYumArtifactsResponse,
-    :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportYumArtifactsMetadata)"},
+   {:future :operation-future,
+    :schema :gcp.artifact-registry.v1/ImportYumArtifactsResponse,
+    :metadata :gcp.artifact-registry.v1/ImportYumArtifactsMetadata},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -634,7 +646,9 @@
   {:cmd :gcp.artifact-registry.core/ListAttachments,
    :group :attachments,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/Attachment},
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.artifact-registry.v1/Attachment},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -652,7 +666,9 @@
   {:cmd :gcp.artifact-registry.core/ListDockerImages,
    :group :docker-images,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/DockerImage},
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.artifact-registry.v1/DockerImage},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -670,7 +686,8 @@
   {:cmd :gcp.artifact-registry.core/ListFiles,
    :group :files,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/File},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.artifact-registry.v1/File},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -691,7 +708,8 @@
    :group :locations,
    :semantics #{:lazy :read-only},
    :returns
-   {:lazy-seq :gcp.foreign.com.google.cloud.location/Location},
+   {:collection :lazy-seq,
+    :schema :gcp.foreign.com.google.cloud.location/Location},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -713,7 +731,9 @@
   {:cmd :gcp.artifact-registry.core/ListMavenArtifacts,
    :group :maven-artifacts,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/MavenArtifact},
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.artifact-registry.v1/MavenArtifact},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -732,7 +752,9 @@
   {:cmd :gcp.artifact-registry.core/ListNpmPackages,
    :group :npm-packages,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/NpmPackage},
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.artifact-registry.v1/NpmPackage},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -752,7 +774,8 @@
   {:cmd :gcp.artifact-registry.core/ListPackages,
    :group :packages,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/Package},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.artifact-registry.v1/Package},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -770,7 +793,9 @@
   {:cmd :gcp.artifact-registry.core/ListPythonPackages,
    :group :python-packages,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/PythonPackage},
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.artifact-registry.v1/PythonPackage},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -791,7 +816,9 @@
   {:cmd :gcp.artifact-registry.core/ListRepositories,
    :group :repositories,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/Repository},
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.artifact-registry.v1/Repository},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -808,7 +835,8 @@
   {:cmd :gcp.artifact-registry.core/ListRules,
    :group :rules,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/Rule},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.artifact-registry.v1/Rule},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -826,7 +854,8 @@
   {:cmd :gcp.artifact-registry.core/ListTags,
    :group :tags,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/Tag},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.artifact-registry.v1/Tag},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -847,7 +876,8 @@
   {:cmd :gcp.artifact-registry.core/ListVersions,
    :group :versions,
    :semantics #{:lazy :read-only},
-   :returns {:lazy-seq :gcp.artifact-registry.v1/Version},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.artifact-registry.v1/Version},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -1076,4 +1106,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "272d7caf-e94e-561f-88f0-e3d4d0ee3fac"}}
+  :hash "1aa69bc6-c0cd-5b36-9b9b-bc84bb1ec8a8"}}

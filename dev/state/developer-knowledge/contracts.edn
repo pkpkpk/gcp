@@ -1,0 +1,91 @@
+{gcp.developer-knowledge/answer-query
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.developer-knowledge.core/AnswerQuery]]]
+    [:request
+     [:catn [:request :gcp.developer-knowledge.v1/AnswerQueryRequest]]]
+    [:query [:catn [:query :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.developer-knowledge.core/client]
+      [:request :gcp.developer-knowledge.v1/AnswerQueryRequest]]]
+    [:client-query
+     [:catn
+      [:client :gcp.developer-knowledge.core/client]
+      [:query :string]]]]},
+  :returns {:schema :gcp.developer-knowledge.v1/AnswerQueryResponse}},
+ gcp.developer-knowledge/batch-get-documents
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.developer-knowledge.core/BatchGetDocuments]]]
+    [:request
+     [:catn
+      [:request :gcp.developer-knowledge.v1/BatchGetDocumentsRequest]]]
+    [:names [:catn [:names [:sequential {:min 1} :string]]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.developer-knowledge.core/client]
+      [:request :gcp.developer-knowledge.v1/BatchGetDocumentsRequest]]]
+    [:client-names
+     [:catn
+      [:client :gcp.developer-knowledge.core/client]
+      [:names [:sequential {:min 1} :string]]]]]},
+  :returns
+  {:schema :gcp.developer-knowledge.v1/BatchGetDocumentsResponse}},
+ gcp.developer-knowledge/get-document
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.developer-knowledge.core/GetDocument]]]
+    [:request
+     [:catn [:request :gcp.developer-knowledge.v1/GetDocumentRequest]]]
+    [:documentName
+     [:catn [:documentName :gcp.developer-knowledge.v1/DocumentName]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.developer-knowledge.core/client]
+      [:request :gcp.developer-knowledge.v1/GetDocumentRequest]]]
+    [:client-documentName
+     [:catn
+      [:client :gcp.developer-knowledge.core/client]
+      [:documentName :gcp.developer-knowledge.v1/DocumentName]]]
+    [:client-name
+     [:catn
+      [:client :gcp.developer-knowledge.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.developer-knowledge.v1/Document}},
+ gcp.developer-knowledge/search-document-chunks
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.developer-knowledge.core/SearchDocumentChunks]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.developer-knowledge.v1/SearchDocumentChunksRequest]]]
+    [:query [:catn [:query :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.developer-knowledge.core/client]
+      [:request
+       :gcp.developer-knowledge.v1/SearchDocumentChunksRequest]]]
+    [:client-query
+     [:catn
+      [:client :gcp.developer-knowledge.core/client]
+      [:query :string]]]]},
+  :returns
+  {:schema :gcp.developer-knowledge.v1/DocumentChunk,
+   :collection :lazy-seq}}}

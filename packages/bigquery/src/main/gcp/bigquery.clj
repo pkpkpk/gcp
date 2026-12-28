@@ -1,8 +1,9 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery
-  {:gcp.dev/facade-hash "0849bf8e-9e0c-5e58-a924-c9e3fd56e632"}
+  {:gcp.dev/facade-hash "2044930f-6f6a-5733-91a6-6144176d63fe"}
   (:require
    [gcp.bigquery.core :as core]
+   [gcp.global :as g]
    [gcp.global.discovery :as discovery]
    [gcp.global.manifest :as manifest]))
 
@@ -78,8 +79,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/datasets
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/insert"
-  [& args]
-  (core/execute! (core/->DatasetCreate (vec args))))
+  {:gcp/cmd :gcp.bigquery/DatasetCreate}
+  ([cmd]
+   (g/check-return! (:returns core/DatasetCreate-command)
+                    (core/execute! (core/->DatasetCreate [cmd]))))
+  ([dataset opts]
+   (g/check-return! (:returns core/DatasetCreate-command)
+                    (core/execute! (core/->DatasetCreate [dataset opts]))))
+  ([client dataset opts]
+   (g/check-return! (:returns core/DatasetCreate-command)
+                    (core/execute! (core/->DatasetCreate [client dataset opts])))))
 
 (defn ^boolean delete-dataset
   "Deletes a BigQuery dataset; returns true if deleted, false if not found.
@@ -135,8 +144,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/managing-datasets
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/delete"
-  [& args]
-  (core/execute! (core/->DatasetDelete (vec args))))
+  {:gcp/cmd :gcp.bigquery/DatasetDelete}
+  ([cmd]
+   (g/check-return! (:returns core/DatasetDelete-command)
+                    (core/execute! (core/->DatasetDelete [cmd]))))
+  ([dataset opts]
+   (g/check-return! (:returns core/DatasetDelete-command)
+                    (core/execute! (core/->DatasetDelete [dataset opts]))))
+  ([client dataset opts]
+   (g/check-return! (:returns core/DatasetDelete-command)
+                    (core/execute! (core/->DatasetDelete [client dataset opts])))))
 
 (defn get-dataset
   "Fetches metadata for a BigQuery dataset, or nil if absent.
@@ -195,8 +212,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/datasets
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/get"
-  [& args]
-  (core/execute! (core/->DatasetGet (vec args))))
+  {:gcp/cmd :gcp.bigquery/DatasetGet}
+  ([cmd]
+   (g/check-return! (:returns core/DatasetGet-command)
+                    (core/execute! (core/->DatasetGet [cmd]))))
+  ([dataset opts]
+   (g/check-return! (:returns core/DatasetGet-command)
+                    (core/execute! (core/->DatasetGet [dataset opts]))))
+  ([client dataset opts]
+   (g/check-return! (:returns core/DatasetGet-command)
+                    (core/execute! (core/->DatasetGet [client dataset opts])))))
 
 (defn list-datasets
   "Returns a lazy sequence of datasets in a project.
@@ -259,8 +284,19 @@ See Also:
   Keywords:     \"BigQuery list datasets\", \"datasets.list\"
   Docs:         https://docs.cloud.google.com/bigquery/docs/listing-datasets
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/list"
-  [& args]
-  (core/execute! (core/->DatasetList (vec args))))
+  {:gcp/cmd :gcp.bigquery/DatasetList}
+  ([]
+   (g/check-return! (:returns core/DatasetList-command)
+                    (core/execute! (core/->DatasetList []))))
+  ([cmd]
+   (g/check-return! (:returns core/DatasetList-command)
+                    (core/execute! (core/->DatasetList [cmd]))))
+  ([projectId opts]
+   (g/check-return! (:returns core/DatasetList-command)
+                    (core/execute! (core/->DatasetList [projectId opts]))))
+  ([client projectId opts]
+   (g/check-return! (:returns core/DatasetList-command)
+                    (core/execute! (core/->DatasetList [client projectId opts])))))
 
 (defn update-dataset
   "Updates metadata on an existing BigQuery dataset.
@@ -317,8 +353,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/managing-datasets
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets/patch"
-  [& args]
-  (core/execute! (core/->DatasetUpdate (vec args))))
+  {:gcp/cmd :gcp.bigquery/DatasetUpdate}
+  ([cmd]
+   (g/check-return! (:returns core/DatasetUpdate-command)
+                    (core/execute! (core/->DatasetUpdate [cmd]))))
+  ([datasetInfo opts]
+   (g/check-return! (:returns core/DatasetUpdate-command)
+                    (core/execute! (core/->DatasetUpdate [datasetInfo opts]))))
+  ([client datasetInfo opts]
+   (g/check-return! (:returns core/DatasetUpdate-command)
+                    (core/execute! (core/->DatasetUpdate [client datasetInfo opts])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! TABLES https://docs.cloud.google.com/bigquery/docs/tables
@@ -384,8 +428,16 @@ See Also:
   Keywords:     \"BigQuery TableDefinition\", \"tables.insert schema\"
   Docs:         https://docs.cloud.google.com/bigquery/docs/tables
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/insert"
-  [& args]
-  (core/execute! (core/->TableCreate (vec args))))
+  {:gcp/cmd :gcp.bigquery/TableCreate}
+  ([cmd]
+   (g/check-return! (:returns core/TableCreate-command)
+                    (core/execute! (core/->TableCreate [cmd]))))
+  ([client tableInfo]
+   (g/check-return! (:returns core/TableCreate-command)
+                    (core/execute! (core/->TableCreate [client tableInfo]))))
+  ([client tableInfo opts]
+   (g/check-return! (:returns core/TableCreate-command)
+                    (core/execute! (core/->TableCreate [client tableInfo opts])))))
 
 (defn ^boolean delete-table
   "Deletes a BigQuery table; returns true if deleted, false if not found.
@@ -444,8 +496,19 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/managing-tables
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/delete"
-  [& args]
-  (core/execute! (core/->TableDelete (vec args))))
+  {:gcp/cmd :gcp.bigquery/TableDelete}
+  ([cmd]
+   (g/check-return! (:returns core/TableDelete-command)
+                    (core/execute! (core/->TableDelete [cmd]))))
+  ([client table]
+   (g/check-return! (:returns core/TableDelete-command)
+                    (core/execute! (core/->TableDelete [client table]))))
+  ([client dataset table]
+   (g/check-return! (:returns core/TableDelete-command)
+                    (core/execute! (core/->TableDelete [client dataset table]))))
+  ([client project dataset table]
+   (g/check-return! (:returns core/TableDelete-command)
+                    (core/execute! (core/->TableDelete [client project dataset table])))))
 
 (defn get-table
   "Fetches metadata for a BigQuery table, or nil if absent.
@@ -518,8 +581,22 @@ See Also:
   Keywords:     \"BigQuery TableMetadataView\", \"tables.get fields\", \"BigQuery TableInfo\"
   Docs:         https://docs.cloud.google.com/bigquery/docs/tables
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get"
-  [& args]
-  (core/execute! (core/->TableGet (vec args))))
+  {:gcp/cmd :gcp.bigquery/TableGet}
+  ([cmd]
+   (g/check-return! (:returns core/TableGet-command)
+                    (core/execute! (core/->TableGet [cmd]))))
+  ([dataset table]
+   (g/check-return! (:returns core/TableGet-command)
+                    (core/execute! (core/->TableGet [dataset table]))))
+  ([project dataset table]
+   (g/check-return! (:returns core/TableGet-command)
+                    (core/execute! (core/->TableGet [project dataset table]))))
+  ([project dataset table opts]
+   (g/check-return! (:returns core/TableGet-command)
+                    (core/execute! (core/->TableGet [project dataset table opts]))))
+  ([client project dataset table opts]
+   (g/check-return! (:returns core/TableGet-command)
+                    (core/execute! (core/->TableGet [client project dataset table opts])))))
 
 (defn insert-all
   "Streams rows directly into a BigQuery table via the legacy tabledata.insertAll API.
@@ -584,8 +661,22 @@ See Also:
   Keywords:     \"BigQuery legacy streaming inserts\", \"InsertAllRequest\"
   Docs:         https://docs.cloud.google.com/bigquery/docs/streaming-data-into-bigquery
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/insertAll"
-  [& args]
-  (core/execute! (core/->InsertAll (vec args))))
+  {:gcp/cmd :gcp.bigquery/InsertAll}
+  ([cmd]
+   (g/check-return! (:returns core/InsertAll-command)
+                    (core/execute! (core/->InsertAll [cmd]))))
+  ([client insertAllRequest]
+   (g/check-return! (:returns core/InsertAll-command)
+                    (core/execute! (core/->InsertAll [client insertAllRequest]))))
+  ([client table rows]
+   (g/check-return! (:returns core/InsertAll-command)
+                    (core/execute! (core/->InsertAll [client table rows]))))
+  ([client dataset table rows]
+   (g/check-return! (:returns core/InsertAll-command)
+                    (core/execute! (core/->InsertAll [client dataset table rows]))))
+  ([client project dataset table rows]
+   (g/check-return! (:returns core/InsertAll-command)
+                    (core/execute! (core/->InsertAll [client project dataset table rows])))))
 
 (defn list-partitions
   "Returns a vector of partition IDs for a partitioned table.
@@ -638,8 +729,19 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Keywords:     \"BigQuery partitioned tables\", \"listPartitions\"
   Docs:         https://docs.cloud.google.com/bigquery/docs/partitioned-tables"
-  [& args]
-  (core/execute! (core/->TableListPartitions (vec args))))
+  {:gcp/cmd :gcp.bigquery/TableListPartitions}
+  ([cmd]
+   (g/check-return! (:returns core/TableListPartitions-command)
+                    (core/execute! (core/->TableListPartitions [cmd]))))
+  ([client table]
+   (g/check-return! (:returns core/TableListPartitions-command)
+                    (core/execute! (core/->TableListPartitions [client table]))))
+  ([client dataset table]
+   (g/check-return! (:returns core/TableListPartitions-command)
+                    (core/execute! (core/->TableListPartitions [client dataset table]))))
+  ([client project dataset table]
+   (g/check-return! (:returns core/TableListPartitions-command)
+                    (core/execute! (core/->TableListPartitions [client project dataset table])))))
 
 (defn list-table-data
   "Reads rows from a BigQuery table.
@@ -721,8 +823,25 @@ See Also:
                   {:query \"list-table-data\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/list"
-  [& args]
-  (core/execute! (core/->TableListData (vec args))))
+  {:gcp/cmd :gcp.bigquery/TableListData}
+  ([cmd]
+   (g/check-return! (:returns core/TableListData-command)
+                    (core/execute! (core/->TableListData [cmd]))))
+  ([client table]
+   (g/check-return! (:returns core/TableListData-command)
+                    (core/execute! (core/->TableListData [client table]))))
+  ([client dataset table]
+   (g/check-return! (:returns core/TableListData-command)
+                    (core/execute! (core/->TableListData [client dataset table]))))
+  ([client project dataset table]
+   (g/check-return! (:returns core/TableListData-command)
+                    (core/execute! (core/->TableListData [client project dataset table]))))
+  ([client project dataset table schema]
+   (g/check-return! (:returns core/TableListData-command)
+                    (core/execute! (core/->TableListData [client project dataset table schema]))))
+  ([client project dataset table schema opts]
+   (g/check-return! (:returns core/TableListData-command)
+                    (core/execute! (core/->TableListData [client project dataset table schema opts])))))
 
 (defn list-tables
   "Returns a lazy sequence of tables in a dataset.
@@ -784,8 +903,19 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/tables
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/list"
-  [& args]
-  (core/execute! (core/->TableList (vec args))))
+  {:gcp/cmd :gcp.bigquery/TableList}
+  ([cmd]
+   (g/check-return! (:returns core/TableList-command)
+                    (core/execute! (core/->TableList [cmd]))))
+  ([project dataset]
+   (g/check-return! (:returns core/TableList-command)
+                    (core/execute! (core/->TableList [project dataset]))))
+  ([project dataset opts]
+   (g/check-return! (:returns core/TableList-command)
+                    (core/execute! (core/->TableList [project dataset opts]))))
+  ([client project dataset opts]
+   (g/check-return! (:returns core/TableList-command)
+                    (core/execute! (core/->TableList [client project dataset opts])))))
 
 (defn update-table
   "Updates metadata or schema on an existing BigQuery table.
@@ -840,8 +970,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/managing-tables
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/patch"
-  [& args]
-  (core/execute! (core/->TableUpdate (vec args))))
+  {:gcp/cmd :gcp.bigquery/TableUpdate}
+  ([cmd]
+   (g/check-return! (:returns core/TableUpdate-command)
+                    (core/execute! (core/->TableUpdate [cmd]))))
+  ([client tableInfo]
+   (g/check-return! (:returns core/TableUpdate-command)
+                    (core/execute! (core/->TableUpdate [client tableInfo]))))
+  ([client tableInfo opts]
+   (g/check-return! (:returns core/TableUpdate-command)
+                    (core/execute! (core/->TableUpdate [client tableInfo opts])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! JOBS https://docs.cloud.google.com/bigquery/docs/jobs-overview
@@ -901,8 +1039,13 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/managing-jobs
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/cancel"
-  [& args]
-  (core/execute! (core/->JobCancel (vec args))))
+  {:gcp/cmd :gcp.bigquery/JobCancel}
+  ([cmd]
+   (g/check-return! (:returns core/JobCancel-command)
+                    (core/execute! (core/->JobCancel [cmd]))))
+  ([client job]
+   (g/check-return! (:returns core/JobCancel-command)
+                    (core/execute! (core/->JobCancel [client job])))))
 
 (defn create-job
   "Submits a new BigQuery job (query, load, copy, or extract).
@@ -960,8 +1103,16 @@ See Also:
   Keywords:     \"BigQuery JobConfiguration\", \"jobs.insert\"
   Docs:         https://docs.cloud.google.com/bigquery/docs/jobs-overview
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/insert"
-  [& args]
-  (core/execute! (core/->JobCreate (vec args))))
+  {:gcp/cmd :gcp.bigquery/JobCreate}
+  ([cmd]
+   (g/check-return! (:returns core/JobCreate-command)
+                    (core/execute! (core/->JobCreate [cmd]))))
+  ([client jobInfo]
+   (g/check-return! (:returns core/JobCreate-command)
+                    (core/execute! (core/->JobCreate [client jobInfo]))))
+  ([client jobInfo opts]
+   (g/check-return! (:returns core/JobCreate-command)
+                    (core/execute! (core/->JobCreate [client jobInfo opts])))))
 
 (defn ^boolean delete-job
   "Deletes metadata for a completed BigQuery job; returns true if deleted.
@@ -999,8 +1150,13 @@ See Also:
                   {:query \"delete-job\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/delete"
-  [& args]
-  (core/execute! (core/->JobDelete (vec args))))
+  {:gcp/cmd :gcp.bigquery/JobDelete}
+  ([cmd]
+   (g/check-return! (:returns core/JobDelete-command)
+                    (core/execute! (core/->JobDelete [cmd]))))
+  ([client job]
+   (g/check-return! (:returns core/JobDelete-command)
+                    (core/execute! (core/->JobDelete [client job])))))
 
 (defn ^boolean done?
   "Returns true if the specified BigQuery job has finished executing.
@@ -1048,8 +1204,16 @@ See Also:
                   {:query \"done?\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/managing-jobs"
-  [& args]
-  (core/execute! (core/->JobIsDone (vec args))))
+  {:gcp/cmd :gcp.bigquery/JobIsDone}
+  ([cmd]
+   (g/check-return! (:returns core/JobIsDone-command)
+                    (core/execute! (core/->JobIsDone [cmd]))))
+  ([client job]
+   (g/check-return! (:returns core/JobIsDone-command)
+                    (core/execute! (core/->JobIsDone [client job]))))
+  ([client job opts]
+   (g/check-return! (:returns core/JobIsDone-command)
+                    (core/execute! (core/->JobIsDone [client job opts])))))
 
 (defn get-job
   "Fetches metadata and status for a BigQuery job, or nil if absent.
@@ -1107,8 +1271,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/managing-jobs
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/get"
-  [& args]
-  (core/execute! (core/->JobGet (vec args))))
+  {:gcp/cmd :gcp.bigquery/JobGet}
+  ([cmd]
+   (g/check-return! (:returns core/JobGet-command)
+                    (core/execute! (core/->JobGet [cmd]))))
+  ([job opts]
+   (g/check-return! (:returns core/JobGet-command)
+                    (core/execute! (core/->JobGet [job opts]))))
+  ([client job opts]
+   (g/check-return! (:returns core/JobGet-command)
+                    (core/execute! (core/->JobGet [client job opts])))))
 
 (defn list-jobs
   "Returns a lazy sequence of jobs in the project.
@@ -1167,8 +1339,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/managing-jobs
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/list"
-  [& args]
-  (core/execute! (core/->JobList (vec args))))
+  {:gcp/cmd :gcp.bigquery/JobList}
+  ([]
+   (g/check-return! (:returns core/JobList-command)
+                    (core/execute! (core/->JobList []))))
+  ([cmd]
+   (g/check-return! (:returns core/JobList-command)
+                    (core/execute! (core/->JobList [cmd]))))
+  ([client opts]
+   (g/check-return! (:returns core/JobList-command)
+                    (core/execute! (core/->JobList [client opts])))))
 
 (defn query
   "Runs a BigQuery SQL query and returns the result.
@@ -1253,8 +1433,19 @@ See Also:
   Keywords:     \"BigQuery running queries\", \"QueryJobConfiguration\"
   Docs:         https://docs.cloud.google.com/bigquery/docs/running-queries
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query"
-  [& args]
-  (core/execute! (core/->Query (vec args))))
+  {:gcp/cmd :gcp.bigquery/Query}
+  ([cmd]
+   (g/check-return! (:returns core/Query-command)
+                    (core/execute! (core/->Query [cmd]))))
+  ([configuration job]
+   (g/check-return! (:returns core/Query-command)
+                    (core/execute! (core/->Query [configuration job]))))
+  ([configuration job opts]
+   (g/check-return! (:returns core/Query-command)
+                    (core/execute! (core/->Query [configuration job opts]))))
+  ([client configuration job opts]
+   (g/check-return! (:returns core/Query-command)
+                    (core/execute! (core/->Query [client configuration job opts])))))
 
 (def q query)
 
@@ -1308,7 +1499,7 @@ Parameters:
   <timeoutMs>            :int
 
 Returns:
-  :gcp.bigquery/TableResult.
+  handle com.google.cloud.bigquery.TableResult — Raw BigQuery TableResult handle.
 
 Examples:
   ;; Run a query with a 30-second timeout using default client
@@ -1323,7 +1514,6 @@ See Also:
                 (gcp.bigquery/discover :schema :gcp.bigquery/PositionalParameters {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/QueryJobConfiguration {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/QueryWithTimeout {:depth 2})
-                (gcp.bigquery/discover :schema :gcp.bigquery/TableResult {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/job {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/query-string {:depth 2})
@@ -1335,8 +1525,22 @@ See Also:
                   {:query \"query-with-timeout\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/running-queries"
-  [& args]
-  (core/execute! (core/->QueryWithTimeout (vec args))))
+  {:gcp/cmd :gcp.bigquery/QueryWithTimeout}
+  ([cmd]
+   (g/check-return! (:returns core/QueryWithTimeout-command)
+                    (core/execute! (core/->QueryWithTimeout [cmd]))))
+  ([query timeoutMs]
+   (g/check-return! (:returns core/QueryWithTimeout-command)
+                    (core/execute! (core/->QueryWithTimeout [query timeoutMs]))))
+  ([configuration job timeoutMs]
+   (g/check-return! (:returns core/QueryWithTimeout-command)
+                    (core/execute! (core/->QueryWithTimeout [configuration job timeoutMs]))))
+  ([client configuration job timeoutMs]
+   (g/check-return! (:returns core/QueryWithTimeout-command)
+                    (core/execute! (core/->QueryWithTimeout [client configuration job timeoutMs]))))
+  ([client configuration job timeoutMs opts]
+   (g/check-return! (:returns core/QueryWithTimeout-command)
+                    (core/execute! (core/->QueryWithTimeout [client configuration job timeoutMs opts])))))
 
 (defn wait-for
   "Blocks until the specified BigQuery job completes.
@@ -1387,8 +1591,16 @@ See Also:
                   {:query \"wait-for\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/managing-jobs"
-  [& args]
-  (core/execute! (core/->JobWaitFor (vec args))))
+  {:gcp/cmd :gcp.bigquery/JobWaitFor}
+  ([cmd]
+   (g/check-return! (:returns core/JobWaitFor-command)
+                    (core/execute! (core/->JobWaitFor [cmd]))))
+  ([job opts]
+   (g/check-return! (:returns core/JobWaitFor-command)
+                    (core/execute! (core/->JobWaitFor [job opts]))))
+  ([client job opts]
+   (g/check-return! (:returns core/JobWaitFor-command)
+                    (core/execute! (core/->JobWaitFor [client job opts])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ROUTINES https://docs.cloud.google.com/bigquery/docs/routines
@@ -1447,8 +1659,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/routines
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/insert"
-  [& args]
-  (core/execute! (core/->RoutineCreate (vec args))))
+  {:gcp/cmd :gcp.bigquery/RoutineCreate}
+  ([cmd]
+   (g/check-return! (:returns core/RoutineCreate-command)
+                    (core/execute! (core/->RoutineCreate [cmd]))))
+  ([client routineInfo]
+   (g/check-return! (:returns core/RoutineCreate-command)
+                    (core/execute! (core/->RoutineCreate [client routineInfo]))))
+  ([client routineInfo opts]
+   (g/check-return! (:returns core/RoutineCreate-command)
+                    (core/execute! (core/->RoutineCreate [client routineInfo opts])))))
 
 (defn ^boolean delete-routine
   "Deletes a BigQuery routine; returns true if deleted, false if not found.
@@ -1500,8 +1720,19 @@ See Also:
                   {:query \"delete-routine\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/delete"
-  [& args]
-  (core/execute! (core/->RoutineDelete (vec args))))
+  {:gcp/cmd :gcp.bigquery/RoutineDelete}
+  ([cmd]
+   (g/check-return! (:returns core/RoutineDelete-command)
+                    (core/execute! (core/->RoutineDelete [cmd]))))
+  ([client routine]
+   (g/check-return! (:returns core/RoutineDelete-command)
+                    (core/execute! (core/->RoutineDelete [client routine]))))
+  ([client dataset routine]
+   (g/check-return! (:returns core/RoutineDelete-command)
+                    (core/execute! (core/->RoutineDelete [client dataset routine]))))
+  ([client project dataset routine]
+   (g/check-return! (:returns core/RoutineDelete-command)
+                    (core/execute! (core/->RoutineDelete [client project dataset routine])))))
 
 (defn get-routine
   "Fetches metadata for a BigQuery routine, or nil if absent.
@@ -1567,8 +1798,22 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/routines
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/get"
-  [& args]
-  (core/execute! (core/->RoutineGet (vec args))))
+  {:gcp/cmd :gcp.bigquery/RoutineGet}
+  ([cmd]
+   (g/check-return! (:returns core/RoutineGet-command)
+                    (core/execute! (core/->RoutineGet [cmd]))))
+  ([client routine]
+   (g/check-return! (:returns core/RoutineGet-command)
+                    (core/execute! (core/->RoutineGet [client routine]))))
+  ([client dataset routine]
+   (g/check-return! (:returns core/RoutineGet-command)
+                    (core/execute! (core/->RoutineGet [client dataset routine]))))
+  ([client project dataset routine]
+   (g/check-return! (:returns core/RoutineGet-command)
+                    (core/execute! (core/->RoutineGet [client project dataset routine]))))
+  ([client project dataset routine opts]
+   (g/check-return! (:returns core/RoutineGet-command)
+                    (core/execute! (core/->RoutineGet [client project dataset routine opts])))))
 
 (defn list-routines
   "Returns a lazy sequence of routines (UDFs, TVFs, procedures) in a dataset.
@@ -1628,8 +1873,19 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/routines
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/list"
-  [& args]
-  (core/execute! (core/->RoutineList (vec args))))
+  {:gcp/cmd :gcp.bigquery/RoutineList}
+  ([cmd]
+   (g/check-return! (:returns core/RoutineList-command)
+                    (core/execute! (core/->RoutineList [cmd]))))
+  ([project dataset]
+   (g/check-return! (:returns core/RoutineList-command)
+                    (core/execute! (core/->RoutineList [project dataset]))))
+  ([client project dataset]
+   (g/check-return! (:returns core/RoutineList-command)
+                    (core/execute! (core/->RoutineList [client project dataset]))))
+  ([client project dataset opts]
+   (g/check-return! (:returns core/RoutineList-command)
+                    (core/execute! (core/->RoutineList [client project dataset opts])))))
 
 (defn update-routine
   "Updates an existing BigQuery routine.
@@ -1685,8 +1941,16 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/routines
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines/update"
-  [& args]
-  (core/execute! (core/->RoutineUpdate (vec args))))
+  {:gcp/cmd :gcp.bigquery/RoutineUpdate}
+  ([cmd]
+   (g/check-return! (:returns core/RoutineUpdate-command)
+                    (core/execute! (core/->RoutineUpdate [cmd]))))
+  ([client routineInfo]
+   (g/check-return! (:returns core/RoutineUpdate-command)
+                    (core/execute! (core/->RoutineUpdate [client routineInfo]))))
+  ([client routineInfo opts]
+   (g/check-return! (:returns core/RoutineUpdate-command)
+                    (core/execute! (core/->RoutineUpdate [client routineInfo opts])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! MODELS https://docs.cloud.google.com/bigquery/docs/bqml-introduction
@@ -1743,8 +2007,19 @@ See Also:
                   {:query \"delete-model\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/delete"
-  [& args]
-  (core/execute! (core/->ModelDelete (vec args))))
+  {:gcp/cmd :gcp.bigquery/ModelDelete}
+  ([cmd]
+   (g/check-return! (:returns core/ModelDelete-command)
+                    (core/execute! (core/->ModelDelete [cmd]))))
+  ([client model]
+   (g/check-return! (:returns core/ModelDelete-command)
+                    (core/execute! (core/->ModelDelete [client model]))))
+  ([client dataset model]
+   (g/check-return! (:returns core/ModelDelete-command)
+                    (core/execute! (core/->ModelDelete [client dataset model]))))
+  ([client project dataset model]
+   (g/check-return! (:returns core/ModelDelete-command)
+                    (core/execute! (core/->ModelDelete [client project dataset model])))))
 
 (defn get-model
   "Fetches metadata for a BigQuery ML model, or nil if absent.
@@ -1809,8 +2084,22 @@ See Also:
                   {:query \"get-model\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/get"
-  [& args]
-  (core/execute! (core/->ModelGet (vec args))))
+  {:gcp/cmd :gcp.bigquery/ModelGet}
+  ([cmd]
+   (g/check-return! (:returns core/ModelGet-command)
+                    (core/execute! (core/->ModelGet [cmd]))))
+  ([client model]
+   (g/check-return! (:returns core/ModelGet-command)
+                    (core/execute! (core/->ModelGet [client model]))))
+  ([client dataset model]
+   (g/check-return! (:returns core/ModelGet-command)
+                    (core/execute! (core/->ModelGet [client dataset model]))))
+  ([client project dataset model]
+   (g/check-return! (:returns core/ModelGet-command)
+                    (core/execute! (core/->ModelGet [client project dataset model]))))
+  ([client project dataset model opts]
+   (g/check-return! (:returns core/ModelGet-command)
+                    (core/execute! (core/->ModelGet [client project dataset model opts])))))
 
 (defn list-models
   "Returns a lazy sequence of BigQuery ML models in a dataset.
@@ -1869,8 +2158,19 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/bqml-introduction
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/list"
-  [& args]
-  (core/execute! (core/->ModelList (vec args))))
+  {:gcp/cmd :gcp.bigquery/ModelList}
+  ([cmd]
+   (g/check-return! (:returns core/ModelList-command)
+                    (core/execute! (core/->ModelList [cmd]))))
+  ([project dataset]
+   (g/check-return! (:returns core/ModelList-command)
+                    (core/execute! (core/->ModelList [project dataset]))))
+  ([client project dataset]
+   (g/check-return! (:returns core/ModelList-command)
+                    (core/execute! (core/->ModelList [client project dataset]))))
+  ([client project dataset opts]
+   (g/check-return! (:returns core/ModelList-command)
+                    (core/execute! (core/->ModelList [client project dataset opts])))))
 
 (defn update-model
   "Updates metadata on an existing BigQuery ML model.
@@ -1932,8 +2232,16 @@ See Also:
                   {:query \"update-model\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models/patch"
-  [& args]
-  (core/execute! (core/->ModelUpdate (vec args))))
+  {:gcp/cmd :gcp.bigquery/ModelUpdate}
+  ([cmd]
+   (g/check-return! (:returns core/ModelUpdate-command)
+                    (core/execute! (core/->ModelUpdate [cmd]))))
+  ([client modelInfo]
+   (g/check-return! (:returns core/ModelUpdate-command)
+                    (core/execute! (core/->ModelUpdate [client modelInfo]))))
+  ([client modelInfo opts]
+   (g/check-return! (:returns core/ModelUpdate-command)
+                    (core/execute! (core/->ModelUpdate [client modelInfo opts])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! IAM https://docs.cloud.google.com/bigquery/docs/access-control
@@ -1976,7 +2284,7 @@ Parameters:
             (in branches marked <table:table>: :gcp.bigquery/table — A TableId (map or instance), or a map containing :tableId.)
 
 Returns:
-  :gcp.cloud/Policy.
+  :gcp.foreign.com.google.cloud/Policy.
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'get-iam-policy [...])
@@ -1984,7 +2292,7 @@ See Also:
                 (gcp.bigquery/discover :schema :gcp.bigquery/IamPolicyGet {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/table {:depth 2})
-                (gcp.bigquery/discover :schema :gcp.cloud/Policy {:depth 2})
+                (gcp.bigquery/discover :schema :gcp.foreign.com.google.cloud/Policy {:depth 2})
                 (gcp.global/get-schema :gcp.bigquery/IamPolicyGet)
                 (gcp.global/explain :gcp.bigquery/IamPolicyGet <args>)
   Related ops:  set-iam-policy, test-iam-permissions
@@ -1994,8 +2302,22 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/access-control
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/getIamPolicy"
-  [& args]
-  (core/execute! (core/->IamPolicyGet (vec args))))
+  {:gcp/cmd :gcp.bigquery/IamPolicyGet}
+  ([cmd]
+   (g/check-return! (:returns core/IamPolicyGet-command)
+                    (core/execute! (core/->IamPolicyGet [cmd]))))
+  ([client table]
+   (g/check-return! (:returns core/IamPolicyGet-command)
+                    (core/execute! (core/->IamPolicyGet [client table]))))
+  ([client dataset table]
+   (g/check-return! (:returns core/IamPolicyGet-command)
+                    (core/execute! (core/->IamPolicyGet [client dataset table]))))
+  ([client project dataset table]
+   (g/check-return! (:returns core/IamPolicyGet-command)
+                    (core/execute! (core/->IamPolicyGet [client project dataset table]))))
+  ([client project dataset table opts]
+   (g/check-return! (:returns core/IamPolicyGet-command)
+                    (core/execute! (core/->IamPolicyGet [client project dataset table opts])))))
 
 (defn set-iam-policy
   "Replaces the IAM policy on a BigQuery table.
@@ -2041,7 +2363,7 @@ Parameters:
             (in branches marked <table:table>: :gcp.bigquery/table — A TableId (map or instance), or a map containing :tableId.)
 
 Returns:
-  :gcp.cloud/Policy.
+  :gcp.foreign.com.google.cloud/Policy.
 
 Examples:
   (gcp.bigquery/set-iam-policy \"my_dataset\" \"my_table\" {:version 0})
@@ -2053,7 +2375,6 @@ See Also:
                 (gcp.bigquery/discover :schema :gcp.bigquery/IamPolicySet {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/table {:depth 2})
-                (gcp.bigquery/discover :schema :gcp.cloud/Policy {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.foreign.com.google.cloud/Policy {:depth 2})
                 (gcp.global/get-schema :gcp.bigquery/IamPolicySet)
                 (gcp.global/explain :gcp.bigquery/IamPolicySet <args>)
@@ -2064,8 +2385,25 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/access-control
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/setIamPolicy"
-  [& args]
-  (core/execute! (core/->IamPolicySet (vec args))))
+  {:gcp/cmd :gcp.bigquery/IamPolicySet}
+  ([cmd]
+   (g/check-return! (:returns core/IamPolicySet-command)
+                    (core/execute! (core/->IamPolicySet [cmd]))))
+  ([table policy]
+   (g/check-return! (:returns core/IamPolicySet-command)
+                    (core/execute! (core/->IamPolicySet [table policy]))))
+  ([client table policy]
+   (g/check-return! (:returns core/IamPolicySet-command)
+                    (core/execute! (core/->IamPolicySet [client table policy]))))
+  ([client dataset table policy]
+   (g/check-return! (:returns core/IamPolicySet-command)
+                    (core/execute! (core/->IamPolicySet [client dataset table policy]))))
+  ([client project dataset table policy]
+   (g/check-return! (:returns core/IamPolicySet-command)
+                    (core/execute! (core/->IamPolicySet [client project dataset table policy]))))
+  ([client project dataset table policy opts]
+   (g/check-return! (:returns core/IamPolicySet-command)
+                    (core/execute! (core/->IamPolicySet [client project dataset table policy opts])))))
 
 (defn test-iam-permissions
   "Returns the subset of requested IAM permissions the caller holds on a table.
@@ -2125,8 +2463,25 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/access-control
                 https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/testIamPermissions"
-  [& args]
-  (core/execute! (core/->IamPermissionsTest (vec args))))
+  {:gcp/cmd :gcp.bigquery/IamPermissionsTest}
+  ([cmd]
+   (g/check-return! (:returns core/IamPermissionsTest-command)
+                    (core/execute! (core/->IamPermissionsTest [cmd]))))
+  ([table permissions]
+   (g/check-return! (:returns core/IamPermissionsTest-command)
+                    (core/execute! (core/->IamPermissionsTest [table permissions]))))
+  ([client table permissions]
+   (g/check-return! (:returns core/IamPermissionsTest-command)
+                    (core/execute! (core/->IamPermissionsTest [client table permissions]))))
+  ([client dataset table permissions]
+   (g/check-return! (:returns core/IamPermissionsTest-command)
+                    (core/execute! (core/->IamPermissionsTest [client dataset table permissions]))))
+  ([client project dataset table permissions]
+   (g/check-return! (:returns core/IamPermissionsTest-command)
+                    (core/execute! (core/->IamPermissionsTest [client project dataset table permissions]))))
+  ([client project dataset table permissions opts]
+   (g/check-return! (:returns core/IamPermissionsTest-command)
+                    (core/execute! (core/->IamPermissionsTest [client project dataset table permissions opts])))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CONNECTIONS https://docs.cloud.google.com/bigquery/docs/loading-data
@@ -2156,15 +2511,14 @@ Parameters:
   <connectionSettings> :gcp.bigquery/ConnectionSettings — ConnectionSettings for setting up a BigQuery query connection.
 
 Returns:
-  :gcp.bigquery/Connection.
+  handle com.google.cloud.bigquery.Connection — Raw BigQuery Connection handle.
 
 Examples:
   (gcp.bigquery/create-connection {:requestTimeout 10000 :maxResults 100 :useQueryCache true})
 
 See Also:
   Validate:     (gcp.bigquery/discover :validate 'create-connection [...])
-  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/Connection {:depth 2})
-                (gcp.bigquery/discover :schema :gcp.bigquery/ConnectionCreate {:depth 2})
+  Schemas:      (gcp.bigquery/discover :schema :gcp.bigquery/ConnectionCreate {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/ConnectionSettings {:depth 2})
                 (gcp.bigquery/discover :schema :gcp.bigquery/client {:depth 2})
                 (gcp.global/get-schema :gcp.bigquery/ConnectionCreate)
@@ -2175,8 +2529,16 @@ See Also:
                   {:query \"create-connection\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Docs:         https://docs.cloud.google.com/bigquery/docs/connections-api-intro"
-  [& args]
-  (core/execute! (core/->ConnectionCreate (vec args))))
+  {:gcp/cmd :gcp.bigquery/ConnectionCreate}
+  ([]
+   (g/check-return! (:returns core/ConnectionCreate-command)
+                    (core/execute! (core/->ConnectionCreate []))))
+  ([cmd]
+   (g/check-return! (:returns core/ConnectionCreate-command)
+                    (core/execute! (core/->ConnectionCreate [cmd]))))
+  ([client connectionSettings]
+   (g/check-return! (:returns core/ConnectionCreate-command)
+                    (core/execute! (core/->ConnectionCreate [client connectionSettings])))))
 
 (defn writer
   "Opens a TableDataWriteChannel for streaming batch load jobs into BigQuery.
@@ -2204,7 +2566,7 @@ Parameters:
   <writeChannelConfiguration> :gcp.bigquery/WriteChannelConfiguration — Google BigQuery Configuration for a load operation.
 
 Returns:
-  any — TableDataWriteChannel for streaming load writes.
+  handle com.google.cloud.bigquery.TableDataWriteChannel — TableDataWriteChannel for streaming load writes.
 
 Examples:
   ; Write CSV data to a BigQuery table channel
@@ -2229,5 +2591,13 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/bigquery/*\\\"\"})
   Keywords:     \"BigQuery batch load jobs\", \"WriteChannelConfiguration\"
   Docs:         https://docs.cloud.google.com/bigquery/docs/loading-data"
-  [& args]
-  (core/execute! (core/->Writer (vec args))))
+  {:gcp/cmd :gcp.bigquery/Writer}
+  ([cmd]
+   (g/check-return! (:returns core/Writer-command)
+                    (core/execute! (core/->Writer [cmd]))))
+  ([job writeChannelConfiguration]
+   (g/check-return! (:returns core/Writer-command)
+                    (core/execute! (core/->Writer [job writeChannelConfiguration]))))
+  ([client job writeChannelConfiguration]
+   (g/check-return! (:returns core/Writer-command)
+                    (core/execute! (core/->Writer [client job writeChannelConfiguration])))))

@@ -240,6 +240,7 @@
 (dwim/defdwim ->SchemaList
               {:facade    gcp.pubsub/list-schemas
                :cmd       :gcp.pubsub.SchemaService/SchemaList
+               :returns   {:collection :lazy-seq, :schema :gcp.pubsub.v1/Schema}
                :arities   SchemaList-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaList))
@@ -277,6 +278,7 @@
 (dwim/defdwim ->SchemaGet
               {:facade    gcp.pubsub/get-schema
                :cmd       :gcp.pubsub.SchemaService/SchemaGet
+               :returns   {:schema :gcp.pubsub.v1/Schema, :nullable? true}
                :arities   SchemaGet-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaGet))
@@ -314,6 +316,7 @@
 (dwim/defdwim ->SchemaCreate
               {:facade    gcp.pubsub/create-schema
                :cmd       :gcp.pubsub.SchemaService/SchemaCreate
+               :returns   {:schema :gcp.pubsub.v1/Schema}
                :arities   SchemaCreate-arities
                :normalize (fn [{:keys [cmd client request schema schemaId] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaCreate))
@@ -351,6 +354,7 @@
 (dwim/defdwim ->SchemaDelete
               {:facade    gcp.pubsub/delete-schema
                :cmd       :gcp.pubsub.SchemaService/SchemaDelete
+               :returns   {:schema :nil}
                :arities   SchemaDelete-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaDelete))
@@ -385,6 +389,7 @@
 (dwim/defdwim ->SchemaListRevisions
               {:facade    gcp.pubsub/list-schema-revisions
                :cmd       :gcp.pubsub.SchemaService/SchemaListRevisions
+               :returns   {:collection :lazy-seq, :schema :gcp.pubsub.v1/Schema}
                :arities   SchemaListRevisions-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaListRevisions))
@@ -422,6 +427,7 @@
 (dwim/defdwim ->SchemaCommit
               {:facade    gcp.pubsub/commit-schema
                :cmd       :gcp.pubsub.SchemaService/SchemaCommit
+               :returns   {:schema :gcp.pubsub.v1/Schema}
                :arities   SchemaCommit-arities
                :normalize (fn [{:keys [cmd client request project schemaId schema] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaCommit))
@@ -462,6 +468,7 @@
 (dwim/defdwim ->SchemaRollback
               {:facade    gcp.pubsub/rollback-schema
                :cmd       :gcp.pubsub.SchemaService/SchemaRollback
+               :returns   {:schema :gcp.pubsub.v1/Schema}
                :arities   SchemaRollback-arities
                :normalize (fn [{:keys [cmd client request revisionId] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaRollback))
@@ -500,6 +507,7 @@
 (dwim/defdwim ->SchemaDeleteRevision
               {:facade    gcp.pubsub/delete-schema-revision
                :cmd       :gcp.pubsub.SchemaService/SchemaDeleteRevision
+               :returns   {:schema :gcp.pubsub.v1/Schema}
                :arities   SchemaDeleteRevision-arities
                :normalize (fn [{:keys [cmd client request revisionId] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaDeleteRevision))
@@ -533,6 +541,7 @@
 (dwim/defdwim ->SchemaValidate
               {:facade    gcp.pubsub/validate-schema
                :cmd       :gcp.pubsub.SchemaService/SchemaValidate
+               :returns   {:schema :gcp.pubsub.v1/ValidateSchemaResponse}
                :arities   SchemaValidate-arities
                :normalize (fn [{:keys [cmd client request schema] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaValidate))
@@ -561,6 +570,7 @@
 (dwim/defdwim ->MessageValidate
               {:facade    gcp.pubsub/validate-message
                :cmd       :gcp.pubsub.SchemaService/MessageValidate
+               :returns   {:schema :gcp.pubsub.v1/ValidateMessageResponse}
                :arities   MessageValidate-arities
                :normalize (fn [{:keys [cmd client request]}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/MessageValidate))
@@ -594,6 +604,7 @@
 (dwim/defdwim ->SchemaGetIamPolicy
               {:facade    gcp.pubsub/get-schema-iam-policy
                :cmd       :gcp.pubsub.SchemaService/SchemaGetIamPolicy
+               :returns   {:schema :gcp.foreign.com.google.iam.v1/Policy}
                :arities   SchemaGetIamPolicy-arities
                :normalize (fn [{:keys [cmd client request] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaGetIamPolicy))
@@ -630,6 +641,7 @@
 (dwim/defdwim ->SchemaSetIamPolicy
               {:facade    gcp.pubsub/set-schema-iam-policy
                :cmd       :gcp.pubsub.SchemaService/SchemaSetIamPolicy
+               :returns   {:schema :gcp.foreign.com.google.iam.v1/Policy}
                :arities   SchemaSetIamPolicy-arities
                :normalize (fn [{:keys [cmd client request policy] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaSetIamPolicy))
@@ -667,6 +679,7 @@
 (dwim/defdwim ->SchemaTestIamPermissions
               {:facade    gcp.pubsub/test-schema-iam-permissions
                :cmd       :gcp.pubsub.SchemaService/SchemaTestIamPermissions
+               :returns   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}
                :arities   SchemaTestIamPermissions-arities
                :normalize (fn [{:keys [cmd client request permissions] :as m}]
                             (or (some-> cmd (assoc :op :gcp.pubsub.SchemaService/SchemaTestIamPermissions))
