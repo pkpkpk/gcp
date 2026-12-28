@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry
-  {:gcp.dev/facade-hash "377bc0e5-65d9-501e-aba2-bab7fdd3e86f"}
+  {:gcp.dev/facade-hash "23d782cf-e3ac-5aa0-8a5a-9921e3908616"}
   (:require
    [gcp.artifact-registry.core :as core]
    [gcp.global.discovery :as discovery]
@@ -47,7 +47,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ImportAptArtifactsRequest — The request to import new apt artifacts.
 
 Returns:
-  any — OperationFuture<ImportAptArtifactsResponse, ImportAptArtifactsMetadata>.
+  :gcp.artifact-registry.v1/ImportAptArtifactsResponse — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportAptArtifactsMetadata).
 
 Examples:
   ;; Import Apt package files from GCS into an Artifact Registry repository
@@ -65,6 +65,7 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ImportAptArtifactsAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ImportAptArtifactsRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ImportAptArtifactsResponse {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ImportAptArtifactsAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/ImportAptArtifactsAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -103,7 +104,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ExportArtifactRequest — The request for exporting an artifact to a destination.
 
 Returns:
-  any — OperationFuture<ExportArtifactResponse, ExportArtifactMetadata>.
+  :gcp.artifact-registry.v1/ExportArtifactResponse — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ExportArtifactMetadata).
 
 Examples:
   ;; Export an artifact using a source version
@@ -116,6 +117,7 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ExportArtifactAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ExportArtifactRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ExportArtifactResponse {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ExportArtifactAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/ExportArtifactAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -154,7 +156,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/CreateAttachmentRequest — The request to create a new attachment.
 
 Returns:
-  any — OperationFuture<Attachment, OperationMetadata>.
+  :gcp.artifact-registry.v1/Attachment — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
   ;; Asynchronously create an attachment and block until completed
@@ -170,6 +172,7 @@ See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'create-attachment-async [...])
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/CreateAttachmentAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/Attachment {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/CreateAttachmentRequest {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/CreateAttachmentAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/CreateAttachmentAsync <args>)
@@ -205,7 +208,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeleteAttachmentRequest — The request to delete an attachment.
 
 Returns:
-  any — OperationFuture<Empty, OperationMetadata>.
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)
 
 Examples:
   ;; Delete an attachment by name asynchronously
@@ -430,7 +433,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeleteFileRequest — The request to delete a file.
 
 Returns:
-  any — OperationFuture<Empty, OperationMetadata>.
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)
 
 Examples:
   ;; Delete a file asynchronously using a request map
@@ -1031,7 +1034,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeletePackageRequest — The request to delete a package.
 
 Returns:
-  any — OperationFuture<Empty, OperationMetadata>.
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)
 
 Examples:
   ;; Delete a package by name string
@@ -1308,7 +1311,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/CreateRepositoryRequest — The request to create a new repository.
 
 Returns:
-  any — OperationFuture<Repository, OperationMetadata>.
+  :gcp.artifact-registry.v1/Repository — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
   ;; Asynchronously create a Docker repository and wait for completion
@@ -1324,6 +1327,7 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/CreateRepositoryAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/CreateRepositoryRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/Repository {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/CreateRepositoryAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/CreateRepositoryAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -1358,7 +1362,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeleteRepositoryRequest — The request to delete a repository.
 
 Returns:
-  any — OperationFuture<Empty, OperationMetadata>.
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)
 
 Examples:
   ;; Delete a repository by its resource name
@@ -2082,7 +2086,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/BatchDeleteVersionsRequest — The request to delete multiple versions across a repository.
 
 Returns:
-  any — OperationFuture<Empty, BatchDeleteVersionsMetadata>.
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata)
 
 Examples:
   ;; Perform a dry-run validation before batch deleting artifact versions
@@ -2133,7 +2137,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/DeleteVersionRequest — The request to delete a version.
 
 Returns:
-  any — OperationFuture<Empty, OperationMetadata>.
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)
 
 Examples:
   ;; Delete a version by name asynchronously
@@ -2421,7 +2425,7 @@ Parameters:
   <request> :gcp.artifact-registry.v1/ImportYumArtifactsRequest — The request to import new yum artifacts.
 
 Returns:
-  any — OperationFuture<ImportYumArtifactsResponse, ImportYumArtifactsMetadata>.
+  :gcp.artifact-registry.v1/ImportYumArtifactsResponse — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportYumArtifactsMetadata).
 
 Examples:
   ;; Asynchronously import RPM packages from GCS using wildcards
@@ -2436,6 +2440,7 @@ See Also:
   Schemas:      (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/ImportYumArtifactsAsync {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.core/client {:depth 2})
                 (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ImportYumArtifactsRequest {:depth 2})
+                (gcp.artifact-registry/discover :schema :gcp.artifact-registry.v1/ImportYumArtifactsResponse {:depth 2})
                 (gcp.global/get-schema :gcp.artifact-registry.core/ImportYumArtifactsAsync)
                 (gcp.global/explain :gcp.artifact-registry.core/ImportYumArtifactsAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations

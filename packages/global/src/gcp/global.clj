@@ -8,9 +8,11 @@
     [malli.util :as mu]
     [sci.core :as sci])
   (:import
-    (clojure.lang ExceptionInfo)
+    (clojure.lang ExceptionInfo IBlockingDeref IDeref IPending)
+    (java.lang.reflect InvocationTargetException Method Modifier)
     (java.net URLEncoder)
     (java.time LocalTime LocalDate LocalDateTime OffsetDateTime Duration)
+    (java.util.concurrent Future TimeUnit TimeoutException)
     (org.threeten.extra PeriodDuration)))
 
 (defonce *classes (atom {}))
@@ -805,5 +807,110 @@
               :total-mb (quot total 1048576)
               :max-mb (quot max 1048576)
               :used-percent (float (/ (* 100 used) total))}
-     :schema-count (count (get-all-schemas))
-     :class-count (count @*classes)}))
+      :schema-count (count (get-all-schemas))
+      :class-count (count @*classes)}))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! Wrapped GAX OperationFuture (zero compile-time GAX dependency)
+
+(defprotocol IOperationFuture
+  "Protocol for accessing long-running operation handles and EDN-converted metadata
+   from wrapped GAX OperationFuture instances without a compile-time GAX dependency."
+  (operation-future [this] "Returns the underlying Java OperationFuture (or Future).")
+  (operation-name [this] "Returns the long-running operation name string (blocks until initial RPC completes).")
+  (operation-metadata [this] "Fetches the latest operation metadata and converts it to EDN.")
+  (peek-operation-metadata [this] "Returns the latest already-fetched operation metadata converted to EDN without polling."))
+
+(defn- find-public-noarg-method
+  ^Method [^Class clazz ^String method-name]
+  (let [empty-params (into-array Class [])
+        public-method (fn [^Class c]
+                        (when (and c (Modifier/isPublic (.getModifiers c)))
+                          (try (.getMethod c method-name empty-params)
+                               (catch NoSuchMethodException _ nil))))]
+    (or (public-method clazz)
+        (loop [q (conj clojure.lang.PersistentQueue/EMPTY clazz)
+               seen #{}]
+          (when-let [^Class c (peek q)]
+            (if (contains? seen c)
+              (recur (pop q) seen)
+              (or (public-method c)
+                  (let [next-cs (cond-> (vec (.getInterfaces c))
+                                  (.getSuperclass c) (conj (.getSuperclass c)))]
+                    (recur (into (pop q) next-cs) (conj seen c)))))))
+        (try (.getMethod clazz method-name empty-params)
+             (catch NoSuchMethodException _ nil)))))
+
+(defn- invoke-op-method
+  [obj ^String method-name]
+  (if-let [^Method m (find-public-noarg-method (class obj) method-name)]
+    (try
+      (.invoke m obj (object-array 0))
+      (catch InvocationTargetException ite
+        (throw (or (.getCause ite) ite))))
+    (throw (UnsupportedOperationException.
+             (str "Underlying future " (.getName (class obj)) " does not implement " method-name "()")))))
+
+(defn- unwrap-maybe-future
+  [v]
+  (if (instance? Future v)
+    (.get ^Future v)
+    v))
+
+(defn wrap-operation-future
+  "Wraps a Java Future / GAX OperationFuture so deref (`@fut`, `(deref fut timeout-ms timeout-val)`),
+   `realized?`, and `java.util.concurrent.Future` methods return EDN transformed by `resp->edn`.
+   For `com.google.protobuf.Empty` LRO responses, pass `(constantly nil)` so `@fut` yields `nil`.
+
+   Optional `meta->edn` converts metadata returned by `operation-metadata` and `peek-operation-metadata`.
+   Use `operation-future` to retrieve the raw Java future if GAX-specific methods are needed."
+  ([fut resp->edn]
+   (wrap-operation-future fut resp->edn nil))
+  ([^Future fut resp->edn meta->edn]
+   (let [cached       (atom ::unrealized)
+         convert-resp (fn [raw]
+                        (let [v @cached]
+                          (if (not= ::unrealized v)
+                            v
+                            (let [edn (if resp->edn (resp->edn raw) nil)]
+                              (reset! cached edn)
+                              edn))))
+         convert-meta (fn [raw]
+                        (when (some? raw)
+                          (if meta->edn (meta->edn raw) raw)))]
+     (reify
+       IDeref
+       (deref [_]
+         (convert-resp (.get fut)))
+
+       IBlockingDeref
+       (deref [_ timeout-ms timeout-val]
+         (try
+           (convert-resp (.get fut (long timeout-ms) TimeUnit/MILLISECONDS))
+           (catch TimeoutException _
+             timeout-val)))
+
+       IPending
+       (isRealized [_]
+         (.isDone fut))
+
+       Future
+       (cancel [_ may-interrupt?]
+         (.cancel fut (boolean may-interrupt?)))
+       (isCancelled [_]
+         (.isCancelled fut))
+       (isDone [_]
+         (.isDone fut))
+       (get [_]
+         (convert-resp (.get fut)))
+       (get [_ timeout unit]
+         (convert-resp (.get fut (long timeout) ^TimeUnit unit)))
+
+       IOperationFuture
+       (operation-future [_] fut)
+       (operation-name [_]
+         (invoke-op-method fut "getName"))
+       (operation-metadata [_]
+         (convert-meta (unwrap-maybe-future (invoke-op-method fut "getMetadata"))))
+       (peek-operation-metadata [_]
+         (convert-meta (unwrap-maybe-future (invoke-op-method fut "peekMetadata"))))))))

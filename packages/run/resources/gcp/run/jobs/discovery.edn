@@ -7,7 +7,10 @@
   {:cmd :gcp.run.jobs.core/CreateJobAsync,
    :group :jobs,
    :semantics #{:async :create},
-   :returns {:doc "OperationFuture<Job, Job>"},
+   :returns
+   {:schema :gcp.run.v2/Job,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Job)"},
    :java/method
    {:class "com.google.cloud.run.v2.JobsClient",
     :method "createJobAsync"},
@@ -27,7 +30,10 @@
   {:cmd :gcp.run.jobs.core/DeleteJobAsync,
    :group :jobs,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<Job, Job>"},
+   :returns
+   {:schema :gcp.run.v2/Job,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Job)"},
    :java/method
    {:class "com.google.cloud.run.v2.JobsClient",
     :method "deleteJobAsync"},
@@ -97,7 +103,10 @@
   {:cmd :gcp.run.jobs.core/RunJobAsync,
    :group :jobs,
    :semantics #{:async :update},
-   :returns {:doc "OperationFuture<Execution, Execution>"},
+   :returns
+   {:schema :gcp.run.v2/Execution,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution)"},
    :java/method
    {:class "com.google.cloud.run.v2.JobsClient",
     :method "runJobAsync"},
@@ -158,7 +167,10 @@
   {:cmd :gcp.run.jobs.core/UpdateJobAsync,
    :group :jobs,
    :semantics #{:async :update},
-   :returns {:doc "OperationFuture<Job, Job>"},
+   :returns
+   {:schema :gcp.run.v2/Job,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Job)"},
    :java/method
    {:class "com.google.cloud.run.v2.JobsClient",
     :method "updateJobAsync"},
@@ -181,4 +193,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2269d4f5-4958-537a-93ab-359b1328c9cb"}}
+  :hash "382ff6fa-bcb6-5228-96e1-a92823ebb24f"}}

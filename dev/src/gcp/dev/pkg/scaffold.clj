@@ -632,6 +632,39 @@
            :identity? true
            :to-java identity})))))
 
+(defn- resolve-return-converter
+  "Resolves a Java return/type symbol to {:to-edn-expr, :requires, :schema-kw, :empty?}
+   for wrapping OperationFuture responses and metadata."
+  [pkg-key ret-type]
+  (let [s (str ret-type)]
+    (if (= s "com.google.protobuf.Empty")
+      {:empty? true
+       :to-edn-expr "(constantly nil)"
+       :requires []}
+      (let [ret-node (some #(p/lookup-class % s)
+                           (cons pkg-key (:support-packages (p/as-pkg pkg-key))))
+            ret-binding? (and ret-node
+                              (contains? #{:accessor-with-builder :protobuf-message :sentinel :enum :union-protobuf-oneof}
+                                         (:category ret-node)))
+            ret-foreign-ns (when-not ret-binding?
+                             (get (:mappings p/foreign) (symbol s)))
+            ret-simple (fqcn->simple-class s)]
+        (cond
+          ret-binding?
+          {:to-edn-expr (str ret-simple "/to-edn")
+           :requires [[(u/fqcn->gcp-ns s) ret-simple]]
+           :schema-kw (u/fqcn->gcp-key s)}
+
+          ret-foreign-ns
+          (let [alias-sym (symbol (last (string/split (name ret-foreign-ns) #"\.")))]
+            {:to-edn-expr (str alias-sym "/" ret-simple "-to-edn")
+             :requires [[ret-foreign-ns alias-sym]]
+             :schema-kw (keyword (name ret-foreign-ns) ret-simple)})
+
+          :else
+          {:to-edn-expr "identity"
+           :requires []})))))
+
 (defn render-core-ops-clj
   "Renders an initial core.clj from a parsed client's RPC methods: client constructor,
    Malli command registry, execute! multimethod, and per-operation dwim/defdwim + defmethod skeletons.
@@ -674,15 +707,21 @@
                                                 :type p-type}
                                                (resolve-type-spec pkg-key p-type)))
                                       (:parameters primary))
-                         ret-fqcn (str (:returnType primary))
-                         paged? (paged-response-type? ret-fqcn)
-                         ret-node (when-not (or paged? (= "void" ret-fqcn))
+                         ret-type (:returnType primary)
+                         op-future? (and (vector? ret-type)
+                                         (= 'com.google.api.gax.longrunning.OperationFuture (first ret-type)))
+                         resp-conv (when op-future? (resolve-return-converter pkg-key (second ret-type)))
+                         meta-conv (when (and op-future? (<= 3 (count ret-type)))
+                                     (resolve-return-converter pkg-key (nth ret-type 2)))
+                         ret-fqcn (str ret-type)
+                         paged? (and (not op-future?) (paged-response-type? ret-fqcn))
+                         ret-node (when-not (or op-future? paged? (= "void" ret-fqcn))
                                     (some #(p/lookup-class % ret-fqcn)
                                           (cons pkg-key (:support-packages pkg))))
                          ret-binding? (and ret-node
-                                           (contains? #{:accessor-with-builder :protobuf-message :sentinel :enum}
+                                           (contains? #{:accessor-with-builder :protobuf-message :sentinel :enum :union-protobuf-oneof}
                                                       (:category ret-node)))
-                         ret-foreign-ns (when-not (or paged? (= "void" ret-fqcn) ret-binding?)
+                         ret-foreign-ns (when-not (or op-future? paged? (= "void" ret-fqcn) ret-binding?)
                                           (get (:mappings p/foreign) (symbol ret-fqcn)))
                          ret-foreign-alias (when ret-foreign-ns
                                              (symbol (last (string/split (name ret-foreign-ns) #"\."))))
@@ -702,14 +741,18 @@
                 :ret-simple ret-simple
                 :ret-binding? ret-binding?
                 :paged? paged?
+                :op-future? op-future?
+                :resp-conv resp-conv
+                :meta-conv meta-conv
                 :overloads overloads})
          binding-requires (->> (concat (when settings-ns [[settings-ns settings-simple]])
                                        (mapcat (fn [{:keys [params]}] (mapcat :requires params)) ops)
-                                       (keep (fn [{:keys [ret-ns ret-simple ret-foreign-ns ret-foreign-alias]}]
-                                               (cond
-                                                 ret-ns [ret-ns ret-simple]
-                                                 ret-foreign-ns [ret-foreign-ns ret-foreign-alias]))
-                                             ops))
+                                       (mapcat (fn [{:keys [op-future? resp-conv meta-conv ret-ns ret-simple ret-foreign-ns ret-foreign-alias]}]
+                                                 (cond
+                                                   op-future? (concat (:requires resp-conv) (:requires meta-conv))
+                                                   ret-ns [[ret-ns ret-simple]]
+                                                   ret-foreign-ns [[ret-foreign-ns ret-foreign-alias]]))
+                                               ops))
                                distinct
                                (sort-by (comp str first)))]
      (str "(ns " core-ns "\n"
@@ -766,7 +809,7 @@
           "(defmulti execute! :op)\n\n"
           (string/join
             "\n"
-            (for [{:keys [op-name kebab-name cmd-key method-name params ret-simple ret-binding? ret-foreign-alias ret-fqcn paged?]} ops
+            (for [{:keys [op-name kebab-name cmd-key method-name params ret-simple ret-binding? ret-foreign-alias ret-fqcn paged? op-future? resp-conv meta-conv]} ops
                   :let [n (count params)
                         param-syms (map :name params)
                         catn-entries (string/join " " (for [{:keys [kw schema]} params]
@@ -794,7 +837,20 @@
                                            "   " (inc n) " [:altn\n"
                                            "      [:client-params [:catn [:client :" core-ns "/client] " catn-entries "]]]}"))
                         java-args (string/join " " (for [{:keys [name to-java]} params]
-                                                     (to-java name)))]]
+                                                     (to-java name)))
+                        meta-doc (when-let [mk (:schema-kw meta-conv)]
+                                   (str "; g/operation-metadata -> " (pr-str mk)))
+                        returns-line (when op-future?
+                                       (cond
+                                         (:empty? resp-conv)
+                                         (str "   :returns   \"wrapped OperationFuture (@fut -> nil" meta-doc ")\"\n")
+
+                                         (:schema-kw resp-conv)
+                                         (str "   :returns   {:schema " (pr-str (:schema-kw resp-conv))
+                                              " :doc \"wrapped OperationFuture (@fut -> EDN" meta-doc ")\"}\n")
+
+                                         :else
+                                         (str "   :returns   \"wrapped OperationFuture (@fut -> EDN" meta-doc ")\"\n")))]]
               (str "#!----------------------------------------------------------------------------------------------------------------------\n"
                    "#! " op-name "\n\n"
                    "(def ^:private " op-name "-arities\n"
@@ -802,6 +858,7 @@
                    "(dwim/defdwim ->" op-name "\n"
                    "  {:facade    " facade-ns "/" kebab-name "\n"
                    "   :cmd       " cmd-key "\n"
+                   returns-line
                    "   :arities   " op-name "-arities\n"
                    "   :normalize (fn [{:keys [cmd client"
                    (when (seq param-syms) (str " " (string/join " " param-syms)))
@@ -815,26 +872,34 @@
                    "(defmethod execute! " cmd-key " [{c :client"
                    (when (seq param-syms) (str " :keys [" (string/join " " param-syms) "]"))
                    "}]\n"
-                   "  (let [cli (client c)\n"
-                   "        response (." method-name " cli"
-                   (when (seq java-args) (str " " java-args))
-                   ")]\n"
-                   (cond
-                     paged?
-                     "    ;; TODO: replace identity with the element binding's to-edn fn\n    (map identity (seq (.iterateAll response)))))\n"
+                   "  (let [cli (client c)]\n"
+                   (if op-future?
+                     (str "    (g/wrap-operation-future\n"
+                          "      (." method-name " cli"
+                          (when (seq java-args) (str " " java-args))
+                          ")\n"
+                          "      " (:to-edn-expr resp-conv)
+                          (when meta-conv (str "\n      " (:to-edn-expr meta-conv)))
+                          "))\n")
+                     (str "    (let [response (." method-name " cli"
+                          (when (seq java-args) (str " " java-args))
+                          ")]\n"
+                          (cond
+                            paged?
+                            "      ;; TODO: replace identity with the element binding's to-edn fn\n      (map identity (seq (.iterateAll response)))))\n"
 
-                     (= "void" ret-fqcn)
-                     "    nil))\n"
+                            (= "void" ret-fqcn)
+                            "      nil)))\n"
 
-                     ret-binding?
-                     (str "    (" ret-simple "/to-edn response)))\n")
+                            ret-binding?
+                            (str "      (" ret-simple "/to-edn response))))\n")
 
-                     ret-foreign-alias
-                     (str "    (" ret-foreign-alias "/" ret-simple "-to-edn response)))\n")
+                            ret-foreign-alias
+                            (str "      (" ret-foreign-alias "/" ret-simple "-to-edn response))))\n")
 
-                     :else
-                     (str "    ;; Returns " ret-fqcn " handle directly (refine if unwrapping/to-edn is desired)\n"
-                          "    response))\n")))))))))
+                            :else
+                            (str "      ;; Returns " ret-fqcn " handle directly (refine if unwrapping/to-edn is desired)\n"
+                                 "      response))))\n")))))))))))
 
 (defn render-facade-ops-clj
   "Renders an initial facade namespace delegating each discovered RPC operation to

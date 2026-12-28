@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage-control
-  {:gcp.dev/facade-hash "2e8a9f6d-7c7e-540a-8756-89da8bc4e146"}
+  {:gcp.dev/facade-hash "018f9b80-c795-52f5-9a93-c04efc8cf73f"}
   (:require
    [gcp.storage-control.core :as core]
    [gcp.global.discovery :as discovery]
@@ -46,6 +46,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/CreateAnywhereCacheAsync — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/CreateAnywhereCacheAsync} (opt), :request :gcp.storage.control.v2/CreateAnywhereCacheRequest (req)}
   <request> :gcp.storage.control.v2/CreateAnywhereCacheRequest — Request message for CreateAnywhereCache.
 
+Returns:
+  :gcp.storage.control.v2/AnywhereCache — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateAnywhereCacheMetadata).
+
 Examples:
   (comment
     ;; Asynchronously create an Anywhere Cache instance using the single-arg cmd map
@@ -59,6 +62,7 @@ See Also:
   Validate:     (gcp.storage-control/discover :validate 'create-anywhere-cache-async [...])
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/CreateAnywhereCacheAsync {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/AnywhereCache {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/CreateAnywhereCacheRequest {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/CreateAnywhereCacheAsync)
                 (gcp.global/explain :gcp.storage-control.core/CreateAnywhereCacheAsync <args>)
@@ -199,6 +203,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/CreateRapidCacheAsync — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/CreateRapidCacheAsync} (opt), :request :gcp.storage.control.v2/CreateRapidCacheRequest (req)}
   <request> :gcp.storage.control.v2/CreateRapidCacheRequest — Request message for CreateRapidCache.
 
+Returns:
+  :gcp.storage.control.v2/RapidCache — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateRapidCacheMetadata).
+
 Examples:
   ;; Create a rapid cache asynchronously
   (gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})
@@ -208,6 +215,7 @@ See Also:
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/CreateRapidCacheAsync {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/CreateRapidCacheRequest {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/RapidCache {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/CreateRapidCacheAsync)
                 (gcp.global/explain :gcp.storage-control.core/CreateRapidCacheAsync <args>)
   Dev Knowledge API (if gcp/developer-knowledge is on classpath):
@@ -290,6 +298,9 @@ Parameters:
   <client>  :gcp.storage-control.core/client — A StorageControlClient instance, StorageControlSettings map/instance, or nil for the default client.
   <cmd>     :gcp.storage-control.core/DeleteFolderRecursiveAsync — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/DeleteFolderRecursiveAsync} (opt), :request :gcp.storage.control.v2/DeleteFolderRecursiveRequest (req)}
   <request> :gcp.storage.control.v2/DeleteFolderRecursiveRequest — Request message for DeleteFolderRecursive.
+
+Returns:
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.storage.control.v2/DeleteFolderRecursiveMetadata)
 
 Examples:
   ;; Delete a folder recursively with metageneration conditions
@@ -430,6 +441,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/DisableRapidCacheAsync — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/DisableRapidCacheAsync} (opt), :request :gcp.storage.control.v2/DisableRapidCacheRequest (req)}
   <request> :gcp.storage.control.v2/DisableRapidCacheRequest — Request message for DisableRapidCache.
 
+Returns:
+  :gcp.storage.control.v2/RapidCache — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/DisableRapidCacheMetadata).
+
 Examples:
   ;; Disable a Rapid Cache instance asynchronously
      (gcp.storage-control/disable-rapid-cache-async
@@ -441,6 +455,7 @@ See Also:
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/DisableRapidCacheAsync {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/DisableRapidCacheRequest {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/RapidCache {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/DisableRapidCacheAsync)
                 (gcp.global/explain :gcp.storage-control.core/DisableRapidCacheAsync <args>)
   Dev Knowledge API (if gcp/developer-knowledge is on classpath):
@@ -1319,6 +1334,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/RenameFolderAsync — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/RenameFolderAsync} (opt), :request :gcp.storage.control.v2/RenameFolderRequest (req)}
   <request> :gcp.storage.control.v2/RenameFolderRequest — Request message for RenameFolder.
 
+Returns:
+  :gcp.storage.control.v2/Folder — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/RenameFolderMetadata).
+
 Examples:
   ;; Initiate an asynchronous folder rename operation
   (gcp.storage-control/rename-folder-async {:name \"projects/my-project/buckets/my-bucket/folders/old-folder\" :destinationFolderId \"new-folder\"})
@@ -1327,6 +1345,7 @@ See Also:
   Validate:     (gcp.storage-control/discover :validate 'rename-folder-async [...])
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/RenameFolderAsync {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/Folder {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/RenameFolderRequest {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/RenameFolderAsync)
                 (gcp.global/explain :gcp.storage-control.core/RenameFolderAsync <args>)
@@ -1567,6 +1586,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/UpdateAnywhereCacheAsync — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/UpdateAnywhereCacheAsync} (opt), :request :gcp.storage.control.v2/UpdateAnywhereCacheRequest (req)}
   <request> :gcp.storage.control.v2/UpdateAnywhereCacheRequest — Request message for UpdateAnywhereCache.
 
+Returns:
+  :gcp.storage.control.v2/AnywhereCache — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateAnywhereCacheMetadata).
+
 Examples:
   ;; Asynchronously update the TTL of an Anywhere Cache instance
   (gcp.storage-control/update-anywhere-cache-async {:request {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]}})
@@ -1577,6 +1599,7 @@ See Also:
   Validate:     (gcp.storage-control/discover :validate 'update-anywhere-cache-async [...])
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/UpdateAnywhereCacheAsync {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/AnywhereCache {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/UpdateAnywhereCacheRequest {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/UpdateAnywhereCacheAsync)
                 (gcp.global/explain :gcp.storage-control.core/UpdateAnywhereCacheAsync <args>)
@@ -1780,10 +1803,14 @@ Parameters:
   <cmd>     :gcp.storage-control.core/UpdateRapidCacheAsync — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/UpdateRapidCacheAsync} (opt), :request :gcp.storage.control.v2/UpdateRapidCacheRequest (req)}
   <request> :gcp.storage.control.v2/UpdateRapidCacheRequest — Request message for UpdateRapidCache.
 
+Returns:
+  :gcp.storage.control.v2/RapidCache — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateRapidCacheMetadata).
+
 See Also:
   Validate:     (gcp.storage-control/discover :validate 'update-rapid-cache-async [...])
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/UpdateRapidCacheAsync {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/RapidCache {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/UpdateRapidCacheRequest {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/UpdateRapidCacheAsync)
                 (gcp.global/explain :gcp.storage-control.core/UpdateRapidCacheAsync <args>)

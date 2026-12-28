@@ -160,6 +160,43 @@ The above combinations can again be repeated by satisfying `:gcp.bigquery.core/c
 ...
 ```
 
+### async & long-running operations
+
+Asynchronous operations fall into two categories:
+
+1. **GAPIC Long-Running Operations (`*-async`):** Operations across `gcp.artifact-registry`, `gcp.iam-policy`, `gcp.run`, `gcp.storage-control`, and `gcp.tasks` return a wrapped GAX `OperationFuture` created with `gcp.global/wrap-operation-future`. It implements `IDeref`, `IBlockingDeref`, `IPending`, `java.util.concurrent.Future`, and `gcp.global/IOperationFuture` — dereferencing yields EDN (memoized across repeated derefs) rather than raw Java protobufs.
+   - **Blocking / timed deref:** `@fut` blocks until completion and returns an EDN map (or `nil` for `com.google.protobuf.Empty` delete/batch-delete LROs). Use `(deref fut timeout-ms ::timeout)` to avoid blocking indefinitely; `nil` is cleanly distinguishable from your timeout sentinel.
+   - **Polling & cancellation:** `(realized? fut)` checks completion without blocking (`.isDone`). `(.cancel fut true)` / `(.isCancelled fut)` delegate directly to the underlying future.
+   - **Metadata & raw handle access:** `(g/operation-name fut)` returns the operation resource name, `(g/operation-metadata fut)` polls and converts metadata to EDN, `(g/peek-operation-metadata fut)` returns the latest cached metadata as EDN without polling, and `(g/operation-future fut)` returns the underlying GAX `OperationFuture` if GAX-specific methods are needed.
+
+```clojure
+(require '[gcp.storage-control :as sc]
+         '[gcp.global :as g])
+
+(def fut (sc/rename-folder-async
+           {:name "projects/my-project/buckets/my-bucket/folders/old/"
+            :destinationFolderId "new/"}))
+
+(realized? fut)                    ;; => false while running
+(g/operation-name fut)             ;; => "projects/.../operations/..."
+(g/peek-operation-metadata fut)    ;; => EDN metadata map or nil
+(deref fut 5000 ::timeout)         ;; => Folder EDN map or ::timeout
+@fut                               ;; => Folder EDN map (memoized)
+```
+
+2. **`CompletableFuture` (`gcp.genai.async`):** Functions in `gcp.genai.async` return a standard `java.util.concurrent.CompletableFuture` whose result is converted to EDN via `.thenApply`. Dereference with `(.get fut)` or `(.get fut timeout TimeUnit/MILLISECONDS)`, or compose non-blockingly with `.thenApply`. Note: `gcp.genai.async/create-chat` returns a stateful `AsyncChat` session handle, and `get-tuning-job` / `tune` return a `CompletableFuture` of `com.google.genai.types.TuningJob` (no generated EDN binding exists yet).
+
+3. **Error handling:** Both `@fut` / `(.get fut)` on wrapped `OperationFuture` handles and `(.get fut)` on `CompletableFuture` throw `java.util.concurrent.ExecutionException` when the remote operation fails. Unwrap the underlying `ApiException` or service error with `(ex-cause e)` / `(.getCause e)`:
+
+```clojure
+(import '[java.util.concurrent ExecutionException])
+
+(try
+  @fut
+  (catch ExecutionException e
+    (throw (ex-cause e))))
+```
+
 ### clients
 
 The general pattern of google cloud client objects is a service specific ServiceSettings/ServiceOptions map that has inherited[^2] behavior from transitive google sdks. All the same, we simply represent these as edn and cache instances via that identity

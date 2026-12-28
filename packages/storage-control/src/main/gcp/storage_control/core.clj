@@ -5,14 +5,18 @@
    [gcp.global :as g]
    [gcp.storage-control.StorageControlSettings :as StorageControlSettings]
    [gcp.storage.control.v2.AnywhereCache :as AnywhereCache]
+   [gcp.storage.control.v2.CreateAnywhereCacheMetadata :as CreateAnywhereCacheMetadata]
    [gcp.storage.control.v2.CreateAnywhereCacheRequest :as CreateAnywhereCacheRequest]
    [gcp.storage.control.v2.CreateFolderRequest :as CreateFolderRequest]
    [gcp.storage.control.v2.CreateManagedFolderRequest :as CreateManagedFolderRequest]
+   [gcp.storage.control.v2.CreateRapidCacheMetadata :as CreateRapidCacheMetadata]
    [gcp.storage.control.v2.CreateRapidCacheRequest :as CreateRapidCacheRequest]
+   [gcp.storage.control.v2.DeleteFolderRecursiveMetadata :as DeleteFolderRecursiveMetadata]
    [gcp.storage.control.v2.DeleteFolderRecursiveRequest :as DeleteFolderRecursiveRequest]
    [gcp.storage.control.v2.DeleteFolderRequest :as DeleteFolderRequest]
    [gcp.storage.control.v2.DeleteManagedFolderRequest :as DeleteManagedFolderRequest]
    [gcp.storage.control.v2.DisableAnywhereCacheRequest :as DisableAnywhereCacheRequest]
+   [gcp.storage.control.v2.DisableRapidCacheMetadata :as DisableRapidCacheMetadata]
    [gcp.storage.control.v2.DisableRapidCacheRequest :as DisableRapidCacheRequest]
    [gcp.storage.control.v2.FindingSummary :as FindingSummary]
    [gcp.storage.control.v2.Folder :as Folder]
@@ -39,15 +43,18 @@
    [gcp.storage.control.v2.ObjectFullContext :as ObjectFullContext]
    [gcp.storage.control.v2.PauseAnywhereCacheRequest :as PauseAnywhereCacheRequest]
    [gcp.storage.control.v2.RapidCache :as RapidCache]
+   [gcp.storage.control.v2.RenameFolderMetadata :as RenameFolderMetadata]
    [gcp.storage.control.v2.RenameFolderRequest :as RenameFolderRequest]
    [gcp.storage.control.v2.ResumeAnywhereCacheRequest :as ResumeAnywhereCacheRequest]
    [gcp.storage.control.v2.StorageLayout :as StorageLayout]
    [gcp.storage.control.v2.SummarizeIntelligenceFindingsRequest :as SummarizeIntelligenceFindingsRequest]
+   [gcp.storage.control.v2.UpdateAnywhereCacheMetadata :as UpdateAnywhereCacheMetadata]
    [gcp.storage.control.v2.UpdateAnywhereCacheRequest :as UpdateAnywhereCacheRequest]
    [gcp.storage.control.v2.UpdateFolderIntelligenceConfigRequest :as UpdateFolderIntelligenceConfigRequest]
    [gcp.storage.control.v2.UpdateManagedFolderRequest :as UpdateManagedFolderRequest]
    [gcp.storage.control.v2.UpdateOrganizationIntelligenceConfigRequest :as UpdateOrganizationIntelligenceConfigRequest]
    [gcp.storage.control.v2.UpdateProjectIntelligenceConfigRequest :as UpdateProjectIntelligenceConfigRequest]
+   [gcp.storage.control.v2.UpdateRapidCacheMetadata :as UpdateRapidCacheMetadata]
    [gcp.storage.control.v2.UpdateRapidCacheRequest :as UpdateRapidCacheRequest]
    [gcp.storage.control.v2.ViewObjectFullContextRequest :as ViewObjectFullContextRequest])
   (:import
@@ -330,6 +337,7 @@
 (dwim/defdwim ->CreateAnywhereCacheAsync
   {:facade    gcp.storage-control/create-anywhere-cache-async
    :cmd       :gcp.storage-control.core/CreateAnywhereCacheAsync
+   :returns   {:schema :gcp.storage.control.v2/AnywhereCache :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateAnywhereCacheMetadata)"}
    :arities   CreateAnywhereCacheAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/CreateAnywhereCacheAsync))
@@ -338,10 +346,11 @@
                       (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.storage-control.core/CreateAnywhereCacheAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.createAnywhereCacheAsync cli (CreateAnywhereCacheRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.storage.control.v2.AnywhereCache com.google.storage.control.v2.CreateAnywhereCacheMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.createAnywhereCacheAsync cli (CreateAnywhereCacheRequest/from-edn request))
+      AnywhereCache/to-edn
+      CreateAnywhereCacheMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateFolder
@@ -406,6 +415,7 @@
 (dwim/defdwim ->CreateRapidCacheAsync
   {:facade    gcp.storage-control/create-rapid-cache-async
    :cmd       :gcp.storage-control.core/CreateRapidCacheAsync
+   :returns   {:schema :gcp.storage.control.v2/RapidCache :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateRapidCacheMetadata)"}
    :arities   CreateRapidCacheAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/CreateRapidCacheAsync))
@@ -414,10 +424,11 @@
                       (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.storage-control.core/CreateRapidCacheAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.createRapidCacheAsync cli (CreateRapidCacheRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.storage.control.v2.RapidCache com.google.storage.control.v2.CreateRapidCacheMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.createRapidCacheAsync cli (CreateRapidCacheRequest/from-edn request))
+      RapidCache/to-edn
+      CreateRapidCacheMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteFolder
@@ -457,6 +468,7 @@
 (dwim/defdwim ->DeleteFolderRecursiveAsync
   {:facade    gcp.storage-control/delete-folder-recursive-async
    :cmd       :gcp.storage-control.core/DeleteFolderRecursiveAsync
+   :returns   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.storage.control.v2/DeleteFolderRecursiveMetadata)"
    :arities   DeleteFolderRecursiveAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/DeleteFolderRecursiveAsync))
@@ -465,10 +477,11 @@
                       (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.storage-control.core/DeleteFolderRecursiveAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.deleteFolderRecursiveAsync cli (DeleteFolderRecursiveRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.protobuf.Empty com.google.storage.control.v2.DeleteFolderRecursiveMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.deleteFolderRecursiveAsync cli (DeleteFolderRecursiveRequest/from-edn request))
+      (constantly nil)
+      DeleteFolderRecursiveMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteManagedFolder
@@ -533,6 +546,7 @@
 (dwim/defdwim ->DisableRapidCacheAsync
   {:facade    gcp.storage-control/disable-rapid-cache-async
    :cmd       :gcp.storage-control.core/DisableRapidCacheAsync
+   :returns   {:schema :gcp.storage.control.v2/RapidCache :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/DisableRapidCacheMetadata)"}
    :arities   DisableRapidCacheAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/DisableRapidCacheAsync))
@@ -541,10 +555,11 @@
                       (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.storage-control.core/DisableRapidCacheAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.disableRapidCacheAsync cli (DisableRapidCacheRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.storage.control.v2.RapidCache com.google.storage.control.v2.DisableRapidCacheMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.disableRapidCacheAsync cli (DisableRapidCacheRequest/from-edn request))
+      RapidCache/to-edn
+      DisableRapidCacheMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetAnywhereCache
@@ -1017,6 +1032,7 @@
 (dwim/defdwim ->RenameFolderAsync
   {:facade    gcp.storage-control/rename-folder-async
    :cmd       :gcp.storage-control.core/RenameFolderAsync
+   :returns   {:schema :gcp.storage.control.v2/Folder :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/RenameFolderMetadata)"}
    :arities   RenameFolderAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/RenameFolderAsync))
@@ -1025,10 +1041,11 @@
                       (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.storage-control.core/RenameFolderAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.renameFolderAsync cli (RenameFolderRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.storage.control.v2.Folder com.google.storage.control.v2.RenameFolderMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.renameFolderAsync cli (RenameFolderRequest/from-edn request))
+      Folder/to-edn
+      RenameFolderMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ResumeAnywhereCache
@@ -1146,6 +1163,7 @@
 (dwim/defdwim ->UpdateAnywhereCacheAsync
   {:facade    gcp.storage-control/update-anywhere-cache-async
    :cmd       :gcp.storage-control.core/UpdateAnywhereCacheAsync
+   :returns   {:schema :gcp.storage.control.v2/AnywhereCache :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateAnywhereCacheMetadata)"}
    :arities   UpdateAnywhereCacheAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/UpdateAnywhereCacheAsync))
@@ -1154,10 +1172,11 @@
                       (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.storage-control.core/UpdateAnywhereCacheAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.updateAnywhereCacheAsync cli (UpdateAnywhereCacheRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.storage.control.v2.AnywhereCache com.google.storage.control.v2.UpdateAnywhereCacheMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.updateAnywhereCacheAsync cli (UpdateAnywhereCacheRequest/from-edn request))
+      AnywhereCache/to-edn
+      UpdateAnywhereCacheMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! UpdateFolderIntelligenceConfig
@@ -1272,6 +1291,7 @@
 (dwim/defdwim ->UpdateRapidCacheAsync
   {:facade    gcp.storage-control/update-rapid-cache-async
    :cmd       :gcp.storage-control.core/UpdateRapidCacheAsync
+   :returns   {:schema :gcp.storage.control.v2/RapidCache :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateRapidCacheMetadata)"}
    :arities   UpdateRapidCacheAsync-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/UpdateRapidCacheAsync))
@@ -1280,10 +1300,11 @@
                       (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.storage-control.core/UpdateRapidCacheAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.updateRapidCacheAsync cli (UpdateRapidCacheRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.storage.control.v2.RapidCache com.google.storage.control.v2.UpdateRapidCacheMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.updateRapidCacheAsync cli (UpdateRapidCacheRequest/from-edn request))
+      RapidCache/to-edn
+      UpdateRapidCacheMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ViewObjectFullContext

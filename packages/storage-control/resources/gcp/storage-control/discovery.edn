@@ -24,7 +24,11 @@
    ["(gcp.storage-control/create-anywhere-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})"
     "(gcp.storage-control/create-anywhere-cache-async nil {:parent \"projects/my-project/buckets/my-bucket\" :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}})"],
    :examples-code
-   ["(comment\n  ;; Asynchronously create an Anywhere Cache instance using the single-arg cmd map\n  (let [future (gcp.storage-control/create-anywhere-cache-async\n                 {:request {:parent \"projects/my-project/buckets/my-bucket\"\n                            :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})]\n    ;; dereference future when ready\n    (.get future)))"]},
+   ["(comment\n  ;; Asynchronously create an Anywhere Cache instance using the single-arg cmd map\n  (let [future (gcp.storage-control/create-anywhere-cache-async\n                 {:request {:parent \"projects/my-project/buckets/my-bucket\"\n                            :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})]\n    ;; dereference future when ready\n    (.get future)))"],
+   :returns
+   {:schema :gcp.storage.control.v2/AnywhereCache,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateAnywhereCacheMetadata)"}},
   gcp.storage-control/create-folder
   {:cmd :gcp.storage-control.core/CreateFolder,
    :summary
@@ -80,7 +84,11 @@
    :preferred
    ["(gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})"],
    :examples-code
-   [";; Create a rapid cache asynchronously\n(gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})"]},
+   [";; Create a rapid cache asynchronously\n(gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})"],
+   :returns
+   {:schema :gcp.storage.control.v2/RapidCache,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateRapidCacheMetadata)"}},
   gcp.storage-control/delete-folder
   {:cmd :gcp.storage-control.core/DeleteFolder,
    :summary
@@ -119,7 +127,9 @@
    :preferred
    ["(gcp.storage-control/delete-folder-recursive-async {:request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"}})"],
    :examples-code
-   [";; Delete a folder recursively with metageneration conditions\n(gcp.storage-control/delete-folder-recursive-async {:request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\" :ifMetagenerationMatch 1043427781}})"]},
+   [";; Delete a folder recursively with metageneration conditions\n(gcp.storage-control/delete-folder-recursive-async {:request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\" :ifMetagenerationMatch 1043427781}})"],
+   :returns
+   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.storage.control.v2/DeleteFolderRecursiveMetadata)"},
   gcp.storage-control/delete-managed-folder
   {:cmd :gcp.storage-control.core/DeleteManagedFolder,
    :summary
@@ -173,7 +183,11 @@
    ["(gcp.storage-control/disable-rapid-cache-async {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"
     "(gcp.storage-control/disable-rapid-cache-async nil {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"],
    :examples-code
-   [";; Disable a Rapid Cache instance asynchronously\n   (gcp.storage-control/disable-rapid-cache-async\n     {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"\n      :requestId \"req-123\"})"]},
+   [";; Disable a Rapid Cache instance asynchronously\n   (gcp.storage-control/disable-rapid-cache-async\n     {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"\n      :requestId \"req-123\"})"],
+   :returns
+   {:schema :gcp.storage.control.v2/RapidCache,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/DisableRapidCacheMetadata)"}},
   gcp.storage-control/get-anywhere-cache
   {:cmd :gcp.storage-control.core/GetAnywhereCache,
    :summary
@@ -522,7 +536,11 @@
    ["(gcp.storage-control/rename-folder-async {:name \"projects/my-project/buckets/my-bucket/folders/source-folder\" :destinationFolderId \"destination-folder\"})"
     "(gcp.storage-control/rename-folder-async nil {:name \"projects/my-project/buckets/my-bucket/folders/source-folder\" :destinationFolderId \"destination-folder\"})"],
    :examples-code
-   [";; Initiate an asynchronous folder rename operation\n(gcp.storage-control/rename-folder-async {:name \"projects/my-project/buckets/my-bucket/folders/old-folder\" :destinationFolderId \"new-folder\"})"]},
+   [";; Initiate an asynchronous folder rename operation\n(gcp.storage-control/rename-folder-async {:name \"projects/my-project/buckets/my-bucket/folders/old-folder\" :destinationFolderId \"new-folder\"})"],
+   :returns
+   {:schema :gcp.storage.control.v2/Folder,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/RenameFolderMetadata)"}},
   gcp.storage-control/resume-anywhere-cache
   {:cmd :gcp.storage-control.core/ResumeAnywhereCache,
    :summary
@@ -623,7 +641,11 @@
     "(gcp.storage-control/update-anywhere-cache-async {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]})"],
    :examples-code
    [";; Asynchronously update the TTL of an Anywhere Cache instance\n(gcp.storage-control/update-anywhere-cache-async {:request {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]}})"
-    ";; Asynchronously update the admission policy using a direct request map\n(gcp.storage-control/update-anywhere-cache-async {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :admissionPolicy \"admit-on-second-miss\"} :updateMask [\"admissionPolicy\"]})"]},
+    ";; Asynchronously update the admission policy using a direct request map\n(gcp.storage-control/update-anywhere-cache-async {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :admissionPolicy \"admit-on-second-miss\"} :updateMask [\"admissionPolicy\"]})"],
+   :returns
+   {:schema :gcp.storage.control.v2/AnywhereCache,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateAnywhereCacheMetadata)"}},
   gcp.storage-control/update-folder-intelligence-config
   {:cmd :gcp.storage-control.core/UpdateFolderIntelligenceConfig,
    :summary
@@ -697,7 +719,11 @@
     "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
    :java/method
    {:class "com.google.storage.control.v2.StorageControlClient",
-    :method "updateRapidCacheAsync"}},
+    :method "updateRapidCacheAsync"},
+   :returns
+   {:schema :gcp.storage.control.v2/RapidCache,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateRapidCacheMetadata)"}},
   gcp.storage-control/view-object-full-context
   {:cmd :gcp.storage-control.core/ViewObjectFullContext,
    :summary
@@ -720,4 +746,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "3bfd076a-0f5e-54bb-974c-23f9a8fc2dbb"}}
+  :hash "234f846c-a887-5001-bb9d-335d19f75f58"}}

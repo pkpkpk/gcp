@@ -1,12 +1,12 @@
 {:unit
- {:hash "2f26d129-5e6f-5576-9434-44b9d472b060",
+ {:hash "38fd4032-53c8-5f40-96d4-dbecac49bdca",
   :pkg-hash
-  "56246507d9db173fe47d79593c46512cf62dab8acd6f77ad635565b1734c9431",
+  "36cf541408370c440e9aac55e6060154351ed56a5f24b7070a9dcd2d336ca13e",
   :global-hash
-  "200546b8d2f2b58c88c0b26b3e49b8b09fa26d06b7ec4194af1c00a20381c911",
+  "8bd76bd1cbf22616df085c2e72794a23713a51b8a9b14f0442daa81a9d2622bc",
   :sdk-version "1.103.0",
   :test-ns gcp.iam-policy.tests,
   :passed? true,
   :exit 0,
-  :timestamp "2026-12-27T21:37:37.938254742Z",
+  :timestamp "2026-12-28T03:26:50.993577214Z",
   :summary {:test 4, :pass 32, :fail 0, :error 0, :type :summary}}}

@@ -7,7 +7,10 @@
   {:cmd :gcp.run.revisions.core/DeleteRevisionAsync,
    :group :revisions,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<Revision, Revision>"},
+   :returns
+   {:schema :gcp.run.v2/Revision,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Revision)"},
    :java/method
    {:class "com.google.cloud.run.v2.RevisionsClient",
     :method "deleteRevisionAsync"},
@@ -62,4 +65,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1f18db1f-3531-53de-b3b9-5c4da67ab01c"}}
+  :hash "219dc045-95c9-5bb9-bc15-4a4b0c1ca947"}}

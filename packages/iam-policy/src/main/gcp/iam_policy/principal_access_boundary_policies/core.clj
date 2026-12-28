@@ -7,6 +7,7 @@
    [gcp.iam-policy.v3.DeletePrincipalAccessBoundaryPolicyRequest :as DeletePrincipalAccessBoundaryPolicyRequest]
    [gcp.iam-policy.v3.GetPrincipalAccessBoundaryPolicyRequest :as GetPrincipalAccessBoundaryPolicyRequest]
    [gcp.iam-policy.v3.ListPrincipalAccessBoundaryPoliciesRequest :as ListPrincipalAccessBoundaryPoliciesRequest]
+   [gcp.iam-policy.v3.OperationMetadata :as OperationMetadata]
    [gcp.iam-policy.v3.PolicyBinding :as PolicyBinding]
    [gcp.iam-policy.v3.PrincipalAccessBoundaryPolicy :as PrincipalAccessBoundaryPolicy]
    [gcp.iam-policy.v3.SearchPrincipalAccessBoundaryPolicyBindingsRequest :as SearchPrincipalAccessBoundaryPolicyBindingsRequest]
@@ -95,7 +96,7 @@
    :cmd         :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync
    :group       :pab-policies
    :semantics   #{:async :create :admin-iam}
-   :returns     {:doc "OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>"}
+   :returns     {:schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"}
    :java/method {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient" :method "createPrincipalAccessBoundaryPolicyAsync"}
    :arities     CreatePrincipalAccessBoundaryPolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -105,10 +106,11 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.createPrincipalAccessBoundaryPolicyAsync cli (CreatePrincipalAccessBoundaryPolicyRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.iam.v3.PrincipalAccessBoundaryPolicy com.google.iam.v3.OperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.createPrincipalAccessBoundaryPolicyAsync cli (CreatePrincipalAccessBoundaryPolicyRequest/from-edn request))
+      PrincipalAccessBoundaryPolicy/to-edn
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeletePrincipalAccessBoundaryPolicyAsync
@@ -127,7 +129,7 @@
    :cmd         :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync
    :group       :pab-policies
    :semantics   #{:async :destructive :admin-iam}
-   :returns     {:doc "OperationFuture<Empty, OperationMetadata>"}
+   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"
    :java/method {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient" :method "deletePrincipalAccessBoundaryPolicyAsync"}
    :arities     DeletePrincipalAccessBoundaryPolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -137,10 +139,11 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.deletePrincipalAccessBoundaryPolicyAsync cli (DeletePrincipalAccessBoundaryPolicyRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.protobuf.Empty com.google.iam.v3.OperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.deletePrincipalAccessBoundaryPolicyAsync cli (DeletePrincipalAccessBoundaryPolicyRequest/from-edn request))
+      (constantly nil)
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetPrincipalAccessBoundaryPolicy
@@ -250,7 +253,7 @@
    :cmd         :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync
    :group       :pab-policies
    :semantics   #{:async :update :admin-iam}
-   :returns     {:doc "OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>"}
+   :returns     {:schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"}
    :java/method {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient" :method "updatePrincipalAccessBoundaryPolicyAsync"}
    :arities     UpdatePrincipalAccessBoundaryPolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -260,7 +263,8 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.updatePrincipalAccessBoundaryPolicyAsync cli (UpdatePrincipalAccessBoundaryPolicyRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.iam.v3.PrincipalAccessBoundaryPolicy com.google.iam.v3.OperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.updatePrincipalAccessBoundaryPolicyAsync cli (UpdatePrincipalAccessBoundaryPolicyRequest/from-edn request))
+      PrincipalAccessBoundaryPolicy/to-edn
+      OperationMetadata/to-edn)))

@@ -147,7 +147,7 @@
   ([^Client cli config] (core/create-auth-token cli config)))
 
 (defn get-tuning-job
-  "Asynchronously retrieves a tuning job by name, returning a `CompletableFuture` of EDN.
+  "Asynchronously retrieves a tuning job by name, returning a `CompletableFuture` of `com.google.genai.types.TuningJob`.
 
   Arities:
     [name]
@@ -158,7 +158,7 @@
   ([^Client cli name config] (core/get-tuning-job cli name config)))
 
 (defn tune
-  "Asynchronously creates a supervised tuning job, returning a `CompletableFuture` of EDN.
+  "Asynchronously creates a supervised tuning job, returning a `CompletableFuture` of `com.google.genai.types.TuningJob`.
 
   Arities:
     [base-model dataset]

@@ -106,7 +106,7 @@
    :cmd         :gcp.run.services.core/CreateServiceAsync
    :group       :services
    :semantics   #{:async :create}
-   :returns     {:doc "OperationFuture<Service, Service>"}
+   :returns     {:schema :gcp.run.v2/Service :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service)"}
    :java/method {:class "com.google.cloud.run.v2.ServicesClient" :method "createServiceAsync"}
    :arities     CreateServiceAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -117,7 +117,10 @@
 
 (defmethod execute! :gcp.run.services.core/CreateServiceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.createServiceAsync cli (CreateServiceRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.createServiceAsync cli (CreateServiceRequest/from-edn request))
+      Service/to-edn
+      Service/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteServiceAsync
@@ -136,7 +139,7 @@
    :cmd         :gcp.run.services.core/DeleteServiceAsync
    :group       :services
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Service, Service>"}
+   :returns     {:schema :gcp.run.v2/Service :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service)"}
    :java/method {:class "com.google.cloud.run.v2.ServicesClient" :method "deleteServiceAsync"}
    :arities     DeleteServiceAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -147,7 +150,10 @@
 
 (defmethod execute! :gcp.run.services.core/DeleteServiceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deleteServiceAsync cli (DeleteServiceRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deleteServiceAsync cli (DeleteServiceRequest/from-edn request))
+      Service/to-edn
+      Service/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetIamPolicy
@@ -315,7 +321,7 @@
    :cmd         :gcp.run.services.core/UpdateServiceAsync
    :group       :services
    :semantics   #{:async :update}
-   :returns     {:doc "OperationFuture<Service, Service>"}
+   :returns     {:schema :gcp.run.v2/Service :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service)"}
    :java/method {:class "com.google.cloud.run.v2.ServicesClient" :method "updateServiceAsync"}
    :arities     UpdateServiceAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -326,4 +332,7 @@
 
 (defmethod execute! :gcp.run.services.core/UpdateServiceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.updateServiceAsync cli (UpdateServiceRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.updateServiceAsync cli (UpdateServiceRequest/from-edn request))
+      Service/to-edn
+      Service/to-edn)))

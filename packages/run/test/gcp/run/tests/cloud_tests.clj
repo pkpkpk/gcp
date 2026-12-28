@@ -7,8 +7,6 @@
    [gcp.run.jobs :as jobs]
    [gcp.run.revisions :as revisions]
    [gcp.run.services :as services]
-   [gcp.run.v2.Job :as Job]
-   [gcp.run.v2.Service :as Service]
    [gcp.run.worker-pools :as worker-pools])
   (:import
    (com.google.api.gax.rpc NotFoundException PermissionDeniedException UnimplementedException)
@@ -60,12 +58,11 @@
         parent (str "projects/" project "/locations/" loc)
         job-id (str "gcp-run-job-test-" (mod (System/currentTimeMillis) 1000000))
         job-name (str parent "/jobs/" job-id)
-        created (Job/to-edn
-                  (.get (jobs/create-job-async
-                          {:parent parent
-                           :jobId job-id
-                           :job {:template {:taskCount 1
-                                            :template {:containers [{:image hello-image}]}}}})))]
+        created @(jobs/create-job-async
+                   {:parent parent
+                    :jobId job-id
+                    :job {:template {:taskCount 1
+                                     :template {:containers [{:image hello-image}]}}}})]
     (try
       (is (g/valid? :gcp.run.v2/Job created))
       (is (= job-name (:name created)))
@@ -75,17 +72,16 @@
         (is (= job-name (:name fetched))))
       (is (map? (jobs/get-iam-policy job-name)))
       (is (sequential? (doall (take 5 (executions/list-executions job-name)))))
-      (let [updated (Job/to-edn
-                      (.get (jobs/update-job-async
-                              {:job {:name job-name
-                                     :labels {"gcp-test" "updated"}
-                                     :template {:taskCount 1
-                                                :template {:containers [{:image hello-image}]}}}})))]
+      (let [updated @(jobs/update-job-async
+                       {:job {:name job-name
+                              :labels {"gcp-test" "updated"}
+                              :template {:taskCount 1
+                                         :template {:containers [{:image hello-image}]}}}})]
         (is (g/valid? :gcp.run.v2/Job updated))
         (is (= "updated" (get-in updated [:labels :gcp-test]))))
       (finally
         (try
-          (.get (jobs/delete-job-async job-name))
+          @(jobs/delete-job-async job-name)
           (catch Throwable _ nil))))))
 
 (deftest ephemeral-service-crud-test
@@ -94,14 +90,13 @@
         parent (str "projects/" project "/locations/" loc)
         svc-id (str "gcp-run-svc-test-" (mod (System/currentTimeMillis) 1000000))
         svc-name (str parent "/services/" svc-id)
-        created (Service/to-edn
-                  (.get (services/create-service-async
-                          {:parent parent
-                           :serviceId svc-id
-                           :service {:description "gcp-run-test"
-                                     :scaling {:minInstanceCount 0
-                                               :maxInstanceCount 1}
-                                     :template {:containers [{:image hello-image}]}}})))]
+        created @(services/create-service-async
+                   {:parent parent
+                    :serviceId svc-id
+                    :service {:description "gcp-run-test"
+                              :scaling {:minInstanceCount 0
+                                        :maxInstanceCount 1}
+                              :template {:containers [{:image hello-image}]}}})]
     (try
       (is (g/valid? :gcp.run.v2/Service created))
       (is (= svc-name (:name created)))
@@ -114,16 +109,15 @@
         (is (seq revs))
         (let [rev (revisions/get-revision (:name (first revs)))]
           (is (g/valid? :gcp.run.v2/Revision rev))))
-      (let [updated (Service/to-edn
-                      (.get (services/update-service-async
-                              {:service {:name svc-name
-                                         :description "gcp-run-test updated"
-                                         :scaling {:minInstanceCount 0
-                                                   :maxInstanceCount 1}
-                                         :template {:containers [{:image hello-image}]}}})))]
+      (let [updated @(services/update-service-async
+                       {:service {:name svc-name
+                                  :description "gcp-run-test updated"
+                                  :scaling {:minInstanceCount 0
+                                            :maxInstanceCount 1}
+                                  :template {:containers [{:image hello-image}]}}})]
         (is (g/valid? :gcp.run.v2/Service updated))
         (is (= "gcp-run-test updated" (:description updated))))
       (finally
         (try
-          (.get (services/delete-service-async svc-name))
+          @(services/delete-service-async svc-name)
           (catch Throwable _ nil))))))

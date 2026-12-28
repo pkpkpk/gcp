@@ -1,6 +1,7 @@
 (ns gcp.storage-control-test
   (:require
    [clojure.test :refer [deftest is testing]]
+   [gcp.global :as g]
    [gcp.storage-control :as sc]
    [gcp.storage-control.StorageControlSettings :as StorageControlSettings]
    [gcp.storage-control.core :as core]
@@ -9,8 +10,12 @@
    [gcp.storage.control.v2.Folder :as Folder]
    [gcp.storage.control.v2.GetStorageLayoutRequest :as GetStorageLayoutRequest]
    [gcp.storage.control.v2.IntelligenceFinding :as IntelligenceFinding]
+   [gcp.storage.control.v2.RenameFolderMetadata :as RenameFolderMetadata]
    [gcp.storage.control.v2.StorageLayoutName :as StorageLayoutName])
   (:import
+   (com.google.api.core ApiFutures)
+   (com.google.api.gax.longrunning OperationFuture)
+   (com.google.protobuf Empty)
    (com.google.storage.control.v2 StorageControlClient StorageControlSettings)))
 
 (deftest settings-coercion-test
@@ -110,3 +115,47 @@
       (is (= expected (core/->TestIamPermissions [{:request req}])))
       (is (= (assoc expected :client {:quotaProjectId "my-proj"})
              (core/->TestIamPermissions [{:quotaProjectId "my-proj"} req]))))))
+
+(deftest operation-future-wrapping-test
+  (testing "real GAX OperationFuture wrapped via g/wrap-operation-future returns EDN"
+    (let [folder (Folder/from-edn {:name "projects/_/buckets/b/folders/f/" :metageneration 2})
+          meta-p (RenameFolderMetadata/from-edn {:sourceFolderId "old/" :destinationFolderId "new/"})
+          resp-f (ApiFutures/immediateFuture folder)
+          meta-f (ApiFutures/immediateFuture meta-p)
+          raw-op (reify OperationFuture
+                   (getName [_] "projects/p/locations/l/operations/op-1")
+                   (getMetadata [_] meta-f)
+                   (peekMetadata [_] meta-f)
+                   (getInitialFuture [_] nil)
+                   (getPollingFuture [_] nil)
+                   (addListener [_ r e] (.addListener resp-f r e))
+                   (cancel [_ may-int] (.cancel resp-f may-int))
+                   (isCancelled [_] (.isCancelled resp-f))
+                   (isDone [_] (.isDone resp-f))
+                   (get [_] (.get resp-f))
+                   (get [_ t u] (.get resp-f t u)))
+          wrapped (g/wrap-operation-future raw-op Folder/to-edn RenameFolderMetadata/to-edn)]
+      (is (true? (realized? wrapped)))
+      (is (= "projects/p/locations/l/operations/op-1" (g/operation-name wrapped)))
+      (is (= {:sourceFolderId "old/" :destinationFolderId "new/"} (g/operation-metadata wrapped)))
+      (is (= {:sourceFolderId "old/" :destinationFolderId "new/"} (g/peek-operation-metadata wrapped)))
+      (is (= "projects/_/buckets/b/folders/f/" (:name @wrapped)))
+      (is (= 2 (:metageneration @wrapped)))
+      (is (identical? raw-op (g/operation-future wrapped)))))
+  (testing "Empty OperationFuture unwraps to nil"
+    (let [empty-f (ApiFutures/immediateFuture (Empty/getDefaultInstance))
+          raw-op  (reify OperationFuture
+                    (getName [_] "op-empty")
+                    (getMetadata [_] (ApiFutures/immediateFuture nil))
+                    (peekMetadata [_] (ApiFutures/immediateFuture nil))
+                    (getInitialFuture [_] nil)
+                    (getPollingFuture [_] nil)
+                    (addListener [_ r e] (.addListener empty-f r e))
+                    (cancel [_ may-int] (.cancel empty-f may-int))
+                    (isCancelled [_] (.isCancelled empty-f))
+                    (isDone [_] (.isDone empty-f))
+                    (get [_] (.get empty-f))
+                    (get [_ t u] (.get empty-f t u)))
+          wrapped (g/wrap-operation-future raw-op (constantly nil) RenameFolderMetadata/to-edn)]
+      (is (nil? @wrapped))
+      (is (nil? (g/operation-metadata wrapped))))))

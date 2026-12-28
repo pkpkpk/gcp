@@ -8,6 +8,7 @@
    [gcp.iam-policy.v2.GetPolicyRequest :as GetPolicyRequest]
    [gcp.iam-policy.v2.ListPoliciesRequest :as ListPoliciesRequest]
    [gcp.iam-policy.v2.Policy :as Policy]
+   [gcp.iam-policy.v2.PolicyOperationMetadata :as PolicyOperationMetadata]
    [gcp.iam-policy.v2.UpdatePolicyRequest :as UpdatePolicyRequest])
   (:import
    (com.google.iam.v2 PoliciesClient)))
@@ -87,7 +88,7 @@
    :cmd         :gcp.iam-policy.policies.core/CreatePolicyAsync
    :group       :policies
    :semantics   #{:async :create :admin-iam}
-   :returns     {:doc "OperationFuture<Policy, PolicyOperationMetadata>"}
+   :returns     {:schema :gcp.iam-policy.v2/Policy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata)"}
    :java/method {:class "com.google.iam.v2.PoliciesClient" :method "createPolicyAsync"}
    :arities     CreatePolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -97,10 +98,11 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policies.core/CreatePolicyAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.createPolicyAsync cli (CreatePolicyRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.iam.v2.Policy com.google.iam.v2.PolicyOperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.createPolicyAsync cli (CreatePolicyRequest/from-edn request))
+      Policy/to-edn
+      PolicyOperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeletePolicyAsync
@@ -119,7 +121,7 @@
    :cmd         :gcp.iam-policy.policies.core/DeletePolicyAsync
    :group       :policies
    :semantics   #{:async :destructive :admin-iam}
-   :returns     {:doc "OperationFuture<Policy, PolicyOperationMetadata>"}
+   :returns     {:schema :gcp.iam-policy.v2/Policy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata)"}
    :java/method {:class "com.google.iam.v2.PoliciesClient" :method "deletePolicyAsync"}
    :arities     DeletePolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -129,10 +131,11 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policies.core/DeletePolicyAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.deletePolicyAsync cli (DeletePolicyRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.iam.v2.Policy com.google.iam.v2.PolicyOperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.deletePolicyAsync cli (DeletePolicyRequest/from-edn request))
+      Policy/to-edn
+      PolicyOperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetPolicy
@@ -211,7 +214,7 @@
    :cmd         :gcp.iam-policy.policies.core/UpdatePolicyAsync
    :group       :policies
    :semantics   #{:async :update :admin-iam}
-   :returns     {:doc "OperationFuture<Policy, PolicyOperationMetadata>"}
+   :returns     {:schema :gcp.iam-policy.v2/Policy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata)"}
    :java/method {:class "com.google.iam.v2.PoliciesClient" :method "updatePolicyAsync"}
    :arities     UpdatePolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -221,7 +224,8 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policies.core/UpdatePolicyAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.updatePolicyAsync cli (UpdatePolicyRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.iam.v2.Policy com.google.iam.v2.PolicyOperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.updatePolicyAsync cli (UpdatePolicyRequest/from-edn request))
+      Policy/to-edn
+      PolicyOperationMetadata/to-edn)))

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.instances
-  {:gcp.dev/facade-hash "03ef84a4-65c3-5625-8dc9-70e45e5d1ee8"}
+  {:gcp.dev/facade-hash "312dc35d-765c-5d57-b8aa-a38fd399c6be"}
   (:require
    [gcp.run.instances.core :as core]
    [gcp.global.discovery :as discovery]
@@ -185,7 +185,7 @@ Parameters:
   <request> :gcp.run.v2/CreateInstanceRequest — Protobuf type `google.cloud.run.v2.CreateInstanceRequest`
 
 Returns:
-  any — OperationFuture<Instance, Instance>.
+  :gcp.run.v2/Instance — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance).
 
 Examples:
   ;; Create a new Cloud Run instance asynchronously with default client settings
@@ -196,6 +196,7 @@ See Also:
   Schemas:      (gcp.run.instances/discover :schema :gcp.run.instances.core/CreateInstanceAsync {:depth 2})
                 (gcp.run.instances/discover :schema :gcp.run.instances.core/client {:depth 2})
                 (gcp.run.instances/discover :schema :gcp.run.v2/CreateInstanceRequest {:depth 2})
+                (gcp.run.instances/discover :schema :gcp.run.v2/Instance {:depth 2})
                 (gcp.global/get-schema :gcp.run.instances.core/CreateInstanceAsync)
                 (gcp.global/explain :gcp.run.instances.core/CreateInstanceAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -234,7 +235,7 @@ Parameters:
   <request> :gcp.run.v2/DeleteInstanceRequest — Protobuf type `google.cloud.run.v2.DeleteInstanceRequest`
 
 Returns:
-  any — OperationFuture<Instance, Instance>.
+  :gcp.run.v2/Instance — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance).
 
 Examples:
   ;; Delete an instance asynchronously using a request map
@@ -245,6 +246,7 @@ See Also:
   Schemas:      (gcp.run.instances/discover :schema :gcp.run.instances.core/DeleteInstanceAsync {:depth 2})
                 (gcp.run.instances/discover :schema :gcp.run.instances.core/client {:depth 2})
                 (gcp.run.instances/discover :schema :gcp.run.v2/DeleteInstanceRequest {:depth 2})
+                (gcp.run.instances/discover :schema :gcp.run.v2/Instance {:depth 2})
                 (gcp.global/get-schema :gcp.run.instances.core/DeleteInstanceAsync)
                 (gcp.global/explain :gcp.run.instances.core/DeleteInstanceAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -366,7 +368,7 @@ Parameters:
   <request> :gcp.run.v2/StartInstanceRequest — Request message for starting an Instance.
 
 Returns:
-  any — OperationFuture<Instance, Instance>.
+  :gcp.run.v2/Instance — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance).
 
 Examples:
   (gcp.run.instances/start-instance-async \"projects/my-project/locations/my-location/instances/my-instance\")
@@ -376,6 +378,7 @@ See Also:
   Validate:     (gcp.run.instances/discover :validate 'start-instance-async [...])
   Schemas:      (gcp.run.instances/discover :schema :gcp.run.instances.core/StartInstanceAsync {:depth 2})
                 (gcp.run.instances/discover :schema :gcp.run.instances.core/client {:depth 2})
+                (gcp.run.instances/discover :schema :gcp.run.v2/Instance {:depth 2})
                 (gcp.run.instances/discover :schema :gcp.run.v2/StartInstanceRequest {:depth 2})
                 (gcp.global/get-schema :gcp.run.instances.core/StartInstanceAsync)
                 (gcp.global/explain :gcp.run.instances.core/StartInstanceAsync <args>)
@@ -411,7 +414,7 @@ Parameters:
   <request> :gcp.run.v2/StopInstanceRequest — Request message for deleting an Instance.
 
 Returns:
-  any — OperationFuture<Instance, Instance>.
+  :gcp.run.v2/Instance — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance).
 
 Examples:
   ;; Stop an instance asynchronously by name
@@ -423,6 +426,7 @@ See Also:
   Validate:     (gcp.run.instances/discover :validate 'stop-instance-async [...])
   Schemas:      (gcp.run.instances/discover :schema :gcp.run.instances.core/StopInstanceAsync {:depth 2})
                 (gcp.run.instances/discover :schema :gcp.run.instances.core/client {:depth 2})
+                (gcp.run.instances/discover :schema :gcp.run.v2/Instance {:depth 2})
                 (gcp.run.instances/discover :schema :gcp.run.v2/StopInstanceRequest {:depth 2})
                 (gcp.global/get-schema :gcp.run.instances.core/StopInstanceAsync)
                 (gcp.global/explain :gcp.run.instances.core/StopInstanceAsync <args>)
@@ -460,7 +464,7 @@ Parameters:
   <request> :gcp.run.v2/UpdateInstanceRequest — Request message for updating an Instance.
 
 Returns:
-  any — OperationFuture<Instance, Instance>.
+  :gcp.run.v2/Instance — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance).
 
 Examples:
   ;; Asynchronously update an instance using a request map
@@ -473,6 +477,7 @@ See Also:
   Validate:     (gcp.run.instances/discover :validate 'update-instance-async [...])
   Schemas:      (gcp.run.instances/discover :schema :gcp.run.instances.core/UpdateInstanceAsync {:depth 2})
                 (gcp.run.instances/discover :schema :gcp.run.instances.core/client {:depth 2})
+                (gcp.run.instances/discover :schema :gcp.run.v2/Instance {:depth 2})
                 (gcp.run.instances/discover :schema :gcp.run.v2/UpdateInstanceRequest {:depth 2})
                 (gcp.global/get-schema :gcp.run.instances.core/UpdateInstanceAsync)
                 (gcp.global/explain :gcp.run.instances.core/UpdateInstanceAsync <args>)

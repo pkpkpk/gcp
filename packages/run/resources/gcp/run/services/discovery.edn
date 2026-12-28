@@ -7,7 +7,10 @@
   {:cmd :gcp.run.services.core/CreateServiceAsync,
    :group :services,
    :semantics #{:async :create},
-   :returns {:doc "OperationFuture<Service, Service>"},
+   :returns
+   {:schema :gcp.run.v2/Service,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service)"},
    :java/method
    {:class "com.google.cloud.run.v2.ServicesClient",
     :method "createServiceAsync"},
@@ -26,7 +29,10 @@
   {:cmd :gcp.run.services.core/DeleteServiceAsync,
    :group :services,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<Service, Service>"},
+   :returns
+   {:schema :gcp.run.v2/Service,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service)"},
    :java/method
    {:class "com.google.cloud.run.v2.ServicesClient",
     :method "deleteServiceAsync"},
@@ -139,7 +145,10 @@
   {:cmd :gcp.run.services.core/UpdateServiceAsync,
    :group :services,
    :semantics #{:async :update},
-   :returns {:doc "OperationFuture<Service, Service>"},
+   :returns
+   {:schema :gcp.run.v2/Service,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service)"},
    :java/method
    {:class "com.google.cloud.run.v2.ServicesClient",
     :method "updateServiceAsync"},
@@ -163,4 +172,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0a14db20-e6ca-5cd1-a8f6-8ebc64600cd7"}}
+  :hash "33d6650d-3af7-5690-a206-c83a02df705e"}}

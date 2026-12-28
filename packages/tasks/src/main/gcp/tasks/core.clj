@@ -5,7 +5,10 @@
    [gcp.foreign.com.google.iam.v1 :as iam]
    [gcp.global :as g]
    [gcp.tasks.CloudTasksSettings :as CloudTasksSettings]
+   [gcp.tasks.v2.BatchCreateTasksMetadata :as BatchCreateTasksMetadata]
    [gcp.tasks.v2.BatchCreateTasksRequest :as BatchCreateTasksRequest]
+   [gcp.tasks.v2.BatchCreateTasksResponse :as BatchCreateTasksResponse]
+   [gcp.tasks.v2.BatchDeleteTasksMetadata :as BatchDeleteTasksMetadata]
    [gcp.tasks.v2.BatchDeleteTasksRequest :as BatchDeleteTasksRequest]
    [gcp.tasks.v2.CmekConfig :as CmekConfig]
    [gcp.tasks.v2.CreateQueueRequest :as CreateQueueRequest]
@@ -205,7 +208,7 @@
    :cmd         :gcp.tasks.core/BatchCreateTasksAsync
    :group       :tasks
    :semantics   #{:async :create}
-   :returns     {:doc "OperationFuture<BatchCreateTasksResponse, BatchCreateTasksMetadata>"}
+   :returns     {:schema :gcp.tasks.v2/BatchCreateTasksResponse :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.tasks.v2/BatchCreateTasksMetadata)"}
    :java/method {:class "com.google.cloud.tasks.v2.CloudTasksClient" :method "batchCreateTasksAsync"}
    :arities     BatchCreateTasksAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -216,7 +219,10 @@
 
 (defmethod execute! :gcp.tasks.core/BatchCreateTasksAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.batchCreateTasksAsync cli (BatchCreateTasksRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.batchCreateTasksAsync cli (BatchCreateTasksRequest/from-edn request))
+      BatchCreateTasksResponse/to-edn
+      BatchCreateTasksMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BatchDeleteTasksAsync
@@ -233,7 +239,7 @@
    :cmd         :gcp.tasks.core/BatchDeleteTasksAsync
    :group       :tasks
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Empty, BatchDeleteTasksMetadata>"}
+   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.tasks.v2/BatchDeleteTasksMetadata)"
    :java/method {:class "com.google.cloud.tasks.v2.CloudTasksClient" :method "batchDeleteTasksAsync"}
    :arities     BatchDeleteTasksAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -244,7 +250,10 @@
 
 (defmethod execute! :gcp.tasks.core/BatchDeleteTasksAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.batchDeleteTasksAsync cli (BatchDeleteTasksRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.batchDeleteTasksAsync cli (BatchDeleteTasksRequest/from-edn request))
+      (constantly nil)
+      BatchDeleteTasksMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateQueue

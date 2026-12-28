@@ -2,10 +2,8 @@
   (:require
    [clojure.test :refer [deftest is testing]]
    [gcp.artifact-registry :as ar]
-   [gcp.artifact-registry.v1.Repository :as Repository]
    [gcp.global :as g])
   (:import
-   (com.google.api.gax.longrunning OperationFuture)
    (com.google.api.gax.rpc NotFoundException)
    (com.google.auth.oauth2 GoogleCredentials ServiceAccountCredentials)))
 
@@ -51,13 +49,13 @@
         parent (str "projects/" project "/locations/" loc)
         repo-id (str "gcp-ar-test-" (mod (System/currentTimeMillis) 1000000))
         repo-name (str parent "/repositories/" repo-id)
-        ^OperationFuture op (ar/create-repository-async
-                              {:parent parent
-                               :repositoryId repo-id
-                               :repository {:format "GENERIC"
-                                            :mode "STANDARD_REPOSITORY"
-                                            :description "gcp-ar-test"}})
-        created (Repository/to-edn (.get op))]
+        op (ar/create-repository-async
+             {:parent parent
+              :repositoryId repo-id
+              :repository {:format "GENERIC"
+                           :mode "STANDARD_REPOSITORY"
+                           :description "gcp-ar-test"}})
+        created @op]
     (try
       (is (g/valid? :gcp.artifact-registry.v1/Repository created))
       (is (= repo-name (:name created)))
@@ -73,6 +71,6 @@
         (is (= "gcp-ar-test updated" (:description updated))))
       (finally
         (try
-          (let [^OperationFuture del-op (ar/delete-repository-async repo-name)]
-            (.get del-op))
+          (let [del-op (ar/delete-repository-async repo-name)]
+            @del-op)
           (catch NotFoundException _ nil))))))

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.tasks
-  {:gcp.dev/facade-hash "220a45e7-6647-5c13-8859-57741978533a"}
+  {:gcp.dev/facade-hash "214b8530-57a5-5f7f-9914-fcc54c2370b0"}
   (:require
    [gcp.tasks.core :as core]
    [gcp.global.discovery :as discovery]
@@ -762,13 +762,14 @@ Parameters:
   <request> :gcp.tasks.v2/BatchCreateTasksRequest — Request message for [BatchCreateTasks].
 
 Returns:
-  any — OperationFuture<BatchCreateTasksResponse, BatchCreateTasksMetadata>.
+  :gcp.tasks.v2/BatchCreateTasksResponse — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.tasks.v2/BatchCreateTasksMetadata).
 
 See Also:
   Validate:     (gcp.tasks/discover :validate 'batch-create-tasks-async [...])
   Schemas:      (gcp.tasks/discover :schema :gcp.tasks.core/BatchCreateTasksAsync {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.core/client {:depth 2})
                 (gcp.tasks/discover :schema :gcp.tasks.v2/BatchCreateTasksRequest {:depth 2})
+                (gcp.tasks/discover :schema :gcp.tasks.v2/BatchCreateTasksResponse {:depth 2})
                 (gcp.global/get-schema :gcp.tasks.core/BatchCreateTasksAsync)
                 (gcp.global/explain :gcp.tasks.core/BatchCreateTasksAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -804,7 +805,7 @@ Parameters:
   <request> :gcp.tasks.v2/BatchDeleteTasksRequest — Request message for deleting a batch of tasks using [BatchDeleteTasks][google.cloud.tasks.v2.CloudTasks.BatchDeleteTasks].
 
 Returns:
-  any — OperationFuture<Empty, BatchDeleteTasksMetadata>.
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.tasks.v2/BatchDeleteTasksMetadata)
 
 Examples:
   ;; Delete a batch of tasks asynchronously

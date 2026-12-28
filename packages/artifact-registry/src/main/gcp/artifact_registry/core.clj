@@ -6,6 +6,7 @@
    [gcp.global :as g]
    [gcp.artifact-registry.ArtifactRegistrySettings :as ArtifactRegistrySettings]
    [gcp.artifact-registry.v1.Attachment :as Attachment]
+   [gcp.artifact-registry.v1.BatchDeleteVersionsMetadata :as BatchDeleteVersionsMetadata]
    [gcp.artifact-registry.v1.BatchDeleteVersionsRequest :as BatchDeleteVersionsRequest]
    [gcp.artifact-registry.v1.CreateAttachmentRequest :as CreateAttachmentRequest]
    [gcp.artifact-registry.v1.CreateRepositoryRequest :as CreateRepositoryRequest]
@@ -19,7 +20,9 @@
    [gcp.artifact-registry.v1.DeleteTagRequest :as DeleteTagRequest]
    [gcp.artifact-registry.v1.DeleteVersionRequest :as DeleteVersionRequest]
    [gcp.artifact-registry.v1.DockerImage :as DockerImage]
+   [gcp.artifact-registry.v1.ExportArtifactMetadata :as ExportArtifactMetadata]
    [gcp.artifact-registry.v1.ExportArtifactRequest :as ExportArtifactRequest]
+   [gcp.artifact-registry.v1.ExportArtifactResponse :as ExportArtifactResponse]
    [gcp.artifact-registry.v1.File :as File]
    [gcp.artifact-registry.v1.GetAttachmentRequest :as GetAttachmentRequest]
    [gcp.artifact-registry.v1.GetDockerImageRequest :as GetDockerImageRequest]
@@ -34,8 +37,12 @@
    [gcp.artifact-registry.v1.GetTagRequest :as GetTagRequest]
    [gcp.artifact-registry.v1.GetVPCSCConfigRequest :as GetVPCSCConfigRequest]
    [gcp.artifact-registry.v1.GetVersionRequest :as GetVersionRequest]
+   [gcp.artifact-registry.v1.ImportAptArtifactsMetadata :as ImportAptArtifactsMetadata]
    [gcp.artifact-registry.v1.ImportAptArtifactsRequest :as ImportAptArtifactsRequest]
+   [gcp.artifact-registry.v1.ImportAptArtifactsResponse :as ImportAptArtifactsResponse]
+   [gcp.artifact-registry.v1.ImportYumArtifactsMetadata :as ImportYumArtifactsMetadata]
    [gcp.artifact-registry.v1.ImportYumArtifactsRequest :as ImportYumArtifactsRequest]
+   [gcp.artifact-registry.v1.ImportYumArtifactsResponse :as ImportYumArtifactsResponse]
    [gcp.artifact-registry.v1.ListAttachmentsRequest :as ListAttachmentsRequest]
    [gcp.artifact-registry.v1.ListDockerImagesRequest :as ListDockerImagesRequest]
    [gcp.artifact-registry.v1.ListFilesRequest :as ListFilesRequest]
@@ -49,6 +56,7 @@
    [gcp.artifact-registry.v1.ListVersionsRequest :as ListVersionsRequest]
    [gcp.artifact-registry.v1.MavenArtifact :as MavenArtifact]
    [gcp.artifact-registry.v1.NpmPackage :as NpmPackage]
+   [gcp.artifact-registry.v1.OperationMetadata :as OperationMetadata]
    [gcp.artifact-registry.v1.Package :as Package]
    [gcp.artifact-registry.v1.ProjectSettings :as ProjectSettings]
    [gcp.artifact-registry.v1.PythonPackage :as PythonPackage]
@@ -425,7 +433,7 @@
    :cmd         :gcp.artifact-registry.core/BatchDeleteVersionsAsync
    :group       :versions
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Empty, BatchDeleteVersionsMetadata>"}
+   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata)"
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "batchDeleteVersionsAsync"}
    :arities     BatchDeleteVersionsAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -436,7 +444,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/BatchDeleteVersionsAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.batchDeleteVersionsAsync cli (BatchDeleteVersionsRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.batchDeleteVersionsAsync cli (BatchDeleteVersionsRequest/from-edn request))
+      (constantly nil)
+      BatchDeleteVersionsMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateAttachmentAsync
@@ -453,7 +464,7 @@
    :cmd         :gcp.artifact-registry.core/CreateAttachmentAsync
    :group       :attachments
    :semantics   #{:async :create}
-   :returns     {:doc "OperationFuture<Attachment, OperationMetadata>"}
+   :returns     {:schema :gcp.artifact-registry.v1/Attachment :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "createAttachmentAsync"}
    :arities     CreateAttachmentAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -464,7 +475,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/CreateAttachmentAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.createAttachmentAsync cli (CreateAttachmentRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.createAttachmentAsync cli (CreateAttachmentRequest/from-edn request))
+      Attachment/to-edn
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateRepositoryAsync
@@ -481,7 +495,7 @@
    :cmd         :gcp.artifact-registry.core/CreateRepositoryAsync
    :group       :repositories
    :semantics   #{:async :create}
-   :returns     {:doc "OperationFuture<Repository, OperationMetadata>"}
+   :returns     {:schema :gcp.artifact-registry.v1/Repository :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "createRepositoryAsync"}
    :arities     CreateRepositoryAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -492,7 +506,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/CreateRepositoryAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.createRepositoryAsync cli (CreateRepositoryRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.createRepositoryAsync cli (CreateRepositoryRequest/from-edn request))
+      Repository/to-edn
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateRule
@@ -569,7 +586,7 @@
    :cmd         :gcp.artifact-registry.core/DeleteAttachmentAsync
    :group       :attachments
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Empty, OperationMetadata>"}
+   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deleteAttachmentAsync"}
    :arities     DeleteAttachmentAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -580,7 +597,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/DeleteAttachmentAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deleteAttachmentAsync cli (DeleteAttachmentRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deleteAttachmentAsync cli (DeleteAttachmentRequest/from-edn request))
+      (constantly nil)
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteFileAsync
@@ -599,7 +619,7 @@
    :cmd         :gcp.artifact-registry.core/DeleteFileAsync
    :group       :files
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Empty, OperationMetadata>"}
+   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deleteFileAsync"}
    :arities     DeleteFileAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -610,7 +630,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/DeleteFileAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deleteFileAsync cli (DeleteFileRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deleteFileAsync cli (DeleteFileRequest/from-edn request))
+      (constantly nil)
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeletePackageAsync
@@ -629,7 +652,7 @@
    :cmd         :gcp.artifact-registry.core/DeletePackageAsync
    :group       :packages
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Empty, OperationMetadata>"}
+   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deletePackageAsync"}
    :arities     DeletePackageAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -640,7 +663,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/DeletePackageAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deletePackageAsync cli (DeletePackageRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deletePackageAsync cli (DeletePackageRequest/from-edn request))
+      (constantly nil)
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteRepositoryAsync
@@ -659,7 +685,7 @@
    :cmd         :gcp.artifact-registry.core/DeleteRepositoryAsync
    :group       :repositories
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Empty, OperationMetadata>"}
+   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deleteRepositoryAsync"}
    :arities     DeleteRepositoryAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -670,7 +696,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/DeleteRepositoryAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deleteRepositoryAsync cli (DeleteRepositoryRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deleteRepositoryAsync cli (DeleteRepositoryRequest/from-edn request))
+      (constantly nil)
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteRule
@@ -751,7 +780,7 @@
    :cmd         :gcp.artifact-registry.core/DeleteVersionAsync
    :group       :versions
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Empty, OperationMetadata>"}
+   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "deleteVersionAsync"}
    :arities     DeleteVersionAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -762,7 +791,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/DeleteVersionAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deleteVersionAsync cli (DeleteVersionRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deleteVersionAsync cli (DeleteVersionRequest/from-edn request))
+      (constantly nil)
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ExportArtifactAsync
@@ -779,7 +811,7 @@
    :cmd         :gcp.artifact-registry.core/ExportArtifactAsync
    :group       :artifacts
    :semantics   #{:async}
-   :returns     {:doc "OperationFuture<ExportArtifactResponse, ExportArtifactMetadata>"}
+   :returns     {:schema :gcp.artifact-registry.v1/ExportArtifactResponse :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ExportArtifactMetadata)"}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "exportArtifactAsync"}
    :arities     ExportArtifactAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -790,7 +822,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/ExportArtifactAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.exportArtifactAsync cli (ExportArtifactRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.exportArtifactAsync cli (ExportArtifactRequest/from-edn request))
+      ExportArtifactResponse/to-edn
+      ExportArtifactMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetAttachment
@@ -1272,7 +1307,7 @@
    :cmd         :gcp.artifact-registry.core/ImportAptArtifactsAsync
    :group       :apt
    :semantics   #{:async :create}
-   :returns     {:doc "OperationFuture<ImportAptArtifactsResponse, ImportAptArtifactsMetadata>"}
+   :returns     {:schema :gcp.artifact-registry.v1/ImportAptArtifactsResponse :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportAptArtifactsMetadata)"}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "importAptArtifactsAsync"}
    :arities     ImportAptArtifactsAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -1283,7 +1318,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/ImportAptArtifactsAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.importAptArtifactsAsync cli (ImportAptArtifactsRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.importAptArtifactsAsync cli (ImportAptArtifactsRequest/from-edn request))
+      ImportAptArtifactsResponse/to-edn
+      ImportAptArtifactsMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ImportYumArtifactsAsync
@@ -1300,7 +1338,7 @@
    :cmd         :gcp.artifact-registry.core/ImportYumArtifactsAsync
    :group       :yum
    :semantics   #{:async :create}
-   :returns     {:doc "OperationFuture<ImportYumArtifactsResponse, ImportYumArtifactsMetadata>"}
+   :returns     {:schema :gcp.artifact-registry.v1/ImportYumArtifactsResponse :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportYumArtifactsMetadata)"}
    :java/method {:class "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient" :method "importYumArtifactsAsync"}
    :arities     ImportYumArtifactsAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -1311,7 +1349,10 @@
 
 (defmethod execute! :gcp.artifact-registry.core/ImportYumArtifactsAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.importYumArtifactsAsync cli (ImportYumArtifactsRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.importYumArtifactsAsync cli (ImportYumArtifactsRequest/from-edn request))
+      ImportYumArtifactsResponse/to-edn
+      ImportYumArtifactsMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ListAttachments

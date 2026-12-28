@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.policy-bindings
-  {:gcp.dev/facade-hash "307c594c-601a-5bc6-88f6-53c547a81411"}
+  {:gcp.dev/facade-hash "21867c1c-9cb8-5405-9225-7e5999fc9f3e"}
   (:require
    [gcp.iam-policy.policy-bindings.core :as core]
    [gcp.global.discovery :as discovery]
@@ -42,7 +42,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/CreatePolicyBindingRequest — Request message for CreatePolicyBinding method.
 
 Returns:
-  any — OperationFuture<PolicyBinding, OperationMetadata>.
+  :gcp.iam-policy.v3/PolicyBinding — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
 
 Examples:
   ;; Create a policy binding asynchronously
@@ -52,6 +52,7 @@ See Also:
   Schemas:      (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/client {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/CreatePolicyBindingRequest {:depth 2})
+                (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/PolicyBinding {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync)
                 (gcp.global/explain :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -90,7 +91,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/DeletePolicyBindingRequest — Request message for DeletePolicyBinding method.
 
 Returns:
-  any — OperationFuture<Empty, OperationMetadata>.
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)
 
 Examples:
   ;; Delete a policy binding asynchronously by resource name
@@ -275,7 +276,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/UpdatePolicyBindingRequest — Request message for UpdatePolicyBinding method.
 
 Returns:
-  any — OperationFuture<PolicyBinding, OperationMetadata>.
+  :gcp.iam-policy.v3/PolicyBinding — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
 
 Examples:
   ;; Update a policy binding asynchronously using a 1-arg command map
@@ -295,6 +296,7 @@ See Also:
   Validate:     (gcp.iam-policy.policy-bindings/discover :validate 'update-policy-binding-async [...])
   Schemas:      (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.policy-bindings.core/client {:depth 2})
+                (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/PolicyBinding {:depth 2})
                 (gcp.iam-policy.policy-bindings/discover :schema :gcp.iam-policy.v3/UpdatePolicyBindingRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync)
                 (gcp.global/explain :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync <args>)

@@ -7,7 +7,10 @@
   {:cmd :gcp.run.worker-pools.core/CreateWorkerPoolAsync,
    :group :worker-pools,
    :semantics #{:async :create},
-   :returns {:doc "OperationFuture<WorkerPool, WorkerPool>"},
+   :returns
+   {:schema :gcp.run.v2/WorkerPool,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool)"},
    :java/method
    {:class "com.google.cloud.run.v2.WorkerPoolsClient",
     :method "createWorkerPoolAsync"},
@@ -30,7 +33,10 @@
   {:cmd :gcp.run.worker-pools.core/DeleteWorkerPoolAsync,
    :group :worker-pools,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<WorkerPool, WorkerPool>"},
+   :returns
+   {:schema :gcp.run.v2/WorkerPool,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool)"},
    :java/method
    {:class "com.google.cloud.run.v2.WorkerPoolsClient",
     :method "deleteWorkerPoolAsync"},
@@ -140,7 +146,10 @@
   {:cmd :gcp.run.worker-pools.core/UpdateWorkerPoolAsync,
    :group :worker-pools,
    :semantics #{:async :update},
-   :returns {:doc "OperationFuture<WorkerPool, WorkerPool>"},
+   :returns
+   {:schema :gcp.run.v2/WorkerPool,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool)"},
    :java/method
    {:class "com.google.cloud.run.v2.WorkerPoolsClient",
     :method "updateWorkerPoolAsync"},
@@ -162,4 +171,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "16771d64-0ed8-523c-b4b7-9c53f126ee6d"}}
+  :hash "2dbaf100-2118-521f-b505-29f38262951b"}}

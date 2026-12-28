@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.services
-  {:gcp.dev/facade-hash "1e259211-fcc6-5070-b5b3-d76beea2b01d"}
+  {:gcp.dev/facade-hash "17c9d093-dbfe-50e1-8217-a89c7f21d556"}
   (:require
    [gcp.run.services.core :as core]
    [gcp.global.discovery :as discovery]
@@ -178,7 +178,7 @@ Parameters:
   <request> :gcp.run.v2/CreateServiceRequest — Request message for creating a Service.
 
 Returns:
-  any — OperationFuture<Service, Service>.
+  :gcp.run.v2/Service — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service).
 
 Examples:
   ;; Create a Cloud Run service asynchronously
@@ -189,6 +189,7 @@ See Also:
   Schemas:      (gcp.run.services/discover :schema :gcp.run.services.core/CreateServiceAsync {:depth 2})
                 (gcp.run.services/discover :schema :gcp.run.services.core/client {:depth 2})
                 (gcp.run.services/discover :schema :gcp.run.v2/CreateServiceRequest {:depth 2})
+                (gcp.run.services/discover :schema :gcp.run.v2/Service {:depth 2})
                 (gcp.global/get-schema :gcp.run.services.core/CreateServiceAsync)
                 (gcp.global/explain :gcp.run.services.core/CreateServiceAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -223,7 +224,7 @@ Parameters:
   <request> :gcp.run.v2/DeleteServiceRequest — Request message to delete a Service by its full name.
 
 Returns:
-  any — OperationFuture<Service, Service>.
+  :gcp.run.v2/Service — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service).
 
 Examples:
   ;; Delete a Service by its resource name
@@ -236,6 +237,7 @@ See Also:
   Schemas:      (gcp.run.services/discover :schema :gcp.run.services.core/DeleteServiceAsync {:depth 2})
                 (gcp.run.services/discover :schema :gcp.run.services.core/client {:depth 2})
                 (gcp.run.services/discover :schema :gcp.run.v2/DeleteServiceRequest {:depth 2})
+                (gcp.run.services/discover :schema :gcp.run.v2/Service {:depth 2})
                 (gcp.global/get-schema :gcp.run.services.core/DeleteServiceAsync)
                 (gcp.global/explain :gcp.run.services.core/DeleteServiceAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -359,7 +361,7 @@ Parameters:
   <request> :gcp.run.v2/UpdateServiceRequest — Request message for updating a service.
 
 Returns:
-  any — OperationFuture<Service, Service>.
+  :gcp.run.v2/Service — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Service).
 
 Examples:
   ;; Update a service asynchronously with fallback creation if missing
@@ -377,6 +379,7 @@ See Also:
   Validate:     (gcp.run.services/discover :validate 'update-service-async [...])
   Schemas:      (gcp.run.services/discover :schema :gcp.run.services.core/UpdateServiceAsync {:depth 2})
                 (gcp.run.services/discover :schema :gcp.run.services.core/client {:depth 2})
+                (gcp.run.services/discover :schema :gcp.run.v2/Service {:depth 2})
                 (gcp.run.services/discover :schema :gcp.run.v2/UpdateServiceRequest {:depth 2})
                 (gcp.global/get-schema :gcp.run.services.core/UpdateServiceAsync)
                 (gcp.global/explain :gcp.run.services.core/UpdateServiceAsync <args>)

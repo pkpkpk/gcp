@@ -127,15 +127,15 @@
                                                       :deniedPermissions ["iam.googleapis.com/roles.delete"]
                                                       :denialCondition {:expression "resource.matchTag('123456789012/gcp-iam-test', 'never-matches')"
                                                                         :title "never-matches"}}}]}}))
-        pname (.getName created)]
+        pname (:name created)]
     (try
       (let [got (policies/get-policy pname)]
         (is (= "gcp-iam-test deny" (:displayName got)))
-        (let [updated (.get (policies/update-policy-async
-                              {:policy (assoc got :displayName "gcp-iam-test deny updated")}))]
-          (is (= "gcp-iam-test deny updated" (.getDisplayName updated)))))
+        (let [updated @(policies/update-policy-async
+                         {:policy (assoc got :displayName "gcp-iam-test deny updated")})]
+          (is (= "gcp-iam-test deny updated" (:displayName updated)))))
       (finally
-        (try (.get (policies/delete-policy-async {:name pname :etag (.getEtag created)}))
+        (try @(policies/delete-policy-async {:name pname :etag (:etag created)})
              (catch Throwable _
                (try (let [g (policies/get-policy pname)]
                       (.get (policies/delete-policy-async {:name pname :etag (:etag g)})))

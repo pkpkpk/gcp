@@ -75,7 +75,7 @@
    :cmd         :gcp.run.revisions.core/DeleteRevisionAsync
    :group       :revisions
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Revision, Revision>"}
+   :returns     {:schema :gcp.run.v2/Revision :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Revision)"}
    :java/method {:class "com.google.cloud.run.v2.RevisionsClient" :method "deleteRevisionAsync"}
    :arities     DeleteRevisionAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -86,7 +86,10 @@
 
 (defmethod execute! :gcp.run.revisions.core/DeleteRevisionAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deleteRevisionAsync cli (DeleteRevisionRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deleteRevisionAsync cli (DeleteRevisionRequest/from-edn request))
+      Revision/to-edn
+      Revision/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetRevision

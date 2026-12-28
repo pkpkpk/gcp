@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.access-policies
-  {:gcp.dev/facade-hash "0c0fc229-91f6-5adf-a502-66e578d4bc79"}
+  {:gcp.dev/facade-hash "379d24c6-d955-5acf-adb0-1bafebfcc103"}
   (:require
    [gcp.iam-policy.access-policies.core :as core]
    [gcp.global.discovery :as discovery]
@@ -47,7 +47,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/CreateAccessPolicyRequest — Request message for CreateAccessPolicy method.
 
 Returns:
-  any — OperationFuture<AccessPolicy, OperationMetadata>.
+  :gcp.iam-policy.v3/AccessPolicy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
 
 Examples:
   ;; Asynchronously create an access policy with a command map
@@ -60,6 +60,7 @@ See Also:
   Validate:     (gcp.iam-policy.access-policies/discover :validate 'create-access-policy-async [...])
   Schemas:      (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/client {:depth 2})
+                (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/AccessPolicy {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/CreateAccessPolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync <args>)
@@ -100,7 +101,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/DeleteAccessPolicyRequest — Request message for DeleteAccessPolicy method.
 
 Returns:
-  any — OperationFuture<Empty, OperationMetadata>.
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)
 
 Examples:
   ;; Asynchronously delete an access policy by name
@@ -289,7 +290,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/UpdateAccessPolicyRequest — Request message for UpdateAccessPolicy method.
 
 Returns:
-  any — OperationFuture<AccessPolicy, OperationMetadata>.
+  :gcp.iam-policy.v3/AccessPolicy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
 
 Examples:
   ;; Asynchronously update an access policy's display name
@@ -307,6 +308,7 @@ See Also:
   Validate:     (gcp.iam-policy.access-policies/discover :validate 'update-access-policy-async [...])
   Schemas:      (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.access-policies.core/client {:depth 2})
+                (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/AccessPolicy {:depth 2})
                 (gcp.iam-policy.access-policies/discover :schema :gcp.iam-policy.v3/UpdateAccessPolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync <args>)

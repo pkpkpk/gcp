@@ -7,7 +7,10 @@
   {:cmd :gcp.iam-policy.policies.core/CreatePolicyAsync,
    :group :policies,
    :semantics #{:async :create :admin-iam},
-   :returns {:doc "OperationFuture<Policy, PolicyOperationMetadata>"},
+   :returns
+   {:schema :gcp.iam-policy.v2/Policy,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata)"},
    :java/method
    {:class "com.google.iam.v2.PoliciesClient",
     :method "createPolicyAsync"},
@@ -29,7 +32,10 @@
   {:cmd :gcp.iam-policy.policies.core/DeletePolicyAsync,
    :group :policies,
    :semantics #{:async :destructive :admin-iam},
-   :returns {:doc "OperationFuture<Policy, PolicyOperationMetadata>"},
+   :returns
+   {:schema :gcp.iam-policy.v2/Policy,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata)"},
    :java/method
    {:class "com.google.iam.v2.PoliciesClient",
     :method "deletePolicyAsync"},
@@ -95,7 +101,10 @@
   {:cmd :gcp.iam-policy.policies.core/UpdatePolicyAsync,
    :group :policies,
    :semantics #{:async :update :admin-iam},
-   :returns {:doc "OperationFuture<Policy, PolicyOperationMetadata>"},
+   :returns
+   {:schema :gcp.iam-policy.v2/Policy,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata)"},
    :java/method
    {:class "com.google.iam.v2.PoliciesClient",
     :method "updatePolicyAsync"},
@@ -120,4 +129,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "39201a30-d28c-50b4-91ba-e678b2106de8"}}
+  :hash "1888f4ef-246d-5a44-b6a2-e7e90474513a"}}

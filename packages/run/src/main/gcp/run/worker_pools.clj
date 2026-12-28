@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.worker-pools
-  {:gcp.dev/facade-hash "2cc97ff8-4840-59f8-b38d-eb0933a32354"}
+  {:gcp.dev/facade-hash "0c8cdfdf-f80d-55c9-a765-2eb09d6bb000"}
   (:require
    [gcp.run.worker-pools.core :as core]
    [gcp.global.discovery :as discovery]
@@ -191,7 +191,7 @@ Parameters:
   <request> :gcp.run.v2/CreateWorkerPoolRequest — Request message for creating a WorkerPool.
 
 Returns:
-  any — OperationFuture<WorkerPool, WorkerPool>.
+  :gcp.run.v2/WorkerPool — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool).
 
 Examples:
   ;; Create a Cloud Run worker pool asynchronously using a command map
@@ -203,6 +203,7 @@ Examples:
 See Also:
   Validate:     (gcp.run.worker-pools/discover :validate 'create-worker-pool-async [...])
   Schemas:      (gcp.run.worker-pools/discover :schema :gcp.run.v2/CreateWorkerPoolRequest {:depth 2})
+                (gcp.run.worker-pools/discover :schema :gcp.run.v2/WorkerPool {:depth 2})
                 (gcp.run.worker-pools/discover :schema :gcp.run.worker-pools.core/CreateWorkerPoolAsync {:depth 2})
                 (gcp.run.worker-pools/discover :schema :gcp.run.worker-pools.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.run.worker-pools.core/CreateWorkerPoolAsync)
@@ -239,7 +240,7 @@ Parameters:
   <request> :gcp.run.v2/DeleteWorkerPoolRequest — Request message to delete a WorkerPool by its full name.
 
 Returns:
-  any — OperationFuture<WorkerPool, WorkerPool>.
+  :gcp.run.v2/WorkerPool — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool).
 
 Examples:
   ;; Delete a worker pool by its full resource name
@@ -248,6 +249,7 @@ Examples:
 See Also:
   Validate:     (gcp.run.worker-pools/discover :validate 'delete-worker-pool-async [...])
   Schemas:      (gcp.run.worker-pools/discover :schema :gcp.run.v2/DeleteWorkerPoolRequest {:depth 2})
+                (gcp.run.worker-pools/discover :schema :gcp.run.v2/WorkerPool {:depth 2})
                 (gcp.run.worker-pools/discover :schema :gcp.run.worker-pools.core/DeleteWorkerPoolAsync {:depth 2})
                 (gcp.run.worker-pools/discover :schema :gcp.run.worker-pools.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.run.worker-pools.core/DeleteWorkerPoolAsync)
@@ -372,7 +374,7 @@ Parameters:
   <request> :gcp.run.v2/UpdateWorkerPoolRequest — Request message for updating a worker pool.
 
 Returns:
-  any — OperationFuture<WorkerPool, WorkerPool>.
+  :gcp.run.v2/WorkerPool — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool).
 
 Examples:
   ;; Asynchronously update a Cloud Run worker pool image
@@ -383,6 +385,7 @@ Examples:
 See Also:
   Validate:     (gcp.run.worker-pools/discover :validate 'update-worker-pool-async [...])
   Schemas:      (gcp.run.worker-pools/discover :schema :gcp.run.v2/UpdateWorkerPoolRequest {:depth 2})
+                (gcp.run.worker-pools/discover :schema :gcp.run.v2/WorkerPool {:depth 2})
                 (gcp.run.worker-pools/discover :schema :gcp.run.worker-pools.core/UpdateWorkerPoolAsync {:depth 2})
                 (gcp.run.worker-pools/discover :schema :gcp.run.worker-pools.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.run.worker-pools.core/UpdateWorkerPoolAsync)

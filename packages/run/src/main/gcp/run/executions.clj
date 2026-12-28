@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.executions
-  {:gcp.dev/facade-hash "2c53c475-fdbb-5bf8-9f40-80d3abf265a5"}
+  {:gcp.dev/facade-hash "0544985a-00d6-56a1-880a-d98a65042013"}
   (:require
    [gcp.run.executions.core :as core]
    [gcp.global.discovery :as discovery]
@@ -46,7 +46,7 @@ Parameters:
   <request> :gcp.run.v2/CancelExecutionRequest — Request message for deleting an Execution.
 
 Returns:
-  any — OperationFuture<Execution, Execution>.
+  :gcp.run.v2/Execution — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution).
 
 Examples:
   ;; Cancel an execution asynchronously by resource name string
@@ -59,6 +59,7 @@ See Also:
   Schemas:      (gcp.run.executions/discover :schema :gcp.run.executions.core/CancelExecutionAsync {:depth 2})
                 (gcp.run.executions/discover :schema :gcp.run.executions.core/client {:depth 2})
                 (gcp.run.executions/discover :schema :gcp.run.v2/CancelExecutionRequest {:depth 2})
+                (gcp.run.executions/discover :schema :gcp.run.v2/Execution {:depth 2})
                 (gcp.global/get-schema :gcp.run.executions.core/CancelExecutionAsync)
                 (gcp.global/explain :gcp.run.executions.core/CancelExecutionAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -93,7 +94,7 @@ Parameters:
   <request> :gcp.run.v2/DeleteExecutionRequest — Request message for deleting an Execution.
 
 Returns:
-  any — OperationFuture<Execution, Execution>.
+  :gcp.run.v2/Execution — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution).
 
 Examples:
   (comment
@@ -111,6 +112,7 @@ See Also:
   Schemas:      (gcp.run.executions/discover :schema :gcp.run.executions.core/DeleteExecutionAsync {:depth 2})
                 (gcp.run.executions/discover :schema :gcp.run.executions.core/client {:depth 2})
                 (gcp.run.executions/discover :schema :gcp.run.v2/DeleteExecutionRequest {:depth 2})
+                (gcp.run.executions/discover :schema :gcp.run.v2/Execution {:depth 2})
                 (gcp.global/get-schema :gcp.run.executions.core/DeleteExecutionAsync)
                 (gcp.global/explain :gcp.run.executions.core/DeleteExecutionAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.policies
-  {:gcp.dev/facade-hash "25c1da20-5d43-57f8-aca4-0fe153375a80"}
+  {:gcp.dev/facade-hash "1954f11e-c4a1-5a99-9627-b908a2a4542a"}
   (:require
    [gcp.iam-policy.policies.core :as core]
    [gcp.global.discovery :as discovery]
@@ -46,7 +46,7 @@ Parameters:
   <request> :gcp.iam-policy.v2/CreatePolicyRequest — Request message for `CreatePolicy`.
 
 Returns:
-  any — OperationFuture<Policy, PolicyOperationMetadata>.
+  :gcp.iam-policy.v2/Policy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata).
 
 Examples:
   ;; Create a policy asynchronously using default client settings
@@ -57,6 +57,7 @@ See Also:
   Schemas:      (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/CreatePolicyAsync {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/client {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/CreatePolicyRequest {:depth 2})
+                (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/Policy {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/CreatePolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.policies.core/CreatePolicyAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -97,7 +98,7 @@ Parameters:
   <request> :gcp.iam-policy.v2/DeletePolicyRequest — Request message for `DeletePolicy`.
 
 Returns:
-  any — OperationFuture<Policy, PolicyOperationMetadata>.
+  :gcp.iam-policy.v2/Policy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata).
 
 Examples:
   ;; Delete an IAM policy asynchronously by resource name
@@ -110,6 +111,7 @@ See Also:
   Schemas:      (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/DeletePolicyAsync {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/client {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/DeletePolicyRequest {:depth 2})
+                (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/Policy {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/DeletePolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.policies.core/DeletePolicyAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -242,7 +244,7 @@ Parameters:
   <request> :gcp.iam-policy.v2/UpdatePolicyRequest — Request message for `UpdatePolicy`.
 
 Returns:
-  any — OperationFuture<Policy, PolicyOperationMetadata>.
+  :gcp.iam-policy.v2/Policy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v2/PolicyOperationMetadata).
 
 Examples:
   ;; Asynchronously update a policy with new display name and etag
@@ -266,6 +268,7 @@ See Also:
   Validate:     (gcp.iam-policy.policies/discover :validate 'update-policy-async [...])
   Schemas:      (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/UpdatePolicyAsync {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.policies.core/client {:depth 2})
+                (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/Policy {:depth 2})
                 (gcp.iam-policy.policies/discover :schema :gcp.iam-policy.v2/UpdatePolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.policies.core/UpdatePolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.policies.core/UpdatePolicyAsync <args>)

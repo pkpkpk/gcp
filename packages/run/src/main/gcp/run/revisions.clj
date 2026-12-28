@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.revisions
-  {:gcp.dev/facade-hash "0cd91b60-c4b3-5b6e-9085-833dcb91c9db"}
+  {:gcp.dev/facade-hash "23db9c28-c06c-5165-8ca7-7dae6c59be0b"}
   (:require
    [gcp.run.revisions.core :as core]
    [gcp.global.discovery :as discovery]
@@ -46,7 +46,7 @@ Parameters:
   <request> :gcp.run.v2/DeleteRevisionRequest — Request message for deleting a retired Revision.
 
 Returns:
-  any — OperationFuture<Revision, Revision>.
+  :gcp.run.v2/Revision — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Revision).
 
 Examples:
   ;; Delete a retired revision by name
@@ -59,6 +59,7 @@ See Also:
   Schemas:      (gcp.run.revisions/discover :schema :gcp.run.revisions.core/DeleteRevisionAsync {:depth 2})
                 (gcp.run.revisions/discover :schema :gcp.run.revisions.core/client {:depth 2})
                 (gcp.run.revisions/discover :schema :gcp.run.v2/DeleteRevisionRequest {:depth 2})
+                (gcp.run.revisions/discover :schema :gcp.run.v2/Revision {:depth 2})
                 (gcp.global/get-schema :gcp.run.revisions.core/DeleteRevisionAsync)
                 (gcp.global/explain :gcp.run.revisions.core/DeleteRevisionAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations

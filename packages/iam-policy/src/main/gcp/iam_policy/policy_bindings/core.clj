@@ -7,6 +7,7 @@
    [gcp.iam-policy.v3.DeletePolicyBindingRequest :as DeletePolicyBindingRequest]
    [gcp.iam-policy.v3.GetPolicyBindingRequest :as GetPolicyBindingRequest]
    [gcp.iam-policy.v3.ListPolicyBindingsRequest :as ListPolicyBindingsRequest]
+   [gcp.iam-policy.v3.OperationMetadata :as OperationMetadata]
    [gcp.iam-policy.v3.PolicyBinding :as PolicyBinding]
    [gcp.iam-policy.v3.SearchTargetPolicyBindingsRequest :as SearchTargetPolicyBindingsRequest]
    [gcp.iam-policy.v3.UpdatePolicyBindingRequest :as UpdatePolicyBindingRequest])
@@ -94,7 +95,7 @@
    :cmd         :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync
    :group       :policy-bindings
    :semantics   #{:async :create :admin-iam}
-   :returns     {:doc "OperationFuture<PolicyBinding, OperationMetadata>"}
+   :returns     {:schema :gcp.iam-policy.v3/PolicyBinding :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"}
    :java/method {:class "com.google.iam.v3.PolicyBindingsClient" :method "createPolicyBindingAsync"}
    :arities     CreatePolicyBindingAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -104,10 +105,11 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.createPolicyBindingAsync cli (CreatePolicyBindingRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.iam.v3.PolicyBinding com.google.iam.v3.OperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.createPolicyBindingAsync cli (CreatePolicyBindingRequest/from-edn request))
+      PolicyBinding/to-edn
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeletePolicyBindingAsync
@@ -126,7 +128,7 @@
    :cmd         :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync
    :group       :policy-bindings
    :semantics   #{:async :destructive :admin-iam}
-   :returns     {:doc "OperationFuture<Empty, OperationMetadata>"}
+   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"
    :java/method {:class "com.google.iam.v3.PolicyBindingsClient" :method "deletePolicyBindingAsync"}
    :arities     DeletePolicyBindingAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -136,10 +138,11 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.deletePolicyBindingAsync cli (DeletePolicyBindingRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.protobuf.Empty com.google.iam.v3.OperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.deletePolicyBindingAsync cli (DeletePolicyBindingRequest/from-edn request))
+      (constantly nil)
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetPolicyBinding
@@ -250,7 +253,7 @@
    :cmd         :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync
    :group       :policy-bindings
    :semantics   #{:async :update :admin-iam}
-   :returns     {:doc "OperationFuture<PolicyBinding, OperationMetadata>"}
+   :returns     {:schema :gcp.iam-policy.v3/PolicyBinding :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"}
    :java/method {:class "com.google.iam.v3.PolicyBindingsClient" :method "updatePolicyBindingAsync"}
    :arities     UpdatePolicyBindingAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -260,7 +263,8 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.updatePolicyBindingAsync cli (UpdatePolicyBindingRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.iam.v3.PolicyBinding com.google.iam.v3.OperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.updatePolicyBindingAsync cli (UpdatePolicyBindingRequest/from-edn request))
+      PolicyBinding/to-edn
+      OperationMetadata/to-edn)))

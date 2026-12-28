@@ -8,6 +8,7 @@
    [gcp.iam-policy.v3.DeleteAccessPolicyRequest :as DeleteAccessPolicyRequest]
    [gcp.iam-policy.v3.GetAccessPolicyRequest :as GetAccessPolicyRequest]
    [gcp.iam-policy.v3.ListAccessPoliciesRequest :as ListAccessPoliciesRequest]
+   [gcp.iam-policy.v3.OperationMetadata :as OperationMetadata]
    [gcp.iam-policy.v3.PolicyBinding :as PolicyBinding]
    [gcp.iam-policy.v3.SearchAccessPolicyBindingsRequest :as SearchAccessPolicyBindingsRequest]
    [gcp.iam-policy.v3.UpdateAccessPolicyRequest :as UpdateAccessPolicyRequest])
@@ -95,7 +96,7 @@
    :cmd         :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync
    :group       :access-policies
    :semantics   #{:async :create :admin-iam}
-   :returns     {:doc "OperationFuture<AccessPolicy, OperationMetadata>"}
+   :returns     {:schema :gcp.iam-policy.v3/AccessPolicy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"}
    :java/method {:class "com.google.iam.v3.AccessPoliciesClient" :method "createAccessPolicyAsync"}
    :arities     CreateAccessPolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -105,10 +106,11 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.createAccessPolicyAsync cli (CreateAccessPolicyRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.iam.v3.AccessPolicy com.google.iam.v3.OperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.createAccessPolicyAsync cli (CreateAccessPolicyRequest/from-edn request))
+      AccessPolicy/to-edn
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteAccessPolicyAsync
@@ -127,7 +129,7 @@
    :cmd         :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync
    :group       :access-policies
    :semantics   #{:async :destructive :admin-iam}
-   :returns     {:doc "OperationFuture<Empty, OperationMetadata>"}
+   :returns     "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"
    :java/method {:class "com.google.iam.v3.AccessPoliciesClient" :method "deleteAccessPolicyAsync"}
    :arities     DeleteAccessPolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -137,10 +139,11 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.deleteAccessPolicyAsync cli (DeleteAccessPolicyRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.protobuf.Empty com.google.iam.v3.OperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.deleteAccessPolicyAsync cli (DeleteAccessPolicyRequest/from-edn request))
+      (constantly nil)
+      OperationMetadata/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetAccessPolicy
@@ -250,7 +253,7 @@
    :cmd         :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync
    :group       :access-policies
    :semantics   #{:async :update :admin-iam}
-   :returns     {:doc "OperationFuture<AccessPolicy, OperationMetadata>"}
+   :returns     {:schema :gcp.iam-policy.v3/AccessPolicy :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)"}
    :java/method {:class "com.google.iam.v3.AccessPoliciesClient" :method "updateAccessPolicyAsync"}
    :arities     UpdateAccessPolicyAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -260,7 +263,8 @@
                         (some? client) (assoc :client client))))})
 
 (defmethod execute! :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync [{c :client :keys [request]}]
-  (let [cli (client c)
-        response (.updateAccessPolicyAsync cli (UpdateAccessPolicyRequest/from-edn request))]
-    ;; Returns [com.google.api.gax.longrunning.OperationFuture com.google.iam.v3.AccessPolicy com.google.iam.v3.OperationMetadata] handle directly (refine if unwrapping/to-edn is desired)
-    response))
+  (let [cli (client c)]
+    (g/wrap-operation-future
+      (.updateAccessPolicyAsync cli (UpdateAccessPolicyRequest/from-edn request))
+      AccessPolicy/to-edn
+      OperationMetadata/to-edn)))

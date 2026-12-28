@@ -6,6 +6,7 @@
    [gcp.run.JobsSettings :as JobsSettings]
    [gcp.run.v2.CreateJobRequest :as CreateJobRequest]
    [gcp.run.v2.DeleteJobRequest :as DeleteJobRequest]
+   [gcp.run.v2.Execution :as Execution]
    [gcp.run.v2.GetJobRequest :as GetJobRequest]
    [gcp.run.v2.Job :as Job]
    [gcp.run.v2.ListJobsRequest :as ListJobsRequest]
@@ -113,7 +114,7 @@
    :cmd         :gcp.run.jobs.core/CreateJobAsync
    :group       :jobs
    :semantics   #{:async :create}
-   :returns     {:doc "OperationFuture<Job, Job>"}
+   :returns     {:schema :gcp.run.v2/Job :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Job)"}
    :java/method {:class "com.google.cloud.run.v2.JobsClient" :method "createJobAsync"}
    :arities     CreateJobAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -124,7 +125,10 @@
 
 (defmethod execute! :gcp.run.jobs.core/CreateJobAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.createJobAsync cli (CreateJobRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.createJobAsync cli (CreateJobRequest/from-edn request))
+      Job/to-edn
+      Job/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteJobAsync
@@ -143,7 +147,7 @@
    :cmd         :gcp.run.jobs.core/DeleteJobAsync
    :group       :jobs
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Job, Job>"}
+   :returns     {:schema :gcp.run.v2/Job :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Job)"}
    :java/method {:class "com.google.cloud.run.v2.JobsClient" :method "deleteJobAsync"}
    :arities     DeleteJobAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -154,7 +158,10 @@
 
 (defmethod execute! :gcp.run.jobs.core/DeleteJobAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deleteJobAsync cli (DeleteJobRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deleteJobAsync cli (DeleteJobRequest/from-edn request))
+      Job/to-edn
+      Job/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetIamPolicy
@@ -266,7 +273,7 @@
    :cmd         :gcp.run.jobs.core/RunJobAsync
    :group       :jobs
    :semantics   #{:async :update}
-   :returns     {:doc "OperationFuture<Execution, Execution>"}
+   :returns     {:schema :gcp.run.v2/Execution :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution)"}
    :java/method {:class "com.google.cloud.run.v2.JobsClient" :method "runJobAsync"}
    :arities     RunJobAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -277,7 +284,10 @@
 
 (defmethod execute! :gcp.run.jobs.core/RunJobAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.runJobAsync cli (RunJobRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.runJobAsync cli (RunJobRequest/from-edn request))
+      Execution/to-edn
+      Execution/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SetIamPolicy
@@ -352,7 +362,7 @@
    :cmd         :gcp.run.jobs.core/UpdateJobAsync
    :group       :jobs
    :semantics   #{:async :update}
-   :returns     {:doc "OperationFuture<Job, Job>"}
+   :returns     {:schema :gcp.run.v2/Job :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Job)"}
    :java/method {:class "com.google.cloud.run.v2.JobsClient" :method "updateJobAsync"}
    :arities     UpdateJobAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -363,4 +373,7 @@
 
 (defmethod execute! :gcp.run.jobs.core/UpdateJobAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.updateJobAsync cli (UpdateJobRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.updateJobAsync cli (UpdateJobRequest/from-edn request))
+      Job/to-edn
+      Job/to-edn)))

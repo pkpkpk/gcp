@@ -7,7 +7,10 @@
   {:cmd :gcp.run.executions.core/CancelExecutionAsync,
    :group :executions,
    :semantics #{:async :update},
-   :returns {:doc "OperationFuture<Execution, Execution>"},
+   :returns
+   {:schema :gcp.run.v2/Execution,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution)"},
    :java/method
    {:class "com.google.cloud.run.v2.ExecutionsClient",
     :method "cancelExecutionAsync"},
@@ -28,7 +31,10 @@
   {:cmd :gcp.run.executions.core/DeleteExecutionAsync,
    :group :executions,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<Execution, Execution>"},
+   :returns
+   {:schema :gcp.run.v2/Execution,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution)"},
    :java/method
    {:class "com.google.cloud.run.v2.ExecutionsClient",
     :method "deleteExecutionAsync"},
@@ -84,4 +90,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "3d3ef60b-8880-5765-b505-49445f639cc2"}}
+  :hash "2656d0ee-77c9-5e87-b0d3-d675c5a8e63b"}}

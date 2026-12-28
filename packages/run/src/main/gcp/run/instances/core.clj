@@ -120,7 +120,7 @@
    :cmd         :gcp.run.instances.core/CreateInstanceAsync
    :group       :instances
    :semantics   #{:async :create}
-   :returns     {:doc "OperationFuture<Instance, Instance>"}
+   :returns     {:schema :gcp.run.v2/Instance :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance)"}
    :java/method {:class "com.google.cloud.run.v2.InstancesClient" :method "createInstanceAsync"}
    :arities     CreateInstanceAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -131,7 +131,10 @@
 
 (defmethod execute! :gcp.run.instances.core/CreateInstanceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.createInstanceAsync cli (CreateInstanceRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.createInstanceAsync cli (CreateInstanceRequest/from-edn request))
+      Instance/to-edn
+      Instance/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteInstanceAsync
@@ -150,7 +153,7 @@
    :cmd         :gcp.run.instances.core/DeleteInstanceAsync
    :group       :instances
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Instance, Instance>"}
+   :returns     {:schema :gcp.run.v2/Instance :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance)"}
    :java/method {:class "com.google.cloud.run.v2.InstancesClient" :method "deleteInstanceAsync"}
    :arities     DeleteInstanceAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -161,7 +164,10 @@
 
 (defmethod execute! :gcp.run.instances.core/DeleteInstanceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deleteInstanceAsync cli (DeleteInstanceRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deleteInstanceAsync cli (DeleteInstanceRequest/from-edn request))
+      Instance/to-edn
+      Instance/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetIamPolicy
@@ -302,7 +308,7 @@
    :cmd         :gcp.run.instances.core/StartInstanceAsync
    :group       :instances
    :semantics   #{:async :update}
-   :returns     {:doc "OperationFuture<Instance, Instance>"}
+   :returns     {:schema :gcp.run.v2/Instance :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance)"}
    :java/method {:class "com.google.cloud.run.v2.InstancesClient" :method "startInstanceAsync"}
    :arities     StartInstanceAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -313,7 +319,10 @@
 
 (defmethod execute! :gcp.run.instances.core/StartInstanceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.startInstanceAsync cli (StartInstanceRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.startInstanceAsync cli (StartInstanceRequest/from-edn request))
+      Instance/to-edn
+      Instance/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! StopInstanceAsync
@@ -332,7 +341,7 @@
    :cmd         :gcp.run.instances.core/StopInstanceAsync
    :group       :instances
    :semantics   #{:async :update}
-   :returns     {:doc "OperationFuture<Instance, Instance>"}
+   :returns     {:schema :gcp.run.v2/Instance :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance)"}
    :java/method {:class "com.google.cloud.run.v2.InstancesClient" :method "stopInstanceAsync"}
    :arities     StopInstanceAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -343,7 +352,10 @@
 
 (defmethod execute! :gcp.run.instances.core/StopInstanceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.stopInstanceAsync cli (StopInstanceRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.stopInstanceAsync cli (StopInstanceRequest/from-edn request))
+      Instance/to-edn
+      Instance/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! TestIamPermissions
@@ -389,7 +401,7 @@
    :cmd         :gcp.run.instances.core/UpdateInstanceAsync
    :group       :instances
    :semantics   #{:async :update}
-   :returns     {:doc "OperationFuture<Instance, Instance>"}
+   :returns     {:schema :gcp.run.v2/Instance :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Instance)"}
    :java/method {:class "com.google.cloud.run.v2.InstancesClient" :method "updateInstanceAsync"}
    :arities     UpdateInstanceAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -400,4 +412,7 @@
 
 (defmethod execute! :gcp.run.instances.core/UpdateInstanceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.updateInstanceAsync cli (UpdateInstanceRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.updateInstanceAsync cli (UpdateInstanceRequest/from-edn request))
+      Instance/to-edn
+      Instance/to-edn)))

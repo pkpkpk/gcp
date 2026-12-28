@@ -106,7 +106,7 @@
    :cmd         :gcp.run.worker-pools.core/CreateWorkerPoolAsync
    :group       :worker-pools
    :semantics   #{:async :create}
-   :returns     {:doc "OperationFuture<WorkerPool, WorkerPool>"}
+   :returns     {:schema :gcp.run.v2/WorkerPool :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool)"}
    :java/method {:class "com.google.cloud.run.v2.WorkerPoolsClient" :method "createWorkerPoolAsync"}
    :arities     CreateWorkerPoolAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -117,7 +117,10 @@
 
 (defmethod execute! :gcp.run.worker-pools.core/CreateWorkerPoolAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.createWorkerPoolAsync cli (CreateWorkerPoolRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.createWorkerPoolAsync cli (CreateWorkerPoolRequest/from-edn request))
+      WorkerPool/to-edn
+      WorkerPool/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteWorkerPoolAsync
@@ -136,7 +139,7 @@
    :cmd         :gcp.run.worker-pools.core/DeleteWorkerPoolAsync
    :group       :worker-pools
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<WorkerPool, WorkerPool>"}
+   :returns     {:schema :gcp.run.v2/WorkerPool :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool)"}
    :java/method {:class "com.google.cloud.run.v2.WorkerPoolsClient" :method "deleteWorkerPoolAsync"}
    :arities     DeleteWorkerPoolAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -147,7 +150,10 @@
 
 (defmethod execute! :gcp.run.worker-pools.core/DeleteWorkerPoolAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deleteWorkerPoolAsync cli (DeleteWorkerPoolRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deleteWorkerPoolAsync cli (DeleteWorkerPoolRequest/from-edn request))
+      WorkerPool/to-edn
+      WorkerPool/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetIamPolicy
@@ -315,7 +321,7 @@
    :cmd         :gcp.run.worker-pools.core/UpdateWorkerPoolAsync
    :group       :worker-pools
    :semantics   #{:async :update}
-   :returns     {:doc "OperationFuture<WorkerPool, WorkerPool>"}
+   :returns     {:schema :gcp.run.v2/WorkerPool :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/WorkerPool)"}
    :java/method {:class "com.google.cloud.run.v2.WorkerPoolsClient" :method "updateWorkerPoolAsync"}
    :arities     UpdateWorkerPoolAsync-arities
    :normalize   (fn [{:keys [cmd client request]}]
@@ -326,4 +332,7 @@
 
 (defmethod execute! :gcp.run.worker-pools.core/UpdateWorkerPoolAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.updateWorkerPoolAsync cli (UpdateWorkerPoolRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.updateWorkerPoolAsync cli (UpdateWorkerPoolRequest/from-edn request))
+      WorkerPool/to-edn
+      WorkerPool/to-edn)))

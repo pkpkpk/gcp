@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.jobs
-  {:gcp.dev/facade-hash "12bbc414-9905-523a-a03a-275921db4506"}
+  {:gcp.dev/facade-hash "3e55fbb7-086c-546b-b6d3-0501fbf4ae2e"}
   (:require
    [gcp.run.jobs.core :as core]
    [gcp.global.discovery :as discovery]
@@ -174,7 +174,7 @@ Parameters:
   <request> :gcp.run.v2/CreateJobRequest — Request message for creating a Job.
 
 Returns:
-  any — OperationFuture<Job, Job>.
+  :gcp.run.v2/Job — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Job).
 
 Examples:
   ;; Asynchronously create a Cloud Run job using a request map
@@ -188,6 +188,7 @@ See Also:
   Schemas:      (gcp.run.jobs/discover :schema :gcp.run.jobs.core/CreateJobAsync {:depth 2})
                 (gcp.run.jobs/discover :schema :gcp.run.jobs.core/client {:depth 2})
                 (gcp.run.jobs/discover :schema :gcp.run.v2/CreateJobRequest {:depth 2})
+                (gcp.run.jobs/discover :schema :gcp.run.v2/Job {:depth 2})
                 (gcp.global/get-schema :gcp.run.jobs.core/CreateJobAsync)
                 (gcp.global/explain :gcp.run.jobs.core/CreateJobAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -222,7 +223,7 @@ Parameters:
   <request> :gcp.run.v2/DeleteJobRequest — Request message to delete a Job by its full name.
 
 Returns:
-  any — OperationFuture<Job, Job>.
+  :gcp.run.v2/Job — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Job).
 
 Examples:
   ;; Delete a Job asynchronously by its full name
@@ -235,6 +236,7 @@ See Also:
   Schemas:      (gcp.run.jobs/discover :schema :gcp.run.jobs.core/DeleteJobAsync {:depth 2})
                 (gcp.run.jobs/discover :schema :gcp.run.jobs.core/client {:depth 2})
                 (gcp.run.jobs/discover :schema :gcp.run.v2/DeleteJobRequest {:depth 2})
+                (gcp.run.jobs/discover :schema :gcp.run.v2/Job {:depth 2})
                 (gcp.global/get-schema :gcp.run.jobs.core/DeleteJobAsync)
                 (gcp.global/explain :gcp.run.jobs.core/DeleteJobAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -360,7 +362,7 @@ Parameters:
   <request> :gcp.run.v2/RunJobRequest — Request message to create a new Execution of a Job.
 
 Returns:
-  any — OperationFuture<Execution, Execution>.
+  :gcp.run.v2/Execution — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution).
 
 Examples:
   ;; Run a job asynchronously by its resource name
@@ -372,6 +374,7 @@ See Also:
   Validate:     (gcp.run.jobs/discover :validate 'run-job-async [...])
   Schemas:      (gcp.run.jobs/discover :schema :gcp.run.jobs.core/RunJobAsync {:depth 2})
                 (gcp.run.jobs/discover :schema :gcp.run.jobs.core/client {:depth 2})
+                (gcp.run.jobs/discover :schema :gcp.run.v2/Execution {:depth 2})
                 (gcp.run.jobs/discover :schema :gcp.run.v2/RunJobRequest {:depth 2})
                 (gcp.global/get-schema :gcp.run.jobs.core/RunJobAsync)
                 (gcp.global/explain :gcp.run.jobs.core/RunJobAsync <args>)
@@ -409,7 +412,7 @@ Parameters:
   <request> :gcp.run.v2/UpdateJobRequest — Request message for updating a Job.
 
 Returns:
-  any — OperationFuture<Job, Job>.
+  :gcp.run.v2/Job — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Job).
 
 Examples:
   ;; Asynchronously update a Cloud Run Job with allowMissing enabled
@@ -419,6 +422,7 @@ See Also:
   Validate:     (gcp.run.jobs/discover :validate 'update-job-async [...])
   Schemas:      (gcp.run.jobs/discover :schema :gcp.run.jobs.core/UpdateJobAsync {:depth 2})
                 (gcp.run.jobs/discover :schema :gcp.run.jobs.core/client {:depth 2})
+                (gcp.run.jobs/discover :schema :gcp.run.v2/Job {:depth 2})
                 (gcp.run.jobs/discover :schema :gcp.run.v2/UpdateJobRequest {:depth 2})
                 (gcp.global/get-schema :gcp.run.jobs.core/UpdateJobAsync)
                 (gcp.global/explain :gcp.run.jobs.core/UpdateJobAsync <args>)

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.principal-access-boundary-policies
-  {:gcp.dev/facade-hash "0ac2f4f9-f317-5ad1-951d-827ceb09f952"}
+  {:gcp.dev/facade-hash "1fa1e5b2-4a06-58ec-a4b1-6f3d258c8476"}
   (:require
    [gcp.iam-policy.principal-access-boundary-policies.core :as core]
    [gcp.global.discovery :as discovery]
@@ -47,7 +47,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/CreatePrincipalAccessBoundaryPolicyRequest — Request message for CreatePrincipalAccessBoundaryPolicyRequest method.
 
 Returns:
-  any — OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>.
+  :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
 
 Examples:
   ;; Create a principal access boundary policy asynchronously
@@ -61,6 +61,7 @@ See Also:
   Schemas:      (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.principal-access-boundary-policies.core/client {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/CreatePrincipalAccessBoundaryPolicyRequest {:depth 2})
+                (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync <args>)
   Docs:         https://docs.cloud.google.com/java/docs/long-running-operations
@@ -95,7 +96,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/DeletePrincipalAccessBoundaryPolicyRequest — Request message for DeletePrincipalAccessBoundaryPolicy method.
 
 Returns:
-  any — OperationFuture<Empty, OperationMetadata>.
+  wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata)
 
 Examples:
   ;; Delete a principal access boundary policy asynchronously by name
@@ -273,7 +274,7 @@ Parameters:
   <request> :gcp.iam-policy.v3/UpdatePrincipalAccessBoundaryPolicyRequest — Request message for UpdatePrincipalAccessBoundaryPolicy method.
 
 Returns:
-  any — OperationFuture<PrincipalAccessBoundaryPolicy, OperationMetadata>.
+  :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.iam-policy.v3/OperationMetadata).
 
 Examples:
   ;; Update a principal access boundary policy asynchronously
@@ -285,6 +286,7 @@ See Also:
   Validate:     (gcp.iam-policy.principal-access-boundary-policies/discover :validate 'update-principal-access-boundary-policy-async [...])
   Schemas:      (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.principal-access-boundary-policies.core/client {:depth 2})
+                (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy {:depth 2})
                 (gcp.iam-policy.principal-access-boundary-policies/discover :schema :gcp.iam-policy.v3/UpdatePrincipalAccessBoundaryPolicyRequest {:depth 2})
                 (gcp.global/get-schema :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync)
                 (gcp.global/explain :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync <args>)

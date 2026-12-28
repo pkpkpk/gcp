@@ -8,8 +8,9 @@
    :group :tasks,
    :semantics #{:async :create},
    :returns
-   {:doc
-    "OperationFuture<BatchCreateTasksResponse, BatchCreateTasksMetadata>"},
+   {:schema :gcp.tasks.v2/BatchCreateTasksResponse,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.tasks.v2/BatchCreateTasksMetadata)"},
    :java/method
    {:class "com.google.cloud.tasks.v2.CloudTasksClient",
     :method "batchCreateTasksAsync"},
@@ -24,7 +25,8 @@
   {:cmd :gcp.tasks.core/BatchDeleteTasksAsync,
    :group :tasks,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<Empty, BatchDeleteTasksMetadata>"},
+   :returns
+   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.tasks.v2/BatchDeleteTasksMetadata)",
    :java/method
    {:class "com.google.cloud.tasks.v2.CloudTasksClient",
     :method "batchDeleteTasksAsync"},
@@ -454,4 +456,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "00e34eef-af98-54a4-8847-08b4181be918"}}
+  :hash "1e9cf997-1deb-53be-9464-06408f8a1a5e"}}

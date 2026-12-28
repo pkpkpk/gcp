@@ -10,7 +10,7 @@
    :group :versions,
    :semantics #{:async :destructive},
    :returns
-   {:doc "OperationFuture<Empty, BatchDeleteVersionsMetadata>"},
+   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/BatchDeleteVersionsMetadata)",
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -34,7 +34,10 @@
   {:cmd :gcp.artifact-registry.core/CreateAttachmentAsync,
    :group :attachments,
    :semantics #{:async :create},
-   :returns {:doc "OperationFuture<Attachment, OperationMetadata>"},
+   :returns
+   {:schema :gcp.artifact-registry.v1/Attachment,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -58,7 +61,10 @@
   {:cmd :gcp.artifact-registry.core/CreateRepositoryAsync,
    :group :repositories,
    :semantics #{:async :create},
-   :returns {:doc "OperationFuture<Repository, OperationMetadata>"},
+   :returns
+   {:schema :gcp.artifact-registry.v1/Repository,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)"},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -119,7 +125,8 @@
   {:cmd :gcp.artifact-registry.core/DeleteAttachmentAsync,
    :group :attachments,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :returns
+   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)",
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -140,7 +147,8 @@
   {:cmd :gcp.artifact-registry.core/DeleteFileAsync,
    :group :files,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :returns
+   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)",
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -161,7 +169,8 @@
   {:cmd :gcp.artifact-registry.core/DeletePackageAsync,
    :group :packages,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :returns
+   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)",
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -186,7 +195,8 @@
   {:cmd :gcp.artifact-registry.core/DeleteRepositoryAsync,
    :group :repositories,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :returns
+   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)",
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -245,7 +255,8 @@
   {:cmd :gcp.artifact-registry.core/DeleteVersionAsync,
    :group :versions,
    :semantics #{:async :destructive},
-   :returns {:doc "OperationFuture<Empty, OperationMetadata>"},
+   :returns
+   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata)",
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -270,8 +281,9 @@
    :group :artifacts,
    :semantics #{:async},
    :returns
-   {:doc
-    "OperationFuture<ExportArtifactResponse, ExportArtifactMetadata>"},
+   {:schema :gcp.artifact-registry.v1/ExportArtifactResponse,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ExportArtifactMetadata)"},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -561,8 +573,9 @@
    :group :apt,
    :semantics #{:async :create},
    :returns
-   {:doc
-    "OperationFuture<ImportAptArtifactsResponse, ImportAptArtifactsMetadata>"},
+   {:schema :gcp.artifact-registry.v1/ImportAptArtifactsResponse,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportAptArtifactsMetadata)"},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -588,8 +601,9 @@
    :group :yum,
    :semantics #{:async :create},
    :returns
-   {:doc
-    "OperationFuture<ImportYumArtifactsResponse, ImportYumArtifactsMetadata>"},
+   {:schema :gcp.artifact-registry.v1/ImportYumArtifactsResponse,
+    :doc
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/ImportYumArtifactsMetadata)"},
    :java/method
    {:class
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
@@ -1056,4 +1070,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "3b7798c5-f493-509b-acdf-a8dfebda14e4"}}
+  :hash "1b020e2b-834e-5cde-835d-86fb3b425c19"}}

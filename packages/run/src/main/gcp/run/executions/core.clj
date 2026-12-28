@@ -82,7 +82,7 @@
    :cmd         :gcp.run.executions.core/CancelExecutionAsync
    :group       :executions
    :semantics   #{:async :update}
-   :returns     {:doc "OperationFuture<Execution, Execution>"}
+   :returns     {:schema :gcp.run.v2/Execution :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution)"}
    :java/method {:class "com.google.cloud.run.v2.ExecutionsClient" :method "cancelExecutionAsync"}
    :arities     CancelExecutionAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -93,7 +93,10 @@
 
 (defmethod execute! :gcp.run.executions.core/CancelExecutionAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.cancelExecutionAsync cli (CancelExecutionRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.cancelExecutionAsync cli (CancelExecutionRequest/from-edn request))
+      Execution/to-edn
+      Execution/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteExecutionAsync
@@ -112,7 +115,7 @@
    :cmd         :gcp.run.executions.core/DeleteExecutionAsync
    :group       :executions
    :semantics   #{:async :destructive}
-   :returns     {:doc "OperationFuture<Execution, Execution>"}
+   :returns     {:schema :gcp.run.v2/Execution :doc "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Execution)"}
    :java/method {:class "com.google.cloud.run.v2.ExecutionsClient" :method "deleteExecutionAsync"}
    :arities     DeleteExecutionAsync-arities
    :normalize   (fn [{:keys [cmd client request name]}]
@@ -123,7 +126,10 @@
 
 (defmethod execute! :gcp.run.executions.core/DeleteExecutionAsync [{c :client :keys [request]}]
   (let [cli (client c)]
-    (.deleteExecutionAsync cli (DeleteExecutionRequest/from-edn request))))
+    (g/wrap-operation-future
+      (.deleteExecutionAsync cli (DeleteExecutionRequest/from-edn request))
+      Execution/to-edn
+      Execution/to-edn)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetExecution
