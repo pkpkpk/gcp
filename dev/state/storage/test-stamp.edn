@@ -1,12 +1,12 @@
 {:unit
- {:hash "38713c8a-6ad1-5b93-baf3-20c7bf463881",
+ {:hash "03954353-3cab-5e3a-b297-521eb20a64c9",
   :pkg-hash
   "bb1083862d285e05bf4129e294b41291083ba421fdf862f2815a0638c640aa4c",
   :global-hash
-  "200546b8d2f2b58c88c0b26b3e49b8b09fa26d06b7ec4194af1c00a20381c911",
+  "0d90329840f58a25af72b7c3fa588cc93f1b116befcffe6a103fa0adcfa678f2",
   :sdk-version "2.82.0",
   :test-ns gcp.storage.tests,
   :passed? true,
   :exit 0,
-  :timestamp "2026-12-27T22:30:15.550968132Z",
+  :timestamp "2026-12-28T11:32:20.105467888Z",
   :summary {:test 27, :pass 569, :fail 0, :error 0, :type :summary}}}

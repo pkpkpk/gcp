@@ -2845,10 +2845,130 @@
         (is (= 'gcp.dwim-test/sample-op (:facade cmd-spec)))
         (is (= 'gcp.dwim-test/sample-dwim-op (:impl cmd-spec)))
         (is (= #{1 2} (set (keys (:arities cmd-spec)))))
-        (is (= #{1 2} (set (keys (:compiled-arities cmd-spec))))))
+        (is (not (contains? cmd-spec :compiled-arities))))
       (with-test-registry {:gcp.dwim-test/sample-op-cmd [:map [:name :string]]}
         (is (= {:name "Ada"} (sample-dwim-op ["Ada"]))))
       (is (thrown-with-msg? clojure.lang.ExceptionInfo #"Invalid arity"
             (sample-dwim-op [])))
       (is (thrown-with-msg? clojure.lang.ExceptionInfo #"Invalid arguments"
             (sample-dwim-op [123]))))))
+
+(deftest lazy-arity-compilation-and-cache-invalidation-test
+  (let [compiled-arities-for (deref (ns-resolve 'gcp.dwim 'compiled-arities-for))
+        raw-arities          {1 [:catn [:x :gcp.dwim-test/dyn-arg]]
+                              2 [:catn [:a :string] [:b :int]]}
+        base-call            {:facade    'gcp.dwim-test/lazy-op
+                              :cmd       :gcp.dwim-test/lazy-op-cmd
+                              :arities   raw-arities
+                              :normalize identity}]
+    (dwim/clear-arity-cache!)
+
+    (testing "_match-arity works with pure EDN :arities (no :compiled-arities)"
+      (with-test-registry {:gcp.dwim-test/dyn-arg     :string
+                           :gcp.dwim-test/lazy-op-cmd [:map [:x :string]]}
+        (do
+          (is (= {:ok {:x "hello"}}
+                 (dwim/_match-arity (assoc base-call :argv ["hello"]))))
+          (let [{:keys [error]} (dwim/_match-arity (assoc base-call :argv []))]
+            (is (instance? clojure.lang.ExceptionInfo error))
+            (is (string/includes? (ex-message error) "Invalid arity")))
+          (let [{:keys [error]} (dwim/_match-arity (assoc base-call :argv [42]))]
+            (is (instance? clojure.lang.ExceptionInfo error))
+            (is (string/includes? (ex-message error) "Invalid arguments")))))
+      (with-test-registry {:gcp.dwim-test/dyn-arg     :string
+                           :gcp.dwim-test/lazy-op-cmd [:map [:x :int]]}
+        (let [{:keys [error]} (dwim/_match-arity (assoc base-call :argv ["hello"]))
+              data            (ex-data error)]
+          (is (instance? clojure.lang.ExceptionInfo error))
+          (is (string? (:issue-url data)))
+          (is (some? (ex-cause error))))))
+
+    (testing "backwards compatibility when :compiled-arities is explicitly provided"
+      (let [precompiled (compile-arity-schemas {1 [:catn [:x :string]]})]
+        (is (identical? precompiled
+                        (compiled-arities-for {:cmd              :gcp.dwim-test/precompiled-cmd
+                                               :arities          raw-arities
+                                               :compiled-arities precompiled})))))
+
+    (testing "cache hit returns identical compiled schema map under unchanged registry"
+      (with-test-registry {:gcp.dwim-test/dyn-arg :int}
+        (let [c1 (compiled-arities-for base-call)
+              c2 (compiled-arities-for base-call)]
+          (is (identical? c1 c2))
+          (is (identical? (get c1 1) (get c2 1))))))
+
+    (testing "rebinding g/*registry* invalidates the lazy arity cache"
+      (with-test-registry {:gcp.dwim-test/dyn-arg     :int
+                           :gcp.dwim-test/lazy-op-cmd [:map [:x :int]]}
+        (do
+          (is (= {:ok {:x 7}}
+                 (dwim/_match-arity (assoc base-call :argv [7]))))
+          (is (contains? (dwim/_match-arity (assoc base-call :argv ["seven"])) :error))))
+      (with-test-registry {:gcp.dwim-test/dyn-arg     :string
+                           :gcp.dwim-test/lazy-op-cmd [:map [:x :string]]}
+        (do
+          (is (= {:ok {:x "seven"}}
+                 (dwim/_match-arity (assoc base-call :argv ["seven"]))))
+          (is (contains? (dwim/_match-arity (assoc base-call :argv [7])) :error)))))
+
+    (testing "re-registering or changing :arities under the same :cmd invalidates cache"
+      (with-test-registry {:gcp.dwim-test/dyn-arg     :string
+                           :gcp.dwim-test/lazy-op-cmd [:map [:x :string]]}
+        (do
+          (let [c1 (compiled-arities-for base-call)
+                updated (assoc base-call :arities {1 [:catn [:x :int]]})
+                c2 (compiled-arities-for updated)]
+            (is (not (identical? c1 c2)))
+            (is (= [:catn [:x :int]] (g/form (get c2 1)))))
+          (binding [dwim/*commands* (atom {})]
+            (let [c1 (compiled-arities-for base-call)]
+              (dwim/register-command! (assoc base-call :arities raw-arities))
+              (let [c2 (compiled-arities-for base-call)]
+                (is (not (identical? c1 c2)))))))))))
+
+(deftest verify-commands-test
+  (testing "0-arity, prefix 1-arity, and map 1-arity succeed for valid commands"
+    (let [valid-cmd {:facade  'gcp.dwim-test/valid-op
+                     :cmd     :gcp.dwim-test/valid-op-cmd
+                     :impl    'gcp.dwim-test/->valid-op
+                     :arities {1 [:catn [:x :string]]}}]
+      (binding [dwim/*commands* (atom {:gcp.dwim-test/valid-op-cmd valid-cmd})]
+        (is (= {:verified 1 :target "*commands*"}
+               (dwim/verify-commands!)))
+        (is (= {:verified 1 :target "gcp.dwim-test"}
+               (dwim/verify-commands! "gcp.dwim-test")))
+        (is (= {:verified 1 :target "gcp.dwim-test"}
+               (dwim/verify-commands! 'gcp.dwim-test)))
+        (is (= {:verified 1 :target "<command-map>"}
+               (dwim/verify-commands! (dwim/discover-commands 'gcp.dwim-test)))))))
+
+  (testing "rejects malformed command maps and invalid arity definitions"
+    (doseq [[label bad-cmd]
+            [["non-int arity key"
+              {:facade 'gcp.dwim-test/bad1 :cmd :gcp.dwim-test/bad1 :arities {"1" [:catn [:x :string]]}}]
+             ["non-vector arity schema"
+              {:facade 'gcp.dwim-test/bad2 :cmd :gcp.dwim-test/bad2 :arities {1 :string}}]
+             ["mismatched positional arg count"
+              {:facade 'gcp.dwim-test/bad3 :cmd :gcp.dwim-test/bad3 :arities {2 [:catn [:x :string]]}}]
+             ["optional top-level arg"
+              {:facade 'gcp.dwim-test/bad4 :cmd :gcp.dwim-test/bad4 :arities {1 [:catn [:x {:optional true} :string]]}}]
+             ["variadic top-level arg"
+              {:facade 'gcp.dwim-test/bad5 :cmd :gcp.dwim-test/bad5 :arities {1 [:catn [:x [:* :string]]]}}]
+             ["duplicate :altn branch signatures"
+              {:facade 'gcp.dwim-test/bad6 :cmd :gcp.dwim-test/bad6
+               :arities {1 [:altn
+                            [:a [:catn [:x :string]]]
+                            [:b [:catn [:y :string]]]]}}]
+             ["missing schema reference in registry"
+              {:facade 'gcp.dwim-test/bad7 :cmd :gcp.dwim-test/bad7 :arities {1 [:catn [:x :gcp.dwim-test/does-not-exist]]}}]
+             ["pre-compiled :compiled-arities present"
+              {:facade 'gcp.dwim-test/bad8 :cmd :gcp.dwim-test/bad8
+               :arities {1 [:catn [:x :string]]}
+               :compiled-arities (compile-arity-schemas {1 [:catn [:x :string]]})}]]]
+      (testing label
+        (try
+          (dwim/verify-commands! bad-cmd)
+          (is false (str "expected verify-commands! to throw for " label))
+          (catch clojure.lang.ExceptionInfo e
+            (is (contains? (:failures (ex-data e)) (:cmd bad-cmd))
+                (str "expected failure entry for " label))))))))

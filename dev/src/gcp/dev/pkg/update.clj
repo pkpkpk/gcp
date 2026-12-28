@@ -16,6 +16,7 @@
    [gcp.dev.toolchain.emit.facade :as facade]
    [gcp.dev.toolchain.fuzz :as fuzz]
    [gcp.dev.util :as u]
+   [gcp.dwim :as dwim]
    [gcp.global :as g]
    [taoensso.telemere :as tel]))
 
@@ -174,16 +175,18 @@
      (binding [g/*verify-schemas* true]
        (doseq [ns-sym main-namespaces]
          (require :reload ns-sym)))
-     (let [verified      (g/verify-registry! (name (:name pkg)))
-           stale-facades (when (seq (:facades pkg))
-                           (facade/package-facades-stale? pkg-key))]
-       (cond-> {:package          (:name pkg)
-                :status           (if (and (empty? missing) (empty? stale) (not stale-facades)) :ok :stale)
-                :total            (count order)
-                :verified-schemas (:verified verified)
-                :missing          missing
-                :stale            stale
-                :reloaded         (vec main-namespaces)}
+     (let [verified          (g/verify-registry! (name (:name pkg)))
+           verified-commands (dwim/verify-commands! (name (:name pkg)))
+           stale-facades     (when (seq (:facades pkg))
+                               (facade/package-facades-stale? pkg-key))]
+       (cond-> {:package           (:name pkg)
+                :status            (if (and (empty? missing) (empty? stale) (not stale-facades)) :ok :stale)
+                :total             (count order)
+                :verified-schemas  (:verified verified)
+                :verified-commands (:verified verified-commands)
+                :missing           missing
+                :stale             stale
+                :reloaded          (vec main-namespaces)}
          stale-facades (assoc :stale-facades stale-facades))))))
 
 (defn release-status

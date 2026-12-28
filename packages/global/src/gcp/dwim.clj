@@ -3156,7 +3156,7 @@
             (str "arity " arity " has duplicate alternate schemas (ignoring names and properties): "
                  (pr-str signatures)))))
 
-(defn- compile-arity-schemas
+(defn compile-arity-schemas
   [arities]
   (g/coerce [:map-of :int vector?] arities)
   (doseq [[arity schema] arities]
@@ -3176,6 +3176,43 @@
         (map (fn [[arity edn]]
                [arity (g/schema edn)]))
         arities))
+
+(defonce ^:private *arity-cache
+  (atom {:registry nil :classes nil :entries {}}))
+
+(defn clear-arity-cache!
+  "Clears the lazy compiled-arity cache."
+  []
+  (reset! *arity-cache {:registry nil :classes nil :entries {}}))
+
+(defn- compiled-arities-for
+  [{:keys [cmd arities compiled-arities]}]
+  (if (some? compiled-arities)
+    compiled-arities
+    (let [reg     g/*registry*
+          classes @g/*classes
+          k       (if (some? cmd) cmd arities)
+          cache   @*arity-cache
+          hit     (when (and (identical? (:registry cache) reg)
+                             (identical? (:classes cache) classes))
+                    (get (:entries cache) k))]
+      (if (and hit
+               (or (identical? (:arities hit) arities)
+                   (= (:arities hit) arities)))
+        (:compiled hit)
+        (let [compiled (compile-arity-schemas arities)]
+          (swap! *arity-cache
+                 (fn [c]
+                   (let [same-env? (and (identical? (:registry c) reg)
+                                        (identical? (:classes c) classes))
+                         base      (if same-env? (:entries c) {})
+                         entry     {:arities arities :compiled compiled}]
+                     {:registry reg
+                      :classes  classes
+                      :entries  (if (< (count base) 4096)
+                                  (assoc base k entry)
+                                  {k entry})})))
+          compiled)))))
 
 #!------------------------------------------------------------------------------------------------------------
 
@@ -3237,10 +3274,11 @@
 (defn _match-arity
   "Tests user's passed argv against the op's arity schema.
    Returns {:ok normalized} or {:error ex-info}."
-  [{:keys [facade compiled-arities cmd argv normalize] :as call}]
+  [{:keys [facade cmd argv normalize] :as call}]
   (try
-    (let [arity        (count argv)
-          arity-schema (get compiled-arities arity)]
+    (let [compiled-arities (compiled-arities-for call)
+          arity            (count argv)
+          arity-schema     (get compiled-arities arity)]
       (if-not arity-schema
         {:error (ArityException
                   (assoc call :arity arity
@@ -3268,7 +3306,7 @@
       (catch Exception e
         {:error (internal-error call e)})))
 
-(defonce *commands* (atom {}))
+(defonce ^:dynamic *commands* (atom {}))
 
 (def ^:private optional-command-meta-keys
   [:returns :semantics :group :java/method :return-tag :aliases])
@@ -3277,6 +3315,7 @@
   "Registers a defdwim command map in the global *commands* registry keyed by :cmd."
   [command]
   (when-some [cmd (:cmd command)]
+    (swap! *arity-cache update :entries dissoc cmd)
     (swap! *commands* assoc cmd command))
   command)
 
@@ -3317,10 +3356,7 @@
 
 (defmacro defdwim
   [fn-name {:keys [facade cmd arities] :as command}]
-  (let [arities# (if (symbol? arities)
-                   (deref (resolve (symbol (str *ns*) (name arities))))
-                   arities)
-        command-sym (symbol (str (name cmd) "-command"))
+  (let [command-sym (symbol (str (name cmd) "-command"))
         cleaned#    (reduce (fn [m k]
                               (if (and (contains? m k) (nil? (get m k)))
                                 (dissoc m k)
@@ -3330,8 +3366,7 @@
         command#    (assoc cleaned#
                       :arities arities
                       :facade `(quote ~facade)
-                      :impl `(quote ~(symbol (str *ns*) (name fn-name)))
-                      :compiled-arities (compile-arity-schemas arities#))]
+                      :impl `(quote ~(symbol (str *ns*) (name fn-name))))]
     `(do
        (def ~(with-meta command-sym {:gcp.dwim/command true}) ~command#)
        (register-command! ~command-sym)
@@ -3354,3 +3389,82 @@
                        op      (:cmd command)]
                    [op command]))))
         (ns-interns ns-sym)))
+
+(defn- command-matches-prefix?
+  [prefix prefix-dot cmd]
+  (some (fn [sym-or-kw]
+          (when-let [ns-part (when (or (symbol? sym-or-kw) (keyword? sym-or-kw))
+                               (namespace sym-or-kw))]
+            (or (= ns-part prefix)
+                (string/starts-with? ns-part prefix-dot))))
+        [(:facade cmd) (:cmd cmd) (:impl cmd)]))
+
+(defn verify-commands!
+  "Verifies defdwim command maps are pure data, print-dup safe, and compile cleanly
+   against the active g/*registry* (bypassing the lazy arity cache).
+   - 0-arity: verifies all commands currently in *commands*.
+   - 1-arity: accepts a package/namespace prefix (string, symbol, keyword),
+     a single command map (containing :arities), a {cmd-kw command} map
+     (e.g. from discover-commands), or a collection of command maps."
+  ([]
+   (verify-commands! (vals @*commands*) "*commands*"))
+  ([target]
+   (cond
+     (or (string? target) (symbol? target) (keyword? target))
+     (let [prefix     (if (keyword? target)
+                        (if-let [ns-part (namespace target)]
+                          (str ns-part "." (name target))
+                          (name target))
+                        (str target))
+           prefix-dot (str prefix ".")
+           cmds       (filter #(command-matches-prefix? prefix prefix-dot %)
+                              (vals @*commands*))]
+       (verify-commands! cmds prefix))
+
+     (and (map? target) (contains? target :arities))
+     (verify-commands! [target] (str (or (:cmd target) (:facade target) "<command>")))
+
+     (map? target)
+     (verify-commands! (vals target) "<command-map>")
+
+     (coll? target)
+     (verify-commands! target "<commands>")
+
+     :else
+     (throw (ex-info (str "invalid verify-commands! target: " (pr-str target))
+                     {:target target}))))
+  ([cmds target-label]
+   (let [sorted   (sort-by #(str (or (:cmd %) (:facade %))) cmds)
+         total    (count sorted)
+         failures (reduce
+                    (fn [acc [idx cmd]]
+                      (let [k (or (:cmd cmd) (:facade cmd) (str idx))]
+                        (try
+                          (when (contains? cmd :compiled-arities)
+                            (throw (ex-info "command map must not contain pre-compiled :compiled-arities"
+                                            {:cmd k :facade (:facade cmd)})))
+                          (when-not (map? cmd)
+                            (throw (ex-info "command entry must be a map"
+                                            {:cmd k :value cmd})))
+                          (when-not (contains? cmd :arities)
+                            (throw (ex-info "command map is missing :arities"
+                                            {:cmd k :facade (:facade cmd)})))
+                          (binding [*print-dup* true]
+                            (pr-str (:arities cmd)))
+                          (compile-arity-schemas (:arities cmd))
+                          acc
+                          (catch Throwable t
+                            (assoc acc k {:facade (:facade cmd)
+                                          :error  (or (ex-message t) (str t))
+                                          :cause  t})))))
+                    (sorted-map)
+                    (map-indexed vector sorted))]
+     (when (seq failures)
+       (throw (ex-info (str "dwim command verification failed for "
+                            (count failures) " command(s) in " target-label)
+                       {:target   target-label
+                        :total    total
+                        :verified (- total (count failures))
+                        :failures failures})))
+     {:verified total
+      :target   target-label})))
