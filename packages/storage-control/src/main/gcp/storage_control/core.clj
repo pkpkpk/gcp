@@ -1,6 +1,7 @@
 (ns gcp.storage-control.core
   (:require
    [gcp.dwim :as dwim]
+   [gcp.foreign.com.google.iam.v1 :as iam]
    [gcp.global :as g]
    [gcp.storage-control.StorageControlSettings :as StorageControlSettings]
    [gcp.storage.control.v2.AnywhereCache :as AnywhereCache]
@@ -13,6 +14,7 @@
    [gcp.storage.control.v2.DeleteManagedFolderRequest :as DeleteManagedFolderRequest]
    [gcp.storage.control.v2.DisableAnywhereCacheRequest :as DisableAnywhereCacheRequest]
    [gcp.storage.control.v2.DisableRapidCacheRequest :as DisableRapidCacheRequest]
+   [gcp.storage.control.v2.FindingSummary :as FindingSummary]
    [gcp.storage.control.v2.Folder :as Folder]
    [gcp.storage.control.v2.GetAnywhereCacheRequest :as GetAnywhereCacheRequest]
    [gcp.storage.control.v2.GetFolderIntelligenceConfigRequest :as GetFolderIntelligenceConfigRequest]
@@ -25,6 +27,7 @@
    [gcp.storage.control.v2.GetRapidCacheRequest :as GetRapidCacheRequest]
    [gcp.storage.control.v2.GetStorageLayoutRequest :as GetStorageLayoutRequest]
    [gcp.storage.control.v2.IntelligenceConfig :as IntelligenceConfig]
+   [gcp.storage.control.v2.IntelligenceFinding :as IntelligenceFinding]
    [gcp.storage.control.v2.IntelligenceFindingRevision :as IntelligenceFindingRevision]
    [gcp.storage.control.v2.ListAnywhereCachesRequest :as ListAnywhereCachesRequest]
    [gcp.storage.control.v2.ListFoldersRequest :as ListFoldersRequest]
@@ -148,16 +151,11 @@
     [:client {:optional true} [:ref :gcp.storage-control.core/client]]
     [:request :gcp.storage.control.v2/GetFolderIntelligenceConfigRequest]]
 
-   :gcp.storage-control.core/GetHttpJsonOperationsClient
-   [:map {:closed true :doc "cmd definition for StorageControlClient.getHttpJsonOperationsClient"}
-    [:op {:optional true} [:= :gcp.storage-control.core/GetHttpJsonOperationsClient]]
-    [:client {:optional true} [:ref :gcp.storage-control.core/client]]]
-
    :gcp.storage-control.core/GetIamPolicy
    [:map {:closed true :doc "cmd definition for StorageControlClient.getIamPolicy"}
     [:op {:optional true} [:= :gcp.storage-control.core/GetIamPolicy]]
     [:client {:optional true} [:ref :gcp.storage-control.core/client]]
-    [:request (g/instance-schema com.google.iam.v1.GetIamPolicyRequest)]]
+    [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]
 
    :gcp.storage-control.core/GetIntelligenceFinding
    [:map {:closed true :doc "cmd definition for StorageControlClient.getIntelligenceFinding"}
@@ -176,11 +174,6 @@
     [:op {:optional true} [:= :gcp.storage-control.core/GetManagedFolder]]
     [:client {:optional true} [:ref :gcp.storage-control.core/client]]
     [:request :gcp.storage.control.v2/GetManagedFolderRequest]]
-
-   :gcp.storage-control.core/GetOperationsClient
-   [:map {:closed true :doc "cmd definition for StorageControlClient.getOperationsClient"}
-    [:op {:optional true} [:= :gcp.storage-control.core/GetOperationsClient]]
-    [:client {:optional true} [:ref :gcp.storage-control.core/client]]]
 
    :gcp.storage-control.core/GetOrganizationIntelligenceConfig
    [:map {:closed true :doc "cmd definition for StorageControlClient.getOrganizationIntelligenceConfig"}
@@ -264,7 +257,7 @@
    [:map {:closed true :doc "cmd definition for StorageControlClient.setIamPolicy"}
     [:op {:optional true} [:= :gcp.storage-control.core/SetIamPolicy]]
     [:client {:optional true} [:ref :gcp.storage-control.core/client]]
-    [:request (g/instance-schema com.google.iam.v1.SetIamPolicyRequest)]]
+    [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]
 
    :gcp.storage-control.core/SummarizeIntelligenceFindings
    [:map {:closed true :doc "cmd definition for StorageControlClient.summarizeIntelligenceFindings"}
@@ -276,7 +269,7 @@
    [:map {:closed true :doc "cmd definition for StorageControlClient.testIamPermissions"}
     [:op {:optional true} [:= :gcp.storage-control.core/TestIamPermissions]]
     [:client {:optional true} [:ref :gcp.storage-control.core/client]]
-    [:request (g/instance-schema com.google.iam.v1.TestIamPermissionsRequest)]]
+    [:request :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]
 
    :gcp.storage-control.core/UpdateAnywhereCacheAsync
    [:map {:closed true :doc "cmd definition for StorageControlClient.updateAnywhereCacheAsync"}
@@ -629,42 +622,19 @@
     (IntelligenceConfig/to-edn response)))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! GetHttpJsonOperationsClient
-
-(def ^:private GetHttpJsonOperationsClient-arities
-  {0 [:catn]
-   1 [:altn
-      [:cmd [:catn [:cmd :gcp.storage-control.core/GetHttpJsonOperationsClient]]]
-      [:client [:catn [:client :gcp.storage-control.core/client]]]]})
-
-(dwim/defdwim ->GetHttpJsonOperationsClient
-  {:facade    gcp.storage-control/get-http-json-operations-client
-   :cmd       :gcp.storage-control.core/GetHttpJsonOperationsClient
-   :arities   GetHttpJsonOperationsClient-arities
-   :normalize (fn [{:keys [cmd client]}]
-                (or (some-> cmd (assoc :op :gcp.storage-control.core/GetHttpJsonOperationsClient))
-                    (cond-> {:op :gcp.storage-control.core/GetHttpJsonOperationsClient}
-                      (some? client) (assoc :client client))))})
-
-(defmethod execute! :gcp.storage-control.core/GetHttpJsonOperationsClient [{c :client}]
-  (let [cli (client c)
-        response (.getHttpJsonOperationsClient cli)]
-    ;; Returns com.google.api.gax.httpjson.longrunning.OperationsClient handle directly (refine if unwrapping/to-edn is desired)
-    response))
-
-#!----------------------------------------------------------------------------------------------------------------------
 #! GetIamPolicy
 
 (def ^:private GetIamPolicy-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.storage-control.core/GetIamPolicy]]]
-      [:request [:catn [:request (g/instance-schema com.google.iam.v1.GetIamPolicyRequest)]]]]
+      [:request [:catn [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.storage-control.core/client] [:request (g/instance-schema com.google.iam.v1.GetIamPolicyRequest)]]]]})
+      [:client-request [:catn [:client :gcp.storage-control.core/client] [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]]})
 
 (dwim/defdwim ->GetIamPolicy
   {:facade    gcp.storage-control/get-iam-policy
    :cmd       :gcp.storage-control.core/GetIamPolicy
+   :returns   {:schema :gcp.foreign.com.google.iam.v1/Policy}
    :arities   GetIamPolicy-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetIamPolicy))
@@ -674,9 +644,8 @@
 
 (defmethod execute! :gcp.storage-control.core/GetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
-        response (.getIamPolicy cli request)]
-    ;; Returns com.google.iam.v1.Policy handle directly (refine if unwrapping/to-edn is desired)
-    response))
+        response (.getIamPolicy cli (iam/GetIamPolicyRequest-from-edn request))]
+    (iam/Policy-to-edn response)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetIntelligenceFinding
@@ -691,6 +660,7 @@
 (dwim/defdwim ->GetIntelligenceFinding
   {:facade    gcp.storage-control/get-intelligence-finding
    :cmd       :gcp.storage-control.core/GetIntelligenceFinding
+   :returns   {:schema :gcp.storage.control.v2/IntelligenceFinding}
    :arities   GetIntelligenceFinding-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/GetIntelligenceFinding))
@@ -701,8 +671,7 @@
 (defmethod execute! :gcp.storage-control.core/GetIntelligenceFinding [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIntelligenceFinding cli (GetIntelligenceFindingRequest/from-edn request))]
-    ;; Returns com.google.storage.control.v2.IntelligenceFinding handle directly (refine if unwrapping/to-edn is desired)
-    response))
+    (IntelligenceFinding/to-edn response)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetIntelligenceFindingRevision
@@ -753,30 +722,6 @@
   (let [cli (client c)
         response (.getManagedFolder cli (GetManagedFolderRequest/from-edn request))]
     (ManagedFolder/to-edn response)))
-
-#!----------------------------------------------------------------------------------------------------------------------
-#! GetOperationsClient
-
-(def ^:private GetOperationsClient-arities
-  {0 [:catn]
-   1 [:altn
-      [:cmd [:catn [:cmd :gcp.storage-control.core/GetOperationsClient]]]
-      [:client [:catn [:client :gcp.storage-control.core/client]]]]})
-
-(dwim/defdwim ->GetOperationsClient
-  {:facade    gcp.storage-control/get-operations-client
-   :cmd       :gcp.storage-control.core/GetOperationsClient
-   :arities   GetOperationsClient-arities
-   :normalize (fn [{:keys [cmd client]}]
-                (or (some-> cmd (assoc :op :gcp.storage-control.core/GetOperationsClient))
-                    (cond-> {:op :gcp.storage-control.core/GetOperationsClient}
-                      (some? client) (assoc :client client))))})
-
-(defmethod execute! :gcp.storage-control.core/GetOperationsClient [{c :client}]
-  (let [cli (client c)
-        response (.getOperationsClient cli)]
-    ;; Returns com.google.longrunning.OperationsClient handle directly (refine if unwrapping/to-edn is desired)
-    response))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetOrganizationIntelligenceConfig
@@ -891,6 +836,7 @@
 (dwim/defdwim ->ListAnywhereCaches
   {:facade    gcp.storage-control/list-anywhere-caches
    :cmd       :gcp.storage-control.core/ListAnywhereCaches
+   :returns   {:collection :lazy-seq :schema :gcp.storage.control.v2/AnywhereCache}
    :arities   ListAnywhereCaches-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/ListAnywhereCaches))
@@ -901,8 +847,7 @@
 (defmethod execute! :gcp.storage-control.core/ListAnywhereCaches [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listAnywhereCaches cli (ListAnywhereCachesRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map AnywhereCache/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ListFolders
@@ -917,6 +862,7 @@
 (dwim/defdwim ->ListFolders
   {:facade    gcp.storage-control/list-folders
    :cmd       :gcp.storage-control.core/ListFolders
+   :returns   {:collection :lazy-seq :schema :gcp.storage.control.v2/Folder}
    :arities   ListFolders-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/ListFolders))
@@ -927,8 +873,7 @@
 (defmethod execute! :gcp.storage-control.core/ListFolders [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listFolders cli (ListFoldersRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map Folder/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ListIntelligenceFindingRevisions
@@ -943,6 +888,7 @@
 (dwim/defdwim ->ListIntelligenceFindingRevisions
   {:facade    gcp.storage-control/list-intelligence-finding-revisions
    :cmd       :gcp.storage-control.core/ListIntelligenceFindingRevisions
+   :returns   {:collection :lazy-seq :schema :gcp.storage.control.v2/IntelligenceFindingRevision}
    :arities   ListIntelligenceFindingRevisions-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/ListIntelligenceFindingRevisions))
@@ -953,8 +899,7 @@
 (defmethod execute! :gcp.storage-control.core/ListIntelligenceFindingRevisions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listIntelligenceFindingRevisions cli (ListIntelligenceFindingRevisionsRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map IntelligenceFindingRevision/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ListIntelligenceFindings
@@ -969,6 +914,7 @@
 (dwim/defdwim ->ListIntelligenceFindings
   {:facade    gcp.storage-control/list-intelligence-findings
    :cmd       :gcp.storage-control.core/ListIntelligenceFindings
+   :returns   {:collection :lazy-seq :schema :gcp.storage.control.v2/IntelligenceFinding}
    :arities   ListIntelligenceFindings-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/ListIntelligenceFindings))
@@ -979,8 +925,7 @@
 (defmethod execute! :gcp.storage-control.core/ListIntelligenceFindings [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listIntelligenceFindings cli (ListIntelligenceFindingsRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map IntelligenceFinding/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ListManagedFolders
@@ -995,6 +940,7 @@
 (dwim/defdwim ->ListManagedFolders
   {:facade    gcp.storage-control/list-managed-folders
    :cmd       :gcp.storage-control.core/ListManagedFolders
+   :returns   {:collection :lazy-seq :schema :gcp.storage.control.v2/ManagedFolder}
    :arities   ListManagedFolders-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/ListManagedFolders))
@@ -1005,8 +951,7 @@
 (defmethod execute! :gcp.storage-control.core/ListManagedFolders [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listManagedFolders cli (ListManagedFoldersRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map ManagedFolder/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ListRapidCaches
@@ -1021,6 +966,7 @@
 (dwim/defdwim ->ListRapidCaches
   {:facade    gcp.storage-control/list-rapid-caches
    :cmd       :gcp.storage-control.core/ListRapidCaches
+   :returns   {:collection :lazy-seq :schema :gcp.storage.control.v2/RapidCache}
    :arities   ListRapidCaches-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/ListRapidCaches))
@@ -1031,8 +977,7 @@
 (defmethod execute! :gcp.storage-control.core/ListRapidCaches [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listRapidCaches cli (ListRapidCachesRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map RapidCache/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! PauseAnywhereCache
@@ -1116,13 +1061,14 @@
 (def ^:private SetIamPolicy-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.storage-control.core/SetIamPolicy]]]
-      [:request [:catn [:request (g/instance-schema com.google.iam.v1.SetIamPolicyRequest)]]]]
+      [:request [:catn [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.storage-control.core/client] [:request (g/instance-schema com.google.iam.v1.SetIamPolicyRequest)]]]]})
+      [:client-request [:catn [:client :gcp.storage-control.core/client] [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]})
 
 (dwim/defdwim ->SetIamPolicy
   {:facade    gcp.storage-control/set-iam-policy
    :cmd       :gcp.storage-control.core/SetIamPolicy
+   :returns   {:schema :gcp.foreign.com.google.iam.v1/Policy}
    :arities   SetIamPolicy-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/SetIamPolicy))
@@ -1132,9 +1078,8 @@
 
 (defmethod execute! :gcp.storage-control.core/SetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
-        response (.setIamPolicy cli request)]
-    ;; Returns com.google.iam.v1.Policy handle directly (refine if unwrapping/to-edn is desired)
-    response))
+        response (.setIamPolicy cli (iam/SetIamPolicyRequest-from-edn request))]
+    (iam/Policy-to-edn response)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SummarizeIntelligenceFindings
@@ -1149,6 +1094,7 @@
 (dwim/defdwim ->SummarizeIntelligenceFindings
   {:facade    gcp.storage-control/summarize-intelligence-findings
    :cmd       :gcp.storage-control.core/SummarizeIntelligenceFindings
+   :returns   {:collection :lazy-seq :schema :gcp.storage.control.v2/FindingSummary}
    :arities   SummarizeIntelligenceFindings-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/SummarizeIntelligenceFindings))
@@ -1159,8 +1105,7 @@
 (defmethod execute! :gcp.storage-control.core/SummarizeIntelligenceFindings [{c :client :keys [request]}]
   (let [cli (client c)
         response (.summarizeIntelligenceFindings cli (SummarizeIntelligenceFindingsRequest/from-edn request))]
-    ;; TODO: replace identity with the element binding's to-edn fn
-    (map identity (seq (.iterateAll response)))))
+    (map FindingSummary/to-edn (seq (.iterateAll response)))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! TestIamPermissions
@@ -1168,13 +1113,14 @@
 (def ^:private TestIamPermissions-arities
   {1 [:altn
       [:cmd [:catn [:cmd :gcp.storage-control.core/TestIamPermissions]]]
-      [:request [:catn [:request (g/instance-schema com.google.iam.v1.TestIamPermissionsRequest)]]]]
+      [:request [:catn [:request :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]
    2 [:altn
-      [:client-request [:catn [:client :gcp.storage-control.core/client] [:request (g/instance-schema com.google.iam.v1.TestIamPermissionsRequest)]]]]})
+      [:client-request [:catn [:client :gcp.storage-control.core/client] [:request :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]})
 
 (dwim/defdwim ->TestIamPermissions
   {:facade    gcp.storage-control/test-iam-permissions
    :cmd       :gcp.storage-control.core/TestIamPermissions
+   :returns   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}
    :arities   TestIamPermissions-arities
    :normalize (fn [{:keys [cmd client request]}]
                 (or (some-> cmd (assoc :op :gcp.storage-control.core/TestIamPermissions))
@@ -1184,9 +1130,8 @@
 
 (defmethod execute! :gcp.storage-control.core/TestIamPermissions [{c :client :keys [request]}]
   (let [cli (client c)
-        response (.testIamPermissions cli request)]
-    ;; Returns com.google.iam.v1.TestIamPermissionsResponse handle directly (refine if unwrapping/to-edn is desired)
-    response))
+        response (.testIamPermissions cli (iam/TestIamPermissionsRequest-from-edn request))]
+    (iam/TestIamPermissionsResponse-to-edn response)))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! UpdateAnywhereCacheAsync

@@ -229,21 +229,12 @@
    :examples-code
    [";; Retrieve the intelligence config for a folder by resource name\n(gcp.storage-control/get-folder-intelligence-config\n  {:name \"folders/123456789/locations/global/intelligenceConfig\"})"
     ";; Retrieve using a command map\n(gcp.storage-control/get-folder-intelligence-config\n  {:request {:name \"folders/123456789/locations/global/intelligenceConfig\"}})"]},
-  gcp.storage-control/get-http-json-operations-client
-  {:cmd :gcp.storage-control.core/GetHttpJsonOperationsClient,
-   :summary
-   "Returns the OperationsClient that can be used to query the status of a long-running operation returned by another API method call.",
-   :java/method
-   {:class "com.google.storage.control.v2.StorageControlClient",
-    :method "getHttpJsonOperationsClient"},
-   :semantics #{:pure-local :read-only}},
   gcp.storage-control/get-iam-policy
   {:cmd :gcp.storage-control.core/GetIamPolicy,
    :summary
    "Gets the IAM policy for a specified Google Cloud Storage bucket or managed folder.",
    :pitfalls
-   ["The resource field must be formatted as 'projects/_/buckets/{bucket}' for buckets or 'projects/_/buckets/{bucket}/managedFolders/{managedFolder}' for managed folders."
-    "The request argument must be a com.google.iam.v1.GetIamPolicyRequest instance."],
+   ["The resource field must be formatted as 'projects/_/buckets/{bucket}' for buckets or 'projects/_/buckets/{bucket}/managedFolders/{managedFolder}' for managed folders."],
    :semantics #{:sync :read-only :blocking},
    :urls
    ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
@@ -251,10 +242,11 @@
    {:class "com.google.storage.control.v2.StorageControlClient",
     :method "getIamPolicy"},
    :preferred
-   ["(gcp.storage-control/get-iam-policy {:request (-> (com.google.iam.v1.GetIamPolicyRequest/newBuilder) (.setResource \"projects/_/buckets/my-bucket\") .build)})"
-    "(gcp.storage-control/get-iam-policy nil (-> (com.google.iam.v1.GetIamPolicyRequest/newBuilder) (.setResource \"projects/_/buckets/my-bucket\") .build))"],
+   ["(gcp.storage-control/get-iam-policy {:resource \"projects/_/buckets/my-bucket\"})"
+    "(gcp.storage-control/get-iam-policy nil {:resource \"projects/_/buckets/my-bucket\"})"],
    :examples-code
-   [";; Get IAM policy for a storage bucket using the default client\n(gcp.storage-control/get-iam-policy {:request (-> (com.google.iam.v1.GetIamPolicyRequest/newBuilder) (.setResource \"projects/_/buckets/my-bucket\") .build)})"]},
+   [";; Get IAM policy for a storage bucket using the default client\n(gcp.storage-control/get-iam-policy {:resource \"projects/_/buckets/my-bucket\"})"],
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
   gcp.storage-control/get-intelligence-finding
   {:cmd :gcp.storage-control.core/GetIntelligenceFinding,
    :summary
@@ -272,7 +264,8 @@
    ["(gcp.storage-control/get-intelligence-finding {:name \"projects/my-project/locations/us-central1/intelligenceFindings/finding-123\"})"
     "(gcp.storage-control/get-intelligence-finding nil {:name \"projects/my-project/locations/us-central1/intelligenceFindings/finding-123\"})"],
    :examples-code
-   [";; Fetch an intelligence finding resource using a request map\n(gcp.storage-control/get-intelligence-finding\n {:name \"projects/my-project/locations/us-central1/intelligenceFindings/finding-123\"})"]},
+   [";; Fetch an intelligence finding resource using a request map\n(gcp.storage-control/get-intelligence-finding\n {:name \"projects/my-project/locations/us-central1/intelligenceFindings/finding-123\"})"],
+   :returns {:schema :gcp.storage.control.v2/IntelligenceFinding}},
   gcp.storage-control/get-intelligence-finding-revision
   {:cmd :gcp.storage-control.core/GetIntelligenceFindingRevision,
    :summary
@@ -305,14 +298,6 @@
     "(gcp.storage-control/get-managed-folder nil {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"})"],
    :examples-code
    [";; Get managed folder metadata with conditional metageneration checks\n(gcp.storage-control/get-managed-folder\n  {:name \"projects/my-project/buckets/my-bucket/managedFolders/my-folder\"\n   :ifMetagenerationMatch 1043427781\n   :ifMetagenerationNotMatch 1025430873\n   :requestId \"requestId693933066\"})"]},
-  gcp.storage-control/get-operations-client
-  {:cmd :gcp.storage-control.core/GetOperationsClient,
-   :summary
-   "Returns the OperationsClient that can be used to query the status of a long-running operation returned by another API method call.",
-   :java/method
-   {:class "com.google.storage.control.v2.StorageControlClient",
-    :method "getOperationsClient"},
-   :semantics #{:pure-local :read-only}},
   gcp.storage-control/get-organization-intelligence-config
   {:cmd :gcp.storage-control.core/GetOrganizationIntelligenceConfig,
    :summary
@@ -392,7 +377,10 @@
    ["(gcp.storage-control/list-anywhere-caches {:parent \"projects/_/buckets/my-bucket\"})"
     "(gcp.storage-control/list-anywhere-caches nil {:parent \"projects/_/buckets/my-bucket\"})"],
    :examples-code
-   [";; List Anywhere Caches for a bucket with a page size limit\n(gcp.storage-control/list-anywhere-caches {:parent \"projects/_/buckets/my-bucket\" :pageSize 50})"]},
+   [";; List Anywhere Caches for a bucket with a page size limit\n(gcp.storage-control/list-anywhere-caches {:parent \"projects/_/buckets/my-bucket\" :pageSize 50})"],
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.storage.control.v2/AnywhereCache}},
   gcp.storage-control/list-folders
   {:cmd :gcp.storage-control.core/ListFolders,
    :summary
@@ -408,7 +396,9 @@
    :preferred
    ["(gcp.storage-control/list-folders {:request {:parent \"projects/_/buckets/my-bucket\"}})"],
    :examples-code
-   [";; List folders in a hierarchical namespace bucket with a prefix\n(gcp.storage-control/list-folders {:request {:parent \"projects/_/buckets/my-bucket\" :prefix \"folder-prefix/\"}})"]},
+   [";; List folders in a hierarchical namespace bucket with a prefix\n(gcp.storage-control/list-folders {:request {:parent \"projects/_/buckets/my-bucket\" :prefix \"folder-prefix/\"}})"],
+   :returns
+   {:collection :lazy-seq, :schema :gcp.storage.control.v2/Folder}},
   gcp.storage-control/list-intelligence-finding-revisions
   {:cmd :gcp.storage-control.core/ListIntelligenceFindingRevisions,
    :summary "Lists all revisions of an IntelligenceFinding resource.",
@@ -425,13 +415,16 @@
    ["(gcp.storage-control/list-intelligence-finding-revisions {:parent \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding\"})"
     "(gcp.storage-control/list-intelligence-finding-revisions {:request {:parent \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding\" :pageSize 50}})"],
    :examples-code
-   [";; List intelligence finding revisions with page size limit\n(gcp.storage-control/list-intelligence-finding-revisions\n  {:parent \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding\"\n   :pageSize 50})"]},
+   [";; List intelligence finding revisions with page size limit\n(gcp.storage-control/list-intelligence-finding-revisions\n  {:parent \"projects/my-project/locations/us-central1/intelligenceFindings/my-finding\"\n   :pageSize 50})"],
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.storage.control.v2/IntelligenceFindingRevision}},
   gcp.storage-control/list-intelligence-findings
   {:cmd :gcp.storage-control.core/ListIntelligenceFindings,
    :summary
    "Lists the IntelligenceFinding resources associated with a specified project and location.",
    :pitfalls
-   ["Returns a paged result iterable; pass :pageToken from previous responses to iterate through results."],
+   ["Returns a lazy sequence of IntelligenceFinding maps that automatically paginates across pages."],
    :semantics #{:lazy :read-only},
    :urls
    ["https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
@@ -443,7 +436,10 @@
     "(gcp.storage-control/list-intelligence-findings nil {:parent \"projects/my-project/locations/global\", :pageSize 50})"],
    :examples-code
    [";; List intelligence findings for a location in a project using a request map\n(gcp.storage-control/list-intelligence-findings {:parent \"projects/my-project/locations/global\"})"
-    ";; List intelligence findings with filtering and pagination using default client\n(gcp.storage-control/list-intelligence-findings nil {:parent \"projects/my-project/locations/global\"\n                                                      :filter \"type = \\\"EXACT\\\"\"\n                                                      :pageSize 50})"]},
+    ";; List intelligence findings with filtering and pagination using default client\n(gcp.storage-control/list-intelligence-findings nil {:parent \"projects/my-project/locations/global\"\n                                                      :filter \"type = \\\"EXACT\\\"\"\n                                                      :pageSize 50})"],
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.storage.control.v2/IntelligenceFinding}},
   gcp.storage-control/list-managed-folders
   {:cmd :gcp.storage-control.core/ListManagedFolders,
    :summary
@@ -462,7 +458,10 @@
     "(gcp.storage-control/list-managed-folders nil {:parent \"projects/_/buckets/my-bucket\", :pageSize 100})"],
    :examples-code
    [";; List managed folders in a bucket\n(gcp.storage-control/list-managed-folders {:parent \"projects/_/buckets/my-bucket\"})"
-    ";; List managed folders matching a prefix with an explicit client\n(gcp.storage-control/list-managed-folders nil {:parent \"projects/_/buckets/my-bucket\", :prefix \"docs/\", :pageSize 50})"]},
+    ";; List managed folders matching a prefix with an explicit client\n(gcp.storage-control/list-managed-folders nil {:parent \"projects/_/buckets/my-bucket\", :prefix \"docs/\", :pageSize 50})"],
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.storage.control.v2/ManagedFolder}},
   gcp.storage-control/list-rapid-caches
   {:cmd :gcp.storage-control.core/ListRapidCaches,
    :summary
@@ -480,7 +479,10 @@
     "(gcp.storage-control/list-rapid-caches nil {:parent \"projects/my-project/buckets/my-bucket\"})"],
    :examples-code
    [";; List rapid caches for a bucket using default client\n(gcp.storage-control/list-rapid-caches {:parent \"projects/my-project/buckets/my-bucket\"})"
-    ";; List rapid caches with a specific page size\n(gcp.storage-control/list-rapid-caches {:parent \"projects/my-project/buckets/my-bucket\"\n                                         :pageSize 50})"]},
+    ";; List rapid caches with a specific page size\n(gcp.storage-control/list-rapid-caches {:parent \"projects/my-project/buckets/my-bucket\"\n                                         :pageSize 50})"],
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.storage.control.v2/RapidCache}},
   gcp.storage-control/pause-anywhere-cache
   {:cmd :gcp.storage-control.core/PauseAnywhereCache,
    :summary
@@ -550,10 +552,11 @@
    {:class "com.google.storage.control.v2.StorageControlClient",
     :method "setIamPolicy"},
    :preferred
-   ["(gcp.storage-control/set-iam-policy {:request (com.google.iam.v1.SetIamPolicyRequest/getDefaultInstance)})"
-    "(gcp.storage-control/set-iam-policy {:endpoint \"storage.googleapis.com:443\"} (com.google.iam.v1.SetIamPolicyRequest/getDefaultInstance))"],
+   ["(gcp.storage-control/set-iam-policy {:resource \"projects/_/buckets/my-bucket\" :policy {:version 1 :etag \"\" :bindings [{:role \"roles/storage.objectViewer\" :members [\"user:alice@example.com\"]}]}})"
+    "(gcp.storage-control/set-iam-policy nil {:resource \"projects/_/buckets/my-bucket\" :policy {:version 1 :etag \"\" :bindings [{:role \"roles/storage.objectViewer\" :members [\"user:alice@example.com\"]}]}})"],
    :examples-code
-   [";; Set IAM policy using a command map containing a request object\n(gcp.storage-control/set-iam-policy\n  {:request (com.google.iam.v1.SetIamPolicyRequest/getDefaultInstance)})"]},
+   [";; Set IAM policy for a Cloud Storage bucket\n(gcp.storage-control/set-iam-policy\n  {:resource \"projects/_/buckets/my-bucket\"\n   :policy {:version 1\n            :etag \"\"\n            :bindings [{:role \"roles/storage.objectViewer\"\n                        :members [\"user:alice@example.com\"]}]}})"],
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
   gcp.storage-control/summarize-intelligence-findings
   {:cmd :gcp.storage-control.core/SummarizeIntelligenceFindings,
    :summary
@@ -571,14 +574,16 @@
    ["(gcp.storage-control/summarize-intelligence-findings {:parent \"projects/my-project/locations/us-central1\"})"
     "(gcp.storage-control/summarize-intelligence-findings {:request {:parent \"projects/my-project/locations/us-central1\", :pageSize 50, :resourceScope \"PROJECT\"}})"],
    :examples-code
-   [";; Summarize intelligence findings for a project scope\n(gcp.storage-control/summarize-intelligence-findings\n {:parent \"projects/my-project/locations/us-central1\"\n  :pageSize 50\n  :resourceScope \"PROJECT\"})"]},
+   [";; Summarize intelligence findings for a project scope\n(gcp.storage-control/summarize-intelligence-findings\n {:parent \"projects/my-project/locations/us-central1\"\n  :pageSize 50\n  :resourceScope \"PROJECT\"})"],
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.storage.control.v2/FindingSummary}},
   gcp.storage-control/test-iam-permissions
   {:cmd :gcp.storage-control.core/TestIamPermissions,
    :summary
    "Tests whether the caller holds specified IAM permissions on a Storage Control bucket, object, or managed folder resource.",
    :pitfalls
-   [":request requires an explicit `com.google.iam.v1.TestIamPermissionsRequest` Java object instance rather than a plain Clojure map."
-    "Resource names must follow `projects/_/buckets/{bucket}`, `projects/_/buckets/{bucket}/objects/{object}`, or `projects/_/buckets/{bucket}/managedFolders/{managedFolder}` format."
+   ["Resource names must follow `projects/_/buckets/{bucket}`, `projects/_/buckets/{bucket}/objects/{object}`, or `projects/_/buckets/{bucket}/managedFolders/{managedFolder}` format."
     "Wildcard characters (such as `*` or `storage.*`) are not supported in permission names."],
    :semantics #{:sync :read-only :blocking},
    :urls
@@ -588,11 +593,14 @@
    {:class "com.google.storage.control.v2.StorageControlClient",
     :method "testIamPermissions"},
    :preferred
-   ["(gcp.storage-control/test-iam-permissions {:request (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket\") (.addPermissions \"storage.buckets.get\") (.build))})"
-    "(gcp.storage-control/test-iam-permissions nil (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket\") (.addPermissions \"storage.buckets.get\") (.build)))"],
+   ["(gcp.storage-control/test-iam-permissions {:resource \"projects/_/buckets/sample-bucket\" :permissions [\"storage.buckets.get\"]})"
+    "(gcp.storage-control/test-iam-permissions nil {:resource \"projects/_/buckets/sample-bucket\" :permissions [\"storage.buckets.get\"]})"],
    :examples-code
-   [";; Test IAM permissions on a Cloud Storage bucket using a command map\n(gcp.storage-control/test-iam-permissions {:request (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket\") (.addPermissions \"storage.buckets.get\") (.build))})"
-    ";; Test IAM permissions specifying a client argument\n(gcp.storage-control/test-iam-permissions nil (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket/objects/sample-object\") (.addPermissions \"storage.objects.get\") (.build)))"]},
+   [";; Test IAM permissions on a Cloud Storage bucket\n(gcp.storage-control/test-iam-permissions\n  {:resource \"projects/_/buckets/sample-bucket\"\n   :permissions [\"storage.buckets.get\"]})"
+    ";; Test IAM permissions specifying a client argument\n(gcp.storage-control/test-iam-permissions\n  nil\n  {:resource \"projects/_/buckets/sample-bucket/objects/sample-object\"\n   :permissions [\"storage.objects.get\"]})"],
+   :returns
+   {:schema
+    :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
   gcp.storage-control/update-anywhere-cache-async
   {:cmd :gcp.storage-control.core/UpdateAnywhereCacheAsync,
    :summary
@@ -712,4 +720,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "188eca21-eab8-5e4f-aab0-f804d0a4b3b3"}}
+  :hash "3bfd076a-0f5e-54bb-974c-23f9a8fc2dbb"}}

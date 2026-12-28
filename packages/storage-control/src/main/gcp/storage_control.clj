@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage-control
-  {:gcp.dev/facade-hash "3f2f4d2a-f2cd-5a79-b259-eea4f2b8501e"}
+  {:gcp.dev/facade-hash "2e8a9f6d-7c7e-540a-8756-89da8bc4e146"}
   (:require
    [gcp.storage-control.core :as core]
    [gcp.global.discovery :as discovery]
@@ -596,50 +596,17 @@ See Also:
   [& args]
   (core/execute! (core/->GetFolderIntelligenceConfig (vec args))))
 
-(defn get-http-json-operations-client
-  "Returns the OperationsClient that can be used to query the status of a long-running operation returned by another API method call.
-
-Semantics: Pure local · Read-only
-
-Preferred:
-  (gcp.storage-control/get-http-json-operations-client {})
-
-Arities:
-  0 args:
-    (gcp.storage-control/get-http-json-operations-client)
-  1 arg:
-    (gcp.storage-control/get-http-json-operations-client <cmd>)
-    (gcp.storage-control/get-http-json-operations-client <client>)
-
-Parameters:
-  <client> :gcp.storage-control.core/client — A StorageControlClient instance, StorageControlSettings map/instance, or nil for the default client.
-  <cmd>    :gcp.storage-control.core/GetHttpJsonOperationsClient — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/GetHttpJsonOperationsClient} (opt)}
-
-See Also:
-  Validate:     (gcp.storage-control/discover :validate 'get-http-json-operations-client [...])
-  Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/GetHttpJsonOperationsClient {:depth 2})
-                (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
-                (gcp.global/get-schema :gcp.storage-control.core/GetHttpJsonOperationsClient)
-                (gcp.global/explain :gcp.storage-control.core/GetHttpJsonOperationsClient <args>)
-  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
-                (gcp.developer-knowledge/search-document-chunks
-                  {:query \"get-http-json-operations-client\"
-                   :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->GetHttpJsonOperationsClient (vec args))))
-
 (defn get-iam-policy
   "Gets the IAM policy for a specified Google Cloud Storage bucket or managed folder.
 
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.storage-control/get-iam-policy {:request (-> (com.google.iam.v1.GetIamPolicyRequest/newBuilder) (.setResource \"projects/_/buckets/my-bucket\") .build)})
-  (gcp.storage-control/get-iam-policy nil (-> (com.google.iam.v1.GetIamPolicyRequest/newBuilder) (.setResource \"projects/_/buckets/my-bucket\") .build))
+  (gcp.storage-control/get-iam-policy {:resource \"projects/_/buckets/my-bucket\"})
+  (gcp.storage-control/get-iam-policy nil {:resource \"projects/_/buckets/my-bucket\"})
 
 Pitfalls:
   - The resource field must be formatted as 'projects/_/buckets/{bucket}' for buckets or 'projects/_/buckets/{bucket}/managedFolders/{managedFolder}' for managed folders.
-  - The request argument must be a com.google.iam.v1.GetIamPolicyRequest instance.
 
 Arities:
   1 arg:
@@ -650,16 +617,21 @@ Arities:
 
 Parameters:
   <client>  :gcp.storage-control.core/client — A StorageControlClient instance, StorageControlSettings map/instance, or nil for the default client.
-  <cmd>     :gcp.storage-control.core/GetIamPolicy — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/GetIamPolicy} (opt), :request \"not an instance of com.google.iam.v1.GetIamPolicyRequest\" (req)}
-  <request> [:fn {:error/message \"not an instance of com.google.iam.v1.GetIamPolicyRequest\", :gcp/outer-type :scalar} (fn [v] (instance? com.google.iam.v1.GetIamPolicyRequest v))]
+  <cmd>     :gcp.storage-control.core/GetIamPolicy — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/GetIamPolicy} (opt), :request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest (req)}
+  <request> :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest
+
+Returns:
+  :gcp.foreign.com.google.iam.v1/Policy.
 
 Examples:
   ;; Get IAM policy for a storage bucket using the default client
-  (gcp.storage-control/get-iam-policy {:request (-> (com.google.iam.v1.GetIamPolicyRequest/newBuilder) (.setResource \"projects/_/buckets/my-bucket\") .build)})
+  (gcp.storage-control/get-iam-policy {:resource \"projects/_/buckets/my-bucket\"})
 
 See Also:
   Validate:     (gcp.storage-control/discover :validate 'get-iam-policy [...])
-  Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/GetIamPolicy {:depth 2})
+  Schemas:      (gcp.storage-control/discover :schema :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.foreign.com.google.iam.v1/Policy {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage-control.core/GetIamPolicy {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/GetIamPolicy)
                 (gcp.global/explain :gcp.storage-control.core/GetIamPolicy <args>)
@@ -696,6 +668,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/GetIntelligenceFinding — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/GetIntelligenceFinding} (opt), :request :gcp.storage.control.v2/GetIntelligenceFindingRequest (req)}
   <request> :gcp.storage.control.v2/GetIntelligenceFindingRequest — Request message to get the `IntelligenceFinding` resource associated with a project.
 
+Returns:
+  :gcp.storage.control.v2/IntelligenceFinding.
+
 Examples:
   ;; Fetch an intelligence finding resource using a request map
   (gcp.storage-control/get-intelligence-finding
@@ -706,6 +681,7 @@ See Also:
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/GetIntelligenceFinding {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/GetIntelligenceFindingRequest {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/IntelligenceFinding {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/GetIntelligenceFinding)
                 (gcp.global/explain :gcp.storage-control.core/GetIntelligenceFinding <args>)
   Dev Knowledge API (if gcp/developer-knowledge is on classpath):
@@ -804,38 +780,6 @@ See Also:
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   [& args]
   (core/execute! (core/->GetManagedFolder (vec args))))
-
-(defn get-operations-client
-  "Returns the OperationsClient that can be used to query the status of a long-running operation returned by another API method call.
-
-Semantics: Pure local · Read-only
-
-Preferred:
-  (gcp.storage-control/get-operations-client {})
-
-Arities:
-  0 args:
-    (gcp.storage-control/get-operations-client)
-  1 arg:
-    (gcp.storage-control/get-operations-client <cmd>)
-    (gcp.storage-control/get-operations-client <client>)
-
-Parameters:
-  <client> :gcp.storage-control.core/client — A StorageControlClient instance, StorageControlSettings map/instance, or nil for the default client.
-  <cmd>    :gcp.storage-control.core/GetOperationsClient — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/GetOperationsClient} (opt)}
-
-See Also:
-  Validate:     (gcp.storage-control/discover :validate 'get-operations-client [...])
-  Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/GetOperationsClient {:depth 2})
-                (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
-                (gcp.global/get-schema :gcp.storage-control.core/GetOperationsClient)
-                (gcp.global/explain :gcp.storage-control.core/GetOperationsClient <args>)
-  Dev Knowledge API (if gcp/developer-knowledge is on classpath):
-                (gcp.developer-knowledge/search-document-chunks
-                  {:query \"get-operations-client\"
-                   :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
-  [& args]
-  (core/execute! (core/->GetOperationsClient (vec args))))
 
 (defn get-organization-intelligence-config
   "Returns the Organization scoped singleton IntelligenceConfig resource.
@@ -1034,6 +978,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/ListAnywhereCaches — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/ListAnywhereCaches} (opt), :request :gcp.storage.control.v2/ListAnywhereCachesRequest (req)}
   <request> :gcp.storage.control.v2/ListAnywhereCachesRequest — Request message for ListAnywhereCaches.
 
+Returns:
+  lazy-seq of :gcp.storage.control.v2/AnywhereCache.
+
 Examples:
   ;; List Anywhere Caches for a bucket with a page size limit
   (gcp.storage-control/list-anywhere-caches {:parent \"projects/_/buckets/my-bucket\" :pageSize 50})
@@ -1042,6 +989,7 @@ See Also:
   Validate:     (gcp.storage-control/discover :validate 'list-anywhere-caches [...])
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/ListAnywhereCaches {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/AnywhereCache {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/ListAnywhereCachesRequest {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/ListAnywhereCaches)
                 (gcp.global/explain :gcp.storage-control.core/ListAnywhereCaches <args>)
@@ -1076,6 +1024,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/ListFolders — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/ListFolders} (opt), :request :gcp.storage.control.v2/ListFoldersRequest (req)}
   <request> :gcp.storage.control.v2/ListFoldersRequest — Request message for ListFolders.
 
+Returns:
+  lazy-seq of :gcp.storage.control.v2/Folder.
+
 Examples:
   ;; List folders in a hierarchical namespace bucket with a prefix
   (gcp.storage-control/list-folders {:request {:parent \"projects/_/buckets/my-bucket\" :prefix \"folder-prefix/\"}})
@@ -1084,6 +1035,7 @@ See Also:
   Validate:     (gcp.storage-control/discover :validate 'list-folders [...])
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/ListFolders {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/Folder {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/ListFoldersRequest {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/ListFolders)
                 (gcp.global/explain :gcp.storage-control.core/ListFolders <args>)
@@ -1120,6 +1072,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/ListIntelligenceFindingRevisions — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/ListIntelligenceFindingRevisions} (opt), :request :gcp.storage.control.v2/ListIntelligenceFindingRevisionsRequest (req)}
   <request> :gcp.storage.control.v2/ListIntelligenceFindingRevisionsRequest — Request message to list `IntelligenceFindingRevision` resources associated with a project.
 
+Returns:
+  lazy-seq of :gcp.storage.control.v2/IntelligenceFindingRevision.
+
 Examples:
   ;; List intelligence finding revisions with page size limit
   (gcp.storage-control/list-intelligence-finding-revisions
@@ -1130,6 +1085,7 @@ See Also:
   Validate:     (gcp.storage-control/discover :validate 'list-intelligence-finding-revisions [...])
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/ListIntelligenceFindingRevisions {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/IntelligenceFindingRevision {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/ListIntelligenceFindingRevisionsRequest {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/ListIntelligenceFindingRevisions)
                 (gcp.global/explain :gcp.storage-control.core/ListIntelligenceFindingRevisions <args>)
@@ -1151,7 +1107,7 @@ Preferred:
   (gcp.storage-control/list-intelligence-findings nil {:parent \"projects/my-project/locations/global\", :pageSize 50})
 
 Pitfalls:
-  - Returns a paged result iterable; pass :pageToken from previous responses to iterate through results.
+  - Returns a lazy sequence of IntelligenceFinding maps that automatically paginates across pages.
 
 Arities:
   1 arg:
@@ -1165,6 +1121,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/ListIntelligenceFindings — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/ListIntelligenceFindings} (opt), :request :gcp.storage.control.v2/ListIntelligenceFindingsRequest (req)}
   <request> :gcp.storage.control.v2/ListIntelligenceFindingsRequest — Request message to list `IntelligenceFinding` resources associated with a project.
 
+Returns:
+  lazy-seq of :gcp.storage.control.v2/IntelligenceFinding.
+
 Examples:
   ;; List intelligence findings for a location in a project using a request map
   (gcp.storage-control/list-intelligence-findings {:parent \"projects/my-project/locations/global\"})
@@ -1177,6 +1136,7 @@ See Also:
   Validate:     (gcp.storage-control/discover :validate 'list-intelligence-findings [...])
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/ListIntelligenceFindings {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/IntelligenceFinding {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/ListIntelligenceFindingsRequest {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/ListIntelligenceFindings)
                 (gcp.global/explain :gcp.storage-control.core/ListIntelligenceFindings <args>)
@@ -1213,6 +1173,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/ListManagedFolders — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/ListManagedFolders} (opt), :request :gcp.storage.control.v2/ListManagedFoldersRequest (req)}
   <request> :gcp.storage.control.v2/ListManagedFoldersRequest — Request message for ListManagedFolders.
 
+Returns:
+  lazy-seq of :gcp.storage.control.v2/ManagedFolder.
+
 Examples:
   ;; List managed folders in a bucket
   (gcp.storage-control/list-managed-folders {:parent \"projects/_/buckets/my-bucket\"})
@@ -1224,6 +1187,7 @@ See Also:
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/ListManagedFolders {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/ListManagedFoldersRequest {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/ManagedFolder {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/ListManagedFolders)
                 (gcp.global/explain :gcp.storage-control.core/ListManagedFolders <args>)
   Dev Knowledge API (if gcp/developer-knowledge is on classpath):
@@ -1258,6 +1222,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/ListRapidCaches — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/ListRapidCaches} (opt), :request :gcp.storage.control.v2/ListRapidCachesRequest (req)}
   <request> :gcp.storage.control.v2/ListRapidCachesRequest — Request message for ListRapidCaches.
 
+Returns:
+  lazy-seq of :gcp.storage.control.v2/RapidCache.
+
 Examples:
   ;; List rapid caches for a bucket using default client
   (gcp.storage-control/list-rapid-caches {:parent \"projects/my-project/buckets/my-bucket\"})
@@ -1270,6 +1237,7 @@ See Also:
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/ListRapidCaches {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/ListRapidCachesRequest {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/RapidCache {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/ListRapidCaches)
                 (gcp.global/explain :gcp.storage-control.core/ListRapidCaches <args>)
   Dev Knowledge API (if gcp/developer-knowledge is on classpath):
@@ -1419,8 +1387,8 @@ See Also:
 Semantics: Sync/Blocking · Admin/IAM
 
 Preferred:
-  (gcp.storage-control/set-iam-policy {:request (com.google.iam.v1.SetIamPolicyRequest/getDefaultInstance)})
-  (gcp.storage-control/set-iam-policy {:endpoint \"storage.googleapis.com:443\"} (com.google.iam.v1.SetIamPolicyRequest/getDefaultInstance))
+  (gcp.storage-control/set-iam-policy {:resource \"projects/_/buckets/my-bucket\" :policy {:version 1 :etag \"\" :bindings [{:role \"roles/storage.objectViewer\" :members [\"user:alice@example.com\"]}]}})
+  (gcp.storage-control/set-iam-policy nil {:resource \"projects/_/buckets/my-bucket\" :policy {:version 1 :etag \"\" :bindings [{:role \"roles/storage.objectViewer\" :members [\"user:alice@example.com\"]}]}})
 
 Pitfalls:
   - Resource paths in the request must be formatted as `projects/_/buckets/{bucket}` for buckets, or `projects/_/buckets/{bucket}/managedFolders/{managedFolder}` for managed folders.
@@ -1435,17 +1403,26 @@ Arities:
 
 Parameters:
   <client>  :gcp.storage-control.core/client — A StorageControlClient instance, StorageControlSettings map/instance, or nil for the default client.
-  <cmd>     :gcp.storage-control.core/SetIamPolicy — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/SetIamPolicy} (opt), :request \"not an instance of com.google.iam.v1.SetIamPolicyRequest\" (req)}
-  <request> [:fn {:error/message \"not an instance of com.google.iam.v1.SetIamPolicyRequest\", :gcp/outer-type :scalar} (fn [v] (instance? com.google.iam.v1.SetIamPolicyRequest v))]
+  <cmd>     :gcp.storage-control.core/SetIamPolicy — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/SetIamPolicy} (opt), :request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest (req)}
+  <request> :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest
+
+Returns:
+  :gcp.foreign.com.google.iam.v1/Policy.
 
 Examples:
-  ;; Set IAM policy using a command map containing a request object
+  ;; Set IAM policy for a Cloud Storage bucket
   (gcp.storage-control/set-iam-policy
-    {:request (com.google.iam.v1.SetIamPolicyRequest/getDefaultInstance)})
+    {:resource \"projects/_/buckets/my-bucket\"
+     :policy {:version 1
+              :etag \"\"
+              :bindings [{:role \"roles/storage.objectViewer\"
+                          :members [\"user:alice@example.com\"]}]}})
 
 See Also:
   Validate:     (gcp.storage-control/discover :validate 'set-iam-policy [...])
-  Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/SetIamPolicy {:depth 2})
+  Schemas:      (gcp.storage-control/discover :schema :gcp.foreign.com.google.iam.v1/Policy {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage-control.core/SetIamPolicy {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/SetIamPolicy)
                 (gcp.global/explain :gcp.storage-control.core/SetIamPolicy <args>)
@@ -1482,6 +1459,9 @@ Parameters:
   <cmd>     :gcp.storage-control.core/SummarizeIntelligenceFindings — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/SummarizeIntelligenceFindings} (opt), :request :gcp.storage.control.v2/SummarizeIntelligenceFindingsRequest (req)}
   <request> :gcp.storage.control.v2/SummarizeIntelligenceFindingsRequest — Request message to summarize the intelligence findings for the specified scope (organization, folder or project).
 
+Returns:
+  lazy-seq of :gcp.storage.control.v2/FindingSummary.
+
 Examples:
   ;; Summarize intelligence findings for a project scope
   (gcp.storage-control/summarize-intelligence-findings
@@ -1493,6 +1473,7 @@ See Also:
   Validate:     (gcp.storage-control/discover :validate 'summarize-intelligence-findings [...])
   Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/SummarizeIntelligenceFindings {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage.control.v2/FindingSummary {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage.control.v2/SummarizeIntelligenceFindingsRequest {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/SummarizeIntelligenceFindings)
                 (gcp.global/explain :gcp.storage-control.core/SummarizeIntelligenceFindings <args>)
@@ -1510,11 +1491,10 @@ See Also:
 Semantics: Sync/Blocking · Read-only
 
 Preferred:
-  (gcp.storage-control/test-iam-permissions {:request (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket\") (.addPermissions \"storage.buckets.get\") (.build))})
-  (gcp.storage-control/test-iam-permissions nil (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket\") (.addPermissions \"storage.buckets.get\") (.build)))
+  (gcp.storage-control/test-iam-permissions {:resource \"projects/_/buckets/sample-bucket\" :permissions [\"storage.buckets.get\"]})
+  (gcp.storage-control/test-iam-permissions nil {:resource \"projects/_/buckets/sample-bucket\" :permissions [\"storage.buckets.get\"]})
 
 Pitfalls:
-  - :request requires an explicit `com.google.iam.v1.TestIamPermissionsRequest` Java object instance rather than a plain Clojure map.
   - Resource names must follow `projects/_/buckets/{bucket}`, `projects/_/buckets/{bucket}/objects/{object}`, or `projects/_/buckets/{bucket}/managedFolders/{managedFolder}` format.
   - Wildcard characters (such as `*` or `storage.*`) are not supported in permission names.
 
@@ -1527,18 +1507,28 @@ Arities:
 
 Parameters:
   <client>  :gcp.storage-control.core/client — A StorageControlClient instance, StorageControlSettings map/instance, or nil for the default client.
-  <cmd>     :gcp.storage-control.core/TestIamPermissions — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/TestIamPermissions} (opt), :request \"not an instance of com.google.iam.v1.TestIamPermissionsRequest\" (req)}
-  <request> [:fn {:error/message \"not an instance of com.google.iam.v1.TestIamPermissionsRequest\", :gcp/outer-type :scalar} (fn [v] (instance? com.google.iam.v1.TestIamPermissionsRequest v))]
+  <cmd>     :gcp.storage-control.core/TestIamPermissions — {:client :gcp.storage-control.core/client (opt), :op {:= :gcp.storage-control.core/TestIamPermissions} (opt), :request :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest (req)}
+  <request> :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest
+
+Returns:
+  :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse.
 
 Examples:
-  ;; Test IAM permissions on a Cloud Storage bucket using a command map
-  (gcp.storage-control/test-iam-permissions {:request (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket\") (.addPermissions \"storage.buckets.get\") (.build))})
+  ;; Test IAM permissions on a Cloud Storage bucket
+  (gcp.storage-control/test-iam-permissions
+    {:resource \"projects/_/buckets/sample-bucket\"
+     :permissions [\"storage.buckets.get\"]})
   ;; Test IAM permissions specifying a client argument
-  (gcp.storage-control/test-iam-permissions nil (-> (com.google.iam.v1.TestIamPermissionsRequest/newBuilder) (.setResource \"projects/_/buckets/sample-bucket/objects/sample-object\") (.addPermissions \"storage.objects.get\") (.build)))
+  (gcp.storage-control/test-iam-permissions
+    nil
+    {:resource \"projects/_/buckets/sample-bucket/objects/sample-object\"
+     :permissions [\"storage.objects.get\"]})
 
 See Also:
   Validate:     (gcp.storage-control/discover :validate 'test-iam-permissions [...])
-  Schemas:      (gcp.storage-control/discover :schema :gcp.storage-control.core/TestIamPermissions {:depth 2})
+  Schemas:      (gcp.storage-control/discover :schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse {:depth 2})
+                (gcp.storage-control/discover :schema :gcp.storage-control.core/TestIamPermissions {:depth 2})
                 (gcp.storage-control/discover :schema :gcp.storage-control.core/client {:depth 2})
                 (gcp.global/get-schema :gcp.storage-control.core/TestIamPermissions)
                 (gcp.global/explain :gcp.storage-control.core/TestIamPermissions <args>)
