@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.tasks
-  {:gcp.dev/facade-hash "214b8530-57a5-5f7f-9914-fcc54c2370b0"}
+  {:gcp.dev/facade-hash "302ef299-63cf-53b9-b005-9786ba1d3303"}
   (:require
    [gcp.tasks.core :as core]
    [gcp.global.discovery :as discovery]
@@ -745,7 +745,7 @@ See Also:
 #! TASKS
 
 (defn batch-create-tasks-async
-  "Creates a batch of tasks and adds them to a queue asynchronously, returning an OperationFuture.
+  "Creates a batch of tasks and adds them to a queue asynchronously, returning a wrapped OperationFuture that yields the batch response as EDN on @fut.
 
 Semantics: Async · Create/Write
 
@@ -780,7 +780,7 @@ See Also:
   (core/execute! (core/->BatchCreateTasksAsync (vec args))))
 
 (defn batch-delete-tasks-async
-  "Deletes a batch of tasks asynchronously. Returns a long-running operation future.
+  "Deletes a batch of tasks asynchronously, returning a wrapped OperationFuture (@fut yields nil).
 
 Semantics: Async · Destructive
 
@@ -791,6 +791,7 @@ Preferred:
 Pitfalls:
   - This is a non-atomic operation: deletion failure for some tasks can still succeed for others.
   - A maximum of 1000 tasks can be deleted in a single batch.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:

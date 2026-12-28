@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.jobs
-  {:gcp.dev/facade-hash "3e55fbb7-086c-546b-b6d3-0501fbf4ae2e"}
+  {:gcp.dev/facade-hash "26241fe8-7faa-5125-aa5c-8497677c5d97"}
   (:require
    [gcp.run.jobs.core :as core]
    [gcp.global.discovery :as discovery]
@@ -153,13 +153,13 @@ See Also:
 #! JOBS
 
 (defn create-job-async
-  "Asynchronously creates a new Cloud Run Job in the specified parent location.
+  "Asynchronously creates a new Cloud Run Job in the specified parent location, returning a wrapped OperationFuture that yields the created job as EDN on @fut.
 
 Semantics: Async · Create/Write
 
 Pitfalls:
-  - Returns a long-running OperationFuture; dereference with `.get` to await completion and obtain the created Job.
   - Cancelling local polling via `cancel(boolean)` does not cancel the server-side job creation operation.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -177,11 +177,12 @@ Returns:
   :gcp.run.v2/Job — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.run.v2/Job).
 
 Examples:
-  ;; Asynchronously create a Cloud Run job using a request map
-  (gcp.run.jobs/create-job-async {:parent \"projects/my-project/locations/us-central1\"
-                                   :jobId \"my-job\"
-                                   :job {:template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello:latest\"}]}}}})
-  ;; => #object[com.google.api.gax.longrunning.OperationFuture]
+  ;; Asynchronously create a Cloud Run job and dereference the wrapped OperationFuture
+  @(gcp.run.jobs/create-job-async
+     {:parent \"projects/my-project/locations/us-central1\"
+      :jobId \"my-job\"
+      :job {:template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello:latest\"}]}}}})
+  ;; => EDN Job map
 
 See Also:
   Validate:     (gcp.run.jobs/discover :validate 'create-job-async [...])
@@ -199,7 +200,7 @@ See Also:
   (core/execute! (core/->CreateJobAsync (vec args))))
 
 (defn delete-job-async
-  "Deletes a Job asynchronously, returning an OperationFuture that polls for completion.
+  "Deletes a Job asynchronously, returning a wrapped OperationFuture that yields the deleted job as EDN on @fut.
 
 Semantics: Async · Destructive
 
@@ -334,7 +335,7 @@ See Also:
   (core/execute! (core/->ListJobs (vec args))))
 
 (defn run-job-async
-  "Triggers creation of a new Execution of a Job asynchronously, returning an OperationFuture.
+  "Triggers creation of a new Execution of a Job asynchronously, returning a wrapped OperationFuture that yields the execution as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
@@ -343,8 +344,8 @@ Preferred:
   (gcp.run.jobs/run-job-async {:name \"projects/my-project/locations/us-central1/jobs/my-job\"})
 
 Pitfalls:
-  - Long-running operation: get() on the returned operation polls for completion and may throw ExecutionException or CancellationException.
   - The name parameter must be the fully qualified job name: projects/{project}/locations/{location}/jobs/{job}.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -386,7 +387,7 @@ See Also:
   (core/execute! (core/->RunJobAsync (vec args))))
 
 (defn update-job-async
-  "Asynchronously updates a Cloud Run Job, returning a long-running operation future that resolves when the update completes.
+  "Asynchronously updates a Cloud Run Job, returning a wrapped OperationFuture that yields the updated job as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
@@ -395,9 +396,9 @@ Preferred:
   (gcp.run.jobs/update-job-async nil {:job {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/job:1.0\"}]}}}})
 
 Pitfalls:
-  - Returns an OperationFuture for a long-running operation; call deref or .get on the result to await completion.
   - The :job map requires a nested :template specification (ExecutionTemplate).
   - Use camelCase EDN map keys such as :allowMissing and :validateOnly.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:

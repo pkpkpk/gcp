@@ -16,21 +16,21 @@
    {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
     :method "createPrincipalAccessBoundaryPolicyAsync"},
    :summary
-   "Creates a principal access boundary policy asynchronously, returning a long-running operation future.",
-   :pitfalls
-   ["The parent must be formatted as `organizations/{organization_id}/locations/{location}`."
-    "The principalAccessBoundaryPolicyId must match the pattern `/[a-z][a-z0-9-\\.]{2,62}/`."],
+   "Creates a principal access boundary policy asynchronously, returning a wrapped OperationFuture that yields the created policy as EDN on @fut.",
    :preferred
    ["(gcp.iam-policy.principal-access-boundary-policies/create-principal-access-boundary-policy-async {:request {:parent \"organizations/123456/locations/global\" :principalAccessBoundaryPolicyId \"my-policy-id\" :principalAccessBoundaryPolicy {}}})"
     "(gcp.iam-policy.principal-access-boundary-policies/create-principal-access-boundary-policy-async nil {:parent \"organizations/123456/locations/global\" :principalAccessBoundaryPolicyId \"my-policy-id\" :principalAccessBoundaryPolicy {}})"],
-   :examples-code
-   [";; Create a principal access boundary policy asynchronously"
-    "(gcp.iam-policy.principal-access-boundary-policies/create-principal-access-boundary-policy-async\n  {:request {:parent \"organizations/123456/locations/global\"\n             :principalAccessBoundaryPolicyId \"my-policy-id\"\n             :principalAccessBoundaryPolicy {:displayName \"My Policy\"}}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["The parent must be formatted as `organizations/{organization_id}/locations/{location}`."
+    "The principalAccessBoundaryPolicyId must match the pattern `/[a-z][a-z0-9-\\.]{2,62}/`."],
+   :examples-code
+   [";; Create a principal access boundary policy asynchronously"
+    "(gcp.iam-policy.principal-access-boundary-policies/create-principal-access-boundary-policy-async\n  {:request {:parent \"organizations/123456/locations/global\"\n             :principalAccessBoundaryPolicyId \"my-policy-id\"\n             :principalAccessBoundaryPolicy {:displayName \"My Policy\"}}})"]},
   gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async
   {:cmd
    :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync,
@@ -42,18 +42,20 @@
    {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
     :method "deletePrincipalAccessBoundaryPolicyAsync"},
    :summary
-   "Deletes a principal access boundary policy asynchronously, returning an OperationFuture.",
+   "Deletes a principal access boundary policy asynchronously, returning a wrapped OperationFuture (@fut yields nil).",
    :preferred
    ["(gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async {:request {:name \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\"}})"
     "(gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\")"],
-   :examples-code
-   [";; Delete a principal access boundary policy asynchronously by name\n(gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\")"
-    ";; Delete a principal access boundary policy with options\n(gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async {:request {:name \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\" :force true :validateOnly false}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Delete a principal access boundary policy asynchronously by name\n(gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\")"
+    ";; Delete a principal access boundary policy with options\n(gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async {:request {:name \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\" :force true :validateOnly false}})"]},
   gcp.iam-policy.principal-access-boundary-policies/get-principal-access-boundary-policy
   {:cmd
    :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy,
@@ -127,18 +129,18 @@
    {:class "com.google.iam.v3.PrincipalAccessBoundaryPoliciesClient",
     :method "updatePrincipalAccessBoundaryPolicyAsync"},
    :summary
-   "Updates a principal access boundary policy asynchronously, returning a long-running operation future.",
+   "Updates a principal access boundary policy asynchronously, returning a wrapped OperationFuture that yields the updated policy as EDN on @fut.",
    :preferred
    ["(gcp.iam-policy.principal-access-boundary-policies/update-principal-access-boundary-policy-async {:request {:principalAccessBoundaryPolicy {:name \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\"}}})"],
-   :examples-code
-   [";; Update a principal access boundary policy asynchronously\n(gcp.iam-policy.principal-access-boundary-policies/update-principal-access-boundary-policy-async {:request {:principalAccessBoundaryPolicy {:name \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\"} :validateOnly true}})"
-    ";; Update using an explicit client and request map\n(gcp.iam-policy.principal-access-boundary-policies/update-principal-access-boundary-policy-async nil {:principalAccessBoundaryPolicy {:name \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\"}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :examples-code
+   [";; Update a principal access boundary policy asynchronously\n(gcp.iam-policy.principal-access-boundary-policies/update-principal-access-boundary-policy-async {:request {:principalAccessBoundaryPolicy {:name \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\"} :validateOnly true}})"
+    ";; Update using an explicit client and request map\n(gcp.iam-policy.principal-access-boundary-policies/update-principal-access-boundary-policy-async nil {:principalAccessBoundaryPolicy {:name \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\"}})"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "03299759-9805-5e70-be1d-4ad46c9616ea"}}
+  :hash "3973349b-19b7-5d5f-bbe6-47006be4a378"}}

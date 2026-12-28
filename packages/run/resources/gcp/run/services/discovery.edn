@@ -15,16 +15,16 @@
    {:class "com.google.cloud.run.v2.ServicesClient",
     :method "createServiceAsync"},
    :summary
-   "Creates a new Cloud Run Service asynchronously, returning an OperationFuture.",
+   "Creates a new Cloud Run Service asynchronously, returning a wrapped OperationFuture that yields the created service as EDN on @fut.",
    :preferred
    ["(gcp.run.services/create-service-async {:request {:parent \"projects/my-project/locations/us-central1\" :service {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}}})"],
-   :examples-code
-   [";; Create a Cloud Run service asynchronously\n(gcp.run.services/create-service-async {:request {:parent \"projects/my-project/locations/us-central1\" :service {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :examples-code
+   [";; Create a Cloud Run service asynchronously\n(gcp.run.services/create-service-async {:request {:parent \"projects/my-project/locations/us-central1\" :service {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}}})"]},
   gcp.run.services/delete-service-async
   {:cmd :gcp.run.services.core/DeleteServiceAsync,
    :group :services,
@@ -37,18 +37,18 @@
    {:class "com.google.cloud.run.v2.ServicesClient",
     :method "deleteServiceAsync"},
    :summary
-   "Deletes a Cloud Run Service asynchronously, stopping traffic and removing all revisions.",
+   "Deletes a Cloud Run Service asynchronously, stopping traffic and removing all revisions, returning a wrapped OperationFuture that yields the deleted service as EDN on @fut.",
    :preferred
    ["(gcp.run.services/delete-service-async \"projects/my-project/locations/us-central1/services/my-service\")"
     "(gcp.run.services/delete-service-async nil {:name \"projects/my-project/locations/us-central1/services/my-service\"})"],
-   :examples-code
-   [";; Delete a Service by its resource name\n(gcp.run.services/delete-service-async \"projects/my-project/locations/us-central1/services/my-service\")"
-    ";; Delete a Service using a request map with validation flag\n(gcp.run.services/delete-service-async {:name \"projects/my-project/locations/us-central1/services/my-service\" :validateOnly true})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :examples-code
+   [";; Delete a Service by its resource name\n(gcp.run.services/delete-service-async \"projects/my-project/locations/us-central1/services/my-service\")"
+    ";; Delete a Service using a request map with validation flag\n(gcp.run.services/delete-service-async {:name \"projects/my-project/locations/us-central1/services/my-service\" :validateOnly true})"]},
   gcp.run.services/get-iam-policy
   {:cmd :gcp.run.services.core/GetIamPolicy,
    :group :iam-policy,
@@ -153,23 +153,23 @@
    {:class "com.google.cloud.run.v2.ServicesClient",
     :method "updateServiceAsync"},
    :summary
-   "Updates a Cloud Run service asynchronously, returning a long-running operation future.",
-   :pitfalls
-   ["Returns a Java OperationFuture; call `.get` to wait for completion or dereference results."
-    "Requires `:template` within the `:service` request map."
-    "If `:allowMissing` is set to true, the caller must have `run.services.create` permission in addition to update permissions."],
+   "Updates a Cloud Run service asynchronously, returning a wrapped OperationFuture that yields the updated service as EDN on @fut.",
    :preferred
    ["(gcp.run.services/update-service-async {:request {:service {:name \"projects/my-project/locations/us-central1/services/my-service\" :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}} :allowMissing true}})"
     "(gcp.run.services/update-service-async nil {:service {:name \"projects/my-project/locations/us-central1/services/my-service\" :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}})"],
-   :examples-code
-   [";; Update a service asynchronously with fallback creation if missing\n(gcp.run.services/update-service-async\n  {:request {:service {:name \"projects/my-project/locations/us-central1/services/my-service\"\n                       :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}\n             :allowMissing true}})"
-    ";; Update a service using default client (arity 2)\n(gcp.run.services/update-service-async\n  nil\n  {:service {:name \"projects/my-project/locations/us-central1/services/my-service\"\n             :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Requires `:template` within the `:service` request map."
+    "If `:allowMissing` is set to true, the caller must have `run.services.create` permission in addition to update permissions."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Update a service asynchronously with fallback creation if missing\n(gcp.run.services/update-service-async\n  {:request {:service {:name \"projects/my-project/locations/us-central1/services/my-service\"\n                       :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}\n             :allowMissing true}})"
+    ";; Update a service using default client (arity 2)\n(gcp.run.services/update-service-async\n  nil\n  {:service {:name \"projects/my-project/locations/us-central1/services/my-service\"\n             :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}})"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "33d6650d-3af7-5690-a206-c83a02df705e"}}
+  :hash "00ef0336-3404-5d94-8d7e-ff36fefc719d"}}

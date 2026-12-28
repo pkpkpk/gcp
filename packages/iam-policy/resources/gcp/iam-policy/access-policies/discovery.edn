@@ -15,20 +15,20 @@
    {:class "com.google.iam.v3.AccessPoliciesClient",
     :method "createAccessPolicyAsync"},
    :summary
-   "Asynchronously creates an access policy resource and returns a long-running operation future.",
-   :pitfalls
-   ["Returns a Google GAX OperationFuture; dereference or call .get() to await completion."
-    "Operation failures surface as ExecutionException wrapping ApiException when resolving the future."],
+   "Asynchronously creates an access policy resource, returning a wrapped OperationFuture that yields the created policy as EDN on @fut.",
    :preferred
    ["(gcp.iam-policy.access-policies/create-access-policy-async {:request {:parent \"projects/my-project/locations/global\" :accessPolicyId \"my-policy\" :accessPolicy {:displayName \"My Policy\"}}})"
     "(gcp.iam-policy.access-policies/create-access-policy-async nil {:parent \"projects/my-project/locations/global\" :accessPolicyId \"my-policy\" :accessPolicy {:displayName \"My Policy\"}})"],
-   :examples-code
-   [";; Asynchronously create an access policy with a command map\n(gcp.iam-policy.access-policies/create-access-policy-async\n  {:request {:parent \"projects/my-project/locations/global\"\n             :accessPolicyId \"my-policy\"\n             :accessPolicy {:displayName \"My Policy\"}}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Operation failures surface as ExecutionException wrapping ApiException when resolving the future."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Asynchronously create an access policy with a command map\n(gcp.iam-policy.access-policies/create-access-policy-async\n  {:request {:parent \"projects/my-project/locations/global\"\n             :accessPolicyId \"my-policy\"\n             :accessPolicy {:displayName \"My Policy\"}}})"]},
   gcp.iam-policy.access-policies/delete-access-policy-async
   {:cmd :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync,
    :group :access-policies,
@@ -38,22 +38,24 @@
    :java/method
    {:class "com.google.iam.v3.AccessPoliciesClient",
     :method "deleteAccessPolicyAsync"},
-   :summary "Deletes an access policy asynchronously.",
-   :pitfalls
-   ["Destructive operation: permanently deletes the target access policy."
-    "If the access policy still has associated PolicyBindings, deletion fails unless :force is set to true."
-    "If :etag is provided, it must match the server's current etag or the operation will fail."],
+   :summary
+   "Deletes an access policy asynchronously, returning a wrapped OperationFuture (@fut yields nil).",
    :preferred
    ["(gcp.iam-policy.access-policies/delete-access-policy-async \"projects/my-project/locations/global/accessPolicies/12345\")"
     "(gcp.iam-policy.access-policies/delete-access-policy-async {:name \"projects/my-project/locations/global/accessPolicies/12345\", :force true})"],
-   :examples-code
-   [";; Asynchronously delete an access policy by name\n(gcp.iam-policy.access-policies/delete-access-policy-async \"projects/my-project/locations/global/accessPolicies/12345\")"
-    ";; Force delete an access policy with etag validation\n(gcp.iam-policy.access-policies/delete-access-policy-async {:name \"projects/my-project/locations/global/accessPolicies/12345\", :etag \"1a2b3c4d\", :force true})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Destructive operation: permanently deletes the target access policy."
+    "If the access policy still has associated PolicyBindings, deletion fails unless :force is set to true."
+    "If :etag is provided, it must match the server's current etag or the operation will fail."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Asynchronously delete an access policy by name\n(gcp.iam-policy.access-policies/delete-access-policy-async \"projects/my-project/locations/global/accessPolicies/12345\")"
+    ";; Force delete an access policy with etag validation\n(gcp.iam-policy.access-policies/delete-access-policy-async {:name \"projects/my-project/locations/global/accessPolicies/12345\", :etag \"1a2b3c4d\", :force true})"]},
   gcp.iam-policy.access-policies/get-access-policy
   {:cmd :gcp.iam-policy.access-policies.core/GetAccessPolicy,
    :group :access-policies,
@@ -126,22 +128,22 @@
    {:class "com.google.iam.v3.AccessPoliciesClient",
     :method "updateAccessPolicyAsync"},
    :summary
-   "Asynchronously updates an access policy. Returns a long-running OperationFuture.",
-   :pitfalls
-   ["Returns an OperationFuture that must be dereferenced or polled for completion."
-    "If etag is provided in accessPolicy, it must match the server's current etag to prevent concurrent edit conflicts."],
+   "Asynchronously updates an access policy, returning a wrapped OperationFuture that yields the updated policy as EDN on @fut.",
    :preferred
    ["(gcp.iam-policy.access-policies/update-access-policy-async {:accessPolicy {:displayName \"Updated Policy\", :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}})"
     "(gcp.iam-policy.access-policies/update-access-policy-async nil {:accessPolicy {:displayName \"Updated Policy\", :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}})"],
-   :examples-code
-   [";; Asynchronously update an access policy's display name\n(gcp.iam-policy.access-policies/update-access-policy-async\n {:accessPolicy {:displayName \"New Display Name\"\n                :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}})"
-    ";; Validate the update request without applying changes\n(gcp.iam-policy.access-policies/update-access-policy-async\n nil\n {:accessPolicy {:displayName \"Preview Name\"\n                :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}\n  :validateOnly true})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["If etag is provided in accessPolicy, it must match the server's current etag to prevent concurrent edit conflicts."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Asynchronously update an access policy's display name\n(gcp.iam-policy.access-policies/update-access-policy-async\n {:accessPolicy {:displayName \"New Display Name\"\n                :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}})"
+    ";; Validate the update request without applying changes\n(gcp.iam-policy.access-policies/update-access-policy-async\n nil\n {:accessPolicy {:displayName \"Preview Name\"\n                :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}\n  :validateOnly true})"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0b265583-ee3e-5074-a859-8cca253f0bba"}}
+  :hash "192e5ff6-d2a0-56d9-b568-3c1eff79d7d9"}}

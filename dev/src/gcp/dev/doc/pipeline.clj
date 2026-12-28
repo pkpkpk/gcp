@@ -690,6 +690,8 @@
   (let [cmd       (:cmd joined-op)
         facade-s  (:facade cmd)
         facade-ns (namespace facade-s)
+        async-op? (or (contains? (:semantics cmd) :async)
+                      (string/ends-with? (name facade-s) "-async"))
         req-str   (when (seq (:request-docs joined-op))
                     (bounded-pr-str (:request-docs joined-op) 2500))
         pre-str   (when (seq (:raw-pre-blocks joined-op))
@@ -724,6 +726,13 @@
          "- Use exact camelCase EDN map keys and enum strings from the schemas.\n"
          "- Omit optional keys you do not set rather than passing nil.\n"
          "- Do NOT emit Java builders, setters, try-with-resources, or checked exceptions.\n"
+         (when async-op?
+           (str "- ASYNC LRO OP: Returns a wrapped OperationFuture (gcp.global/wrap-operation-future) "
+                "implementing IDeref, IBlockingDeref, IPending, java.util.concurrent.Future, and gcp.global/IOperationFuture.\n"
+                "  * Prefer @fut or (deref fut timeout-ms ::timeout) over .get; NEVER describe it as a raw Java/GAX OperationFuture or emit (.get fut) / (-> ... .get).\n"
+                "  * @fut yields EDN (or nil for com.google.protobuf.Empty LROs such as delete-* / batch-delete-*).\n"
+                "  * Access operation metadata/name via gcp.global/operation-metadata, gcp.global/peek-operation-metadata, and gcp.global/operation-name (raw Java handle via gcp.global/operation-future).\n"
+                "  * Failures throw ExecutionException; unwrap the underlying ApiException with (ex-cause e).\n"))
          (when feedback
            (str "\nPrevious attempt failed verification/QA. Fix ALL of these issues:\n" feedback "\n")))))
 

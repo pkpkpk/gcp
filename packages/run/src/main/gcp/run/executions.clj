@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.executions
-  {:gcp.dev/facade-hash "0544985a-00d6-56a1-880a-d98a65042013"}
+  {:gcp.dev/facade-hash "01941113-447d-5d30-b596-56a31afa9076"}
   (:require
    [gcp.run.executions.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,7 +22,7 @@
 #! EXECUTIONS
 
 (defn cancel-execution-async
-  "Cancels an Execution asynchronously and returns an OperationFuture.
+  "Cancels an Execution asynchronously, returning a wrapped OperationFuture that yields the cancelled execution as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
@@ -70,7 +70,7 @@ See Also:
   (core/execute! (core/->CancelExecutionAsync (vec args))))
 
 (defn delete-execution-async
-  "Deletes an Execution asynchronously, returning an OperationFuture that polls for completion.
+  "Deletes an Execution asynchronously, returning a wrapped OperationFuture that yields the deleted execution as EDN on @fut.
 
 Semantics: Async · Destructive
 

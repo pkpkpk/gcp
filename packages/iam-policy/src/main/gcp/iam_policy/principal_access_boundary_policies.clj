@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.principal-access-boundary-policies
-  {:gcp.dev/facade-hash "1fa1e5b2-4a06-58ec-a4b1-6f3d258c8476"}
+  {:gcp.dev/facade-hash "0286e510-8f48-5a25-8bc8-aa8fc7ac1283"}
   (:require
    [gcp.iam-policy.principal-access-boundary-policies.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,7 +22,7 @@
 #! PAB-POLICIES
 
 (defn create-principal-access-boundary-policy-async
-  "Creates a principal access boundary policy asynchronously, returning a long-running operation future.
+  "Creates a principal access boundary policy asynchronously, returning a wrapped OperationFuture that yields the created policy as EDN on @fut.
 
 Semantics: Async · Create/Write · Admin/IAM
 
@@ -72,13 +72,16 @@ See Also:
   (core/execute! (core/->CreatePrincipalAccessBoundaryPolicyAsync (vec args))))
 
 (defn delete-principal-access-boundary-policy-async
-  "Deletes a principal access boundary policy asynchronously, returning an OperationFuture.
+  "Deletes a principal access boundary policy asynchronously, returning a wrapped OperationFuture (@fut yields nil).
 
 Semantics: Async · Destructive · Admin/IAM
 
 Preferred:
   (gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async {:request {:name \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\"}})
   (gcp.iam-policy.principal-access-boundary-policies/delete-principal-access-boundary-policy-async \"organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy\")
+
+Pitfalls:
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -254,7 +257,7 @@ See Also:
   (core/execute! (core/->SearchPrincipalAccessBoundaryPolicyBindings (vec args))))
 
 (defn update-principal-access-boundary-policy-async
-  "Updates a principal access boundary policy asynchronously, returning a long-running operation future.
+  "Updates a principal access boundary policy asynchronously, returning a wrapped OperationFuture that yields the updated policy as EDN on @fut.
 
 Semantics: Async · Update/Mutate · Admin/IAM
 

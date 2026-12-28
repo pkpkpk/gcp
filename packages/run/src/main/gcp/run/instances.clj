@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.instances
-  {:gcp.dev/facade-hash "312dc35d-765c-5d57-b8aa-a38fd399c6be"}
+  {:gcp.dev/facade-hash "20e172ee-dc03-5459-9d90-ca7f9e79aa1f"}
   (:require
    [gcp.run.instances.core :as core]
    [gcp.global.discovery :as discovery]
@@ -160,7 +160,7 @@ See Also:
 #! INSTANCES
 
 (defn create-instance-async
-  "Asynchronously creates a Cloud Run instance resource, returning a future that yields the created instance upon completion.
+  "Asynchronously creates a Cloud Run instance resource, returning a wrapped OperationFuture that yields the created instance as EDN on @fut.
 
 Semantics: Async · Create/Write
 
@@ -169,8 +169,7 @@ Preferred:
   (gcp.run.instances/create-instance-async nil {:parent \"projects/my-project/locations/us-central1\" :instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})
 
 Pitfalls:
-  - Returns an OperationFuture for tracking the long-running creation process; calling .get() blocks execution.
-  - Operation failures surface as an ExecutionException when awaiting the future result.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -207,7 +206,7 @@ See Also:
   (core/execute! (core/->CreateInstanceAsync (vec args))))
 
 (defn delete-instance-async
-  "Deletes a Cloud Run instance asynchronously, returning a long-running operation future.
+  "Deletes a Cloud Run instance asynchronously, returning a wrapped OperationFuture that yields the deleted instance as EDN on @fut.
 
 Semantics: Async · Destructive
 
@@ -216,8 +215,8 @@ Preferred:
   (gcp.run.instances/delete-instance-async nil {:name \"projects/my-project/locations/us-central1/instances/my-instance\"})
 
 Pitfalls:
-  - Returns a long-running operation; use `get()` on the result or poll completion to verify successful deletion.
   - The :name parameter is required and must follow the full resource path format.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -344,7 +343,7 @@ See Also:
   (core/execute! (core/->ListInstances (vec args))))
 
 (defn start-instance-async
-  "Starts an Instance asynchronously, returning an OperationFuture.
+  "Starts an Instance asynchronously, returning a wrapped OperationFuture that yields the started instance as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
@@ -390,7 +389,7 @@ See Also:
   (core/execute! (core/->StartInstanceAsync (vec args))))
 
 (defn stop-instance-async
-  "Stops an Instance asynchronously, returning an OperationFuture that polls for completion.
+  "Stops an Instance asynchronously, returning a wrapped OperationFuture that yields the stopped instance as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
@@ -438,7 +437,7 @@ See Also:
   (core/execute! (core/->StopInstanceAsync (vec args))))
 
 (defn update-instance-async
-  "Asynchronously updates a Cloud Run Instance and returns a long-running operation future.
+  "Asynchronously updates a Cloud Run Instance, returning a wrapped OperationFuture that yields the updated instance as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
@@ -447,9 +446,8 @@ Preferred:
   (gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})
 
 Pitfalls:
-  - Long-running operation: returns an OperationFuture; call `.get` or handle dereferencing/polling to await completion.
-  - Operation failures throw `ExecutionException` wrapping an `ApiException` upon calling `.get()`.
   - Setting `allowMissing` to true requires `run.instances.create` IAM permissions if the instance does not already exist.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -471,7 +469,6 @@ Examples:
   (gcp.run.instances/update-instance-async {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]} :allowMissing true})
   ;; Asynchronously update an instance with default client explicitly specified
   (gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})
-  |
 
 See Also:
   Validate:     (gcp.run.instances/discover :validate 'update-instance-async [...])

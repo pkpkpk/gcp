@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.worker-pools
-  {:gcp.dev/facade-hash "0c8cdfdf-f80d-55c9-a765-2eb09d6bb000"}
+  {:gcp.dev/facade-hash "1638ecd0-91e8-54fd-8cfb-6bf47d7d582c"}
   (:require
    [gcp.run.worker-pools.core :as core]
    [gcp.global.discovery :as discovery]
@@ -166,7 +166,7 @@ See Also:
 #! WORKER-POOLS
 
 (defn create-worker-pool-async
-  "Creates a new Cloud Run WorkerPool asynchronously, returning a long-running operation future.
+  "Creates a new Cloud Run WorkerPool asynchronously, returning a wrapped OperationFuture that yields the created worker pool as EDN on @fut.
 
 Semantics: Async · Create/Write
 
@@ -175,8 +175,9 @@ Preferred:
   (gcp.run.worker-pools/create-worker-pool-async nil {:parent \"projects/my-project/locations/us-central1\" :workerPoolId \"my-worker-pool\" :workerPool {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}})
 
 Pitfalls:
-  - Returns a long-running operation future; server-side creation continues asynchronously even if local polling is cancelled.
   - The `:workerPool` map requires a `:template` key defining the worker pool revision specification.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
+  - Server-side creation continues asynchronously even if local polling is cancelled.
 
 Arities:
   1 arg:
@@ -216,7 +217,7 @@ See Also:
   (core/execute! (core/->CreateWorkerPoolAsync (vec args))))
 
 (defn delete-worker-pool-async
-  "Deletes a WorkerPool asynchronously, returning an operation future.
+  "Deletes a WorkerPool asynchronously, returning a wrapped OperationFuture that yields the deleted worker pool as EDN on @fut.
 
 Semantics: Async · Destructive
 
@@ -349,7 +350,7 @@ See Also:
   (core/execute! (core/->ListWorkerPools (vec args))))
 
 (defn update-worker-pool-async
-  "Updates a Cloud Run worker pool asynchronously and returns an OperationFuture.
+  "Updates a Cloud Run worker pool asynchronously, returning a wrapped OperationFuture that yields the updated worker pool as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
@@ -358,8 +359,8 @@ Preferred:
   (gcp.run.worker-pools/update-worker-pool-async nil {:workerPool {:name \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\" :template {:containers [{:image \"gcr.io/my-project/my-worker:latest\"}]}}})
 
 Pitfalls:
-  - Asynchronous long-running operation: returns an OperationFuture that must be dereferenced or waited on via .get for completion.
   - Setting allowMissing to true requires 'run.workerpools.create' IAM permission if the target worker pool does not exist.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:

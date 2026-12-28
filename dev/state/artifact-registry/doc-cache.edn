@@ -465,46 +465,6 @@
    :totalInputTokens 1487,
    :totalOutputTokens 0,
    :totalTokens 1487}},
- "033c1214-1341-5ac6-8cfb-d3b6e3da37bb"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary\n \"Imports Yum (RPM) artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.\",\n\n :pitfalls\n [\"Returns an OperationFuture; calling .get() or dereferencing blocks until completion and throws ExecutionException on failure.\",\n  \"Requires both Artifact Registry write permissions on the parent repository and Storage Object Viewer permissions on the source GCS bucket.\"],\n\n :preferred\n [\"(gcp.artifact-registry/import-yum-artifacts-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}})\"\n  \"(gcp.artifact-registry/import-yum-artifacts-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}})\"],\n\n :examples-code\n [\";; Asynchronously import RPM packages from GCS using wildcards\\n(gcp.artifact-registry/import-yum-artifacts-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/packages/*.rpm\\\"]\\n               :useWildcards true}})\" edge]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary\n \"Imports Yum (RPM) artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.\",\n\n :pitfalls\n [\"Returns an OperationFuture; calling .get() or dereferencing blocks until completion and throws ExecutionException on failure.\",\n  \"Requires both Artifact Registry write permissions on the parent repository and Storage Object Viewer permissions on the source GCS bucket.\"],\n\n :preferred\n [\"(gcp.artifact-registry/import-yum-artifacts-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}})\"\n  \"(gcp.artifact-registry/import-yum-artifacts-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}})\"],\n\n :examples-code\n [\";; Asynchronously import RPM packages from GCS using wildcards\\n(gcp.artifact-registry/import-yum-artifacts-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/packages/*.rpm\\\"]\\n               :useWildcards true}})\" edge]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary\n \"Imports Yum (RPM) artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.\",\n\n :pitfalls\n [\"Returns an OperationFuture; calling .get() or dereferencing blocks until completion and throws ExecutionException on failure.\",\n  \"Requires both Artifact Registry write permissions on the parent repository and Storage Object Viewer permissions on the source GCS bucket.\"],\n\n :preferred\n [\"(gcp.artifact-registry/import-yum-artifacts-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}})\"\n  \"(gcp.artifact-registry/import-yum-artifacts-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}})\"],\n\n :examples-code\n [\";; Asynchronously import RPM packages from GCS using wildcards\\n(gcp.artifact-registry/import-yum-artifacts-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/packages/*.rpm\\\"]\\n               :useWildcards true}})\" edge]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sun, 27 Dec 2026 20:50:01 GMT",
-    :server-timing "gfet4t7; dur=8207",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 306,
-   :initialPromptTokenCount 2685,
-   :promptTokenCount 2685,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2685}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 1458,
-   :totalTokenCount 4449},
-  :initialPromptTokenCount 2685,
-  :responseId "8Xkxa-OeCtrhytMP4fSE6QE",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary\n \"Imports Yum (RPM) artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.\",\n\n :pitfalls\n [\"Returns an OperationFuture; calling .get() or dereferencing blocks until completion and throws ExecutionException on failure.\",\n  \"Requires both Artifact Registry write permissions on the parent repository and Storage Object Viewer permissions on the source GCS bucket.\"],\n\n :preferred\n [\"(gcp.artifact-registry/import-yum-artifacts-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}})\"\n  \"(gcp.artifact-registry/import-yum-artifacts-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}})\"],\n\n :examples-code\n [\";; Asynchronously import RPM packages from GCS using wildcards\\n(gcp.artifact-registry/import-yum-artifacts-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/packages/*.rpm\\\"]\\n               :useWildcards true}})\" edge]}\n```"},
  "037f3c69-caaa-5bd1-840b-bdd9d6197999"
  {:answers
   {:has_java_example
@@ -617,33 +577,6 @@
    :totalInputTokens 2129,
    :totalOutputTokens 0,
    :totalTokens 2129}},
- "0552e0ec-fec7-5422-b32f-cfcf36606eca"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Exports an artifact to a Cloud Storage bucket asynchronously, returning an OperationFuture.\"\n :pitfalls [\"Only one of :gcsPath may be present.\"\n            \"Only one of :sourceTag or :sourceVersion may be present.\"\n            \"Requires a valid :repository in the format projects/{project}/locations/{location}/repositories/{repository}.\"]\n :preferred [\"(gcp.artifact-registry/export-artifact-async {:request {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"}})\"]\n :examples-code [\";; Export an artifact using a source version\n(gcp.artifact-registry/export-artifact-async {:request {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :sourceVersion \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"}})\"\n                  \";; Export an artifact with an explicit client and GCS destination path\n(gcp.artifact-registry/export-artifact-async nil {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :sourceTag \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/latest\\\" :gcsPath \\\"my-bucket/path\\\"})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Exports an artifact to a Cloud Storage bucket asynchronously, returning an OperationFuture.\"\n :pitfalls [\"Only one of :gcsPath may be present.\"\n            \"Only one of :sourceTag or :sourceVersion may be present.\"\n            \"Requires a valid :repository in the format projects/{project}/locations/{location}/repositories/{repository}.\"]\n :preferred [\"(gcp.artifact-registry/export-artifact-async {:request {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"}})\"]\n :examples-code [\";; Export an artifact using a source version\n(gcp.artifact-registry/export-artifact-async {:request {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :sourceVersion \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"}})\"\n                  \";; Export an artifact with an explicit client and GCS destination path\n(gcp.artifact-registry/export-artifact-async nil {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :sourceTag \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/latest\\\" :gcsPath \\\"my-bucket/path\\\"})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Exports an artifact to a Cloud Storage bucket asynchronously, returning an OperationFuture.\"\n :pitfalls [\"Only one of :gcsPath may be present.\"\n            \"Only one of :sourceTag or :sourceVersion may be present.\"\n            \"Requires a valid :repository in the format projects/{project}/locations/{location}/repositories/{repository}.\"]\n :preferred [\"(gcp.artifact-registry/export-artifact-async {:request {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"}})\"]\n :examples-code [\";; Export an artifact using a source version\n(gcp.artifact-registry/export-artifact-async {:request {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :sourceVersion \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"}})\"\n                  \";; Export an artifact with an explicit client and GCS destination path\n(gcp.artifact-registry/export-artifact-async nil {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :sourceTag \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/latest\\\" :gcsPath \\\"my-bucket/path\\\"})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 314,
-   :initialPromptTokenCount 2359,
-   :promptTokenCount 2359,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2359}],
-   :serviceTier "standard",
-   :totalTokenCount 2673},
-  :initialPromptTokenCount 2359,
-  :responseId "lnkxa7KTG5D0z7IP-Pbs-Ag",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Exports an artifact to a Cloud Storage bucket asynchronously, returning an OperationFuture.\"\n :pitfalls [\"Only one of :gcsPath may be present.\"\n            \"Only one of :sourceTag or :sourceVersion may be present.\"\n            \"Requires a valid :repository in the format projects/{project}/locations/{location}/repositories/{repository}.\"]\n :preferred [\"(gcp.artifact-registry/export-artifact-async {:request {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"}})\"]\n :examples-code [\";; Export an artifact using a source version\n(gcp.artifact-registry/export-artifact-async {:request {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :sourceVersion \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"}})\"\n                  \";; Export an artifact with an explicit client and GCS destination path\n(gcp.artifact-registry/export-artifact-async nil {:repository \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :sourceTag \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/latest\\\" :gcsPath \\\"my-bucket/path\\\"})\"]}\n```"},
  "05f403ca-c575-597f-a5d7-1a9ea36bf2b6"
  {:answers
   {:preserves_behavior
@@ -697,46 +630,6 @@
    :totalInputTokens 2066,
    :totalOutputTokens 0,
    :totalTokens 2066}},
- "06482432-fae2-5dbd-a48e-f0f3e64b7ec8"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Creates an attachment for an Artifact Registry resource asynchronously. Returns an OperationFuture that resolves to the created attachment once completed.\"\n :pitfalls [\"Returns a long-running OperationFuture; call `.get` to wait for completion and retrieve the created attachment.\"\n            \"Map keys must use exact camelCase keywords (e.g. `:attachmentId`, `:attachmentNamespace`).\"]\n :preferred [\"(gcp.artifact-registry/create-attachment-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\" :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]}})\"\n             \"(gcp.artifact-registry/create-attachment-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\" :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]}}})\"]\n :examples-code [\";; Asynchronously create an attachment and block until completed\\n(-> (gcp.artifact-registry/create-attachment-async\\n      {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n       :attachmentId \\\"sbom-attachment\\\"\\n       :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"\\n                    :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]\\n                    :type \\\"application/vnd.spdx+json\\\"}})\\n    .get)\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Creates an attachment for an Artifact Registry resource asynchronously. Returns an OperationFuture that resolves to the created attachment once completed.\"\n :pitfalls [\"Returns a long-running OperationFuture; call `.get` to wait for completion and retrieve the created attachment.\"\n            \"Map keys must use exact camelCase keywords (e.g. `:attachmentId`, `:attachmentNamespace`).\"]\n :preferred [\"(gcp.artifact-registry/create-attachment-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\" :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]}})\"\n             \"(gcp.artifact-registry/create-attachment-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\" :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]}}})\"]\n :examples-code [\";; Asynchronously create an attachment and block until completed\\n(-> (gcp.artifact-registry/create-attachment-async\\n      {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n       :attachmentId \\\"sbom-attachment\\\"\\n       :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"\\n                    :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]\\n                    :type \\\"application/vnd.spdx+json\\\"}})\\n    .get)\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Creates an attachment for an Artifact Registry resource asynchronously. Returns an OperationFuture that resolves to the created attachment once completed.\"\n :pitfalls [\"Returns a long-running OperationFuture; call `.get` to wait for completion and retrieve the created attachment.\"\n            \"Map keys must use exact camelCase keywords (e.g. `:attachmentId`, `:attachmentNamespace`).\"]\n :preferred [\"(gcp.artifact-registry/create-attachment-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\" :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]}})\"\n             \"(gcp.artifact-registry/create-attachment-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\" :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]}}})\"]\n :examples-code [\";; Asynchronously create an attachment and block until completed\\n(-> (gcp.artifact-registry/create-attachment-async\\n      {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n       :attachmentId \\\"sbom-attachment\\\"\\n       :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"\\n                    :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]\\n                    :type \\\"application/vnd.spdx+json\\\"}})\\n    .get)\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sun, 27 Dec 2026 20:48:50 GMT",
-    :server-timing "gfet4t7; dur=8958",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 490,
-   :initialPromptTokenCount 3276,
-   :promptTokenCount 3276,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3276}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 1534,
-   :totalTokenCount 5300},
-  :initialPromptTokenCount 3276,
-  :responseId "qnkxa-DmAqnjytMPssrgqAY",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary \"Creates an attachment for an Artifact Registry resource asynchronously. Returns an OperationFuture that resolves to the created attachment once completed.\"\n :pitfalls [\"Returns a long-running OperationFuture; call `.get` to wait for completion and retrieve the created attachment.\"\n            \"Map keys must use exact camelCase keywords (e.g. `:attachmentId`, `:attachmentNamespace`).\"]\n :preferred [\"(gcp.artifact-registry/create-attachment-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\" :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]}})\"\n             \"(gcp.artifact-registry/create-attachment-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\" :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]}}})\"]\n :examples-code [\";; Asynchronously create an attachment and block until completed\\n(-> (gcp.artifact-registry/create-attachment-async\\n      {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n       :attachmentId \\\"sbom-attachment\\\"\\n       :attachment {:target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"\\n                    :files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\\\"]\\n                    :type \\\"application/vnd.spdx+json\\\"}})\\n    .get)\"]}\n```"},
  "068a1f1d-4bb5-5784-b830-37ef60b56174"
  {:answers
   {:has_java_example
@@ -1118,33 +1011,6 @@
    :totalInputTokens 1736,
    :totalOutputTokens 0,
    :totalTokens 1736}},
- "09a0e951-ba36-59c6-a320-1b20e13f41f5"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Imports Yum (RPM) artifacts asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.artifact-registry/import-yum-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"\n             \"(gcp.artifact-registry/import-yum-artifacts-async nil {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"]\n :examples-code [\"(gcp.artifact-registry/import-yum-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Imports Yum (RPM) artifacts asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.artifact-registry/import-yum-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"\n             \"(gcp.artifact-registry/import-yum-artifacts-async nil {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"]\n :examples-code [\"(gcp.artifact-registry/import-yum-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Imports Yum (RPM) artifacts asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.artifact-registry/import-yum-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"\n             \"(gcp.artifact-registry/import-yum-artifacts-async nil {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"]\n :examples-code [\"(gcp.artifact-registry/import-yum-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 218,
-   :initialPromptTokenCount 2111,
-   :promptTokenCount 2111,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2111}],
-   :serviceTier "standard",
-   :totalTokenCount 2329},
-  :initialPromptTokenCount 2111,
-  :responseId "lnkxa_6ZG-Hqz7IP8LaF0QI",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Imports Yum (RPM) artifacts asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.artifact-registry/import-yum-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"\n             \"(gcp.artifact-registry/import-yum-artifacts-async nil {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"]\n :examples-code [\"(gcp.artifact-registry/import-yum-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.rpm\\\"]}}})\"]}\n```"},
  "09a7fd19-c158-5f6f-beae-fd4229b4b2a2"
  {:candidates
   [{:content
@@ -2563,46 +2429,6 @@
    :totalInputTokens 1732,
    :totalOutputTokens 0,
    :totalTokens 1732}},
- "1419d2a4-9c13-527e-ae6d-dae44bb81726"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary\n \"Deletes a package and all of its versions and tags. Returns a long-running operation future that completes once the package has been deleted.\"\n :pitfalls\n [\"Destructive operation: permanently deletes the package along with all contained versions and tags.\"\n  \"Returns a GAX OperationFuture object; call .get to block until the operation completes.\"]\n :preferred\n [\"(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n  \"(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]\n :examples-code\n [\";; Delete a package by name string\n(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n  \";; Delete a package via request map\n(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary\n \"Deletes a package and all of its versions and tags. Returns a long-running operation future that completes once the package has been deleted.\"\n :pitfalls\n [\"Destructive operation: permanently deletes the package along with all contained versions and tags.\"\n  \"Returns a GAX OperationFuture object; call .get to block until the operation completes.\"]\n :preferred\n [\"(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n  \"(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]\n :examples-code\n [\";; Delete a package by name string\n(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n  \";; Delete a package via request map\n(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary\n \"Deletes a package and all of its versions and tags. Returns a long-running operation future that completes once the package has been deleted.\"\n :pitfalls\n [\"Destructive operation: permanently deletes the package along with all contained versions and tags.\"\n  \"Returns a GAX OperationFuture object; call .get to block until the operation completes.\"]\n :preferred\n [\"(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n  \"(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]\n :examples-code\n [\";; Delete a package by name string\n(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n  \";; Delete a package via request map\n(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sun, 27 Dec 2026 20:49:26 GMT",
-    :server-timing "gfet4t7; dur=6739",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 285,
-   :initialPromptTokenCount 2178,
-   :promptTokenCount 2178,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2178}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 1193,
-   :totalTokenCount 3656},
-  :initialPromptTokenCount 2178,
-  :responseId "z3kxa8vZHfu5xdIPyanm4Q4",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary\n \"Deletes a package and all of its versions and tags. Returns a long-running operation future that completes once the package has been deleted.\"\n :pitfalls\n [\"Destructive operation: permanently deletes the package along with all contained versions and tags.\"\n  \"Returns a GAX OperationFuture object; call .get to block until the operation completes.\"]\n :preferred\n [\"(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n  \"(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]\n :examples-code\n [\";; Delete a package by name string\n(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n  \";; Delete a package via request map\n(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]}\n```"},
  "1494bdc5-8908-5333-8777-aa20bc57f077"
  {:answers
   {:has_java_example
@@ -3901,33 +3727,6 @@
    :totalInputTokens 1722,
    :totalOutputTokens 0,
    :totalTokens 1722}},
- "210f1663-dc5e-532a-bcd7-a4c0264599ab"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Creates a new Artifact Registry repository asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.artifact-registry/create-repository-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}}})\"\n  \"(gcp.artifact-registry/create-repository-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}}})\"]\n :examples-code\n [\";; Create a new Docker repository asynchronously\n(gcp.artifact-registry/create-repository-async\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :repositoryId \\\"my-repo\\\"\n    :repository {:format \\\"DOCKER\\\"}}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Creates a new Artifact Registry repository asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.artifact-registry/create-repository-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}}})\"\n  \"(gcp.artifact-registry/create-repository-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}}})\"]\n :examples-code\n [\";; Create a new Docker repository asynchronously\n(gcp.artifact-registry/create-repository-async\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :repositoryId \\\"my-repo\\\"\n    :repository {:format \\\"DOCKER\\\"}}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Creates a new Artifact Registry repository asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.artifact-registry/create-repository-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}}})\"\n  \"(gcp.artifact-registry/create-repository-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}}})\"]\n :examples-code\n [\";; Create a new Docker repository asynchronously\n(gcp.artifact-registry/create-repository-async\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :repositoryId \\\"my-repo\\\"\n    :repository {:format \\\"DOCKER\\\"}}})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 206,
-   :initialPromptTokenCount 3163,
-   :promptTokenCount 3163,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3163}],
-   :serviceTier "standard",
-   :totalTokenCount 3369},
-  :initialPromptTokenCount 3163,
-  :responseId "lnkxa6ScG-Hqz7IP8LaF0QI",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Creates a new Artifact Registry repository asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.artifact-registry/create-repository-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}}})\"\n  \"(gcp.artifact-registry/create-repository-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}}})\"]\n :examples-code\n [\";; Create a new Docker repository asynchronously\n(gcp.artifact-registry/create-repository-async\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :repositoryId \\\"my-repo\\\"\n    :repository {:format \\\"DOCKER\\\"}}})\"]}\n```"},
  "212c1ca6-5954-5dfb-9acd-1f3422ea6e5b"
  {:answers
   {:has_java_example
@@ -4120,46 +3919,6 @@
    :totalInputTokens 2584,
    :totalOutputTokens 0,
    :totalTokens 2584}},
- "21a88f13-894d-5635-bbb7-6c7b0b0ad9ce"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary\n \"Asynchronously creates a repository in the specified project and location, returning an OperationFuture that resolves once creation is complete.\",\n :pitfalls\n [\"Returns an OperationFuture for a long-running operation; call `.get` on the result to block for completion.\",\n  \"Request maps require camelCase keys (`:parent`, `:repositoryId`, `:repository`).\"],\n :preferred\n [\"(gcp.artifact-registry/create-repository-async {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}})\"\n  \"(gcp.artifact-registry/create-repository-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}})\"],\n :examples-code\n [\";; Asynchronously create a Docker repository and wait for completion\\n(-> (gcp.artifact-registry/create-repository-async\\n      {:parent \\\"projects/my-project/locations/us-central1\\\"\\n       :repositoryId \\\"my-docker-repo\\\"\\n       :repository {:format \\\"DOCKER\\\"\\n                    :description \\\"My Docker repository\\\"}})\\n    .get)\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary\n \"Asynchronously creates a repository in the specified project and location, returning an OperationFuture that resolves once creation is complete.\",\n :pitfalls\n [\"Returns an OperationFuture for a long-running operation; call `.get` on the result to block for completion.\",\n  \"Request maps require camelCase keys (`:parent`, `:repositoryId`, `:repository`).\"],\n :preferred\n [\"(gcp.artifact-registry/create-repository-async {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}})\"\n  \"(gcp.artifact-registry/create-repository-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}})\"],\n :examples-code\n [\";; Asynchronously create a Docker repository and wait for completion\\n(-> (gcp.artifact-registry/create-repository-async\\n      {:parent \\\"projects/my-project/locations/us-central1\\\"\\n       :repositoryId \\\"my-docker-repo\\\"\\n       :repository {:format \\\"DOCKER\\\"\\n                    :description \\\"My Docker repository\\\"}})\\n    .get)\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary\n \"Asynchronously creates a repository in the specified project and location, returning an OperationFuture that resolves once creation is complete.\",\n :pitfalls\n [\"Returns an OperationFuture for a long-running operation; call `.get` on the result to block for completion.\",\n  \"Request maps require camelCase keys (`:parent`, `:repositoryId`, `:repository`).\"],\n :preferred\n [\"(gcp.artifact-registry/create-repository-async {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}})\"\n  \"(gcp.artifact-registry/create-repository-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}})\"],\n :examples-code\n [\";; Asynchronously create a Docker repository and wait for completion\\n(-> (gcp.artifact-registry/create-repository-async\\n      {:parent \\\"projects/my-project/locations/us-central1\\\"\\n       :repositoryId \\\"my-docker-repo\\\"\\n       :repository {:format \\\"DOCKER\\\"\\n                    :description \\\"My Docker repository\\\"}})\\n    .get)\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sun, 27 Dec 2026 20:48:58 GMT",
-    :server-timing "gfet4t7; dur=6508",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 280,
-   :initialPromptTokenCount 3757,
-   :promptTokenCount 3757,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3757}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 1221,
-   :totalTokenCount 5258},
-  :initialPromptTokenCount 3757,
-  :responseId "s3kxa5iPKMvKxdIP0NnvuQw",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary\n \"Asynchronously creates a repository in the specified project and location, returning an OperationFuture that resolves once creation is complete.\",\n :pitfalls\n [\"Returns an OperationFuture for a long-running operation; call `.get` on the result to block for completion.\",\n  \"Request maps require camelCase keys (`:parent`, `:repositoryId`, `:repository`).\"],\n :preferred\n [\"(gcp.artifact-registry/create-repository-async {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}})\"\n  \"(gcp.artifact-registry/create-repository-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :repositoryId \\\"my-repo\\\" :repository {:format \\\"DOCKER\\\"}})\"],\n :examples-code\n [\";; Asynchronously create a Docker repository and wait for completion\\n(-> (gcp.artifact-registry/create-repository-async\\n      {:parent \\\"projects/my-project/locations/us-central1\\\"\\n       :repositoryId \\\"my-docker-repo\\\"\\n       :repository {:format \\\"DOCKER\\\"\\n                    :description \\\"My Docker repository\\\"}})\\n    .get)\"]}\n```"},
  "2237fe5e-e00b-5ca7-98d9-1ed35093dfb0"
  {:answers
   {:has_java_example
@@ -4455,46 +4214,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{\n  :summary \"Lists npm packages.\"\n  :pitfalls [\"Returns a lazy sequence or pager that may make remote network calls upon iteration.\"\n             \"Ensure parent resource name is fully qualified (e.g., projects/.../locations/.../repositories/...)\"]\n  :preferred [\"(gcp.artifact-registry/list-npm-packages \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"\n              \"(gcp.artifact-registry/list-npm-packages {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :pageSize 50})\"]\n  :examples-code [\"(let [packages (gcp.artifact-registry/list-npm-packages \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")]\n  (vec packages))\"]\n}\n```"},
- "23c2c7b9-d915-52fa-9d95-03ca293258ec"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary\n \"Imports Apt artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.\",\n\n :pitfalls\n [\"Returns an OperationFuture; call `.get` to block until completion or inspect the operation status.\"\n  \"Imported artifacts that conflict with existing resources in the repository are silently ignored.\"],\n\n :preferred\n [\"(gcp.artifact-registry/import-apt-artifacts-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"\n  \"(gcp.artifact-registry/import-apt-artifacts-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"],\n\n :examples-code\n [\";; Import Apt package files from GCS into an Artifact Registry repository\\n(gcp.artifact-registry/import-apt-artifacts-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"\n  \";; Import Apt packages using explicit client config\\n(gcp.artifact-registry/import-apt-artifacts-async\\n  nil\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"] :useWildcards false}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary\n \"Imports Apt artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.\",\n\n :pitfalls\n [\"Returns an OperationFuture; call `.get` to block until completion or inspect the operation status.\"\n  \"Imported artifacts that conflict with existing resources in the repository are silently ignored.\"],\n\n :preferred\n [\"(gcp.artifact-registry/import-apt-artifacts-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"\n  \"(gcp.artifact-registry/import-apt-artifacts-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"],\n\n :examples-code\n [\";; Import Apt package files from GCS into an Artifact Registry repository\\n(gcp.artifact-registry/import-apt-artifacts-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"\n  \";; Import Apt packages using explicit client config\\n(gcp.artifact-registry/import-apt-artifacts-async\\n  nil\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"] :useWildcards false}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary\n \"Imports Apt artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.\",\n\n :pitfalls\n [\"Returns an OperationFuture; call `.get` to block until completion or inspect the operation status.\"\n  \"Imported artifacts that conflict with existing resources in the repository are silently ignored.\"],\n\n :preferred\n [\"(gcp.artifact-registry/import-apt-artifacts-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"\n  \"(gcp.artifact-registry/import-apt-artifacts-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"],\n\n :examples-code\n [\";; Import Apt package files from GCS into an Artifact Registry repository\\n(gcp.artifact-registry/import-apt-artifacts-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"\n  \";; Import Apt packages using explicit client config\\n(gcp.artifact-registry/import-apt-artifacts-async\\n  nil\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"] :useWildcards false}})\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sun, 27 Dec 2026 20:49:52 GMT",
-    :server-timing "gfet4t7; dur=8151",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 370,
-   :initialPromptTokenCount 2678,
-   :promptTokenCount 2678,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2678}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 1353,
-   :totalTokenCount 4401},
-  :initialPromptTokenCount 2678,
-  :responseId "6Hkxa43fFv-KytMP_t7zoA0",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary\n \"Imports Apt artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.\",\n\n :pitfalls\n [\"Returns an OperationFuture; call `.get` to block until completion or inspect the operation status.\"\n  \"Imported artifacts that conflict with existing resources in the repository are silently ignored.\"],\n\n :preferred\n [\"(gcp.artifact-registry/import-apt-artifacts-async {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"\n  \"(gcp.artifact-registry/import-apt-artifacts-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"],\n\n :examples-code\n [\";; Import Apt package files from GCS into an Artifact Registry repository\\n(gcp.artifact-registry/import-apt-artifacts-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}})\"\n  \";; Import Apt packages using explicit client config\\n(gcp.artifact-registry/import-apt-artifacts-async\\n  nil\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\\n   :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"] :useWildcards false}})\"]}\n```"},
  "24323ce2-f3b2-58f5-a49a-ec7293407614"
  {:answers
   {:preserves_behavior
@@ -4990,60 +4709,6 @@
    :totalInputTokens 1803,
    :totalOutputTokens 0,
    :totalTokens 1803}},
- "2696c5ce-293d-5067-9672-5d71b0b12a72"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{\n  :summary \"Deletes multiple versions across a repository asynchronously.\"\n  :preferred\n  [\"(gcp.artifact-registry/batch-delete-versions-async {:request {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"]}})\"\n   \"(gcp.artifact-registry/batch-delete-versions-async nil {:request {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"]}})\"\n  ]\n  :examples-code\n  [\";; Delete multiple versions across a repository asynchronously\n(gcp.artifact-registry/batch-delete-versions-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\" :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"] :validateOnly true}})\"\n  ]\n}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{\n  :summary \"Deletes multiple versions across a repository asynchronously.\"\n  :preferred\n  [\"(gcp.artifact-registry/batch-delete-versions-async {:request {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"]}})\"\n   \"(gcp.artifact-registry/batch-delete-versions-async nil {:request {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"]}})\"\n  ]\n  :examples-code\n  [\";; Delete multiple versions across a repository asynchronously\n(gcp.artifact-registry/batch-delete-versions-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\" :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"] :validateOnly true}})\"\n  ]\n}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{\n  :summary \"Deletes multiple versions across a repository asynchronously.\"\n  :preferred\n  [\"(gcp.artifact-registry/batch-delete-versions-async {:request {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"]}})\"\n   \"(gcp.artifact-registry/batch-delete-versions-async nil {:request {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"]}})\"\n  ]\n  :examples-code\n  [\";; Delete multiple versions across a repository asynchronously\n(gcp.artifact-registry/batch-delete-versions-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\" :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"] :validateOnly true}})\"\n  ]\n}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 249,
-   :initialPromptTokenCount 2678,
-   :promptTokenCount 2678,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2678}],
-   :serviceTier "standard",
-   :totalTokenCount 2927},
-  :initialPromptTokenCount 2678,
-  :responseId "lnkxa4uqG6zjqtsPkd6QqQ4",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{\n  :summary \"Deletes multiple versions across a repository asynchronously.\"\n  :preferred\n  [\"(gcp.artifact-registry/batch-delete-versions-async {:request {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"]}})\"\n   \"(gcp.artifact-registry/batch-delete-versions-async nil {:request {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"]}})\"\n  ]\n  :examples-code\n  [\";; Delete multiple versions across a repository asynchronously\n(gcp.artifact-registry/batch-delete-versions-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\" :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\\\"] :validateOnly true}})\"\n  ]\n}\n```"},
- "26c61ec3-e961-503e-a20e-633085f661cc"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Deletes a version and all of its content asynchronously, returning an OperationFuture.\"\n :pitfalls [\"A version that is tagged may not be deleted by default unless force is set to true.\"]\n :preferred [\"(gcp.artifact-registry/delete-version-async \\\"projects/p/locations/l/repositories/r/packages/pk/versions/v\\\")\"\n             \"(gcp.artifact-registry/delete-version-async {:name \\\"projects/p/locations/l/repositories/r/packages/pk/versions/v\\\" :force true})\"]\n :examples-code [\";; Delete a version by name asynchronously\n(gcp.artifact-registry/delete-version-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\\\")\"\n                 \";; Delete a version with force enabled via a request map\n(gcp.artifact-registry/delete-version-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\\\" :force true})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Deletes a version and all of its content asynchronously, returning an OperationFuture.\"\n :pitfalls [\"A version that is tagged may not be deleted by default unless force is set to true.\"]\n :preferred [\"(gcp.artifact-registry/delete-version-async \\\"projects/p/locations/l/repositories/r/packages/pk/versions/v\\\")\"\n             \"(gcp.artifact-registry/delete-version-async {:name \\\"projects/p/locations/l/repositories/r/packages/pk/versions/v\\\" :force true})\"]\n :examples-code [\";; Delete a version by name asynchronously\n(gcp.artifact-registry/delete-version-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\\\")\"\n                 \";; Delete a version with force enabled via a request map\n(gcp.artifact-registry/delete-version-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\\\" :force true})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Deletes a version and all of its content asynchronously, returning an OperationFuture.\"\n :pitfalls [\"A version that is tagged may not be deleted by default unless force is set to true.\"]\n :preferred [\"(gcp.artifact-registry/delete-version-async \\\"projects/p/locations/l/repositories/r/packages/pk/versions/v\\\")\"\n             \"(gcp.artifact-registry/delete-version-async {:name \\\"projects/p/locations/l/repositories/r/packages/pk/versions/v\\\" :force true})\"]\n :examples-code [\";; Delete a version by name asynchronously\n(gcp.artifact-registry/delete-version-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\\\")\"\n                 \";; Delete a version with force enabled via a request map\n(gcp.artifact-registry/delete-version-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\\\" :force true})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 259,
-   :initialPromptTokenCount 2067,
-   :promptTokenCount 2067,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2067}],
-   :serviceTier "standard",
-   :totalTokenCount 2326},
-  :initialPromptTokenCount 2067,
-  :responseId "lnkxa-qZG4Xoz7IP4_7AyQg",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Deletes a version and all of its content asynchronously, returning an OperationFuture.\"\n :pitfalls [\"A version that is tagged may not be deleted by default unless force is set to true.\"]\n :preferred [\"(gcp.artifact-registry/delete-version-async \\\"projects/p/locations/l/repositories/r/packages/pk/versions/v\\\")\"\n             \"(gcp.artifact-registry/delete-version-async {:name \\\"projects/p/locations/l/repositories/r/packages/pk/versions/v\\\" :force true})\"]\n :examples-code [\";; Delete a version by name asynchronously\n(gcp.artifact-registry/delete-version-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\\\")\"\n                 \";; Delete a version with force enabled via a request map\n(gcp.artifact-registry/delete-version-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\\\" :force true})\"]}\n```"},
  "26cb9bbd-d450-588c-9dd2-9b80d0e052d2"
  {:answers
   {:no_java_leakage
@@ -5530,33 +5195,6 @@
    :totalInputTokens 2810,
    :totalOutputTokens 0,
    :totalTokens 2810}},
- "296880ad-2a4e-555b-85dd-20bd5635bb50"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Creates an attachment asynchronously, returning an OperationFuture that resolves to the created attachment.\"\n :preferred\n [\"(gcp.artifact-registry/create-attachment-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:files [\\\"projects/p1/locations/us-central1/repositories/repo1/files/sha:1234567890abcdef\\\"] :target \\\"projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1\\\"}}})\"\n  \"(gcp.artifact-registry/create-attachment-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:files [\\\"projects/p1/locations/us-central1/repositories/repo1/files/sha:1234567890abcdef\\\"] :target \\\"projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1\\\"}})]\"\n :examples-code\n [\";; Create an attachment asynchronously using a request map\n(let [op (gcp.artifact-registry/create-attachment-async\n          {:request\n           {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\n            :attachmentId \\\"attachment-1\\\"\n            :attachment\n            {:files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha:abc123\\\"]\n             :target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/pkg1/versions/v1\\\"}}})]\n  ;; The operation can be polled or awaited\n  op)\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Creates an attachment asynchronously, returning an OperationFuture that resolves to the created attachment.\"\n :preferred\n [\"(gcp.artifact-registry/create-attachment-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:files [\\\"projects/p1/locations/us-central1/repositories/repo1/files/sha:1234567890abcdef\\\"] :target \\\"projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1\\\"}}})\"\n  \"(gcp.artifact-registry/create-attachment-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:files [\\\"projects/p1/locations/us-central1/repositories/repo1/files/sha:1234567890abcdef\\\"] :target \\\"projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1\\\"}})]\"\n :examples-code\n [\";; Create an attachment asynchronously using a request map\n(let [op (gcp.artifact-registry/create-attachment-async\n          {:request\n           {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\n            :attachmentId \\\"attachment-1\\\"\n            :attachment\n            {:files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha:abc123\\\"]\n             :target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/pkg1/versions/v1\\\"}}})]\n  ;; The operation can be polled or awaited\n  op)\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Creates an attachment asynchronously, returning an OperationFuture that resolves to the created attachment.\"\n :preferred\n [\"(gcp.artifact-registry/create-attachment-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:files [\\\"projects/p1/locations/us-central1/repositories/repo1/files/sha:1234567890abcdef\\\"] :target \\\"projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1\\\"}}})\"\n  \"(gcp.artifact-registry/create-attachment-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:files [\\\"projects/p1/locations/us-central1/repositories/repo1/files/sha:1234567890abcdef\\\"] :target \\\"projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1\\\"}})]\"\n :examples-code\n [\";; Create an attachment asynchronously using a request map\n(let [op (gcp.artifact-registry/create-attachment-async\n          {:request\n           {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\n            :attachmentId \\\"attachment-1\\\"\n            :attachment\n            {:files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha:abc123\\\"]\n             :target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/pkg1/versions/v1\\\"}}})]\n  ;; The operation can be polled or awaited\n  op)\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 425,
-   :initialPromptTokenCount 3235,
-   :promptTokenCount 3235,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3235}],
-   :serviceTier "standard",
-   :totalTokenCount 3660},
-  :initialPromptTokenCount 3235,
-  :responseId "lnkxa_KbG-Hqz7IP8LaF0QI",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Creates an attachment asynchronously, returning an OperationFuture that resolves to the created attachment.\"\n :preferred\n [\"(gcp.artifact-registry/create-attachment-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:files [\\\"projects/p1/locations/us-central1/repositories/repo1/files/sha:1234567890abcdef\\\"] :target \\\"projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1\\\"}}})\"\n  \"(gcp.artifact-registry/create-attachment-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :attachmentId \\\"my-attachment\\\" :attachment {:files [\\\"projects/p1/locations/us-central1/repositories/repo1/files/sha:1234567890abcdef\\\"] :target \\\"projects/p1/locations/us-central1/repositories/repo1/packages/p1/versions/v1\\\"}})]\"\n :examples-code\n [\";; Create an attachment asynchronously using a request map\n(let [op (gcp.artifact-registry/create-attachment-async\n          {:request\n           {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"\n            :attachmentId \\\"attachment-1\\\"\n            :attachment\n            {:files [\\\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha:abc123\\\"]\n             :target \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/pkg1/versions/v1\\\"}}})]\n  ;; The operation can be polled or awaited\n  op)\"]}\n```"},
  "29e5add3-18d0-52a3-981b-7653cf3c63bb"
  {:answers
   {:no_java_leakage
@@ -5850,33 +5488,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{\n  :summary \"Lists rules for a given repository parent.\"\n  :preferred\n  [\"(gcp.artifact-registry/list-rules \\\"projects/p1/locations/us-central1/repositories/repo1\\\")\"\n   \"(gcp.artifact-registry/list-rules {:parent \\\"projects/p1/locations/us-central1/repositories/repo1\\\"})\"]\n  :examples-code\n  [\"(gcp.artifact-registry/list-rules \\\"projects/p1/locations/us-central1/repositories/repo1\\\")\"\n   \"(gcp.artifact-registry/list-rules {:parent \\\"projects/p1/locations/us-central1/repositories/repo1\\\" :pageSize 50})\"]\n}\n```"},
- "2d40623b-3c2a-5778-8371-1f926bcf3268"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{\n  :summary \"Deletes a file and all of its content asynchronously. Only allowed on generic repositories.\"\n\n  :preferred [\n    \"(gcp.artifact-registry/delete-file-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n    \"(gcp.artifact-registry/delete-file-async nil {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Delete a file asynchronously using a request map\\n(gcp.artifact-registry/delete-file-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n  ]\n}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{\n  :summary \"Deletes a file and all of its content asynchronously. Only allowed on generic repositories.\"\n\n  :preferred [\n    \"(gcp.artifact-registry/delete-file-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n    \"(gcp.artifact-registry/delete-file-async nil {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Delete a file asynchronously using a request map\\n(gcp.artifact-registry/delete-file-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n  ]\n}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{\n  :summary \"Deletes a file and all of its content asynchronously. Only allowed on generic repositories.\"\n\n  :preferred [\n    \"(gcp.artifact-registry/delete-file-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n    \"(gcp.artifact-registry/delete-file-async nil {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Delete a file asynchronously using a request map\\n(gcp.artifact-registry/delete-file-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n  ]\n}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 194,
-   :initialPromptTokenCount 2125,
-   :promptTokenCount 2125,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2125}],
-   :serviceTier "standard",
-   :totalTokenCount 2319},
-  :initialPromptTokenCount 2125,
-  :responseId "lnkxa_SYG_OkmtkP97vUiQc",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{\n  :summary \"Deletes a file and all of its content asynchronously. Only allowed on generic repositories.\"\n\n  :preferred [\n    \"(gcp.artifact-registry/delete-file-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n    \"(gcp.artifact-registry/delete-file-async nil {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n  ]\n\n  :examples-code [\n    \";; Delete a file asynchronously using a request map\\n(gcp.artifact-registry/delete-file-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n  ]\n}\n```"},
  "2d98576d-65d9-55e0-b72f-870f9d04e27a"
  {:candidates
   [{:content
@@ -7081,60 +6692,6 @@
   :modelVersion "gemini-3.6-flash",
   :text
   "```clojure\n{:summary \"Creates a rule for an Artifact Registry repository.\"\n :preferred [\"(gcp.artifact-registry/create-rule {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :ruleId \\\"rule-1\\\" :rule {:action \\\"ALLOW\\\" :operation \\\"DOWNLOAD\\\"}})\"\n             \"(gcp.artifact-registry/create-rule {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :ruleId \\\"rule-1\\\" :rule {:action \\\"ALLOW\\\" :operation \\\"DOWNLOAD\\\"}}})\"]\n :examples-code [\";; Create a download rule for a repository\\n(gcp.artifact-registry/create-rule {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :ruleId \\\"rule-1\\\" :rule {:action \\\"ALLOW\\\" :operation \\\"DOWNLOAD\\\"}})\\n;; => {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/rules/rule-1\\\", :action \\\"ALLOW\\\", :operation \\\"DOWNLOAD\\\"}\"]}\n```"},
- "395db7e6-39f8-5aa1-990f-957a216a5e34"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{\n  :summary \"Imports Apt artifacts asynchronously, returning an OperationFuture that polls for completion.\"\n  :preferred\n  [\"(gcp.artifact-registry/import-apt-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"\n   \"(gcp.artifact-registry/import-apt-artifacts-async nil {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"]\n  :examples-code\n  [\";; Import an Apt artifact from Google Cloud Storage asynchronously\\n(gcp.artifact-registry/import-apt-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"]\n}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{\n  :summary \"Imports Apt artifacts asynchronously, returning an OperationFuture that polls for completion.\"\n  :preferred\n  [\"(gcp.artifact-registry/import-apt-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"\n   \"(gcp.artifact-registry/import-apt-artifacts-async nil {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"]\n  :examples-code\n  [\";; Import an Apt artifact from Google Cloud Storage asynchronously\\n(gcp.artifact-registry/import-apt-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"]\n}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{\n  :summary \"Imports Apt artifacts asynchronously, returning an OperationFuture that polls for completion.\"\n  :preferred\n  [\"(gcp.artifact-registry/import-apt-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"\n   \"(gcp.artifact-registry/import-apt-artifacts-async nil {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"]\n  :examples-code\n  [\";; Import an Apt artifact from Google Cloud Storage asynchronously\\n(gcp.artifact-registry/import-apt-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"]\n}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 239,
-   :initialPromptTokenCount 2104,
-   :promptTokenCount 2104,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2104}],
-   :serviceTier "standard",
-   :totalTokenCount 2343},
-  :initialPromptTokenCount 2104,
-  :responseId "lnkxa-WZG5D0z7IP-Pbs-Ag",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{\n  :summary \"Imports Apt artifacts asynchronously, returning an OperationFuture that polls for completion.\"\n  :preferred\n  [\"(gcp.artifact-registry/import-apt-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"\n   \"(gcp.artifact-registry/import-apt-artifacts-async nil {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"]\n  :examples-code\n  [\";; Import an Apt artifact from Google Cloud Storage asynchronously\\n(gcp.artifact-registry/import-apt-artifacts-async {:request {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :gcsSource {:uris [\\\"gs://my-bucket/package.deb\\\"]}}})\"]\n}\n```"},
- "39df3b12-81af-5523-a577-7520b673cd54"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Deletes an attachment asynchronously, returning an OperationFuture that finishes when the attachment is deleted.\"\n :preferred [\"(gcp.artifact-registry/delete-attachment-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\"}})\"\n             \"(gcp.artifact-registry/delete-attachment-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\")\"]\n :examples-code [\";; Delete an attachment by name asynchronously\n(gcp.artifact-registry/delete-attachment-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\")\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Deletes an attachment asynchronously, returning an OperationFuture that finishes when the attachment is deleted.\"\n :preferred [\"(gcp.artifact-registry/delete-attachment-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\"}})\"\n             \"(gcp.artifact-registry/delete-attachment-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\")\"]\n :examples-code [\";; Delete an attachment by name asynchronously\n(gcp.artifact-registry/delete-attachment-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\")\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Deletes an attachment asynchronously, returning an OperationFuture that finishes when the attachment is deleted.\"\n :preferred [\"(gcp.artifact-registry/delete-attachment-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\"}})\"\n             \"(gcp.artifact-registry/delete-attachment-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\")\"]\n :examples-code [\";; Delete an attachment by name asynchronously\n(gcp.artifact-registry/delete-attachment-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\")\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 173,
-   :initialPromptTokenCount 2155,
-   :promptTokenCount 2155,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2155}],
-   :serviceTier "standard",
-   :totalTokenCount 2328},
-  :initialPromptTokenCount 2155,
-  :responseId "lnkxa63DG_ammtkPspTIiQ4",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Deletes an attachment asynchronously, returning an OperationFuture that finishes when the attachment is deleted.\"\n :preferred [\"(gcp.artifact-registry/delete-attachment-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\"}})\"\n             \"(gcp.artifact-registry/delete-attachment-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\")\"]\n :examples-code [\";; Delete an attachment by name asynchronously\n(gcp.artifact-registry/delete-attachment-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\\\")\"]}\n```"},
  "39e724bc-d2db-5f6c-8208-2da713d1fb7b"
  {:candidates
   [{:content
@@ -7162,33 +6719,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{:summary \"Lists docker images in the Artifact Registry.\"\n :preferred [\"(gcp.artifact-registry/list-docker-images \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"\n             \"(gcp.artifact-registry/list-docker-images {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :pageSize 50})\"]\n :examples-code [\";; List docker images by parent path string\n(gcp.artifact-registry/list-docker-images \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"\n                 \";; List docker images with a request map\n(gcp.artifact-registry/list-docker-images {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\" :pageSize 10})\"]}\n```"},
- "3a385235-3317-5a16-bc58-293e9df67aa8"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Deletes a repository and all of its contents asynchronously, returning an operation that finishes when complete.\"\n :preferred [\"(gcp.artifact-registry/delete-repository-async \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"\n             \"(gcp.artifact-registry/delete-repository-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"})\"]\n :examples-code [\";; Delete a repository by its resource name\n(gcp.artifact-registry/delete-repository-async \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Deletes a repository and all of its contents asynchronously, returning an operation that finishes when complete.\"\n :preferred [\"(gcp.artifact-registry/delete-repository-async \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"\n             \"(gcp.artifact-registry/delete-repository-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"})\"]\n :examples-code [\";; Delete a repository by its resource name\n(gcp.artifact-registry/delete-repository-async \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Deletes a repository and all of its contents asynchronously, returning an operation that finishes when complete.\"\n :preferred [\"(gcp.artifact-registry/delete-repository-async \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"\n             \"(gcp.artifact-registry/delete-repository-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"})\"]\n :examples-code [\";; Delete a repository by its resource name\n(gcp.artifact-registry/delete-repository-async \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 154,
-   :initialPromptTokenCount 2133,
-   :promptTokenCount 2133,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2133}],
-   :serviceTier "standard",
-   :totalTokenCount 2287},
-  :initialPromptTokenCount 2133,
-  :responseId "lnkxa6qVG4jsz7IPu5n4IA",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Deletes a repository and all of its contents asynchronously, returning an operation that finishes when complete.\"\n :preferred [\"(gcp.artifact-registry/delete-repository-async \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"\n             \"(gcp.artifact-registry/delete-repository-async {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\"})\"]\n :examples-code [\";; Delete a repository by its resource name\n(gcp.artifact-registry/delete-repository-async \\\"projects/my-project/locations/us-central1/repositories/my-repo\\\")\"]}\n```"},
  "3a3b28d7-2ada-5616-aa43-0de8e9d78c5a"
  {:candidates
   [{:content
@@ -7464,46 +6994,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{\n  :summary \"Gets a file from Artifact Registry.\"\n  :preferred [\n    \"(gcp.artifact-registry/get-file \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\")\"\n    \"(gcp.artifact-registry/get-file {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\"})\"\n  ]\n  :examples-code [\n    \";; Retrieve a file by its resource name\\n(gcp.artifact-registry/get-file \\\"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\\\")\"\n  ]\n}\n```"},
- "3ccd7546-89e0-5e87-a491-d2f98cd325f0"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary\n \"Deletes multiple artifact versions across a repository asynchronously and returns a long-running operation future.\",\n :pitfalls\n [\"Destructive operation: permanently deletes specified package versions unless validateOnly is set to true.\",\n  \"Returns a long-running OperationFuture; calling .get() blocks until the operation completes on GCP.\"],\n :preferred\n [\"(gcp.artifact-registry/batch-delete-versions-async {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]})\"\n  \"(gcp.artifact-registry/batch-delete-versions-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\" :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]})\"],\n :examples-code\n [\";; Perform a dry-run validation before batch deleting artifact versions\\n(gcp.artifact-registry/batch-delete-versions-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\"\\n   :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]\\n   :validateOnly true})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary\n \"Deletes multiple artifact versions across a repository asynchronously and returns a long-running operation future.\",\n :pitfalls\n [\"Destructive operation: permanently deletes specified package versions unless validateOnly is set to true.\",\n  \"Returns a long-running OperationFuture; calling .get() blocks until the operation completes on GCP.\"],\n :preferred\n [\"(gcp.artifact-registry/batch-delete-versions-async {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]})\"\n  \"(gcp.artifact-registry/batch-delete-versions-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\" :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]})\"],\n :examples-code\n [\";; Perform a dry-run validation before batch deleting artifact versions\\n(gcp.artifact-registry/batch-delete-versions-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\"\\n   :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]\\n   :validateOnly true})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary\n \"Deletes multiple artifact versions across a repository asynchronously and returns a long-running operation future.\",\n :pitfalls\n [\"Destructive operation: permanently deletes specified package versions unless validateOnly is set to true.\",\n  \"Returns a long-running OperationFuture; calling .get() blocks until the operation completes on GCP.\"],\n :preferred\n [\"(gcp.artifact-registry/batch-delete-versions-async {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]})\"\n  \"(gcp.artifact-registry/batch-delete-versions-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\" :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]})\"],\n :examples-code\n [\";; Perform a dry-run validation before batch deleting artifact versions\\n(gcp.artifact-registry/batch-delete-versions-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\"\\n   :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]\\n   :validateOnly true})\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sun, 27 Dec 2026 20:48:41 GMT",
-    :server-timing "gfet4t7; dur=9131",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 332,
-   :initialPromptTokenCount 3224,
-   :promptTokenCount 3224,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3224}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 1654,
-   :totalTokenCount 5210},
-  :initialPromptTokenCount 3224,
-  :responseId "oHkxa8nsF6jNytMP-8ah6QI",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary\n \"Deletes multiple artifact versions across a repository asynchronously and returns a long-running operation future.\",\n :pitfalls\n [\"Destructive operation: permanently deletes specified package versions unless validateOnly is set to true.\",\n  \"Returns a long-running OperationFuture; calling .get() blocks until the operation completes on GCP.\"],\n :preferred\n [\"(gcp.artifact-registry/batch-delete-versions-async {:names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]})\"\n  \"(gcp.artifact-registry/batch-delete-versions-async nil {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\" :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]})\"],\n :examples-code\n [\";; Perform a dry-run validation before batch deleting artifact versions\\n(gcp.artifact-registry/batch-delete-versions-async\\n  {:parent \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\\\"\\n   :names [\\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\\\"]\\n   :validateOnly true})\"]}\n```"},
  "3d441d8d-b6e5-5dec-9c75-2d9cd8972b46"
  {:candidates
   [{:content
@@ -7692,33 +7182,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{\n  :summary \"Retrieves the VPC Service Controls config for a project.\"\n  :preferred\n  [\"(gcp.artifact-registry/get-vpcsc-config {:request {:name \\\"projects/my-project/locations/my-location/vpcscConfig\\\"}})\"\n   \"(gcp.artifact-registry/get-vpcsc-config \\\"projects/my-project/locations/my-location/vpcscConfig\\\")\"]\n  :examples-code\n  [\";; Get the VPCSC config using a request map\\n(gcp.artifact-registry/get-vpcsc-config {:request {:name \\\"projects/my-project/locations/us-central1/vpcscConfig\\\"}})\"\n   \";; Get the VPCSC config by resource name string\\n(gcp.artifact-registry/get-vpcsc-config \\\"projects/my-project/locations/us-central1/vpcscConfig\\\")\"]\n}\n```"},
- "3f8ef022-f251-5f84-a934-79b7fc5882fb"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Deletes a package and all of its versions and tags asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n             \"(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"\n             \"(gcp.artifact-registry/delete-package-async nil {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"\n             \"(gcp.artifact-registry/delete-package-async nil \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")]\"\n :examples-code [\";; Delete a package asynchronously by resource name string\n(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n                 \";; Delete a package asynchronously using a request map\n(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Deletes a package and all of its versions and tags asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n             \"(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"\n             \"(gcp.artifact-registry/delete-package-async nil {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"\n             \"(gcp.artifact-registry/delete-package-async nil \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")]\"\n :examples-code [\";; Delete a package asynchronously by resource name string\n(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n                 \";; Delete a package asynchronously using a request map\n(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Deletes a package and all of its versions and tags asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n             \"(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"\n             \"(gcp.artifact-registry/delete-package-async nil {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"\n             \"(gcp.artifact-registry/delete-package-async nil \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")]\"\n :examples-code [\";; Delete a package asynchronously by resource name string\n(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n                 \";; Delete a package asynchronously using a request map\n(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 324,
-   :initialPromptTokenCount 2136,
-   :promptTokenCount 2136,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2136}],
-   :serviceTier "standard",
-   :totalTokenCount 2460},
-  :initialPromptTokenCount 2136,
-  :responseId "lnkxa5uWG7afqtsPgsnMkAc",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Deletes a package and all of its versions and tags asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n             \"(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"\n             \"(gcp.artifact-registry/delete-package-async nil {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"\n             \"(gcp.artifact-registry/delete-package-async nil \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")]\"\n :examples-code [\";; Delete a package asynchronously by resource name string\n(gcp.artifact-registry/delete-package-async \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\")\"\n                 \";; Delete a package asynchronously using a request map\n(gcp.artifact-registry/delete-package-async {:request {:name \\\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\\\"}})\"]}\n```"},
  "3f971b6b-6186-5d95-98ee-4b157f55e57b"
  {:candidates
   [{:content

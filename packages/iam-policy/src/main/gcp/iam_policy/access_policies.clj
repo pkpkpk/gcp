@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.access-policies
-  {:gcp.dev/facade-hash "379d24c6-d955-5acf-adb0-1bafebfcc103"}
+  {:gcp.dev/facade-hash "2f0ce521-ac6c-539b-a153-54ecc8ec9a1b"}
   (:require
    [gcp.iam-policy.access-policies.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,7 +22,7 @@
 #! ACCESS-POLICIES
 
 (defn create-access-policy-async
-  "Asynchronously creates an access policy resource and returns a long-running operation future.
+  "Asynchronously creates an access policy resource, returning a wrapped OperationFuture that yields the created policy as EDN on @fut.
 
 Semantics: Async · Create/Write · Admin/IAM
 
@@ -31,8 +31,8 @@ Preferred:
   (gcp.iam-policy.access-policies/create-access-policy-async nil {:parent \"projects/my-project/locations/global\" :accessPolicyId \"my-policy\" :accessPolicy {:displayName \"My Policy\"}})
 
 Pitfalls:
-  - Returns a Google GAX OperationFuture; dereference or call .get() to await completion.
   - Operation failures surface as ExecutionException wrapping ApiException when resolving the future.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -72,7 +72,7 @@ See Also:
   (core/execute! (core/->CreateAccessPolicyAsync (vec args))))
 
 (defn delete-access-policy-async
-  "Deletes an access policy asynchronously.
+  "Deletes an access policy asynchronously, returning a wrapped OperationFuture (@fut yields nil).
 
 Semantics: Async · Destructive · Admin/IAM
 
@@ -84,6 +84,7 @@ Pitfalls:
   - Destructive operation: permanently deletes the target access policy.
   - If the access policy still has associated PolicyBindings, deletion fails unless :force is set to true.
   - If :etag is provided, it must match the server's current etag or the operation will fail.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -265,7 +266,7 @@ See Also:
   (core/execute! (core/->SearchAccessPolicyBindings (vec args))))
 
 (defn update-access-policy-async
-  "Asynchronously updates an access policy. Returns a long-running OperationFuture.
+  "Asynchronously updates an access policy, returning a wrapped OperationFuture that yields the updated policy as EDN on @fut.
 
 Semantics: Async · Update/Mutate · Admin/IAM
 
@@ -274,8 +275,8 @@ Preferred:
   (gcp.iam-policy.access-policies/update-access-policy-async nil {:accessPolicy {:displayName \"Updated Policy\", :name \"projects/my-project/locations/global/accessPolicies/my-policy\"}})
 
 Pitfalls:
-  - Returns an OperationFuture that must be dereferenced or polled for completion.
   - If etag is provided in accessPolicy, it must match the server's current etag to prevent concurrent edit conflicts.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:

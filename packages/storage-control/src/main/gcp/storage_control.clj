@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage-control
-  {:gcp.dev/facade-hash "018f9b80-c795-52f5-9a93-c04efc8cf73f"}
+  {:gcp.dev/facade-hash "1a25bd3d-e78d-5815-8029-3155716e5d8e"}
   (:require
    [gcp.storage-control.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,7 +22,7 @@
 #! OPERATIONS
 
 (defn create-anywhere-cache-async
-  "Asynchronously creates an Anywhere Cache instance for a Cloud Storage bucket, returning a long-running OperationFuture.
+  "Asynchronously creates an Anywhere Cache instance for a Cloud Storage bucket, returning a wrapped OperationFuture that yields the created cache as EDN on @fut.
 
 Semantics: Async · Create/Write
 
@@ -31,8 +31,8 @@ Preferred:
   (gcp.storage-control/create-anywhere-cache-async nil {:parent \"projects/my-project/buckets/my-bucket\" :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}})
 
 Pitfalls:
-  - Returns a long-running OperationFuture; calling `.get` blocks until completion and throws an ExecutionException on failure.
   - Requires nested maps with exact camelCase EDN keys such as `:anywhereCache`, `:parent`, and `:admissionPolicy`.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -52,11 +52,11 @@ Returns:
 Examples:
   (comment
     ;; Asynchronously create an Anywhere Cache instance using the single-arg cmd map
-    (let [future (gcp.storage-control/create-anywhere-cache-async
-                   {:request {:parent \"projects/my-project/buckets/my-bucket\"
-                              :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})]
-      ;; dereference future when ready
-      (.get future)))
+    (let [fut (gcp.storage-control/create-anywhere-cache-async
+                {:request {:parent \"projects/my-project/buckets/my-bucket\"
+                           :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})]
+      ;; dereference wrapped OperationFuture for EDN result
+      @fut))
 
 See Also:
   Validate:     (gcp.storage-control/discover :validate 'create-anywhere-cache-async [...])
@@ -184,7 +184,7 @@ See Also:
   (core/execute! (core/->CreateManagedFolder (vec args))))
 
 (defn create-rapid-cache-async
-  "Creates a Rapid Cache instance asynchronously, returning an OperationFuture.
+  "Creates a Rapid Cache instance asynchronously, returning a wrapped OperationFuture that yields the created cache as EDN on @fut.
 
 Semantics: Async · Create/Write
 
@@ -276,7 +276,7 @@ See Also:
   (core/execute! (core/->DeleteFolder (vec args))))
 
 (defn delete-folder-recursive-async
-  "Deletes a folder recursively. This operation is only applicable to a hierarchical namespace enabled bucket.
+  "Deletes a folder recursively, returning a wrapped OperationFuture (@fut yields nil). This operation is only applicable to a hierarchical namespace enabled bucket.
 
 Semantics: Async · Destructive
 
@@ -284,8 +284,8 @@ Preferred:
   (gcp.storage-control/delete-folder-recursive-async {:request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"}})
 
 Pitfalls:
-  - Asynchronous operation: returns an OperationFuture that polls for completion.
   - Only applicable to buckets with hierarchical namespace enabled.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -421,7 +421,7 @@ See Also:
   (core/execute! (core/->DisableAnywhereCache (vec args))))
 
 (defn disable-rapid-cache-async
-  "Disables a Rapid Cache instance asynchronously and returns an OperationFuture.
+  "Disables a Rapid Cache instance asynchronously, returning a wrapped OperationFuture that yields the updated cache as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
@@ -1309,7 +1309,7 @@ See Also:
   (core/execute! (core/->PauseAnywhereCache (vec args))))
 
 (defn rename-folder-async
-  "Asynchronously renames a source folder to a destination folder in a hierarchical namespace enabled bucket.
+  "Asynchronously renames a source folder to a destination folder in a hierarchical namespace enabled bucket, returning a wrapped OperationFuture that yields the renamed folder as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
@@ -1320,7 +1320,7 @@ Preferred:
 Pitfalls:
   - Only applicable to buckets with hierarchical namespace enabled.
   - Source and destination folders are locked until the long-running operation completes.
-  - Returns an OperationFuture; dereferencing `.get` will block until operation completion or throw on error.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -1561,7 +1561,7 @@ See Also:
   (core/execute! (core/->TestIamPermissions (vec args))))
 
 (defn update-anywhere-cache-async
-  "Asynchronously updates an Anywhere Cache instance, returning an OperationFuture. Mutable fields include `ttl` and `admissionPolicy`.
+  "Asynchronously updates an Anywhere Cache instance, returning a wrapped OperationFuture that yields the updated cache as EDN on @fut. Mutable fields include `ttl` and `admissionPolicy`.
 
 Semantics: Async · Update/Mutate
 
@@ -1783,13 +1783,13 @@ See Also:
   (core/execute! (core/->UpdateProjectIntelligenceConfig (vec args))))
 
 (defn update-rapid-cache-async
-  "Updates a Rapid Cache instance asynchronously.
+  "Updates a Rapid Cache instance asynchronously, returning a wrapped OperationFuture that yields the updated cache as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
 Pitfalls:
-  - Starts a long-running operation; use operation polling to wait for completion.
   - Not specifying any fields in `updateMask` is an error.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:

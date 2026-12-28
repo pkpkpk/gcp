@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.policy-bindings
-  {:gcp.dev/facade-hash "21867c1c-9cb8-5405-9225-7e5999fc9f3e"}
+  {:gcp.dev/facade-hash "1fca8337-f115-5cd4-8ac0-d1c628e08d88"}
   (:require
    [gcp.iam-policy.policy-bindings.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,7 +22,7 @@
 #! POLICY-BINDINGS
 
 (defn create-policy-binding-async
-  "Creates a policy binding and returns a long-running operation. Callers will need the IAM permissions on both the policy and target.
+  "Creates a policy binding asynchronously, returning a wrapped OperationFuture that yields the created binding as EDN on @fut. Callers will need the IAM permissions on both the policy and target.
 
 Semantics: Async · Create/Write · Admin/IAM
 
@@ -63,7 +63,7 @@ See Also:
   (core/execute! (core/->CreatePolicyBindingAsync (vec args))))
 
 (defn delete-policy-binding-async
-  "Deletes a policy binding asynchronously and returns a long-running operation future.
+  "Deletes a policy binding asynchronously, returning a wrapped OperationFuture (@fut yields nil).
 
 Semantics: Async · Destructive · Admin/IAM
 
@@ -73,7 +73,7 @@ Preferred:
 
 Pitfalls:
   - Callers need IAM permissions on both the policy and target; after deletion, the policy no longer applies to the target.
-  - Long-running operation failures surface through `get()` as an `ExecutionException` wrapping an `ApiException`.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -252,7 +252,7 @@ See Also:
   (core/execute! (core/->SearchTargetPolicyBindings (vec args))))
 
 (defn update-policy-binding-async
-  "Asynchronously updates an IAM policy binding and returns a long-running operation.
+  "Asynchronously updates an IAM policy binding, returning a wrapped OperationFuture that yields the updated binding as EDN on @fut.
 
 Semantics: Async · Update/Mutate · Admin/IAM
 
@@ -260,8 +260,8 @@ Preferred:
   (gcp.iam-policy.policy-bindings/update-policy-binding-async nil {:policyBinding {:name \"projects/123456789/locations/global/policyBindings/my-binding\" :policy \"locations/global/principalAccessBoundaryPolicies/my-pab\" :target {:principalSet \"//cloudresourcemanager.googleapis.com/projects/123456789\"}}})
 
 Pitfalls:
-  - Returns an OperationFuture; dereferencing or calling `.get()` blocks until operation completion.
   - The `target` and `policy` fields in a policy binding are immutable and cannot be changed during an update.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:

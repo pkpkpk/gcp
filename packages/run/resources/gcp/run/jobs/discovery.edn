@@ -15,17 +15,17 @@
    {:class "com.google.cloud.run.v2.JobsClient",
     :method "createJobAsync"},
    :summary
-   "Asynchronously creates a new Cloud Run Job in the specified parent location.",
-   :pitfalls
-   ["Returns a long-running OperationFuture; dereference with `.get` to await completion and obtain the created Job."
-    "Cancelling local polling via `cancel(boolean)` does not cancel the server-side job creation operation."],
-   :examples-code
-   [";; Asynchronously create a Cloud Run job using a request map\n(gcp.run.jobs/create-job-async {:parent \"projects/my-project/locations/us-central1\"\n                                 :jobId \"my-job\"\n                                 :job {:template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello:latest\"}]}}}})\n;; => #object[com.google.api.gax.longrunning.OperationFuture]"],
+   "Asynchronously creates a new Cloud Run Job in the specified parent location, returning a wrapped OperationFuture that yields the created job as EDN on @fut.",
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Cancelling local polling via `cancel(boolean)` does not cancel the server-side job creation operation."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Asynchronously create a Cloud Run job and dereference the wrapped OperationFuture\n@(gcp.run.jobs/create-job-async\n   {:parent \"projects/my-project/locations/us-central1\"\n    :jobId \"my-job\"\n    :job {:template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello:latest\"}]}}}})\n;; => EDN Job map"]},
   gcp.run.jobs/delete-job-async
   {:cmd :gcp.run.jobs.core/DeleteJobAsync,
    :group :jobs,
@@ -38,18 +38,18 @@
    {:class "com.google.cloud.run.v2.JobsClient",
     :method "deleteJobAsync"},
    :summary
-   "Deletes a Job asynchronously, returning an OperationFuture that polls for completion.",
+   "Deletes a Job asynchronously, returning a wrapped OperationFuture that yields the deleted job as EDN on @fut.",
    :preferred
    ["(gcp.run.jobs/delete-job-async \"projects/my-project/locations/us-central1/jobs/my-job\")"
     "(gcp.run.jobs/delete-job-async {:request {:name \"projects/my-project/locations/us-central1/jobs/my-job\"}})"],
-   :examples-code
-   [";; Delete a Job asynchronously by its full name\n(gcp.run.jobs/delete-job-async \"projects/my-project/locations/us-central1/jobs/my-job\")"
-    ";; Delete a Job with validation only enabled\n(gcp.run.jobs/delete-job-async {:request {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :validateOnly true}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :examples-code
+   [";; Delete a Job asynchronously by its full name\n(gcp.run.jobs/delete-job-async \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    ";; Delete a Job with validation only enabled\n(gcp.run.jobs/delete-job-async {:request {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :validateOnly true}})"]},
   gcp.run.jobs/get-iam-policy
   {:cmd :gcp.run.jobs.core/GetIamPolicy,
    :group :iam-policy,
@@ -111,21 +111,21 @@
    {:class "com.google.cloud.run.v2.JobsClient",
     :method "runJobAsync"},
    :summary
-   "Triggers creation of a new Execution of a Job asynchronously, returning an OperationFuture.",
+   "Triggers creation of a new Execution of a Job asynchronously, returning a wrapped OperationFuture that yields the execution as EDN on @fut.",
    :preferred
    ["(gcp.run.jobs/run-job-async \"projects/my-project/locations/us-central1/jobs/my-job\")"
     "(gcp.run.jobs/run-job-async {:name \"projects/my-project/locations/us-central1/jobs/my-job\"})"],
-   :examples-code
-   [";; Run a job asynchronously by its resource name\n(gcp.run.jobs/run-job-async \"projects/my-project/locations/us-central1/jobs/my-job\")"
-    ";; Run a job with a request map including overrides\n(gcp.run.jobs/run-job-async {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :validateOnly true})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
     "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
    :pitfalls
-   ["Long-running operation: get() on the returned operation polls for completion and may throw ExecutionException or CancellationException."
-    "The name parameter must be the fully qualified job name: projects/{project}/locations/{location}/jobs/{job}."]},
+   ["The name parameter must be the fully qualified job name: projects/{project}/locations/{location}/jobs/{job}."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Run a job asynchronously by its resource name\n(gcp.run.jobs/run-job-async \"projects/my-project/locations/us-central1/jobs/my-job\")"
+    ";; Run a job with a request map including overrides\n(gcp.run.jobs/run-job-async {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :validateOnly true})"]},
   gcp.run.jobs/set-iam-policy
   {:cmd :gcp.run.jobs.core/SetIamPolicy,
    :group :iam-policy,
@@ -175,22 +175,22 @@
    {:class "com.google.cloud.run.v2.JobsClient",
     :method "updateJobAsync"},
    :summary
-   "Asynchronously updates a Cloud Run Job, returning a long-running operation future that resolves when the update completes.",
-   :pitfalls
-   ["Returns an OperationFuture for a long-running operation; call deref or .get on the result to await completion."
-    "The :job map requires a nested :template specification (ExecutionTemplate)."
-    "Use camelCase EDN map keys such as :allowMissing and :validateOnly."],
+   "Asynchronously updates a Cloud Run Job, returning a wrapped OperationFuture that yields the updated job as EDN on @fut.",
    :preferred
    ["(gcp.run.jobs/update-job-async {:request {:job {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/job:1.0\"}]}}}}})"
     "(gcp.run.jobs/update-job-async nil {:job {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/job:1.0\"}]}}}})"],
-   :examples-code
-   [";; Asynchronously update a Cloud Run Job with allowMissing enabled\n(gcp.run.jobs/update-job-async {:request {:allowMissing true :job {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/job:1.0\"}]}}}}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["The :job map requires a nested :template specification (ExecutionTemplate)."
+    "Use camelCase EDN map keys such as :allowMissing and :validateOnly."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Asynchronously update a Cloud Run Job with allowMissing enabled\n(gcp.run.jobs/update-job-async {:request {:allowMissing true :job {:name \"projects/my-project/locations/us-central1/jobs/my-job\" :template {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/job:1.0\"}]}}}}})"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "382ff6fa-bcb6-5228-96e1-a92823ebb24f"}}
+  :hash "35837559-0423-52f6-9ed5-843250bd371f"}}

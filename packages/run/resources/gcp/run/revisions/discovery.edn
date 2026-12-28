@@ -15,18 +15,18 @@
    {:class "com.google.cloud.run.v2.RevisionsClient",
     :method "deleteRevisionAsync"},
    :summary
-   "Deletes a Revision asynchronously, returning an OperationFuture.",
+   "Deletes a Revision asynchronously, returning a wrapped OperationFuture that yields the deleted revision as EDN on @fut.",
    :preferred
    ["(gcp.run.revisions/delete-revision-async \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\")"
     "(gcp.run.revisions/delete-revision-async {:name \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\" :validateOnly true})"],
-   :examples-code
-   [";; Delete a retired revision by name\n(gcp.run.revisions/delete-revision-async \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\")"
-    ";; Delete a revision using a request map with validation\n(gcp.run.revisions/delete-revision-async {:name \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\" :validateOnly true})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :examples-code
+   [";; Delete a retired revision by name\n(gcp.run.revisions/delete-revision-async \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\")"
+    ";; Delete a revision using a request map with validation\n(gcp.run.revisions/delete-revision-async {:name \"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\" :validateOnly true})"]},
   gcp.run.revisions/get-revision
   {:cmd :gcp.run.revisions.core/GetRevision,
    :group :revisions,
@@ -65,4 +65,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "219dc045-95c9-5bb9-bc15-4a4b0c1ca947"}}
+  :hash "35636d22-4187-5c42-b0cb-6c1c5f473bbe"}}

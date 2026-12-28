@@ -7,10 +7,7 @@
  {gcp.storage-control/create-anywhere-cache-async
   {:cmd :gcp.storage-control.core/CreateAnywhereCacheAsync,
    :summary
-   "Asynchronously creates an Anywhere Cache instance for a Cloud Storage bucket, returning a long-running OperationFuture.",
-   :pitfalls
-   ["Returns a long-running OperationFuture; calling `.get` blocks until completion and throws an ExecutionException on failure."
-    "Requires nested maps with exact camelCase EDN keys such as `:anywhereCache`, `:parent`, and `:admissionPolicy`."],
+   "Asynchronously creates an Anywhere Cache instance for a Cloud Storage bucket, returning a wrapped OperationFuture that yields the created cache as EDN on @fut.",
    :semantics #{:async :create},
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
@@ -23,12 +20,15 @@
    :preferred
    ["(gcp.storage-control/create-anywhere-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})"
     "(gcp.storage-control/create-anywhere-cache-async nil {:parent \"projects/my-project/buckets/my-bucket\" :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}})"],
-   :examples-code
-   ["(comment\n  ;; Asynchronously create an Anywhere Cache instance using the single-arg cmd map\n  (let [future (gcp.storage-control/create-anywhere-cache-async\n                 {:request {:parent \"projects/my-project/buckets/my-bucket\"\n                            :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})]\n    ;; dereference future when ready\n    (.get future)))"],
    :returns
    {:schema :gcp.storage.control.v2/AnywhereCache,
     :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateAnywhereCacheMetadata)"}},
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateAnywhereCacheMetadata)"},
+   :pitfalls
+   ["Requires nested maps with exact camelCase EDN keys such as `:anywhereCache`, `:parent`, and `:admissionPolicy`."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   ["(comment\n  ;; Asynchronously create an Anywhere Cache instance using the single-arg cmd map\n  (let [fut (gcp.storage-control/create-anywhere-cache-async\n              {:request {:parent \"projects/my-project/buckets/my-bucket\"\n                         :anywhereCache {:admissionPolicy \"admit-on-first-miss\"}}})]\n    ;; dereference wrapped OperationFuture for EDN result\n    @fut))"]},
   gcp.storage-control/create-folder
   {:cmd :gcp.storage-control.core/CreateFolder,
    :summary
@@ -71,7 +71,7 @@
   gcp.storage-control/create-rapid-cache-async
   {:cmd :gcp.storage-control.core/CreateRapidCacheAsync,
    :summary
-   "Creates a Rapid Cache instance asynchronously, returning an OperationFuture.",
+   "Creates a Rapid Cache instance asynchronously, returning a wrapped OperationFuture that yields the created cache as EDN on @fut.",
    :semantics #{:async :create},
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
@@ -83,12 +83,12 @@
     :method "createRapidCacheAsync"},
    :preferred
    ["(gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})"],
-   :examples-code
-   [";; Create a rapid cache asynchronously\n(gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})"],
    :returns
    {:schema :gcp.storage.control.v2/RapidCache,
     :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateRapidCacheMetadata)"}},
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/CreateRapidCacheMetadata)"},
+   :examples-code
+   [";; Create a rapid cache asynchronously\n(gcp.storage-control/create-rapid-cache-async {:request {:parent \"projects/my-project/buckets/my-bucket\" :rapidCache {:cacheType \"rapid-cache\"}}})"]},
   gcp.storage-control/delete-folder
   {:cmd :gcp.storage-control.core/DeleteFolder,
    :summary
@@ -111,10 +111,7 @@
   gcp.storage-control/delete-folder-recursive-async
   {:cmd :gcp.storage-control.core/DeleteFolderRecursiveAsync,
    :summary
-   "Deletes a folder recursively. This operation is only applicable to a hierarchical namespace enabled bucket.",
-   :pitfalls
-   ["Asynchronous operation: returns an OperationFuture that polls for completion."
-    "Only applicable to buckets with hierarchical namespace enabled."],
+   "Deletes a folder recursively, returning a wrapped OperationFuture (@fut yields nil). This operation is only applicable to a hierarchical namespace enabled bucket.",
    :semantics #{:async :destructive},
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
@@ -126,10 +123,13 @@
     :method "deleteFolderRecursiveAsync"},
    :preferred
    ["(gcp.storage-control/delete-folder-recursive-async {:request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\"}})"],
-   :examples-code
-   [";; Delete a folder recursively with metageneration conditions\n(gcp.storage-control/delete-folder-recursive-async {:request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\" :ifMetagenerationMatch 1043427781}})"],
    :returns
-   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.storage.control.v2/DeleteFolderRecursiveMetadata)"},
+   "wrapped OperationFuture (@fut -> nil; g/operation-metadata -> :gcp.storage.control.v2/DeleteFolderRecursiveMetadata)",
+   :pitfalls
+   ["Only applicable to buckets with hierarchical namespace enabled."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Delete a folder recursively with metageneration conditions\n(gcp.storage-control/delete-folder-recursive-async {:request {:name \"projects/my-project/buckets/my-bucket/folders/my-folder\" :ifMetagenerationMatch 1043427781}})"]},
   gcp.storage-control/delete-managed-folder
   {:cmd :gcp.storage-control.core/DeleteManagedFolder,
    :summary
@@ -169,7 +169,7 @@
   gcp.storage-control/disable-rapid-cache-async
   {:cmd :gcp.storage-control.core/DisableRapidCacheAsync,
    :summary
-   "Disables a Rapid Cache instance asynchronously and returns an OperationFuture.",
+   "Disables a Rapid Cache instance asynchronously, returning a wrapped OperationFuture that yields the updated cache as EDN on @fut.",
    :semantics #{:async :update},
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
@@ -182,12 +182,12 @@
    :preferred
    ["(gcp.storage-control/disable-rapid-cache-async {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"
     "(gcp.storage-control/disable-rapid-cache-async nil {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"})"],
-   :examples-code
-   [";; Disable a Rapid Cache instance asynchronously\n   (gcp.storage-control/disable-rapid-cache-async\n     {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"\n      :requestId \"req-123\"})"],
    :returns
    {:schema :gcp.storage.control.v2/RapidCache,
     :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/DisableRapidCacheMetadata)"}},
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/DisableRapidCacheMetadata)"},
+   :examples-code
+   [";; Disable a Rapid Cache instance asynchronously\n   (gcp.storage-control/disable-rapid-cache-async\n     {:name \"projects/my-project/buckets/my-bucket/rapidCaches/my-cache\"\n      :requestId \"req-123\"})"]},
   gcp.storage-control/get-anywhere-cache
   {:cmd :gcp.storage-control.core/GetAnywhereCache,
    :summary
@@ -518,11 +518,7 @@
   gcp.storage-control/rename-folder-async
   {:cmd :gcp.storage-control.core/RenameFolderAsync,
    :summary
-   "Asynchronously renames a source folder to a destination folder in a hierarchical namespace enabled bucket.",
-   :pitfalls
-   ["Only applicable to buckets with hierarchical namespace enabled."
-    "Source and destination folders are locked until the long-running operation completes."
-    "Returns an OperationFuture; dereferencing `.get` will block until operation completion or throw on error."],
+   "Asynchronously renames a source folder to a destination folder in a hierarchical namespace enabled bucket, returning a wrapped OperationFuture that yields the renamed folder as EDN on @fut.",
    :semantics #{:async :update},
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
@@ -535,12 +531,16 @@
    :preferred
    ["(gcp.storage-control/rename-folder-async {:name \"projects/my-project/buckets/my-bucket/folders/source-folder\" :destinationFolderId \"destination-folder\"})"
     "(gcp.storage-control/rename-folder-async nil {:name \"projects/my-project/buckets/my-bucket/folders/source-folder\" :destinationFolderId \"destination-folder\"})"],
-   :examples-code
-   [";; Initiate an asynchronous folder rename operation\n(gcp.storage-control/rename-folder-async {:name \"projects/my-project/buckets/my-bucket/folders/old-folder\" :destinationFolderId \"new-folder\"})"],
    :returns
    {:schema :gcp.storage.control.v2/Folder,
     :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/RenameFolderMetadata)"}},
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/RenameFolderMetadata)"},
+   :pitfalls
+   ["Only applicable to buckets with hierarchical namespace enabled."
+    "Source and destination folders are locked until the long-running operation completes."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Initiate an asynchronous folder rename operation\n(gcp.storage-control/rename-folder-async {:name \"projects/my-project/buckets/my-bucket/folders/old-folder\" :destinationFolderId \"new-folder\"})"]},
   gcp.storage-control/resume-anywhere-cache
   {:cmd :gcp.storage-control.core/ResumeAnywhereCache,
    :summary
@@ -622,11 +622,7 @@
   gcp.storage-control/update-anywhere-cache-async
   {:cmd :gcp.storage-control.core/UpdateAnywhereCacheAsync,
    :summary
-   "Asynchronously updates an Anywhere Cache instance, returning an OperationFuture. Mutable fields include `ttl` and `admissionPolicy`.",
-   :pitfalls
-   ["`updateMask` is required and must be passed as a vector of field paths (e.g., `[\"ttl\"]`), not a Protobuf map."
-    "Field names in `updateMask` use camelCase strings corresponding to the request fields."
-    "Requests fail if `pendingUpdate` is true on the cache instance."],
+   "Asynchronously updates an Anywhere Cache instance, returning a wrapped OperationFuture that yields the updated cache as EDN on @fut. Mutable fields include `ttl` and `admissionPolicy`.",
    :semantics #{:async :update},
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
@@ -639,13 +635,17 @@
    :preferred
    ["(gcp.storage-control/update-anywhere-cache-async {:request {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]}})"
     "(gcp.storage-control/update-anywhere-cache-async {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]})"],
-   :examples-code
-   [";; Asynchronously update the TTL of an Anywhere Cache instance\n(gcp.storage-control/update-anywhere-cache-async {:request {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]}})"
-    ";; Asynchronously update the admission policy using a direct request map\n(gcp.storage-control/update-anywhere-cache-async {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :admissionPolicy \"admit-on-second-miss\"} :updateMask [\"admissionPolicy\"]})"],
    :returns
    {:schema :gcp.storage.control.v2/AnywhereCache,
     :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateAnywhereCacheMetadata)"}},
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateAnywhereCacheMetadata)"},
+   :pitfalls
+   ["`updateMask` is required and must be passed as a vector of field paths (e.g., `[\"ttl\"]`), not a Protobuf map."
+    "Field names in `updateMask` use camelCase strings corresponding to the request fields."
+    "Requests fail if `pendingUpdate` is true on the cache instance."],
+   :examples-code
+   [";; Asynchronously update the TTL of an Anywhere Cache instance\n(gcp.storage-control/update-anywhere-cache-async {:request {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :ttl {:seconds 7200}} :updateMask [\"ttl\"]}})"
+    ";; Asynchronously update the admission policy using a direct request map\n(gcp.storage-control/update-anywhere-cache-async {:anywhereCache {:name \"projects/my-project/buckets/my-bucket/anywhereCaches/my-cache\" :admissionPolicy \"admit-on-second-miss\"} :updateMask [\"admissionPolicy\"]})"]},
   gcp.storage-control/update-folder-intelligence-config
   {:cmd :gcp.storage-control.core/UpdateFolderIntelligenceConfig,
    :summary
@@ -707,10 +707,8 @@
     :method "updateProjectIntelligenceConfig"}},
   gcp.storage-control/update-rapid-cache-async
   {:cmd :gcp.storage-control.core/UpdateRapidCacheAsync,
-   :summary "Updates a Rapid Cache instance asynchronously.",
-   :pitfalls
-   ["Starts a long-running operation; use operation polling to wait for completion."
-    "Not specifying any fields in `updateMask` is an error."],
+   :summary
+   "Updates a Rapid Cache instance asynchronously, returning a wrapped OperationFuture that yields the updated cache as EDN on @fut.",
    :semantics #{:async :update},
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
@@ -723,7 +721,10 @@
    :returns
    {:schema :gcp.storage.control.v2/RapidCache,
     :doc
-    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateRapidCacheMetadata)"}},
+    "wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.storage.control.v2/UpdateRapidCacheMetadata)"},
+   :pitfalls
+   ["Not specifying any fields in `updateMask` is an error."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."]},
   gcp.storage-control/view-object-full-context
   {:cmd :gcp.storage-control.core/ViewObjectFullContext,
    :summary
@@ -746,4 +747,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "234f846c-a887-5001-bb9d-335d19f75f58"}}
+  :hash "0cc22605-f2e5-559e-92fc-4bdfc02af4b8"}}

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.policies
-  {:gcp.dev/facade-hash "1954f11e-c4a1-5a99-9627-b908a2a4542a"}
+  {:gcp.dev/facade-hash "38b4074a-0175-529b-8901-78fec80c89df"}
   (:require
    [gcp.iam-policy.policies.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,7 +22,7 @@
 #! POLICIES
 
 (defn create-policy-async
-  "Creates a policy asynchronously, returning an OperationFuture that polls for completion.
+  "Creates a policy asynchronously, returning a wrapped OperationFuture that yields the created policy as EDN on @fut.
 
 Semantics: Async · Create/Write · Admin/IAM
 
@@ -30,8 +30,8 @@ Preferred:
   (gcp.iam-policy.policies/create-policy-async {:request {:parent \"policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies\" :policy {:displayName \"my-policy\"}}})
 
 Pitfalls:
-  - Operation failures surface through `get()` as an `ExecutionException` wrapping an `ApiException`.
   - Polling timeouts throw `CancellationException`.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -68,7 +68,7 @@ See Also:
   (core/execute! (core/->CreatePolicyAsync (vec args))))
 
 (defn delete-policy-async
-  "Deletes an IAM policy asynchronously. Deletion is permanent.
+  "Deletes an IAM policy asynchronously, returning a wrapped OperationFuture that yields the deleted policy as EDN on @fut. Deletion is permanent.
 
 Semantics: Async · Destructive · Admin/IAM
 
@@ -80,7 +80,7 @@ Pitfalls:
   - Deletion is permanent and cannot be undone.
   - The resource name format requires URL-encoded forward slashes in the attachment point, e.g. `policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-policy`.
   - If an etag is specified in the request and does not match the server's current etag, the request fails with a 409 ABORTED status.
-  - Returns a long-running operation Future; call `@` or `.get` to await completion.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -218,7 +218,7 @@ See Also:
   (core/execute! (core/->ListPolicies (vec args))))
 
 (defn update-policy-async
-  "Asynchronously updates a policy's rules and display name, returning an OperationFuture that resolves to the updated policy.
+  "Asynchronously updates a policy's rules and display name, returning a wrapped OperationFuture that yields the updated policy as EDN on @fut.
 
 Semantics: Async · Update/Mutate · Admin/IAM
 
@@ -229,7 +229,7 @@ Preferred:
 Pitfalls:
   - Only the `rules` and `displayName` fields can be updated on an existing policy.
   - To prevent conflicting concurrent updates, `etag` must match the current etag in IAM; fetch the existing policy via `get-policy` first.
-  - Returns an OperationFuture; call `.get` on the result to await completion.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:

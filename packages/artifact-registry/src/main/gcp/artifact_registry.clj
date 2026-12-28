@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry
-  {:gcp.dev/facade-hash "23d782cf-e3ac-5aa0-8a5a-9921e3908616"}
+  {:gcp.dev/facade-hash "2461433b-ade3-52b2-95b1-5cff82bdb3ff"}
   (:require
    [gcp.artifact-registry.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,7 +22,7 @@
 #! APT
 
 (defn import-apt-artifacts-async
-  "Imports Apt artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.
+  "Imports Apt artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository, returning a wrapped OperationFuture that yields the import response as EDN on @fut.
 
 Semantics: Async · Create/Write
 
@@ -31,8 +31,8 @@ Preferred:
   (gcp.artifact-registry/import-apt-artifacts-async nil {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :gcsSource {:uris [\"gs://my-bucket/package.deb\"]}})
 
 Pitfalls:
-  - Returns an OperationFuture; call `.get` to block until completion or inspect the operation status.
   - Imported artifacts that conflict with existing resources in the repository are silently ignored.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -79,7 +79,7 @@ See Also:
 #! ARTIFACTS
 
 (defn export-artifact-async
-  "Exports an artifact to a Cloud Storage bucket asynchronously, returning an OperationFuture.
+  "Exports an artifact to a Cloud Storage bucket asynchronously, returning a wrapped OperationFuture that yields the export response as EDN on @fut.
 
 Semantics: Async
 
@@ -131,7 +131,7 @@ See Also:
 #! ATTACHMENTS
 
 (defn create-attachment-async
-  "Creates an attachment for an Artifact Registry resource asynchronously. Returns an OperationFuture that resolves to the created attachment once completed.
+  "Creates an attachment for an Artifact Registry resource asynchronously, returning a wrapped OperationFuture that yields the created attachment as EDN on @fut.
 
 Semantics: Async · Create/Write
 
@@ -140,8 +140,8 @@ Preferred:
   (gcp.artifact-registry/create-attachment-async {:request {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :attachmentId \"my-attachment\" :attachment {:target \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\" :files [\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\"]}}})
 
 Pitfalls:
-  - Returns a long-running OperationFuture; call `.get` to wait for completion and retrieve the created attachment.
   - Map keys must use exact camelCase keywords (e.g. `:attachmentId`, `:attachmentNamespace`).
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -159,14 +159,13 @@ Returns:
   :gcp.artifact-registry.v1/Attachment — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
-  ;; Asynchronously create an attachment and block until completed
-  (-> (gcp.artifact-registry/create-attachment-async
-        {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"
-         :attachmentId \"sbom-attachment\"
-         :attachment {:target \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\"
-                      :files [\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\"]
-                      :type \"application/vnd.spdx+json\"}})
-      .get)
+  ;; Asynchronously create an attachment and dereference for the EDN result
+  @(gcp.artifact-registry/create-attachment-async
+     {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"
+      :attachmentId \"sbom-attachment\"
+      :attachment {:target \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\"
+                   :files [\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\"]
+                   :type \"application/vnd.spdx+json\"}})
 
 See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'create-attachment-async [...])
@@ -184,13 +183,16 @@ See Also:
   (core/execute! (core/->CreateAttachmentAsync (vec args))))
 
 (defn delete-attachment-async
-  "Deletes an attachment asynchronously, returning an OperationFuture that finishes when the attachment is deleted.
+  "Deletes an attachment asynchronously, returning a wrapped OperationFuture (@fut yields nil).
 
 Semantics: Async · Destructive
 
 Preferred:
   (gcp.artifact-registry/delete-attachment-async {:request {:name \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\"}})
   (gcp.artifact-registry/delete-attachment-async \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\")
+
+Pitfalls:
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -409,13 +411,16 @@ See Also:
 #! FILES
 
 (defn delete-file-async
-  "Deletes a file and all of its content asynchronously. Only allowed on generic repositories.
+  "Deletes a file and all of its content asynchronously, returning a wrapped OperationFuture (@fut yields nil). Only allowed on generic repositories.
 
 Semantics: Async · Destructive
 
 Preferred:
   (gcp.artifact-registry/delete-file-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\"})
   (gcp.artifact-registry/delete-file-async nil {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\"})
+
+Pitfalls:
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -1006,7 +1011,7 @@ See Also:
 #! PACKAGES
 
 (defn delete-package-async
-  "Deletes a package and all of its versions and tags. Returns a long-running operation future that completes once the package has been deleted.
+  "Deletes a package and all of its versions and tags asynchronously, returning a wrapped OperationFuture (@fut yields nil).
 
 Semantics: Async · Destructive
 
@@ -1016,7 +1021,7 @@ Preferred:
 
 Pitfalls:
   - Destructive operation: permanently deletes the package along with all contained versions and tags.
-  - Returns a GAX OperationFuture object; call .get to block until the operation completes.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -1286,7 +1291,7 @@ See Also:
 #! REPOSITORIES
 
 (defn create-repository-async
-  "Asynchronously creates a repository in the specified project and location, returning an OperationFuture that resolves once creation is complete.
+  "Asynchronously creates a repository in the specified project and location, returning a wrapped OperationFuture that yields the created repository as EDN on @fut.
 
 Semantics: Async · Create/Write
 
@@ -1295,8 +1300,8 @@ Preferred:
   (gcp.artifact-registry/create-repository-async nil {:parent \"projects/my-project/locations/us-central1\" :repositoryId \"my-repo\" :repository {:format \"DOCKER\"}})
 
 Pitfalls:
-  - Returns an OperationFuture for a long-running operation; call `.get` on the result to block for completion.
   - Request maps require camelCase keys (`:parent`, `:repositoryId`, `:repository`).
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -1314,13 +1319,12 @@ Returns:
   :gcp.artifact-registry.v1/Repository — wrapped OperationFuture (@fut -> EDN; g/operation-metadata -> :gcp.artifact-registry.v1/OperationMetadata).
 
 Examples:
-  ;; Asynchronously create a Docker repository and wait for completion
-  (-> (gcp.artifact-registry/create-repository-async
-        {:parent \"projects/my-project/locations/us-central1\"
-         :repositoryId \"my-docker-repo\"
-         :repository {:format \"DOCKER\"
-                      :description \"My Docker repository\"}})
-      .get)
+  ;; Asynchronously create a Docker repository and dereference for the EDN result
+  @(gcp.artifact-registry/create-repository-async
+     {:parent \"projects/my-project/locations/us-central1\"
+      :repositoryId \"my-docker-repo\"
+      :repository {:format \"DOCKER\"
+                   :description \"My Docker repository\"}})
 
 See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'create-repository-async [...])
@@ -1338,13 +1342,16 @@ See Also:
   (core/execute! (core/->CreateRepositoryAsync (vec args))))
 
 (defn delete-repository-async
-  "Deletes a repository and all of its contents asynchronously, returning an operation that finishes when complete.
+  "Deletes a repository and all of its contents asynchronously, returning a wrapped OperationFuture (@fut yields nil).
 
 Semantics: Async · Destructive
 
 Preferred:
   (gcp.artifact-registry/delete-repository-async \"projects/my-project/locations/us-central1/repositories/my-repo\")
   (gcp.artifact-registry/delete-repository-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo\"})
+
+Pitfalls:
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -2061,7 +2068,7 @@ See Also:
 #! VERSIONS
 
 (defn batch-delete-versions-async
-  "Deletes multiple artifact versions across a repository asynchronously and returns a long-running operation future.
+  "Deletes multiple artifact versions across a repository asynchronously, returning a wrapped OperationFuture (@fut yields nil).
 
 Semantics: Async · Destructive
 
@@ -2071,7 +2078,7 @@ Preferred:
 
 Pitfalls:
   - Destructive operation: permanently deletes specified package versions unless validateOnly is set to true.
-  - Returns a long-running OperationFuture; calling .get() blocks until the operation completes on GCP.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -2110,7 +2117,7 @@ See Also:
   (core/execute! (core/->BatchDeleteVersionsAsync (vec args))))
 
 (defn delete-version-async
-  "Deletes a version and all of its content asynchronously, returning an OperationFuture.
+  "Deletes a version and all of its content asynchronously, returning a wrapped OperationFuture (@fut yields nil).
 
 Semantics: Async · Destructive
 
@@ -2120,6 +2127,7 @@ Preferred:
 
 Pitfalls:
   - A version that is tagged may not be deleted by default unless force is set to true.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -2400,7 +2408,7 @@ See Also:
 #! YUM
 
 (defn import-yum-artifacts-async
-  "Imports Yum (RPM) artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.
+  "Imports Yum (RPM) artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository, returning a wrapped OperationFuture that yields the import response as EDN on @fut.
 
 Semantics: Async · Create/Write
 
@@ -2409,8 +2417,8 @@ Preferred:
   (gcp.artifact-registry/import-yum-artifacts-async nil {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :gcsSource {:uris [\"gs://my-bucket/package.rpm\"]}})
 
 Pitfalls:
-  - Returns an OperationFuture; calling .get() or dereferencing blocks until completion and throws ExecutionException on failure.
   - Requires both Artifact Registry write permissions on the parent repository and Storage Object Viewer permissions on the source GCS bucket.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:
@@ -2433,7 +2441,6 @@ Examples:
     {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"
      :gcsSource {:uris [\"gs://my-bucket/packages/*.rpm\"]
                  :useWildcards true}})
-  edge
 
 See Also:
   Validate:     (gcp.artifact-registry/discover :validate 'import-yum-artifacts-async [...])

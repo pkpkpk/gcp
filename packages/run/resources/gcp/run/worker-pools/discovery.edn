@@ -15,20 +15,21 @@
    {:class "com.google.cloud.run.v2.WorkerPoolsClient",
     :method "createWorkerPoolAsync"},
    :summary
-   "Creates a new Cloud Run WorkerPool asynchronously, returning a long-running operation future.",
-   :pitfalls
-   ["Returns a long-running operation future; server-side creation continues asynchronously even if local polling is cancelled."
-    "The `:workerPool` map requires a `:template` key defining the worker pool revision specification."],
+   "Creates a new Cloud Run WorkerPool asynchronously, returning a wrapped OperationFuture that yields the created worker pool as EDN on @fut.",
    :preferred
    ["(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \"projects/my-project/locations/us-central1\" :workerPoolId \"my-worker-pool\" :workerPool {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}}})"
     "(gcp.run.worker-pools/create-worker-pool-async nil {:parent \"projects/my-project/locations/us-central1\" :workerPoolId \"my-worker-pool\" :workerPool {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}})"],
-   :examples-code
-   [";; Create a Cloud Run worker pool asynchronously using a command map\n(gcp.run.worker-pools/create-worker-pool-async\n  {:request {:parent \"projects/my-project/locations/us-central1\"\n             :workerPoolId \"my-worker-pool\"\n             :workerPool {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["The `:workerPool` map requires a `:template` key defining the worker pool revision specification."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."
+    "Server-side creation continues asynchronously even if local polling is cancelled."],
+   :examples-code
+   [";; Create a Cloud Run worker pool asynchronously using a command map\n(gcp.run.worker-pools/create-worker-pool-async\n  {:request {:parent \"projects/my-project/locations/us-central1\"\n             :workerPoolId \"my-worker-pool\"\n             :workerPool {:template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}}})"]},
   gcp.run.worker-pools/delete-worker-pool-async
   {:cmd :gcp.run.worker-pools.core/DeleteWorkerPoolAsync,
    :group :worker-pools,
@@ -41,17 +42,17 @@
    {:class "com.google.cloud.run.v2.WorkerPoolsClient",
     :method "deleteWorkerPoolAsync"},
    :summary
-   "Deletes a WorkerPool asynchronously, returning an operation future.",
+   "Deletes a WorkerPool asynchronously, returning a wrapped OperationFuture that yields the deleted worker pool as EDN on @fut.",
    :preferred
    ["(gcp.run.worker-pools/delete-worker-pool-async \"projects/my-project/locations/us-central1/workerPools/my-pool\")"
     "(gcp.run.worker-pools/delete-worker-pool-async {:name \"projects/my-project/locations/us-central1/workerPools/my-pool\"})"],
-   :examples-code
-   [";; Delete a worker pool by its full resource name\n(gcp.run.worker-pools/delete-worker-pool-async \"projects/my-project/locations/us-central1/workerPools/my-pool\")"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :examples-code
+   [";; Delete a worker pool by its full resource name\n(gcp.run.worker-pools/delete-worker-pool-async \"projects/my-project/locations/us-central1/workerPools/my-pool\")"]},
   gcp.run.worker-pools/get-iam-policy
   {:cmd :gcp.run.worker-pools.core/GetIamPolicy,
    :group :iam-policy,
@@ -154,21 +155,21 @@
    {:class "com.google.cloud.run.v2.WorkerPoolsClient",
     :method "updateWorkerPoolAsync"},
    :summary
-   "Updates a Cloud Run worker pool asynchronously and returns an OperationFuture.",
-   :pitfalls
-   ["Asynchronous long-running operation: returns an OperationFuture that must be dereferenced or waited on via .get for completion."
-    "Setting allowMissing to true requires 'run.workerpools.create' IAM permission if the target worker pool does not exist."],
+   "Updates a Cloud Run worker pool asynchronously, returning a wrapped OperationFuture that yields the updated worker pool as EDN on @fut.",
    :preferred
    ["(gcp.run.worker-pools/update-worker-pool-async {:workerPool {:name \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\" :template {:containers [{:image \"gcr.io/my-project/my-worker:latest\"}]}}})"
     "(gcp.run.worker-pools/update-worker-pool-async nil {:workerPool {:name \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\" :template {:containers [{:image \"gcr.io/my-project/my-worker:latest\"}]}}})"],
-   :examples-code
-   [";; Asynchronously update a Cloud Run worker pool image\n(gcp.run.worker-pools/update-worker-pool-async\n {:workerPool {:name \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\"\n              :template {:containers [{:image \"gcr.io/my-project/my-worker:v2\"}]}}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Setting allowMissing to true requires 'run.workerpools.create' IAM permission if the target worker pool does not exist."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Asynchronously update a Cloud Run worker pool image\n(gcp.run.worker-pools/update-worker-pool-async\n {:workerPool {:name \"projects/my-project/locations/us-central1/workerPools/my-worker-pool\"\n              :template {:containers [{:image \"gcr.io/my-project/my-worker:v2\"}]}}})"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2dbaf100-2118-521f-b505-29f38262951b"}}
+  :hash "077696b1-75fb-5302-b376-13e2248cafca"}}

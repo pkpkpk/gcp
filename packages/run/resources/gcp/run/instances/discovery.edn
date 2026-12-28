@@ -15,20 +15,19 @@
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "createInstanceAsync"},
    :summary
-   "Asynchronously creates a Cloud Run instance resource, returning a future that yields the created instance upon completion.",
-   :pitfalls
-   ["Returns an OperationFuture for tracking the long-running creation process; calling .get() blocks execution."
-    "Operation failures surface as an ExecutionException when awaiting the future result."],
+   "Asynchronously creates a Cloud Run instance resource, returning a wrapped OperationFuture that yields the created instance as EDN on @fut.",
    :preferred
    ["(gcp.run.instances/create-instance-async {:parent \"projects/my-project/locations/us-central1\" :instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})"
     "(gcp.run.instances/create-instance-async nil {:parent \"projects/my-project/locations/us-central1\" :instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})"],
-   :examples-code
-   [";; Create a new Cloud Run instance asynchronously with default client settings\n(gcp.run.instances/create-instance-async {:parent \"projects/my-project/locations/us-central1\" :instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]} :instanceId \"my-instance\"})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Create a new Cloud Run instance asynchronously with default client settings\n(gcp.run.instances/create-instance-async {:parent \"projects/my-project/locations/us-central1\" :instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]} :instanceId \"my-instance\"})"]},
   gcp.run.instances/delete-instance-async
   {:cmd :gcp.run.instances.core/DeleteInstanceAsync,
    :group :instances,
@@ -41,20 +40,20 @@
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "deleteInstanceAsync"},
    :summary
-   "Deletes a Cloud Run instance asynchronously, returning a long-running operation future.",
-   :pitfalls
-   ["Returns a long-running operation; use `get()` on the result or poll completion to verify successful deletion."
-    "The :name parameter is required and must follow the full resource path format."],
+   "Deletes a Cloud Run instance asynchronously, returning a wrapped OperationFuture that yields the deleted instance as EDN on @fut.",
    :preferred
    ["(gcp.run.instances/delete-instance-async {:request {:name \"projects/my-project/locations/us-central1/instances/my-instance\"}})"
     "(gcp.run.instances/delete-instance-async nil {:name \"projects/my-project/locations/us-central1/instances/my-instance\"})"],
-   :examples-code
-   [";; Delete an instance asynchronously using a request map\n(gcp.run.instances/delete-instance-async {:request {:name \"projects/my-project/locations/us-central1/instances/my-instance\"}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["The :name parameter is required and must follow the full resource path format."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Delete an instance asynchronously using a request map\n(gcp.run.instances/delete-instance-async {:request {:name \"projects/my-project/locations/us-central1/instances/my-instance\"}})"]},
   gcp.run.instances/get-iam-policy
   {:cmd :gcp.run.instances.core/GetIamPolicy,
    :group :iam-policy,
@@ -138,18 +137,18 @@
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "startInstanceAsync"},
    :summary
-   "Starts an Instance asynchronously, returning an OperationFuture.",
+   "Starts an Instance asynchronously, returning a wrapped OperationFuture that yields the started instance as EDN on @fut.",
    :preferred
-   ["(gcp.run.instances/start-instance-async \"projects/my-project/locations/my-location/instances/my-instance\")"
-    "(gcp.run.instances/start-instance-async {:name \"projects/my-project/locations/my-location/instances/my-instance\" :validateOnly true})"],
-   :examples-code
    ["(gcp.run.instances/start-instance-async \"projects/my-project/locations/my-location/instances/my-instance\")"
     "(gcp.run.instances/start-instance-async {:name \"projects/my-project/locations/my-location/instances/my-instance\" :validateOnly true})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :examples-code
+   ["(gcp.run.instances/start-instance-async \"projects/my-project/locations/my-location/instances/my-instance\")"
+    "(gcp.run.instances/start-instance-async {:name \"projects/my-project/locations/my-location/instances/my-instance\" :validateOnly true})"]},
   gcp.run.instances/stop-instance-async
   {:cmd :gcp.run.instances.core/StopInstanceAsync,
    :group :instances,
@@ -162,18 +161,18 @@
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "stopInstanceAsync"},
    :summary
-   "Stops an Instance asynchronously, returning an OperationFuture that polls for completion.",
+   "Stops an Instance asynchronously, returning a wrapped OperationFuture that yields the stopped instance as EDN on @fut.",
    :preferred
    ["(gcp.run.instances/stop-instance-async \"projects/my-project/locations/us-central1/instances/my-instance\")"
     "(gcp.run.instances/stop-instance-async {:name \"projects/my-project/locations/us-central1/instances/my-instance\" :validateOnly true})"],
-   :examples-code
-   [";; Stop an instance asynchronously by name\n(gcp.run.instances/stop-instance-async \"projects/my-project/locations/us-central1/instances/my-instance\")"
-    ";; Stop an instance with a request map\n(gcp.run.instances/stop-instance-async {:name \"projects/my-project/locations/us-central1/instances/my-instance\" :validateOnly false})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :examples-code
+   [";; Stop an instance asynchronously by name\n(gcp.run.instances/stop-instance-async \"projects/my-project/locations/us-central1/instances/my-instance\")"
+    ";; Stop an instance with a request map\n(gcp.run.instances/stop-instance-async {:name \"projects/my-project/locations/us-central1/instances/my-instance\" :validateOnly false})"]},
   gcp.run.instances/test-iam-permissions
   {:cmd :gcp.run.instances.core/TestIamPermissions,
    :group :iam-policy,
@@ -204,24 +203,22 @@
    {:class "com.google.cloud.run.v2.InstancesClient",
     :method "updateInstanceAsync"},
    :summary
-   "Asynchronously updates a Cloud Run Instance and returns a long-running operation future.",
-   :pitfalls
-   ["Long-running operation: returns an OperationFuture; call `.get` or handle dereferencing/polling to await completion."
-    "Operation failures throw `ExecutionException` wrapping an `ApiException` upon calling `.get()`."
-    "Setting `allowMissing` to true requires `run.instances.create` IAM permissions if the instance does not already exist."],
+   "Asynchronously updates a Cloud Run Instance, returning a wrapped OperationFuture that yields the updated instance as EDN on @fut.",
    :preferred
    ["(gcp.run.instances/update-instance-async {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]} :allowMissing true})"
     "(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})"],
-   :examples-code
-   [";; Asynchronously update an instance using a request map\n(gcp.run.instances/update-instance-async {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]} :allowMissing true})"
-    ";; Asynchronously update an instance with default client explicitly specified\n(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})"
-    "|"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]}},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Setting `allowMissing` to true requires `run.instances.create` IAM permissions if the instance does not already exist."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Asynchronously update an instance using a request map\n(gcp.run.instances/update-instance-async {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]} :allowMissing true})"
+    ";; Asynchronously update an instance with default client explicitly specified\n(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}})"]}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "38d95220-1311-5883-9e3a-61aa5a0aa306"}}
+  :hash "2604b5cf-4497-5dd2-b0a3-97d840b82a9b"}}

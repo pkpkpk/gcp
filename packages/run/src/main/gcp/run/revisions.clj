@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.revisions
-  {:gcp.dev/facade-hash "23db9c28-c06c-5165-8ca7-7dae6c59be0b"}
+  {:gcp.dev/facade-hash "1e0cb4c6-7f79-587a-9a9a-91223887f6d4"}
   (:require
    [gcp.run.revisions.core :as core]
    [gcp.global.discovery :as discovery]
@@ -22,7 +22,7 @@
 #! REVISIONS
 
 (defn delete-revision-async
-  "Deletes a Revision asynchronously, returning an OperationFuture.
+  "Deletes a Revision asynchronously, returning a wrapped OperationFuture that yields the deleted revision as EDN on @fut.
 
 Semantics: Async · Destructive
 

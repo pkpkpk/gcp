@@ -507,33 +507,6 @@
    :totalInputTokens 1464,
    :totalOutputTokens 0,
    :totalTokens 1464}},
- "06884e89-18c0-56f8-a252-3ed52b4654c2"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Stops an Instance asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred\n [\"(gcp.run.instances/stop-instance-async \\\"projects/my-project/locations/us-central1/instances/my-instance\\\")\"\n  \"(gcp.run.instances/stop-instance-async {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\" :validateOnly true})\"]\n :examples-code\n [\";; Stop an instance asynchronously by name\n(gcp.run.instances/stop-instance-async \\\"projects/my-project/locations/us-central1/instances/my-instance\\\")\"\n  \";; Stop an instance with a request map\n(gcp.run.instances/stop-instance-async {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\" :validateOnly false})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Stops an Instance asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred\n [\"(gcp.run.instances/stop-instance-async \\\"projects/my-project/locations/us-central1/instances/my-instance\\\")\"\n  \"(gcp.run.instances/stop-instance-async {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\" :validateOnly true})\"]\n :examples-code\n [\";; Stop an instance asynchronously by name\n(gcp.run.instances/stop-instance-async \\\"projects/my-project/locations/us-central1/instances/my-instance\\\")\"\n  \";; Stop an instance with a request map\n(gcp.run.instances/stop-instance-async {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\" :validateOnly false})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Stops an Instance asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred\n [\"(gcp.run.instances/stop-instance-async \\\"projects/my-project/locations/us-central1/instances/my-instance\\\")\"\n  \"(gcp.run.instances/stop-instance-async {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\" :validateOnly true})\"]\n :examples-code\n [\";; Stop an instance asynchronously by name\n(gcp.run.instances/stop-instance-async \\\"projects/my-project/locations/us-central1/instances/my-instance\\\")\"\n  \";; Stop an instance with a request map\n(gcp.run.instances/stop-instance-async {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\" :validateOnly false})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 208,
-   :initialPromptTokenCount 2547,
-   :promptTokenCount 2547,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2547}],
-   :serviceTier "standard",
-   :totalTokenCount 2755},
-  :initialPromptTokenCount 2547,
-  :responseId "jNQva92mH5ap_PUPneG14QY",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Stops an Instance asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred\n [\"(gcp.run.instances/stop-instance-async \\\"projects/my-project/locations/us-central1/instances/my-instance\\\")\"\n  \"(gcp.run.instances/stop-instance-async {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\" :validateOnly true})\"]\n :examples-code\n [\";; Stop an instance asynchronously by name\n(gcp.run.instances/stop-instance-async \\\"projects/my-project/locations/us-central1/instances/my-instance\\\")\"\n  \";; Stop an instance with a request map\n(gcp.run.instances/stop-instance-async {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\" :validateOnly false})\"]}\n```"},
  "0708b5ed-ae4a-5cc2-adb3-434d78f81b33"
  {:answers
   {:no_java_leakage
@@ -587,33 +560,6 @@
    :totalInputTokens 3039,
    :totalOutputTokens 0,
    :totalTokens 3039}},
- "07382835-92d5-52cd-a030-efe0659423d3"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary       \"Updates an Instance asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred     [\"(gcp.run.instances/update-instance-async {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"\n                 \"(gcp.run.instances/update-instance-async nil {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n :examples-code [\";; Update an instance with a request map\n(gcp.run.instances/update-instance-async\n  {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}\n             :validateOnly true}})\"\n                 \";; Update an instance using an explicit client and request\n(gcp.run.instances/update-instance-async\n  nil\n  {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}\n             :allowMissing true}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary       \"Updates an Instance asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred     [\"(gcp.run.instances/update-instance-async {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"\n                 \"(gcp.run.instances/update-instance-async nil {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n :examples-code [\";; Update an instance with a request map\n(gcp.run.instances/update-instance-async\n  {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}\n             :validateOnly true}})\"\n                 \";; Update an instance using an explicit client and request\n(gcp.run.instances/update-instance-async\n  nil\n  {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}\n             :allowMissing true}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary       \"Updates an Instance asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred     [\"(gcp.run.instances/update-instance-async {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"\n                 \"(gcp.run.instances/update-instance-async nil {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n :examples-code [\";; Update an instance with a request map\n(gcp.run.instances/update-instance-async\n  {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}\n             :validateOnly true}})\"\n                 \";; Update an instance using an explicit client and request\n(gcp.run.instances/update-instance-async\n  nil\n  {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}\n             :allowMissing true}})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 246,
-   :initialPromptTokenCount 3009,
-   :promptTokenCount 3009,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3009}],
-   :serviceTier "standard",
-   :totalTokenCount 3255},
-  :initialPromptTokenCount 3009,
-  :responseId "jNQva8nGHuLR_PUPucjTSA",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary       \"Updates an Instance asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred     [\"(gcp.run.instances/update-instance-async {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"\n                 \"(gcp.run.instances/update-instance-async nil {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n :examples-code [\";; Update an instance with a request map\n(gcp.run.instances/update-instance-async\n  {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}\n             :validateOnly true}})\"\n                 \";; Update an instance using an explicit client and request\n(gcp.run.instances/update-instance-async\n  nil\n  {:request {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}\n             :allowMissing true}})\"]}\n```"},
  "07de340d-c89f-5217-8686-5a5195feef3e"
  {:answers
   {:valid_edn_keys
@@ -1352,33 +1298,6 @@
    :totalInputTokens 1991,
    :totalOutputTokens 0,
    :totalTokens 1991}},
- "0c4b8567-0486-5f35-a55f-7ce4d078898d"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Creates a new WorkerPool in a given project and location asynchronously.\"\n :preferred [\"(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPool {}}})\"\n             \"(gcp.run.worker-pools/create-worker-pool-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPool {}}})\"]\n :examples-code [\";; Create a worker pool asynchronously\n(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {}}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Creates a new WorkerPool in a given project and location asynchronously.\"\n :preferred [\"(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPool {}}})\"\n             \"(gcp.run.worker-pools/create-worker-pool-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPool {}}})\"]\n :examples-code [\";; Create a worker pool asynchronously\n(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {}}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Creates a new WorkerPool in a given project and location asynchronously.\"\n :preferred [\"(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPool {}}})\"\n             \"(gcp.run.worker-pools/create-worker-pool-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPool {}}})\"]\n :examples-code [\";; Create a worker pool asynchronously\n(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {}}})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 178,
-   :initialPromptTokenCount 3514,
-   :promptTokenCount 3514,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3514}],
-   :serviceTier "standard",
-   :totalTokenCount 3692},
-  :initialPromptTokenCount 3514,
-  :responseId "jNQva4TJHrafqtsPgsnMkAc",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Creates a new WorkerPool in a given project and location asynchronously.\"\n :preferred [\"(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPool {}}})\"\n             \"(gcp.run.worker-pools/create-worker-pool-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPool {}}})\"]\n :examples-code [\";; Create a worker pool asynchronously\n(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {}}})\"]}\n```"},
  "0c82cf11-18e2-52c3-9065-aea915185668"
  {:candidates
   [{:content
@@ -1525,33 +1444,6 @@
    :totalInputTokens 6688,
    :totalOutputTokens 0,
    :totalTokens 6688}},
- "0e200b3a-e42f-5bc3-bca0-bfeb98b43968"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Creates an Instance asynchronously and returns an OperationFuture.\"\n :preferred [\"(gcp.run.instances/create-instance-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"\n             \"(gcp.run.instances/create-instance-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n :examples-code [\"(gcp.run.instances/create-instance-async\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :instanceId \\\"my-instance\\\"\n    :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\n;; => #object[com.google.api.gax.longrunning.OperationFuture ...]\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Creates an Instance asynchronously and returns an OperationFuture.\"\n :preferred [\"(gcp.run.instances/create-instance-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"\n             \"(gcp.run.instances/create-instance-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n :examples-code [\"(gcp.run.instances/create-instance-async\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :instanceId \\\"my-instance\\\"\n    :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\n;; => #object[com.google.api.gax.longrunning.OperationFuture ...]\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Creates an Instance asynchronously and returns an OperationFuture.\"\n :preferred [\"(gcp.run.instances/create-instance-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"\n             \"(gcp.run.instances/create-instance-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n :examples-code [\"(gcp.run.instances/create-instance-async\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :instanceId \\\"my-instance\\\"\n    :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\n;; => #object[com.google.api.gax.longrunning.OperationFuture ...]\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 241,
-   :initialPromptTokenCount 3172,
-   :promptTokenCount 3172,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3172}],
-   :serviceTier "standard",
-   :totalTokenCount 3413},
-  :initialPromptTokenCount 3172,
-  :responseId "jNQva4OpILTRz7IPzJSJ8QI",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Creates an Instance asynchronously and returns an OperationFuture.\"\n :preferred [\"(gcp.run.instances/create-instance-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"\n             \"(gcp.run.instances/create-instance-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n :examples-code [\"(gcp.run.instances/create-instance-async\n  {:request\n   {:parent \\\"projects/my-project/locations/us-central1\\\"\n    :instanceId \\\"my-instance\\\"\n    :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\n;; => #object[com.google.api.gax.longrunning.OperationFuture ...]\"]}\n```"},
  "0e442ec3-7b87-5909-912d-fc9a906e7238"
  {:answers
   {:first_try_agent_sufficiency
@@ -1714,33 +1606,6 @@
    :totalInputTokens 2071,
    :totalOutputTokens 0,
    :totalTokens 2071}},
- "0ff976d0-f8dc-568f-ab62-5efd308cd122"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Starts an Instance asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.run.instances/start-instance-async \\\"projects/my-project/locations/my-location/instances/my-instance\\\")\"\n             \"(gcp.run.instances/start-instance-async {:name \\\"projects/my-project/locations/my-location/instances/my-instance\\\" :validateOnly true})\"]\n :examples-code [\"(gcp.run.instances/start-instance-async \\\"projects/my-project/locations/my-location/instances/my-instance\\\")\"\n                 \"(gcp.run.instances/start-instance-async {:name \\\"projects/my-project/locations/my-location/instances/my-instance\\\" :validateOnly true})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Starts an Instance asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.run.instances/start-instance-async \\\"projects/my-project/locations/my-location/instances/my-instance\\\")\"\n             \"(gcp.run.instances/start-instance-async {:name \\\"projects/my-project/locations/my-location/instances/my-instance\\\" :validateOnly true})\"]\n :examples-code [\"(gcp.run.instances/start-instance-async \\\"projects/my-project/locations/my-location/instances/my-instance\\\")\"\n                 \"(gcp.run.instances/start-instance-async {:name \\\"projects/my-project/locations/my-location/instances/my-instance\\\" :validateOnly true})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Starts an Instance asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.run.instances/start-instance-async \\\"projects/my-project/locations/my-location/instances/my-instance\\\")\"\n             \"(gcp.run.instances/start-instance-async {:name \\\"projects/my-project/locations/my-location/instances/my-instance\\\" :validateOnly true})\"]\n :examples-code [\"(gcp.run.instances/start-instance-async \\\"projects/my-project/locations/my-location/instances/my-instance\\\")\"\n                 \"(gcp.run.instances/start-instance-async {:name \\\"projects/my-project/locations/my-location/instances/my-instance\\\" :validateOnly true})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 179,
-   :initialPromptTokenCount 2546,
-   :promptTokenCount 2546,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2546}],
-   :serviceTier "standard",
-   :totalTokenCount 2725},
-  :initialPromptTokenCount 2546,
-  :responseId "jNQva5zWH7mw_PUPtfuOGA",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Starts an Instance asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.run.instances/start-instance-async \\\"projects/my-project/locations/my-location/instances/my-instance\\\")\"\n             \"(gcp.run.instances/start-instance-async {:name \\\"projects/my-project/locations/my-location/instances/my-instance\\\" :validateOnly true})\"]\n :examples-code [\"(gcp.run.instances/start-instance-async \\\"projects/my-project/locations/my-location/instances/my-instance\\\")\"\n                 \"(gcp.run.instances/start-instance-async {:name \\\"projects/my-project/locations/my-location/instances/my-instance\\\" :validateOnly true})\"]}\n```"},
  "0ffb6c0b-0d41-5392-a3e2-0341df0ee4b3"
  {:candidates
   [{:content
@@ -2040,73 +1905,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{:summary       \"Gets information about a Cloud Run Service by its full resource name.\"\n :preferred     [\"(gcp.run.services/get-service \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n                 \"(gcp.run.services/get-service nil {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"})\"]\n :examples-code [\";; Get service by full resource name string\n(gcp.run.services/get-service \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"]\n}\n```"},
- "144783b8-5f24-5814-9a6d-9bb26344860f"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Cancels an Execution asynchronously and returns an OperationFuture.\"\n :preferred [\"(gcp.run.executions/cancel-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"})\"\n             \"(gcp.run.executions/cancel-execution-async nil {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"})\"]\n :examples-code [\";; Cancel an execution asynchronously by resource name string\\n(gcp.run.executions/cancel-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\")\"\n                 \";; Cancel an execution with a request map containing validation options\\n(gcp.run.executions/cancel-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\" :validateOnly true})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Cancels an Execution asynchronously and returns an OperationFuture.\"\n :preferred [\"(gcp.run.executions/cancel-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"})\"\n             \"(gcp.run.executions/cancel-execution-async nil {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"})\"]\n :examples-code [\";; Cancel an execution asynchronously by resource name string\\n(gcp.run.executions/cancel-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\")\"\n                 \";; Cancel an execution with a request map containing validation options\\n(gcp.run.executions/cancel-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\" :validateOnly true})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Cancels an Execution asynchronously and returns an OperationFuture.\"\n :preferred [\"(gcp.run.executions/cancel-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"})\"\n             \"(gcp.run.executions/cancel-execution-async nil {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"})\"]\n :examples-code [\";; Cancel an execution asynchronously by resource name string\\n(gcp.run.executions/cancel-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\")\"\n                 \";; Cancel an execution with a request map containing validation options\\n(gcp.run.executions/cancel-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\" :validateOnly true})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 234,
-   :initialPromptTokenCount 2599,
-   :promptTokenCount 2599,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2599}],
-   :serviceTier "standard",
-   :totalTokenCount 2833},
-  :initialPromptTokenCount 2599,
-  :responseId "jNQva4rXH8yBz7IPqpXDkQM",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Cancels an Execution asynchronously and returns an OperationFuture.\"\n :preferred [\"(gcp.run.executions/cancel-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"})\"\n             \"(gcp.run.executions/cancel-execution-async nil {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"})\"]\n :examples-code [\";; Cancel an execution asynchronously by resource name string\\n(gcp.run.executions/cancel-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\")\"\n                 \";; Cancel an execution with a request map containing validation options\\n(gcp.run.executions/cancel-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\" :validateOnly true})\"]}\n```"},
- "146a783b-7960-5851-be9b-aad054729215"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary\n \"Asynchronously updates a Cloud Run Instance and returns a long-running operation future.\",\n\n :pitfalls\n [\"Long-running operation: returns an OperationFuture; call `.get` or handle dereferencing/polling to await completion.\",\n  \"Operation failures throw `ExecutionException` wrapping an `ApiException` upon calling `.get()`.\",\n  \"Setting `allowMissing` to true requires `run.instances.create` IAM permissions if the instance does not already exist.\"],\n\n :preferred\n [\"(gcp.run.instances/update-instance-async {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :allowMissing true})\"\n  \"(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"],\n\n :examples-code\n [\";; Asynchronously update an instance using a request map\\n(gcp.run.instances/update-instance-async {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :allowMissing true})\"\n  \";; Asynchronously update an instance with default client explicitly specified\\n(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\" |]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary\n \"Asynchronously updates a Cloud Run Instance and returns a long-running operation future.\",\n\n :pitfalls\n [\"Long-running operation: returns an OperationFuture; call `.get` or handle dereferencing/polling to await completion.\",\n  \"Operation failures throw `ExecutionException` wrapping an `ApiException` upon calling `.get()`.\",\n  \"Setting `allowMissing` to true requires `run.instances.create` IAM permissions if the instance does not already exist.\"],\n\n :preferred\n [\"(gcp.run.instances/update-instance-async {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :allowMissing true})\"\n  \"(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"],\n\n :examples-code\n [\";; Asynchronously update an instance using a request map\\n(gcp.run.instances/update-instance-async {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :allowMissing true})\"\n  \";; Asynchronously update an instance with default client explicitly specified\\n(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\" |]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary\n \"Asynchronously updates a Cloud Run Instance and returns a long-running operation future.\",\n\n :pitfalls\n [\"Long-running operation: returns an OperationFuture; call `.get` or handle dereferencing/polling to await completion.\",\n  \"Operation failures throw `ExecutionException` wrapping an `ApiException` upon calling `.get()`.\",\n  \"Setting `allowMissing` to true requires `run.instances.create` IAM permissions if the instance does not already exist.\"],\n\n :preferred\n [\"(gcp.run.instances/update-instance-async {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :allowMissing true})\"\n  \"(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"],\n\n :examples-code\n [\";; Asynchronously update an instance using a request map\\n(gcp.run.instances/update-instance-async {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :allowMissing true})\"\n  \";; Asynchronously update an instance with default client explicitly specified\\n(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\" |]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sat, 26 Dec 2026 14:55:07 GMT",
-    :server-timing "gfet4t7; dur=7384",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 315,
-   :initialPromptTokenCount 4001,
-   :promptTokenCount 4001,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 4001}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 1441,
-   :totalTokenCount 5757},
-  :initialPromptTokenCount 4001,
-  :responseId "RNUva-iNBLel5NoP6Zyx8As",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary\n \"Asynchronously updates a Cloud Run Instance and returns a long-running operation future.\",\n\n :pitfalls\n [\"Long-running operation: returns an OperationFuture; call `.get` or handle dereferencing/polling to await completion.\",\n  \"Operation failures throw `ExecutionException` wrapping an `ApiException` upon calling `.get()`.\",\n  \"Setting `allowMissing` to true requires `run.instances.create` IAM permissions if the instance does not already exist.\"],\n\n :preferred\n [\"(gcp.run.instances/update-instance-async {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :allowMissing true})\"\n  \"(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"],\n\n :examples-code\n [\";; Asynchronously update an instance using a request map\\n(gcp.run.instances/update-instance-async {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :allowMissing true})\"\n  \";; Asynchronously update an instance with default client explicitly specified\\n(gcp.run.instances/update-instance-async nil {:instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\" |]}\n```"},
  "1497415b-8692-5749-a2e5-fe61e8ab8209"
  {:answers
   {:valid_edn_keys
@@ -2187,33 +1985,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{:summary \"Lists Tasks from an Execution of a Job.\"\n :preferred\n [\"(gcp.run.tasks/list-tasks \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\")\"\n  \"(gcp.run.tasks/list-tasks {:parent \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"})\"]\n :examples-code\n [\";; List tasks for a specific execution\n(gcp.run.tasks/list-tasks \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\")\"\n  ;; List tasks with pagination options\n  \"(gcp.run.tasks/list-tasks {:parent \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\" :pageSize 50 :showDeleted true})\"]}\n```"},
- "14f69d4f-a51b-5f85-a210-22149dc143c1"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Deletes a WorkerPool asynchronously, returning an operation future.\"\n :preferred [\"(gcp.run.worker-pools/delete-worker-pool-async \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\")\"\n             \"(gcp.run.worker-pools/delete-worker-pool-async {:name \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\"})\"]\n :examples-code [\";; Delete a worker pool by its full resource name\n(gcp.run.worker-pools/delete-worker-pool-async \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\")\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Deletes a WorkerPool asynchronously, returning an operation future.\"\n :preferred [\"(gcp.run.worker-pools/delete-worker-pool-async \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\")\"\n             \"(gcp.run.worker-pools/delete-worker-pool-async {:name \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\"})\"]\n :examples-code [\";; Delete a worker pool by its full resource name\n(gcp.run.worker-pools/delete-worker-pool-async \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\")\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Deletes a WorkerPool asynchronously, returning an operation future.\"\n :preferred [\"(gcp.run.worker-pools/delete-worker-pool-async \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\")\"\n             \"(gcp.run.worker-pools/delete-worker-pool-async {:name \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\"})\"]\n :examples-code [\";; Delete a worker pool by its full resource name\n(gcp.run.worker-pools/delete-worker-pool-async \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\")\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 167,
-   :initialPromptTokenCount 2754,
-   :promptTokenCount 2754,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2754}],
-   :serviceTier "standard",
-   :totalTokenCount 2921},
-  :initialPromptTokenCount 2754,
-  :responseId "jNQva6zJHoXoz7IP4_7AyQg",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Deletes a WorkerPool asynchronously, returning an operation future.\"\n :preferred [\"(gcp.run.worker-pools/delete-worker-pool-async \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\")\"\n             \"(gcp.run.worker-pools/delete-worker-pool-async {:name \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\"})\"]\n :examples-code [\";; Delete a worker pool by its full resource name\n(gcp.run.worker-pools/delete-worker-pool-async \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\")\"]}\n```"},
  "151b7e34-a5d7-5a77-974c-73b863f1f256"
  {:answers
   {:idiomatic_clarity
@@ -2320,33 +2091,6 @@
    :totalInputTokens 5301,
    :totalOutputTokens 0,
    :totalTokens 5301}},
- "15b78e48-51aa-5097-8282-c1131da92a85"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Updates a WorkerPool asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.run.worker-pools/update-worker-pool-async {:request {:workerPool {:name \\\"projects/my-project/locations/my-location/workerPools/my-worker-pool\\\"}}})\"\n             \"(gcp.run.worker-pools/update-worker-pool-async nil {:request {:workerPool {:name \\\"projects/my-project/locations/my-location/workerPools/my-worker-pool\\\"}}})\"]\n :examples-code [\";; Update a worker pool asynchronously\n(gcp.run.worker-pools/update-worker-pool-async {:request {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\"}}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Updates a WorkerPool asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.run.worker-pools/update-worker-pool-async {:request {:workerPool {:name \\\"projects/my-project/locations/my-location/workerPools/my-worker-pool\\\"}}})\"\n             \"(gcp.run.worker-pools/update-worker-pool-async nil {:request {:workerPool {:name \\\"projects/my-project/locations/my-location/workerPools/my-worker-pool\\\"}}})\"]\n :examples-code [\";; Update a worker pool asynchronously\n(gcp.run.worker-pools/update-worker-pool-async {:request {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\"}}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Updates a WorkerPool asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.run.worker-pools/update-worker-pool-async {:request {:workerPool {:name \\\"projects/my-project/locations/my-location/workerPools/my-worker-pool\\\"}}})\"\n             \"(gcp.run.worker-pools/update-worker-pool-async nil {:request {:workerPool {:name \\\"projects/my-project/locations/my-location/workerPools/my-worker-pool\\\"}}})\"]\n :examples-code [\";; Update a worker pool asynchronously\n(gcp.run.worker-pools/update-worker-pool-async {:request {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\"}}})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 192,
-   :initialPromptTokenCount 3394,
-   :promptTokenCount 3394,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3394}],
-   :serviceTier "standard",
-   :totalTokenCount 3586},
-  :initialPromptTokenCount 3394,
-  :responseId "jNQva_rRHuHqz7IP8LaF0QI",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Updates a WorkerPool asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.run.worker-pools/update-worker-pool-async {:request {:workerPool {:name \\\"projects/my-project/locations/my-location/workerPools/my-worker-pool\\\"}}})\"\n             \"(gcp.run.worker-pools/update-worker-pool-async nil {:request {:workerPool {:name \\\"projects/my-project/locations/my-location/workerPools/my-worker-pool\\\"}}})\"]\n :examples-code [\";; Update a worker pool asynchronously\n(gcp.run.worker-pools/update-worker-pool-async {:request {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-pool\\\"}}})\"]}\n```"},
  "15fc6b48-0747-52b7-8e34-be6da688c27b"
  {:answers
   {:has_java_example
@@ -2515,46 +2259,6 @@
    :totalInputTokens 1841,
    :totalOutputTokens 0,
    :totalTokens 1841}},
- "174e5c64-6fb1-5de3-bf0d-ec8cb005ac33"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Updates a Cloud Run service asynchronously, returning a long-running operation future.\",\n :pitfalls [\"Returns a Java OperationFuture; call `.get` to wait for completion or dereference results.\",\n            \"Requires `:template` within the `:service` request map.\",\n            \"If `:allowMissing` is set to true, the caller must have `run.services.create` permission in addition to update permissions.\"],\n :preferred [\"(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}} :allowMissing true}})\"\n             \"(gcp.run.services/update-service-async nil {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"],\n :examples-code [\";; Update a service asynchronously with fallback creation if missing\\n(gcp.run.services/update-service-async\\n  {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"\\n                       :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}\\n             :allowMissing true}})\"\n                 \";; Update a service using default client (arity 2)\\n(gcp.run.services/update-service-async\\n  nil\\n  {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"\\n             :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Updates a Cloud Run service asynchronously, returning a long-running operation future.\",\n :pitfalls [\"Returns a Java OperationFuture; call `.get` to wait for completion or dereference results.\",\n            \"Requires `:template` within the `:service` request map.\",\n            \"If `:allowMissing` is set to true, the caller must have `run.services.create` permission in addition to update permissions.\"],\n :preferred [\"(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}} :allowMissing true}})\"\n             \"(gcp.run.services/update-service-async nil {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"],\n :examples-code [\";; Update a service asynchronously with fallback creation if missing\\n(gcp.run.services/update-service-async\\n  {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"\\n                       :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}\\n             :allowMissing true}})\"\n                 \";; Update a service using default client (arity 2)\\n(gcp.run.services/update-service-async\\n  nil\\n  {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"\\n             :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Updates a Cloud Run service asynchronously, returning a long-running operation future.\",\n :pitfalls [\"Returns a Java OperationFuture; call `.get` to wait for completion or dereference results.\",\n            \"Requires `:template` within the `:service` request map.\",\n            \"If `:allowMissing` is set to true, the caller must have `run.services.create` permission in addition to update permissions.\"],\n :preferred [\"(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}} :allowMissing true}})\"\n             \"(gcp.run.services/update-service-async nil {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"],\n :examples-code [\";; Update a service asynchronously with fallback creation if missing\\n(gcp.run.services/update-service-async\\n  {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"\\n                       :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}\\n             :allowMissing true}})\"\n                 \";; Update a service using default client (arity 2)\\n(gcp.run.services/update-service-async\\n  nil\\n  {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"\\n             :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sat, 26 Dec 2026 14:52:53 GMT",
-    :server-timing "gfet4t7; dur=13019",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 420,
-   :initialPromptTokenCount 5096,
-   :promptTokenCount 5096,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 5096}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 2080,
-   :totalTokenCount 7596},
-  :initialPromptTokenCount 5096,
-  :responseId "uNQva-y5PKWoxdIP3v7LwQY",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary \"Updates a Cloud Run service asynchronously, returning a long-running operation future.\",\n :pitfalls [\"Returns a Java OperationFuture; call `.get` to wait for completion or dereference results.\",\n            \"Requires `:template` within the `:service` request map.\",\n            \"If `:allowMissing` is set to true, the caller must have `run.services.create` permission in addition to update permissions.\"],\n :preferred [\"(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}} :allowMissing true}})\"\n             \"(gcp.run.services/update-service-async nil {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"],\n :examples-code [\";; Update a service asynchronously with fallback creation if missing\\n(gcp.run.services/update-service-async\\n  {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"\\n                       :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}\\n             :allowMissing true}})\"\n                 \";; Update a service using default client (arity 2)\\n(gcp.run.services/update-service-async\\n  nil\\n  {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"\\n             :template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]}\n```"},
  "17596049-4997-56dd-8aea-30fbc2182e41"
  {:candidates
   [{:content
@@ -2715,46 +2419,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{:summary       \"Returns permissions that a caller has on the specified Cloud Run job resource.\"\n :preferred     [\"(gcp.run.jobs/test-iam-permissions {:request {:resource \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :permissions [\\\"run.jobs.get\\\"]}})\"\n                 \"(gcp.run.jobs/test-iam-permissions nil {:request {:resource \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :permissions [\\\"run.jobs.get\\\"]}})\"]\n :examples-code [\";; Test IAM permissions for a specific Cloud Run job\n(gcp.run.jobs/test-iam-permissions {:request {:resource \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :permissions [\\\"run.jobs.get\\\"]}})\"]}\n```"},
- "19b6aa50-ba58-5a47-a695-b2b55182bec6"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary\n \"Creates a new Cloud Run WorkerPool asynchronously, returning a long-running operation future.\"\n\n :pitfalls\n [\"Returns a long-running operation future; server-side creation continues asynchronously even if local polling is cancelled.\"\n  \"The `:workerPool` map requires a `:template` key defining the worker pool revision specification.\"]\n\n :preferred\n [\"(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"\n  \"(gcp.run.worker-pools/create-worker-pool-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n\n :examples-code\n [\";; Create a Cloud Run worker pool asynchronously using a command map\n(gcp.run.worker-pools/create-worker-pool-async\n  {:request {:parent \\\"projects/my-project/locations/us-central1\\\"\n             :workerPoolId \\\"my-worker-pool\\\"\n             :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary\n \"Creates a new Cloud Run WorkerPool asynchronously, returning a long-running operation future.\"\n\n :pitfalls\n [\"Returns a long-running operation future; server-side creation continues asynchronously even if local polling is cancelled.\"\n  \"The `:workerPool` map requires a `:template` key defining the worker pool revision specification.\"]\n\n :preferred\n [\"(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"\n  \"(gcp.run.worker-pools/create-worker-pool-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n\n :examples-code\n [\";; Create a Cloud Run worker pool asynchronously using a command map\n(gcp.run.worker-pools/create-worker-pool-async\n  {:request {:parent \\\"projects/my-project/locations/us-central1\\\"\n             :workerPoolId \\\"my-worker-pool\\\"\n             :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary\n \"Creates a new Cloud Run WorkerPool asynchronously, returning a long-running operation future.\"\n\n :pitfalls\n [\"Returns a long-running operation future; server-side creation continues asynchronously even if local polling is cancelled.\"\n  \"The `:workerPool` map requires a `:template` key defining the worker pool revision specification.\"]\n\n :preferred\n [\"(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"\n  \"(gcp.run.worker-pools/create-worker-pool-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n\n :examples-code\n [\";; Create a Cloud Run worker pool asynchronously using a command map\n(gcp.run.worker-pools/create-worker-pool-async\n  {:request {:parent \\\"projects/my-project/locations/us-central1\\\"\n             :workerPoolId \\\"my-worker-pool\\\"\n             :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sat, 26 Dec 2026 14:53:59 GMT",
-    :server-timing "gfet4t7; dur=14191",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 336,
-   :initialPromptTokenCount 4983,
-   :promptTokenCount 4983,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 4983}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 2374,
-   :totalTokenCount 7693},
-  :initialPromptTokenCount 4983,
-  :responseId "-dQva_34CtvFxdIPrI3OoAQ",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary\n \"Creates a new Cloud Run WorkerPool asynchronously, returning a long-running operation future.\"\n\n :pitfalls\n [\"Returns a long-running operation future; server-side creation continues asynchronously even if local polling is cancelled.\"\n  \"The `:workerPool` map requires a `:template` key defining the worker pool revision specification.\"]\n\n :preferred\n [\"(gcp.run.worker-pools/create-worker-pool-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"\n  \"(gcp.run.worker-pools/create-worker-pool-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :workerPoolId \\\"my-worker-pool\\\" :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}})\"]\n\n :examples-code\n [\";; Create a Cloud Run worker pool asynchronously using a command map\n(gcp.run.worker-pools/create-worker-pool-async\n  {:request {:parent \\\"projects/my-project/locations/us-central1\\\"\n             :workerPoolId \\\"my-worker-pool\\\"\n             :workerPool {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]}\n```"},
  "19ef6659-f954-518b-85a0-fb0051efe719"
  {:candidates
   [{:content
@@ -2782,86 +2446,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{:summary \"Gets the IAM Access Control policy currently in effect for the given Cloud Run service.\"\n :preferred [\"(gcp.run.services/get-iam-policy \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n             \"(gcp.run.services/get-iam-policy nil {:resource \\\"projects/my-project/locations/us-central1/services/my-service\\\"})\"]\n :examples-code [\";; Get IAM policy for a Cloud Run service using its resource name string\n(gcp.run.services/get-iam-policy \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"]}\n```"},
- "1ab04a6a-5db0-5286-b6e4-c6c56e7680c4"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Updates a Cloud Run worker pool asynchronously and returns an OperationFuture.\"\n :pitfalls [\"Asynchronous long-running operation: returns an OperationFuture that must be dereferenced or waited on via .get for completion.\"\n            \"Setting allowMissing to true requires 'run.workerpools.create' IAM permission if the target worker pool does not exist.\"]\n :preferred [\"(gcp.run.worker-pools/update-worker-pool-async {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\" :template {:containers [{:image \\\"gcr.io/my-project/my-worker:latest\\\"}]}}})\"\n            \"(gcp.run.worker-pools/update-worker-pool-async nil {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\" :template {:containers [{:image \\\"gcr.io/my-project/my-worker:latest\\\"}]}}})\"]\n :examples-code [\";; Asynchronously update a Cloud Run worker pool image\\n(gcp.run.worker-pools/update-worker-pool-async\\n {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\"\\n              :template {:containers [{:image \\\"gcr.io/my-project/my-worker:v2\\\"}]}}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Updates a Cloud Run worker pool asynchronously and returns an OperationFuture.\"\n :pitfalls [\"Asynchronous long-running operation: returns an OperationFuture that must be dereferenced or waited on via .get for completion.\"\n            \"Setting allowMissing to true requires 'run.workerpools.create' IAM permission if the target worker pool does not exist.\"]\n :preferred [\"(gcp.run.worker-pools/update-worker-pool-async {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\" :template {:containers [{:image \\\"gcr.io/my-project/my-worker:latest\\\"}]}}})\"\n            \"(gcp.run.worker-pools/update-worker-pool-async nil {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\" :template {:containers [{:image \\\"gcr.io/my-project/my-worker:latest\\\"}]}}})\"]\n :examples-code [\";; Asynchronously update a Cloud Run worker pool image\\n(gcp.run.worker-pools/update-worker-pool-async\\n {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\"\\n              :template {:containers [{:image \\\"gcr.io/my-project/my-worker:v2\\\"}]}}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Updates a Cloud Run worker pool asynchronously and returns an OperationFuture.\"\n :pitfalls [\"Asynchronous long-running operation: returns an OperationFuture that must be dereferenced or waited on via .get for completion.\"\n            \"Setting allowMissing to true requires 'run.workerpools.create' IAM permission if the target worker pool does not exist.\"]\n :preferred [\"(gcp.run.worker-pools/update-worker-pool-async {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\" :template {:containers [{:image \\\"gcr.io/my-project/my-worker:latest\\\"}]}}})\"\n            \"(gcp.run.worker-pools/update-worker-pool-async nil {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\" :template {:containers [{:image \\\"gcr.io/my-project/my-worker:latest\\\"}]}}})\"]\n :examples-code [\";; Asynchronously update a Cloud Run worker pool image\\n(gcp.run.worker-pools/update-worker-pool-async\\n {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\"\\n              :template {:containers [{:image \\\"gcr.io/my-project/my-worker:v2\\\"}]}}})\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sat, 26 Dec 2026 14:54:39 GMT",
-    :server-timing "gfet4t7; dur=14334",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 330,
-   :initialPromptTokenCount 4884,
-   :promptTokenCount 4884,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 4884}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 2324,
-   :totalTokenCount 7538},
-  :initialPromptTokenCount 4884,
-  :responseId "IdUva-HYLYeQytMPq9fd4AI",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary \"Updates a Cloud Run worker pool asynchronously and returns an OperationFuture.\"\n :pitfalls [\"Asynchronous long-running operation: returns an OperationFuture that must be dereferenced or waited on via .get for completion.\"\n            \"Setting allowMissing to true requires 'run.workerpools.create' IAM permission if the target worker pool does not exist.\"]\n :preferred [\"(gcp.run.worker-pools/update-worker-pool-async {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\" :template {:containers [{:image \\\"gcr.io/my-project/my-worker:latest\\\"}]}}})\"\n            \"(gcp.run.worker-pools/update-worker-pool-async nil {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\" :template {:containers [{:image \\\"gcr.io/my-project/my-worker:latest\\\"}]}}})\"]\n :examples-code [\";; Asynchronously update a Cloud Run worker pool image\\n(gcp.run.worker-pools/update-worker-pool-async\\n {:workerPool {:name \\\"projects/my-project/locations/us-central1/workerPools/my-worker-pool\\\"\\n              :template {:containers [{:image \\\"gcr.io/my-project/my-worker:v2\\\"}]}}})\"]}\n```"},
- "1b1e705f-e5d2-585c-9daf-65eff0748e20"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary\n \"Asynchronously updates a Cloud Run Job, returning a long-running operation future that resolves when the update completes.\",\n :pitfalls\n [\"Returns an OperationFuture for a long-running operation; call deref or .get on the result to await completion.\"\n  \"The :job map requires a nested :template specification (ExecutionTemplate).\"\n  \"Use camelCase EDN map keys such as :allowMissing and :validateOnly.\"],\n :preferred\n [\"(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}}})\"\n  \"(gcp.run.jobs/update-job-async nil {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}})\"],\n :examples-code\n [\";; Asynchronously update a Cloud Run Job with allowMissing enabled\\n(gcp.run.jobs/update-job-async {:request {:allowMissing true :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary\n \"Asynchronously updates a Cloud Run Job, returning a long-running operation future that resolves when the update completes.\",\n :pitfalls\n [\"Returns an OperationFuture for a long-running operation; call deref or .get on the result to await completion.\"\n  \"The :job map requires a nested :template specification (ExecutionTemplate).\"\n  \"Use camelCase EDN map keys such as :allowMissing and :validateOnly.\"],\n :preferred\n [\"(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}}})\"\n  \"(gcp.run.jobs/update-job-async nil {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}})\"],\n :examples-code\n [\";; Asynchronously update a Cloud Run Job with allowMissing enabled\\n(gcp.run.jobs/update-job-async {:request {:allowMissing true :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary\n \"Asynchronously updates a Cloud Run Job, returning a long-running operation future that resolves when the update completes.\",\n :pitfalls\n [\"Returns an OperationFuture for a long-running operation; call deref or .get on the result to await completion.\"\n  \"The :job map requires a nested :template specification (ExecutionTemplate).\"\n  \"Use camelCase EDN map keys such as :allowMissing and :validateOnly.\"],\n :preferred\n [\"(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}}})\"\n  \"(gcp.run.jobs/update-job-async nil {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}})\"],\n :examples-code\n [\";; Asynchronously update a Cloud Run Job with allowMissing enabled\\n(gcp.run.jobs/update-job-async {:request {:allowMissing true :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}}})\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sat, 26 Dec 2026 14:53:40 GMT",
-    :server-timing "gfet4t7; dur=11900",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 346,
-   :initialPromptTokenCount 4290,
-   :promptTokenCount 4290,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 4290}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 1984,
-   :totalTokenCount 6620},
-  :initialPromptTokenCount 4290,
-  :responseId "6NQva6WRKtCj5NoPl_OcmAI",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary\n \"Asynchronously updates a Cloud Run Job, returning a long-running operation future that resolves when the update completes.\",\n :pitfalls\n [\"Returns an OperationFuture for a long-running operation; call deref or .get on the result to await completion.\"\n  \"The :job map requires a nested :template specification (ExecutionTemplate).\"\n  \"Use camelCase EDN map keys such as :allowMissing and :validateOnly.\"],\n :preferred\n [\"(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}}})\"\n  \"(gcp.run.jobs/update-job-async nil {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}})\"],\n :examples-code\n [\";; Asynchronously update a Cloud Run Job with allowMissing enabled\\n(gcp.run.jobs/update-job-async {:request {:allowMissing true :job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/job:1.0\\\"}]}}}}})\"]}\n```"},
  "1bcb9b9d-a1ed-5378-b244-aaf5711f670b"
  {:answers
   {:idiomatic_clarity
@@ -3186,46 +2770,6 @@
    :totalInputTokens 2151,
    :totalOutputTokens 0,
    :totalTokens 2151}},
- "1f01dc02-37e8-5c0d-ab59-df2da55f489a"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{\n  :summary \"Asynchronously creates a Cloud Run instance resource, returning a future that yields the created instance upon completion.\"\n  :pitfalls [\n    \"Returns an OperationFuture for tracking the long-running creation process; calling .get() blocks execution.\"\n    \"Operation failures surface as an ExecutionException when awaiting the future result.\"\n  ]\n  :preferred [\n    \"(gcp.run.instances/create-instance-async {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"\n    \"(gcp.run.instances/create-instance-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"\n  ]\n  :examples-code [\n    \";; Create a new Cloud Run instance asynchronously with default client settings\\n(gcp.run.instances/create-instance-async {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :instanceId \\\"my-instance\\\"})\"\n  ]\n}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{\n  :summary \"Asynchronously creates a Cloud Run instance resource, returning a future that yields the created instance upon completion.\"\n  :pitfalls [\n    \"Returns an OperationFuture for tracking the long-running creation process; calling .get() blocks execution.\"\n    \"Operation failures surface as an ExecutionException when awaiting the future result.\"\n  ]\n  :preferred [\n    \"(gcp.run.instances/create-instance-async {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"\n    \"(gcp.run.instances/create-instance-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"\n  ]\n  :examples-code [\n    \";; Create a new Cloud Run instance asynchronously with default client settings\\n(gcp.run.instances/create-instance-async {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :instanceId \\\"my-instance\\\"})\"\n  ]\n}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{\n  :summary \"Asynchronously creates a Cloud Run instance resource, returning a future that yields the created instance upon completion.\"\n  :pitfalls [\n    \"Returns an OperationFuture for tracking the long-running creation process; calling .get() blocks execution.\"\n    \"Operation failures surface as an ExecutionException when awaiting the future result.\"\n  ]\n  :preferred [\n    \"(gcp.run.instances/create-instance-async {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"\n    \"(gcp.run.instances/create-instance-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"\n  ]\n  :examples-code [\n    \";; Create a new Cloud Run instance asynchronously with default client settings\\n(gcp.run.instances/create-instance-async {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :instanceId \\\"my-instance\\\"})\"\n  ]\n}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sat, 26 Dec 2026 14:54:48 GMT",
-    :server-timing "gfet4t7; dur=7467",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 294,
-   :initialPromptTokenCount 3731,
-   :promptTokenCount 3731,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3731}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 1443,
-   :totalTokenCount 5468},
-  :initialPromptTokenCount 3731,
-  :responseId "MNUva8iiMdGvytMP5-OXsQk",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{\n  :summary \"Asynchronously creates a Cloud Run instance resource, returning a future that yields the created instance upon completion.\"\n  :pitfalls [\n    \"Returns an OperationFuture for tracking the long-running creation process; calling .get() blocks execution.\"\n    \"Operation failures surface as an ExecutionException when awaiting the future result.\"\n  ]\n  :preferred [\n    \"(gcp.run.instances/create-instance-async {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"\n    \"(gcp.run.instances/create-instance-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}})\"\n  ]\n  :examples-code [\n    \";; Create a new Cloud Run instance asynchronously with default client settings\\n(gcp.run.instances/create-instance-async {:parent \\\"projects/my-project/locations/us-central1\\\" :instance {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]} :instanceId \\\"my-instance\\\"})\"\n  ]\n}\n```"},
  "1feb6f3c-b77f-53f1-85c7-1ffd9216a177"
  {:answers
   {:idiomatic_clarity
@@ -3389,33 +2933,6 @@
    :totalInputTokens 1746,
    :totalOutputTokens 0,
    :totalTokens 1746}},
- "209b4d86-2238-505a-8584-2cda8f85cf6d"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Deletes a Cloud Run Service asynchronously, stopping traffic and removing all revisions.\"\n :preferred [\"(gcp.run.services/delete-service-async \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n             \"(gcp.run.services/delete-service-async nil {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"})\"]\n :examples-code [\";; Delete a Service by its resource name\n(gcp.run.services/delete-service-async \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n                 \";; Delete a Service using a request map with validation flag\n(gcp.run.services/delete-service-async {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :validateOnly true})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Deletes a Cloud Run Service asynchronously, stopping traffic and removing all revisions.\"\n :preferred [\"(gcp.run.services/delete-service-async \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n             \"(gcp.run.services/delete-service-async nil {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"})\"]\n :examples-code [\";; Delete a Service by its resource name\n(gcp.run.services/delete-service-async \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n                 \";; Delete a Service using a request map with validation flag\n(gcp.run.services/delete-service-async {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :validateOnly true})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Deletes a Cloud Run Service asynchronously, stopping traffic and removing all revisions.\"\n :preferred [\"(gcp.run.services/delete-service-async \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n             \"(gcp.run.services/delete-service-async nil {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"})\"]\n :examples-code [\";; Delete a Service by its resource name\n(gcp.run.services/delete-service-async \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n                 \";; Delete a Service using a request map with validation flag\n(gcp.run.services/delete-service-async {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :validateOnly true})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 208,
-   :initialPromptTokenCount 2576,
-   :promptTokenCount 2576,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2576}],
-   :serviceTier "standard",
-   :totalTokenCount 2784},
-  :initialPromptTokenCount 2576,
-  :responseId "jNQva9icINek_PUP49Pc4AY",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Deletes a Cloud Run Service asynchronously, stopping traffic and removing all revisions.\"\n :preferred [\"(gcp.run.services/delete-service-async \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n             \"(gcp.run.services/delete-service-async nil {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"})\"]\n :examples-code [\";; Delete a Service by its resource name\n(gcp.run.services/delete-service-async \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n                 \";; Delete a Service using a request map with validation flag\n(gcp.run.services/delete-service-async {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\" :validateOnly true})\"]}\n```"},
  "210f0265-be3f-590a-8970-b79011b75e7c"
  {:answers
   {:has_java_example
@@ -3754,33 +3271,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{:summary \"Lists Revisions from a given Service or location, sorted by creation time descending.\"\n :preferred [\"(gcp.run.revisions/list-revisions \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n             \"(gcp.run.revisions/list-revisions {:parent \\\"projects/my-project/locations/us-central1/services/my-service\\\" :pageSize 50})\"]\n :examples-code [\";; List revisions for a service\n(gcp.run.revisions/list-revisions \\\"projects/my-project/locations/us-central1/services/my-service\\\")\"\n                 \";; List revisions with options\n(gcp.run.revisions/list-revisions {:parent \\\"projects/my-project/locations/us-central1/services/my-service\\\" :pageSize 10 :showDeleted true})\"]}\n```"},
- "233c2b34-5e55-553e-b3c4-fa311bff48fc"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Deletes a Revision asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.run.revisions/delete-revision-async \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\")\"\n             \"(gcp.run.revisions/delete-revision-async {:name \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\" :validateOnly true})\"]\n :examples-code [\";; Delete a retired revision by name\n(gcp.run.revisions/delete-revision-async \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\")\"\n                 \";; Delete a revision using a request map with validation\n(gcp.run.revisions/delete-revision-async {:name \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\" :validateOnly true})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Deletes a Revision asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.run.revisions/delete-revision-async \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\")\"\n             \"(gcp.run.revisions/delete-revision-async {:name \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\" :validateOnly true})\"]\n :examples-code [\";; Delete a retired revision by name\n(gcp.run.revisions/delete-revision-async \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\")\"\n                 \";; Delete a revision using a request map with validation\n(gcp.run.revisions/delete-revision-async {:name \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\" :validateOnly true})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Deletes a Revision asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.run.revisions/delete-revision-async \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\")\"\n             \"(gcp.run.revisions/delete-revision-async {:name \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\" :validateOnly true})\"]\n :examples-code [\";; Delete a retired revision by name\n(gcp.run.revisions/delete-revision-async \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\")\"\n                 \";; Delete a revision using a request map with validation\n(gcp.run.revisions/delete-revision-async {:name \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\" :validateOnly true})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 237,
-   :initialPromptTokenCount 2607,
-   :promptTokenCount 2607,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2607}],
-   :serviceTier "standard",
-   :totalTokenCount 2844},
-  :initialPromptTokenCount 2607,
-  :responseId "jNQva9ytH5iw_PUPwPyg6AY",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Deletes a Revision asynchronously, returning an OperationFuture.\"\n :preferred [\"(gcp.run.revisions/delete-revision-async \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\")\"\n             \"(gcp.run.revisions/delete-revision-async {:name \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\" :validateOnly true})\"]\n :examples-code [\";; Delete a retired revision by name\n(gcp.run.revisions/delete-revision-async \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\")\"\n                 \";; Delete a revision using a request map with validation\n(gcp.run.revisions/delete-revision-async {:name \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\" :validateOnly true})\"]}\n```"},
  "2346919d-35a9-5aba-9cf8-95ebad2ebf0e"
  {:answers
   {:has_java_example
@@ -3946,46 +3436,6 @@
    :totalInputTokens 1485,
    :totalOutputTokens 0,
    :totalTokens 1485}},
- "23a6202b-95b3-53f4-b356-c8aef7ef97e5"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Asynchronously creates a new Cloud Run Job in the specified parent location.\"\n :pitfalls [\"Returns a long-running OperationFuture; dereference with `.get` to await completion and obtain the created Job.\"\n            \"Cancelling local polling via `cancel(boolean)` does not cancel the server-side job creation operation.\"]\n :preferred [\"(gcp.run.jobs/create-job-async {:parent \\\"projects/my-project/locations/us-central1\\\" :jobId \\\"my-job\\\" :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}}})\"\n             \"(gcp.run.jobs/create-job-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :jobId \\\"my-job\\\" :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}}})\"]\n :examples-code [\";; Asynchronously create a Cloud Run job using a request map\\n(gcp.run.jobs/create-job-async {:parent \\\"projects/my-project/locations/us-central1\\\"\\n                                 :jobId \\\"my-job\\\"\\n                                 :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}})\\n;; => #object[com.google.api.gax.longrunning.OperationFuture]\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Asynchronously creates a new Cloud Run Job in the specified parent location.\"\n :pitfalls [\"Returns a long-running OperationFuture; dereference with `.get` to await completion and obtain the created Job.\"\n            \"Cancelling local polling via `cancel(boolean)` does not cancel the server-side job creation operation.\"]\n :preferred [\"(gcp.run.jobs/create-job-async {:parent \\\"projects/my-project/locations/us-central1\\\" :jobId \\\"my-job\\\" :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}}})\"\n             \"(gcp.run.jobs/create-job-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :jobId \\\"my-job\\\" :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}}})\"]\n :examples-code [\";; Asynchronously create a Cloud Run job using a request map\\n(gcp.run.jobs/create-job-async {:parent \\\"projects/my-project/locations/us-central1\\\"\\n                                 :jobId \\\"my-job\\\"\\n                                 :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}})\\n;; => #object[com.google.api.gax.longrunning.OperationFuture]\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Asynchronously creates a new Cloud Run Job in the specified parent location.\"\n :pitfalls [\"Returns a long-running OperationFuture; dereference with `.get` to await completion and obtain the created Job.\"\n            \"Cancelling local polling via `cancel(boolean)` does not cancel the server-side job creation operation.\"]\n :preferred [\"(gcp.run.jobs/create-job-async {:parent \\\"projects/my-project/locations/us-central1\\\" :jobId \\\"my-job\\\" :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}}})\"\n             \"(gcp.run.jobs/create-job-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :jobId \\\"my-job\\\" :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}}})\"]\n :examples-code [\";; Asynchronously create a Cloud Run job using a request map\\n(gcp.run.jobs/create-job-async {:parent \\\"projects/my-project/locations/us-central1\\\"\\n                                 :jobId \\\"my-job\\\"\\n                                 :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}})\\n;; => #object[com.google.api.gax.longrunning.OperationFuture]\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sat, 26 Dec 2026 14:53:08 GMT",
-    :server-timing "gfet4t7; dur=13336",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 338,
-   :initialPromptTokenCount 4199,
-   :promptTokenCount 4199,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 4199}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 2180,
-   :totalTokenCount 6717},
-  :initialPromptTokenCount 4199,
-  :responseId "xtQva-bUN9rhytMP4fSE6QE",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary \"Asynchronously creates a new Cloud Run Job in the specified parent location.\"\n :pitfalls [\"Returns a long-running OperationFuture; dereference with `.get` to await completion and obtain the created Job.\"\n            \"Cancelling local polling via `cancel(boolean)` does not cancel the server-side job creation operation.\"]\n :preferred [\"(gcp.run.jobs/create-job-async {:parent \\\"projects/my-project/locations/us-central1\\\" :jobId \\\"my-job\\\" :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}}})\"\n             \"(gcp.run.jobs/create-job-async nil {:parent \\\"projects/my-project/locations/us-central1\\\" :jobId \\\"my-job\\\" :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}}})\"]\n :examples-code [\";; Asynchronously create a Cloud Run job using a request map\\n(gcp.run.jobs/create-job-async {:parent \\\"projects/my-project/locations/us-central1\\\"\\n                                 :jobId \\\"my-job\\\"\\n                                 :job {:template {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello:latest\\\"}]}}}})\\n;; => #object[com.google.api.gax.longrunning.OperationFuture]\"]}\n```"},
  "23eae812-dd9b-53b2-92b7-4e4a92532554"
  {:answers
   {:has_java_example
@@ -4069,33 +3519,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{:summary \"Gets information about a Job.\"\n :preferred [\"(gcp.run.jobs/get-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n             \"(gcp.run.jobs/get-job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"]\n :examples-code [\";; Get a Cloud Run job by its full resource name\n(gcp.run.jobs/get-job \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"]}\n```"},
- "24978997-b4f8-5c02-87cc-397d8e05fa90"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{\n  :summary \"Triggers creation of a new Execution of a Job asynchronously, returning an OperationFuture.\"\n  :pitfalls [\n    \"Long-running operation: get() on the returned operation polls for completion and may throw ExecutionException or CancellationException.\"\n    \"The name parameter must be the fully qualified job name: projects/{project}/locations/{location}/jobs/{job}.\"\n  ]\n  :preferred [\n    \"(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Run a job asynchronously by its resource name\\n(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \";; Run a job with a request map including overrides\\n(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true})\"\n  ]\n}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{\n  :summary \"Triggers creation of a new Execution of a Job asynchronously, returning an OperationFuture.\"\n  :pitfalls [\n    \"Long-running operation: get() on the returned operation polls for completion and may throw ExecutionException or CancellationException.\"\n    \"The name parameter must be the fully qualified job name: projects/{project}/locations/{location}/jobs/{job}.\"\n  ]\n  :preferred [\n    \"(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Run a job asynchronously by its resource name\\n(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \";; Run a job with a request map including overrides\\n(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true})\"\n  ]\n}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{\n  :summary \"Triggers creation of a new Execution of a Job asynchronously, returning an OperationFuture.\"\n  :pitfalls [\n    \"Long-running operation: get() on the returned operation polls for completion and may throw ExecutionException or CancellationException.\"\n    \"The name parameter must be the fully qualified job name: projects/{project}/locations/{location}/jobs/{job}.\"\n  ]\n  :preferred [\n    \"(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Run a job asynchronously by its resource name\\n(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \";; Run a job with a request map including overrides\\n(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true})\"\n  ]\n}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 288,
-   :initialPromptTokenCount 3176,
-   :promptTokenCount 3176,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3176}],
-   :serviceTier "standard",
-   :totalTokenCount 3464},
-  :initialPromptTokenCount 3176,
-  :responseId "EYoxa5zDObTRz7IPzJSJ8QI",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{\n  :summary \"Triggers creation of a new Execution of a Job asynchronously, returning an OperationFuture.\"\n  :pitfalls [\n    \"Long-running operation: get() on the returned operation polls for completion and may throw ExecutionException or CancellationException.\"\n    \"The name parameter must be the fully qualified job name: projects/{project}/locations/{location}/jobs/{job}.\"\n  ]\n  :preferred [\n    \"(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Run a job asynchronously by its resource name\\n(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \";; Run a job with a request map including overrides\\n(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true})\"\n  ]\n}\n```"},
  "24d78695-0df6-505e-97d9-e35624c5f8ba"
  {:answers
   {:has_java_example
@@ -4562,33 +3985,6 @@
    :totalInputTokens 2008,
    :totalOutputTokens 0,
    :totalTokens 2008}},
- "28002626-537d-53b1-82b2-4c75b09ba480"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Updates a Job asynchronously, returning a long-running operation future.\"\n :preferred [\"(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"}}})\"\n             \"(gcp.run.jobs/update-job-async nil {:request {:job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"}}})\"]\n :examples-code [\";; Update a Job asynchronously with validation and allow-missing enabled\n(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"} :validateOnly true :allowMissing true}})\"]\n}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Updates a Job asynchronously, returning a long-running operation future.\"\n :preferred [\"(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"}}})\"\n             \"(gcp.run.jobs/update-job-async nil {:request {:job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"}}})\"]\n :examples-code [\";; Update a Job asynchronously with validation and allow-missing enabled\n(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"} :validateOnly true :allowMissing true}})\"]\n}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Updates a Job asynchronously, returning a long-running operation future.\"\n :preferred [\"(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"}}})\"\n             \"(gcp.run.jobs/update-job-async nil {:request {:job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"}}})\"]\n :examples-code [\";; Update a Job asynchronously with validation and allow-missing enabled\n(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"} :validateOnly true :allowMissing true}})\"]\n}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 182,
-   :initialPromptTokenCount 2903,
-   :promptTokenCount 2903,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2903}],
-   :serviceTier "standard",
-   :totalTokenCount 3085},
-  :initialPromptTokenCount 2903,
-  :responseId "jNQva_nqIOLR_PUPucjTSA",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Updates a Job asynchronously, returning a long-running operation future.\"\n :preferred [\"(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"}}})\"\n             \"(gcp.run.jobs/update-job-async nil {:request {:job {:name \\\"projects/my-project/locations/my-location/jobs/my-job\\\"}}})\"]\n :examples-code [\";; Update a Job asynchronously with validation and allow-missing enabled\n(gcp.run.jobs/update-job-async {:request {:job {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"} :validateOnly true :allowMissing true}})\"]\n}\n```"},
  "2847b9e2-c442-5725-8f7f-c4d138caefc9"
  {:answers
   {:preserves_behavior
@@ -4669,33 +4065,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{:summary \"Gets information about a Cloud Run revision.\"\n :preferred [\"(gcp.run.revisions/get-revision \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\")\"\n             \"(gcp.run.revisions/get-revision {:name \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\"})\"]\n :examples-code [\";; Get revision by its full resource name string\n(gcp.run.revisions/get-revision \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\")\"\n                 \";; Get revision using a request map\n(gcp.run.revisions/get-revision {:name \\\"projects/my-project/locations/us-central1/services/my-service/revisions/my-revision\\\"})\"]}\n```"},
- "287dc93a-8eac-54fb-80b6-fd8036d4eeb4"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{\n  :summary \"Deletes a Cloud Run instance asynchronously, returning a long-running operation future.\"\n  :pitfalls [\n    \"Returns a long-running operation; use `get()` on the result or poll completion to verify successful deletion.\"\n    \"The :name parameter is required and must follow the full resource path format.\"\n  ]\n  :preferred [\n    \"(gcp.run.instances/delete-instance-async {:request {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"}})\"\n    \"(gcp.run.instances/delete-instance-async nil {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"})\"\n  ]\n  :examples-code [\n    \";; Delete an instance asynchronously using a request map\n(gcp.run.instances/delete-instance-async {:request {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"}})\"\n  ]\n}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{\n  :summary \"Deletes a Cloud Run instance asynchronously, returning a long-running operation future.\"\n  :pitfalls [\n    \"Returns a long-running operation; use `get()` on the result or poll completion to verify successful deletion.\"\n    \"The :name parameter is required and must follow the full resource path format.\"\n  ]\n  :preferred [\n    \"(gcp.run.instances/delete-instance-async {:request {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"}})\"\n    \"(gcp.run.instances/delete-instance-async nil {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"})\"\n  ]\n  :examples-code [\n    \";; Delete an instance asynchronously using a request map\n(gcp.run.instances/delete-instance-async {:request {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"}})\"\n  ]\n}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{\n  :summary \"Deletes a Cloud Run instance asynchronously, returning a long-running operation future.\"\n  :pitfalls [\n    \"Returns a long-running operation; use `get()` on the result or poll completion to verify successful deletion.\"\n    \"The :name parameter is required and must follow the full resource path format.\"\n  ]\n  :preferred [\n    \"(gcp.run.instances/delete-instance-async {:request {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"}})\"\n    \"(gcp.run.instances/delete-instance-async nil {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"})\"\n  ]\n  :examples-code [\n    \";; Delete an instance asynchronously using a request map\n(gcp.run.instances/delete-instance-async {:request {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"}})\"\n  ]\n}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 232,
-   :initialPromptTokenCount 2591,
-   :promptTokenCount 2591,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2591}],
-   :serviceTier "standard",
-   :totalTokenCount 2823},
-  :initialPromptTokenCount 2591,
-  :responseId "jNQva4XeHf6ImtkPuaSusQk",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{\n  :summary \"Deletes a Cloud Run instance asynchronously, returning a long-running operation future.\"\n  :pitfalls [\n    \"Returns a long-running operation; use `get()` on the result or poll completion to verify successful deletion.\"\n    \"The :name parameter is required and must follow the full resource path format.\"\n  ]\n  :preferred [\n    \"(gcp.run.instances/delete-instance-async {:request {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"}})\"\n    \"(gcp.run.instances/delete-instance-async nil {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"})\"\n  ]\n  :examples-code [\n    \";; Delete an instance asynchronously using a request map\n(gcp.run.instances/delete-instance-async {:request {:name \\\"projects/my-project/locations/us-central1/instances/my-instance\\\"}})\"\n  ]\n}\n```"},
  "2965e218-30b5-5197-a084-c4923811593f"
  {:answers
   {:preserves_behavior
@@ -5075,33 +4444,6 @@
   :modelVersion "gemini-3.5-flash-lite",
   :text
   "```clojure\n{:summary \"Sets the IAM access control policy for the specified Cloud Run job, overwriting any existing policy.\"\n :preferred [\"(gcp.run.jobs/set-iam-policy {:request {:resource \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :policy {:etag #byte \\\"\\\" :version 1 :bindings []}}})\"\n             \"(gcp.run.jobs/set-iam-policy nil {:resource \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :policy {:etag #byte \\\"\\\" :version 1 :bindings []}})\"}\n :examples-code [\";; Set IAM policy for a job using default client\n(gcp.run.jobs/set-iam-policy {:request {:resource \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :policy {:etag #byte \\\"\\\" :version 1 :bindings []}}})\"]}\n```"},
- "2c900a9d-666a-5930-9997-ec1331f67931"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Creates a Job as a long-running operation asynchronously.\"\n :preferred [\"(gcp.run.jobs/create-job-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {}}})\"\n             \"(gcp.run.jobs/create-job-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {}}})\"]\n :examples-code [\";; Create a job asynchronously\n(gcp.run.jobs/create-job-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:template {:template {:containers [{:image \\\"gcr.io/cloudrun/hello\\\"}]}}}}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Creates a Job as a long-running operation asynchronously.\"\n :preferred [\"(gcp.run.jobs/create-job-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {}}})\"\n             \"(gcp.run.jobs/create-job-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {}}})\"]\n :examples-code [\";; Create a job asynchronously\n(gcp.run.jobs/create-job-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:template {:template {:containers [{:image \\\"gcr.io/cloudrun/hello\\\"}]}}}}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Creates a Job as a long-running operation asynchronously.\"\n :preferred [\"(gcp.run.jobs/create-job-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {}}})\"\n             \"(gcp.run.jobs/create-job-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {}}})\"]\n :examples-code [\";; Create a job asynchronously\n(gcp.run.jobs/create-job-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:template {:template {:containers [{:image \\\"gcr.io/cloudrun/hello\\\"}]}}}}})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 169,
-   :initialPromptTokenCount 3291,
-   :promptTokenCount 3291,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3291}],
-   :serviceTier "standard",
-   :totalTokenCount 3460},
-  :initialPromptTokenCount 3291,
-  :responseId "jNQva6uxH7afqtsPgsnMkAc",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Creates a Job as a long-running operation asynchronously.\"\n :preferred [\"(gcp.run.jobs/create-job-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {}}})\"\n             \"(gcp.run.jobs/create-job-async nil {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {}}})\"]\n :examples-code [\";; Create a job asynchronously\n(gcp.run.jobs/create-job-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :job {:template {:template {:containers [{:image \\\"gcr.io/cloudrun/hello\\\"}]}}}}})\"]}\n```"},
  "2ca63b3f-f3cd-546a-b1a1-3db1439b3ade"
  {:answers
   {:has_java_example
@@ -5444,33 +4786,6 @@
    :totalInputTokens 1952,
    :totalOutputTokens 0,
    :totalTokens 1952}},
- "2f71cee1-e1c4-5880-a563-fa363ec25082"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{\n  :summary \"Triggers creation of a new Execution of this Job asynchronously, returning a long-running operation future.\"\n  :preferred [\n    \"(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Trigger job execution asynchronously using a job name string\\n(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \";; Trigger job execution with a request map including overrides and validation flags\\n(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true})\"\n  ]\n}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{\n  :summary \"Triggers creation of a new Execution of this Job asynchronously, returning a long-running operation future.\"\n  :preferred [\n    \"(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Trigger job execution asynchronously using a job name string\\n(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \";; Trigger job execution with a request map including overrides and validation flags\\n(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true})\"\n  ]\n}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{\n  :summary \"Triggers creation of a new Execution of this Job asynchronously, returning a long-running operation future.\"\n  :preferred [\n    \"(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Trigger job execution asynchronously using a job name string\\n(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \";; Trigger job execution with a request map including overrides and validation flags\\n(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true})\"\n  ]\n}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 233,
-   :initialPromptTokenCount 3094,
-   :promptTokenCount 3094,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3094}],
-   :serviceTier "standard",
-   :totalTokenCount 3327},
-  :initialPromptTokenCount 3094,
-  :responseId "jNQva-LgHfWhz7IP6ufL8AI",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{\n  :summary \"Triggers creation of a new Execution of this Job asynchronously, returning a long-running operation future.\"\n  :preferred [\n    \"(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \"(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"})\"\n  ]\n  :examples-code [\n    \";; Trigger job execution asynchronously using a job name string\\n(gcp.run.jobs/run-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n    \";; Trigger job execution with a request map including overrides and validation flags\\n(gcp.run.jobs/run-job-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true})\"\n  ]\n}\n```"},
  "316089e7-49f2-5690-960b-d4ee52a5e11b"
  {:answers
   {:preserves_behavior
@@ -6035,33 +5350,6 @@
    :totalInputTokens 1925,
    :totalOutputTokens 0,
    :totalTokens 1925}},
- "36168b46-136e-5fb8-95ec-d01577b91053"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Deletes an Execution asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred\n [\"(gcp.run.executions/delete-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\")\"\n  \"(gcp.run.executions/delete-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\" :validateOnly true})\"]\n :examples-code\n [\"(comment\n    ;; Delete an execution asynchronously by resource name string\n    (gcp.run.executions/delete-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"))\"\n   \"(comment\n    ;; Delete an execution asynchronously with request map and explicit client settings\n    (gcp.run.executions/delete-execution-async\n      {:endpoint \\\"run.googleapis.com:443\\\"}\n      {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"\n       :validateOnly false}))\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Deletes an Execution asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred\n [\"(gcp.run.executions/delete-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\")\"\n  \"(gcp.run.executions/delete-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\" :validateOnly true})\"]\n :examples-code\n [\"(comment\n    ;; Delete an execution asynchronously by resource name string\n    (gcp.run.executions/delete-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"))\"\n   \"(comment\n    ;; Delete an execution asynchronously with request map and explicit client settings\n    (gcp.run.executions/delete-execution-async\n      {:endpoint \\\"run.googleapis.com:443\\\"}\n      {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"\n       :validateOnly false}))\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Deletes an Execution asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred\n [\"(gcp.run.executions/delete-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\")\"\n  \"(gcp.run.executions/delete-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\" :validateOnly true})\"]\n :examples-code\n [\"(comment\n    ;; Delete an execution asynchronously by resource name string\n    (gcp.run.executions/delete-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"))\"\n   \"(comment\n    ;; Delete an execution asynchronously with request map and explicit client settings\n    (gcp.run.executions/delete-execution-async\n      {:endpoint \\\"run.googleapis.com:443\\\"}\n      {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"\n       :validateOnly false}))\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 268,
-   :initialPromptTokenCount 2596,
-   :promptTokenCount 2596,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2596}],
-   :serviceTier "standard",
-   :totalTokenCount 2864},
-  :initialPromptTokenCount 2596,
-  :responseId "jNQva63IH_OLmtkPk5OxmQ4",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Deletes an Execution asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred\n [\"(gcp.run.executions/delete-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\")\"\n  \"(gcp.run.executions/delete-execution-async {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\" :validateOnly true})\"]\n :examples-code\n [\"(comment\n    ;; Delete an execution asynchronously by resource name string\n    (gcp.run.executions/delete-execution-async \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"))\"\n   \"(comment\n    ;; Delete an execution asynchronously with request map and explicit client settings\n    (gcp.run.executions/delete-execution-async\n      {:endpoint \\\"run.googleapis.com:443\\\"}\n      {:name \\\"projects/my-project/locations/us-central1/jobs/my-job/executions/my-execution\\\"\n       :validateOnly false}))\"]}\n```"},
  "38576523-9f52-5348-8c85-d136c455762f"
  {:candidates
   [{:content
@@ -6512,33 +5800,6 @@
    :totalInputTokens 2009,
    :totalOutputTokens 0,
    :totalTokens 2009}},
- "3bf15070-c0b9-542e-93b5-a4fa91183762"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{\n :summary \"Creates a new Cloud Run Service asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.run.services/create-service-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :service {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]\n :examples-code\n [\";; Create a Cloud Run service asynchronously\n(gcp.run.services/create-service-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :service {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]\n}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{\n :summary \"Creates a new Cloud Run Service asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.run.services/create-service-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :service {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]\n :examples-code\n [\";; Create a Cloud Run service asynchronously\n(gcp.run.services/create-service-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :service {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]\n}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{\n :summary \"Creates a new Cloud Run Service asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.run.services/create-service-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :service {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]\n :examples-code\n [\";; Create a Cloud Run service asynchronously\n(gcp.run.services/create-service-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :service {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]\n}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 166,
-   :initialPromptTokenCount 3358,
-   :promptTokenCount 3358,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3358}],
-   :serviceTier "standard",
-   :totalTokenCount 3524},
-  :initialPromptTokenCount 3358,
-  :responseId "jNQva8HHH-LR_PUPucjTSA",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{\n :summary \"Creates a new Cloud Run Service asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.run.services/create-service-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :service {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]\n :examples-code\n [\";; Create a Cloud Run service asynchronously\n(gcp.run.services/create-service-async {:request {:parent \\\"projects/my-project/locations/us-central1\\\" :service {:template {:containers [{:image \\\"us-docker.pkg.dev/cloudrun/container/hello\\\"}]}}}})\"]\n}\n```"},
  "3c6bcf76-980f-5e49-8026-860e44505205"
  {:answers
   {:has_java_example
@@ -6678,60 +5939,6 @@
    :totalInputTokens 2238,
    :totalOutputTokens 0,
    :totalTokens 2238}},
- "3e08760f-06de-5ef1-b115-7351ab9a0164"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Deletes a Job asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.run.jobs/delete-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n             \"(gcp.run.jobs/delete-job-async {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"]\n :examples-code [\";; Delete a Job asynchronously by its full name\n(gcp.run.jobs/delete-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Delete a Job with validation only enabled\n(gcp.run.jobs/delete-job-async {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Deletes a Job asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.run.jobs/delete-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n             \"(gcp.run.jobs/delete-job-async {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"]\n :examples-code [\";; Delete a Job asynchronously by its full name\n(gcp.run.jobs/delete-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Delete a Job with validation only enabled\n(gcp.run.jobs/delete-job-async {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Deletes a Job asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.run.jobs/delete-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n             \"(gcp.run.jobs/delete-job-async {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"]\n :examples-code [\";; Delete a Job asynchronously by its full name\n(gcp.run.jobs/delete-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Delete a Job with validation only enabled\n(gcp.run.jobs/delete-job-async {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true}})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 208,
-   :initialPromptTokenCount 2544,
-   :promptTokenCount 2544,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 2544}],
-   :serviceTier "standard",
-   :totalTokenCount 2752},
-  :initialPromptTokenCount 2544,
-  :responseId "jNQva-TAHcSyqtsPz5nOqA4",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Deletes a Job asynchronously, returning an OperationFuture that polls for completion.\"\n :preferred [\"(gcp.run.jobs/delete-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n             \"(gcp.run.jobs/delete-job-async {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\"}})\"]\n :examples-code [\";; Delete a Job asynchronously by its full name\n(gcp.run.jobs/delete-job-async \\\"projects/my-project/locations/us-central1/jobs/my-job\\\")\"\n                 \";; Delete a Job with validation only enabled\n(gcp.run.jobs/delete-job-async {:request {:name \\\"projects/my-project/locations/us-central1/jobs/my-job\\\" :validateOnly true}})\"]}\n```"},
- "3e8816cb-3521-523d-93db-35233b479b74"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Updates a Service asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"\n  \"(gcp.run.services/update-service-async nil {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"]\n :examples-code\n [\";; Update a service asynchronously with basic request configuration\\n(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"} :allowMissing true}})\"\n  \";; Update a service using a specified client instance\\n(gcp.run.services/update-service-async nil {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Updates a Service asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"\n  \"(gcp.run.services/update-service-async nil {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"]\n :examples-code\n [\";; Update a service asynchronously with basic request configuration\\n(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"} :allowMissing true}})\"\n  \";; Update a service using a specified client instance\\n(gcp.run.services/update-service-async nil {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Updates a Service asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"\n  \"(gcp.run.services/update-service-async nil {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"]\n :examples-code\n [\";; Update a service asynchronously with basic request configuration\\n(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"} :allowMissing true}})\"\n  \";; Update a service using a specified client instance\\n(gcp.run.services/update-service-async nil {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 232,
-   :initialPromptTokenCount 3260,
-   :promptTokenCount 3260,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3260}],
-   :serviceTier "standard",
-   :totalTokenCount 3492},
-  :initialPromptTokenCount 3260,
-  :responseId "jNQva4GXH__b_uMPuduy8Q0",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Updates a Service asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"\n  \"(gcp.run.services/update-service-async nil {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"]\n :examples-code\n [\";; Update a service asynchronously with basic request configuration\\n(gcp.run.services/update-service-async {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"} :allowMissing true}})\"\n  \";; Update a service using a specified client instance\\n(gcp.run.services/update-service-async nil {:request {:service {:name \\\"projects/my-project/locations/us-central1/services/my-service\\\"}}})\"]}\n```"},
  "3ea62718-e622-5dbe-b741-f67a44798ce1"
  {:answers
   {:idiomatic_clarity

@@ -1180,46 +1180,6 @@
    :totalInputTokens 2049,
    :totalOutputTokens 0,
    :totalTokens 2049}},
- "17527959-6b21-5e8a-a1e6-f4e8537f4951"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Creates a batch of tasks asynchronously and adds them to a queue. All tasks must belong to the same parent queue.\",\n :pitfalls [\"Maximum of 100 task requests per batch.\"\n            \"All CreateTaskRequest items in :requests must have a :parent matching the top-level :parent queue path.\"\n            \"Returns a long-running OperationFuture; calling .get on the result blocks until the batch operation completes.\"],\n :preferred [\"(gcp.tasks/batch-create-tasks-async {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"\n             \"(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"],\n :examples-code [\";; Create a batch of tasks asynchronously for a queue\\n(gcp.tasks/batch-create-tasks-async {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"\\n                                     :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Creates a batch of tasks asynchronously and adds them to a queue. All tasks must belong to the same parent queue.\",\n :pitfalls [\"Maximum of 100 task requests per batch.\"\n            \"All CreateTaskRequest items in :requests must have a :parent matching the top-level :parent queue path.\"\n            \"Returns a long-running OperationFuture; calling .get on the result blocks until the batch operation completes.\"],\n :preferred [\"(gcp.tasks/batch-create-tasks-async {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"\n             \"(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"],\n :examples-code [\";; Create a batch of tasks asynchronously for a queue\\n(gcp.tasks/batch-create-tasks-async {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"\\n                                     :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Creates a batch of tasks asynchronously and adds them to a queue. All tasks must belong to the same parent queue.\",\n :pitfalls [\"Maximum of 100 task requests per batch.\"\n            \"All CreateTaskRequest items in :requests must have a :parent matching the top-level :parent queue path.\"\n            \"Returns a long-running OperationFuture; calling .get on the result blocks until the batch operation completes.\"],\n :preferred [\"(gcp.tasks/batch-create-tasks-async {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"\n             \"(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"],\n :examples-code [\";; Create a batch of tasks asynchronously for a queue\\n(gcp.tasks/batch-create-tasks-async {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"\\n                                     :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"]}\n```"}],
-  :logger "STOP",
-  :sdkHttpResponse
-  {:headers
-   {:date "Sun, 27 Dec 2026 22:21:07 GMT",
-    :server-timing "gfet4t7; dur=7213",
-    :x-xss-protection "0",
-    :x-content-type-options "nosniff",
-    :server "scaffolding on HTTPServer2",
-    :x-gemini-service-tier "standard",
-    :vary "Referer",
-    :x-frame-options "SAMEORIGIN",
-    :alt-svc "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
-    :content-type "application/json; charset=UTF-8"}},
-  :usageMetadata
-  {:candidatesTokenCount 321,
-   :initialPromptTokenCount 4810,
-   :promptTokenCount 4810,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 4810}],
-   :serviceTier "standard",
-   :thoughtsTokenCount 1485,
-   :totalTokenCount 6616},
-  :initialPromptTokenCount 4810,
-  :responseId "TI8xa4fcMr26iLMPtc7IkQg",
-  :modelVersion "gemini-3.6-flash",
-  :text
-  "```clojure\n{:summary \"Creates a batch of tasks asynchronously and adds them to a queue. All tasks must belong to the same parent queue.\",\n :pitfalls [\"Maximum of 100 task requests per batch.\"\n            \"All CreateTaskRequest items in :requests must have a :parent matching the top-level :parent queue path.\"\n            \"Returns a long-running OperationFuture; calling .get on the result blocks until the batch operation completes.\"],\n :preferred [\"(gcp.tasks/batch-create-tasks-async {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"\n             \"(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"],\n :examples-code [\";; Create a batch of tasks asynchronously for a queue\\n(gcp.tasks/batch-create-tasks-async {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"\\n                                     :requests [{:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"}]})\"]}\n```"},
  "18d98553-ad15-56a2-93b8-fc843ed3d2fa"
  {:candidates
   [{:content
@@ -1533,33 +1493,6 @@
    :totalInputTokens 1977,
    :totalOutputTokens 0,
    :totalTokens 1977}},
- "21c69612-91e4-5fee-8597-cf380702c0ed"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{:summary \"Creates a batch of tasks and adds them to a queue asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.tasks/batch-create-tasks-async {:request {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :requests []}})\"\n  \"(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :requests []})\"]\n :examples-code\n [\";; Create a batch of tasks asynchronously\\n(gcp.tasks/batch-create-tasks-async {:request {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests []}})\"\n  \";; Create a batch of tasks with a specific client and request\\n(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [] :requestId \\\"req-123\\\"})\"]}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{:summary \"Creates a batch of tasks and adds them to a queue asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.tasks/batch-create-tasks-async {:request {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :requests []}})\"\n  \"(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :requests []})\"]\n :examples-code\n [\";; Create a batch of tasks asynchronously\\n(gcp.tasks/batch-create-tasks-async {:request {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests []}})\"\n  \";; Create a batch of tasks with a specific client and request\\n(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [] :requestId \\\"req-123\\\"})\"]}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{:summary \"Creates a batch of tasks and adds them to a queue asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.tasks/batch-create-tasks-async {:request {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :requests []}})\"\n  \"(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :requests []})\"]\n :examples-code\n [\";; Create a batch of tasks asynchronously\\n(gcp.tasks/batch-create-tasks-async {:request {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests []}})\"\n  \";; Create a batch of tasks with a specific client and request\\n(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [] :requestId \\\"req-123\\\"})\"]}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 245,
-   :initialPromptTokenCount 3078,
-   :promptTokenCount 3078,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3078}],
-   :serviceTier "standard",
-   :totalTokenCount 3323},
-  :initialPromptTokenCount 3078,
-  :responseId "QY8xa6OEH-Hqz7IP8LaF0QI",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{:summary \"Creates a batch of tasks and adds them to a queue asynchronously, returning an OperationFuture.\"\n :preferred\n [\"(gcp.tasks/batch-create-tasks-async {:request {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :requests []}})\"\n  \"(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :requests []})\"]\n :examples-code\n [\";; Create a batch of tasks asynchronously\\n(gcp.tasks/batch-create-tasks-async {:request {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests []}})\"\n  \";; Create a batch of tasks with a specific client and request\\n(gcp.tasks/batch-create-tasks-async nil {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\" :requests [] :requestId \\\"req-123\\\"})\"]}\n```"},
  "21cb1309-cb29-504a-b933-436e2a006906"
  {:answers
   {:valid_edn_keys
@@ -2616,33 +2549,6 @@
    :totalInputTokens 2312,
    :totalOutputTokens 0,
    :totalTokens 2312}},
- "323a01e7-970f-5718-a581-a45cc6a1050d"
- {:candidates
-  [{:content
-    {:parts
-     [{:text
-       "```clojure\n{\n  :summary \"Deletes a batch of tasks asynchronously. Returns a long-running operation future.\"\n\n  :pitfalls [\n    \"This is a non-atomic operation: deletion failure for some tasks can still succeed for others.\"\n    \"A maximum of 1000 tasks can be deleted in a single batch.\"\n  ]\n\n  :preferred [\n    \"(gcp.tasks/batch-delete-tasks-async {:request {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :names [\\\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\\\"]}})\"\n    \"(gcp.tasks/batch-delete-tasks-async nil {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :names [\\\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\\\"]})\"\n  ]\n\n  :examples-code [\n    \";; Delete a batch of tasks asynchronously\n    (gcp.tasks/batch-delete-tasks-async\n      {:request\n       {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"\n        :names [\\\"projects/my-project/locations/us-central1/queues/my-queue/tasks/task-1\\\"]}})\"\n  ]\n}\n```"}],
-     :role "model",
-     :text
-     "```clojure\n{\n  :summary \"Deletes a batch of tasks asynchronously. Returns a long-running operation future.\"\n\n  :pitfalls [\n    \"This is a non-atomic operation: deletion failure for some tasks can still succeed for others.\"\n    \"A maximum of 1000 tasks can be deleted in a single batch.\"\n  ]\n\n  :preferred [\n    \"(gcp.tasks/batch-delete-tasks-async {:request {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :names [\\\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\\\"]}})\"\n    \"(gcp.tasks/batch-delete-tasks-async nil {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :names [\\\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\\\"]})\"\n  ]\n\n  :examples-code [\n    \";; Delete a batch of tasks asynchronously\n    (gcp.tasks/batch-delete-tasks-async\n      {:request\n       {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"\n        :names [\\\"projects/my-project/locations/us-central1/queues/my-queue/tasks/task-1\\\"]}})\"\n  ]\n}\n```"},
-    :finishReason "STOP",
-    :index 0}],
-  :parts
-  [{:text
-    "```clojure\n{\n  :summary \"Deletes a batch of tasks asynchronously. Returns a long-running operation future.\"\n\n  :pitfalls [\n    \"This is a non-atomic operation: deletion failure for some tasks can still succeed for others.\"\n    \"A maximum of 1000 tasks can be deleted in a single batch.\"\n  ]\n\n  :preferred [\n    \"(gcp.tasks/batch-delete-tasks-async {:request {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :names [\\\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\\\"]}})\"\n    \"(gcp.tasks/batch-delete-tasks-async nil {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :names [\\\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\\\"]})\"\n  ]\n\n  :examples-code [\n    \";; Delete a batch of tasks asynchronously\n    (gcp.tasks/batch-delete-tasks-async\n      {:request\n       {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"\n        :names [\\\"projects/my-project/locations/us-central1/queues/my-queue/tasks/task-1\\\"]}})\"\n  ]\n}\n```"}],
-  :logger "STOP",
-  :usageMetadata
-  {:candidatesTokenCount 325,
-   :initialPromptTokenCount 3080,
-   :promptTokenCount 3080,
-   :promptTokensDetails [{:modality "TEXT", :tokenCount 3080}],
-   :serviceTier "standard",
-   :totalTokenCount 3405},
-  :initialPromptTokenCount 3080,
-  :responseId "QY8xa9i9JpD0z7IP-Pbs-Ag",
-  :modelVersion "gemini-3.5-flash-lite",
-  :text
-  "```clojure\n{\n  :summary \"Deletes a batch of tasks asynchronously. Returns a long-running operation future.\"\n\n  :pitfalls [\n    \"This is a non-atomic operation: deletion failure for some tasks can still succeed for others.\"\n    \"A maximum of 1000 tasks can be deleted in a single batch.\"\n  ]\n\n  :preferred [\n    \"(gcp.tasks/batch-delete-tasks-async {:request {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :names [\\\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\\\"]}})\"\n    \"(gcp.tasks/batch-delete-tasks-async nil {:parent \\\"projects/my-project/locations/my-location/queues/my-queue\\\" :names [\\\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\\\"]})\"\n  ]\n\n  :examples-code [\n    \";; Delete a batch of tasks asynchronously\n    (gcp.tasks/batch-delete-tasks-async\n      {:request\n       {:parent \\\"projects/my-project/locations/us-central1/queues/my-queue\\\"\n        :names [\\\"projects/my-project/locations/us-central1/queues/my-queue/tasks/task-1\\\"]}})\"\n  ]\n}\n```"},
  "32cfbae2-73a5-58f5-9458-8776f6d09e91"
  {:answers
   {:valid_edn_keys

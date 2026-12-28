@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.services
-  {:gcp.dev/facade-hash "17c9d093-dbfe-50e1-8217-a89c7f21d556"}
+  {:gcp.dev/facade-hash "1b4df97c-e193-5a35-b826-d5ce39384a48"}
   (:require
    [gcp.run.services.core :as core]
    [gcp.global.discovery :as discovery]
@@ -158,7 +158,7 @@ See Also:
 #! SERVICES
 
 (defn create-service-async
-  "Creates a new Cloud Run Service asynchronously, returning an OperationFuture.
+  "Creates a new Cloud Run Service asynchronously, returning a wrapped OperationFuture that yields the created service as EDN on @fut.
 
 Semantics: Async · Create/Write
 
@@ -200,7 +200,7 @@ See Also:
   (core/execute! (core/->CreateServiceAsync (vec args))))
 
 (defn delete-service-async
-  "Deletes a Cloud Run Service asynchronously, stopping traffic and removing all revisions.
+  "Deletes a Cloud Run Service asynchronously, stopping traffic and removing all revisions, returning a wrapped OperationFuture that yields the deleted service as EDN on @fut.
 
 Semantics: Async · Destructive
 
@@ -335,7 +335,7 @@ See Also:
   (core/execute! (core/->ListServices (vec args))))
 
 (defn update-service-async
-  "Updates a Cloud Run service asynchronously, returning a long-running operation future.
+  "Updates a Cloud Run service asynchronously, returning a wrapped OperationFuture that yields the updated service as EDN on @fut.
 
 Semantics: Async · Update/Mutate
 
@@ -344,9 +344,9 @@ Preferred:
   (gcp.run.services/update-service-async nil {:service {:name \"projects/my-project/locations/us-central1/services/my-service\" :template {:containers [{:image \"us-docker.pkg.dev/cloudrun/container/hello\"}]}}})
 
 Pitfalls:
-  - Returns a Java OperationFuture; call `.get` to wait for completion or dereference results.
   - Requires `:template` within the `:service` request map.
   - If `:allowMissing` is set to true, the caller must have `run.services.create` permission in addition to update permissions.
+  - Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause).
 
 Arities:
   1 arg:

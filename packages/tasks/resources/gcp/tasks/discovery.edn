@@ -15,7 +15,7 @@
    {:class "com.google.cloud.tasks.v2.CloudTasksClient",
     :method "batchCreateTasksAsync"},
    :summary
-   "Creates a batch of tasks and adds them to a queue asynchronously, returning an OperationFuture.",
+   "Creates a batch of tasks and adds them to a queue asynchronously, returning a wrapped OperationFuture that yields the batch response as EDN on @fut.",
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
@@ -31,20 +31,21 @@
    {:class "com.google.cloud.tasks.v2.CloudTasksClient",
     :method "batchDeleteTasksAsync"},
    :summary
-   "Deletes a batch of tasks asynchronously. Returns a long-running operation future.",
-   :pitfalls
-   ["This is a non-atomic operation: deletion failure for some tasks can still succeed for others."
-    "A maximum of 1000 tasks can be deleted in a single batch."],
+   "Deletes a batch of tasks asynchronously, returning a wrapped OperationFuture (@fut yields nil).",
    :preferred
    ["(gcp.tasks/batch-delete-tasks-async {:request {:parent \"projects/my-project/locations/my-location/queues/my-queue\" :names [\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\"]}})"
     "(gcp.tasks/batch-delete-tasks-async nil {:parent \"projects/my-project/locations/my-location/queues/my-queue\" :names [\"projects/my-project/locations/my-location/queues/my-queue/tasks/my-task\"]})"],
-   :examples-code
-   [";; Delete a batch of tasks asynchronously\n    (gcp.tasks/batch-delete-tasks-async\n      {:request\n       {:parent \"projects/my-project/locations/us-central1/queues/my-queue\"\n        :names [\"projects/my-project/locations/us-central1/queues/my-queue/tasks/task-1\"]}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["This is a non-atomic operation: deletion failure for some tasks can still succeed for others."
+    "A maximum of 1000 tasks can be deleted in a single batch."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Delete a batch of tasks asynchronously\n    (gcp.tasks/batch-delete-tasks-async\n      {:request\n       {:parent \"projects/my-project/locations/us-central1/queues/my-queue\"\n        :names [\"projects/my-project/locations/us-central1/queues/my-queue/tasks/task-1\"]}})"]},
   gcp.tasks/create-queue
   {:cmd :gcp.tasks.core/CreateQueue,
    :group :queues,
@@ -456,4 +457,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1e9cf997-1deb-53be-9464-06408f8a1a5e"}}
+  :hash "0872eccf-22d3-5e7a-b54e-7e5da3fff04d"}}

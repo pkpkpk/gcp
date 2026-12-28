@@ -16,20 +16,20 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "batchDeleteVersionsAsync"},
    :summary
-   "Deletes multiple artifact versions across a repository asynchronously and returns a long-running operation future.",
-   :pitfalls
-   ["Destructive operation: permanently deletes specified package versions unless validateOnly is set to true."
-    "Returns a long-running OperationFuture; calling .get() blocks until the operation completes on GCP."],
+   "Deletes multiple artifact versions across a repository asynchronously, returning a wrapped OperationFuture (@fut yields nil).",
    :preferred
    ["(gcp.artifact-registry/batch-delete-versions-async {:names [\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\"]})"
     "(gcp.artifact-registry/batch-delete-versions-async nil {:parent \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\" :names [\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\"]})"],
-   :examples-code
-   [";; Perform a dry-run validation before batch deleting artifact versions\n(gcp.artifact-registry/batch-delete-versions-async\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\"\n   :names [\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\"]\n   :validateOnly true})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Destructive operation: permanently deletes specified package versions unless validateOnly is set to true."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Perform a dry-run validation before batch deleting artifact versions\n(gcp.artifact-registry/batch-delete-versions-async\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg\"\n   :names [\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\"]\n   :validateOnly true})"]},
   gcp.artifact-registry/create-attachment-async
   {:cmd :gcp.artifact-registry.core/CreateAttachmentAsync,
    :group :attachments,
@@ -43,20 +43,20 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "createAttachmentAsync"},
    :summary
-   "Creates an attachment for an Artifact Registry resource asynchronously. Returns an OperationFuture that resolves to the created attachment once completed.",
-   :pitfalls
-   ["Returns a long-running OperationFuture; call `.get` to wait for completion and retrieve the created attachment."
-    "Map keys must use exact camelCase keywords (e.g. `:attachmentId`, `:attachmentNamespace`)."],
+   "Creates an attachment for an Artifact Registry resource asynchronously, returning a wrapped OperationFuture that yields the created attachment as EDN on @fut.",
    :preferred
    ["(gcp.artifact-registry/create-attachment-async {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :attachmentId \"my-attachment\" :attachment {:target \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\" :files [\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\"]}})"
     "(gcp.artifact-registry/create-attachment-async {:request {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :attachmentId \"my-attachment\" :attachment {:target \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\" :files [\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\"]}}})"],
-   :examples-code
-   [";; Asynchronously create an attachment and block until completed\n(-> (gcp.artifact-registry/create-attachment-async\n      {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n       :attachmentId \"sbom-attachment\"\n       :attachment {:target \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\"\n                    :files [\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\"]\n                    :type \"application/vnd.spdx+json\"}})\n    .get)"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Map keys must use exact camelCase keywords (e.g. `:attachmentId`, `:attachmentNamespace`)."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Asynchronously create an attachment and dereference for the EDN result\n@(gcp.artifact-registry/create-attachment-async\n   {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n    :attachmentId \"sbom-attachment\"\n    :attachment {:target \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1\"\n                 :files [\"projects/my-project/locations/us-central1/repositories/my-repo/files/sha256:12345\"]\n                 :type \"application/vnd.spdx+json\"}})"]},
   gcp.artifact-registry/create-repository-async
   {:cmd :gcp.artifact-registry.core/CreateRepositoryAsync,
    :group :repositories,
@@ -70,20 +70,20 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "createRepositoryAsync"},
    :summary
-   "Asynchronously creates a repository in the specified project and location, returning an OperationFuture that resolves once creation is complete.",
-   :pitfalls
-   ["Returns an OperationFuture for a long-running operation; call `.get` on the result to block for completion."
-    "Request maps require camelCase keys (`:parent`, `:repositoryId`, `:repository`)."],
+   "Asynchronously creates a repository in the specified project and location, returning a wrapped OperationFuture that yields the created repository as EDN on @fut.",
    :preferred
    ["(gcp.artifact-registry/create-repository-async {:parent \"projects/my-project/locations/us-central1\" :repositoryId \"my-repo\" :repository {:format \"DOCKER\"}})"
     "(gcp.artifact-registry/create-repository-async nil {:parent \"projects/my-project/locations/us-central1\" :repositoryId \"my-repo\" :repository {:format \"DOCKER\"}})"],
-   :examples-code
-   [";; Asynchronously create a Docker repository and wait for completion\n(-> (gcp.artifact-registry/create-repository-async\n      {:parent \"projects/my-project/locations/us-central1\"\n       :repositoryId \"my-docker-repo\"\n       :repository {:format \"DOCKER\"\n                    :description \"My Docker repository\"}})\n    .get)"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Request maps require camelCase keys (`:parent`, `:repositoryId`, `:repository`)."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Asynchronously create a Docker repository and dereference for the EDN result\n@(gcp.artifact-registry/create-repository-async\n   {:parent \"projects/my-project/locations/us-central1\"\n    :repositoryId \"my-docker-repo\"\n    :repository {:format \"DOCKER\"\n                 :description \"My Docker repository\"}})"]},
   gcp.artifact-registry/create-rule
   {:cmd :gcp.artifact-registry.core/CreateRule,
    :group :rules,
@@ -132,17 +132,19 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "deleteAttachmentAsync"},
    :summary
-   "Deletes an attachment asynchronously, returning an OperationFuture that finishes when the attachment is deleted.",
+   "Deletes an attachment asynchronously, returning a wrapped OperationFuture (@fut yields nil).",
    :preferred
    ["(gcp.artifact-registry/delete-attachment-async {:request {:name \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\"}})"
     "(gcp.artifact-registry/delete-attachment-async \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\")"],
-   :examples-code
-   [";; Delete an attachment by name asynchronously\n(gcp.artifact-registry/delete-attachment-async \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\")"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Delete an attachment by name asynchronously\n(gcp.artifact-registry/delete-attachment-async \"projects/my-project/locations/us-central1/repositories/my-repo/attachments/my-att\")"]},
   gcp.artifact-registry/delete-file-async
   {:cmd :gcp.artifact-registry.core/DeleteFileAsync,
    :group :files,
@@ -154,17 +156,19 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "deleteFileAsync"},
    :summary
-   "Deletes a file and all of its content asynchronously. Only allowed on generic repositories.",
+   "Deletes a file and all of its content asynchronously, returning a wrapped OperationFuture (@fut yields nil). Only allowed on generic repositories.",
    :preferred
    ["(gcp.artifact-registry/delete-file-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\"})"
     "(gcp.artifact-registry/delete-file-async nil {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\"})"],
-   :examples-code
-   [";; Delete a file asynchronously using a request map\n(gcp.artifact-registry/delete-file-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\"})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Delete a file asynchronously using a request map\n(gcp.artifact-registry/delete-file-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo/files/my-file\"})"]},
   gcp.artifact-registry/delete-package-async
   {:cmd :gcp.artifact-registry.core/DeletePackageAsync,
    :group :packages,
@@ -176,21 +180,21 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "deletePackageAsync"},
    :summary
-   "Deletes a package and all of its versions and tags. Returns a long-running operation future that completes once the package has been deleted.",
-   :pitfalls
-   ["Destructive operation: permanently deletes the package along with all contained versions and tags."
-    "Returns a GAX OperationFuture object; call .get to block until the operation completes."],
+   "Deletes a package and all of its versions and tags asynchronously, returning a wrapped OperationFuture (@fut yields nil).",
    :preferred
    ["(gcp.artifact-registry/delete-package-async \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\")"
     "(gcp.artifact-registry/delete-package-async {:request {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\"}})"],
-   :examples-code
-   [";; Delete a package by name string\n(gcp.artifact-registry/delete-package-async \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\")"
-    ";; Delete a package via request map\n(gcp.artifact-registry/delete-package-async {:request {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\"}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Destructive operation: permanently deletes the package along with all contained versions and tags."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Delete a package by name string\n(gcp.artifact-registry/delete-package-async \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\")"
+    ";; Delete a package via request map\n(gcp.artifact-registry/delete-package-async {:request {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package\"}})"]},
   gcp.artifact-registry/delete-repository-async
   {:cmd :gcp.artifact-registry.core/DeleteRepositoryAsync,
    :group :repositories,
@@ -202,17 +206,19 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "deleteRepositoryAsync"},
    :summary
-   "Deletes a repository and all of its contents asynchronously, returning an operation that finishes when complete.",
+   "Deletes a repository and all of its contents asynchronously, returning a wrapped OperationFuture (@fut yields nil).",
    :preferred
    ["(gcp.artifact-registry/delete-repository-async \"projects/my-project/locations/us-central1/repositories/my-repo\")"
     "(gcp.artifact-registry/delete-repository-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo\"})"],
-   :examples-code
-   [";; Delete a repository by its resource name\n(gcp.artifact-registry/delete-repository-async \"projects/my-project/locations/us-central1/repositories/my-repo\")"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Delete a repository by its resource name\n(gcp.artifact-registry/delete-repository-async \"projects/my-project/locations/us-central1/repositories/my-repo\")"]},
   gcp.artifact-registry/delete-rule
   {:cmd :gcp.artifact-registry.core/DeleteRule,
    :group :rules,
@@ -262,20 +268,21 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "deleteVersionAsync"},
    :summary
-   "Deletes a version and all of its content asynchronously, returning an OperationFuture.",
-   :pitfalls
-   ["A version that is tagged may not be deleted by default unless force is set to true."],
+   "Deletes a version and all of its content asynchronously, returning a wrapped OperationFuture (@fut yields nil).",
    :preferred
    ["(gcp.artifact-registry/delete-version-async \"projects/p/locations/l/repositories/r/packages/pk/versions/v\")"
     "(gcp.artifact-registry/delete-version-async {:name \"projects/p/locations/l/repositories/r/packages/pk/versions/v\" :force true})"],
-   :examples-code
-   [";; Delete a version by name asynchronously\n(gcp.artifact-registry/delete-version-async \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\")"
-    ";; Delete a version with force enabled via a request map\n(gcp.artifact-registry/delete-version-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\" :force true})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["A version that is tagged may not be deleted by default unless force is set to true."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion (@fut yields nil; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Delete a version by name asynchronously\n(gcp.artifact-registry/delete-version-async \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\")"
+    ";; Delete a version with force enabled via a request map\n(gcp.artifact-registry/delete-version-async {:name \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/v1.0\" :force true})"]},
   gcp.artifact-registry/export-artifact-async
   {:cmd :gcp.artifact-registry.core/ExportArtifactAsync,
    :group :artifacts,
@@ -289,21 +296,21 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "exportArtifactAsync"},
    :summary
-   "Exports an artifact to a Cloud Storage bucket asynchronously, returning an OperationFuture.",
-   :pitfalls
-   ["Only one of :gcsPath may be present."
-    "Only one of :sourceTag or :sourceVersion may be present."
-    "Requires a valid :repository in the format projects/{project}/locations/{location}/repositories/{repository}."],
+   "Exports an artifact to a Cloud Storage bucket asynchronously, returning a wrapped OperationFuture that yields the export response as EDN on @fut.",
    :preferred
    ["(gcp.artifact-registry/export-artifact-async {:request {:repository \"projects/my-project/locations/us-central1/repositories/my-repo\"}})"],
-   :examples-code
-   [";; Export an artifact using a source version\n(gcp.artifact-registry/export-artifact-async {:request {:repository \"projects/my-project/locations/us-central1/repositories/my-repo\" :sourceVersion \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\"}})"
-    ";; Export an artifact with an explicit client and GCS destination path\n(gcp.artifact-registry/export-artifact-async nil {:repository \"projects/my-project/locations/us-central1/repositories/my-repo\" :sourceTag \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/latest\" :gcsPath \"my-bucket/path\"})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Only one of :gcsPath may be present."
+    "Only one of :sourceTag or :sourceVersion may be present."
+    "Requires a valid :repository in the format projects/{project}/locations/{location}/repositories/{repository}."],
+   :examples-code
+   [";; Export an artifact using a source version\n(gcp.artifact-registry/export-artifact-async {:request {:repository \"projects/my-project/locations/us-central1/repositories/my-repo\" :sourceVersion \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/1.0.0\"}})"
+    ";; Export an artifact with an explicit client and GCS destination path\n(gcp.artifact-registry/export-artifact-async nil {:repository \"projects/my-project/locations/us-central1/repositories/my-repo\" :sourceTag \"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-pkg/tags/latest\" :gcsPath \"my-bucket/path\"})"]},
   gcp.artifact-registry/get-attachment
   {:cmd :gcp.artifact-registry.core/GetAttachment,
    :group :attachments,
@@ -581,21 +588,21 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "importAptArtifactsAsync"},
    :summary
-   "Imports Apt artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.",
-   :pitfalls
-   ["Returns an OperationFuture; call `.get` to block until completion or inspect the operation status."
-    "Imported artifacts that conflict with existing resources in the repository are silently ignored."],
+   "Imports Apt artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository, returning a wrapped OperationFuture that yields the import response as EDN on @fut.",
    :preferred
    ["(gcp.artifact-registry/import-apt-artifacts-async {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :gcsSource {:uris [\"gs://my-bucket/package.deb\"]}})"
     "(gcp.artifact-registry/import-apt-artifacts-async nil {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :gcsSource {:uris [\"gs://my-bucket/package.deb\"]}})"],
-   :examples-code
-   [";; Import Apt package files from GCS into an Artifact Registry repository\n(gcp.artifact-registry/import-apt-artifacts-async\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n   :gcsSource {:uris [\"gs://my-bucket/package.deb\"]}})"
-    ";; Import Apt packages using explicit client config\n(gcp.artifact-registry/import-apt-artifacts-async\n  nil\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n   :gcsSource {:uris [\"gs://my-bucket/package.deb\"] :useWildcards false}})"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Imported artifacts that conflict with existing resources in the repository are silently ignored."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Import Apt package files from GCS into an Artifact Registry repository\n(gcp.artifact-registry/import-apt-artifacts-async\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n   :gcsSource {:uris [\"gs://my-bucket/package.deb\"]}})"
+    ";; Import Apt packages using explicit client config\n(gcp.artifact-registry/import-apt-artifacts-async\n  nil\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n   :gcsSource {:uris [\"gs://my-bucket/package.deb\"] :useWildcards false}})"]},
   gcp.artifact-registry/import-yum-artifacts-async
   {:cmd :gcp.artifact-registry.core/ImportYumArtifactsAsync,
    :group :yum,
@@ -609,21 +616,20 @@
     "com.google.devtools.artifactregistry.v1.ArtifactRegistryClient",
     :method "importYumArtifactsAsync"},
    :summary
-   "Imports Yum (RPM) artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository. Returns an OperationFuture that resolves when importing completes.",
-   :pitfalls
-   ["Returns an OperationFuture; calling .get() or dereferencing blocks until completion and throws ExecutionException on failure."
-    "Requires both Artifact Registry write permissions on the parent repository and Storage Object Viewer permissions on the source GCS bucket."],
+   "Imports Yum (RPM) artifacts asynchronously from Google Cloud Storage into an Artifact Registry repository, returning a wrapped OperationFuture that yields the import response as EDN on @fut.",
    :preferred
    ["(gcp.artifact-registry/import-yum-artifacts-async {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :gcsSource {:uris [\"gs://my-bucket/package.rpm\"]}})"
     "(gcp.artifact-registry/import-yum-artifacts-async nil {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\" :gcsSource {:uris [\"gs://my-bucket/package.rpm\"]}})"],
-   :examples-code
-   [";; Asynchronously import RPM packages from GCS using wildcards\n(gcp.artifact-registry/import-yum-artifacts-async\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n   :gcsSource {:uris [\"gs://my-bucket/packages/*.rpm\"]\n               :useWildcards true}})"
-    "edge"],
    :urls
    ["https://docs.cloud.google.com/java/docs/long-running-operations"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture"
     "https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException"
-    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"]},
+    "https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"],
+   :pitfalls
+   ["Requires both Artifact Registry write permissions on the parent repository and Storage Object Viewer permissions on the source GCS bucket."
+    "Returns a wrapped OperationFuture; dereference with @fut or (deref fut timeout-ms ::timeout) to await completion as EDN (use gcp.global/operation-metadata for progress metadata; unwrap ExecutionException with ex-cause)."],
+   :examples-code
+   [";; Asynchronously import RPM packages from GCS using wildcards\n(gcp.artifact-registry/import-yum-artifacts-async\n  {:parent \"projects/my-project/locations/us-central1/repositories/my-repo\"\n   :gcsSource {:uris [\"gs://my-bucket/packages/*.rpm\"]\n               :useWildcards true}})"]},
   gcp.artifact-registry/list-attachments
   {:cmd :gcp.artifact-registry.core/ListAttachments,
    :group :attachments,
@@ -1070,4 +1076,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1b020e2b-834e-5cde-835d-86fb3b425c19"}}
+  :hash "272d7caf-e94e-561f-88f0-e3d4d0ee3fac"}}
