@@ -14,6 +14,7 @@
     [clojure.tools.build.api :as b]
     [gcp.build.core :as core]
     [gcp.build.global :as build-global]
+    [gcp.build.publishability :as pub]
     [gcp.dev.pkg :as p]
     [gcp.dev.pkg.sync :as sync]
     [gcp.dev.toolchain.emit.facade :as facade]
@@ -178,17 +179,76 @@
       (finally
         (b/delete {:path tmp-dir})))))
 
+(defn- pkg-key-for
+  [pkg]
+  (some (fn [[k v]] (when (= (:name v) (:name pkg)) k))
+        (p/packages)))
+
+(defn run-publishability-judge!
+  "Runs the cached Layer 2 gemini-decision-1 publishability judge for `pkg-or-key`.
+   Reuses existing passing stamp when composite-hash matches unless :force? true."
+  [pkg-or-key & [{:keys [client force?]}]]
+  (let [pkg       (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))
+        pkg-key   (pkg-key-for pkg)
+        hash-info (composite-hash pkg)
+        expected  (:hash hash-info)
+        stamp     (read-stamp pkg)]
+    (if (and (not force?) (pub/judge-stamp-fresh? stamp expected))
+      (assoc (:publishability stamp) :cached? true)
+      (let [entry (merge hash-info
+                         (pub/judge-package pkg hash-info {:client client :pkg-key pkg-key}))]
+        (when (:passed? entry)
+          (write-stamp! pkg :publishability entry))
+        entry))))
+
+(defn run-arity-fuzz!
+  "Runs deep hash-stamped arity-fuzz certification for `pkg-or-key` and persists
+   the :arity-fuzz stamp in dev/state/<pkg>/test-stamp.edn on pass."
+  [pkg-or-key & [{:keys [trials seed] :or {trials 100 seed 1337}}]]
+  (let [pkg        (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))
+        pkg-name   (name (:name pkg))
+        short-name (last (string/split pkg-name #"\."))
+        candidates [(symbol (str pkg-name ".tests.arity-fuzz"))
+                    (symbol (str "gcp.dev.packages." short-name ".arity-fuzz"))]
+        fuzz-ns    (some (fn [ns-sym]
+                           (try
+                             (require ns-sym)
+                             (when (resolve (symbol (name ns-sym) "run-arity-fuzz!"))
+                               ns-sym)
+                             (catch Throwable _ nil)))
+                         candidates)]
+    (if-not fuzz-ns
+      {:package (:name pkg) :skipped true :reason :no-arity-fuzz-ns}
+      (let [hash-info (composite-hash pkg)
+            runner    (resolve (symbol (name fuzz-ns) "run-arity-fuzz!"))
+            summary   (runner {:trials trials :seed seed})
+            passed?   (and (map? summary)
+                           (zero? (:fail summary 1))
+                           (zero? (:error summary 1)))
+            entry     (merge hash-info
+                             {:fuzz-ns   fuzz-ns
+                              :trials    trials
+                              :seed      seed
+                              :passed?   passed?
+                              :timestamp (str (java.time.Instant/now))
+                              :summary   summary})]
+        (when passed?
+          (write-stamp! pkg :arity-fuzz entry))
+        entry))))
+
 (defn assert-tests-passed!
-  "Throws ex-info if the package lacks a fresh passing :unit stamp matching the current
-   composite hash (facade + core + custom + bindings + discovery.edn + global + SDK),
-   or if any declared facade is stale. Optionally checks :cloud stamp when :require-cloud? true."
-  [pkg & [{:keys [require-cloud?] :or {require-cloud? false}}]]
+  "Throws ex-info if Layer 1 publishability lint fails, the package lacks a fresh passing
+   :unit stamp matching the current composite hash (facade + core + custom + bindings +
+   discovery.edn + global + SDK), or any declared facade is stale.
+   Optionally checks :cloud, :publishability, and :arity-fuzz stamps when requested."
+  [pkg & [{:keys [require-cloud? require-judge? require-arity-fuzz?]
+           :or   {require-cloud? false require-judge? false require-arity-fuzz? false}}]]
+  (pub/assert-lint-passed! pkg)
   (let [hash-info (composite-hash pkg)
         expected  (:hash hash-info)
         stamp     (read-stamp pkg)
         unit      (:unit stamp)
-        pkg-key   (some (fn [[k v]] (when (= (:name v) (:name pkg)) k))
-                        (p/packages))]
+        pkg-key   (pkg-key-for pkg)]
     (when-not (and (map? unit) (:passed? unit))
       (throw (ex-info (str "No passing :unit test stamp for " (:name pkg)
                            ". Run (gcp.build.gate/run-unit-tests! " (pr-str (or pkg-key (:name pkg))) ").")
@@ -217,4 +277,21 @@
                            :reason        :stale-cloud-stamp
                            :expected-hash expected
                            :stamp-hash    (:hash cloud)})))))
+    (when require-judge?
+      (when-not (pub/judge-stamp-fresh? stamp expected)
+        (throw (ex-info (str "Missing or stale :publishability judge stamp for " (:name pkg)
+                             ". Run (gcp.build.gate/run-publishability-judge! " (pr-str (or pkg-key (:name pkg))) ").")
+                        {:package       (:name pkg)
+                         :reason        :stale-publishability-stamp
+                         :expected-hash expected
+                         :stamp-hash    (get-in stamp [:publishability :hash])}))))
+    (when require-arity-fuzz?
+      (let [af (:arity-fuzz stamp)]
+        (when-not (and (map? af) (:passed? af) (= expected (:hash af)))
+          (throw (ex-info (str "Missing or stale :arity-fuzz certification stamp for " (:name pkg)
+                               ". Run (gcp.build.gate/run-arity-fuzz! " (pr-str (or pkg-key (:name pkg))) ").")
+                          {:package       (:name pkg)
+                           :reason        :stale-arity-fuzz-stamp
+                           :expected-hash expected
+                           :stamp-hash    (:hash af)})))))
     {:ok true :package (:name pkg) :hash expected}))

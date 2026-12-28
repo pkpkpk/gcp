@@ -29,11 +29,17 @@
 (defn release!
   "Releases one package or a collection of packages (by key or package map)
    to Clojars after running pre-release verification."
-  [pkg-or-pkgs & {:keys [snapshot? skip-verify?]}]
+  [pkg-or-pkgs & {:keys [snapshot? skip-verify? require-cloud? require-judge? require-arity-fuzz? skip-changelog?]}]
   (let [pkgs (if (or (sequential? pkg-or-pkgs) (set? pkg-or-pkgs))
                (mapv p/as-pkg pkg-or-pkgs)
                [(p/as-pkg pkg-or-pkgs)])]
-    (release/release-many pkgs :snapshot? snapshot? :skip-verify? skip-verify?)))
+    (release/release-many pkgs
+                          :snapshot?           snapshot?
+                          :skip-verify?        skip-verify?
+                          :require-cloud?      require-cloud?
+                          :require-judge?      require-judge?
+                          :require-arity-fuzz? require-arity-fuzz?
+                          :skip-changelog?     skip-changelog?)))
 
 (defn release-bigquery []
   (release! :bigquery))

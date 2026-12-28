@@ -10,6 +10,8 @@
    [clojure.test.check.properties :as prop]
    [gcp.dev.digest :as digest]
    [gcp.dev.pkg :as pkg]
+   [gcp.dev.pkg.git :as git]
+   [gcp.dev.pkg.layout :as layout]
    [gcp.dev.toolchain.fuzz.generators :as fg]
    [gcp.dev.util :as u]
    [gcp.gen :as gen]
@@ -265,21 +267,84 @@
       (:gcp.dev/certification meta))
     (catch Exception _ nil)))
 
+(defn- fqcn->java-file
+  "Resolves the top-level .java source file for `fqcn` in the package's synced worktree
+   without invoking JavaParser."
+  [pkg fqcn]
+  (try
+    (when-let [src-root (layout/package-source-root pkg)]
+      (let [fqcn-str (str fqcn)
+            segs     (string/split fqcn-str #"\.")
+            pkg-segs (take-while #(and (seq %) (Character/isLowerCase (.charAt ^String % 0))) segs)
+            cls-seg  (first (drop-while #(and (seq %) (Character/isLowerCase (.charAt ^String % 0))) segs))
+            top-cls  (first (string/split (or cls-seg "") #"\$"))
+            rel-java (when (seq top-cls)
+                       (str (when (seq pkg-segs)
+                              (str (string/join "/" pkg-segs) "/"))
+                            top-cls ".java"))]
+        (when (and rel-java (.exists src-root))
+          (some (fn [inc-path]
+                  (let [trimmed  (if (string/starts-with? inc-path "/") (subs inc-path 1) inc-path)
+                        inc-file (io/file src-root trimmed)
+                        direct   (io/file inc-file (str top-cls ".java"))
+                        idx      (string/index-of trimmed "/src/main/java")
+                        rooted   (when idx
+                                   (io/file src-root
+                                            (subs trimmed 0 (+ idx (count "/src/main/java")))
+                                            rel-java))]
+                    (cond
+                      (.isFile direct) direct
+                      (and rooted (.isFile rooted)) rooted
+                      :else nil)))
+                (:include pkg)))))
+    (catch Exception _ nil)))
+
+(defn- java-file-unchanged?
+  "Returns true when the upstream .java file for `fqcn` at `file-git-sha` matches
+   the current synced worktree HEAD (by commit SHA or git blob SHA)."
+  [pkg fqcn file-git-sha]
+  (if (or (nil? pkg) (nil? fqcn) (string/blank? file-git-sha))
+    false
+    (try
+      (when-let [^java.io.File jf (fqcn->java-file pkg fqcn)]
+        (let [dir      (.getParent jf)
+              fname    (.getName jf)
+              cur-sha  (git/run-git-quiet dir "log" "-n" "1" "--format=%H" "--" fname)]
+          (if (= file-git-sha cur-sha)
+            true
+            (let [top      (git/run-git-quiet dir "rev-parse" "--show-toplevel")
+                  rel      (when top
+                             (-> (io/file top) .toPath .toRealPath
+                                 (.relativize (.toRealPath (.toPath jf)))
+                                 str))
+                  old-blob (when rel
+                             (git/run-git-quiet top "rev-parse" (str file-git-sha ":" rel)))
+                  new-blob (when rel
+                             (git/run-git-quiet top "rev-parse" (str "HEAD:" rel)))]
+              (boolean (and (not (string/blank? old-blob))
+                            (= old-blob new-blob)))))))
+      (catch Exception _ false))))
+
 (defn certification-stale?
   "Checks if the certification for the file is stale compared to the package manifest.
-   Returns true if stale or uncertified, false if up-to-date."
+   Uses fast :fqcn / :file-git-sha ns-metadata lookup: when :manifest matches, returns false
+   immediately; when :manifest bumped (e.g. :superficial SDK release), checks whether the
+   upstream Java file is unchanged in the synced worktree."
   [file-or-path]
-  (if-let [meta (certified? file-or-path)]
-    (let [file    (io/file file-or-path)
-          fqcn    (pkg/target-file->fqcn file)
-          pkg-key (pkg/lookup-pkg-key fqcn)]
-      (if pkg-key
-        (let [manifest (pkg/manifest pkg-key)
-              current-hash (u/hasch manifest)
-              file-hash (:manifest meta)]
-          (not= current-hash file-hash))
-        true)) ;; Unknown package, assume stale
-    true)) ;; Not certified
+  (let [file    (io/file file-or-path)
+        ns-meta (try (u/source-ns-meta (slurp file)) (catch Exception _ nil))]
+    (if-let [cert (:gcp.dev/certification ns-meta)]
+      (let [fqcn    (or (:fqcn ns-meta) (pkg/target-file->fqcn file))
+            pkg-key (when fqcn (pkg/lookup-pkg-key fqcn))]
+        (if pkg-key
+          (let [manifest     (pkg/manifest pkg-key)
+                current-hash (u/hasch manifest)
+                file-hash    (:manifest cert)]
+            (if (= current-hash file-hash)
+              false
+              (not (java-file-unchanged? (pkg/as-pkg pkg-key) fqcn (:file-git-sha ns-meta)))))
+          true)) ;; Unknown package, assume stale
+      true))) ;; Not certified
 
 (defn certify-file
   "Certifies a generated file by loading it and running the fuzz certification protocol.

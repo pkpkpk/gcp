@@ -50,7 +50,9 @@
    [clojure.string :as string]
    [clojure.tools.build.api :as b]
    [gcp.build.global :as global]
+   [gcp.build.publishability :as pub]
    [gcp.build.util :as util]
+   [gcp.dev.pkg.changelog :as changelog]
    [gcp.dev.pkg.git :as git]
    [gcp.dev.pkg.layout :as layout]
    [gcp.dev.pkg.registry :as reg]
@@ -167,6 +169,8 @@
         manifest (sync/load-manifest pkg)
         manifest-ver (or (:googleapis/mvn-release manifest) (:version manifest))
         stale (stale-bindings pkg)
+        cl-st (changelog/changelog-status pkg (:version pkg-info))
+        lint-res (pub/lint-package pkg)
         repo-root (dev-util/get-gcp-repo-root)
         branch (git/current-branch repo-root)
         on-main? (= "main" branch)
@@ -185,16 +189,22 @@
              :branch branch
              :on-main? on-main?
              :bindings-fresh? (empty? stale)
+             :changelog-ready? (:ready? cl-st)
+             :lint-ok? (:ok? lint-res)
              :global (dissoc global-st :hash)
              :ready? (boolean
                        (and on-main?
                             (not (:dirty? pkg-info))
                             (not (:dirty? global-st))
                             manifest-aligned?
-                            (empty? stale)))}
+                            (empty? stale)
+                            (:ready? cl-st)
+                            (:ok? lint-res)))}
       manifest-ver (assoc :manifest-version manifest-ver)
       current-version (assoc :current-version current-version)
-      (seq stale) (assoc :stale-bindings stale))))
+      (seq stale) (assoc :stale-bindings stale)
+      (not (:ready? cl-st)) (assoc :changelog cl-st)
+      (not (:ok? lint-res)) (assoc :lint-violations (:violations lint-res)))))
 
 (defn write-state!
   "Persists deployment.edn for pkg after a successful remote deploy."

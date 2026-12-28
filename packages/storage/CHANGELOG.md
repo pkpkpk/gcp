@@ -1,0 +1,63 @@
+# Changelog
+
+## 2.82.0.1 (2026-12-27)
+
+- Upstream SDK: `com.google.cloud/google-cloud-storage` `2.82.0`
+- 2da1221 support run/tasks/artifactregistry/scheduler/secretmanager, full regen suite
+
+## 2.82.0.0 (2026-12-22)
+
+- Upstream SDK: `com.google.cloud/google-cloud-storage` `2.80.0` -> `2.82.0`
+- 6f728f0 generate facades, release gating, discovery WIP
+
+## 2.80.0.2 (2026-12-14)
+
+- Upstream SDK: `com.google.cloud/google-cloud-storage` `2.80.0`
+- a6742f1 fix RetrySettings-to-edn duration conversion and storage test requires/coverage
+
+## 2.80.0.1 (2026-12-14)
+
+- Upstream SDK: `com.google.cloud/google-cloud-storage` `2.80.0`
+- d05fff1 move MultipartUploadSettings and TransferStatus to custom and fix HttpStorageOptions mapping
+- 77d248f storage transfer-manager and multipart-upload clients
+
+## 2.80.0.0 (2026-12-10)
+
+- Upstream SDK: `com.google.cloud/google-cloud-storage` `2.64.1` -> `2.80.0`
+- d62db0f basic storage tests
+- 096f97f gcs modernization WIP
+- 8b7a6b8 modernize storage WIP
+- 19030ee modernize storage WIP
+- 49ca878 storage: update fressian blob handling, add hivewriter
+- e36eb4e storage/BlobWriteSession
+
+## 2.64.1.5 (2026-05-02)
+
+- Upstream SDK: `com.google.cloud/google-cloud-storage` `2.64.1`
+- Maintenance release.
+
+## 2.64.1.4 (2026-04-23)
+
+- Upstream SDK: `com.google.cloud/google-cloud-storage` `2.64.1`
+- ff8caf3 emit side effects w/ instance-schema, expand BQO & SO; update gax retrying
+
+## 2.64.1.3 (2026-04-13)
+
+- Upstream SDK: `com.google.cloud/google-cloud-storage` `2.64.1`
+- Maintenance release.
+
+## 2.64.1.2 (2026-04-13)
+
+- Upstream SDK: `com.google.cloud/google-cloud-storage` `2.64.1`
+- Maintenance release.
+
+## 2.64.1.0 (2026-04-05)
+
+- Upstream SDK: `com.google.cloud/google-cloud-storage` `2.64.1`
+- 9729fdd new build+state layout, bq complete
+- 028e88a layout tweaks, protobuf-message + union-proto cats
+- acc52c4 bq dwim api wip
+- df754ae build pass, spinoff foreign
+- 466d8dc foreign pass
+- 041dafd storage client fix
+- 0b78709 reorg to package layout, colocate schemas

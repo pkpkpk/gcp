@@ -77,13 +77,13 @@
     (some->> (:openTelemetry arg) (.setOpenTelemetry builder))
     ;; ----------------------------------------------------------------------------------
     (when-let [host (System/getenv "PUBSUB_EMULATOR_HOST")]
-      (println "Using emulator to create Publisher for topic " (str topicName))
+      ;; (println "Using emulator to create Publisher for topic " (str topicName))
       (let [channel            ^ManagedChannel (-> (ManagedChannelBuilder/forTarget host)
                                                    (.usePlaintext)
                                                    (.build))
             transport-provider ^TransportChannelProvider (FixedTransportChannelProvider/create (GrpcTransportChannel/create channel))
             _                  (.shouldAutoClose transport-provider)]
-        (println "configuring publisher to use emulator for topic " (str topicName))
+        ;; (println "configuring publisher to use emulator for topic " (str topicName))
         (.setCredentialsProvider builder (NoCredentialsProvider/create))
         (.setChannelProvider builder transport-provider)))
     (.build builder)))

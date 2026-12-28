@@ -4,15 +4,20 @@
    [gcp.build.core :as core]
    [gcp.build.gate :as gate]
    [gcp.build.global :as global]
+   [gcp.build.publishability :as pub]
    [gcp.build.util :as util]
+   [gcp.dev.pkg.changelog :as changelog]
    [gcp.dev.pkg.git :as git]
    [gcp.dev.pkg.registry :as reg]
    [gcp.dev.pkg.sync :as sync]
    [gcp.dev.util :as dev-util]))
 
 (defn assert-release-ready!
-  "Asserts manifest.edn exists, aligns with deps.edn SDK version, and has no stale bindings."
-  [pkg]
+  "Asserts manifest.edn exists, aligns with deps.edn SDK version, has no stale bindings,
+   passes Layer 1 publishability lint, has an updated CHANGELOG.md entry, and passes
+   composite-hash test gates."
+  [pkg & [{:keys [require-cloud? require-judge? require-arity-fuzz? skip-changelog?]
+           :or   {require-cloud? false require-judge? false require-arity-fuzz? false skip-changelog? false}}]]
   (let [manifest (sync/load-manifest pkg)
         manifest-ver (or (:googleapis/mvn-release manifest) (:version manifest))
         deps-ver (sync/deps-sdk-version pkg)]
@@ -31,7 +36,15 @@
                         {:package (:name pkg)
                          :stale-count (count stale)
                          :stale-bindings stale}))))
-    (gate/assert-tests-passed! pkg)))
+    (pub/assert-lint-passed! pkg)
+    (when-not skip-changelog?
+      (let [gst      (global/status)
+            gver     (or (:next-version gst) (:current-version gst))
+            next-ver (:version (core/inspect-package pkg gver))]
+        (changelog/assert-changelog-ready! pkg next-ver)))
+    (gate/assert-tests-passed! pkg {:require-cloud?      require-cloud?
+                                    :require-judge?      require-judge?
+                                    :require-arity-fuzz? require-arity-fuzz?})))
 
 (defn deploy-global [snapshot?]
   (let [repo-root (dev-util/get-gcp-repo-root)
@@ -60,7 +73,8 @@
        :published-version published-version
        :deployed? needs-deploy?})))
 
-(defn deploy-wrapper [pkg global-version snapshot? & {:keys [skip-verify?]}]
+(defn deploy-wrapper [pkg global-version snapshot?
+                      & {:keys [skip-verify? require-cloud? require-judge? require-arity-fuzz? skip-changelog?]}]
   (let [repo-root (dev-util/get-gcp-repo-root)
         package-root (:package-root pkg)
         rel-path (dev-util/relative-path repo-root package-root)]
@@ -68,7 +82,10 @@
       (throw (ex-info (str "Cannot deploy " (:name pkg) ": directory is dirty.")
                       {:package (:name pkg)})))
     (when-not skip-verify?
-      (assert-release-ready! pkg))
+      (assert-release-ready! pkg {:require-cloud?      require-cloud?
+                                  :require-judge?      require-judge?
+                                  :require-arity-fuzz? require-arity-fuzz?
+                                  :skip-changelog?     skip-changelog?}))
     (let [{:keys [package version published-version needs-deploy? dirty? pom next-state]}
           (core/build-package-result pkg global-version snapshot?)]
       (cond
@@ -91,7 +108,7 @@
        :deployed? needs-deploy?})))
 
 (defn release-many
-  [packages & {:keys [snapshot? skip-verify?]}]
+  [packages & {:keys [snapshot? skip-verify? require-cloud? require-judge? require-arity-fuzz? skip-changelog?]}]
   (let [repo-root (dev-util/get-gcp-repo-root)]
     (println "Starting release orchestration for:" (map :name packages))
     ;; 1. Check if the repo root is on main and completely clean
@@ -110,7 +127,12 @@
           deployed-info (atom initial-info)]
       ;; 3. Deploy requested wrapper packages
       (doseq [pkg packages]
-        (let [info (deploy-wrapper pkg published-global-version snapshot? :skip-verify? skip-verify?)]
+        (let [info (deploy-wrapper pkg published-global-version snapshot?
+                                   :skip-verify?        skip-verify?
+                                   :require-cloud?      require-cloud?
+                                   :require-judge?      require-judge?
+                                   :require-arity-fuzz? require-arity-fuzz?
+                                   :skip-changelog?     skip-changelog?)]
           (when (:deployed? info)
             (swap! deployed-info conj info))))
       (if (empty? @deployed-info)

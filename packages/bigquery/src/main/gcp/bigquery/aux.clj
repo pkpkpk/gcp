@@ -2,8 +2,9 @@
   {:doc "convenience functions that sugar top-level api functions"}
   (:require
     [clojure.java.io :as io]
+    [clojure.string :as string]
     [gcp.bigquery :as bq]
-   [gcp.global :as g])
+    [gcp.global :as g])
   (:import
    (java.nio.channels Channels)))
 
@@ -16,7 +17,7 @@
    `format` should be 'JSON' (for JSONL) or 'CSV'.
    If the URI does not contain a wildcard '*', one is automatically inserted before the extension."
   [query uri format]
-  (let [uri (if (clojure.string/includes? uri "*")
+  (let [uri (if (string/includes? uri "*")
               uri
               (let [idx (.lastIndexOf uri ".")]
                 (if (pos? idx)
@@ -67,7 +68,7 @@
   ([dataset uri format query params]
    (when-not dataset
      (throw (ex-info "dataset is required for export-from-temp" {:query query :uri uri})))
-   (let [temp-table   (str "tmp_export_" (clojure.string/replace (str (random-uuid)) "-" ""))
+   (let [temp-table   (str "tmp_export_" (string/replace (str (random-uuid)) "-" ""))
          table-id     {:dataset dataset :table temp-table}
          query-config (cond-> {:type "QUERY"
                                :query query

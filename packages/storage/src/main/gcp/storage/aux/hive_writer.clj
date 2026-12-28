@@ -5,6 +5,7 @@
    - Automatic Hive-path resolution (dt=.../hr=...).
    - Soft OTel metrics for dropped events and session failures."
   (:require
+   [clojure.string :as string]
    [gcp.storage :as storage]
    [jsonista.core :as j])
   (:import
@@ -54,7 +55,7 @@
   [queue service-prefix]
   (try
     (-> (GlobalOpenTelemetry/getMeter "gcp.storage.aux.hive-writer")
-        (.gaugeBuilder (str "telemetry.queue_depth." (clojure.string/replace service-prefix #"/" "_")))
+        (.gaugeBuilder (str "telemetry.queue_depth." (string/replace service-prefix #"/" "_")))
         (.setDescription "Current number of telemetry events buffered in the Hive-Writer queue")
         (.setUnit "events")
         (.ofLongs)

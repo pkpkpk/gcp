@@ -1,4 +1,7 @@
 {:paths ["src/bindings" "src/custom" "src/main" "resources"],
  :deps
  {com.google.cloud/google-cloud-storage {:mvn/version "2.82.0"},
-  gcp/global {:local/root "../global"}}}
+  gcp/global {:local/root "../global"}},
+ :aliases
+ {:test {:extra-paths ["test"]},
+  :fuzz {:extra-paths ["test" "../../dev/src"]}}}

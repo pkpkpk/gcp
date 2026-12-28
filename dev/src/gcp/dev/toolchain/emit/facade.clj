@@ -85,10 +85,13 @@
      :disc-meta       disc-meta}))
 
 (defn facade-stale?
-  "Returns true when the loaded facade namespace is missing or its :gcp.dev/facade-hash
-   differs from `expected-hash`."
+  "Returns true when the facade namespace cannot be loaded or its :gcp.dev/facade-hash
+   differs from `expected-hash`. Auto-requires unloaded facade namespaces."
   [facade-ns expected-hash]
-  (let [ns-obj (find-ns (if (symbol? facade-ns) facade-ns (symbol (str facade-ns))))]
+  (let [sym    (if (symbol? facade-ns) facade-ns (symbol (str facade-ns)))
+        _      (when-not (find-ns sym)
+                 (try (require sym) (catch Throwable _ nil)))
+        ns-obj (find-ns sym)]
     (not= expected-hash (:gcp.dev/facade-hash (some-> ns-obj meta)))))
 
 #!----------------------------------------------------------------------------------------------------------------------

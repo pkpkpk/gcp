@@ -164,6 +164,14 @@
             (= op (:op normalized))
             (g/valid? op normalized)))))))
 
+(def ^:dynamic *trials*
+  "Number of test.check trials per arity (lightweight default for unit runs)."
+  20)
+
+(def ^:dynamic *seed*
+  "Optional deterministic seed for test.check runs."
+  nil)
+
 (defn do-proptest
   [{:keys [op arities f]}]
   (testing op
@@ -172,7 +180,9 @@
         (when (testing (str op " arity " k)
                 (let [raw-schema (get arities k)
                       prop       (normalize-property op f raw-schema)
-                      result     (tc/quick-check 20 prop)]
+                      result     (if *seed*
+                                   (tc/quick-check *trials* prop :seed *seed*)
+                                   (tc/quick-check *trials* prop))]
                   (is (:pass? result) (pr-str result))))
           (recur (rest ks)))
         true))))
@@ -187,3 +197,18 @@
       (when-let [fixture (first fixtures)]
         (when (do-proptest fixture)
           (recur (rest fixtures)))))))
+
+(defn run-arity-fuzz!
+  "Runs configurable arity-fuzz certification over gcp.storage.core commands.
+   Defaults to deep certification (100 trials, deterministic seed 1337)."
+  [& [{:keys [trials seed] :or {trials 100 seed 1337}}]]
+  (binding [*trials* trials
+            *seed*   seed]
+    (let [res (atom {:test 0 :pass 0 :fail 0 :error 0 :type :summary})]
+      (binding [clojure.test/*report-counters* (ref clojure.test/*initial-report-counters*)]
+        (clojure.test/test-vars [#'proptest])
+        (reset! res (assoc @clojure.test/*report-counters*
+                           :type :summary
+                           :trials trials
+                           :seed seed)))
+      @res)))

@@ -11,6 +11,7 @@
    [gcp.build.core :as build-core]
    [gcp.dev.compiler :as compiler]
    [gcp.dev.pkg :as p]
+   [gcp.dev.pkg.changelog :as changelog]
    [gcp.dev.pkg.package :as pkg]
    [gcp.dev.pkg.sync :as sync]
    [gcp.dev.toolchain.emit.facade :as facade]
@@ -250,6 +251,11 @@
 (defn clean-method [m]
   (-> (dissoc m :static? :private? :abstract? :beta? :parameter-mappings)
       (update :parameters (fn [ps] (mapv #(dissoc % :varArgs?) ps)))))
+
+(defn draft-changelog!
+  "Drafts or updates the release entry in packages/<pkg>/CHANGELOG.md."
+  [pkg-key & [opts]]
+  (changelog/draft! pkg-key opts))
 
 (defn user-types [& client-fqcns]
   (let [ms    (map client-method-types client-fqcns)

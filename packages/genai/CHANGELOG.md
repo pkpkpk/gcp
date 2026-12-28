@@ -1,0 +1,24 @@
+# Changelog
+
+## 2.12.0.2 (2026-12-27)
+
+- Upstream SDK: `com.google.genai/google-genai` `2.12.0`
+- 0e0dc57 async: wrap OperationFuture as EDN across all 50 LRO ops
+
+## 2.12.0.1 (2026-12-27)
+
+- Upstream SDK: `com.google.genai/google-genai` `2.12.0`
+- 2da1221 support run/tasks/artifactregistry/scheduler/secretmanager, full regen suite
+
+## 2.12.0.0 (2026-12-22)
+
+- Upstream SDK: `com.google.genai/google-genai` `2.12.0`
+- 6f728f0 generate facades, release gating, discovery WIP
+- 272d6ef genai: decision support, full regen
+- ed43d00 fix option handling, generate remaining genai subclients
+- f84b97a modernize genai wip
+- 9729fdd new build+state layout, bq complete
+- 028e88a layout tweaks, protobuf-message + union-proto cats
+- acc52c4 bq dwim api wip
+- df754ae build pass, spinoff foreign
+- c1e99bf foreign cert pass
