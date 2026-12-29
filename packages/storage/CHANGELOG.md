@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.82.0.2 (2026-12-29)
+
+- Upstream SDK status: unchanged `com.google.cloud/google-cloud-storage` `2.82.0`.
+- Runtime: bumped `gcp.global` to `2026.12.29.120856` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Declared `org.clojure/data.fressian` `1.0.0` in `deps.edn` (previously missing for `gcp.storage.aux.fressian`).
+- Added `open-blob-input-stream` and streaming `with-jsonl-stream` helpers to `gcp.storage.aux`, plus `clj-kondo` export metadata and `:gcp/contract` specs for `aux` namespaces.
+
+### Changed
+- Added optional `client` parameter arities to `gcp.storage.aux/{read-gzip-bytes,read-jsonl,read-gzipped-jsonl}`.
+
+### Fixed
+- Hardened `gcp.storage.aux.fressian` with full channel writes, CRC32C hex formatting (`format-crc32c-hex`), and tight buffer slicing (`byte-buffer->bytes`).
+- Hardened `gcp.storage.aux.hive-writer` with lazy session opening, rotation counter resets, safe finalization, and error reporting.
+- Cleared reflection warnings across `aux` namespaces.
+
 ## 2.82.0.1 (2026-12-27)
 
 - Upstream SDK: `com.google.cloud/google-cloud-storage` `2.82.0`

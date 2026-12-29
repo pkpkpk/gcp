@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.47.0.2 (2026-12-29)
+
+- Upstream SDK: unchanged `com.google.cloud/google-cloud-logging` `3.47.0`.
+- Runtime: bumped `gcp.global` to `2026.12.29.120856` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Explicit return contracts (`:returns`) across all 27 logging operations for automated return validation.
+- Exported clj-kondo configuration to support static analysis in consumer projects.
+
 ## 3.47.0.1 (2026-12-27)
 
 - Upstream SDK: `com.google.cloud/google-cloud-logging` `3.47.0`

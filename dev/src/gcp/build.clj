@@ -5,7 +5,9 @@
    [gcp.build.global :as global]
    [gcp.build.release :as release]
    [gcp.dev.packages.all]
-   [gcp.dev.pkg :as p]))
+   [gcp.dev.pkg :as p]
+   [gcp.dev.pkg.changelog :as changelog]
+   [gcp.dev.pkg.registry :as reg]))
 
 (defn global []
   (global/build))
@@ -14,15 +16,20 @@
   "Returns read-only release status for one package (by key or map), or across
    all registered wrapper packages with deps.edn when called with no arguments."
   ([]
-   {:global (global/status)
-    :packages (into (sorted-map)
-                    (keep (fn [[pkg-key pkg]]
-                            (when (and (:lib pkg)
-                                       (:googleapis/mvn-org pkg)
-                                       (:googleapis/mvn-artifact pkg)
-                                       (.exists (io/file (:package-root pkg) "deps.edn")))
-                              [pkg-key (core/release-status pkg)])))
-                    (p/packages))})
+   (let [gst   (global/status)
+         gver  (or (:next-version gst) (:current-version gst))
+         cl-st (changelog/changelog-status reg/global gver)
+         g-out (cond-> (assoc gst :changelog-ready? (:ready? cl-st))
+                 (not (:ready? cl-st)) (assoc :changelog cl-st))]
+     {:global g-out
+      :packages (into (sorted-map)
+                      (keep (fn [[pkg-key pkg]]
+                              (when (and (:lib pkg)
+                                         (:googleapis/mvn-org pkg)
+                                         (:googleapis/mvn-artifact pkg)
+                                         (.exists (io/file (:package-root pkg) "deps.edn")))
+                                [pkg-key (core/release-status pkg)])))
+                      (p/packages))}))
   ([pkg-like]
    (core/release-status (p/as-pkg pkg-like))))
 

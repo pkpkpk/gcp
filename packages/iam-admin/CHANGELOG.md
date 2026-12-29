@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.101.0.2 (2026-12-29)
+
+- Upstream SDK: unchanged `com.google.cloud/google-iam-admin` `3.101.0`.
+- Runtime: bumped `gcp.global` to `2026.12.29.120856` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Exported clj-kondo configuration for downstream linting and editor support.
+
+### Changed
+- Updated return contracts for side-effecting operations (`delete-service-account`, `delete-service-account-key`, `disable-service-account`, `disable-service-account-key`, `enable-service-account`, and `enable-service-account-key`) to specify explicit `:schema :nil` return schemas.
+
 ## 3.101.0.1 (2026-12-27)
 
 - Upstream SDK: `com.google.cloud/google-iam-admin` `3.101.0`

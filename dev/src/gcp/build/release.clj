@@ -49,7 +49,8 @@
                                     :require-judge?      require-judge?
                                     :require-arity-fuzz? require-arity-fuzz?})))
 
-(defn deploy-global [snapshot?]
+(defn deploy-global
+  [snapshot? & {:keys [skip-changelog?] :or {skip-changelog? false}}]
   (let [repo-root (dev-util/get-gcp-repo-root)
         package-root (:package-root reg/global)
         rel-path (dev-util/relative-path repo-root package-root)]
@@ -64,6 +65,9 @@
 
         (or needs-deploy? snapshot?)
         (do
+          (when-not skip-changelog?
+            (let [clean-version (string/replace version #"-SNAPSHOT$" "")]
+              (changelog/assert-changelog-ready! reg/global clean-version)))
           (println "Deploying global version:" published-version)
           (util/deploy pom)
           (when (and needs-deploy? (not snapshot?) (not dirty?))
@@ -125,7 +129,7 @@
                         {:status dirty-lines}))))
 
     ;; 2. Deploy global first
-    (let [global-info (deploy-global snapshot?)
+    (let [global-info (deploy-global snapshot? :skip-changelog? skip-changelog?)
           published-global-version (:published-version global-info)
           initial-info (if (:deployed? global-info) [global-info] [])
           deployed-info (atom initial-info)]

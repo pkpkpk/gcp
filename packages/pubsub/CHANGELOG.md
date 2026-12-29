@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.164.0.2 (2026-12-29)
+
+- Upstream SDK status: unchanged `com.google.cloud/google-cloud-pubsub` `1.164.0`.
+- Runtime: bumped `gcp.global` to `2026.12.29.120856` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Added `gcp.pubsub.aux.subscriber/{subscribe,make-receiver,build-subscriber-config}` and `:gcp/contract` metadata across `Publisher` and `aux.subscriber`.
+- Added `gcp.pubsub.Publisher/{publish,publish-all-outstanding,resume-publish,get-batching-settings,get-hedging-settings,coerce-pubsub-message,tracked-emulator-channel}`.
+- Added `gcp.pubsub.Publisher/from-edn` support for `:credentialsProvider`, `:channelProvider`, and explicit `:emulatorHost`, plus exported `clj-kondo` configuration.
+
+### Changed
+- Enhanced `gcp.pubsub.aux.subscriber/{subscribe-channel,shutdown}` with structured subscriber shutdown settings and delivery handling.
+- `gcp.pubsub.Publisher/publish-message` now accepts structured `:gcp.pubsub.v1/PubsubMessage` EDN maps (attributes, ordering keys, binary or string `:data`) and returns the message ID `ApiFuture`.
+- `gcp.pubsub.Publisher/shutdown` adds timeout/unit arities and cleanly terminates `ManagedChannel` instances created for emulator connections.
+
 ## 1.164.0.1 (2026-12-27)
 
 - Upstream SDK: `com.google.cloud/google-cloud-pubsub` `1.164.0`

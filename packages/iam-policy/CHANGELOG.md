@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.103.0.3 (2026-12-29)
+
+- Upstream SDK: unchanged `com.google.cloud/google-iam-policy` `1.103.0`.
+- Runtime: bumped `gcp.global` to `2026.12.29.120856` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Exported clj-kondo linting configuration for consumer projects.
+
+### Changed
+- Standardized long-running operation (LRO) return metadata specifications to structured contracts across access policies, policies, policy bindings, and principal access boundary policies.
+
 ## 1.103.0.2 (2026-12-27)
 
 - Upstream SDK: `com.google.cloud/google-iam-policy` `1.103.0`

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.106.0.2 (2026-12-29)
+
+- Upstream SDK: unchanged `com.google.cloud/google-cloud-iamcredentials` `2.106.0`.
+- Runtime: bumped `gcp.global` to `2026.12.29.120856` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Bundled `clj-kondo` exports for facade type and arity linting support.
+
+### Changed
+- Centralized operation execution and added canonical return contract validation across library operations.
+
 ## 2.106.0.1 (2026-12-27)
 
 - Upstream SDK: `com.google.cloud/google-cloud-iamcredentials` `2.106.0`

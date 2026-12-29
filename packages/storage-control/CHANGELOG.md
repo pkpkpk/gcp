@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.82.0.3 (2026-12-29)
+
+- Upstream SDK: unchanged `com.google.cloud/google-cloud-storage-control` `2.82.0`.
+- Runtime: bumped `gcp.global` to `2026.12.29.120856` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Exported clj-kondo configuration for facade functions to support editor linting and autocompletion.
+
+### Changed
+- Standardized operation return contracts with explicit return schemas and structured `OperationFuture` metadata for async long-running operations.
+
 ## 2.82.0.2 (2026-12-27)
 
 - Upstream SDK: `com.google.cloud/google-cloud-storage-control` `2.82.0`

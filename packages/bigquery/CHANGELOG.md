@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.80.0.2 (2026-12-29)
+
+- Upstream SDK status: unchanged `com.google.cloud/google-cloud-bigquery` `2.80.0`.
+- Runtime: bumped `gcp.global` to `2026.12.29.120856` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Added explicit `client` arities across `gcp.bigquery.aux` functions (`get-schema`, `export-query`, `extract-table`, `export-from-temp`, `load-local-file`, `open-csv-writer`, `extract-jsonl`, `extract-parquet`, `clone-table`) for passing custom client instances.
+- Added `AVRO` and `PARQUET` format support to `gcp.bigquery.aux/export-query`.
+
+### Changed
+- Added formal `:gcp/contract` specifications across all `gcp.bigquery.aux` functions.
+- Optimized `:gcp.bigquery/TableResult` schema verification to evaluate lazy row sequences in O(1) time without realizing results.
+
+### Fixed
+- Fixed malformed `EXPORT DATA` SQL options clause in `gcp.bigquery.aux/export-query`.
+
 ## 2.80.0.1 (2026-12-27)
 
 - Upstream SDK: `com.google.cloud/google-cloud-bigquery` `2.80.0`

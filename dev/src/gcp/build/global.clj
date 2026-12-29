@@ -42,12 +42,14 @@
 
 (defn next-version
   "Returns a deterministic UTC version string derived from the latest git commit
-   touching packages/global (falling back to current UTC time if uncommitted)."
+   touching packages/global/src or packages/global/deps.edn (matching current-hash,
+   falling back to current UTC time if uncommitted)."
   []
   (let [repo-root (dev-util/get-gcp-repo-root)
-        rel-path (dev-util/relative-path repo-root package-root)
+        src-rel   (dev-util/relative-path repo-root src-root)
+        deps-rel  (dev-util/relative-path repo-root (io/file package-root "deps.edn"))
         epoch-str (try
-                    (string/trim (or (git/run-git repo-root "log" "-1" "--format=%ct" "--" rel-path) ""))
+                    (string/trim (or (git/run-git repo-root "log" "-1" "--format=%ct" "--" src-rel deps-rel) ""))
                     (catch Throwable _ ""))
         instant (if (and (seq epoch-str) (re-matches #"\d+" epoch-str))
                   (Instant/ofEpochSecond (parse-long epoch-str))

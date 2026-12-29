@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.0.2 (2026-12-29)
+
+- Upstream SDK status: unchanged `com.google.cloud/google-cloud-developer-knowledge` `0.14.0`.
+- Runtime: bumped `gcp.global` to `2026.12.29.120856` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Exported clj-kondo lint configuration for library facade functions.
+
+### Changed
+- Migrated API calls to centralized execution with return contract validation across operations.
+
 ## 0.14.0.1 (2026-12-27)
 
 - Upstream SDK: `com.google.cloud/google-cloud-developer-knowledge` `0.14.0`
