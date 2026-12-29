@@ -1,6 +1,7 @@
 (ns gcp.storage.tests
   (:require
    [clojure.test :as t]
+   gcp.storage.aux.aux-unit-test
    gcp.storage.aux.hive-writer-unit-test
    gcp.storage.multipart-upload-test
    gcp.storage.tests.crud-tests
@@ -10,6 +11,7 @@
 (defn run-unit-tests []
   (t/run-tests 'gcp.storage.tests.dwim-test
                'gcp.storage.multipart-upload-test
+               'gcp.storage.aux.aux-unit-test
                'gcp.storage.aux.hive-writer-unit-test
                'gcp.storage.tests.transfer-manager-test))
 
@@ -20,6 +22,7 @@
   (require 'gcp.storage.tests.arity-fuzz)
   (t/run-tests 'gcp.storage.tests.dwim-test
                'gcp.storage.multipart-upload-test
+               'gcp.storage.aux.aux-unit-test
                'gcp.storage.aux.hive-writer-unit-test
                'gcp.storage.tests.crud-tests
                'gcp.storage.tests.arity-fuzz

@@ -13,6 +13,8 @@
 (def main-namespaces
   ['gcp.storage.core
    'gcp.storage.aux
+   'gcp.storage.aux.fressian
+   'gcp.storage.aux.hive-writer
    'gcp.storage
    'gcp.storage.transfer-manager.core
    'gcp.storage.transfer-manager
@@ -37,7 +39,38 @@
    :facades                   [{:facade-ns   'gcp.storage
                                 :core-ns     'gcp.storage.core
                                 :client-fqcn "com.google.cloud.storage.Storage"
-                                :dk-filter   "uri = \"https://docs.cloud.google.com/storage/*\""}
+                                :dk-filter   "uri = \"https://docs.cloud.google.com/storage/*\""
+                                :groups      [{:id :aux
+                                               :title "Aux Helpers (JSONL, Fressian, Hive-Writer)"
+                                               :doc "Streaming/gzipped JSONL, CRC32C-verified Fressian blobs/streams, and Hive-partitioned GCS telemetry writer."
+                                               :url "https://docs.cloud.google.com/storage/docs"}]
+                                :ops-overrides
+                                {'gcp.storage.aux/open-blob-input-stream
+                                 {:group :aux :summary "Returns a streaming java.io.InputStream over a GCS blob via gcp.storage/reader." :semantics #{:streaming :read-only}}
+                                 'gcp.storage.aux/with-jsonl-stream
+                                 {:group :aux :summary "Streams a plain or gzipped JSONL blob (auto-detected via magic bytes) as a lazy EDN seq to (f records)." :semantics #{:streaming :read-only}}
+                                 'gcp.storage.aux/read-gzip-bytes
+                                 {:group :aux :summary "Reads and decompresses a GZIP blob into a byte array." :semantics #{:sync :read-only :blocking}}
+                                 'gcp.storage.aux/read-jsonl
+                                 {:group :aux :summary "Reads a plain or gzipped JSONL blob into memory as EDN maps." :semantics #{:sync :read-only :blocking}}
+                                 'gcp.storage.aux/read-gzipped-jsonl
+                                 {:group :aux :summary "Reads a gzipped JSONL blob into memory as EDN maps." :semantics #{:sync :read-only :blocking}}
+                                 'gcp.storage.aux.fressian/create-write-channel
+                                 {:group :aux :summary "Creates a GCS WriteChannel with configurable doesNotExist, disableGzipContent, and contentType options." :semantics #{:streaming :create}}
+                                 'gcp.storage.aux.fressian/create-fressian-blob-stream
+                                 {:group :aux :summary "Creates an IFressianBlobStream with zero-padded CRC32C verification on finish-stream." :semantics #{:streaming :create}}
+                                 'gcp.storage.aux.fressian/write-fressian-blob
+                                 {:group :aux :summary "Serializes an object to tightly sliced Fressian bytes and uploads it as a GCS blob." :semantics #{:sync :create :blocking}}
+                                 'gcp.storage.aux.fressian/read-fressian-blob
+                                 {:group :aux :summary "Reads and deserializes a Fressian GCS blob." :semantics #{:sync :read-only :blocking}}
+                                 'gcp.storage.aux.hive-writer/create-hive-writer
+                                 {:group :aux :summary "Creates a non-blocking Hive-partitioned GCS JSONL telemetry writer with Malli-validated options." :semantics #{:pure-local}}
+                                 'gcp.storage.aux.hive-writer/run-loop!
+                                 {:group :aux :summary "Runs the background GCS write/rotation loop with lazy open, byte reset on rotation, recovery backoff, and :onError callback." :semantics #{:streaming :create}}
+                                 'gcp.storage.aux.hive-writer/offer!
+                                 {:group :aux :summary "Non-blockingly enqueues a telemetry event; returns false if the bounded queue is full." :semantics #{:pure-local}}
+                                 'gcp.storage.aux.hive-writer/stop!
+                                 {:group :aux :summary "Signals the hive-writer loop to flush pending events and stop." :semantics #{:pure-local}}}}
                                {:facade-ns   'gcp.storage.transfer-manager
                                 :core-ns     'gcp.storage.transfer-manager.core
                                 :client-fqcn "com.google.cloud.storage.transfermanager.TransferManager"

@@ -56,7 +56,34 @@
                                                 {:id    :schema-administration
                                                  :title "Schema Administration"
                                                  :doc   "Create, validate, version, and manage IAM on Avro/Protobuf Pub/Sub schemas."
-                                                 :url   "https://docs.cloud.google.com/pubsub/docs/schemas"}]
+                                                 :url   "https://docs.cloud.google.com/pubsub/docs/schemas"}
+                                                {:id    :async-data-plane
+                                                 :title "Async Publisher & Subscriber"
+                                                 :doc   "High-throughput batching Publisher and streaming core.async / callback Subscriber helpers."
+                                                 :url   "https://docs.cloud.google.com/pubsub/docs/publisher"}]
+                              :ops-overrides
+                              {'gcp.pubsub.Publisher/from-edn
+                               {:group :async-data-plane :summary "Builds a Publisher from EDN options with tracked emulator channel cleanup." :semantics #{:pure-local}}
+                               'gcp.pubsub.Publisher/publish
+                               {:group :async-data-plane :summary "Publishes a PubsubMessage instance or EDN map and returns ApiFuture<String>." :semantics #{:async :create}}
+                               'gcp.pubsub.Publisher/publish-message
+                               {:group :async-data-plane :summary "Publishes a PubsubMessage or JSON-encoded EDN map with failure callback and returns ApiFuture<String>." :semantics #{:async :create}}
+                               'gcp.pubsub.Publisher/publish-all-outstanding
+                               {:group :async-data-plane :summary "Flushes all currently buffered messages on a Publisher." :semantics #{:sync :blocking}}
+                               'gcp.pubsub.Publisher/resume-publish
+                               {:group :async-data-plane :summary "Resumes publishing for an ordering key after an ordered-delivery failure." :semantics #{:pure-local}}
+                               'gcp.pubsub.Publisher/get-batching-settings
+                               {:group :async-data-plane :summary "Returns active Publisher BatchingSettings as EDN." :semantics #{:pure-local :read-only}}
+                               'gcp.pubsub.Publisher/get-hedging-settings
+                               {:group :async-data-plane :summary "Returns active Publisher HedgingSettings as EDN." :semantics #{:pure-local :read-only}}
+                               'gcp.pubsub.Publisher/shutdown
+                               {:group :async-data-plane :summary "Shuts down Publisher, awaits termination, and closes any tracked emulator ManagedChannel." :semantics #{:sync :blocking}}
+                               'gcp.pubsub.aux.subscriber/subscribe-channel
+                               {:group :async-data-plane :summary "Starts a streaming Subscriber backed by a core.async ReadPort with :auto/:manual ack, :decode-edn?, :exactly-once?, and flow control." :semantics #{:async :streaming}}
+                               'gcp.pubsub.aux.subscriber/subscribe
+                               {:group :async-data-plane :summary "Starts a callback-driven streaming Subscriber invoking (handler payload ack-fn nack-fn) with auto-nack on throw." :semantics #{:async :streaming}}
+                               'gcp.pubsub.aux.subscriber/shutdown
+                               {:group :async-data-plane :summary "Stops Subscriber, awaits termination, closes tracked emulator channel, and closes channel." :semantics #{:sync :blocking}}}
                               :core-namespaces [{:ns          'gcp.pubsub.TopicAdmin
                                                  :alias       'TopicAdmin
                                                  :client-def  'topic-admin-client
@@ -149,7 +176,15 @@
    :package-prefixes        #{"com.google.cloud.pubsub" "com.google.pubsub" "com.google.pubsub.v1"}
    :support-packages        [:pubsub-services]
    :exempt-types            #{"com.google.pubsub.v1.PubsubClientTelemetry"
-                              "com.google.pubsub.v1.PubsubClientTelemetryOrBuilder"}
+                              "com.google.pubsub.v1.PubsubClientTelemetryOrBuilder"
+                              "com.google.cloud.pubsub.v1.MessageReceiver"
+                              "com.google.cloud.pubsub.v1.MessageReceiverWithAckResponse"
+                              "com.google.cloud.pubsub.v1.AckReplyConsumer"
+                              "com.google.cloud.pubsub.v1.AckReplyConsumerWithResponse"
+                              "com.google.cloud.pubsub.v1.PublisherInterface"
+                              "com.google.cloud.pubsub.v1.SubscriberInterface"
+                              "com.google.cloud.pubsub.v1.Publisher"
+                              "com.google.cloud.pubsub.v1.Subscriber"}
    :include                 ["/google-cloud-pubsub/src/main/java/com/google/cloud/pubsub/v1"
                              "/proto-google-cloud-pubsub-v1/src/main/java/com/google/pubsub/v1"]
    :exclude                 ["/google-cloud-pubsub/src/main/java/com/google/cloud/pubsub/v1/stub"]})

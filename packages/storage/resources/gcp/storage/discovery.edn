@@ -5,6 +5,12 @@
  :discovery-url
  "https://storage.googleapis.com/$discovery/rest?version=v1",
  :dk-filter "uri = \"https://docs.cloud.google.com/storage/*\"",
+ :groups
+ [{:id :aux,
+   :title "Aux Helpers (JSONL, Fressian, Hive-Writer)",
+   :doc
+   "Streaming/gzipped JSONL, CRC32C-verified Fressian blobs/streams, and Hive-partitioned GCS telemetry writer.",
+   :url "https://docs.cloud.google.com/storage/docs"}],
  :ops
  {gcp.storage/batch
   {:cmd :gcp.storage/Batch,
@@ -825,8 +831,70 @@
    :examples-code
    [";; Obtain a write channel for creating a new text blob\n(gcp.storage/writer {:blobId {:bucket \"my-bucket\", :name \"logs/app.log\"}, :contentType \"text/plain\"})"
     ";; Obtain a write channel ensuring the object does not already exist\n(gcp.storage/writer {:blobId {:bucket \"my-bucket\", :name \"data.csv\"}} {:doesNotExist true, :predefinedAcl \"PRIVATE\"})"],
-   :returns {:handle true, :class com.google.cloud.WriteChannel}}},
+   :returns {:handle true, :class com.google.cloud.WriteChannel}},
+  gcp.storage.aux/open-blob-input-stream
+  {:group :aux,
+   :summary
+   "Returns a streaming java.io.InputStream over a GCS blob via gcp.storage/reader.",
+   :semantics #{:read-only :streaming}},
+  gcp.storage.aux/read-gzip-bytes
+  {:group :aux,
+   :summary "Reads and decompresses a GZIP blob into a byte array.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.storage.aux/read-gzipped-jsonl
+  {:group :aux,
+   :summary "Reads a gzipped JSONL blob into memory as EDN maps.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.storage.aux/read-jsonl
+  {:group :aux,
+   :summary
+   "Reads a plain or gzipped JSONL blob into memory as EDN maps.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.storage.aux/with-jsonl-stream
+  {:group :aux,
+   :summary
+   "Streams a plain or gzipped JSONL blob (auto-detected via magic bytes) as a lazy EDN seq to (f records).",
+   :semantics #{:read-only :streaming}},
+  gcp.storage.aux.fressian/create-fressian-blob-stream
+  {:group :aux,
+   :summary
+   "Creates an IFressianBlobStream with zero-padded CRC32C verification on finish-stream.",
+   :semantics #{:create :streaming}},
+  gcp.storage.aux.fressian/create-write-channel
+  {:group :aux,
+   :summary
+   "Creates a GCS WriteChannel with configurable doesNotExist, disableGzipContent, and contentType options.",
+   :semantics #{:create :streaming}},
+  gcp.storage.aux.fressian/read-fressian-blob
+  {:group :aux,
+   :summary "Reads and deserializes a Fressian GCS blob.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.storage.aux.fressian/write-fressian-blob
+  {:group :aux,
+   :summary
+   "Serializes an object to tightly sliced Fressian bytes and uploads it as a GCS blob.",
+   :semantics #{:create :sync :blocking}},
+  gcp.storage.aux.hive-writer/create-hive-writer
+  {:group :aux,
+   :summary
+   "Creates a non-blocking Hive-partitioned GCS JSONL telemetry writer with Malli-validated options.",
+   :semantics #{:pure-local}},
+  gcp.storage.aux.hive-writer/offer!
+  {:group :aux,
+   :summary
+   "Non-blockingly enqueues a telemetry event; returns false if the bounded queue is full.",
+   :semantics #{:pure-local}},
+  gcp.storage.aux.hive-writer/run-loop!
+  {:group :aux,
+   :summary
+   "Runs the background GCS write/rotation loop with lazy open, byte reset on rotation, recovery backoff, and :onError callback.",
+   :semantics #{:create :streaming}},
+  gcp.storage.aux.hive-writer/stop!
+  {:group :aux,
+   :summary
+   "Signals the hive-writer loop to flush pending events and stop.",
+   :semantics #{:pure-local}}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2ec5f646-bebb-59d1-97f2-f7290707dc8c"}}
+  :hash "3d84f7b3-c861-5d4a-aaa6-a349972851c1"}}

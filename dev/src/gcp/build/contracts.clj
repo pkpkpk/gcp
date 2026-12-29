@@ -47,22 +47,31 @@
   [pkg-or-key]
   (let [pkg (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))]
     (into (sorted-map)
-          (mapcat (fn [{:keys [facade-ns generated?] :or {generated? true} :as entry}]
+          (mapcat (fn [{:keys [facade-ns generated? ops-overrides] :or {generated? true} :as entry}]
                     (if generated?
                       (let [cmds (try (facade/collect-facade-commands entry)
-                                      (catch Throwable _ []))]
-                        (for [cmd cmds]
-                          [(:facade cmd)
-                           (cond-> {}
-                             (:arities cmd) (assoc :arities (into (sorted-map) (:arities cmd)))
-                             (:returns cmd) (assoc :returns (:returns cmd)))]))
+                                      (catch Throwable _ []))
+                            cmd-entries (for [cmd cmds]
+                                          [(:facade cmd)
+                                           (cond-> {}
+                                             (:arities cmd) (assoc :arities (into (sorted-map) (:arities cmd)))
+                                             (:returns cmd) (assoc :returns (:returns cmd)))])
+                            extra-nss (->> (keys ops-overrides)
+                                           (keep (fn [sym]
+                                                   (when-let [ns-str (and (symbol? sym) (namespace sym))]
+                                                     (let [ns-sym (symbol ns-str)]
+                                                       (when (not= ns-sym facade-ns) ns-sym)))))
+                                           distinct
+                                           sort)
+                            manual-entries (mapcat manual-facade-contracts extra-nss)]
+                        (concat cmd-entries manual-entries))
                       (let [manual-nss (sort (distinct
                                                (concat [facade-ns]
                                                        (:main-namespaces pkg)
                                                        (keep (fn [sym]
                                                                (when-let [ns-str (and (symbol? sym) (namespace sym))]
                                                                  (symbol ns-str)))
-                                                             (keys (:ops-overrides entry))))))]
+                                                             (keys ops-overrides)))))]
                         (mapcat manual-facade-contracts manual-nss))))
                   (:facades pkg)))))
 

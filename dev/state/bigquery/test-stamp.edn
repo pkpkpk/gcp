@@ -1,12 +1,12 @@
 {:unit
- {:hash "05226692-9dc0-52c2-ab07-414284c645d4",
+ {:hash "1b58f5ea-f828-5b2d-bb38-901fefbfa55f",
   :pkg-hash
-  "8f6c0c955108ecc26b5d6eee8037c95822db85c11fcf516a82e5b2b7e92e735f",
+  "627b1f548a709409f8a420d09946acf629fa346689d49ed5fc93698b06c8be29",
   :global-hash
-  "52cd7e557b2a22d65f6522584c40df74a55557c6cde694a0cc6aec71382b173a",
+  "54b466ce8fe052dd26ade3ef4fa3fc3338d47e844917d321d6e3600a031787b1",
   :sdk-version "2.80.0",
   :test-ns gcp.bigquery.tests,
   :passed? true,
   :exit 0,
-  :timestamp "2026-12-28T17:08:09.859105651Z",
-  :summary {:test 13, :pass 392, :fail 0, :error 0, :type :summary}}}
+  :timestamp "2026-12-28T22:41:53.204524748Z",
+  :summary {:test 19, :pass 444, :fail 0, :error 0, :type :summary}}}

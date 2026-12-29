@@ -1494,4 +1494,180 @@
   :returns
   {:handle true,
    :class com.google.cloud.bigquery.TableDataWriteChannel,
-   :doc "TableDataWriteChannel for streaming load writes"}}}
+   :doc "TableDataWriteChannel for streaming load writes"}},
+ gcp.bigquery.aux/clone-table
+ {:arities
+  {2 [:catn [:source :any] [:destination :any]],
+   3
+   [:altn
+    [:client-source-dest
+     [:catn
+      [:client :gcp.bigquery/client]
+      [:source :any]
+      [:destination :any]]]
+    [:dataset-table-dest
+     [:catn
+      [:sourceDataset :non-empty-string]
+      [:sourceTable :non-empty-string]
+      [:destinationDataset :non-empty-string]]]],
+   4
+   [:catn
+    [:sourceDataset :non-empty-string]
+    [:sourceTable :non-empty-string]
+    [:destinationDataset :non-empty-string]
+    [:destinationTable :non-empty-string]],
+   5
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:sourceDataset :non-empty-string]
+    [:sourceTable :non-empty-string]
+    [:destinationDataset :non-empty-string]
+    [:destinationTable :non-empty-string]]},
+  :returns {:schema :gcp.bigquery/JobInfo}},
+ gcp.bigquery.aux/export-from-temp
+ {:arities
+  {4
+   [:catn
+    [:dataset :non-empty-string]
+    [:uri :non-empty-string]
+    [:format :gcp.bigquery.aux/extract-format]
+    [:query :non-empty-string]],
+   5
+   [:catn
+    [:dataset :non-empty-string]
+    [:uri :non-empty-string]
+    [:format :gcp.bigquery.aux/extract-format]
+    [:query :non-empty-string]
+    [:params [:maybe :gcp.bigquery/PositionalParameters]]],
+   6
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:dataset :non-empty-string]
+    [:uri :non-empty-string]
+    [:format :gcp.bigquery.aux/extract-format]
+    [:query :non-empty-string]
+    [:params [:maybe :gcp.bigquery/PositionalParameters]]]},
+  :returns {:schema :gcp.bigquery/JobInfo}},
+ gcp.bigquery.aux/export-query
+ {:arities
+  {3
+   [:catn
+    [:query :non-empty-string]
+    [:uri :non-empty-string]
+    [:format :gcp.bigquery.aux/export-format]],
+   4
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:query :non-empty-string]
+    [:uri :non-empty-string]
+    [:format :gcp.bigquery.aux/export-format]]},
+  :returns {:schema :gcp.bigquery/TableResult}},
+ gcp.bigquery.aux/extract-jsonl
+ {:arities
+  {3
+   [:catn
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:bucket :non-empty-string]],
+   4
+   [:catn
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:bucket :non-empty-string]
+    [:filename :non-empty-string]],
+   5
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:bucket :non-empty-string]
+    [:filename :non-empty-string]]},
+  :returns {:schema :gcp.bigquery/JobInfo}},
+ gcp.bigquery.aux/extract-parquet
+ {:arities
+  {3
+   [:catn
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:bucket :non-empty-string]],
+   4
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:bucket :non-empty-string]]},
+  :returns {:schema :gcp.bigquery/JobInfo}},
+ gcp.bigquery.aux/extract-table
+ {:arities
+  {4
+   [:catn
+    [:table [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]
+    [:format :gcp.bigquery.aux/extract-format]
+    [:compression [:maybe :string]]
+    [:dst [:or :non-empty-string [:sequential :non-empty-string]]]],
+   5
+   [:catn
+    [:table [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]
+    [:format :gcp.bigquery.aux/extract-format]
+    [:compression [:maybe :string]]
+    [:dst [:or :non-empty-string [:sequential :non-empty-string]]]
+    [:opts [:maybe :gcp.bigquery/BigQuery.JobOption]]],
+   6
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:table [:or :gcp.bigquery/TableId :gcp.bigquery/TableInfo]]
+    [:format :gcp.bigquery.aux/extract-format]
+    [:compression [:maybe :string]]
+    [:dst [:or :non-empty-string [:sequential :non-empty-string]]]
+    [:opts [:maybe :gcp.bigquery/BigQuery.JobOption]]]},
+  :returns {:schema :gcp.bigquery/JobInfo}},
+ gcp.bigquery.aux/get-schema
+ {:arities
+  {2 [:catn [:dataset :non-empty-string] [:table :non-empty-string]],
+   3
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]]},
+  :returns {:schema :gcp.bigquery/Schema, :nullable? true}},
+ gcp.bigquery.aux/load-local-file
+ {:arities
+  {3
+   [:catn
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:file :any]],
+   4
+   [:catn
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:file :any]
+    [:formatOptions :gcp.bigquery/FormatOptions]],
+   5
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:dataset :non-empty-string]
+    [:table :non-empty-string]
+    [:file :any]
+    [:formatOptions :gcp.bigquery/FormatOptions]]},
+  :returns {:schema :gcp.bigquery/JobInfo, :nullable? true}},
+ gcp.bigquery.aux/open-csv-writer
+ {:arities
+  {2
+   [:catn [:tableId :gcp.bigquery/TableId] [:jobId :gcp.bigquery/job]],
+   3
+   [:catn
+    [:tableId :gcp.bigquery/TableId]
+    [:jobId :gcp.bigquery/job]
+    [:cfg [:maybe :gcp.bigquery/WriteChannelConfiguration]]],
+   4
+   [:catn
+    [:client :gcp.bigquery/client]
+    [:tableId :gcp.bigquery/TableId]
+    [:jobId :gcp.bigquery/job]
+    [:cfg [:maybe :gcp.bigquery/WriteChannelConfiguration]]]},
+  :returns
+  {:handle true,
+   :class java.io.Writer,
+   :doc
+   "Streaming CSV writer backed by BigQuery TableDataWriteChannel"}}}

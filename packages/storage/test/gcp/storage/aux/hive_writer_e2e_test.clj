@@ -5,7 +5,7 @@
    [gcp.global :as g]
    [gcp.storage :as storage]
    [gcp.storage.aux.hive-writer :as hw]))
-1
+
 (def test-bucket (System/getenv "GCP_STORAGE_TEST_BUCKET"))
 (def test-dataset (System/getenv "GCP_BQ_TEST_DATASET"))
 

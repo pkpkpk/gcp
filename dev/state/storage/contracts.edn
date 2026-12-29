@@ -1444,6 +1444,153 @@
     [:blobInfo :gcp.storage/BlobInfo]
     [:opts :gcp.storage/Storage.BlobWriteOption]]},
   :returns {:handle true, :class com.google.cloud.WriteChannel}},
+ gcp.storage.aux/open-blob-input-stream
+ {:arities
+  {2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:file :non-empty-string]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:file :non-empty-string]]},
+  :returns
+  {:handle true,
+   :class java.io.InputStream,
+   :doc "Streaming InputStream backed by GCS ReadChannel"}},
+ gcp.storage.aux/read-gzip-bytes
+ {:arities
+  {2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:file :non-empty-string]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:file :non-empty-string]]},
+  :returns {:schema :bytes}},
+ gcp.storage.aux/read-gzipped-jsonl
+ {:arities
+  {2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:file :non-empty-string]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:file :non-empty-string]]},
+  :returns {:collection :sequential, :schema :any}},
+ gcp.storage.aux/read-jsonl
+ {:arities
+  {2
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:file :non-empty-string]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:file :non-empty-string]]},
+  :returns {:collection :sequential, :schema :any}},
+ gcp.storage.aux/with-jsonl-stream
+ {:arities
+  {3
+   [:catn
+    [:bucket :gcp.storage/bucket-name]
+    [:file :non-empty-string]
+    [:f ifn?]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket :gcp.storage/bucket-name]
+    [:file :non-empty-string]
+    [:f ifn?]]},
+  :returns {:schema :any, :doc "Return value of (f records)"}},
+ gcp.storage.aux.fressian/create-fressian-blob-stream
+ {:arities
+  {2
+   [:catn
+    [:bucket-name :gcp.storage/bucket-name]
+    [:blob-name :non-empty-string]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket-name :gcp.storage/bucket-name]
+    [:blob-name :non-empty-string]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket-name :gcp.storage/bucket-name]
+    [:blob-name :non-empty-string]
+    [:opts [:maybe :gcp.storage.aux.fressian/write-options]]]},
+  :returns
+  {:handle true,
+   :class gcp.storage.aux.fressian.FressianBlobStream,
+   :doc "IFressianBlobStream with CRC32C verification"}},
+ gcp.storage.aux.fressian/create-write-channel
+ {:arities
+  {2
+   [:catn
+    [:bucket-name :gcp.storage/bucket-name]
+    [:object-name :non-empty-string]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket-name :gcp.storage/bucket-name]
+    [:object-name :non-empty-string]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket-name :gcp.storage/bucket-name]
+    [:object-name :non-empty-string]
+    [:opts [:maybe :gcp.storage.aux.fressian/write-options]]]},
+  :returns
+  {:handle true,
+   :class com.google.cloud.WriteChannel,
+   :doc "Writable channel for streaming blob bytes"}},
+ gcp.storage.aux.fressian/read-fressian-blob
+ {:arities
+  {2
+   [:catn
+    [:bucket-name :gcp.storage/bucket-name]
+    [:blob-name :non-empty-string]],
+   3
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket-name :gcp.storage/bucket-name]
+    [:blob-name :non-empty-string]]},
+  :returns {:schema :any}},
+ gcp.storage.aux.fressian/write-fressian-blob
+ {:arities
+  {3
+   [:catn
+    [:bucket-name :gcp.storage/bucket-name]
+    [:blob-name :non-empty-string]
+    [:object :any]],
+   4
+   [:catn
+    [:client :gcp.storage/client]
+    [:bucket-name :gcp.storage/bucket-name]
+    [:blob-name :non-empty-string]
+    [:object :any]]},
+  :returns {:schema :gcp.storage/BlobInfo}},
+ gcp.storage.aux.hive-writer/create-hive-writer
+ {:arities
+  {2
+   [:catn
+    [:client :any]
+    [:opts :gcp.storage.aux.hive-writer/options]]},
+  :returns {:schema :map}},
+ gcp.storage.aux.hive-writer/offer!
+ {:arities {2 [:catn [:writer :map] [:event :any]]},
+  :returns {:schema :boolean}},
+ gcp.storage.aux.hive-writer/run-loop!
+ {:arities {1 [:catn [:writer :map]]}, :returns {:schema :keyword}},
+ gcp.storage.aux.hive-writer/stop!
+ {:arities {1 [:catn [:writer :map]]}, :returns {:schema :keyword}},
  gcp.storage.multipart-upload/abort-multipart-upload
  {:arities
   {1

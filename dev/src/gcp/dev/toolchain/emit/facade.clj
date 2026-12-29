@@ -923,9 +923,11 @@
                              [:examples   #(disc-fn :examples)]
                              [:search     #(disc-fn :search "a" {:limit 3})]]]
             (try
-              (let [res (f)]
-                (when (and (= label :ops) (not= (count res) (count cmds)))
-                  (fail! :discover-ops-count {:expected (count cmds) :actual (count res)})))
+              (let [res (f)
+                    expected-ops (count (into (set (map :facade cmds))
+                                              (keys (:ops-overrides entry))))]
+                (when (and (= label :ops) (not= (count res) expected-ops))
+                  (fail! :discover-ops-count {:expected expected-ops :actual (count res)})))
               (catch Exception e
                 (fail! (keyword (str "discover-" (name label))) (ex-message e))))))
         {:facade-ns facade-ns

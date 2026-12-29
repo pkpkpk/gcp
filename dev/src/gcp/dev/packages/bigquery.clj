@@ -33,7 +33,58 @@
    :main-namespaces           main-namespaces
    :facades                   [{:facade-ns   'gcp.bigquery
                                 :core-ns     'gcp.bigquery.core
-                                :client-fqcn "com.google.cloud.bigquery.BigQuery"}]
+                                :client-fqcn "com.google.cloud.bigquery.BigQuery"
+                                :groups      [{:id :datasets
+                                               :title "Datasets"
+                                               :doc "Manage BigQuery datasets and access metadata."
+                                               :url "https://docs.cloud.google.com/bigquery/docs/datasets"}
+                                              {:id :tables
+                                               :title "Tables"
+                                               :doc "Manage tables, schemas, partitions, streaming inserts, and row reads."
+                                               :url "https://docs.cloud.google.com/bigquery/docs/tables"}
+                                              {:id :jobs
+                                               :title "Jobs & Queries"
+                                               :doc "Run SQL queries and manage asynchronous BigQuery jobs."
+                                               :url "https://docs.cloud.google.com/bigquery/docs/jobs-overview"}
+                                              {:id :routines
+                                               :title "Routines"
+                                               :doc "Manage SQL/JS UDFs, table functions, and stored procedures."
+                                               :url "https://docs.cloud.google.com/bigquery/docs/routines"}
+                                              {:id :models
+                                               :title "Models"
+                                               :doc "Inspect, update, and delete BigQuery ML models."
+                                               :url "https://docs.cloud.google.com/bigquery/docs/bqml-introduction"}
+                                              {:id :iam
+                                               :title "IAM"
+                                               :doc "Get/set IAM policies and test permissions on BigQuery tables."
+                                               :url "https://docs.cloud.google.com/bigquery/docs/access-control"}
+                                              {:id :connections
+                                               :title "Connections & Load Writers"
+                                               :doc "Create BigQuery connections and batch load write channels."
+                                               :url "https://docs.cloud.google.com/bigquery/docs/loading-data"}
+                                              {:id :aux
+                                               :title "Aux Helpers"
+                                               :doc "Convenience export, extract, clone, schema, CSV writer, and local file load helpers in gcp.bigquery.aux."
+                                               :url "https://docs.cloud.google.com/bigquery/docs/exporting-data"}]
+                                :ops-overrides
+                                {'gcp.bigquery.aux/get-schema
+                                 {:group :aux :summary "Returns the :schema map from a BigQuery table definition, or nil if absent." :semantics #{:sync :read-only :blocking}}
+                                 'gcp.bigquery.aux/export-query
+                                 {:group :aux :summary "Exports SQL query results to GCS using EXPORT DATA with automatic wildcard insertion." :semantics #{:sync :blocking}}
+                                 'gcp.bigquery.aux/extract-table
+                                 {:group :aux :summary "Submits an EXTRACT job exporting a BigQuery table to GCS URI(s)." :semantics #{:sync :create :blocking}}
+                                 'gcp.bigquery.aux/export-from-temp
+                                 {:group :aux :summary "Materializes a query to a temporary table, extracts it to GCS, and drops the temp table." :semantics #{:sync :create :blocking}}
+                                 'gcp.bigquery.aux/extract-parquet
+                                 {:group :aux :summary "Extracts a BigQuery table to GCS as GZIP-compressed Parquet." :semantics #{:sync :create :blocking}}
+                                 'gcp.bigquery.aux/extract-jsonl
+                                 {:group :aux :summary "Extracts a BigQuery table to GCS as GZIP-compressed JSONL." :semantics #{:sync :create :blocking}}
+                                 'gcp.bigquery.aux/clone-table
+                                 {:group :aux :summary "Creates a BigQuery COPY job with operationType \"CLONE\"." :semantics #{:sync :create :blocking}}
+                                 'gcp.bigquery.aux/open-csv-writer
+                                 {:group :aux :summary "Returns a java.io.Writer streaming CSV rows into a BigQuery load job." :semantics #{:streaming :create}}
+                                 'gcp.bigquery.aux/load-local-file
+                                 {:group :aux :summary "Streams a local file into a BigQuery table and returns the resulting JobInfo." :semantics #{:sync :create :blocking}}}}]
    :api-roots                 ["com.google.cloud.bigquery.BigQuery"
                                "com.google.cloud.bigquery.BigQueryOptions"
                                "com.google.cloud.bigquery.JobStatistics"]

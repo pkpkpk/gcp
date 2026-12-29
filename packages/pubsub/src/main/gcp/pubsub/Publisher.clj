@@ -6,11 +6,12 @@
    gcp.foreign.io.opentelemetry.api
    [gcp.global :as g]
    [gcp.pubsub.v1.HedgingSettings :as HedgingSettings]
+   [gcp.pubsub.v1.PubsubMessage :as pubsub-msg]
    [gcp.pubsub.v1.TopicName :as TopicName]
    [jsonista.core :as j])
   (:import
    (com.google.api.core ApiFuture ApiFutureCallback ApiFutures)
-   (com.google.api.gax.core NoCredentialsProvider)
+   (com.google.api.gax.core CredentialsProvider NoCredentialsProvider)
    (com.google.api.gax.grpc GrpcTransportChannel)
    (com.google.api.gax.rpc FixedTransportChannelProvider TransportChannelProvider)
    (com.google.cloud.pubsub.v1 Publisher)
@@ -18,6 +19,7 @@
    (com.google.protobuf ByteString)
    (com.google.pubsub.v1 PubsubMessage)
    (io.grpc ManagedChannel ManagedChannelBuilder)
+   (java.util Collections IdentityHashMap Map)
    (java.util.concurrent TimeUnit)))
 
 (def schema
@@ -49,13 +51,35 @@
                                  :doc "Gives the ability to enable Open Telemetry Tracing"} :boolean]
    [:openTelemetry {:optional true
                     :doc "Sets the instance of OpenTelemetry for the Publisher class."}
-    (g/instance-schema io.opentelemetry.api.OpenTelemetry)]])
+    (g/instance-schema io.opentelemetry.api.OpenTelemetry)]
+   [:credentialsProvider {:optional true
+                          :doc "Sets the CredentialsProvider for authenticating publish calls."}
+    (g/instance-schema com.google.api.gax.core.CredentialsProvider)]
+   [:channelProvider {:optional true
+                      :doc "Sets the TransportChannelProvider for Pub/Sub RPCs."}
+    (g/instance-schema com.google.api.gax.rpc.TransportChannelProvider)]
+   [:emulatorHost {:optional true
+                   :doc "Explicit Pub/Sub emulator host:port override (falls back to PUBSUB_EMULATOR_HOST)."}
+    :non-empty-string]])
 
-(defn ^Publisher from-edn [arg]
+(defonce ^:private ^Map emulator-channels
+  (Collections/synchronizedMap (IdentityHashMap.)))
+
+(defn tracked-emulator-channel
+  "Returns the managed emulator ManagedChannel associated with `publisher`, if any."
+  ^ManagedChannel [publisher]
+  (.get emulator-channels publisher))
+
+(defn ^Publisher from-edn
+  "Builds a com.google.cloud.pubsub.v1.Publisher from an EDN configuration map.
+   When :emulatorHost or PUBSUB_EMULATOR_HOST is set (and :channelProvider is omitted),
+   wires a plaintext ManagedChannel and tracks it for cleanup in `shutdown`."
+  {:gcp/contract {:arities {1 [:catn [:arg :gcp.pubsub/Publisher]]}
+                  :returns {:handle true :class 'com.google.cloud.pubsub.v1.Publisher :doc "Configured Pub/Sub Publisher instance"}}}
+  [arg]
   (g/strict! :gcp.pubsub/Publisher arg)
   (let [topicName (TopicName/from-edn (:topicName arg))
         builder   (Publisher/newBuilder topicName)]
-    ;; ----------------------------------------------------------------------------------
     (when-let [batchingSettings (:batchingSettings arg)]
       (.setBatchingSettings builder (batching/BatchingSettings-from-edn batchingSettings)))
     (when-let [retrySettings (:retrySettings arg)]
@@ -75,23 +99,74 @@
     (when (some? (:enableOpenTelemetryTracing arg))
       (.setEnableOpenTelemetryTracing builder (boolean (:enableOpenTelemetryTracing arg))))
     (some->> (:openTelemetry arg) (.setOpenTelemetry builder))
-    ;; ----------------------------------------------------------------------------------
-    (when-let [host (System/getenv "PUBSUB_EMULATOR_HOST")]
-      ;; (println "Using emulator to create Publisher for topic " (str topicName))
-      (let [channel            ^ManagedChannel (-> (ManagedChannelBuilder/forTarget host)
-                                                   (.usePlaintext)
-                                                   (.build))
-            transport-provider ^TransportChannelProvider (FixedTransportChannelProvider/create (GrpcTransportChannel/create channel))
-            _                  (.shouldAutoClose transport-provider)]
-        ;; (println "configuring publisher to use emulator for topic " (str topicName))
-        (.setCredentialsProvider builder (NoCredentialsProvider/create))
-        (.setChannelProvider builder transport-provider)))
-    (.build builder)))
+    (some->> (:credentialsProvider arg) (.setCredentialsProvider builder))
+    (some->> (:channelProvider arg) (.setChannelProvider builder))
+    (let [emulator-host (when (nil? (:channelProvider arg))
+                          (or (:emulatorHost arg) (System/getenv "PUBSUB_EMULATOR_HOST")))
+          ^ManagedChannel ch (when emulator-host
+                               (let [channel            ^ManagedChannel (-> (ManagedChannelBuilder/forTarget emulator-host)
+                                                                            (.usePlaintext)
+                                                                            (.build))
+                                     transport-provider ^TransportChannelProvider (FixedTransportChannelProvider/create (GrpcTransportChannel/create channel))]
+                                 (when (nil? (:credentialsProvider arg))
+                                   (.setCredentialsProvider builder (NoCredentialsProvider/create)))
+                                 (.setChannelProvider builder transport-provider)
+                                 channel))
+          publisher (.build builder)]
+      (when ch
+        (.put emulator-channels publisher ch))
+      publisher)))
 
-(defn ^boolean shutdown [^Publisher publisher]
-  ;(.publishAllOutstanding publisher)
-  (.shutdown publisher)
-  (.awaitTermination publisher 30 TimeUnit/SECONDS))
+(defn ^boolean shutdown
+  "Shuts down `publisher`, awaits termination, and cleanly closes any tracked emulator ManagedChannel."
+  {:gcp/contract {:arities {1 [:catn [:publisher :any]]
+                            3 [:catn [:publisher :any] [:timeout :i64] [:unit :any]]}
+                  :returns {:schema :boolean}}}
+  ([^Publisher publisher]
+   (shutdown publisher 30 TimeUnit/SECONDS))
+  ([^Publisher publisher timeout ^TimeUnit unit]
+   (try
+     (.shutdown publisher)
+     (.awaitTermination publisher (long timeout) unit)
+     (finally
+       (when-let [^ManagedChannel mc (.remove emulator-channels publisher)]
+         (.shutdown mc)
+         (try
+           (when-not (.awaitTermination mc 5 TimeUnit/SECONDS)
+             (.shutdownNow mc))
+           (catch InterruptedException _
+             (.shutdownNow mc)
+             (.interrupt (Thread/currentThread)))))))))
+
+(defn publish-all-outstanding
+  "Immediately publishes all currently buffered messages on `publisher`."
+  {:gcp/contract {:arities {1 [:catn [:publisher :any]]}
+                  :returns {:schema :nil}}}
+  [^Publisher publisher]
+  (.publishAllOutstanding publisher)
+  nil)
+
+(defn resume-publish
+  "Resumes publishing for `ordering-key` after an ordered-delivery failure."
+  {:gcp/contract {:arities {2 [:catn [:publisher :any] [:ordering-key :non-empty-string]]}
+                  :returns {:schema :nil}}}
+  [^Publisher publisher ^String ordering-key]
+  (.resumePublish publisher ordering-key)
+  nil)
+
+(defn get-batching-settings
+  "Returns the Publisher's active BatchingSettings as EDN."
+  {:gcp/contract {:arities {1 [:catn [:publisher :any]]}
+                  :returns {:schema :gcp.foreign.com.google.api.gax.batching/BatchingSettings :nullable? true}}}
+  [^Publisher publisher]
+  (some-> (.getBatchingSettings publisher) batching/BatchingSettings-to-edn))
+
+(defn get-hedging-settings
+  "Returns the Publisher's active HedgingSettings as EDN."
+  {:gcp/contract {:arities {1 [:catn [:publisher :any]]}
+                  :returns {:schema :gcp.pubsub.v1/HedgingSettings :nullable? true}}}
+  [^Publisher publisher]
+  (some-> (.getHedgingSettings publisher) HedgingSettings/to-edn))
 
 (defn default-on-failure [throwable msg]
   (throw (ex-info (str "publish-message error: " (.getMessage throwable))
@@ -100,21 +175,65 @@
 
 (defonce ^:dynamic *on-error* default-on-failure)
 
-(defn publish-message
-  "(fn on-failure [throwable edn-map] ...)"
-  ([publisher edn-map]
-   (publish-message publisher edn-map *on-error*))
-  ([publisher edn-map on-failure]
-   (let [message-data (ByteString/copyFromUtf8 (j/write-value-as-string edn-map))
-         msg-builder (PubsubMessage/newBuilder)
-         _ (.setData msg-builder message-data)
-         future (.publish publisher ^PubsubMessage (.build msg-builder))]
-     (ApiFutures/addCallback ^ApiFuture future
-                             (reify ApiFutureCallback
-                               (onSuccess [_ _])
-                               (onFailure [_ throwable]
-                                 (on-failure throwable edn-map)))
-                             (MoreExecutors/directExecutor)))))
+(defn- pubsub-message-map?
+  [x]
+  (and (map? x)
+       (or (contains? x :attributes)
+           (contains? x :orderingKey)
+           (contains? x :data))
+       (every? #{:attributes :data :messageId :orderingKey :publishTime} (keys x))))
+
+(defn ^PubsubMessage coerce-pubsub-message
+  "Converts a PubsubMessage instance, a :gcp.pubsub.v1/PubsubMessage EDN map
+   (with :data as ByteString, byte[], or UTF-8 String; optional :attributes and :orderingKey),
+   or an arbitrary EDN map (JSON-encoded to UTF-8) into a com.google.pubsub.v1.PubsubMessage."
+  [msg]
+  (cond
+    (instance? PubsubMessage msg)
+    msg
+
+    (pubsub-message-map? msg)
+    (let [normalized (cond-> msg
+                       (instance? ByteString (:data msg))
+                       (update :data #(.toByteArray ^ByteString %)))]
+      (pubsub-msg/from-edn normalized))
+
+    :else
+    (let [message-data (ByteString/copyFromUtf8 (j/write-value-as-string msg))]
+      (-> (PubsubMessage/newBuilder)
+          (.setData message-data)
+          (.build)))))
+
+(defn ^ApiFuture publish
+  "Publishes a PubsubMessage instance, :gcp.pubsub.v1/PubsubMessage EDN map, or JSON-encoded EDN map
+   and returns the ApiFuture<String> message ID."
+  {:gcp/contract {:arities {2 [:catn [:publisher :any] [:msg :any]]}
+                  :returns {:handle true :class 'com.google.api.core.ApiFuture :doc "ApiFuture<String> resolving to the published message ID"}}}
+  [^Publisher publisher msg]
+  (.publish publisher ^PubsubMessage (coerce-pubsub-message msg)))
+
+(defn ^ApiFuture publish-message
+  "Publishes a message via `publisher`, attaches an optional failure callback
+   `(fn on-failure [throwable msg] ...)`, and returns the ApiFuture<String> message ID.
+
+   Accepts a full :gcp.pubsub.v1/PubsubMessage map (supporting :attributes, :orderingKey,
+   and binary/string/ByteString :data), a PubsubMessage instance, or a legacy arbitrary EDN map
+   (JSON-encoded as UTF-8)."
+  {:gcp/contract {:arities {2 [:catn [:publisher :any] [:msg :any]]
+                            3 [:catn [:publisher :any] [:msg :any] [:on-failure [:maybe 'ifn?]]]}
+                  :returns {:handle true :class 'com.google.api.core.ApiFuture :doc "ApiFuture<String> resolving to the published message ID"}}}
+  ([publisher msg]
+   (publish-message publisher msg *on-error*))
+  ([publisher msg on-failure]
+   (let [future (publish publisher msg)]
+     (when on-failure
+       (ApiFutures/addCallback ^ApiFuture future
+                               (reify ApiFutureCallback
+                                 (onSuccess [_ _])
+                                 (onFailure [_ throwable]
+                                   (on-failure throwable msg)))
+                               (MoreExecutors/directExecutor)))
+     future)))
 
 (g/include-registry! "gcp.pubsub.Publisher"
                       {:gcp.pubsub/Publisher schema})
@@ -160,8 +279,7 @@
    :doc "Sets the static header provider for getting internal (library-defined) headers. The header
         provider will be called during client construction only once. The headers returned by the
         provider will be cached and supplied as is for each request issued by the constructed client.
-        Some reserved headers can be overridden (e.g. Content-Type) or merged with the default value
-        (e.g. User-Agent) by the underlying transport layer.
+        Some reserved headers can be overridden (e.g. Content-Type) or merged with the default value (e.g. User-Agent) by the underlying transport layer.
 
         @param internalHeaderProvider the internal header provider
         @return the builder"

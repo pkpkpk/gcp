@@ -37,7 +37,12 @@
   {:id :connections,
    :title "Connections & Load Writers",
    :doc "Create BigQuery connections and batch load write channels.",
-   :url "https://docs.cloud.google.com/bigquery/docs/loading-data"}],
+   :url "https://docs.cloud.google.com/bigquery/docs/loading-data"}
+  {:id :aux,
+   :title "Aux Helpers",
+   :doc
+   "Convenience export, extract, clone, schema, CSV writer, and local file load helpers in gcp.bigquery.aux.",
+   :url "https://docs.cloud.google.com/bigquery/docs/exporting-data"}],
  :ops
  {gcp.bigquery/cancel-job
   {:summary
@@ -796,8 +801,53 @@
    :returns
    {:handle true,
     :class com.google.cloud.bigquery.TableDataWriteChannel,
-    :doc "TableDataWriteChannel for streaming load writes"}}},
+    :doc "TableDataWriteChannel for streaming load writes"}},
+  gcp.bigquery.aux/clone-table
+  {:group :aux,
+   :summary
+   "Creates a BigQuery COPY job with operationType \"CLONE\".",
+   :semantics #{:create :sync :blocking}},
+  gcp.bigquery.aux/export-from-temp
+  {:group :aux,
+   :summary
+   "Materializes a query to a temporary table, extracts it to GCS, and drops the temp table.",
+   :semantics #{:create :sync :blocking}},
+  gcp.bigquery.aux/export-query
+  {:group :aux,
+   :summary
+   "Exports SQL query results to GCS using EXPORT DATA with automatic wildcard insertion.",
+   :semantics #{:sync :blocking}},
+  gcp.bigquery.aux/extract-jsonl
+  {:group :aux,
+   :summary
+   "Extracts a BigQuery table to GCS as GZIP-compressed JSONL.",
+   :semantics #{:create :sync :blocking}},
+  gcp.bigquery.aux/extract-parquet
+  {:group :aux,
+   :summary
+   "Extracts a BigQuery table to GCS as GZIP-compressed Parquet.",
+   :semantics #{:create :sync :blocking}},
+  gcp.bigquery.aux/extract-table
+  {:group :aux,
+   :summary
+   "Submits an EXTRACT job exporting a BigQuery table to GCS URI(s).",
+   :semantics #{:create :sync :blocking}},
+  gcp.bigquery.aux/get-schema
+  {:group :aux,
+   :summary
+   "Returns the :schema map from a BigQuery table definition, or nil if absent.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.bigquery.aux/load-local-file
+  {:group :aux,
+   :summary
+   "Streams a local file into a BigQuery table and returns the resulting JobInfo.",
+   :semantics #{:create :sync :blocking}},
+  gcp.bigquery.aux/open-csv-writer
+  {:group :aux,
+   :summary
+   "Returns a java.io.Writer streaming CSV rows into a BigQuery load job.",
+   :semantics #{:create :streaming}}},
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "3881790b-979b-5d75-9005-60e4ce0e29b2"}}
+  :hash "3a5df9c0-7d1a-51bb-82e9-634152b6267e"}}

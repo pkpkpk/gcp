@@ -53,6 +53,22 @@
      update-hmac-key {:arities {}},
      update-many-blobs {:arities {}},
      writer {:arities {}}},
+    gcp.storage.aux
+    {open-blob-input-stream {:arities {}},
+     read-gzip-bytes {:arities {}},
+     read-gzipped-jsonl {:arities {}},
+     read-jsonl {:arities {}},
+     with-jsonl-stream {:arities {}}},
+    gcp.storage.aux.fressian
+    {create-fressian-blob-stream {:arities {}},
+     create-write-channel {:arities {}},
+     read-fressian-blob {:arities {}},
+     write-fressian-blob {:arities {}}},
+    gcp.storage.aux.hive-writer
+    {create-hive-writer {:arities {}},
+     offer! {:arities {}},
+     run-loop! {:arities {}},
+     stop! {:arities {}}},
     gcp.storage.multipart-upload
     {abort-multipart-upload {:arities {}},
      complete-multipart-upload {:arities {}},

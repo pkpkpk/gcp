@@ -1804,4 +1804,60 @@
       [:client :gcp.pubsub.SchemaService/client]
       [:project :gcp.pubsub.SchemaService/project-id]
       [:schema :gcp.pubsub.v1/Schema]]]]},
-  :returns {:schema :gcp.pubsub.v1/ValidateSchemaResponse}}}
+  :returns {:schema :gcp.pubsub.v1/ValidateSchemaResponse}},
+ gcp.pubsub.Publisher/from-edn
+ {:arities {1 [:catn [:arg :gcp.pubsub/Publisher]]},
+  :returns
+  {:handle true,
+   :class com.google.cloud.pubsub.v1.Publisher,
+   :doc "Configured Pub/Sub Publisher instance"}},
+ gcp.pubsub.Publisher/get-batching-settings
+ {:arities {1 [:catn [:publisher :any]]},
+  :returns
+  {:schema :gcp.foreign.com.google.api.gax.batching/BatchingSettings,
+   :nullable? true}},
+ gcp.pubsub.Publisher/get-hedging-settings
+ {:arities {1 [:catn [:publisher :any]]},
+  :returns {:schema :gcp.pubsub.v1/HedgingSettings, :nullable? true}},
+ gcp.pubsub.Publisher/publish
+ {:arities {2 [:catn [:publisher :any] [:msg :any]]},
+  :returns
+  {:handle true,
+   :class com.google.api.core.ApiFuture,
+   :doc "ApiFuture<String> resolving to the published message ID"}},
+ gcp.pubsub.Publisher/publish-all-outstanding
+ {:arities {1 [:catn [:publisher :any]]}, :returns {:schema :nil}},
+ gcp.pubsub.Publisher/publish-message
+ {:arities
+  {2 [:catn [:publisher :any] [:msg :any]],
+   3
+   [:catn [:publisher :any] [:msg :any] [:on-failure [:maybe ifn?]]]},
+  :returns
+  {:handle true,
+   :class com.google.api.core.ApiFuture,
+   :doc "ApiFuture<String> resolving to the published message ID"}},
+ gcp.pubsub.Publisher/resume-publish
+ {:arities
+  {2 [:catn [:publisher :any] [:ordering-key :non-empty-string]]},
+  :returns {:schema :nil}},
+ gcp.pubsub.Publisher/shutdown
+ {:arities
+  {1 [:catn [:publisher :any]],
+   3 [:catn [:publisher :any] [:timeout :i64] [:unit :any]]},
+  :returns {:schema :boolean}},
+ gcp.pubsub.aux.subscriber/shutdown
+ {:arities {1 [:catn [:sub :map]]}, :returns {:schema :nil}},
+ gcp.pubsub.aux.subscriber/subscribe
+ {:arities
+  {2
+   [:catn [:opts :gcp.pubsub.aux.subscriber/options] [:handler ifn?]]},
+  :returns
+  {:handle true,
+   :class gcp.pubsub.aux.subscriber.ReadportSubscriber,
+   :doc "Closeable subscriber handle"}},
+ gcp.pubsub.aux.subscriber/subscribe-channel
+ {:arities {1 [:catn [:opts :gcp.pubsub.aux.subscriber/options]]},
+  :returns
+  {:handle true,
+   :class gcp.pubsub.aux.subscriber.ReadportSubscriber,
+   :doc "Closeable ReadportSubscriber handle"}}}

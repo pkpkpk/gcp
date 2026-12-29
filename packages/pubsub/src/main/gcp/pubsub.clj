@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub
-  {:gcp.dev/facade-hash "243a1d30-7594-515c-9e3e-2fb7b086111b"}
+  {:gcp.dev/facade-hash "0ff60ee4-bc1d-52a0-b4a9-fee81802a045"}
   (:require
    [gcp.pubsub.SchemaService :as SchemaService]
    [gcp.pubsub.SubscriptionAdmin :as SubscriptionAdmin]

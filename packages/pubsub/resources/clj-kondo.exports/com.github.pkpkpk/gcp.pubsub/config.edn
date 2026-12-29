@@ -44,4 +44,17 @@
      update-subscription {:arities {}},
      update-topic {:arities {}},
      validate-message {:arities {}},
-     validate-schema {:arities {}}}}}}}
+     validate-schema {:arities {}}},
+    gcp.pubsub.Publisher
+    {from-edn {:arities {}},
+     get-batching-settings {:arities {}},
+     get-hedging-settings {:arities {}},
+     publish {:arities {}},
+     publish-all-outstanding {:arities {}},
+     publish-message {:arities {}},
+     resume-publish {:arities {}},
+     shutdown {:arities {}}},
+    gcp.pubsub.aux.subscriber
+    {shutdown {:arities {}},
+     subscribe {:arities {}},
+     subscribe-channel {:arities {}}}}}}}

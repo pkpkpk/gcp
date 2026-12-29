@@ -37,4 +37,14 @@
      update-routine {:arities {}},
      update-table {:arities {}},
      wait-for {:arities {}},
-     writer {:arities {}}}}}}}
+     writer {:arities {}}},
+    gcp.bigquery.aux
+    {clone-table {:arities {}},
+     export-from-temp {:arities {}},
+     export-query {:arities {}},
+     extract-jsonl {:arities {}},
+     extract-parquet {:arities {}},
+     extract-table {:arities {}},
+     get-schema {:arities {}},
+     load-local-file {:arities {}},
+     open-csv-writer {:arities {}}}}}}}
