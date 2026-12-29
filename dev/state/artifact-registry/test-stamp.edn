@@ -1,14 +1,14 @@
 {:unit
- {:hash "036d14b8-4162-5c79-89dd-d0a8fdedd8df",
+ {:hash "02af648a-b19f-58e4-93db-074d59d06019",
   :pkg-hash
   "89bf4bda13feec9dffd2ee831b3bf01f59420be1fc83d4c718900a1efb9bfd1d",
   :global-hash
-  "52cd7e557b2a22d65f6522584c40df74a55557c6cde694a0cc6aec71382b173a",
+  "d9863e58f344d22d64dbf15a6f5bb310d36b1a342b8909e5b5f84699c0362154",
   :sdk-version "1.105.0",
   :test-ns gcp.artifact-registry.tests,
   :passed? true,
   :exit 0,
-  :timestamp "2026-12-28T17:07:15.043780547Z",
+  :timestamp "2026-12-29T01:42:48.552025964Z",
   :summary {:test 3, :pass 37, :fail 0, :error 0, :type :summary}},
  :cloud
  {:hash "3d044049-06df-5e92-8b2a-f438abbf6973",

@@ -20,18 +20,17 @@
 (defn ^BigQueryError from-edn
   [arg]
   (global/strict! :gcp.bigquery/BigQueryError arg :from-edn)
-  (let [provided-ctor-keys (clojure.set/intersection (set (keys arg))
-                                                     #{:debugInfo :reason
-                                                       :location :message})]
+  (let [provided-ctor-keys (into #{}
+                                 (filter #{:debugInfo :reason
+                                           :location :message})
+                                 (keys arg))]
     (cond
-      (and (clojure.set/subset? provided-ctor-keys
-                                #{:reason :location :message}))
+      (and (every? #{:reason :location :message} provided-ctor-keys))
         (new BigQueryError
              (get arg :reason)
              (get arg :location)
              (get arg :message))
-      (and (clojure.set/subset? provided-ctor-keys
-                                #{:debugInfo :reason :location :message}))
+      (and (every? #{:debugInfo :reason :location :message} provided-ctor-keys))
         (new BigQueryError
              (get arg :reason)
              (get arg :location)

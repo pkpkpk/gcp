@@ -85,11 +85,15 @@
        ~body)))
 
 (defn defn-to-edn [node body]
-  (let [strict-form [{:post [(list 'global/strict! (:gcp/key node) '% :to-edn)]}]]
+  (if (nested? node)
     `(~'defn ~(to-edn-function-name node) [~'arg]
-       ~@(when-not (nested? node) strict-form)
        (~'when ~'arg
-         ~body))))
+         ~body))
+    `(~'defn ~(to-edn-function-name node) [~'arg]
+       (~'when ~'arg
+         (~'let [~'res ~body]
+           (~'global/strict! ~(:gcp/key node) ~'res :to-edn)
+           ~'res)))))
 
 (def native-predicates
   '{java.lang.Boolean boolean?
@@ -1409,7 +1413,7 @@
                      (let [primitive-keys (into [] (comp (filter (comp primitive? :type)) (map (comp keyword :name))) parameters)
                            condition `(~'and
                                         ~@(map (fn [k] `(~'contains? ~'arg ~k)) primitive-keys)
-                                        (~'clojure.set/subset? ~'provided-ctor-keys ~keyset))
+                                        (~'every? ~keyset ~'provided-ctor-keys))
                            args (map (fn [{:keys [name type]}]
                                        (convert-param-type-from-edn deps type `(~'get ~'arg ~(keyword name))))
                                      parameters)
@@ -1419,7 +1423,7 @@
         final-branches (concat branches [:else `(~'throw (~'ex-info ~(str "No matching constructor found for " (:fqcn node))
                                                              {:arg ~'arg}))])
         cond-form `(~'cond ~@final-branches)
-        body-form `(~'let [~'provided-ctor-keys (~'clojure.set/intersection (~'set (~'keys ~'arg)) ~all-ctor-keys)]
+        body-form `(~'let [~'provided-ctor-keys (~'into #{} (~'filter ~all-ctor-keys) (~'keys ~'arg))]
                      ~cond-form)]
     (defn-from-edn node body-form)))
 

@@ -2,13 +2,14 @@
   (:refer-clojure :exclude [merge type])
   (:require
     [clojure.string :as string]
+    [gcp.global.manifest :as manifest]
     [malli.core :as m]
     [malli.error :as me]
     [malli.registry :as mr]
-    [malli.util :as mu]
-    [sci.core :as sci])
+    [malli.util :as mu])
   (:import
     (clojure.lang ExceptionInfo IBlockingDeref IDeref IPending)
+    (java.lang.ref SoftReference)
     (java.lang.reflect InvocationTargetException Method Modifier)
     (java.net URLEncoder)
     (java.time LocalTime LocalDate LocalDateTime OffsetDateTime Duration)
@@ -148,8 +149,8 @@
 
 (defn resolve-strict-mode-env
   "Resolves the default strict mode from -Dgcp.strict.mode or GCP_STRICT_MODE.
-   Defaults to :off (no-op for users) until build-info/versioning is wired into
-   schema-mismatch issue reports; set GCP_STRICT_MODE=warn or GCP_STRICT_MODE=throw to enable."
+   Defaults to :off (no-op for users); library_version is wired via gcp.global.manifest/library-version.
+   Set GCP_STRICT_MODE=warn or GCP_STRICT_MODE=throw to enable."
   []
   (let [raw (some-> (or (System/getProperty "gcp.strict.mode")
                         (System/getenv "GCP_STRICT_MODE"))
@@ -180,16 +181,14 @@
                                 (m/default-schemas)
                                 (mu/schemas)))
 
-(def sci-namespaces {'clojure.string      (sci/copy-ns clojure.string (sci/create-ns 'clojure.string {}))
-                     'clojure.core        (sci/copy-ns clojure.core (sci/create-ns 'clojure.core {}))})
+(defonce ^:private *registry-version (atom 0))
 
 (defn mopts
   ([] (mopts *registry*))
   ([registry]
-   {:registry       registry
+   {:registry            registry
     :gcp.global/registry registry
-    ::m/sci-options {:classes    @*classes
-                     :namespaces sci-namespaces}}))
+    ::m/sci-options      {:classes @*classes}}))
 
 (defn get-all-schemas [] (mr/schemas *registry*))
 
@@ -392,6 +391,7 @@
         updated (alter-var-root #'*registry*
                                 (fn [extant]
                                   (mr/simple-registry (into (mr/schemas extant) entries))))]
+    (swap! *registry-version inc)
     (when (or *dbg* (System/getenv "GCP_DEBUG"))
       (println "successfully merged registry " keyable))
     updated))
@@ -480,25 +480,32 @@
       :else :warn)))
 
 (defonce ^:private *validator-cache
-  (atom {:registry nil :validators {}}))
+  (atom {:registry nil :version nil :validators {}}))
 
 (defn- cached-validator
   [schema]
-  (let [reg   *registry*
-        cache @*validator-cache]
-    (if (and (identical? (:registry cache) reg)
-             (contains? (:validators cache) schema))
-      (get-in cache [:validators schema])
-      (let [v (m/validator schema (mopts))]
+  (let [reg     *registry*
+        reg-ver @*registry-version
+        cache   @*validator-cache
+        hit     (when (and (identical? (:registry cache) reg)
+                           (= (:version cache) reg-ver))
+                  (when-let [^SoftReference ref (get-in cache [:validators schema])]
+                    (.get ref)))]
+    (if (some? hit)
+      hit
+      (let [v   (m/validator schema (mopts))
+            ref (SoftReference. v)]
         (swap! *validator-cache
                (fn [c]
-                 (let [base (if (identical? (:registry c) reg)
+                 (let [base (if (and (identical? (:registry c) reg)
+                                     (= (:version c) reg-ver))
                               (:validators c)
                               {})]
                    {:registry   reg
+                    :version    reg-ver
                     :validators (if (< (count base) 4096)
-                                  (assoc base schema v)
-                                  {schema v})})))
+                                  (assoc base schema ref)
+                                  {schema ref})})))
         v))))
 
 (def schema-mismatch-issue-url-base
@@ -519,13 +526,14 @@
 
 (defn build-schema-mismatch-issue-url
   "Builds a GitHub schema-mismatch issue URL containing only schema metadata and anonymized strings."
-  [{:keys [schema direction error-summary anonymized-edn equivalence-verified?]}]
+  [{:keys [schema direction library-version error-summary anonymized-edn equivalence-verified?]}]
   (let [encode #(URLEncoder/encode (str %) "UTF-8")
         dir-s  (if direction (name direction) "unknown")
+        ver    (or library-version (manifest/library-version schema))
         params {"title"                (str "[Schema Mismatch] " schema " (" dir-s ")")
                 "schema_key"           (pr-str schema)
                 "direction"            dir-s
-                "library_version"      "unknown"
+                "library_version"      ver
                 "java_version"         (System/getProperty "java.version")
                 "clojure_version"      (clojure-version)
                 "equivalence_verified" (str (boolean equivalence-verified?))

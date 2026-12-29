@@ -4,8 +4,11 @@
     [clojure.test :refer :all]
     [gcp.dwim :as dwim]
     [gcp.global :as g]
-    [gcp.global.discovery :as disc])
+    [gcp.global.discovery :as disc]
+    [gcp.global.manifest :as manifest]
+    [malli.core :as m])
   (:import
+    (java.lang.ref SoftReference)
     (java.util.concurrent CompletableFuture ExecutionException Future TimeUnit)))
 
 (defn- dummy-to-edn-nil
@@ -343,3 +346,54 @@
             [:=> [:cat] [:maybe :gcp.test/Item]]
             [:=> [:cat [:or :int :string]] [:maybe :gcp.test/Item]]]
            fn-s))))
+
+(deftest minimal-sci-options-test
+  (testing "mopts omits eager :namespaces and compiles :fn schemas using SCI built-in clojure.core"
+    (let [sci-opts (::m/sci-options (g/mopts))]
+      (is (not (contains? sci-opts :namespaces)))
+      (is (map? (:classes sci-opts))))
+    (is (g/valid? (g/float-range {:base :f32 :min 0.0 :max 1.0}) 0.5))
+    (is (not (g/valid? (g/float-range {:base :f32 :min 0.0 :max 1.0}) 1.5)))
+    (is (g/valid? (g/duration-range {:min-ms 100 :max-ms 5000}) (java.time.Duration/ofMillis 500)))
+    (is (not (g/valid? (g/duration-range {:min-ms 100 :max-ms 5000}) (java.time.Duration/ofMillis 10))))
+    (let [mutual-ex [:fn '(fn [m] (<= (count (filter (set (keys m)) #{:a :b})) 1))]]
+      (is (g/valid? mutual-ex {:a 1}))
+      (is (not (g/valid? mutual-ex {:a 1 :b 2}))))))
+
+(deftest validator-cache-soft-ref-and-invalidation-test
+  (let [s [:map [:k :int]]
+        cached-validator #'g/cached-validator
+        cache-atom       @#'g/*validator-cache
+        reg-ver-atom     @#'g/*registry-version]
+    (binding [g/*strict-mode* :throw]
+      (let [v1 (cached-validator s)
+            v2 (cached-validator s)
+            entry (get-in @cache-atom [:validators s])]
+        (is (instance? SoftReference entry))
+        (is (identical? v1 v2)))
+      (let [prev-ver @reg-ver-atom]
+        (g/include-registry! "gcp.global.strict-test" {:gcp.global.strict-test/marker :int})
+        (is (> @reg-ver-atom prev-ver))
+        (let [v3 (cached-validator :gcp.global.strict-test/marker)]
+          (is (true? (v3 1)))
+          (is (= @reg-ver-atom (:version @cache-atom))))))))
+
+(deftest library-version-and-issue-url-test
+  (testing "infer-artifact-name resolves multi-segment gcp.* identifiers"
+    (is (= "gcp.storage" (manifest/infer-artifact-name :gcp.storage.transfer-manager/UploadJob)))
+    (is (= "gcp.iam-policy" (manifest/infer-artifact-name :gcp.iam-policy.policies/Policy)))
+    (is (= "gcp.bigquery" (manifest/infer-artifact-name 'gcp.bigquery/query)))
+    (is (= "gcp.global" (manifest/infer-artifact-name :gcp.global/ReturnContract)))
+    (is (nil? (manifest/infer-artifact-name :other/Thing))))
+  (testing "library-version defaults cleanly and is wired into schema-mismatch issue URLs"
+    (manifest/clear-version-cache!)
+    (is (string? (manifest/library-version :gcp.global/ReturnContract)))
+    (with-redefs [manifest/library-version (constantly "2.82.0.2")]
+      (let [url (g/build-schema-mismatch-issue-url
+                  {:schema :gcp.storage/BucketInfo
+                   :direction :to-edn
+                   :error-summary "mismatch"
+                   :anonymized-edn "{}"
+                   :equivalence-verified? true})]
+        (is (string/includes? url "library_version=2.82.0.2"))
+        (is (not (string/includes? url "library_version=unknown")))))))

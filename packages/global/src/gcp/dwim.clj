@@ -3,6 +3,7 @@
   (:require [clojure.set :as set]
             [clojure.string :as string]
             [gcp.global :as g]
+            [gcp.global.manifest :as manifest]
             [gcp.global.util :as gu]
             [malli.core :as m]
             [malli.error :as me])
@@ -3251,7 +3252,7 @@
         encode  #(URLEncoder/encode (str %) "UTF-8")
         params  {"title"           message
                  "command"         (safe-str cmd)
-                 "library_version" "unknown"
+                 "library_version" (manifest/library-version (or facade cmd))
                  "java_version"    (System/getProperty "java.version")
                  "clojure_version" (clojure-version)
                  "exception_type"  (.getName (class cause))
