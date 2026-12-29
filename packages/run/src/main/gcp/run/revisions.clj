@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.revisions
-  {:gcp.dev/facade-hash "2093cc3c-51f1-56d5-9cde-98df1467ebf1"}
+  {:gcp.dev/facade-hash "2786a346-f4b0-5f34-8c76-6478c8555cea"}
   (:require
    [gcp.run.revisions.core :as core]
    [gcp.global :as g]
@@ -68,12 +68,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.revisions.core/DeleteRevisionAsync}
-  ([cmd]
-   (g/check-return! (:returns core/DeleteRevisionAsync-command)
-                    (core/execute! (core/->DeleteRevisionAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeleteRevisionAsync-command)
-                    (core/execute! (core/->DeleteRevisionAsync [client request])))))
+  [& args]
+  (g/execute! (core/->DeleteRevisionAsync (vec args))))
 
 (defn get-revision
   "Gets information about a Cloud Run revision.
@@ -118,12 +114,8 @@ See Also:
                 (gcp.global/explain :gcp.run.revisions.core/GetRevision <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.revisions.core/GetRevision}
-  ([cmd]
-   (g/check-return! (:returns core/GetRevision-command)
-                    (core/execute! (core/->GetRevision [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetRevision-command)
-                    (core/execute! (core/->GetRevision [client request])))))
+  [& args]
+  (g/execute! (core/->GetRevision (vec args))))
 
 (defn list-revisions
   "Lists Revisions from a given Service or location, sorted by creation time descending.
@@ -168,9 +160,5 @@ See Also:
                 (gcp.global/explain :gcp.run.revisions.core/ListRevisions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.revisions.core/ListRevisions}
-  ([cmd]
-   (g/check-return! (:returns core/ListRevisions-command)
-                    (core/execute! (core/->ListRevisions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListRevisions-command)
-                    (core/execute! (core/->ListRevisions [client request])))))
+  [& args]
+  (g/execute! (core/->ListRevisions (vec args))))

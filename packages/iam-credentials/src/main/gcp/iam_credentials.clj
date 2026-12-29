@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-credentials
-  {:gcp.dev/facade-hash "0408da0c-4617-57cd-a18f-ba923b341c7b"}
+  {:gcp.dev/facade-hash "357acb55-a68f-5eaa-9b6c-4fd3a46744ad"}
   (:require
    [gcp.iam-credentials.core :as core]
    [gcp.global :as g]
@@ -66,15 +66,8 @@ See Also:
                 (gcp.global/explain :gcp.iam-credentials.core/SignBlob <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-credentials.core/SignBlob}
-  ([cmd]
-   (g/check-return! (:returns core/SignBlob-command)
-                    (core/execute! (core/->SignBlob [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/SignBlob-command)
-                    (core/execute! (core/->SignBlob [client request]))))
-  ([client name payload]
-   (g/check-return! (:returns core/SignBlob-command)
-                    (core/execute! (core/->SignBlob [client name payload])))))
+  [& args]
+  (g/execute! (core/->SignBlob (vec args))))
 
 (defn sign-jwt
   "Signs a JWT using a service account's system-managed private key.
@@ -126,15 +119,8 @@ See Also:
                 (gcp.global/explain :gcp.iam-credentials.core/SignJwt <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-credentials.core/SignJwt}
-  ([cmd]
-   (g/check-return! (:returns core/SignJwt-command)
-                    (core/execute! (core/->SignJwt [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/SignJwt-command)
-                    (core/execute! (core/->SignJwt [client request]))))
-  ([client name payload]
-   (g/check-return! (:returns core/SignJwt-command)
-                    (core/execute! (core/->SignJwt [client name payload])))))
+  [& args]
+  (g/execute! (core/->SignJwt (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! TOKENS
@@ -196,15 +182,8 @@ See Also:
   Docs:         https://developers.google.com/identity/protocols/googlescopes
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-credentials.core/GenerateAccessToken}
-  ([cmd]
-   (g/check-return! (:returns core/GenerateAccessToken-command)
-                    (core/execute! (core/->GenerateAccessToken [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GenerateAccessToken-command)
-                    (core/execute! (core/->GenerateAccessToken [client request]))))
-  ([client name scope]
-   (g/check-return! (:returns core/GenerateAccessToken-command)
-                    (core/execute! (core/->GenerateAccessToken [client name scope])))))
+  [& args]
+  (g/execute! (core/->GenerateAccessToken (vec args))))
 
 (defn generate-id-token
   "Generates an OpenID Connect (OIDC) ID token for a specified Google Cloud service account.
@@ -260,12 +239,5 @@ See Also:
                 (gcp.global/explain :gcp.iam-credentials.core/GenerateIdToken <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-credentials.core/GenerateIdToken}
-  ([cmd]
-   (g/check-return! (:returns core/GenerateIdToken-command)
-                    (core/execute! (core/->GenerateIdToken [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GenerateIdToken-command)
-                    (core/execute! (core/->GenerateIdToken [client request]))))
-  ([client name audience]
-   (g/check-return! (:returns core/GenerateIdToken-command)
-                    (core/execute! (core/->GenerateIdToken [client name audience])))))
+  [& args]
+  (g/execute! (core/->GenerateIdToken (vec args))))

@@ -154,7 +154,7 @@
 
 (g/include-registry! "gcp.secretmanager.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! AccessSecretVersion
@@ -182,7 +182,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/AccessSecretVersion [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/AccessSecretVersion [{c :client :keys [request]}]
   (let [cli (client c)
         response (.accessSecretVersion cli (AccessSecretVersionRequest/from-edn request))]
     (AccessSecretVersionResponse/to-edn response)))
@@ -211,7 +211,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/AddSecretVersion [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/AddSecretVersion [{c :client :keys [request]}]
   (let [cli (client c)
         response (.addSecretVersion cli (AddSecretVersionRequest/from-edn request))]
     (SecretVersion/to-edn response)))
@@ -240,7 +240,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/CreateSecret [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/CreateSecret [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createSecret cli (CreateSecretRequest/from-edn request))]
     (Secret/to-edn response)))
@@ -271,7 +271,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/DeleteSecret [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/DeleteSecret [{c :client :keys [request]}]
   (let [cli (client c)]
     (.deleteSecret cli (DeleteSecretRequest/from-edn request))
     nil))
@@ -302,7 +302,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/DestroySecretVersion [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/DestroySecretVersion [{c :client :keys [request]}]
   (let [cli (client c)
         response (.destroySecretVersion cli (DestroySecretVersionRequest/from-edn request))]
     (SecretVersion/to-edn response)))
@@ -333,7 +333,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/DisableSecretVersion [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/DisableSecretVersion [{c :client :keys [request]}]
   (let [cli (client c)
         response (.disableSecretVersion cli (DisableSecretVersionRequest/from-edn request))]
     (SecretVersion/to-edn response)))
@@ -362,7 +362,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/EnableManagedRotation [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/EnableManagedRotation [{c :client :keys [request]}]
   (let [cli (client c)
         response (.enableManagedRotation cli (EnableManagedRotationRequest/from-edn request))]
     (SecretVersion/to-edn response)))
@@ -393,7 +393,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/EnableSecretVersion [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/EnableSecretVersion [{c :client :keys [request]}]
   (let [cli (client c)
         response (.enableSecretVersion cli (EnableSecretVersionRequest/from-edn request))]
     (SecretVersion/to-edn response)))
@@ -424,7 +424,7 @@
                                :request (or request {:resource resource})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/GetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/GetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIamPolicy cli (iam/GetIamPolicyRequest-from-edn request))]
     (iam/Policy-to-edn response)))
@@ -455,7 +455,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/GetSecret [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/GetSecret [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getSecret cli (GetSecretRequest/from-edn request))]
     (Secret/to-edn response)))
@@ -486,7 +486,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/GetSecretVersion [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/GetSecretVersion [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getSecretVersion cli (GetSecretVersionRequest/from-edn request))]
     (SecretVersion/to-edn response)))
@@ -517,7 +517,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/ListSecretVersions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/ListSecretVersions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listSecretVersions cli (ListSecretVersionsRequest/from-edn request))]
     (map SecretVersion/to-edn (seq (.iterateAll response)))))
@@ -548,7 +548,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/ListSecrets [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/ListSecrets [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listSecrets cli (ListSecretsRequest/from-edn request))]
     (map Secret/to-edn (seq (.iterateAll response)))))
@@ -579,7 +579,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/RotateSecret [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/RotateSecret [{c :client :keys [request]}]
   (let [cli (client c)
         response (.rotateSecret cli (RotateSecretRequest/from-edn request))]
     (SecretVersion/to-edn response)))
@@ -608,7 +608,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/SetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/SetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.setIamPolicy cli (iam/SetIamPolicyRequest-from-edn request))]
     (iam/Policy-to-edn response)))
@@ -637,7 +637,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/TestIamPermissions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/TestIamPermissions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.testIamPermissions cli (iam/TestIamPermissionsRequest-from-edn request))]
     (iam/TestIamPermissionsResponse-to-edn response)))
@@ -666,7 +666,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.secretmanager.core/UpdateSecret [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.secretmanager.core/UpdateSecret [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateSecret cli (UpdateSecretRequest/from-edn request))]
     (Secret/to-edn response)))

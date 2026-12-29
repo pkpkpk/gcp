@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.policies
-  {:gcp.dev/facade-hash "1ae8d778-99eb-534c-ae8c-6fae113f89df"}
+  {:gcp.dev/facade-hash "2af7f95a-e5e6-5637-b1d5-f27fe482ed32"}
   (:require
    [gcp.iam-policy.policies.core :as core]
    [gcp.global :as g]
@@ -67,12 +67,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.policies.core/CreatePolicyAsync}
-  ([cmd]
-   (g/check-return! (:returns core/CreatePolicyAsync-command)
-                    (core/execute! (core/->CreatePolicyAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreatePolicyAsync-command)
-                    (core/execute! (core/->CreatePolicyAsync [client request])))))
+  [& args]
+  (g/execute! (core/->CreatePolicyAsync (vec args))))
 
 (defn delete-policy-async
   "Deletes an IAM policy asynchronously, returning a wrapped OperationFuture that yields the deleted policy as EDN on @fut. Deletion is permanent.
@@ -127,12 +123,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.policies.core/DeletePolicyAsync}
-  ([cmd]
-   (g/check-return! (:returns core/DeletePolicyAsync-command)
-                    (core/execute! (core/->DeletePolicyAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeletePolicyAsync-command)
-                    (core/execute! (core/->DeletePolicyAsync [client request])))))
+  [& args]
+  (g/execute! (core/->DeletePolicyAsync (vec args))))
 
 (defn get-policy
   "Gets a policy.
@@ -178,12 +170,8 @@ See Also:
                 (gcp.global/explain :gcp.iam-policy.policies.core/GetPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.policies.core/GetPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/GetPolicy-command)
-                    (core/execute! (core/->GetPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetPolicy-command)
-                    (core/execute! (core/->GetPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->GetPolicy (vec args))))
 
 (defn list-policies
   "Retrieves the policies of the specified kind that are attached to a resource, returning only policy metadata.
@@ -233,12 +221,8 @@ See Also:
                 (gcp.global/explain :gcp.iam-policy.policies.core/ListPolicies <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.policies.core/ListPolicies}
-  ([cmd]
-   (g/check-return! (:returns core/ListPolicies-command)
-                    (core/execute! (core/->ListPolicies [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListPolicies-command)
-                    (core/execute! (core/->ListPolicies [client request])))))
+  [& args]
+  (g/execute! (core/->ListPolicies (vec args))))
 
 (defn update-policy-async
   "Asynchronously updates a policy's rules and display name, returning a wrapped OperationFuture that yields the updated policy as EDN on @fut.
@@ -301,9 +285,5 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.policies.core/UpdatePolicyAsync}
-  ([cmd]
-   (g/check-return! (:returns core/UpdatePolicyAsync-command)
-                    (core/execute! (core/->UpdatePolicyAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdatePolicyAsync-command)
-                    (core/execute! (core/->UpdatePolicyAsync [client request])))))
+  [& args]
+  (g/execute! (core/->UpdatePolicyAsync (vec args))))

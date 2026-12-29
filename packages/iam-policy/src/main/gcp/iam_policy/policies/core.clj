@@ -71,7 +71,7 @@
 
 (g/include-registry! "gcp.iam-policy.policies.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreatePolicyAsync
@@ -97,7 +97,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policies.core/CreatePolicyAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policies.core/CreatePolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createPolicyAsync cli (CreatePolicyRequest/from-edn request))
@@ -130,7 +130,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policies.core/DeletePolicyAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policies.core/DeletePolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deletePolicyAsync cli (DeletePolicyRequest/from-edn request))
@@ -163,7 +163,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policies.core/GetPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policies.core/GetPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getPolicy cli (GetPolicyRequest/from-edn request))]
     (Policy/to-edn response)))
@@ -194,7 +194,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policies.core/ListPolicies [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policies.core/ListPolicies [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listPolicies cli (ListPoliciesRequest/from-edn request))]
     (map Policy/to-edn (seq (.iterateAll response)))))
@@ -223,7 +223,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policies.core/UpdatePolicyAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policies.core/UpdatePolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.updatePolicyAsync cli (UpdatePolicyRequest/from-edn request))

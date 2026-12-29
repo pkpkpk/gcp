@@ -42,7 +42,7 @@
 
 (g/include-registry! "gcp.run.source-upload.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! UploadSource
@@ -70,7 +70,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.source-upload.core/UploadSource [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.source-upload.core/UploadSource [{c :client :keys [request]}]
   (let [cli (client c)
         response (.uploadSource cli (UploadSourceRequest/from-edn request))]
     (UploadSourceResponse/to-edn response)))

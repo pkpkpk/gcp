@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.jobs
-  {:gcp.dev/facade-hash "19fee5e4-72c5-51c4-9a46-c7ee2a51ffc8"}
+  {:gcp.dev/facade-hash "32639d8b-679b-51cc-807c-9afa655cbc97"}
   (:require
    [gcp.run.jobs.core :as core]
    [gcp.global :as g]
@@ -63,12 +63,8 @@ See Also:
                 (gcp.global/explain :gcp.run.jobs.core/GetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.jobs.core/GetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/GetIamPolicy-command)
-                    (core/execute! (core/->GetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetIamPolicy-command)
-                    (core/execute! (core/->GetIamPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->GetIamPolicy (vec args))))
 
 (defn set-iam-policy
   "Sets the IAM access control policy for the specified Cloud Run job, completely overwriting any existing policy.
@@ -111,12 +107,8 @@ See Also:
                 (gcp.global/explain :gcp.run.jobs.core/SetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.jobs.core/SetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/SetIamPolicy-command)
-                    (core/execute! (core/->SetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/SetIamPolicy-command)
-                    (core/execute! (core/->SetIamPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->SetIamPolicy (vec args))))
 
 (defn test-iam-permissions
   "Tests permissions that the caller has on a Cloud Run Job or resource.
@@ -158,12 +150,8 @@ See Also:
                 (gcp.global/explain :gcp.run.jobs.core/TestIamPermissions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.jobs.core/TestIamPermissions}
-  ([cmd]
-   (g/check-return! (:returns core/TestIamPermissions-command)
-                    (core/execute! (core/->TestIamPermissions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/TestIamPermissions-command)
-                    (core/execute! (core/->TestIamPermissions [client request])))))
+  [& args]
+  (g/execute! (core/->TestIamPermissions (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! JOBS
@@ -213,12 +201,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.jobs.core/CreateJobAsync}
-  ([cmd]
-   (g/check-return! (:returns core/CreateJobAsync-command)
-                    (core/execute! (core/->CreateJobAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreateJobAsync-command)
-                    (core/execute! (core/->CreateJobAsync [client request])))))
+  [& args]
+  (g/execute! (core/->CreateJobAsync (vec args))))
 
 (defn delete-job-async
   "Deletes a Job asynchronously, returning a wrapped OperationFuture that yields the deleted job as EDN on @fut.
@@ -266,12 +250,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.jobs.core/DeleteJobAsync}
-  ([cmd]
-   (g/check-return! (:returns core/DeleteJobAsync-command)
-                    (core/execute! (core/->DeleteJobAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeleteJobAsync-command)
-                    (core/execute! (core/->DeleteJobAsync [client request])))))
+  [& args]
+  (g/execute! (core/->DeleteJobAsync (vec args))))
 
 (defn get-job
   "Gets information about a Job.
@@ -314,12 +294,8 @@ See Also:
                 (gcp.global/explain :gcp.run.jobs.core/GetJob <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.jobs.core/GetJob}
-  ([cmd]
-   (g/check-return! (:returns core/GetJob-command)
-                    (core/execute! (core/->GetJob [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetJob-command)
-                    (core/execute! (core/->GetJob [client request])))))
+  [& args]
+  (g/execute! (core/->GetJob (vec args))))
 
 (defn list-jobs
   "Lists Jobs. Results are sorted by creation time, descending.
@@ -364,12 +340,8 @@ See Also:
                 (gcp.global/explain :gcp.run.jobs.core/ListJobs <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.jobs.core/ListJobs}
-  ([cmd]
-   (g/check-return! (:returns core/ListJobs-command)
-                    (core/execute! (core/->ListJobs [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListJobs-command)
-                    (core/execute! (core/->ListJobs [client request])))))
+  [& args]
+  (g/execute! (core/->ListJobs (vec args))))
 
 (defn run-job-async
   "Triggers creation of a new Execution of a Job asynchronously, returning a wrapped OperationFuture that yields the execution as EDN on @fut.
@@ -421,12 +393,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.jobs.core/RunJobAsync}
-  ([cmd]
-   (g/check-return! (:returns core/RunJobAsync-command)
-                    (core/execute! (core/->RunJobAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/RunJobAsync-command)
-                    (core/execute! (core/->RunJobAsync [client request])))))
+  [& args]
+  (g/execute! (core/->RunJobAsync (vec args))))
 
 (defn update-job-async
   "Asynchronously updates a Cloud Run Job, returning a wrapped OperationFuture that yields the updated job as EDN on @fut.
@@ -474,9 +442,5 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.jobs.core/UpdateJobAsync}
-  ([cmd]
-   (g/check-return! (:returns core/UpdateJobAsync-command)
-                    (core/execute! (core/->UpdateJobAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdateJobAsync-command)
-                    (core/execute! (core/->UpdateJobAsync [client request])))))
+  [& args]
+  (g/execute! (core/->UpdateJobAsync (vec args))))

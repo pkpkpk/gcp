@@ -232,7 +232,7 @@
         (str "projects/" project "/topics/" topic-id)
         (throw (ex-info "Invalid topic string. Must be 'projects/{project}/topics/{topic}' or '{project}.{topic}'" {:topic topic}))))))
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! TopicList
@@ -265,7 +265,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicList [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicList [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)
         response (.listTopics client (ListTopicsRequest/from-edn request))]
     (map Topic/to-edn (seq (.iterateAll response)))))
@@ -308,7 +308,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicGet [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicGet [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)]
     (try
       (Topic/to-edn (.getTopic client (GetTopicRequest/from-edn request)))
@@ -346,7 +346,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicListSubscriptions [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicListSubscriptions [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)
         response (.listTopicSubscriptions client (ListTopicSubscriptionsRequest/from-edn request))]
     ;TODO return is seq<string>
@@ -384,7 +384,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicCreate [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicCreate [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)
         response (.createTopic client (Topic/from-edn request))]
     (Topic/to-edn response)))
@@ -420,7 +420,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicDelete [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicDelete [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)]
     (.deleteTopic client (DeleteTopicRequest/from-edn request))))
 
@@ -460,7 +460,7 @@
     mask
     (.build (doto (FieldMask/newBuilder) (.addAllPaths mask)))))
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicUpdate [{:keys [topicAdmin request topic updateMask]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicUpdate [{:keys [topicAdmin request topic updateMask]}]
   (let [client (client topicAdmin)]
     (Topic/to-edn
       (if updateMask
@@ -501,7 +501,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicPublish [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicPublish [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)]
     (PublishResponse/to-edn (.publish client (PublishRequest/from-edn request)))))
 
@@ -536,7 +536,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicListSnapshots [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicListSnapshots [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)
         response (.listTopicSnapshots client (ListTopicSnapshotsRequest/from-edn request))]
     (seq (.iterateAll response))))
@@ -587,7 +587,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/SubscriptionDetach [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/SubscriptionDetach [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)]
     (DetachSubscriptionResponse/to-edn (.detachSubscription client (DetachSubscriptionRequest/from-edn request)))))
 
@@ -622,7 +622,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicGetIamPolicy [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicGetIamPolicy [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)]
     (iam/Policy-to-edn (.getIamPolicy client (iam/GetIamPolicyRequest-from-edn request)))))
 
@@ -660,7 +660,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicSetIamPolicy [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicSetIamPolicy [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)]
     (iam/Policy-to-edn (.setIamPolicy client (iam/SetIamPolicyRequest-from-edn request)))))
 
@@ -698,7 +698,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :topicAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.TopicAdmin/TopicTestIamPermissions [{:keys [topicAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.TopicAdmin/TopicTestIamPermissions [{:keys [topicAdmin request]}]
   (let [client (client topicAdmin)]
     (iam/TestIamPermissionsResponse-to-edn
       (.testIamPermissions client (iam/TestIamPermissionsRequest-from-edn request)))))

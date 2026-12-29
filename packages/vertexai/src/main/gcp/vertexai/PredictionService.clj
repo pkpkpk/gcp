@@ -56,7 +56,7 @@
 
     :else parsed))
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 
@@ -131,7 +131,7 @@
          :vertexai  clientable
          :request   normalized-request}))))
 
-(defmethod execute! ::GenerateContentRequest [{:keys [vertexai request]}]
+(defmethod g/-execute! ::GenerateContentRequest [{:keys [vertexai request]}]
   (let [client  (.getPredictionServiceClient (client vertexai))
         request (GenerateContentRequest/from-edn request)]
     (GenerateContentResponse/to-edn (.generateContent client request))))

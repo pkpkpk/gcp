@@ -15,7 +15,7 @@
   (:import
     (java.io File)))
 
-(def emitter-version "v2")
+(def emitter-version "v3")
 
 (defn clean-method [m]
   (-> (dissoc m :static? :private? :abstract? :beta? :parameter-mappings)
@@ -561,64 +561,30 @@
                 (string/join "\n"))
            "\""))))
 
-(defn- sanitize-param-sym
-  [raw idx used]
-  (let [base (-> (if (or (keyword? raw) (symbol? raw)) (name raw) (str raw))
-                 (string/replace #"[^a-zA-Z0-9_-]" "")
-                 (string/replace #"^-+" ""))
-        cand (if (or (string/blank? base)
-                     (Character/isDigit (.charAt ^String base 0))
-                     (contains? used base))
-               (str "arg" idx)
-               base)]
-    (if (contains? used cand)
-      (recur (str cand "_" idx) (inc idx) used)
-      cand)))
-
-(defn- arity-param-syms
-  [arity schema reserved]
-  (if (zero? arity)
-    []
-    (let [first-branch (first (extract-arity-branches schema))]
-      (loop [i 0 used reserved acc []]
-        (if (= i arity)
-          acc
-          (let [raw (or (:param (nth first-branch i nil)) (str "arg" i))
-                sym (sanitize-param-sym raw i used)]
-            (recur (inc i) (conj used sym) (conj acc sym))))))))
-
 (defn- render-defn
   [cmd op-meta disc-meta]
-  (let [facade      (:facade cmd)
-        op-name     (name facade)
-        impl-name   (name (:impl cmd))
-        cmd-kw      (:cmd cmd)
-        cmd-var     (str (name cmd-kw) "-command")
-        core-alias  (or (::core-alias cmd) 'core)
-        ret-tag     (:return-tag cmd)
-        aliases     (:aliases cmd)
-        doc-str     (compose-docstring cmd op-meta disc-meta)
-        sym-header  (if ret-tag
-                      (str "^" ret-tag " " op-name)
-                      op-name)
-        reserved    (set ["g" "core" (str core-alias) "discovery" "manifest"])
-        sorted-ar   (sort-by key (:arities cmd))
-        arity-forms (for [[arity schema] sorted-ar
-                          :let [psyms (arity-param-syms arity schema reserved)
-                                pvec  (string/join " " psyms)]]
-                      (str "  ([" pvec "]\n"
-                           "   (g/check-return! (:returns " core-alias "/" cmd-var ")\n"
-                           "                    (" core-alias "/execute! (" core-alias "/" impl-name " [" pvec "]))))"))
-        alias-defs  (when (seq aliases)
-                      (str "\n\n"
-                           (string/join "\n"
-                                        (map #(str "(def " % " " op-name ")")
-                                             aliases))))]
+  (let [facade     (:facade cmd)
+        op-name    (name facade)
+        impl-name  (name (:impl cmd))
+        cmd-kw     (:cmd cmd)
+        core-alias (or (::core-alias cmd) 'core)
+        ret-tag    (:return-tag cmd)
+        aliases    (:aliases cmd)
+        doc-str    (compose-docstring cmd op-meta disc-meta)
+        sym-header (if ret-tag
+                     (str "^" ret-tag " " op-name)
+                     op-name)
+        alias-defs (when (seq aliases)
+                     (str "\n\n"
+                          (string/join "\n"
+                                       (map #(str "(def " % " " op-name ")")
+                                            aliases))))]
     {:doc  doc-str
      :code (str "(defn " sym-header "\n"
                 "  " (format-edn-string doc-str) "\n"
                 "  {:gcp/cmd " (pr-str cmd-kw) "}\n"
-                (string/join "\n" arity-forms) ")"
+                "  [& args]\n"
+                "  (g/execute! (" core-alias "/" impl-name " (vec args))))"
                 alias-defs)}))
 
 (defn render-facade-clj

@@ -67,7 +67,7 @@
 
 (g/include-registry! "gcp.developer-knowledge.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! AnswerQuery
@@ -95,7 +95,7 @@
                                :request (or request {:query query})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.developer-knowledge.core/AnswerQuery [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.developer-knowledge.core/AnswerQuery [{c :client :keys [request]}]
   (let [cli (client c)
         response (.answerQuery cli (AnswerQueryRequest/from-edn request))]
     (AnswerQueryResponse/to-edn response)))
@@ -126,7 +126,7 @@
                                :request (or request {:names (vec names)})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.developer-knowledge.core/BatchGetDocuments [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.developer-knowledge.core/BatchGetDocuments [{c :client :keys [request]}]
   (let [cli (client c)
         response (.batchGetDocuments cli (BatchGetDocumentsRequest/from-edn request))]
     (BatchGetDocumentsResponse/to-edn response)))
@@ -163,7 +163,7 @@
                                  :request resolved-req}
                           (some? client) (assoc :client client)))))})
 
-(defmethod execute! :gcp.developer-knowledge.core/GetDocument [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.developer-knowledge.core/GetDocument [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getDocument cli (GetDocumentRequest/from-edn request))]
     (Document/to-edn response)))
@@ -194,7 +194,7 @@
                                :request (or request {:query query})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.developer-knowledge.core/SearchDocumentChunks [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.developer-knowledge.core/SearchDocumentChunks [{c :client :keys [request]}]
   (let [cli (client c)
         response (.searchDocumentChunks cli (SearchDocumentChunksRequest/from-edn request))]
     (map DocumentChunk/to-edn (seq (.iterateAll response)))))

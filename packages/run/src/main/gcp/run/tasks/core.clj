@@ -49,7 +49,7 @@
 
 (g/include-registry! "gcp.run.tasks.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GetTask
@@ -77,7 +77,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.tasks.core/GetTask [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.tasks.core/GetTask [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getTask cli (GetTaskRequest/from-edn request))]
     (Task/to-edn response)))
@@ -108,7 +108,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.tasks.core/ListTasks [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.tasks.core/ListTasks [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listTasks cli (ListTasksRequest/from-edn request))]
     (map Task/to-edn (seq (.iterateAll response)))))

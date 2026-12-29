@@ -56,7 +56,7 @@
 
 (g/include-registry! "gcp.run.revisions.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DeleteRevisionAsync
@@ -84,7 +84,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.revisions.core/DeleteRevisionAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.revisions.core/DeleteRevisionAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteRevisionAsync cli (DeleteRevisionRequest/from-edn request))
@@ -117,7 +117,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.revisions.core/GetRevision [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.revisions.core/GetRevision [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getRevision cli (GetRevisionRequest/from-edn request))]
     (Revision/to-edn response)))
@@ -148,7 +148,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.revisions.core/ListRevisions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.revisions.core/ListRevisions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listRevisions cli (ListRevisionsRequest/from-edn request))]
     (map Revision/to-edn (seq (.iterateAll response)))))

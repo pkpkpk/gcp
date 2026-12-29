@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage-control
-  {:gcp.dev/facade-hash "071a8044-1e08-5f74-8bd7-8b06895b43d3"}
+  {:gcp.dev/facade-hash "0cd6d9d1-82e5-57c8-a651-d5d5c2fac9a5"}
   (:require
    [gcp.storage-control.core :as core]
    [gcp.global :as g]
@@ -77,12 +77,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/CreateAnywhereCacheAsync}
-  ([cmd]
-   (g/check-return! (:returns core/CreateAnywhereCacheAsync-command)
-                    (core/execute! (core/->CreateAnywhereCacheAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreateAnywhereCacheAsync-command)
-                    (core/execute! (core/->CreateAnywhereCacheAsync [client request])))))
+  [& args]
+  (g/execute! (core/->CreateAnywhereCacheAsync (vec args))))
 
 (defn create-folder
   "Creates a new folder in a Google Cloud Storage bucket with hierarchical namespace enabled.
@@ -142,12 +138,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/CreateFolder}
-  ([cmd]
-   (g/check-return! (:returns core/CreateFolder-command)
-                    (core/execute! (core/->CreateFolder [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreateFolder-command)
-                    (core/execute! (core/->CreateFolder [client request])))))
+  [& args]
+  (g/execute! (core/->CreateFolder (vec args))))
 
 (defn create-managed-folder
   "Creates a new managed folder within a Cloud Storage bucket.
@@ -201,12 +193,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/CreateManagedFolder}
-  ([cmd]
-   (g/check-return! (:returns core/CreateManagedFolder-command)
-                    (core/execute! (core/->CreateManagedFolder [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreateManagedFolder-command)
-                    (core/execute! (core/->CreateManagedFolder [client request])))))
+  [& args]
+  (g/execute! (core/->CreateManagedFolder (vec args))))
 
 (defn create-rapid-cache-async
   "Creates a Rapid Cache instance asynchronously, returning a wrapped OperationFuture that yields the created cache as EDN on @fut.
@@ -253,12 +241,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/CreateRapidCacheAsync}
-  ([cmd]
-   (g/check-return! (:returns core/CreateRapidCacheAsync-command)
-                    (core/execute! (core/->CreateRapidCacheAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreateRapidCacheAsync-command)
-                    (core/execute! (core/->CreateRapidCacheAsync [client request])))))
+  [& args]
+  (g/execute! (core/->CreateRapidCacheAsync (vec args))))
 
 (defn delete-folder
   "Permanently deletes an empty folder in a hierarchical namespace enabled bucket.
@@ -307,12 +291,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/DeleteFolder}
-  ([cmd]
-   (g/check-return! (:returns core/DeleteFolder-command)
-                    (core/execute! (core/->DeleteFolder [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeleteFolder-command)
-                    (core/execute! (core/->DeleteFolder [client request])))))
+  [& args]
+  (g/execute! (core/->DeleteFolder (vec args))))
 
 (defn delete-folder-recursive-async
   "Deletes a folder recursively, returning a wrapped OperationFuture (@fut yields nil). This operation is only applicable to a hierarchical namespace enabled bucket.
@@ -362,12 +342,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/DeleteFolderRecursiveAsync}
-  ([cmd]
-   (g/check-return! (:returns core/DeleteFolderRecursiveAsync-command)
-                    (core/execute! (core/->DeleteFolderRecursiveAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeleteFolderRecursiveAsync-command)
-                    (core/execute! (core/->DeleteFolderRecursiveAsync [client request])))))
+  [& args]
+  (g/execute! (core/->DeleteFolderRecursiveAsync (vec args))))
 
 (defn delete-managed-folder
   "Permanently deletes a managed folder from a Storage bucket.
@@ -422,12 +398,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/DeleteManagedFolder}
-  ([cmd]
-   (g/check-return! (:returns core/DeleteManagedFolder-command)
-                    (core/execute! (core/->DeleteManagedFolder [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeleteManagedFolder-command)
-                    (core/execute! (core/->DeleteManagedFolder [client request])))))
+  [& args]
+  (g/execute! (core/->DeleteManagedFolder (vec args))))
 
 (defn disable-anywhere-cache
   "Disables an Anywhere Cache instance, making it read-only. A disabled cache can be resumed or will be automatically deleted after remaining disabled for one hour.
@@ -475,12 +447,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/DisableAnywhereCache}
-  ([cmd]
-   (g/check-return! (:returns core/DisableAnywhereCache-command)
-                    (core/execute! (core/->DisableAnywhereCache [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DisableAnywhereCache-command)
-                    (core/execute! (core/->DisableAnywhereCache [client request])))))
+  [& args]
+  (g/execute! (core/->DisableAnywhereCache (vec args))))
 
 (defn disable-rapid-cache-async
   "Disables a Rapid Cache instance asynchronously, returning a wrapped OperationFuture that yields the updated cache as EDN on @fut.
@@ -530,12 +498,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/DisableRapidCacheAsync}
-  ([cmd]
-   (g/check-return! (:returns core/DisableRapidCacheAsync-command)
-                    (core/execute! (core/->DisableRapidCacheAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DisableRapidCacheAsync-command)
-                    (core/execute! (core/->DisableRapidCacheAsync [client request])))))
+  [& args]
+  (g/execute! (core/->DisableRapidCacheAsync (vec args))))
 
 (defn get-anywhere-cache
   "Gets an Anywhere Cache instance for a Cloud Storage bucket.
@@ -589,12 +553,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetAnywhereCache}
-  ([cmd]
-   (g/check-return! (:returns core/GetAnywhereCache-command)
-                    (core/execute! (core/->GetAnywhereCache [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetAnywhereCache-command)
-                    (core/execute! (core/->GetAnywhereCache [client request])))))
+  [& args]
+  (g/execute! (core/->GetAnywhereCache (vec args))))
 
 (defn get-folder
   "Returns metadata for the specified folder in a hierarchical namespace enabled bucket.
@@ -643,12 +603,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetFolder}
-  ([cmd]
-   (g/check-return! (:returns core/GetFolder-command)
-                    (core/execute! (core/->GetFolder [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetFolder-command)
-                    (core/execute! (core/->GetFolder [client request])))))
+  [& args]
+  (g/execute! (core/->GetFolder (vec args))))
 
 (defn get-folder-intelligence-config
   "Gets the folder-scoped singleton `IntelligenceConfig` resource associated with a Google Cloud Storage folder.
@@ -699,12 +655,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetFolderIntelligenceConfig}
-  ([cmd]
-   (g/check-return! (:returns core/GetFolderIntelligenceConfig-command)
-                    (core/execute! (core/->GetFolderIntelligenceConfig [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetFolderIntelligenceConfig-command)
-                    (core/execute! (core/->GetFolderIntelligenceConfig [client request])))))
+  [& args]
+  (g/execute! (core/->GetFolderIntelligenceConfig (vec args))))
 
 (defn get-iam-policy
   "Gets the IAM policy for a specified Google Cloud Storage bucket or managed folder.
@@ -751,12 +703,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/GetIamPolicy-command)
-                    (core/execute! (core/->GetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetIamPolicy-command)
-                    (core/execute! (core/->GetIamPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->GetIamPolicy (vec args))))
 
 (defn get-intelligence-finding
   "Gets an IntelligenceFinding resource associated with a project and location.
@@ -805,12 +753,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetIntelligenceFinding}
-  ([cmd]
-   (g/check-return! (:returns core/GetIntelligenceFinding-command)
-                    (core/execute! (core/->GetIntelligenceFinding [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetIntelligenceFinding-command)
-                    (core/execute! (core/->GetIntelligenceFinding [client request])))))
+  [& args]
+  (g/execute! (core/->GetIntelligenceFinding (vec args))))
 
 (defn get-intelligence-finding-revision
   "Gets an IntelligenceFindingRevision resource associated with a project and location.
@@ -859,12 +803,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetIntelligenceFindingRevision}
-  ([cmd]
-   (g/check-return! (:returns core/GetIntelligenceFindingRevision-command)
-                    (core/execute! (core/->GetIntelligenceFindingRevision [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetIntelligenceFindingRevision-command)
-                    (core/execute! (core/->GetIntelligenceFindingRevision [client request])))))
+  [& args]
+  (g/execute! (core/->GetIntelligenceFindingRevision (vec args))))
 
 (defn get-managed-folder
   "Returns metadata for the specified managed folder.
@@ -912,12 +852,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetManagedFolder}
-  ([cmd]
-   (g/check-return! (:returns core/GetManagedFolder-command)
-                    (core/execute! (core/->GetManagedFolder [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetManagedFolder-command)
-                    (core/execute! (core/->GetManagedFolder [client request])))))
+  [& args]
+  (g/execute! (core/->GetManagedFolder (vec args))))
 
 (defn get-organization-intelligence-config
   "Returns the Organization scoped singleton IntelligenceConfig resource.
@@ -960,12 +896,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetOrganizationIntelligenceConfig}
-  ([cmd]
-   (g/check-return! (:returns core/GetOrganizationIntelligenceConfig-command)
-                    (core/execute! (core/->GetOrganizationIntelligenceConfig [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetOrganizationIntelligenceConfig-command)
-                    (core/execute! (core/->GetOrganizationIntelligenceConfig [client request])))))
+  [& args]
+  (g/execute! (core/->GetOrganizationIntelligenceConfig (vec args))))
 
 (defn get-project-intelligence-config
   "Returns the project-scoped singleton IntelligenceConfig resource.
@@ -1017,12 +949,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetProjectIntelligenceConfig}
-  ([cmd]
-   (g/check-return! (:returns core/GetProjectIntelligenceConfig-command)
-                    (core/execute! (core/->GetProjectIntelligenceConfig [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetProjectIntelligenceConfig-command)
-                    (core/execute! (core/->GetProjectIntelligenceConfig [client request])))))
+  [& args]
+  (g/execute! (core/->GetProjectIntelligenceConfig (vec args))))
 
 (defn get-rapid-cache
   "Gets details for a Storage Control Rapid Cache instance.
@@ -1071,12 +999,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetRapidCache}
-  ([cmd]
-   (g/check-return! (:returns core/GetRapidCache-command)
-                    (core/execute! (core/->GetRapidCache [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetRapidCache-command)
-                    (core/execute! (core/->GetRapidCache [client request])))))
+  [& args]
+  (g/execute! (core/->GetRapidCache (vec args))))
 
 (defn get-storage-layout
   "Returns the storage layout configuration for a specified Cloud Storage bucket.
@@ -1124,12 +1048,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/GetStorageLayout}
-  ([cmd]
-   (g/check-return! (:returns core/GetStorageLayout-command)
-                    (core/execute! (core/->GetStorageLayout [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetStorageLayout-command)
-                    (core/execute! (core/->GetStorageLayout [client request])))))
+  [& args]
+  (g/execute! (core/->GetStorageLayout (vec args))))
 
 (defn list-anywhere-caches
   "Lists Anywhere Cache instances for a given bucket.
@@ -1173,12 +1093,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/ListAnywhereCaches}
-  ([cmd]
-   (g/check-return! (:returns core/ListAnywhereCaches-command)
-                    (core/execute! (core/->ListAnywhereCaches [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListAnywhereCaches-command)
-                    (core/execute! (core/->ListAnywhereCaches [client request])))))
+  [& args]
+  (g/execute! (core/->ListAnywhereCaches (vec args))))
 
 (defn list-folders
   "Retrieves a list of folders within a hierarchical namespace-enabled bucket.
@@ -1224,12 +1140,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/ListFolders}
-  ([cmd]
-   (g/check-return! (:returns core/ListFolders-command)
-                    (core/execute! (core/->ListFolders [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListFolders-command)
-                    (core/execute! (core/->ListFolders [client request])))))
+  [& args]
+  (g/execute! (core/->ListFolders (vec args))))
 
 (defn list-intelligence-finding-revisions
   "Lists all revisions of an IntelligenceFinding resource.
@@ -1279,12 +1191,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/ListIntelligenceFindingRevisions}
-  ([cmd]
-   (g/check-return! (:returns core/ListIntelligenceFindingRevisions-command)
-                    (core/execute! (core/->ListIntelligenceFindingRevisions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListIntelligenceFindingRevisions-command)
-                    (core/execute! (core/->ListIntelligenceFindingRevisions [client request])))))
+  [& args]
+  (g/execute! (core/->ListIntelligenceFindingRevisions (vec args))))
 
 (defn list-intelligence-findings
   "Lists the IntelligenceFinding resources associated with a specified project and location.
@@ -1335,12 +1243,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/ListIntelligenceFindings}
-  ([cmd]
-   (g/check-return! (:returns core/ListIntelligenceFindings-command)
-                    (core/execute! (core/->ListIntelligenceFindings [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListIntelligenceFindings-command)
-                    (core/execute! (core/->ListIntelligenceFindings [client request])))))
+  [& args]
+  (g/execute! (core/->ListIntelligenceFindings (vec args))))
 
 (defn list-managed-folders
   "Retrieves a list of managed folders for a specified Google Cloud Storage bucket.
@@ -1390,12 +1294,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/ListManagedFolders}
-  ([cmd]
-   (g/check-return! (:returns core/ListManagedFolders-command)
-                    (core/execute! (core/->ListManagedFolders [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListManagedFolders-command)
-                    (core/execute! (core/->ListManagedFolders [client request])))))
+  [& args]
+  (g/execute! (core/->ListManagedFolders (vec args))))
 
 (defn list-rapid-caches
   "Lists Rapid Cache instances for a specified Google Cloud Storage bucket.
@@ -1445,12 +1345,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/ListRapidCaches}
-  ([cmd]
-   (g/check-return! (:returns core/ListRapidCaches-command)
-                    (core/execute! (core/->ListRapidCaches [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListRapidCaches-command)
-                    (core/execute! (core/->ListRapidCaches [client request])))))
+  [& args]
+  (g/execute! (core/->ListRapidCaches (vec args))))
 
 (defn pause-anywhere-cache
   "Pauses an Anywhere Cache instance in Google Cloud Storage Control.
@@ -1499,12 +1395,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/PauseAnywhereCache}
-  ([cmd]
-   (g/check-return! (:returns core/PauseAnywhereCache-command)
-                    (core/execute! (core/->PauseAnywhereCache [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/PauseAnywhereCache-command)
-                    (core/execute! (core/->PauseAnywhereCache [client request])))))
+  [& args]
+  (g/execute! (core/->PauseAnywhereCache (vec args))))
 
 (defn rename-folder-async
   "Asynchronously renames a source folder to a destination folder in a hierarchical namespace enabled bucket, returning a wrapped OperationFuture that yields the renamed folder as EDN on @fut.
@@ -1557,12 +1449,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/RenameFolderAsync}
-  ([cmd]
-   (g/check-return! (:returns core/RenameFolderAsync-command)
-                    (core/execute! (core/->RenameFolderAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/RenameFolderAsync-command)
-                    (core/execute! (core/->RenameFolderAsync [client request])))))
+  [& args]
+  (g/execute! (core/->RenameFolderAsync (vec args))))
 
 (defn resume-anywhere-cache
   "Resumes a disabled or paused Anywhere Cache instance for a Cloud Storage bucket.
@@ -1606,12 +1494,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/ResumeAnywhereCache}
-  ([cmd]
-   (g/check-return! (:returns core/ResumeAnywhereCache-command)
-                    (core/execute! (core/->ResumeAnywhereCache [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ResumeAnywhereCache-command)
-                    (core/execute! (core/->ResumeAnywhereCache [client request])))))
+  [& args]
+  (g/execute! (core/->ResumeAnywhereCache (vec args))))
 
 (defn set-iam-policy
   "Updates the IAM policy for a specified Cloud Storage bucket or managed folder.
@@ -1664,12 +1548,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/SetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/SetIamPolicy-command)
-                    (core/execute! (core/->SetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/SetIamPolicy-command)
-                    (core/execute! (core/->SetIamPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->SetIamPolicy (vec args))))
 
 (defn summarize-intelligence-findings
   "Summarizes intelligence findings for a specified organization, folder, or project location.
@@ -1720,12 +1600,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/SummarizeIntelligenceFindings}
-  ([cmd]
-   (g/check-return! (:returns core/SummarizeIntelligenceFindings-command)
-                    (core/execute! (core/->SummarizeIntelligenceFindings [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/SummarizeIntelligenceFindings-command)
-                    (core/execute! (core/->SummarizeIntelligenceFindings [client request])))))
+  [& args]
+  (g/execute! (core/->SummarizeIntelligenceFindings (vec args))))
 
 (defn test-iam-permissions
   "Tests whether the caller holds specified IAM permissions on a Storage Control bucket, object, or managed folder resource.
@@ -1781,12 +1657,8 @@ See Also:
   Docs:         https://cloud.google.com/iam/docs/overview#permissions
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/TestIamPermissions}
-  ([cmd]
-   (g/check-return! (:returns core/TestIamPermissions-command)
-                    (core/execute! (core/->TestIamPermissions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/TestIamPermissions-command)
-                    (core/execute! (core/->TestIamPermissions [client request])))))
+  [& args]
+  (g/execute! (core/->TestIamPermissions (vec args))))
 
 (defn update-anywhere-cache-async
   "Asynchronously updates an Anywhere Cache instance, returning a wrapped OperationFuture that yields the updated cache as EDN on @fut. Mutable fields include `ttl` and `admissionPolicy`.
@@ -1841,12 +1713,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/UpdateAnywhereCacheAsync}
-  ([cmd]
-   (g/check-return! (:returns core/UpdateAnywhereCacheAsync-command)
-                    (core/execute! (core/->UpdateAnywhereCacheAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdateAnywhereCacheAsync-command)
-                    (core/execute! (core/->UpdateAnywhereCacheAsync [client request])))))
+  [& args]
+  (g/execute! (core/->UpdateAnywhereCacheAsync (vec args))))
 
 (defn update-folder-intelligence-config
   "Updates the folder-scoped singleton IntelligenceConfig resource.
@@ -1897,12 +1765,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/UpdateFolderIntelligenceConfig}
-  ([cmd]
-   (g/check-return! (:returns core/UpdateFolderIntelligenceConfig-command)
-                    (core/execute! (core/->UpdateFolderIntelligenceConfig [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdateFolderIntelligenceConfig-command)
-                    (core/execute! (core/->UpdateFolderIntelligenceConfig [client request])))))
+  [& args]
+  (g/execute! (core/->UpdateFolderIntelligenceConfig (vec args))))
 
 (defn update-managed-folder
   "Updates a managed folder. Currently, this RPC only supports updating the `rapid_cache_config` field.
@@ -1941,12 +1805,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/UpdateManagedFolder}
-  ([cmd]
-   (g/check-return! (:returns core/UpdateManagedFolder-command)
-                    (core/execute! (core/->UpdateManagedFolder [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdateManagedFolder-command)
-                    (core/execute! (core/->UpdateManagedFolder [client request])))))
+  [& args]
+  (g/execute! (core/->UpdateManagedFolder (vec args))))
 
 (defn update-organization-intelligence-config
   "Updates the organization-scoped IntelligenceConfig resource.
@@ -2004,12 +1864,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/UpdateOrganizationIntelligenceConfig}
-  ([cmd]
-   (g/check-return! (:returns core/UpdateOrganizationIntelligenceConfig-command)
-                    (core/execute! (core/->UpdateOrganizationIntelligenceConfig [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdateOrganizationIntelligenceConfig-command)
-                    (core/execute! (core/->UpdateOrganizationIntelligenceConfig [client request])))))
+  [& args]
+  (g/execute! (core/->UpdateOrganizationIntelligenceConfig (vec args))))
 
 (defn update-project-intelligence-config
   "Updates the Project scoped singleton IntelligenceConfig resource.
@@ -2045,12 +1901,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/UpdateProjectIntelligenceConfig}
-  ([cmd]
-   (g/check-return! (:returns core/UpdateProjectIntelligenceConfig-command)
-                    (core/execute! (core/->UpdateProjectIntelligenceConfig [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdateProjectIntelligenceConfig-command)
-                    (core/execute! (core/->UpdateProjectIntelligenceConfig [client request])))))
+  [& args]
+  (g/execute! (core/->UpdateProjectIntelligenceConfig (vec args))))
 
 (defn update-rapid-cache-async
   "Updates a Rapid Cache instance asynchronously, returning a wrapped OperationFuture that yields the updated cache as EDN on @fut.
@@ -2094,12 +1946,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/UpdateRapidCacheAsync}
-  ([cmd]
-   (g/check-return! (:returns core/UpdateRapidCacheAsync-command)
-                    (core/execute! (core/->UpdateRapidCacheAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdateRapidCacheAsync-command)
-                    (core/execute! (core/->UpdateRapidCacheAsync [client request])))))
+  [& args]
+  (g/execute! (core/->UpdateRapidCacheAsync (vec args))))
 
 (defn view-object-full-context
   "Retrieves the full content of an object context, including its key, value, and any associated extended data for a given context key.
@@ -2149,9 +1997,5 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.storage-control.core/ViewObjectFullContext}
-  ([cmd]
-   (g/check-return! (:returns core/ViewObjectFullContext-command)
-                    (core/execute! (core/->ViewObjectFullContext [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ViewObjectFullContext-command)
-                    (core/execute! (core/->ViewObjectFullContext [client request])))))
+  [& args]
+  (g/execute! (core/->ViewObjectFullContext (vec args))))

@@ -219,7 +219,7 @@
     schemaRef  (conform-schema-resource-string schemaRef)
     :else      (str "projects/" project "/schemas/" schema)))
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SchemaList
@@ -251,7 +251,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaList [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaList [{:keys [schemaService request]}]
   (let [client   (client schemaService)
         response (.listSchemas client (ListSchemasRequest/from-edn request))]
     (map Schema/to-edn (seq (.iterateAll response)))))
@@ -287,7 +287,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaGet [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaGet [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (try
       (Schema/to-edn (.getSchema client (GetSchemaRequest/from-edn request)))
@@ -328,7 +328,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaCreate [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaCreate [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (Schema/to-edn (.createSchema client (CreateSchemaRequest/from-edn request)))))
 
@@ -363,7 +363,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaDelete [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaDelete [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (.deleteSchema client (DeleteSchemaRequest/from-edn request))))
 
@@ -398,7 +398,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaListRevisions [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaListRevisions [{:keys [schemaService request]}]
   (let [client   (client schemaService)
         response (.listSchemaRevisions client (ListSchemaRevisionsRequest/from-edn request))]
     (map Schema/to-edn (seq (.iterateAll response)))))
@@ -440,7 +440,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaCommit [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaCommit [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (Schema/to-edn (.commitSchema client (CommitSchemaRequest/from-edn request)))))
 
@@ -479,7 +479,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaRollback [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaRollback [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (Schema/to-edn (.rollbackSchema client (RollbackSchemaRequest/from-edn request)))))
 
@@ -517,7 +517,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaDeleteRevision [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaDeleteRevision [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (Schema/to-edn (.deleteSchemaRevision client (DeleteSchemaRevisionRequest/from-edn request)))))
 
@@ -552,7 +552,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaValidate [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaValidate [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (ValidateSchemaResponse/to-edn (.validateSchema client (ValidateSchemaRequest/from-edn request)))))
 
@@ -578,7 +578,7 @@
                                          :request request}
                                   (some? client) (assoc :schemaService client))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/MessageValidate [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/MessageValidate [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (ValidateMessageResponse/to-edn (.validateMessage client (ValidateMessageRequest/from-edn request)))))
 
@@ -613,7 +613,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaGetIamPolicy [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaGetIamPolicy [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (iam/Policy-to-edn (.getIamPolicy client (iam/GetIamPolicyRequest-from-edn request)))))
 
@@ -651,7 +651,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaSetIamPolicy [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaSetIamPolicy [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (iam/Policy-to-edn (.setIamPolicy client (iam/SetIamPolicyRequest-from-edn request)))))
 
@@ -689,7 +689,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :schemaService client)))))})
 
-(defmethod execute! :gcp.pubsub.SchemaService/SchemaTestIamPermissions [{:keys [schemaService request]}]
+(defmethod g/-execute! :gcp.pubsub.SchemaService/SchemaTestIamPermissions [{:keys [schemaService request]}]
   (let [client (client schemaService)]
     (iam/TestIamPermissionsResponse-to-edn
       (.testIamPermissions client (iam/TestIamPermissionsRequest-from-edn request)))))

@@ -95,7 +95,8 @@
 
 (defn run-unit-tests!
   "Executes `gcp.<pkg>.tests/run-unit-tests` (falling back to `clojure.test/run-tests`)
-   in a clean isolated child JVM using only the package's deps.edn + \"test\" path.
+   in a clean isolated child JVM pinned to Clojure 1.12.0 (`:user nil`) using only the
+   package's deps.edn + \"test\" path, with `g/*strict-mode*` bound to `:throw`.
    Persists the :unit pass stamp in dev/state/<pkg>/test-stamp.edn on success."
   [pkg-or-key]
   (let [pkg       (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))

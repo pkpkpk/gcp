@@ -84,7 +84,7 @@
 
 (g/include-registry! "gcp.storage.multipart-upload.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! AbortMultipartUpload
@@ -107,7 +107,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage.multipart-upload.core/AbortMultipartUpload [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage.multipart-upload.core/AbortMultipartUpload [{c :client :keys [request]}]
   (let [cli (client c)
         response (.abortMultipartUpload cli (AbortMultipartUploadRequest/from-edn request))]
     (AbortMultipartUploadResponse/to-edn response)))
@@ -133,7 +133,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage.multipart-upload.core/CompleteMultipartUpload [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage.multipart-upload.core/CompleteMultipartUpload [{c :client :keys [request]}]
   (let [cli (client c)
         response (.completeMultipartUpload cli (CompleteMultipartUploadRequest/from-edn request))]
     (CompleteMultipartUploadResponse/to-edn response)))
@@ -159,7 +159,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage.multipart-upload.core/CreateMultipartUpload [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage.multipart-upload.core/CreateMultipartUpload [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createMultipartUpload cli (CreateMultipartUploadRequest/from-edn request))]
     (CreateMultipartUploadResponse/to-edn response)))
@@ -185,7 +185,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage.multipart-upload.core/ListMultipartUploads [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage.multipart-upload.core/ListMultipartUploads [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listMultipartUploads cli (ListMultipartUploadsRequest/from-edn request))]
     (ListMultipartUploadsResponse/to-edn response)))
@@ -211,7 +211,7 @@
                              :listPartsRequest listPartsRequest}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage.multipart-upload.core/ListParts [{c :client :keys [listPartsRequest]}]
+(defmethod g/-execute! :gcp.storage.multipart-upload.core/ListParts [{c :client :keys [listPartsRequest]}]
   (let [cli (client c)
         response (.listParts cli (ListPartsRequest/from-edn listPartsRequest))]
     (ListPartsResponse/to-edn response)))
@@ -239,7 +239,7 @@
                              :requestBody requestBody}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage.multipart-upload.core/UploadPart [{c :client :keys [request requestBody]}]
+(defmethod g/-execute! :gcp.storage.multipart-upload.core/UploadPart [{c :client :keys [request requestBody]}]
   (let [cli (client c)
         response (.uploadPart cli (UploadPartRequest/from-edn request) (RequestBody/from-edn requestBody))]
     (UploadPartResponse/to-edn response)))

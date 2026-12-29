@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.transfer-manager
-  {:gcp.dev/facade-hash "025e8806-0357-550f-85b5-be987f36c277"}
+  {:gcp.dev/facade-hash "344c0a8a-a9c7-5030-b637-a1bb1998f1ec"}
   (:require
    [gcp.storage.transfer-manager.core :as core]
    [gcp.global :as g]
@@ -74,15 +74,8 @@ See Also:
                   {:query \"download-blobs\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
   {:gcp/cmd :gcp.storage.transfer-manager.core/DownloadBlobs}
-  ([cmd]
-   (g/check-return! (:returns core/DownloadBlobs-command)
-                    (core/execute! (core/->DownloadBlobs [cmd]))))
-  ([blobs config]
-   (g/check-return! (:returns core/DownloadBlobs-command)
-                    (core/execute! (core/->DownloadBlobs [blobs config]))))
-  ([client blobs config]
-   (g/check-return! (:returns core/DownloadBlobs-command)
-                    (core/execute! (core/->DownloadBlobs [client blobs config])))))
+  [& args]
+  (g/execute! (core/->DownloadBlobs (vec args))))
 
 (defn upload-files
   "Uploads a list of files in parallel to Google Cloud Storage, returning an asynchronous UploadJob.
@@ -131,12 +124,5 @@ See Also:
                   {:query \"upload-files\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
   {:gcp/cmd :gcp.storage.transfer-manager.core/UploadFiles}
-  ([cmd]
-   (g/check-return! (:returns core/UploadFiles-command)
-                    (core/execute! (core/->UploadFiles [cmd]))))
-  ([files config]
-   (g/check-return! (:returns core/UploadFiles-command)
-                    (core/execute! (core/->UploadFiles [files config]))))
-  ([client files config]
-   (g/check-return! (:returns core/UploadFiles-command)
-                    (core/execute! (core/->UploadFiles [client files config])))))
+  [& args]
+  (g/execute! (core/->UploadFiles (vec args))))

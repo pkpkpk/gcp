@@ -242,7 +242,7 @@
 
 (g/include-registry! "gcp.iam-admin.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateRole
@@ -268,7 +268,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/CreateRole [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/CreateRole [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createRole cli (CreateRoleRequest/from-edn request))]
     (Role/to-edn response)))
@@ -300,7 +300,7 @@
                                :request (or request {:name name :accountId accountId})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/CreateServiceAccount [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/CreateServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createServiceAccount cli (CreateServiceAccountRequest/from-edn request))]
     (ServiceAccount/to-edn response)))
@@ -331,7 +331,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/CreateServiceAccountKey [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/CreateServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createServiceAccountKey cli (CreateServiceAccountKeyRequest/from-edn request))]
     (ServiceAccountKey/to-edn response)))
@@ -362,7 +362,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/DeleteRole [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/DeleteRole [{c :client :keys [request]}]
   (let [cli (client c)
         response (.deleteRole cli (DeleteRoleRequest/from-edn request))]
     (Role/to-edn response)))
@@ -393,7 +393,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/DeleteServiceAccount [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/DeleteServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
         response (.deleteServiceAccount cli (DeleteServiceAccountRequest/from-edn request))]
     nil))
@@ -424,7 +424,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/DeleteServiceAccountKey [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/DeleteServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
         response (.deleteServiceAccountKey cli (DeleteServiceAccountKeyRequest/from-edn request))]
     nil))
@@ -455,7 +455,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/DisableServiceAccount [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/DisableServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
         response (.disableServiceAccount cli (DisableServiceAccountRequest/from-edn request))]
     nil))
@@ -486,7 +486,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/DisableServiceAccountKey [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/DisableServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
         response (.disableServiceAccountKey cli (DisableServiceAccountKeyRequest/from-edn request))]
     nil))
@@ -517,7 +517,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/EnableServiceAccount [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/EnableServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
         response (.enableServiceAccount cli (EnableServiceAccountRequest/from-edn request))]
     nil))
@@ -548,7 +548,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/EnableServiceAccountKey [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/EnableServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
         response (.enableServiceAccountKey cli (EnableServiceAccountKeyRequest/from-edn request))]
     nil))
@@ -579,7 +579,7 @@
                                :request (or request {:resource resource})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/GetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/GetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIamPolicy cli (v1/GetIamPolicyRequest-from-edn request))]
     (v1/Policy-to-edn response)))
@@ -610,7 +610,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/GetRole [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/GetRole [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getRole cli (GetRoleRequest/from-edn request))]
     (Role/to-edn response)))
@@ -641,7 +641,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/GetServiceAccount [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/GetServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getServiceAccount cli (GetServiceAccountRequest/from-edn request))]
     (ServiceAccount/to-edn response)))
@@ -672,7 +672,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/GetServiceAccountKey [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/GetServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getServiceAccountKey cli (GetServiceAccountKeyRequest/from-edn request))]
     (ServiceAccountKey/to-edn response)))
@@ -701,7 +701,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/LintPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/LintPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.lintPolicy cli (LintPolicyRequest/from-edn request))]
     (LintPolicyResponse/to-edn response)))
@@ -732,7 +732,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/ListRoles [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/ListRoles [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listRoles cli (ListRolesRequest/from-edn request))]
     (map Role/to-edn (seq (.iterateAll response)))))
@@ -763,7 +763,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/ListServiceAccountKeys [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/ListServiceAccountKeys [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listServiceAccountKeys cli (ListServiceAccountKeysRequest/from-edn request))]
     (ListServiceAccountKeysResponse/to-edn response)))
@@ -794,7 +794,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/ListServiceAccounts [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/ListServiceAccounts [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listServiceAccounts cli (ListServiceAccountsRequest/from-edn request))]
     (map ServiceAccount/to-edn (seq (.iterateAll response)))))
@@ -823,7 +823,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/PatchServiceAccount [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/PatchServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
         response (.patchServiceAccount cli (PatchServiceAccountRequest/from-edn request))]
     (ServiceAccount/to-edn response)))
@@ -854,7 +854,7 @@
                                :request (or request {:fullResourceName fullResourceName})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/QueryAuditableServices [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/QueryAuditableServices [{c :client :keys [request]}]
   (let [cli (client c)
         response (.queryAuditableServices cli (QueryAuditableServicesRequest/from-edn request))]
     (QueryAuditableServicesResponse/to-edn response)))
@@ -885,7 +885,7 @@
                                :request (or request {:fullResourceName fullResourceName})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/QueryGrantableRoles [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/QueryGrantableRoles [{c :client :keys [request]}]
   (let [cli (client c)
         response (.queryGrantableRoles cli (QueryGrantableRolesRequest/from-edn request))]
     (map Role/to-edn (seq (.iterateAll response)))))
@@ -916,7 +916,7 @@
                                :request (or request {:fullResourceName fullResourceName})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/QueryTestablePermissions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/QueryTestablePermissions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.queryTestablePermissions cli (QueryTestablePermissionsRequest/from-edn request))]
     (map Permission/to-edn (seq (.iterateAll response)))))
@@ -948,7 +948,7 @@
                                :request (or request {:resource resource :policy policy})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/SetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/SetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.setIamPolicy cli (v1/SetIamPolicyRequest-from-edn request))]
     (v1/Policy-to-edn response)))
@@ -980,7 +980,7 @@
                                :request (or request {:resource resource :permissions permissions})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/TestIamPermissions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/TestIamPermissions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.testIamPermissions cli (v1/TestIamPermissionsRequest-from-edn request))]
     (v1/TestIamPermissionsResponse-to-edn response)))
@@ -1011,7 +1011,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/UndeleteRole [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/UndeleteRole [{c :client :keys [request]}]
   (let [cli (client c)
         response (.undeleteRole cli (UndeleteRoleRequest/from-edn request))]
     (Role/to-edn response)))
@@ -1042,7 +1042,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/UndeleteServiceAccount [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/UndeleteServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
         response (.undeleteServiceAccount cli (UndeleteServiceAccountRequest/from-edn request))]
     (UndeleteServiceAccountResponse/to-edn response)))
@@ -1071,7 +1071,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/UpdateRole [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/UpdateRole [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateRole cli (UpdateRoleRequest/from-edn request))]
     (Role/to-edn response)))
@@ -1100,7 +1100,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/UpdateServiceAccount [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/UpdateServiceAccount [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateServiceAccount cli (ServiceAccount/from-edn request))]
     (ServiceAccount/to-edn response)))
@@ -1129,7 +1129,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-admin.core/UploadServiceAccountKey [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-admin.core/UploadServiceAccountKey [{c :client :keys [request]}]
   (let [cli (client c)
         response (.uploadServiceAccountKey cli (UploadServiceAccountKeyRequest/from-edn request))]
     (ServiceAccountKey/to-edn response)))

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.executions
-  {:gcp.dev/facade-hash "3e936780-1a12-5c0d-8be4-f9e279876b59"}
+  {:gcp.dev/facade-hash "31a9e19a-e7c6-5f35-a795-edc2a578a81e"}
   (:require
    [gcp.run.executions.core :as core]
    [gcp.global :as g]
@@ -68,12 +68,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.executions.core/CancelExecutionAsync}
-  ([cmd]
-   (g/check-return! (:returns core/CancelExecutionAsync-command)
-                    (core/execute! (core/->CancelExecutionAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CancelExecutionAsync-command)
-                    (core/execute! (core/->CancelExecutionAsync [client request])))))
+  [& args]
+  (g/execute! (core/->CancelExecutionAsync (vec args))))
 
 (defn delete-execution-async
   "Deletes an Execution asynchronously, returning a wrapped OperationFuture that yields the deleted execution as EDN on @fut.
@@ -126,12 +122,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.executions.core/DeleteExecutionAsync}
-  ([cmd]
-   (g/check-return! (:returns core/DeleteExecutionAsync-command)
-                    (core/execute! (core/->DeleteExecutionAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeleteExecutionAsync-command)
-                    (core/execute! (core/->DeleteExecutionAsync [client request])))))
+  [& args]
+  (g/execute! (core/->DeleteExecutionAsync (vec args))))
 
 (defn get-execution
   "Gets information about an execution.
@@ -174,12 +166,8 @@ See Also:
                 (gcp.global/explain :gcp.run.executions.core/GetExecution <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.executions.core/GetExecution}
-  ([cmd]
-   (g/check-return! (:returns core/GetExecution-command)
-                    (core/execute! (core/->GetExecution [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetExecution-command)
-                    (core/execute! (core/->GetExecution [client request])))))
+  [& args]
+  (g/execute! (core/->GetExecution (vec args))))
 
 (defn list-executions
   "Lists Executions from a Job, sorted by descending creation time.
@@ -227,9 +215,5 @@ See Also:
                 (gcp.global/explain :gcp.run.executions.core/ListExecutions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.executions.core/ListExecutions}
-  ([cmd]
-   (g/check-return! (:returns core/ListExecutions-command)
-                    (core/execute! (core/->ListExecutions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListExecutions-command)
-                    (core/execute! (core/->ListExecutions [client request])))))
+  [& args]
+  (g/execute! (core/->ListExecutions (vec args))))

@@ -50,6 +50,7 @@
                                (symbol v)))]
     (is (= #{'gcp.global/instance-schema
              'gcp.global/strict!
+             'gcp.global/check-return!
              'gcp.dwim/defdwim}
            found-macros)
         "New public macro added to packages/global — add it to macroexpansion-print-dup-and-pure-data-test!")))
@@ -72,7 +73,8 @@
                 '(gcp.global/instance-schema java.lang.String/1)
                 '(gcp.global/instance-schema {:doc "custom"} java.lang.String/2)
                 '(gcp.global/strict! :string x)
-                '(gcp.global/strict! :string x :to-edn)]]
+                '(gcp.global/strict! :string x :to-edn)
+                '(gcp.global/check-return! {:schema :string} res)]]
     (testing (pr-str form)
       (assert-aot-safe-expansion! form))))
 

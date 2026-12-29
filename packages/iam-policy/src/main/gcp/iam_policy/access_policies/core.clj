@@ -79,7 +79,7 @@
 
 (g/include-registry! "gcp.iam-policy.access-policies.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateAccessPolicyAsync
@@ -105,7 +105,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createAccessPolicyAsync cli (CreateAccessPolicyRequest/from-edn request))
@@ -138,7 +138,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.access-policies.core/DeleteAccessPolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteAccessPolicyAsync cli (DeleteAccessPolicyRequest/from-edn request))
@@ -171,7 +171,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.access-policies.core/GetAccessPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.access-policies.core/GetAccessPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getAccessPolicy cli (GetAccessPolicyRequest/from-edn request))]
     (AccessPolicy/to-edn response)))
@@ -202,7 +202,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.access-policies.core/ListAccessPolicies [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.access-policies.core/ListAccessPolicies [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listAccessPolicies cli (ListAccessPoliciesRequest/from-edn request))]
     (map AccessPolicy/to-edn (seq (.iterateAll response)))))
@@ -233,7 +233,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.access-policies.core/SearchAccessPolicyBindings [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.access-policies.core/SearchAccessPolicyBindings [{c :client :keys [request]}]
   (let [cli (client c)
         response (.searchAccessPolicyBindings cli (SearchAccessPolicyBindingsRequest/from-edn request))]
     (map PolicyBinding/to-edn (seq (.iterateAll response)))))
@@ -262,7 +262,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.access-policies.core/UpdateAccessPolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.updateAccessPolicyAsync cli (UpdateAccessPolicyRequest/from-edn request))

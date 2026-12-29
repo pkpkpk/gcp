@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.services
-  {:gcp.dev/facade-hash "3d2a8fd2-0915-51b4-bc85-b17d542e2121"}
+  {:gcp.dev/facade-hash "30ed8cce-f1e2-5912-be3a-80025158dfbf"}
   (:require
    [gcp.run.services.core :as core]
    [gcp.global :as g]
@@ -63,12 +63,8 @@ See Also:
                 (gcp.global/explain :gcp.run.services.core/GetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.services.core/GetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/GetIamPolicy-command)
-                    (core/execute! (core/->GetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetIamPolicy-command)
-                    (core/execute! (core/->GetIamPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->GetIamPolicy (vec args))))
 
 (defn set-iam-policy
   "Sets the IAM access control policy for a Cloud Run service, overwriting any existing policy.
@@ -113,12 +109,8 @@ See Also:
                 (gcp.global/explain :gcp.run.services.core/SetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.services.core/SetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/SetIamPolicy-command)
-                    (core/execute! (core/->SetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/SetIamPolicy-command)
-                    (core/execute! (core/->SetIamPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->SetIamPolicy (vec args))))
 
 (defn test-iam-permissions
   "Returns permissions that a caller has on the specified Cloud Run service resource.
@@ -163,12 +155,8 @@ See Also:
                 (gcp.global/explain :gcp.run.services.core/TestIamPermissions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.services.core/TestIamPermissions}
-  ([cmd]
-   (g/check-return! (:returns core/TestIamPermissions-command)
-                    (core/execute! (core/->TestIamPermissions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/TestIamPermissions-command)
-                    (core/execute! (core/->TestIamPermissions [client request])))))
+  [& args]
+  (g/execute! (core/->TestIamPermissions (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SERVICES
@@ -213,12 +201,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.services.core/CreateServiceAsync}
-  ([cmd]
-   (g/check-return! (:returns core/CreateServiceAsync-command)
-                    (core/execute! (core/->CreateServiceAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreateServiceAsync-command)
-                    (core/execute! (core/->CreateServiceAsync [client request])))))
+  [& args]
+  (g/execute! (core/->CreateServiceAsync (vec args))))
 
 (defn delete-service-async
   "Deletes a Cloud Run Service asynchronously, stopping traffic and removing all revisions, returning a wrapped OperationFuture that yields the deleted service as EDN on @fut.
@@ -266,12 +250,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.services.core/DeleteServiceAsync}
-  ([cmd]
-   (g/check-return! (:returns core/DeleteServiceAsync-command)
-                    (core/execute! (core/->DeleteServiceAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeleteServiceAsync-command)
-                    (core/execute! (core/->DeleteServiceAsync [client request])))))
+  [& args]
+  (g/execute! (core/->DeleteServiceAsync (vec args))))
 
 (defn get-service
   "Gets information about a Cloud Run Service by its full resource name.
@@ -314,12 +294,8 @@ See Also:
                 (gcp.global/explain :gcp.run.services.core/GetService <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.services.core/GetService}
-  ([cmd]
-   (g/check-return! (:returns core/GetService-command)
-                    (core/execute! (core/->GetService [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetService-command)
-                    (core/execute! (core/->GetService [client request])))))
+  [& args]
+  (g/execute! (core/->GetService (vec args))))
 
 (defn list-services
   "Lists Cloud Run Services in a given location, sorted by creation time descending.
@@ -364,12 +340,8 @@ See Also:
                 (gcp.global/explain :gcp.run.services.core/ListServices <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.services.core/ListServices}
-  ([cmd]
-   (g/check-return! (:returns core/ListServices-command)
-                    (core/execute! (core/->ListServices [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListServices-command)
-                    (core/execute! (core/->ListServices [client request])))))
+  [& args]
+  (g/execute! (core/->ListServices (vec args))))
 
 (defn update-service-async
   "Updates a Cloud Run service asynchronously, returning a wrapped OperationFuture that yields the updated service as EDN on @fut.
@@ -425,9 +397,5 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.services.core/UpdateServiceAsync}
-  ([cmd]
-   (g/check-return! (:returns core/UpdateServiceAsync-command)
-                    (core/execute! (core/->UpdateServiceAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdateServiceAsync-command)
-                    (core/execute! (core/->UpdateServiceAsync [client request])))))
+  [& args]
+  (g/execute! (core/->UpdateServiceAsync (vec args))))

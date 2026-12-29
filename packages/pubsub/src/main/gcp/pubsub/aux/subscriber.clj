@@ -11,7 +11,7 @@
    (com.google.api.gax.core CredentialsProvider NoCredentialsProvider)
    (com.google.api.gax.grpc GrpcTransportChannel)
    (com.google.api.gax.rpc FixedTransportChannelProvider TransportChannelProvider)
-   (com.google.cloud.pubsub.v1 AckReplyConsumer AckReplyConsumerWithResponse MessageReceiver MessageReceiverWithAckResponse Subscriber SubscriberShutdownSettings SubscriberShutdownSettings$ShutdownMode)
+   (com.google.cloud.pubsub.v1 AckReplyConsumer AckReplyConsumerWithResponse MessageReceiver MessageReceiverWithAckResponse Subscriber Subscriber$Builder SubscriberShutdownSettings SubscriberShutdownSettings$ShutdownMode)
    (com.google.pubsub.v1 Subscription)
    (io.grpc ManagedChannel ManagedChannelBuilder)
    (java.io Closeable)
@@ -99,6 +99,8 @@
                            :or   {ack-mode :auto}}]
   (let [payload (if decode-edn? (PubsubMessage/to-edn message) message)]
     (if handler
+      ;; compare-and-set! guarantees at-most-one settlement per message and auto-nacks
+      ;; if the handler throws before explicitly acking or nacking.
       (let [settled? (atom false)
             once-ack  (fn [] (when (compare-and-set! settled? false true) (ack-fn)))
             once-nack (fn [] (when (compare-and-set! settled? false true) (nack-fn)))]
@@ -195,8 +197,8 @@
   {:gcp/contract {:arities {1 [:catn [:opts :gcp.pubsub.aux.subscriber/options]]}
                   :returns {:handle true :class 'gcp.pubsub.aux.subscriber.ReadportSubscriber :doc "Closeable ReadportSubscriber handle"}}}
   [arg]
-  (let [{:keys [builder chan mc]} (build-subscriber-config arg)
-        subscriber (.build builder)]
+  (let [{:keys [^Subscriber$Builder builder chan mc]} (build-subscriber-config arg)
+        ^Subscriber subscriber (.build builder)]
     (.startAsync subscriber)
     (.awaitRunning subscriber)
     (ReadportSubscriber. chan subscriber mc)))

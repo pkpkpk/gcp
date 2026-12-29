@@ -191,7 +191,7 @@
 
 (g/include-registry! "gcp.tasks.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BatchCreateTasksAsync
@@ -217,7 +217,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/BatchCreateTasksAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/BatchCreateTasksAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.batchCreateTasksAsync cli (BatchCreateTasksRequest/from-edn request))
@@ -248,7 +248,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/BatchDeleteTasksAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/BatchDeleteTasksAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.batchDeleteTasksAsync cli (BatchDeleteTasksRequest/from-edn request))
@@ -279,7 +279,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/CreateQueue [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/CreateQueue [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createQueue cli (CreateQueueRequest/from-edn request))]
     (Queue/to-edn response)))
@@ -308,7 +308,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/CreateTask [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/CreateTask [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createTask cli (CreateTaskRequest/from-edn request))]
     (Task/to-edn response)))
@@ -339,7 +339,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/DeleteQueue [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/DeleteQueue [{c :client :keys [request]}]
   (let [cli (client c)]
     (.deleteQueue cli (DeleteQueueRequest/from-edn request))
     nil))
@@ -370,7 +370,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/DeleteTask [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/DeleteTask [{c :client :keys [request]}]
   (let [cli (client c)]
     (.deleteTask cli (DeleteTaskRequest/from-edn request))
     nil))
@@ -401,7 +401,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/GetCmekConfig [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/GetCmekConfig [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getCmekConfig cli (GetCmekConfigRequest/from-edn request))]
     (CmekConfig/to-edn response)))
@@ -432,7 +432,7 @@
                                :request (or request {:resource resource})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/GetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/GetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIamPolicy cli (iam/GetIamPolicyRequest-from-edn request))]
     (iam/Policy-to-edn response)))
@@ -463,7 +463,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/GetLocation [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/GetLocation [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getLocation cli (location/GetLocationRequest-from-edn request))]
     (location/Location-to-edn response)))
@@ -494,7 +494,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/GetQueue [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/GetQueue [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getQueue cli (GetQueueRequest/from-edn request))]
     (Queue/to-edn response)))
@@ -525,7 +525,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/GetTask [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/GetTask [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getTask cli (GetTaskRequest/from-edn request))]
     (Task/to-edn response)))
@@ -554,7 +554,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/ListLocations [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/ListLocations [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listLocations cli (location/ListLocationsRequest-from-edn request))]
     (map location/Location-to-edn (seq (.iterateAll response)))))
@@ -585,7 +585,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/ListQueues [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/ListQueues [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listQueues cli (ListQueuesRequest/from-edn request))]
     (map Queue/to-edn (seq (.iterateAll response)))))
@@ -616,7 +616,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/ListTasks [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/ListTasks [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listTasks cli (ListTasksRequest/from-edn request))]
     (map Task/to-edn (seq (.iterateAll response)))))
@@ -647,7 +647,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/PauseQueue [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/PauseQueue [{c :client :keys [request]}]
   (let [cli (client c)
         response (.pauseQueue cli (PauseQueueRequest/from-edn request))]
     (Queue/to-edn response)))
@@ -678,7 +678,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/PurgeQueue [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/PurgeQueue [{c :client :keys [request]}]
   (let [cli (client c)
         response (.purgeQueue cli (PurgeQueueRequest/from-edn request))]
     (Queue/to-edn response)))
@@ -709,7 +709,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/ResumeQueue [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/ResumeQueue [{c :client :keys [request]}]
   (let [cli (client c)
         response (.resumeQueue cli (ResumeQueueRequest/from-edn request))]
     (Queue/to-edn response)))
@@ -740,7 +740,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/RunTask [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/RunTask [{c :client :keys [request]}]
   (let [cli (client c)
         response (.runTask cli (RunTaskRequest/from-edn request))]
     (Task/to-edn response)))
@@ -769,7 +769,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/SetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/SetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.setIamPolicy cli (iam/SetIamPolicyRequest-from-edn request))]
     (iam/Policy-to-edn response)))
@@ -798,7 +798,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/TestIamPermissions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/TestIamPermissions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.testIamPermissions cli (iam/TestIamPermissionsRequest-from-edn request))]
     (iam/TestIamPermissionsResponse-to-edn response)))
@@ -827,7 +827,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/UpdateCmekConfig [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/UpdateCmekConfig [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateCmekConfig cli (UpdateCmekConfigRequest/from-edn request))]
     (CmekConfig/to-edn response)))
@@ -856,7 +856,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.tasks.core/UpdateQueue [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.tasks.core/UpdateQueue [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateQueue cli (UpdateQueueRequest/from-edn request))]
     (Queue/to-edn response)))

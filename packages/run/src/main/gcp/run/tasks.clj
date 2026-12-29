@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.tasks
-  {:gcp.dev/facade-hash "30a4a812-dca8-529f-8b36-d12a5b19fac4"}
+  {:gcp.dev/facade-hash "14fb6a60-4bc1-5053-ad4c-3a2a64249ab7"}
   (:require
    [gcp.run.tasks.core :as core]
    [gcp.global :as g]
@@ -66,12 +66,8 @@ See Also:
                 (gcp.global/explain :gcp.run.tasks.core/GetTask <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.tasks.core/GetTask}
-  ([cmd]
-   (g/check-return! (:returns core/GetTask-command)
-                    (core/execute! (core/->GetTask [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetTask-command)
-                    (core/execute! (core/->GetTask [client request])))))
+  [& args]
+  (g/execute! (core/->GetTask (vec args))))
 
 (defn list-tasks
   "Lists Tasks from an Execution of a Job.
@@ -115,9 +111,5 @@ See Also:
                 (gcp.global/explain :gcp.run.tasks.core/ListTasks <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.tasks.core/ListTasks}
-  ([cmd]
-   (g/check-return! (:returns core/ListTasks-command)
-                    (core/execute! (core/->ListTasks [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListTasks-command)
-                    (core/execute! (core/->ListTasks [client request])))))
+  [& args]
+  (g/execute! (core/->ListTasks (vec args))))

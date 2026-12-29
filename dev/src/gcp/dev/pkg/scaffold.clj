@@ -806,7 +806,7 @@
                    "]")))
           "})\n\n"
           "(g/include-registry! \"" core-ns "\" registry)\n\n"
-          "(defmulti execute! :op)\n\n"
+          "(def execute! g/execute!)\n\n"
           (string/join
             "\n"
             (for [{:keys [op-name kebab-name cmd-key method-name params ret-simple ret-binding? ret-foreign-alias ret-fqcn paged? op-future? resp-conv meta-conv]} ops
@@ -882,7 +882,7 @@
                                 (str "\n                             " kw " " name)))
                    "}\n"
                    "                      (some? client) (assoc :client client))))})\n\n"
-                   "(defmethod execute! " cmd-key " [{c :client"
+                   "(defmethod g/-execute! " cmd-key " [{c :client"
                    (when (seq param-syms) (str " :keys [" (string/join " " param-syms) "]"))
                    "}]\n"
                    "  (let [cli (client c)]\n"
@@ -929,6 +929,7 @@
      (str "(ns " facade-ns "\n"
           "  (:require\n"
           "   [" facade-ns ".core :as core]\n"
+          "   [gcp.global :as g]\n"
           "   [gcp.global.discovery :as discovery]))\n\n"
           "(def client core/client)\n\n"
           "(defn discover\n"
@@ -947,7 +948,7 @@
                   :let [kebab-name (camel->kebab meth-name)
                         op-name (camel->pascal meth-name)]]
               (str "(defn " kebab-name " [& args]\n"
-                   "  (core/execute! (core/->" op-name " (vec args))))\n")))))))
+                   "  (g/execute! (core/->" op-name " (vec args))))\n")))))))
 
 (defn scaffold-ops!
   "Introspects a parsed client for pkg-key and emits initial core.clj and facade files.

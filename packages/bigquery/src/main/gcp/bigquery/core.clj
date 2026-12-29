@@ -332,7 +332,7 @@
 
 (g/include-registry! "gcp.bigquery.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 (defn- id-value
   [m id-key value-key]
@@ -400,7 +400,7 @@
                                :projectId projectId
                                :opts      opts}))})
 
-(defmethod execute! :gcp.bigquery/DatasetList [{:keys [bigquery projectId opts]}]
+(defmethod g/-execute! :gcp.bigquery/DatasetList [{:keys [bigquery projectId opts]}]
   (let [client (client bigquery)
         opts (BQ/DatasetListOption-Array-from-edn opts)
         res (if projectId
@@ -439,7 +439,7 @@
                                                 {:datasetId dataset})
                                  :opts        opts}))})
 
-(defmethod execute! :gcp.bigquery/DatasetCreate [{:keys [bigquery datasetInfo opts]}]
+(defmethod g/-execute! :gcp.bigquery/DatasetCreate [{:keys [bigquery datasetInfo opts]}]
   (let [client (client bigquery)
         datasetInfo (DatasetInfo/from-edn datasetInfo)
         opts (BQ/DatasetOption-Array-from-edn opts)]
@@ -475,7 +475,7 @@
                                  :datasetInfo datasetInfo
                                  :opts        opts}))})
 
-(defmethod execute! :gcp.bigquery/DatasetUpdate [{:keys [bigquery datasetInfo opts]}]
+(defmethod g/-execute! :gcp.bigquery/DatasetUpdate [{:keys [bigquery datasetInfo opts]}]
   (let [client (client bigquery)
         datasetInfo (DatasetInfo/from-edn datasetInfo)
         opts (BQ/DatasetOption-Array-from-edn opts)]
@@ -512,7 +512,7 @@
                                    :datasetId resolved-id
                                    :opts      opts})))})
 
-(defmethod execute! :gcp.bigquery/DatasetGet [{:keys [bigquery datasetId opts]}]
+(defmethod g/-execute! :gcp.bigquery/DatasetGet [{:keys [bigquery datasetId opts]}]
   (let [client (client bigquery)
         datasetId (DatasetId/from-edn datasetId)
         opts (BQ/DatasetOption-Array-from-edn opts)]
@@ -550,7 +550,7 @@
                                    :datasetId resolved-id
                                    :opts      opts})))})
 
-(defmethod execute! :gcp.bigquery/DatasetDelete [{:keys [bigquery datasetId opts]}]
+(defmethod g/-execute! :gcp.bigquery/DatasetDelete [{:keys [bigquery datasetId opts]}]
   (let [client (client bigquery)
         datasetId (DatasetId/from-edn datasetId)
         opts (BQ/DatasetDeleteOption-Array-from-edn opts)]
@@ -616,7 +616,7 @@
                                    :datasetId resolved-id
                                    :opts      opts})))})
 
-(defmethod execute! :gcp.bigquery/TableList [{:keys [bigquery datasetId opts]}]
+(defmethod g/-execute! :gcp.bigquery/TableList [{:keys [bigquery datasetId opts]}]
   (let [client (client bigquery)
         datasetId (DatasetId/from-edn datasetId)
         opts (BQ/TableListOption-Array-from-edn opts)
@@ -657,7 +657,7 @@
                                    :bigquery client
                                    :tableId  resolved-id})))})
 
-(defmethod execute! :gcp.bigquery/TableListPartitions [{:keys [bigquery tableId]}]
+(defmethod g/-execute! :gcp.bigquery/TableListPartitions [{:keys [bigquery tableId]}]
   (let [client (client bigquery)
         tableId (TableId/from-edn tableId)]
     (vec (.listPartitions client tableId))))
@@ -692,7 +692,7 @@
                                  :tableInfo tableInfo
                                  :opts      opts}))})
 
-(defmethod execute! :gcp.bigquery/TableCreate [{:keys [bigquery tableInfo opts]}]
+(defmethod g/-execute! :gcp.bigquery/TableCreate [{:keys [bigquery tableInfo opts]}]
   (let [client (client bigquery)
         tableInfo (TableInfo/from-edn tableInfo)
         opts (BQ/TableOption-Array-from-edn opts)]
@@ -728,7 +728,7 @@
                                  :tableInfo tableInfo
                                  :opts      opts}))})
 
-(defmethod execute! :gcp.bigquery/TableUpdate [{:keys [bigquery tableInfo opts]}]
+(defmethod g/-execute! :gcp.bigquery/TableUpdate [{:keys [bigquery tableInfo opts]}]
   (let [client (client bigquery)
         tableInfo (TableInfo/from-edn tableInfo)
         opts (BQ/TableOption-Array-from-edn opts)]
@@ -777,7 +777,7 @@
                                    :tableId  resolved-id
                                    :opts     opts})))})
 
-(defmethod execute! :gcp.bigquery/TableGet [{:keys [bigquery tableId opts]}]
+(defmethod g/-execute! :gcp.bigquery/TableGet [{:keys [bigquery tableId opts]}]
   (let [client (client bigquery)
         tableId (TableId/from-edn tableId)
         opts (BQ/TableOption-Array-from-edn opts)]
@@ -818,7 +818,7 @@
                                    :bigquery client
                                    :tableId  resolved-id})))})
 
-(defmethod execute! :gcp.bigquery/TableDelete [{:keys [bigquery tableId]}]
+(defmethod g/-execute! :gcp.bigquery/TableDelete [{:keys [bigquery tableId]}]
   (let [client (client bigquery)
         tableId (TableId/from-edn tableId)]
     (.delete client tableId)))
@@ -881,7 +881,7 @@
                                    :schema   schema
                                    :opts     opts})))})
 
-(defmethod execute! :gcp.bigquery/TableListData [{:keys [bigquery tableId schema opts]}]
+(defmethod g/-execute! :gcp.bigquery/TableListData [{:keys [bigquery tableId schema opts]}]
   (let [client (client bigquery)
         tableId (TableId/from-edn tableId)
         opts (BQ/TableDataListOption-Array-from-edn opts)
@@ -917,7 +917,7 @@
                                  :bigquery client
                                  :opts opts}))})
 
-(defmethod execute! :gcp.bigquery/JobList [{:keys [bigquery opts]}]
+(defmethod g/-execute! :gcp.bigquery/JobList [{:keys [bigquery opts]}]
   (let [client (client bigquery)
         opts (BQ/JobListOption-Array-from-edn opts)
         res (.listJobs client opts)]
@@ -961,7 +961,7 @@
                                              {:configuration jobInfo})
                                  :opts     opts}))})
 
-(defmethod execute! :gcp.bigquery/JobCreate
+(defmethod g/-execute! :gcp.bigquery/JobCreate
   [{:keys [bigquery jobInfo opts]}]
   (let [client (client bigquery)
         jobInfo (JobInfo/from-edn jobInfo)
@@ -995,7 +995,7 @@
                                  :bigquery client
                                  :jobId    (resolve-job-id job)}))})
 
-(defmethod execute! :gcp.bigquery/JobCancel [{:keys [bigquery jobId]}]
+(defmethod g/-execute! :gcp.bigquery/JobCancel [{:keys [bigquery jobId]}]
   (let [client (client bigquery)
         jobId (JobId/from-edn jobId)]
     (.cancel client jobId)))
@@ -1030,7 +1030,7 @@
                                  :jobId   (resolve-job-id job)
                                  :opts    opts}))})
 
-(defmethod execute! :gcp.bigquery/JobGet [{:keys [bigquery jobId opts]}]
+(defmethod g/-execute! :gcp.bigquery/JobGet [{:keys [bigquery jobId opts]}]
   (let [client (client bigquery)
         jobId  (JobId/from-edn jobId)
         opts   (BQ/JobOption-Array-from-edn opts)]
@@ -1062,7 +1062,7 @@
                                  :bigquery client
                                  :jobId   (resolve-job-id job)}))})
 
-(defmethod execute! :gcp.bigquery/JobDelete [{:keys [bigquery jobId]}]
+(defmethod g/-execute! :gcp.bigquery/JobDelete [{:keys [bigquery jobId]}]
   (let [client (client bigquery)
         jobId  (JobId/from-edn jobId)]
     (.delete client jobId)))
@@ -1116,7 +1116,7 @@
                              (:bigQueryRetryConfig opts)
                              (assoc :bigQueryRetryConfig (:bigQueryRetryConfig opts)))))})
 
-(defmethod execute! :gcp.bigquery/JobWaitFor
+(defmethod g/-execute! :gcp.bigquery/JobWaitFor
   [{:keys [bigquery jobId retryOptions bigQueryRetryConfig]}]
   (let [client (client bigquery)
         jobId (JobId/from-edn jobId)
@@ -1183,7 +1183,7 @@
                                         (:bigQueryRetryConfig opts)
                                         (assoc :bigQueryRetryConfig (:bigQueryRetryConfig opts)))))})
 
-(defmethod execute! :gcp.bigquery/JobIsDone
+(defmethod g/-execute! :gcp.bigquery/JobIsDone
   [{:keys [bigquery jobId]}]
   (let [client (client bigquery)
         jobId (JobId/from-edn jobId)
@@ -1236,7 +1236,7 @@
                                               (get dataset :datasetId (resolve-id dataset parsed)))
                                  :opts opts}))})
 
-(defmethod execute! :gcp.bigquery/RoutineList [{:keys [bigquery datasetId opts]}]
+(defmethod g/-execute! :gcp.bigquery/RoutineList [{:keys [bigquery datasetId opts]}]
   (let [client (client bigquery)
         datasetId (DatasetId/from-edn datasetId)
         opts (BQ/RoutineListOption-Array-from-edn opts)
@@ -1273,7 +1273,7 @@
                                  :routineInfo routineInfo
                                  :opts opts}))})
 
-(defmethod execute! :gcp.bigquery/RoutineCreate [{:keys [bigquery routineInfo opts]}]
+(defmethod g/-execute! :gcp.bigquery/RoutineCreate [{:keys [bigquery routineInfo opts]}]
   (let [client (client bigquery)
         routineInfo (RoutineInfo/from-edn routineInfo)
         opts (BQ/RoutineOption-Array-from-edn opts)]
@@ -1309,7 +1309,7 @@
                                  :routineInfo routineInfo
                                  :opts opts}))})
 
-(defmethod execute! :gcp.bigquery/RoutineUpdate [{:keys [bigquery routineInfo opts]}]
+(defmethod g/-execute! :gcp.bigquery/RoutineUpdate [{:keys [bigquery routineInfo opts]}]
   (let [client (client bigquery)
         routineInfo (RoutineInfo/from-edn routineInfo)
         opts (BQ/RoutineOption-Array-from-edn opts)]
@@ -1358,7 +1358,7 @@
                                               (get routine :routineId (resolve-id routine parsed)))
                                  :opts opts}))})
 
-(defmethod execute! :gcp.bigquery/RoutineGet [{:keys [bigquery routineId opts]}]
+(defmethod g/-execute! :gcp.bigquery/RoutineGet [{:keys [bigquery routineId opts]}]
   (let [client (client bigquery)
         routineId (RoutineId/from-edn routineId)
         opts (BQ/RoutineOption-Array-from-edn opts)]
@@ -1400,7 +1400,7 @@
                                               (resolve-id routine parsed)
                                               (get routine :routineId (resolve-id routine parsed)))}))})
 
-(defmethod execute! :gcp.bigquery/RoutineDelete [{:keys [bigquery routineId]}]
+(defmethod g/-execute! :gcp.bigquery/RoutineDelete [{:keys [bigquery routineId]}]
   (let [client (client bigquery)
         routineId (RoutineId/from-edn routineId)]
     (.delete client routineId)))
@@ -1441,7 +1441,7 @@
                                  :datasetId (get dataset :datasetId (resolve-id dataset parsed))
                                  :opts      opts}))})
 
-(defmethod execute! :gcp.bigquery/ModelList [{:keys [bigquery datasetId opts]}]
+(defmethod g/-execute! :gcp.bigquery/ModelList [{:keys [bigquery datasetId opts]}]
   (let [client (client bigquery)
         datasetId (DatasetId/from-edn datasetId)
         opts (BQ/ModelListOption-Array-from-edn opts)
@@ -1478,7 +1478,7 @@
                                  :modelInfo modelInfo
                                  :opts      opts}))})
 
-(defmethod execute! :gcp.bigquery/ModelUpdate [{:keys [bigquery modelInfo opts]}]
+(defmethod g/-execute! :gcp.bigquery/ModelUpdate [{:keys [bigquery modelInfo opts]}]
   (let [client (client bigquery)
         modelInfo (ModelInfo/from-edn modelInfo)
         opts (BQ/ModelOption-Array-from-edn opts)]
@@ -1525,7 +1525,7 @@
                                  :modelId  (get model :modelId (resolve-id model parsed))
                                  :opts     opts}))})
 
-(defmethod execute! :gcp.bigquery/ModelGet [{:keys [bigquery modelId opts]}]
+(defmethod g/-execute! :gcp.bigquery/ModelGet [{:keys [bigquery modelId opts]}]
   (let [client (client bigquery)
         modelId (ModelId/from-edn modelId)
         opts (BQ/ModelOption-Array-from-edn opts)]
@@ -1565,7 +1565,7 @@
                                  :bigquery client
                                  :modelId (get model :modelId (resolve-id model parsed))}))})
 
-(defmethod execute! :gcp.bigquery/ModelDelete [{:keys [bigquery modelId]}]
+(defmethod g/-execute! :gcp.bigquery/ModelDelete [{:keys [bigquery modelId]}]
   (let [client (client bigquery)
         modelId (ModelId/from-edn modelId)]
     (.delete client modelId)))
@@ -1611,7 +1611,7 @@
                                  :tableId  (get table :tableId (resolve-id table parsed))
                                  :opts     opts}))})
 
-(defmethod execute! :gcp.bigquery/IamPolicyGet [{:keys [bigquery tableId opts]}]
+(defmethod g/-execute! :gcp.bigquery/IamPolicyGet [{:keys [bigquery tableId opts]}]
   (let [client (client bigquery)
         tableId (TableId/from-edn tableId)
         opts (BQ/IAMOption-Array-from-edn opts)]
@@ -1661,7 +1661,7 @@
                                  :policy   policy
                                  :opts     opts}))})
 
-(defmethod execute! :gcp.bigquery/IamPolicySet [{:keys [bigquery tableId policy opts]}]
+(defmethod g/-execute! :gcp.bigquery/IamPolicySet [{:keys [bigquery tableId policy opts]}]
   (let [client (client bigquery)
         tableId (TableId/from-edn tableId)
         policy (cloud/Policy-from-edn policy)
@@ -1713,7 +1713,7 @@
                                  :permissions permissions
                                  :opts        opts}))})
 
-(defmethod execute! :gcp.bigquery/IamPermissionsTest [{:keys [bigquery tableId permissions opts]}]
+(defmethod g/-execute! :gcp.bigquery/IamPermissionsTest [{:keys [bigquery tableId permissions opts]}]
   (let [client (client bigquery)
         tableId (TableId/from-edn tableId)
         permissions (vec permissions)
@@ -1777,7 +1777,7 @@
                                    :bigquery client
                                    :insertAllRequest request})))})
 
-(defmethod execute! :gcp.bigquery/InsertAll [{:keys [insertAllRequest bigquery]}]
+(defmethod g/-execute! :gcp.bigquery/InsertAll [{:keys [insertAllRequest bigquery]}]
   (let [client (client bigquery)
         request (custom/InsertAllRequest-from-edn insertAllRequest)]
     (InsertAllResponse/to-edn (.insertAll client request))))
@@ -1917,7 +1917,7 @@
                                      :jobId         resolved-job-id
                                      :opts          opts}))))})
 
-(defmethod execute! :gcp.bigquery/Query [{:keys [bigquery configuration jobId opts]}]
+(defmethod g/-execute! :gcp.bigquery/Query [{:keys [bigquery configuration jobId opts]}]
   (let [client (client bigquery)
         configuration (QJC/from-edn configuration)
         jobId (some-> jobId JobId/from-edn)
@@ -2054,7 +2054,7 @@
                                    :timeoutMs     timeoutMs
                                    :opts          opts})))})
 
-(defmethod execute! :gcp.bigquery/QueryWithTimeout
+(defmethod g/-execute! :gcp.bigquery/QueryWithTimeout
   [{:keys [bigquery configuration jobId timeoutMs opts]}]
   (let [client (client bigquery)
         configuration (QJC/from-edn configuration)
@@ -2092,7 +2092,7 @@
                                         connectionSettings
                                         (assoc :connectionSettings connectionSettings))))})
 
-(defmethod execute! :gcp.bigquery/ConnectionCreate [{:keys [bigquery connectionSettings]}]
+(defmethod g/-execute! :gcp.bigquery/ConnectionCreate [{:keys [bigquery connectionSettings]}]
   (let [client (client bigquery)]
     (if connectionSettings
       (.createConnection client (ConnectionSettings/from-edn connectionSettings))
@@ -2133,7 +2133,7 @@
                                  :writeChannelConfiguration writeChannelConfiguration
                                  :jobId                     (when job (resolve-job-id job))}))})
 
-(defmethod execute! :gcp.bigquery/Writer [{:keys [bigquery jobId writeChannelConfiguration]}]
+(defmethod g/-execute! :gcp.bigquery/Writer [{:keys [bigquery jobId writeChannelConfiguration]}]
   (let [client (client bigquery)
         writeChannelConfiguration (WriteChannelConfiguration/from-edn writeChannelConfiguration)]
     (if jobId

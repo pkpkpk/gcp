@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub
-  {:gcp.dev/facade-hash "0ff60ee4-bc1d-52a0-b4a9-fee81802a045"}
+  {:gcp.dev/facade-hash "14a89525-b671-5a61-b5fd-d73458170ac7"}
   (:require
    [gcp.pubsub.SchemaService :as SchemaService]
    [gcp.pubsub.SubscriptionAdmin :as SubscriptionAdmin]
@@ -87,15 +87,8 @@ See Also:
   Docs:         https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicCreate}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicCreate-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicCreate [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicCreate-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicCreate [client request]))))
-  ([client project topic]
-   (g/check-return! (:returns TopicAdmin/TopicCreate-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicCreate [client project topic])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicCreate (vec args))))
 
 (defn delete-topic
   "Deletes the specified Pub/Sub topic. Returns `NOT_FOUND` if the topic does not exist.
@@ -158,15 +151,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicDelete}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicDelete-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicDelete [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicDelete-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicDelete [client request]))))
-  ([client project topic]
-   (g/check-return! (:returns TopicAdmin/TopicDelete-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicDelete [client project topic])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicDelete (vec args))))
 
 (defn detach-subscription
   "Detaches a subscription from its topic. All retained messages in the subscription are dropped.
@@ -228,15 +214,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/SubscriptionDetach}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/SubscriptionDetach-command)
-                    (TopicAdmin/execute! (TopicAdmin/->SubscriptionDetach [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/SubscriptionDetach-command)
-                    (TopicAdmin/execute! (TopicAdmin/->SubscriptionDetach [client request]))))
-  ([client project subscription]
-   (g/check-return! (:returns TopicAdmin/SubscriptionDetach-command)
-                    (TopicAdmin/execute! (TopicAdmin/->SubscriptionDetach [client project subscription])))))
+  [& args]
+  (g/execute! (TopicAdmin/->SubscriptionDetach (vec args))))
 
 (defn get-topic
   "Gets the configuration of a Pub/Sub topic.
@@ -296,15 +275,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicGet}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicGet-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicGet [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicGet-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicGet [client request]))))
-  ([client project topic]
-   (g/check-return! (:returns TopicAdmin/TopicGet-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicGet [client project topic])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicGet (vec args))))
 
 (defn get-topic-iam-policy
   "Gets the access control policy for a Pub/Sub topic, returning an empty policy if none is set.
@@ -364,15 +336,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicGetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicGetIamPolicy-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicGetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicGetIamPolicy-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicGetIamPolicy [client request]))))
-  ([client project topic]
-   (g/check-return! (:returns TopicAdmin/TopicGetIamPolicy-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicGetIamPolicy [client project topic])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicGetIamPolicy (vec args))))
 
 (defn list-topic-snapshots
   "Lists the names of the snapshots attached to a Pub/Sub topic.
@@ -437,15 +402,8 @@ See Also:
   Docs:         https://cloud.google.com/pubsub/docs/replay-overview
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicListSnapshots}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicListSnapshots-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicListSnapshots [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicListSnapshots-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicListSnapshots [client request]))))
-  ([client project topic]
-   (g/check-return! (:returns TopicAdmin/TopicListSnapshots-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicListSnapshots [client project topic])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicListSnapshots (vec args))))
 
 (defn list-topic-subscriptions
   "Lists the names of the attached subscriptions on this topic.
@@ -504,15 +462,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicListSubscriptions}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicListSubscriptions-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicListSubscriptions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicListSubscriptions-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicListSubscriptions [client request]))))
-  ([client project topic]
-   (g/check-return! (:returns TopicAdmin/TopicListSubscriptions-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicListSubscriptions [client project topic])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicListSubscriptions (vec args))))
 
 (defn list-topics
   "Lists matching topics for a given project.
@@ -571,12 +522,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicList}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicList-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicList [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicList-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicList [client request])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicList (vec args))))
 
 (defn publish
   "Adds one or more messages to a Pub/Sub topic.
@@ -641,18 +588,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicPublish}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicPublish-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicPublish [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicPublish-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicPublish [client request]))))
-  ([client topicName messages]
-   (g/check-return! (:returns TopicAdmin/TopicPublish-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicPublish [client topicName messages]))))
-  ([client project topic messages]
-   (g/check-return! (:returns TopicAdmin/TopicPublish-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicPublish [client project topic messages])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicPublish (vec args))))
 
 (defn set-topic-iam-policy
   "Sets the IAM access control policy on a Pub/Sub topic, replacing any existing policy.
@@ -717,18 +654,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicSetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicSetIamPolicy-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicSetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicSetIamPolicy-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicSetIamPolicy [client request]))))
-  ([client topicName policy]
-   (g/check-return! (:returns TopicAdmin/TopicSetIamPolicy-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicSetIamPolicy [client topicName policy]))))
-  ([client project topic policy]
-   (g/check-return! (:returns TopicAdmin/TopicSetIamPolicy-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicSetIamPolicy [client project topic policy])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicSetIamPolicy (vec args))))
 
 (defn test-topic-iam-permissions
   "Returns permissions that a caller has on the specified topic. Returns an empty set if the topic does not exist rather than raising a NOT_FOUND error.
@@ -790,18 +717,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicTestIamPermissions}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicTestIamPermissions-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicTestIamPermissions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicTestIamPermissions-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicTestIamPermissions [client request]))))
-  ([client topicName permissions]
-   (g/check-return! (:returns TopicAdmin/TopicTestIamPermissions-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicTestIamPermissions [client topicName permissions]))))
-  ([client project topic permissions]
-   (g/check-return! (:returns TopicAdmin/TopicTestIamPermissions-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicTestIamPermissions [client project topic permissions])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicTestIamPermissions (vec args))))
 
 (defn update-topic
   "Updates an existing Pub/Sub topic using the specified topic resource and update mask. Note that certain topic properties are not modifiable.
@@ -853,15 +770,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.TopicAdmin/TopicUpdate}
-  ([cmd]
-   (g/check-return! (:returns TopicAdmin/TopicUpdate-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicUpdate [cmd]))))
-  ([client request]
-   (g/check-return! (:returns TopicAdmin/TopicUpdate-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicUpdate [client request]))))
-  ([client topic updateMask]
-   (g/check-return! (:returns TopicAdmin/TopicUpdate-command)
-                    (TopicAdmin/execute! (TopicAdmin/->TopicUpdate [client topic updateMask])))))
+  [& args]
+  (g/execute! (TopicAdmin/->TopicUpdate (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SUBSCRIPTION-ADMINISTRATION https://docs.cloud.google.com/pubsub/docs/subscriber
@@ -922,18 +832,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionAcknowledge}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionAcknowledge-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionAcknowledge [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionAcknowledge-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionAcknowledge [client request]))))
-  ([client subscriptionName ackIds]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionAcknowledge-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionAcknowledge [client subscriptionName ackIds]))))
-  ([client project subscription ackIds]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionAcknowledge-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionAcknowledge [client project subscription ackIds])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionAcknowledge (vec args))))
 
 (defn create-snapshot
   "Creates a snapshot from an existing Pub/Sub subscription to retain its backlog state for bulk message acknowledgment and replay operations.
@@ -1006,18 +906,8 @@ See Also:
                 https://cloud.google.com/pubsub/docs/replay-overview
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SnapshotCreate}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotCreate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotCreate [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotCreate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotCreate [client request]))))
-  ([client snapshotName subscriptionName]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotCreate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotCreate [client snapshotName subscriptionName]))))
-  ([client project snapshot subscription]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotCreate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotCreate [client project snapshot subscription])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SnapshotCreate (vec args))))
 
 (defn create-subscription
   "Creates a Pub/Sub subscription to a given topic. See the resource name rules.
@@ -1096,24 +986,8 @@ See Also:
   Docs:         https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionCreate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionCreate [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionCreate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionCreate [client request]))))
-  ([client project subscription]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionCreate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionCreate [client project subscription]))))
-  ([client project subscription topic]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionCreate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionCreate [client project subscription topic]))))
-  ([client project subscription topic pushConfig]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionCreate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionCreate [client project subscription topic pushConfig]))))
-  ([client project subscription topic pushConfig ackDeadlineSeconds]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionCreate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionCreate [client project subscription topic pushConfig ackDeadlineSeconds])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionCreate (vec args))))
 
 (defn delete-snapshot
   "Removes an existing Pub/Sub snapshot. All messages retained in the snapshot are immediately dropped.
@@ -1176,15 +1050,8 @@ See Also:
   Docs:         https://cloud.google.com/pubsub/docs/replay-overview
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SnapshotDelete}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotDelete-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotDelete [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotDelete-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotDelete [client request]))))
-  ([client project snapshot]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotDelete-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotDelete [client project snapshot])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SnapshotDelete (vec args))))
 
 (defn delete-subscription
   "Deletes an existing Pub/Sub subscription, immediately dropping all retained messages.
@@ -1246,15 +1113,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionDelete-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionDelete [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionDelete-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionDelete [client request]))))
-  ([client project subscription]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionDelete-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionDelete [client project subscription])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionDelete (vec args))))
 
 (defn get-snapshot
   "Gets the configuration details of a Pub/Sub snapshot used in bulk message acknowledgment and seek operations.
@@ -1314,15 +1174,8 @@ See Also:
   Docs:         https://cloud.google.com/pubsub/docs/replay-overview
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SnapshotGet}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotGet-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotGet [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotGet-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotGet [client request]))))
-  ([client project snapshot]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotGet-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotGet [client project snapshot])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SnapshotGet (vec args))))
 
 (defn get-subscription
   "Gets the configuration details of a Pub/Sub subscription.
@@ -1382,15 +1235,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionGet}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionGet-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionGet [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionGet-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionGet [client request]))))
-  ([client project subscription]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionGet-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionGet [client project subscription])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionGet (vec args))))
 
 (defn get-subscription-iam-policy
   "Gets the access control policy for a Pub/Sub subscription. Returns an empty policy if the resource exists and does not have a policy set.
@@ -1451,15 +1297,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionGetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionGetIamPolicy-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionGetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionGetIamPolicy-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionGetIamPolicy [client request]))))
-  ([client project subscription]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionGetIamPolicy-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionGetIamPolicy [client project subscription])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionGetIamPolicy (vec args))))
 
 (defn list-snapshots
   "Lists existing snapshots in a GCP project, which are used in Seek operations to manage message acknowledgments in bulk.
@@ -1522,12 +1361,8 @@ See Also:
   Docs:         https://cloud.google.com/pubsub/docs/replay-overview
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SnapshotList}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotList-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotList [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotList-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotList [client request])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SnapshotList (vec args))))
 
 (defn list-subscriptions
   "Lists matching subscriptions within a project.
@@ -1586,12 +1421,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionList}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionList-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionList [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionList-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionList [client request])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionList (vec args))))
 
 (defn modify-ack-deadline
   "Modifies the acknowledgement deadline for a specific set of messages on a Pub/Sub subscription.
@@ -1654,21 +1485,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyAckDeadline}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionModifyAckDeadline-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionModifyAckDeadline [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionModifyAckDeadline-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionModifyAckDeadline [client request]))))
-  ([subscriptionName ackIds ackDeadlineSeconds]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionModifyAckDeadline-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionModifyAckDeadline [subscriptionName ackIds ackDeadlineSeconds]))))
-  ([client subscriptionName ackIds ackDeadlineSeconds]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionModifyAckDeadline-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionModifyAckDeadline [client subscriptionName ackIds ackDeadlineSeconds]))))
-  ([client project subscription ackIds ackDeadlineSeconds]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionModifyAckDeadline-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionModifyAckDeadline [client project subscription ackIds ackDeadlineSeconds])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionModifyAckDeadline (vec args))))
 
 (defn modify-push-config
   "Modifies the PushConfig for a specified subscription, allowing toggling between push and pull delivery or updating endpoint attributes.
@@ -1730,18 +1548,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyPushConfig}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionModifyPushConfig-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionModifyPushConfig [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionModifyPushConfig-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionModifyPushConfig [client request]))))
-  ([client subscriptionName pushConfig]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionModifyPushConfig-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionModifyPushConfig [client subscriptionName pushConfig]))))
-  ([client project subscription pushConfig]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionModifyPushConfig-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionModifyPushConfig [client project subscription pushConfig])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionModifyPushConfig (vec args))))
 
 (defn pull
   "Pulls messages from the server for a Pub/Sub subscription.
@@ -1812,21 +1620,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionPull}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionPull-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionPull [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionPull-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionPull [client request]))))
-  ([client subscriptionName maxMessages]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionPull-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionPull [client subscriptionName maxMessages]))))
-  ([client project subscription maxMessages]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionPull-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionPull [client project subscription maxMessages]))))
-  ([client project subscription returnImmediately maxMessages]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionPull-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionPull [client project subscription returnImmediately maxMessages])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionPull (vec args))))
 
 (defn seek
   "Seeks an existing subscription to a point in time or to a given snapshot.
@@ -1894,15 +1689,8 @@ See Also:
   Docs:         https://cloud.google.com/pubsub/docs/replay-overview
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionSeek}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionSeek-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionSeek [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionSeek-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionSeek [client request]))))
-  ([client subscriptionName snapshotName]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionSeek-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionSeek [client subscriptionName snapshotName])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionSeek (vec args))))
 
 (defn set-subscription-iam-policy
   "Sets the IAM access control policy on a Pub/Sub subscription, replacing any existing policy.
@@ -1971,18 +1759,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionSetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionSetIamPolicy-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionSetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionSetIamPolicy-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionSetIamPolicy [client request]))))
-  ([client subscriptionName policy]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionSetIamPolicy-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionSetIamPolicy [client subscriptionName policy]))))
-  ([client project subscription policy]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionSetIamPolicy-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionSetIamPolicy [client project subscription policy])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionSetIamPolicy (vec args))))
 
 (defn test-subscription-iam-permissions
   "Returns the IAM permissions that a caller has on the specified subscription. Returns an empty set if the subscription does not exist.
@@ -2044,18 +1822,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionTestIamPermissions}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionTestIamPermissions-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionTestIamPermissions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionTestIamPermissions-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionTestIamPermissions [client request]))))
-  ([client subscriptionName permissions]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionTestIamPermissions-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionTestIamPermissions [client subscriptionName permissions]))))
-  ([client project subscription permissions]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionTestIamPermissions-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionTestIamPermissions [client project subscription permissions])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionTestIamPermissions (vec args))))
 
 (defn update-snapshot
   "Updates an existing Pub/Sub snapshot using the specified update mask.
@@ -2108,15 +1876,8 @@ See Also:
   Docs:         https://cloud.google.com/pubsub/docs/replay-overview
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SnapshotUpdate}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotUpdate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotUpdate [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotUpdate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotUpdate [client request]))))
-  ([client snapshot updateMask]
-   (g/check-return! (:returns SubscriptionAdmin/SnapshotUpdate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SnapshotUpdate [client snapshot updateMask])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SnapshotUpdate (vec args))))
 
 (defn update-subscription
   "Updates specified mutable fields of an existing Pub/Sub subscription using an update mask.
@@ -2175,15 +1936,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SubscriptionAdmin/SubscriptionUpdate}
-  ([cmd]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionUpdate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionUpdate [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionUpdate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionUpdate [client request]))))
-  ([client subscription updateMask]
-   (g/check-return! (:returns SubscriptionAdmin/SubscriptionUpdate-command)
-                    (SubscriptionAdmin/execute! (SubscriptionAdmin/->SubscriptionUpdate [client subscription updateMask])))))
+  [& args]
+  (g/execute! (SubscriptionAdmin/->SubscriptionUpdate (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SCHEMA-ADMINISTRATION https://docs.cloud.google.com/pubsub/docs/schemas
@@ -2260,18 +2014,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaCommit}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaCommit-command)
-                    (SchemaService/execute! (SchemaService/->SchemaCommit [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaCommit-command)
-                    (SchemaService/execute! (SchemaService/->SchemaCommit [client request]))))
-  ([client schemaName schema]
-   (g/check-return! (:returns SchemaService/SchemaCommit-command)
-                    (SchemaService/execute! (SchemaService/->SchemaCommit [client schemaName schema]))))
-  ([client project schemaId schema]
-   (g/check-return! (:returns SchemaService/SchemaCommit-command)
-                    (SchemaService/execute! (SchemaService/->SchemaCommit [client project schemaId schema])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaCommit (vec args))))
 
 (defn create-schema
   "Creates a Pub/Sub schema within the specified project.
@@ -2331,18 +2075,8 @@ See Also:
   Docs:         https://cloud.google.com/pubsub/docs/pubsub-basics#resource_names
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaCreate}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaCreate-command)
-                    (SchemaService/execute! (SchemaService/->SchemaCreate [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaCreate-command)
-                    (SchemaService/execute! (SchemaService/->SchemaCreate [client request]))))
-  ([projectName schema schemaId]
-   (g/check-return! (:returns SchemaService/SchemaCreate-command)
-                    (SchemaService/execute! (SchemaService/->SchemaCreate [projectName schema schemaId]))))
-  ([client projectName schema schemaId]
-   (g/check-return! (:returns SchemaService/SchemaCreate-command)
-                    (SchemaService/execute! (SchemaService/->SchemaCreate [client projectName schema schemaId])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaCreate (vec args))))
 
 (defn delete-schema
   "Deletes a Pub/Sub schema by name or resource reference.
@@ -2401,15 +2135,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaDelete}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaDelete-command)
-                    (SchemaService/execute! (SchemaService/->SchemaDelete [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaDelete-command)
-                    (SchemaService/execute! (SchemaService/->SchemaDelete [client request]))))
-  ([client project schema]
-   (g/check-return! (:returns SchemaService/SchemaDelete-command)
-                    (SchemaService/execute! (SchemaService/->SchemaDelete [client project schema])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaDelete (vec args))))
 
 (defn delete-schema-revision
   "Deletes a specific schema revision.
@@ -2469,18 +2196,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaDeleteRevision}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaDeleteRevision-command)
-                    (SchemaService/execute! (SchemaService/->SchemaDeleteRevision [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaDeleteRevision-command)
-                    (SchemaService/execute! (SchemaService/->SchemaDeleteRevision [client request]))))
-  ([client schemaName revisionId]
-   (g/check-return! (:returns SchemaService/SchemaDeleteRevision-command)
-                    (SchemaService/execute! (SchemaService/->SchemaDeleteRevision [client schemaName revisionId]))))
-  ([client project schema revisionId]
-   (g/check-return! (:returns SchemaService/SchemaDeleteRevision-command)
-                    (SchemaService/execute! (SchemaService/->SchemaDeleteRevision [client project schema revisionId])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaDeleteRevision (vec args))))
 
 (defn get-schema
   "Gets a Pub/Sub schema by name or resource reference.
@@ -2540,15 +2257,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaGet}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaGet-command)
-                    (SchemaService/execute! (SchemaService/->SchemaGet [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaGet-command)
-                    (SchemaService/execute! (SchemaService/->SchemaGet [client request]))))
-  ([client project schema]
-   (g/check-return! (:returns SchemaService/SchemaGet-command)
-                    (SchemaService/execute! (SchemaService/->SchemaGet [client project schema])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaGet (vec args))))
 
 (defn get-schema-iam-policy
   "Gets the access control policy for a Pub/Sub schema. Returns an empty policy if the resource exists and has no policy set.
@@ -2608,15 +2318,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaGetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaGetIamPolicy-command)
-                    (SchemaService/execute! (SchemaService/->SchemaGetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaGetIamPolicy-command)
-                    (SchemaService/execute! (SchemaService/->SchemaGetIamPolicy [client request]))))
-  ([client project schema]
-   (g/check-return! (:returns SchemaService/SchemaGetIamPolicy-command)
-                    (SchemaService/execute! (SchemaService/->SchemaGetIamPolicy [client project schema])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaGetIamPolicy (vec args))))
 
 (defn list-schema-revisions
   "Lists all schema revisions for the named schema.
@@ -2676,15 +2379,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaListRevisions}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaListRevisions-command)
-                    (SchemaService/execute! (SchemaService/->SchemaListRevisions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaListRevisions-command)
-                    (SchemaService/execute! (SchemaService/->SchemaListRevisions [client request]))))
-  ([client project schema]
-   (g/check-return! (:returns SchemaService/SchemaListRevisions-command)
-                    (SchemaService/execute! (SchemaService/->SchemaListRevisions [client project schema])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaListRevisions (vec args))))
 
 (defn list-schemas
   "Lists schemas in a specified GCP project.
@@ -2746,12 +2442,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaList}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaList-command)
-                    (SchemaService/execute! (SchemaService/->SchemaList [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaList-command)
-                    (SchemaService/execute! (SchemaService/->SchemaList [client request])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaList (vec args))))
 
 (defn rollback-schema
   "Creates a new schema revision that is a copy of the provided revision ID.
@@ -2813,18 +2505,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaRollback}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaRollback-command)
-                    (SchemaService/execute! (SchemaService/->SchemaRollback [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaRollback-command)
-                    (SchemaService/execute! (SchemaService/->SchemaRollback [client request]))))
-  ([client schemaName revisionId]
-   (g/check-return! (:returns SchemaService/SchemaRollback-command)
-                    (SchemaService/execute! (SchemaService/->SchemaRollback [client schemaName revisionId]))))
-  ([client project schema revisionId]
-   (g/check-return! (:returns SchemaService/SchemaRollback-command)
-                    (SchemaService/execute! (SchemaService/->SchemaRollback [client project schema revisionId])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaRollback (vec args))))
 
 (defn set-schema-iam-policy
   "Sets the IAM access control policy on a Pub/Sub schema resource, replacing any existing policy.
@@ -2890,18 +2572,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaSetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaSetIamPolicy-command)
-                    (SchemaService/execute! (SchemaService/->SchemaSetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaSetIamPolicy-command)
-                    (SchemaService/execute! (SchemaService/->SchemaSetIamPolicy [client request]))))
-  ([client schemaName policy]
-   (g/check-return! (:returns SchemaService/SchemaSetIamPolicy-command)
-                    (SchemaService/execute! (SchemaService/->SchemaSetIamPolicy [client schemaName policy]))))
-  ([client project schema policy]
-   (g/check-return! (:returns SchemaService/SchemaSetIamPolicy-command)
-                    (SchemaService/execute! (SchemaService/->SchemaSetIamPolicy [client project schema policy])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaSetIamPolicy (vec args))))
 
 (defn test-schema-iam-permissions
   "Tests whether the caller has the specified IAM permissions on a Pub/Sub schema.
@@ -2963,18 +2635,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaTestIamPermissions}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaTestIamPermissions-command)
-                    (SchemaService/execute! (SchemaService/->SchemaTestIamPermissions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaTestIamPermissions-command)
-                    (SchemaService/execute! (SchemaService/->SchemaTestIamPermissions [client request]))))
-  ([client schemaName permissions]
-   (g/check-return! (:returns SchemaService/SchemaTestIamPermissions-command)
-                    (SchemaService/execute! (SchemaService/->SchemaTestIamPermissions [client schemaName permissions]))))
-  ([client project schema permissions]
-   (g/check-return! (:returns SchemaService/SchemaTestIamPermissions-command)
-                    (SchemaService/execute! (SchemaService/->SchemaTestIamPermissions [client project schema permissions])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaTestIamPermissions (vec args))))
 
 (defn validate-message
   "Validates a message against a Pub/Sub schema.
@@ -3018,12 +2680,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/MessageValidate}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/MessageValidate-command)
-                    (SchemaService/execute! (SchemaService/->MessageValidate [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/MessageValidate-command)
-                    (SchemaService/execute! (SchemaService/->MessageValidate [client request])))))
+  [& args]
+  (g/execute! (SchemaService/->MessageValidate (vec args))))
 
 (defn validate-schema
   "Validates a Pub/Sub schema within the specified project.
@@ -3082,12 +2740,5 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/pubsub/*\\\"\"})
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.pubsub.SchemaService/SchemaValidate}
-  ([cmd]
-   (g/check-return! (:returns SchemaService/SchemaValidate-command)
-                    (SchemaService/execute! (SchemaService/->SchemaValidate [cmd]))))
-  ([client request]
-   (g/check-return! (:returns SchemaService/SchemaValidate-command)
-                    (SchemaService/execute! (SchemaService/->SchemaValidate [client request]))))
-  ([client projectName schema]
-   (g/check-return! (:returns SchemaService/SchemaValidate-command)
-                    (SchemaService/execute! (SchemaService/->SchemaValidate [client projectName schema])))))
+  [& args]
+  (g/execute! (SchemaService/->SchemaValidate (vec args))))

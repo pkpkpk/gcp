@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.logging
-  {:gcp.dev/facade-hash "22c3be12-6487-56b2-8bb7-aaee9c4cbe17"}
+  {:gcp.dev/facade-hash "04eb49c6-e374-54ad-8f9e-64bf03efd6dd"}
   (:refer-clojure :exclude [flush])
   (:require
    [gcp.logging.core :as core]
@@ -65,12 +65,8 @@ See Also:
                   {:query \"create-exclusion\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/ExclusionCreate}
-  ([cmd]
-   (g/check-return! (:returns core/ExclusionCreate-command)
-                    (core/execute! (core/->ExclusionCreate [cmd]))))
-  ([client exclusion]
-   (g/check-return! (:returns core/ExclusionCreate-command)
-                    (core/execute! (core/->ExclusionCreate [client exclusion])))))
+  [& args]
+  (g/execute! (core/->ExclusionCreate (vec args))))
 
 (defn create-metric
   "Creates a new logs-based metric in Cloud Logging.
@@ -114,12 +110,8 @@ See Also:
                   {:query \"create-metric\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/MetricCreate}
-  ([cmd]
-   (g/check-return! (:returns core/MetricCreate-command)
-                    (core/execute! (core/->MetricCreate [cmd]))))
-  ([client metric]
-   (g/check-return! (:returns core/MetricCreate-command)
-                    (core/execute! (core/->MetricCreate [client metric])))))
+  [& args]
+  (g/execute! (core/->MetricCreate (vec args))))
 
 (defn create-sink
   "Creates a new Cloud Logging sink to export log entries to a designated destination such as a BigQuery dataset, Cloud Storage bucket, or Pub/Sub topic.
@@ -165,12 +157,8 @@ See Also:
                   {:query \"create-sink\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/SinkCreate}
-  ([cmd]
-   (g/check-return! (:returns core/SinkCreate-command)
-                    (core/execute! (core/->SinkCreate [cmd]))))
-  ([client sink]
-   (g/check-return! (:returns core/SinkCreate-command)
-                    (core/execute! (core/->SinkCreate [client sink])))))
+  [& args]
+  (g/execute! (core/->SinkCreate (vec args))))
 
 (defn delete-exclusion
   "Deletes the requested exclusion by name.
@@ -210,12 +198,8 @@ See Also:
                   {:query \"delete-exclusion\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/ExclusionDelete}
-  ([cmd]
-   (g/check-return! (:returns core/ExclusionDelete-command)
-                    (core/execute! (core/->ExclusionDelete [cmd]))))
-  ([client name]
-   (g/check-return! (:returns core/ExclusionDelete-command)
-                    (core/execute! (core/->ExclusionDelete [client name])))))
+  [& args]
+  (g/execute! (core/->ExclusionDelete (vec args))))
 
 (defn delete-log
   "Deletes a log and all its log entries for the specified log name and optional destination.
@@ -262,15 +246,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})
   Docs:         https://cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry"
   {:gcp/cmd :gcp.logging/LogDelete}
-  ([cmd]
-   (g/check-return! (:returns core/LogDelete-command)
-                    (core/execute! (core/->LogDelete [cmd]))))
-  ([client log]
-   (g/check-return! (:returns core/LogDelete-command)
-                    (core/execute! (core/->LogDelete [client log]))))
-  ([client log destination]
-   (g/check-return! (:returns core/LogDelete-command)
-                    (core/execute! (core/->LogDelete [client log destination])))))
+  [& args]
+  (g/execute! (core/->LogDelete (vec args))))
 
 (defn delete-metric
   "Deletes the requested logs metric.
@@ -310,12 +287,8 @@ See Also:
                   {:query \"delete-metric\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/MetricDelete}
-  ([cmd]
-   (g/check-return! (:returns core/MetricDelete-command)
-                    (core/execute! (core/->MetricDelete [cmd]))))
-  ([client name]
-   (g/check-return! (:returns core/MetricDelete-command)
-                    (core/execute! (core/->MetricDelete [client name])))))
+  [& args]
+  (g/execute! (core/->MetricDelete (vec args))))
 
 (defn delete-sink
   "Deletes the requested logging sink by name, returning true if deleted or false if not found.
@@ -357,12 +330,8 @@ See Also:
                   {:query \"delete-sink\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/SinkDelete}
-  ([cmd]
-   (g/check-return! (:returns core/SinkDelete-command)
-                    (core/execute! (core/->SinkDelete [cmd]))))
-  ([client name]
-   (g/check-return! (:returns core/SinkDelete-command)
-                    (core/execute! (core/->SinkDelete [client name])))))
+  [& args]
+  (g/execute! (core/->SinkDelete (vec args))))
 
 (defn flush
   "Flushes any pending asynchronous logging writes.
@@ -404,12 +373,8 @@ See Also:
                   {:query \"flush\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/Flush}
-  ([]
-   (g/check-return! (:returns core/Flush-command)
-                    (core/execute! (core/->Flush []))))
-  ([cmd]
-   (g/check-return! (:returns core/Flush-command)
-                    (core/execute! (core/->Flush [cmd])))))
+  [& args]
+  (g/execute! (core/->Flush (vec args))))
 
 (defn get-exclusion
   "Gets the description of an exclusion, or nil if not found.
@@ -450,12 +415,8 @@ See Also:
                   {:query \"get-exclusion\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/ExclusionGet}
-  ([cmd]
-   (g/check-return! (:returns core/ExclusionGet-command)
-                    (core/execute! (core/->ExclusionGet [cmd]))))
-  ([client name]
-   (g/check-return! (:returns core/ExclusionGet-command)
-                    (core/execute! (core/->ExclusionGet [client name])))))
+  [& args]
+  (g/execute! (core/->ExclusionGet (vec args))))
 
 (defn get-flush-severity
   "Gets the severity threshold that triggers automatic flushing of log entries.
@@ -496,12 +457,8 @@ See Also:
                   {:query \"get-flush-severity\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/FlushSeverityGet}
-  ([]
-   (g/check-return! (:returns core/FlushSeverityGet-command)
-                    (core/execute! (core/->FlushSeverityGet []))))
-  ([cmd]
-   (g/check-return! (:returns core/FlushSeverityGet-command)
-                    (core/execute! (core/->FlushSeverityGet [cmd])))))
+  [& args]
+  (g/execute! (core/->FlushSeverityGet (vec args))))
 
 (defn get-metric
   "Retrieves a logging metric by name, returning the metric object or nil if not found.
@@ -543,12 +500,8 @@ See Also:
                   {:query \"get-metric\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/MetricGet}
-  ([cmd]
-   (g/check-return! (:returns core/MetricGet-command)
-                    (core/execute! (core/->MetricGet [cmd]))))
-  ([client name]
-   (g/check-return! (:returns core/MetricGet-command)
-                    (core/execute! (core/->MetricGet [client name])))))
+  [& args]
+  (g/execute! (core/->MetricGet (vec args))))
 
 (defn get-sink
   "Returns the requested logging sink, or nil if not found.
@@ -592,12 +545,8 @@ See Also:
                   {:query \"get-sink\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/SinkGet}
-  ([cmd]
-   (g/check-return! (:returns core/SinkGet-command)
-                    (core/execute! (core/->SinkGet [cmd]))))
-  ([client name]
-   (g/check-return! (:returns core/SinkGet-command)
-                    (core/execute! (core/->SinkGet [client name])))))
+  [& args]
+  (g/execute! (core/->SinkGet (vec args))))
 
 (defn get-write-synchronicity
   "Retrieves current set synchronicity `Synchronicity` of logging writes.
@@ -632,12 +581,8 @@ See Also:
                   {:query \"get-write-synchronicity\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/WriteSynchronicityGet}
-  ([]
-   (g/check-return! (:returns core/WriteSynchronicityGet-command)
-                    (core/execute! (core/->WriteSynchronicityGet []))))
-  ([cmd]
-   (g/check-return! (:returns core/WriteSynchronicityGet-command)
-                    (core/execute! (core/->WriteSynchronicityGet [cmd])))))
+  [& args]
+  (g/execute! (core/->WriteSynchronicityGet (vec args))))
 
 (defn list-MRDs
   "Lists the monitored resource descriptors used by Cloud Logging, returning a paginated Page object.
@@ -685,15 +630,8 @@ See Also:
                   {:query \"list-MRDs\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/MonitoredResourceDescriptorList}
-  ([]
-   (g/check-return! (:returns core/MonitoredResourceDescriptorList-command)
-                    (core/execute! (core/->MonitoredResourceDescriptorList []))))
-  ([cmd]
-   (g/check-return! (:returns core/MonitoredResourceDescriptorList-command)
-                    (core/execute! (core/->MonitoredResourceDescriptorList [cmd]))))
-  ([client opts]
-   (g/check-return! (:returns core/MonitoredResourceDescriptorList-command)
-                    (core/execute! (core/->MonitoredResourceDescriptorList [client opts])))))
+  [& args]
+  (g/execute! (core/->MonitoredResourceDescriptorList (vec args))))
 
 (defn list-exclusions
   "Lists logging exclusions with optional pagination support.
@@ -741,15 +679,8 @@ See Also:
                   {:query \"list-exclusions\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/ExclusionList}
-  ([]
-   (g/check-return! (:returns core/ExclusionList-command)
-                    (core/execute! (core/->ExclusionList []))))
-  ([cmd]
-   (g/check-return! (:returns core/ExclusionList-command)
-                    (core/execute! (core/->ExclusionList [cmd]))))
-  ([client opts]
-   (g/check-return! (:returns core/ExclusionList-command)
-                    (core/execute! (core/->ExclusionList [client opts])))))
+  [& args]
+  (g/execute! (core/->ExclusionList (vec args))))
 
 (defn list-log-entries
   "Lists log entries across projects, folders, or organizations, returning a Page object for consuming paginated results.
@@ -806,15 +737,8 @@ See Also:
                   {:query \"list-log-entries\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/LogEntryList}
-  ([]
-   (g/check-return! (:returns core/LogEntryList-command)
-                    (core/execute! (core/->LogEntryList []))))
-  ([cmd]
-   (g/check-return! (:returns core/LogEntryList-command)
-                    (core/execute! (core/->LogEntryList [cmd]))))
-  ([client opts]
-   (g/check-return! (:returns core/LogEntryList-command)
-                    (core/execute! (core/->LogEntryList [client opts])))))
+  [& args]
+  (g/execute! (core/->LogEntryList (vec args))))
 
 (defn list-logs
   "Lists the log names from GCP Cloud Logging, returning a paginated Page object.
@@ -864,15 +788,8 @@ See Also:
                   {:query \"list-logs\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/LogList}
-  ([]
-   (g/check-return! (:returns core/LogList-command)
-                    (core/execute! (core/->LogList []))))
-  ([cmd]
-   (g/check-return! (:returns core/LogList-command)
-                    (core/execute! (core/->LogList [cmd]))))
-  ([client opts]
-   (g/check-return! (:returns core/LogList-command)
-                    (core/execute! (core/->LogList [client opts])))))
+  [& args]
+  (g/execute! (core/->LogList (vec args))))
 
 (defn list-metrics
   "Lists the metrics with optional pagination support, returning a Page object.
@@ -924,15 +841,8 @@ See Also:
                   {:query \"list-metrics\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/MetricList}
-  ([]
-   (g/check-return! (:returns core/MetricList-command)
-                    (core/execute! (core/->MetricList []))))
-  ([cmd]
-   (g/check-return! (:returns core/MetricList-command)
-                    (core/execute! (core/->MetricList [cmd]))))
-  ([client opts]
-   (g/check-return! (:returns core/MetricList-command)
-                    (core/execute! (core/->MetricList [client opts])))))
+  [& args]
+  (g/execute! (core/->MetricList (vec args))))
 
 (defn list-sinks
   "Lists Cloud Logging sinks for a project. Returns a paginated result set of sinks.
@@ -985,15 +895,8 @@ See Also:
                   {:query \"list-sinks\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/SinkList}
-  ([]
-   (g/check-return! (:returns core/SinkList-command)
-                    (core/execute! (core/->SinkList []))))
-  ([cmd]
-   (g/check-return! (:returns core/SinkList-command)
-                    (core/execute! (core/->SinkList [cmd]))))
-  ([client opts]
-   (g/check-return! (:returns core/SinkList-command)
-                    (core/execute! (core/->SinkList [client opts])))))
+  [& args]
+  (g/execute! (core/->SinkList (vec args))))
 
 (defn populate-metadata
   "Populates empty metadata fields (such as HTTP request, trace, span, and source location) on a collection of log entries.
@@ -1039,15 +942,8 @@ See Also:
                   {:query \"populate-metadata\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/PopulateMetadata}
-  ([cmd]
-   (g/check-return! (:returns core/PopulateMetadata-command)
-                    (core/execute! (core/->PopulateMetadata [cmd]))))
-  ([entries resource exclusionPaths]
-   (g/check-return! (:returns core/PopulateMetadata-command)
-                    (core/execute! (core/->PopulateMetadata [entries resource exclusionPaths]))))
-  ([client entries resource exclusionPaths]
-   (g/check-return! (:returns core/PopulateMetadata-command)
-                    (core/execute! (core/->PopulateMetadata [client entries resource exclusionPaths])))))
+  [& args]
+  (g/execute! (core/->PopulateMetadata (vec args))))
 
 (defn set-flush-severity
   "Sets the minimum severity level that triggers an immediate asynchronous log flush.
@@ -1095,12 +991,8 @@ See Also:
                   {:query \"set-flush-severity\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/FlushSeveritySet}
-  ([cmd]
-   (g/check-return! (:returns core/FlushSeveritySet-command)
-                    (core/execute! (core/->FlushSeveritySet [cmd]))))
-  ([client severity]
-   (g/check-return! (:returns core/FlushSeveritySet-command)
-                    (core/execute! (core/->FlushSeveritySet [client severity])))))
+  [& args]
+  (g/execute! (core/->FlushSeveritySet (vec args))))
 
 (defn set-write-synchronicity
   "Sets synchronicity `Synchronicity` of logging writes, defaults to asynchronous.
@@ -1137,12 +1029,8 @@ See Also:
                   {:query \"set-write-synchronicity\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/WriteSynchronicitySet}
-  ([cmd]
-   (g/check-return! (:returns core/WriteSynchronicitySet-command)
-                    (core/execute! (core/->WriteSynchronicitySet [cmd]))))
-  ([client synchronicity]
-   (g/check-return! (:returns core/WriteSynchronicitySet-command)
-                    (core/execute! (core/->WriteSynchronicitySet [client synchronicity])))))
+  [& args]
+  (g/execute! (core/->WriteSynchronicitySet (vec args))))
 
 (defn tail-log-entries
   "Sends a request to stream fresh log entries, returning a stream object to iterate through the results.
@@ -1198,15 +1086,8 @@ See Also:
                   {:query \"tail-log-entries\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/LogEntryTail}
-  ([]
-   (g/check-return! (:returns core/LogEntryTail-command)
-                    (core/execute! (core/->LogEntryTail []))))
-  ([cmd]
-   (g/check-return! (:returns core/LogEntryTail-command)
-                    (core/execute! (core/->LogEntryTail [cmd]))))
-  ([client opts]
-   (g/check-return! (:returns core/LogEntryTail-command)
-                    (core/execute! (core/->LogEntryTail [client opts])))))
+  [& args]
+  (g/execute! (core/->LogEntryTail (vec args))))
 
 (defn update-exclusion
   "Updates one or more properties of an existing log exclusion.
@@ -1255,12 +1136,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})
   Docs:         https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.exclusions/patch"
   {:gcp/cmd :gcp.logging/ExclusionUpdate}
-  ([cmd]
-   (g/check-return! (:returns core/ExclusionUpdate-command)
-                    (core/execute! (core/->ExclusionUpdate [cmd]))))
-  ([client exclusion]
-   (g/check-return! (:returns core/ExclusionUpdate-command)
-                    (core/execute! (core/->ExclusionUpdate [client exclusion])))))
+  [& args]
+  (g/execute! (core/->ExclusionUpdate (vec args))))
 
 (defn update-metric
   "Updates a logs-based metric or creates one if it does not exist.
@@ -1303,12 +1180,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})
   Docs:         https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.metrics/update"
   {:gcp/cmd :gcp.logging/MetricUpdate}
-  ([cmd]
-   (g/check-return! (:returns core/MetricUpdate-command)
-                    (core/execute! (core/->MetricUpdate [cmd]))))
-  ([client metric]
-   (g/check-return! (:returns core/MetricUpdate-command)
-                    (core/execute! (core/->MetricUpdate [client metric])))))
+  [& args]
+  (g/execute! (core/->MetricUpdate (vec args))))
 
 (defn update-sink
   "Updates an existing Cloud Logging sink with new destination or filter settings. Throws a LoggingException if the sink does not exist.
@@ -1364,12 +1237,8 @@ See Also:
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})
   Docs:         https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.sinks/update"
   {:gcp/cmd :gcp.logging/SinkUpdate}
-  ([cmd]
-   (g/check-return! (:returns core/SinkUpdate-command)
-                    (core/execute! (core/->SinkUpdate [cmd]))))
-  ([client sink]
-   (g/check-return! (:returns core/SinkUpdate-command)
-                    (core/execute! (core/->SinkUpdate [client sink])))))
+  [& args]
+  (g/execute! (core/->SinkUpdate (vec args))))
 
 (defn write
   "Sends one or more log entries to Cloud Logging, optionally specifying a client, write options, or log name.
@@ -1413,12 +1282,5 @@ See Also:
                   {:query \"write\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/logging/*\\\"\"})"
   {:gcp/cmd :gcp.logging/LogEntryWrite}
-  ([cmd]
-   (g/check-return! (:returns core/LogEntryWrite-command)
-                    (core/execute! (core/->LogEntryWrite [cmd]))))
-  ([client entries]
-   (g/check-return! (:returns core/LogEntryWrite-command)
-                    (core/execute! (core/->LogEntryWrite [client entries]))))
-  ([client entries opts]
-   (g/check-return! (:returns core/LogEntryWrite-command)
-                    (core/execute! (core/->LogEntryWrite [client entries opts])))))
+  [& args]
+  (g/execute! (core/->LogEntryWrite (vec args))))

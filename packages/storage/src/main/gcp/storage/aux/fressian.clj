@@ -6,7 +6,7 @@
    [gcp.storage :as storage])
   (:import
    (com.google.cloud WriteChannel)
-   (com.google.cloud.storage BlobId BlobInfo Storage$BlobWriteOption)
+   (com.google.cloud.storage Blob BlobId BlobInfo Storage Storage$BlobWriteOption)
    (com.google.common.hash Hasher Hashing)
    (java.io Closeable OutputStream)
    (java.nio ByteBuffer)
@@ -57,7 +57,7 @@
   ([client bucket-name object-name opts]
    (when (some? opts)
      (g/strict! :gcp.storage.aux.fressian/write-options opts))
-   (let [storage-client (or client (storage/client))
+   (let [^Storage storage-client (or client (storage/client))
          blob-id        (BlobId/of bucket-name object-name)
          blob-info      (cond-> (BlobInfo/newBuilder blob-id)
                           (:contentType opts) (.setContentType ^String (:contentType opts))
@@ -89,8 +89,8 @@
       (.close write-channel))))
 
 (defn- get-remote-crc32c
-  [client bucket-name object-name]
-  (let [blob (.get client (BlobId/of bucket-name object-name))]
+  [^Storage client bucket-name object-name]
+  (let [^Blob blob (.get client (BlobId/of bucket-name object-name))]
     (when blob
       (.getCrc32cToHexString blob))))
 

@@ -7,7 +7,7 @@
    [jsonista.core :as j])
   (:import
    (java.io BufferedReader ByteArrayInputStream ByteArrayOutputStream InputStream InputStreamReader PushbackInputStream)
-   (java.nio.channels Channels)
+   (java.nio.channels Channels ReadableByteChannel)
    (java.nio.charset StandardCharsets)
    (java.util.zip GZIPInputStream ZipException)))
 
@@ -32,7 +32,7 @@
   ([bucket file]
    (open-blob-input-stream nil bucket file))
   ([client bucket file]
-   (Channels/newInputStream (reader* client bucket file))))
+   (Channels/newInputStream ^ReadableByteChannel (reader* client bucket file))))
 
 (defn- maybe-gzip-stream
   "Peeks the first 2 bytes of `in` for the GZIP magic header (0x1f 0x8b) and wraps

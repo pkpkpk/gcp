@@ -211,7 +211,7 @@
 
 (g/include-registry! "gcp.logging.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 ;; Exclusions
@@ -233,7 +233,7 @@
                              :exclusion exclusion}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/ExclusionCreate [{:keys [logging exclusion]}]
+(defmethod g/-execute! :gcp.logging/ExclusionCreate [{:keys [logging exclusion]}]
   (Exclusion/to-edn (.create (client logging) (Exclusion/from-edn exclusion))))
 
 (def ExclusionGet-arities
@@ -253,7 +253,7 @@
                              :name name}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/ExclusionGet [{:keys [logging name]}]
+(defmethod g/-execute! :gcp.logging/ExclusionGet [{:keys [logging name]}]
   (Exclusion/to-edn (.getExclusion (client logging) name)))
 
 (def ExclusionUpdate-arities
@@ -273,7 +273,7 @@
                              :exclusion exclusion}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/ExclusionUpdate [{:keys [logging exclusion]}]
+(defmethod g/-execute! :gcp.logging/ExclusionUpdate [{:keys [logging exclusion]}]
   (Exclusion/to-edn (.update (client logging) (Exclusion/from-edn exclusion))))
 
 (def ExclusionDelete-arities
@@ -293,7 +293,7 @@
                              :name name}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/ExclusionDelete [{:keys [logging name]}]
+(defmethod g/-execute! :gcp.logging/ExclusionDelete [{:keys [logging name]}]
   (.deleteExclusion (client logging) name))
 
 (def ExclusionList-arities
@@ -315,7 +315,7 @@
                       client (assoc :logging client)
                       opts   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.logging/ExclusionList [{:keys [logging opts]}]
+(defmethod g/-execute! :gcp.logging/ExclusionList [{:keys [logging opts]}]
   (let [res (.listExclusions (client logging) (L/ListOption-Array-from-edn opts))]
     (map Exclusion/to-edn (.iterateAll res))))
 
@@ -339,7 +339,7 @@
                              :metric metric}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/MetricCreate [{:keys [logging metric]}]
+(defmethod g/-execute! :gcp.logging/MetricCreate [{:keys [logging metric]}]
   (MetricInfo/to-edn (.create (client logging) (MetricInfo/from-edn metric))))
 
 (def MetricGet-arities
@@ -359,7 +359,7 @@
                              :name name}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/MetricGet [{:keys [logging name]}]
+(defmethod g/-execute! :gcp.logging/MetricGet [{:keys [logging name]}]
   (MetricInfo/to-edn (.getMetric (client logging) name)))
 
 (def MetricUpdate-arities
@@ -379,7 +379,7 @@
                              :metric metric}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/MetricUpdate [{:keys [logging metric]}]
+(defmethod g/-execute! :gcp.logging/MetricUpdate [{:keys [logging metric]}]
   (MetricInfo/to-edn (.update (client logging) (MetricInfo/from-edn metric))))
 
 (def MetricDelete-arities
@@ -399,7 +399,7 @@
                              :name name}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/MetricDelete [{:keys [logging name]}]
+(defmethod g/-execute! :gcp.logging/MetricDelete [{:keys [logging name]}]
   (.deleteMetric (client logging) name))
 
 (def MetricList-arities
@@ -421,7 +421,7 @@
                       client (assoc :logging client)
                       opts   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.logging/MetricList [{:keys [logging opts]}]
+(defmethod g/-execute! :gcp.logging/MetricList [{:keys [logging opts]}]
   (let [res (.listMetrics (client logging) (L/ListOption-Array-from-edn opts))]
     (map MetricInfo/to-edn (.iterateAll res))))
 
@@ -445,7 +445,7 @@
                              :sink sink}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/SinkCreate [{:keys [logging sink]}]
+(defmethod g/-execute! :gcp.logging/SinkCreate [{:keys [logging sink]}]
   (SinkInfo/to-edn (.create (client logging) (SinkInfo/from-edn sink))))
 
 (def SinkGet-arities
@@ -465,7 +465,7 @@
                              :name name}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/SinkGet [{:keys [logging name]}]
+(defmethod g/-execute! :gcp.logging/SinkGet [{:keys [logging name]}]
   (SinkInfo/to-edn (.getSink (client logging) name)))
 
 (def SinkUpdate-arities
@@ -485,7 +485,7 @@
                              :sink sink}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/SinkUpdate [{:keys [logging sink]}]
+(defmethod g/-execute! :gcp.logging/SinkUpdate [{:keys [logging sink]}]
   (SinkInfo/to-edn (.update (client logging) (SinkInfo/from-edn sink))))
 
 (def SinkDelete-arities
@@ -505,7 +505,7 @@
                              :name name}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/SinkDelete [{:keys [logging name]}]
+(defmethod g/-execute! :gcp.logging/SinkDelete [{:keys [logging name]}]
   (.deleteSink (client logging) name))
 
 (def SinkList-arities
@@ -527,7 +527,7 @@
                       client (assoc :logging client)
                       opts   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.logging/SinkList [{:keys [logging opts]}]
+(defmethod g/-execute! :gcp.logging/SinkList [{:keys [logging opts]}]
   (let [res (.listSinks (client logging) (L/ListOption-Array-from-edn opts))]
     (map SinkInfo/to-edn (.iterateAll res))))
 
@@ -555,7 +555,7 @@
                       client      (assoc :logging client)
                       destination (assoc :destination destination))))})
 
-(defmethod execute! :gcp.logging/LogDelete [{:keys [logging log destination]}]
+(defmethod g/-execute! :gcp.logging/LogDelete [{:keys [logging log destination]}]
   (if destination
     (.deleteLog (client logging) (g/coerce :string log) (LogDestinationName/from-edn destination))
     (.deleteLog (client logging) log)))
@@ -579,7 +579,7 @@
                       client (assoc :logging client)
                       opts   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.logging/LogList [{:keys [logging opts]}]
+(defmethod g/-execute! :gcp.logging/LogList [{:keys [logging opts]}]
   (let [res (.listLogs (client logging) (L/ListOption-Array-from-edn opts))]
     (seq (.iterateAll res))))
 
@@ -602,7 +602,7 @@
                       client (assoc :logging client)
                       opts   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.logging/LogEntryList [{:keys [logging opts]}]
+(defmethod g/-execute! :gcp.logging/LogEntryList [{:keys [logging opts]}]
   (let [res (.listLogEntries (client logging) (L/EntryListOption-Array-from-edn opts))]
     (map LogEntry/to-edn (.iterateAll res))))
 
@@ -627,7 +627,7 @@
                       client (assoc :logging client)
                       opts   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.logging/LogEntryWrite [{:keys [logging entries opts]}]
+(defmethod g/-execute! :gcp.logging/LogEntryWrite [{:keys [logging entries opts]}]
   (.write (client logging)
           (map LogEntry/from-edn entries)
           (L/WriteOption-Array-from-edn opts)))
@@ -651,7 +651,7 @@
                       client (assoc :logging client)
                       opts   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.logging/LogEntryTail [{:keys [logging opts]}]
+(defmethod g/-execute! :gcp.logging/LogEntryTail [{:keys [logging opts]}]
   (.tailLogEntries (client logging) (L/TailOption-Array-from-edn opts)))
 
 (def MonitoredResourceDescriptorList-arities
@@ -673,7 +673,7 @@
                       client (assoc :logging client)
                       opts   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.logging/MonitoredResourceDescriptorList [{:keys [logging opts]}]
+(defmethod g/-execute! :gcp.logging/MonitoredResourceDescriptorList [{:keys [logging opts]}]
   (let [res (.listMonitoredResourceDescriptors (client logging) (L/ListOption-Array-from-edn opts))]
     (map cloud/MonitoredResourceDescriptor-to-edn (.iterateAll res))))
 
@@ -702,7 +702,7 @@
                              :exclusionPaths exclusionPaths}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/PopulateMetadata [{:keys [logging entries resource exclusionPaths]}]
+(defmethod g/-execute! :gcp.logging/PopulateMetadata [{:keys [logging entries resource exclusionPaths]}]
   (map LogEntry/to-edn
        (.populateMetadata (client logging)
                           (map LogEntry/from-edn entries)
@@ -728,7 +728,7 @@
                     (cond-> {:op :gcp.logging/Flush}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/Flush [{:keys [logging]}]
+(defmethod g/-execute! :gcp.logging/Flush [{:keys [logging]}]
   (.flush (client logging)))
 
 (def FlushSeverityGet-arities
@@ -747,7 +747,7 @@
                     (cond-> {:op :gcp.logging/FlushSeverityGet}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/FlushSeverityGet [{:keys [logging]}]
+(defmethod g/-execute! :gcp.logging/FlushSeverityGet [{:keys [logging]}]
   (.name (.getFlushSeverity (client logging))))
 
 (def FlushSeveritySet-arities
@@ -767,7 +767,7 @@
                              :severity severity}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/FlushSeveritySet [{:keys [logging severity]}]
+(defmethod g/-execute! :gcp.logging/FlushSeveritySet [{:keys [logging severity]}]
   (.setFlushSeverity (client logging) (Severity/valueOf severity)))
 
 (def WriteSynchronicityGet-arities
@@ -786,7 +786,7 @@
                     (cond-> {:op :gcp.logging/WriteSynchronicityGet}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/WriteSynchronicityGet [{:keys [logging]}]
+(defmethod g/-execute! :gcp.logging/WriteSynchronicityGet [{:keys [logging]}]
   (.name (.getWriteSynchronicity (client logging))))
 
 (def WriteSynchronicitySet-arities
@@ -806,5 +806,5 @@
                              :synchronicity synchronicity}
                       client (assoc :logging client))))})
 
-(defmethod execute! :gcp.logging/WriteSynchronicitySet [{:keys [logging synchronicity]}]
+(defmethod g/-execute! :gcp.logging/WriteSynchronicitySet [{:keys [logging synchronicity]}]
   (.setWriteSynchronicity (client logging) (Synchronicity/valueOf synchronicity)))

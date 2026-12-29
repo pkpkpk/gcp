@@ -322,7 +322,7 @@
 
 (g/include-registry! "gcp.storage-control.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateAnywhereCacheAsync
@@ -345,7 +345,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/CreateAnywhereCacheAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/CreateAnywhereCacheAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createAnywhereCacheAsync cli (CreateAnywhereCacheRequest/from-edn request))
@@ -373,7 +373,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/CreateFolder [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/CreateFolder [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createFolder cli (CreateFolderRequest/from-edn request))]
     (Folder/to-edn response)))
@@ -399,7 +399,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/CreateManagedFolder [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/CreateManagedFolder [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createManagedFolder cli (CreateManagedFolderRequest/from-edn request))]
     (ManagedFolder/to-edn response)))
@@ -425,7 +425,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/CreateRapidCacheAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/CreateRapidCacheAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createRapidCacheAsync cli (CreateRapidCacheRequest/from-edn request))
@@ -453,7 +453,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/DeleteFolder [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/DeleteFolder [{c :client :keys [request]}]
   (let [cli (client c)
         response (.deleteFolder cli (DeleteFolderRequest/from-edn request))]
     nil))
@@ -479,7 +479,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/DeleteFolderRecursiveAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/DeleteFolderRecursiveAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteFolderRecursiveAsync cli (DeleteFolderRecursiveRequest/from-edn request))
@@ -507,7 +507,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/DeleteManagedFolder [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/DeleteManagedFolder [{c :client :keys [request]}]
   (let [cli (client c)
         response (.deleteManagedFolder cli (DeleteManagedFolderRequest/from-edn request))]
     nil))
@@ -533,7 +533,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/DisableAnywhereCache [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/DisableAnywhereCache [{c :client :keys [request]}]
   (let [cli (client c)
         response (.disableAnywhereCache cli (DisableAnywhereCacheRequest/from-edn request))]
     (AnywhereCache/to-edn response)))
@@ -559,7 +559,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/DisableRapidCacheAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/DisableRapidCacheAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.disableRapidCacheAsync cli (DisableRapidCacheRequest/from-edn request))
@@ -587,7 +587,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetAnywhereCache [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetAnywhereCache [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getAnywhereCache cli (GetAnywhereCacheRequest/from-edn request))]
     (AnywhereCache/to-edn response)))
@@ -613,7 +613,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetFolder [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetFolder [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getFolder cli (GetFolderRequest/from-edn request))]
     (Folder/to-edn response)))
@@ -639,7 +639,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetFolderIntelligenceConfig [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetFolderIntelligenceConfig [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getFolderIntelligenceConfig cli (GetFolderIntelligenceConfigRequest/from-edn request))]
     (IntelligenceConfig/to-edn response)))
@@ -665,7 +665,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIamPolicy cli (iam/GetIamPolicyRequest-from-edn request))]
     (iam/Policy-to-edn response)))
@@ -691,7 +691,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetIntelligenceFinding [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetIntelligenceFinding [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIntelligenceFinding cli (GetIntelligenceFindingRequest/from-edn request))]
     (IntelligenceFinding/to-edn response)))
@@ -717,7 +717,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetIntelligenceFindingRevision [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetIntelligenceFindingRevision [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIntelligenceFindingRevision cli (GetIntelligenceFindingRevisionRequest/from-edn request))]
     (IntelligenceFindingRevision/to-edn response)))
@@ -743,7 +743,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetManagedFolder [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetManagedFolder [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getManagedFolder cli (GetManagedFolderRequest/from-edn request))]
     (ManagedFolder/to-edn response)))
@@ -769,7 +769,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetOrganizationIntelligenceConfig [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetOrganizationIntelligenceConfig [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getOrganizationIntelligenceConfig cli (GetOrganizationIntelligenceConfigRequest/from-edn request))]
     (IntelligenceConfig/to-edn response)))
@@ -795,7 +795,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetProjectIntelligenceConfig [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetProjectIntelligenceConfig [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getProjectIntelligenceConfig cli (GetProjectIntelligenceConfigRequest/from-edn request))]
     (IntelligenceConfig/to-edn response)))
@@ -821,7 +821,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetRapidCache [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetRapidCache [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getRapidCache cli (GetRapidCacheRequest/from-edn request))]
     (RapidCache/to-edn response)))
@@ -847,7 +847,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/GetStorageLayout [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/GetStorageLayout [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getStorageLayout cli (GetStorageLayoutRequest/from-edn request))]
     (StorageLayout/to-edn response)))
@@ -873,7 +873,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/ListAnywhereCaches [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/ListAnywhereCaches [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listAnywhereCaches cli (ListAnywhereCachesRequest/from-edn request))]
     (map AnywhereCache/to-edn (seq (.iterateAll response)))))
@@ -899,7 +899,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/ListFolders [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/ListFolders [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listFolders cli (ListFoldersRequest/from-edn request))]
     (map Folder/to-edn (seq (.iterateAll response)))))
@@ -925,7 +925,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/ListIntelligenceFindingRevisions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/ListIntelligenceFindingRevisions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listIntelligenceFindingRevisions cli (ListIntelligenceFindingRevisionsRequest/from-edn request))]
     (map IntelligenceFindingRevision/to-edn (seq (.iterateAll response)))))
@@ -951,7 +951,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/ListIntelligenceFindings [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/ListIntelligenceFindings [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listIntelligenceFindings cli (ListIntelligenceFindingsRequest/from-edn request))]
     (map IntelligenceFinding/to-edn (seq (.iterateAll response)))))
@@ -977,7 +977,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/ListManagedFolders [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/ListManagedFolders [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listManagedFolders cli (ListManagedFoldersRequest/from-edn request))]
     (map ManagedFolder/to-edn (seq (.iterateAll response)))))
@@ -1003,7 +1003,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/ListRapidCaches [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/ListRapidCaches [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listRapidCaches cli (ListRapidCachesRequest/from-edn request))]
     (map RapidCache/to-edn (seq (.iterateAll response)))))
@@ -1029,7 +1029,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/PauseAnywhereCache [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/PauseAnywhereCache [{c :client :keys [request]}]
   (let [cli (client c)
         response (.pauseAnywhereCache cli (PauseAnywhereCacheRequest/from-edn request))]
     (AnywhereCache/to-edn response)))
@@ -1055,7 +1055,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/RenameFolderAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/RenameFolderAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.renameFolderAsync cli (RenameFolderRequest/from-edn request))
@@ -1083,7 +1083,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/ResumeAnywhereCache [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/ResumeAnywhereCache [{c :client :keys [request]}]
   (let [cli (client c)
         response (.resumeAnywhereCache cli (ResumeAnywhereCacheRequest/from-edn request))]
     (AnywhereCache/to-edn response)))
@@ -1109,7 +1109,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/SetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/SetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.setIamPolicy cli (iam/SetIamPolicyRequest-from-edn request))]
     (iam/Policy-to-edn response)))
@@ -1135,7 +1135,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/SummarizeIntelligenceFindings [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/SummarizeIntelligenceFindings [{c :client :keys [request]}]
   (let [cli (client c)
         response (.summarizeIntelligenceFindings cli (SummarizeIntelligenceFindingsRequest/from-edn request))]
     (map FindingSummary/to-edn (seq (.iterateAll response)))))
@@ -1161,7 +1161,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/TestIamPermissions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/TestIamPermissions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.testIamPermissions cli (iam/TestIamPermissionsRequest-from-edn request))]
     (iam/TestIamPermissionsResponse-to-edn response)))
@@ -1187,7 +1187,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/UpdateAnywhereCacheAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/UpdateAnywhereCacheAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.updateAnywhereCacheAsync cli (UpdateAnywhereCacheRequest/from-edn request))
@@ -1215,7 +1215,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/UpdateFolderIntelligenceConfig [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/UpdateFolderIntelligenceConfig [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateFolderIntelligenceConfig cli (UpdateFolderIntelligenceConfigRequest/from-edn request))]
     (IntelligenceConfig/to-edn response)))
@@ -1241,7 +1241,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/UpdateManagedFolder [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/UpdateManagedFolder [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateManagedFolder cli (UpdateManagedFolderRequest/from-edn request))]
     (ManagedFolder/to-edn response)))
@@ -1267,7 +1267,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/UpdateOrganizationIntelligenceConfig [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/UpdateOrganizationIntelligenceConfig [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateOrganizationIntelligenceConfig cli (UpdateOrganizationIntelligenceConfigRequest/from-edn request))]
     (IntelligenceConfig/to-edn response)))
@@ -1293,7 +1293,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/UpdateProjectIntelligenceConfig [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/UpdateProjectIntelligenceConfig [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateProjectIntelligenceConfig cli (UpdateProjectIntelligenceConfigRequest/from-edn request))]
     (IntelligenceConfig/to-edn response)))
@@ -1319,7 +1319,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/UpdateRapidCacheAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/UpdateRapidCacheAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.updateRapidCacheAsync cli (UpdateRapidCacheRequest/from-edn request))
@@ -1347,7 +1347,7 @@
                              :request request}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage-control.core/ViewObjectFullContext [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.storage-control.core/ViewObjectFullContext [{c :client :keys [request]}]
   (let [cli (client c)
         response (.viewObjectFullContext cli (ViewObjectFullContextRequest/from-edn request))]
     (ObjectFullContext/to-edn response)))

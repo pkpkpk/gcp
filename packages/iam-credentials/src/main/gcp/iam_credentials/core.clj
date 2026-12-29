@@ -66,7 +66,7 @@
 
 (g/include-registry! "gcp.iam-credentials.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! GenerateAccessToken
@@ -95,7 +95,7 @@
                                :request (or request {:name name :scope scope})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-credentials.core/GenerateAccessToken [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-credentials.core/GenerateAccessToken [{c :client :keys [request]}]
   (let [cli (client c)
         response (.generateAccessToken cli (GenerateAccessTokenRequest/from-edn request))]
     (GenerateAccessTokenResponse/to-edn response)))
@@ -127,7 +127,7 @@
                                :request (or request {:name name :audience audience})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-credentials.core/GenerateIdToken [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-credentials.core/GenerateIdToken [{c :client :keys [request]}]
   (let [cli (client c)
         response (.generateIdToken cli (GenerateIdTokenRequest/from-edn request))]
     (GenerateIdTokenResponse/to-edn response)))
@@ -159,7 +159,7 @@
                                :request (or request {:name name :payload payload})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-credentials.core/SignBlob [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-credentials.core/SignBlob [{c :client :keys [request]}]
   (let [cli (client c)
         response (.signBlob cli (SignBlobRequest/from-edn request))]
     (SignBlobResponse/to-edn response)))
@@ -191,7 +191,7 @@
                                :request (or request {:name name :payload payload})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-credentials.core/SignJwt [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-credentials.core/SignJwt [{c :client :keys [request]}]
   (let [cli (client c)
         response (.signJwt cli (SignJwtRequest/from-edn request))]
     (SignJwtResponse/to-edn response)))

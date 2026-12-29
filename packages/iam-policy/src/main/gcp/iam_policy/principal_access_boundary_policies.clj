@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.principal-access-boundary-policies
-  {:gcp.dev/facade-hash "0fe5201f-baae-56d9-a772-701fb544f651"}
+  {:gcp.dev/facade-hash "2269ee13-6d6c-5e59-b5c7-50097f49f0fb"}
   (:require
    [gcp.iam-policy.principal-access-boundary-policies.core :as core]
    [gcp.global :as g]
@@ -71,12 +71,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync}
-  ([cmd]
-   (g/check-return! (:returns core/CreatePrincipalAccessBoundaryPolicyAsync-command)
-                    (core/execute! (core/->CreatePrincipalAccessBoundaryPolicyAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreatePrincipalAccessBoundaryPolicyAsync-command)
-                    (core/execute! (core/->CreatePrincipalAccessBoundaryPolicyAsync [client request])))))
+  [& args]
+  (g/execute! (core/->CreatePrincipalAccessBoundaryPolicyAsync (vec args))))
 
 (defn delete-principal-access-boundary-policy-async
   "Deletes a principal access boundary policy asynchronously, returning a wrapped OperationFuture (@fut yields nil).
@@ -127,12 +123,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync}
-  ([cmd]
-   (g/check-return! (:returns core/DeletePrincipalAccessBoundaryPolicyAsync-command)
-                    (core/execute! (core/->DeletePrincipalAccessBoundaryPolicyAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeletePrincipalAccessBoundaryPolicyAsync-command)
-                    (core/execute! (core/->DeletePrincipalAccessBoundaryPolicyAsync [client request])))))
+  [& args]
+  (g/execute! (core/->DeletePrincipalAccessBoundaryPolicyAsync (vec args))))
 
 (defn get-principal-access-boundary-policy
   "Gets a principal access boundary policy.
@@ -176,12 +168,8 @@ See Also:
                 (gcp.global/explain :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/GetPrincipalAccessBoundaryPolicy-command)
-                    (core/execute! (core/->GetPrincipalAccessBoundaryPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetPrincipalAccessBoundaryPolicy-command)
-                    (core/execute! (core/->GetPrincipalAccessBoundaryPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->GetPrincipalAccessBoundaryPolicy (vec args))))
 
 (defn list-principal-access-boundary-policies
   "Lists principal access boundary policies for a given parent resource.
@@ -226,12 +214,8 @@ See Also:
                 (gcp.global/explain :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies}
-  ([cmd]
-   (g/check-return! (:returns core/ListPrincipalAccessBoundaryPolicies-command)
-                    (core/execute! (core/->ListPrincipalAccessBoundaryPolicies [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListPrincipalAccessBoundaryPolicies-command)
-                    (core/execute! (core/->ListPrincipalAccessBoundaryPolicies [client request])))))
+  [& args]
+  (g/execute! (core/->ListPrincipalAccessBoundaryPolicies (vec args))))
 
 (defn search-principal-access-boundary-policy-bindings
   "Returns all policy bindings that bind a specific principal access boundary policy if the user has searchPolicyBindings permission.
@@ -277,12 +261,8 @@ See Also:
                 (gcp.global/explain :gcp.iam-policy.principal-access-boundary-policies.core/SearchPrincipalAccessBoundaryPolicyBindings <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/SearchPrincipalAccessBoundaryPolicyBindings}
-  ([cmd]
-   (g/check-return! (:returns core/SearchPrincipalAccessBoundaryPolicyBindings-command)
-                    (core/execute! (core/->SearchPrincipalAccessBoundaryPolicyBindings [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/SearchPrincipalAccessBoundaryPolicyBindings-command)
-                    (core/execute! (core/->SearchPrincipalAccessBoundaryPolicyBindings [client request])))))
+  [& args]
+  (g/execute! (core/->SearchPrincipalAccessBoundaryPolicyBindings (vec args))))
 
 (defn update-principal-access-boundary-policy-async
   "Updates a principal access boundary policy asynchronously, returning a wrapped OperationFuture that yields the updated policy as EDN on @fut.
@@ -327,9 +307,5 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync}
-  ([cmd]
-   (g/check-return! (:returns core/UpdatePrincipalAccessBoundaryPolicyAsync-command)
-                    (core/execute! (core/->UpdatePrincipalAccessBoundaryPolicyAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdatePrincipalAccessBoundaryPolicyAsync-command)
-                    (core/execute! (core/->UpdatePrincipalAccessBoundaryPolicyAsync [client request])))))
+  [& args]
+  (g/execute! (core/->UpdatePrincipalAccessBoundaryPolicyAsync (vec args))))

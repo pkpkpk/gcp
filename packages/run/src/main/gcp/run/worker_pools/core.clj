@@ -89,7 +89,7 @@
 
 (g/include-registry! "gcp.run.worker-pools.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateWorkerPoolAsync
@@ -115,7 +115,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.worker-pools.core/CreateWorkerPoolAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.worker-pools.core/CreateWorkerPoolAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createWorkerPoolAsync cli (CreateWorkerPoolRequest/from-edn request))
@@ -148,7 +148,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.worker-pools.core/DeleteWorkerPoolAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.worker-pools.core/DeleteWorkerPoolAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteWorkerPoolAsync cli (DeleteWorkerPoolRequest/from-edn request))
@@ -181,7 +181,7 @@
                                :request (or request {:resource resource})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.worker-pools.core/GetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.worker-pools.core/GetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIamPolicy cli (v1/GetIamPolicyRequest-from-edn request))]
     (v1/Policy-to-edn response)))
@@ -212,7 +212,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.worker-pools.core/GetWorkerPool [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.worker-pools.core/GetWorkerPool [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getWorkerPool cli (GetWorkerPoolRequest/from-edn request))]
     (WorkerPool/to-edn response)))
@@ -243,7 +243,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.worker-pools.core/ListWorkerPools [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.worker-pools.core/ListWorkerPools [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listWorkerPools cli (ListWorkerPoolsRequest/from-edn request))]
     (map WorkerPool/to-edn (seq (.iterateAll response)))))
@@ -272,7 +272,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.worker-pools.core/SetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.worker-pools.core/SetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.setIamPolicy cli (v1/SetIamPolicyRequest-from-edn request))]
     (v1/Policy-to-edn response)))
@@ -301,7 +301,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.worker-pools.core/TestIamPermissions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.worker-pools.core/TestIamPermissions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.testIamPermissions cli (v1/TestIamPermissionsRequest-from-edn request))]
     (v1/TestIamPermissionsResponse-to-edn response)))
@@ -330,7 +330,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.worker-pools.core/UpdateWorkerPoolAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.worker-pools.core/UpdateWorkerPoolAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.updateWorkerPoolAsync cli (UpdateWorkerPoolRequest/from-edn request))

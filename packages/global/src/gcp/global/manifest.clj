@@ -3,32 +3,32 @@
             [clojure.string :as string])
   (:import (java.net JarURLConnection)
            (java.util Properties)
-           (java.util.jar JarEntry JarFile)))
+           (java.util.jar Attributes JarEntry JarFile Manifest)))
 
 (defn- namespace-class [ns-sym]
   (Class/forName (str (string/replace (str ns-sym) "-" "_") "__init")))
 
-(defn- jar-file
+(defn- ^JarFile jar-file
   [ns]
   (when-let [resource (io/resource (str (string/replace (str (ns-name ns)) "." "/") ".clj"))]
     (when (= "jar" (.getProtocol resource))
       (let [connection (.openConnection resource)]
-        (when (instance? java.net.JarURLConnection connection)
-          (.getJarFile ^java.net.JarURLConnection connection))))))
+        (when (instance? JarURLConnection connection)
+          (.getJarFile ^JarURLConnection connection))))))
 
-(defn manifest
+(defn ^Manifest manifest
   [ns]
-  (when-let [jar (jar-file ns)]
+  (when-let [^JarFile jar (jar-file ns)]
     (.getManifest jar)))
 
 (defn resources
   [ns]
-  (when-let [jar (jar-file ns)]
+  (when-let [^JarFile jar (jar-file ns)]
     (try
       (->> (.entries jar)
            enumeration-seq
-           (remove #(.isDirectory ^java.util.jar.JarEntry %))
-           (mapv #(.getName ^java.util.jar.JarEntry %)))
+           (remove #(.isDirectory ^JarEntry %))
+           (mapv #(.getName ^JarEntry %)))
       (finally
         (.close jar)))))
 
@@ -91,8 +91,8 @@
   [artifact-name]
   (when-let [ns-obj (some-> artifact-name symbol find-ns)]
     (try
-      (when-let [mf (manifest ns-obj)]
-        (some-> (.getMainAttributes mf)
+      (when-let [^Manifest mf (manifest ns-obj)]
+        (some-> ^Attributes (.getMainAttributes mf)
                 (.getValue "Implementation-Version")
                 not-empty))
       (catch Throwable _ nil))))

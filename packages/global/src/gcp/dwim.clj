@@ -3178,6 +3178,8 @@
                [arity (g/schema edn)]))
         arities))
 
+;; Lazy per-(registry, classes) cache so defdwim emits pure EDN data with zero
+;; load-time Malli compilation cost and full consumer AOT print-dup safety.
 (defonce ^:private *arity-cache
   (atom {:registry nil :classes nil :entries {}}))
 
@@ -3355,6 +3357,8 @@
                       (= target-ns (namespace f)))))
           @*commands*)))
 
+;; Emits pure EDN command maps (never spliced Malli Schema objects) so downstream
+;; tools.build/compile-clj AOT compilation never crashes on print-dup.
 (defmacro defdwim
   [fn-name {:keys [facade cmd arities] :as command}]
   (let [command-sym (symbol (str (name cmd) "-command"))
@@ -3515,6 +3519,7 @@
                          (range arity))]
       (into [:cat] pos-cats))))
 
+;; Derived lazily on demand so namespace load pays zero Malli compilation cost.
 (defn command->fn-schema
   "Lazily derives a pure EDN Malli [:function [:=> input output] ...] schema form
    from a defdwim command map, facade symbol, or var carrying :gcp/contract metadata."

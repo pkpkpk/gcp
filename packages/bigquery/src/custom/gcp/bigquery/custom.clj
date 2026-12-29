@@ -1107,6 +1107,8 @@
                       :gcp.bigquery/InsertAllRequest$RowValue    InsertAllRequest$RowValue-schema
                       :gcp.bigquery/InsertAllRequest$RowToInsert InsertAllRequest$RowToInsert-schema
                       :gcp.bigquery/InsertAllRequest             InsertAllRequest-schema
+                      ;; Uses 'sequential? instead of [:sequential :map] so strict-mode return checking
+                      ;; runs in O(1) without realizing lazy paginated TableResult row sequences.
                       :gcp.bigquery/TableResult                  [:or
                                                                   {:doc "Lazy sequence of EDN row maps when schema is present, or raw TableResult when schema is nil."}
                                                                   'sequential?

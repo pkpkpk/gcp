@@ -42,7 +42,7 @@
 
 (g/include-registry! "gcp.run.builds.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SubmitBuild
@@ -68,7 +68,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.builds.core/SubmitBuild [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.builds.core/SubmitBuild [{c :client :keys [request]}]
   (let [cli (client c)
         response (.submitBuild cli (SubmitBuildRequest/from-edn request))]
     (SubmitBuildResponse/to-edn response)))

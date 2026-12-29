@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.multipart-upload
-  {:gcp.dev/facade-hash "2ff292c7-0a57-5b66-9305-f94afdf9ccaa"}
+  {:gcp.dev/facade-hash "080246f7-c364-5724-9ce2-efdf73ed1330"}
   (:require
    [gcp.storage.multipart-upload.core :as core]
    [gcp.global :as g]
@@ -69,12 +69,8 @@ See Also:
                   {:query \"abort-multipart-upload\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
   {:gcp/cmd :gcp.storage.multipart-upload.core/AbortMultipartUpload}
-  ([cmd]
-   (g/check-return! (:returns core/AbortMultipartUpload-command)
-                    (core/execute! (core/->AbortMultipartUpload [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/AbortMultipartUpload-command)
-                    (core/execute! (core/->AbortMultipartUpload [client request])))))
+  [& args]
+  (g/execute! (core/->AbortMultipartUpload (vec args))))
 
 (defn complete-multipart-upload
   "Completes a Google Cloud Storage multipart upload for a specified bucket, object key, and upload ID.
@@ -123,12 +119,8 @@ See Also:
                   {:query \"complete-multipart-upload\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
   {:gcp/cmd :gcp.storage.multipart-upload.core/CompleteMultipartUpload}
-  ([cmd]
-   (g/check-return! (:returns core/CompleteMultipartUpload-command)
-                    (core/execute! (core/->CompleteMultipartUpload [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CompleteMultipartUpload-command)
-                    (core/execute! (core/->CompleteMultipartUpload [client request])))))
+  [& args]
+  (g/execute! (core/->CompleteMultipartUpload (vec args))))
 
 (defn create-multipart-upload
   "Creates a new multipart upload session for a Cloud Storage object.
@@ -175,12 +167,8 @@ See Also:
                   {:query \"create-multipart-upload\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
   {:gcp/cmd :gcp.storage.multipart-upload.core/CreateMultipartUpload}
-  ([cmd]
-   (g/check-return! (:returns core/CreateMultipartUpload-command)
-                    (core/execute! (core/->CreateMultipartUpload [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreateMultipartUpload-command)
-                    (core/execute! (core/->CreateMultipartUpload [client request])))))
+  [& args]
+  (g/execute! (core/->CreateMultipartUpload (vec args))))
 
 (defn list-multipart-uploads
   "Lists all multipart uploads in a bucket. @since 2.61.0
@@ -215,12 +203,8 @@ See Also:
                   {:query \"list-multipart-uploads\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
   {:gcp/cmd :gcp.storage.multipart-upload.core/ListMultipartUploads}
-  ([cmd]
-   (g/check-return! (:returns core/ListMultipartUploads-command)
-                    (core/execute! (core/->ListMultipartUploads [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListMultipartUploads-command)
-                    (core/execute! (core/->ListMultipartUploads [client request])))))
+  [& args]
+  (g/execute! (core/->ListMultipartUploads (vec args))))
 
 (defn list-parts
   "Lists the parts that have been uploaded for a specific multipart upload. @since 2.60.0
@@ -255,12 +239,8 @@ See Also:
                   {:query \"list-parts\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
   {:gcp/cmd :gcp.storage.multipart-upload.core/ListParts}
-  ([cmd]
-   (g/check-return! (:returns core/ListParts-command)
-                    (core/execute! (core/->ListParts [cmd]))))
-  ([client listPartsRequest]
-   (g/check-return! (:returns core/ListParts-command)
-                    (core/execute! (core/->ListParts [client listPartsRequest])))))
+  [& args]
+  (g/execute! (core/->ListParts (vec args))))
 
 (defn upload-part
   "Uploads a part in a multipart upload.
@@ -311,12 +291,5 @@ See Also:
                   {:query \"upload-part\"
                    :filter \"uri = \\\"https://docs.cloud.google.com/storage/*\\\"\"})"
   {:gcp/cmd :gcp.storage.multipart-upload.core/UploadPart}
-  ([cmd]
-   (g/check-return! (:returns core/UploadPart-command)
-                    (core/execute! (core/->UploadPart [cmd]))))
-  ([request requestBody]
-   (g/check-return! (:returns core/UploadPart-command)
-                    (core/execute! (core/->UploadPart [request requestBody]))))
-  ([client request requestBody]
-   (g/check-return! (:returns core/UploadPart-command)
-                    (core/execute! (core/->UploadPart [client request requestBody])))))
+  [& args]
+  (g/execute! (core/->UploadPart (vec args))))

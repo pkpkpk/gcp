@@ -537,7 +537,7 @@
 
 (g/include-registry! "gcp.storage.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BucketList
@@ -563,7 +563,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BucketList [{:keys [storage opts]}]
+(defmethod g/-execute! :gcp.storage/BucketList [{:keys [storage opts]}]
   (let [client (client storage)
         opts (S/BucketListOption-Array-from-edn opts)
         res (.list client opts)]
@@ -596,7 +596,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BucketGet [{:keys [storage bucket opts]}]
+(defmethod g/-execute! :gcp.storage/BucketGet [{:keys [storage bucket opts]}]
   (let [client (client storage)
         opts (S/BucketGetOption-Array-from-edn opts)]
     (BucketInfo/to-edn (.get client bucket opts))))
@@ -628,7 +628,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BucketCreate [{:keys [storage bucketInfo opts]}]
+(defmethod g/-execute! :gcp.storage/BucketCreate [{:keys [storage bucketInfo opts]}]
   (let [client (client storage)
         info (BucketInfo/from-edn bucketInfo)
         opts (S/BucketTargetOption-Array-from-edn opts)]
@@ -661,7 +661,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BucketUpdate [{:keys [storage bucketInfo opts]}]
+(defmethod g/-execute! :gcp.storage/BucketUpdate [{:keys [storage bucketInfo opts]}]
   (let [client (client storage)
         info (BucketInfo/from-edn bucketInfo)
         opts (S/BucketTargetOption-Array-from-edn opts)]
@@ -694,7 +694,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BucketDelete [{:keys [storage bucket opts]}]
+(defmethod g/-execute! :gcp.storage/BucketDelete [{:keys [storage bucket opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)]
     (.delete client bucket opts)))
@@ -726,7 +726,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BucketLockRetentionPolicy [{:keys [storage bucketInfo opts]}]
+(defmethod g/-execute! :gcp.storage/BucketLockRetentionPolicy [{:keys [storage bucketInfo opts]}]
   (let [client (client storage)
         info (BucketInfo/from-edn bucketInfo)
         opts (S/BucketTargetOption-Array-from-edn opts)]
@@ -759,7 +759,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BlobList [{:keys [storage bucket opts]}]
+(defmethod g/-execute! :gcp.storage/BlobList [{:keys [storage bucket opts]}]
   (let [client (client storage)
         opts (S/BlobListOption-Array-from-edn opts)
         res (.list client bucket opts)]
@@ -799,7 +799,7 @@
                                     (some? client) (assoc :storage client)
                                     (some? opts)   (assoc :opts opts)))))})
 
-(defmethod execute! :gcp.storage/BlobGet [{:keys [storage blobId opts]}]
+(defmethod g/-execute! :gcp.storage/BlobGet [{:keys [storage blobId opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobGetOption-Array-from-edn opts)]
@@ -827,7 +827,7 @@
                                          :blobIds blobIds}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/BlobGetMany [{:keys [storage blobIds]}]
+(defmethod g/-execute! :gcp.storage/BlobGetMany [{:keys [storage blobIds]}]
   (let [client (client storage)
         ids (into-array com.google.cloud.storage.BlobId (map BlobId/from-edn blobIds))]
     (map BlobInfo/to-edn (.get client ids))))
@@ -881,7 +881,7 @@
                                   (some? length)     (assoc :length length)
                                   (some? bufferSize) (assoc :bufferSize bufferSize))))})
 
-(defmethod execute! :gcp.storage/BlobCreate [{:keys [storage blobInfo content opts offset length bufferSize]}]
+(defmethod g/-execute! :gcp.storage/BlobCreate [{:keys [storage blobInfo content opts offset length bufferSize]}]
   (let [client (client storage)
         info (BlobInfo/from-edn blobInfo)
         is-path (instance? java.nio.file.Path content)
@@ -929,7 +929,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BlobWriteSession [{:keys [storage blobInfo opts]}]
+(defmethod g/-execute! :gcp.storage/BlobWriteSession [{:keys [storage blobInfo opts]}]
   (let [client (client storage)
         info (BlobInfo/from-edn blobInfo)
         opts (S/BlobWriteOption-Array-from-edn opts)]
@@ -962,7 +962,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BlobUpdate [{:keys [storage blobInfo opts]}]
+(defmethod g/-execute! :gcp.storage/BlobUpdate [{:keys [storage blobInfo opts]}]
   (let [client (client storage)
         info (BlobInfo/from-edn blobInfo)
         opts (S/BlobTargetOption-Array-from-edn opts)]
@@ -990,7 +990,7 @@
                                          :blobInfos blobInfos}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/BlobUpdateMany [{:keys [storage blobInfos]}]
+(defmethod g/-execute! :gcp.storage/BlobUpdateMany [{:keys [storage blobInfos]}]
   (let [client (client storage)
         infos (into-array com.google.cloud.storage.BlobInfo (map BlobInfo/from-edn blobInfos))]
     (map BlobInfo/to-edn (.update client infos))))
@@ -1029,7 +1029,7 @@
                                     (some? client) (assoc :storage client)
                                     (some? opts)   (assoc :opts opts)))))})
 
-(defmethod execute! :gcp.storage/BlobDelete [{:keys [storage blobId opts]}]
+(defmethod g/-execute! :gcp.storage/BlobDelete [{:keys [storage blobId opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobSourceOption-Array-from-edn opts)]
@@ -1057,7 +1057,7 @@
                                          :blobIds blobIds}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/BlobDeleteMany [{:keys [storage blobIds]}]
+(defmethod g/-execute! :gcp.storage/BlobDeleteMany [{:keys [storage blobIds]}]
   (let [client (client storage)
         ids (into-array com.google.cloud.storage.BlobId (map BlobId/from-edn blobIds))]
     (into [] (.delete client ids))))
@@ -1096,7 +1096,7 @@
                                     (some? client) (assoc :storage client)
                                     (some? opts)   (assoc :opts opts)))))})
 
-(defmethod execute! :gcp.storage/BlobRead [{:keys [storage blobId opts]}]
+(defmethod g/-execute! :gcp.storage/BlobRead [{:keys [storage blobId opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobSourceOption-Array-from-edn opts)]
@@ -1124,7 +1124,7 @@
                                          :request request}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/BlobMove [{:keys [storage request]}]
+(defmethod g/-execute! :gcp.storage/BlobMove [{:keys [storage request]}]
   (let [client (client storage)
         req (S/MoveBlobRequest-from-edn request)]
     (BlobInfo/to-edn (.moveBlob client req))))
@@ -1159,7 +1159,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BlobDownload [{:keys [storage blobId destination opts]}]
+(defmethod g/-execute! :gcp.storage/BlobDownload [{:keys [storage blobId destination opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobSourceOption-Array-from-edn opts)]
@@ -1192,7 +1192,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BlobRestore [{:keys [storage blobId opts]}]
+(defmethod g/-execute! :gcp.storage/BlobRestore [{:keys [storage blobId opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobRestoreOption-Array-from-edn opts)]
@@ -1231,7 +1231,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BlobSignUrl [{:keys [storage blobInfo duration unit opts]}]
+(defmethod g/-execute! :gcp.storage/BlobSignUrl [{:keys [storage blobInfo duration unit opts]}]
   (let [client (client storage)
         info (BlobInfo/from-edn blobInfo)
         opts (S/SignUrlOption-Array-from-edn opts)]
@@ -1267,7 +1267,7 @@
                                   (some? blobId) (assoc :blobId blobId)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/AclList [{:keys [storage bucket blobId opts]}]
+(defmethod g/-execute! :gcp.storage/AclList [{:keys [storage bucket blobId opts]}]
   (let [client (client storage)]
     (if bucket
       (let [opts (S/BucketSourceOption-Array-from-edn opts)]
@@ -1307,7 +1307,7 @@
                                   (some? blobId) (assoc :blobId blobId)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/AclCreate [{:keys [storage bucket blobId acl opts]}]
+(defmethod g/-execute! :gcp.storage/AclCreate [{:keys [storage bucket blobId acl opts]}]
   (let [client (client storage)
         acl-obj (Acl/from-edn acl)]
     (if bucket
@@ -1348,7 +1348,7 @@
                                   (some? blobId) (assoc :blobId blobId)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/AclGet [{:keys [storage bucket blobId entity opts]}]
+(defmethod g/-execute! :gcp.storage/AclGet [{:keys [storage bucket blobId entity opts]}]
   (let [client (client storage)
         ent (Acl/Entity-from-edn entity)]
     (if bucket
@@ -1389,7 +1389,7 @@
                                   (some? blobId) (assoc :blobId blobId)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/AclDelete [{:keys [storage bucket blobId entity opts]}]
+(defmethod g/-execute! :gcp.storage/AclDelete [{:keys [storage bucket blobId entity opts]}]
   (let [client (client storage)
         ent (Acl/Entity-from-edn entity)]
     (if bucket
@@ -1430,7 +1430,7 @@
                                   (some? blobId) (assoc :blobId blobId)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/AclUpdate [{:keys [storage bucket blobId acl opts]}]
+(defmethod g/-execute! :gcp.storage/AclUpdate [{:keys [storage bucket blobId acl opts]}]
   (let [client (client storage)
         acl-obj (Acl/from-edn acl)]
     (if bucket
@@ -1461,7 +1461,7 @@
                                          :bucket bucket}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/DefaultAclList [{:keys [storage bucket]}]
+(defmethod g/-execute! :gcp.storage/DefaultAclList [{:keys [storage bucket]}]
   (let [client (client storage)]
     (map Acl/to-edn (.listDefaultAcls client bucket))))
 
@@ -1490,7 +1490,7 @@
                                          :entity entity}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/DefaultAclGet [{:keys [storage bucket entity]}]
+(defmethod g/-execute! :gcp.storage/DefaultAclGet [{:keys [storage bucket entity]}]
   (let [client (client storage)
         ent (Acl/Entity-from-edn entity)]
     (Acl/to-edn (.getDefaultAcl client bucket ent))))
@@ -1520,7 +1520,7 @@
                                          :acl    acl}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/DefaultAclCreate [{:keys [storage bucket acl]}]
+(defmethod g/-execute! :gcp.storage/DefaultAclCreate [{:keys [storage bucket acl]}]
   (let [client (client storage)
         acl-obj (Acl/from-edn acl)]
     (Acl/to-edn (.createDefaultAcl client bucket acl-obj))))
@@ -1550,7 +1550,7 @@
                                          :acl    acl}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/DefaultAclUpdate [{:keys [storage bucket acl]}]
+(defmethod g/-execute! :gcp.storage/DefaultAclUpdate [{:keys [storage bucket acl]}]
   (let [client (client storage)
         acl-obj (Acl/from-edn acl)]
     (Acl/to-edn (.updateDefaultAcl client bucket acl-obj))))
@@ -1580,7 +1580,7 @@
                                          :entity entity}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/DefaultAclDelete [{:keys [storage bucket entity]}]
+(defmethod g/-execute! :gcp.storage/DefaultAclDelete [{:keys [storage bucket entity]}]
   (let [client (client storage)
         ent (Acl/Entity-from-edn entity)]
     (.deleteDefaultAcl client bucket ent)))
@@ -1609,7 +1609,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/HmacKeysList [{:keys [storage opts]}]
+(defmethod g/-execute! :gcp.storage/HmacKeysList [{:keys [storage opts]}]
   (let [client (client storage)
         opts (S/ListHmacKeysOption-Array-from-edn opts)
         res (.listHmacKeys client opts)]
@@ -1642,7 +1642,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/HmacKeyGet [{:keys [storage accessId opts]}]
+(defmethod g/-execute! :gcp.storage/HmacKeyGet [{:keys [storage accessId opts]}]
   (let [client (client storage)
         opts (S/GetHmacKeyOption-Array-from-edn opts)]
     (HmacKey/HmacKeyMetadata-to-edn (.getHmacKey client accessId opts))))
@@ -1674,7 +1674,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/HmacKeyCreate [{:keys [storage serviceAccount opts]}]
+(defmethod g/-execute! :gcp.storage/HmacKeyCreate [{:keys [storage serviceAccount opts]}]
   (let [client (client storage)
         sa (ServiceAccount/from-edn serviceAccount)
         opts (S/CreateHmacKeyOption-Array-from-edn opts)]
@@ -1710,7 +1710,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/HmacKeyUpdate [{:keys [storage hmacKeyMetadata state opts]}]
+(defmethod g/-execute! :gcp.storage/HmacKeyUpdate [{:keys [storage hmacKeyMetadata state opts]}]
   (let [client (client storage)
         meta (HmacKey/HmacKeyMetadata-from-edn hmacKeyMetadata)
         st (HmacKey/HmacKeyState-from-edn state)
@@ -1744,7 +1744,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/HmacKeyDelete [{:keys [storage hmacKeyMetadata opts]}]
+(defmethod g/-execute! :gcp.storage/HmacKeyDelete [{:keys [storage hmacKeyMetadata opts]}]
   (let [client (client storage)
         meta (HmacKey/HmacKeyMetadata-from-edn hmacKeyMetadata)
         opts (S/DeleteHmacKeyOption-Array-from-edn opts)]
@@ -1772,7 +1772,7 @@
                                          :bucket bucket}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/NotificationsList [{:keys [storage bucket]}]
+(defmethod g/-execute! :gcp.storage/NotificationsList [{:keys [storage bucket]}]
   (let [client (client storage)]
     (map NotificationInfo/to-edn (.listNotifications client bucket))))
 
@@ -1801,7 +1801,7 @@
                                          :notificationId notificationId}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/NotificationGet [{:keys [storage bucket notificationId]}]
+(defmethod g/-execute! :gcp.storage/NotificationGet [{:keys [storage bucket notificationId]}]
   (let [client (client storage)]
     (NotificationInfo/to-edn (.getNotification client bucket notificationId))))
 
@@ -1830,7 +1830,7 @@
                                          :notificationInfo notificationInfo}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/NotificationCreate [{:keys [storage bucket notificationInfo]}]
+(defmethod g/-execute! :gcp.storage/NotificationCreate [{:keys [storage bucket notificationInfo]}]
   (let [client (client storage)
         info (NotificationInfo/from-edn notificationInfo)]
     (NotificationInfo/to-edn (.createNotification client bucket info))))
@@ -1860,7 +1860,7 @@
                                          :notificationId notificationId}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/NotificationDelete [{:keys [storage bucket notificationId]}]
+(defmethod g/-execute! :gcp.storage/NotificationDelete [{:keys [storage bucket notificationId]}]
   (let [client (client storage)]
     (.deleteNotification client bucket notificationId)))
 
@@ -1891,7 +1891,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/IamPolicyGet [{:keys [storage bucket opts]}]
+(defmethod g/-execute! :gcp.storage/IamPolicyGet [{:keys [storage bucket opts]}]
   (let [client (client storage)
         opts (S/BucketSourceOption-Array-from-edn opts)]
     (some-> (.getIamPolicy client bucket opts) cloud/Policy-to-edn)))
@@ -1926,7 +1926,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/IamPolicySet [{:keys [storage bucket policy opts]}]
+(defmethod g/-execute! :gcp.storage/IamPolicySet [{:keys [storage bucket policy opts]}]
   (let [client (client storage)
         policy (cloud/Policy-from-edn policy)
         opts (S/BucketSourceOption-Array-from-edn opts)]
@@ -1962,7 +1962,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? opts)   (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/IamPermissionsTest [{:keys [storage bucket permissions opts]}]
+(defmethod g/-execute! :gcp.storage/IamPermissionsTest [{:keys [storage bucket permissions opts]}]
   (let [client (client storage)
         permissions (vec permissions)
         opts (S/BucketSourceOption-Array-from-edn opts)]
@@ -1990,7 +1990,7 @@
                                          :projectId projectId}
                                   (some? client) (assoc :storage client))))})
 
-(defmethod execute! :gcp.storage/ServiceAccountGet [{:keys [storage projectId]}]
+(defmethod g/-execute! :gcp.storage/ServiceAccountGet [{:keys [storage projectId]}]
   (let [client (client storage)]
     (ServiceAccount/to-edn (.getServiceAccount client projectId))))
 
@@ -2035,7 +2035,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :storage client)))))})
 
-(defmethod execute! :gcp.storage/BlobCompose [{:keys [storage request]}]
+(defmethod g/-execute! :gcp.storage/BlobCompose [{:keys [storage request]}]
   (let [client (client storage)
         req (if (instance? Storage$ComposeRequest request)
               request
@@ -2076,7 +2076,7 @@
                                     (some? client) (assoc :storage client)
                                     (some? opts)   (assoc :opts opts)))))})
 
-(defmethod execute! :gcp.storage/BlobReader [{:keys [storage blobId opts]}]
+(defmethod g/-execute! :gcp.storage/BlobReader [{:keys [storage blobId opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobSourceOption-Array-from-edn opts)]
@@ -2112,7 +2112,7 @@
                                   (some? signedURL) (assoc :signedURL signedURL)
                                   (some? opts)      (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BlobWriter [{:keys [storage blobInfo signedURL opts]}]
+(defmethod g/-execute! :gcp.storage/BlobWriter [{:keys [storage blobInfo signedURL opts]}]
   (let [client (client storage)]
     (if (some? signedURL)
       (let [^URL url (if (instance? URL signedURL)
@@ -2161,7 +2161,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :storage client)))))})
 
-(defmethod execute! :gcp.storage/BlobCopy [{:keys [storage request]}]
+(defmethod g/-execute! :gcp.storage/BlobCopy [{:keys [storage request]}]
   (let [client (client storage)
         ^Storage$CopyRequest req (if (instance? Storage$CopyRequest request)
                                    request
@@ -2192,7 +2192,7 @@
                                   (some? client) (assoc :storage client)
                                   (some? ops)    (assoc :ops ops))))})
 
-(defmethod execute! :gcp.storage/Batch [{:keys [storage ops]}]
+(defmethod g/-execute! :gcp.storage/Batch [{:keys [storage ops]}]
   (let [client (client storage)
         batch  (.batch client)]
     (if-not (seq ops)
@@ -2249,7 +2249,7 @@
                                     (some? client) (assoc :storage client)
                                     (some? opts)   (assoc :opts opts)))))})
 
-(defmethod execute! :gcp.storage/BlobReadSession [{:keys [storage blobId opts]}]
+(defmethod g/-execute! :gcp.storage/BlobReadSession [{:keys [storage blobId opts]}]
   (let [client (client storage)
         id (BlobId/from-edn blobId)
         opts (S/BlobSourceOption-Array-from-edn opts)]
@@ -2390,7 +2390,7 @@
                                   (some? conditions) (assoc :conditions conditions)
                                   (some? opts)       (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BlobSignPostPolicyV4
+(defmethod g/-execute! :gcp.storage/BlobSignPostPolicyV4
   [{:keys [storage blobInfo duration unit fields conditions opts]}]
   (let [^Storage client (client storage)
         info            (BlobInfo/from-edn blobInfo)
@@ -2450,7 +2450,7 @@
                                   (some? uploadConfig) (assoc :uploadConfig uploadConfig)
                                   (some? opts)         (assoc :opts opts))))})
 
-(defmethod execute! :gcp.storage/BlobAppendableUpload [{:keys [storage blobInfo uploadConfig opts]}]
+(defmethod g/-execute! :gcp.storage/BlobAppendableUpload [{:keys [storage blobInfo uploadConfig opts]}]
   (let [client (client storage)
         info   (BlobInfo/from-edn blobInfo)
         ^BlobAppendableUploadConfig cfg

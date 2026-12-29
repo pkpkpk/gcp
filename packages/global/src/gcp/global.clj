@@ -10,7 +10,7 @@
   (:import
     (clojure.lang ExceptionInfo IBlockingDeref IDeref IPending)
     (java.lang.ref SoftReference)
-    (java.lang.reflect InvocationTargetException Method Modifier)
+    (java.lang.reflect Field InvocationTargetException Method Modifier)
     (java.net URLEncoder)
     (java.time LocalTime LocalDate LocalDateTime OffsetDateTime Duration)
     (java.util.concurrent Future TimeUnit TimeoutException)
@@ -38,7 +38,7 @@
          scalar-class (eval `(import ~scalar-sym))
          array-class  (when array-nest
                         (loop [i     array-nest
-                               class scalar-class]
+                               ^Class class scalar-class]
                           (if (zero? i)
                             class
                             (recur (dec i) (.arrayType class)))))
@@ -181,8 +181,13 @@
                                 (m/default-schemas)
                                 (mu/schemas)))
 
+;; Monotonic counter bumped on every include-registry! so *validator-cache*
+;; stays sound even if *registry* is ever switched to a mutable/atom-backed impl.
 (defonce ^:private *registry-version (atom 0))
 
+;; Intentionally omits :namespaces — a 1,377-file audit across all packages
+;; confirmed SCI's built-in clojure.core covers every :fn schema, avoiding
+;; sci/copy-ns bytecode bloat (688 vars) in gcp.global's <clinit>.
 (defn mopts
   ([] (mopts *registry*))
   ([registry]
@@ -479,6 +484,9 @@
       (contains? #{:warn :throw :off} resolved) resolved
       :else :warn)))
 
+;; SoftReference values avoid pinning reclaimed lazy schema packs (Track 4).
+;; Invalidated on both registry identity (for `binding [*registry* ...]`) and
+;; @*registry-version (for `include-registry!` / future mutable registries).
 (defonce ^:private *validator-cache
   (atom {:registry nil :version nil :validators {}}))
 
@@ -810,9 +818,9 @@
   (loop [clazz (class obj)]
     (if-not clazz
       (throw (NoSuchFieldException. (str "Field " field-name " not found in class hierarchy.")))
-      (if-let [f (try
-                   (.getDeclaredField clazz field-name)
-                   (catch NoSuchFieldException _ nil))]
+      (if-let [^Field f (try
+                          (.getDeclaredField clazz field-name)
+                          (catch NoSuchFieldException _ nil))]
         (do
           (.setAccessible f true)
           (.get f obj))
@@ -824,9 +832,9 @@
   (loop [clazz (class obj)]
     (if-not clazz
       (throw (NoSuchMethodException. (str "Method " method-name " not found in class hierarchy.")))
-      (if-let [m (try
-                   (.getDeclaredMethod clazz method-name (into-array Class []))
-                   (catch NoSuchMethodException _ nil))]
+      (if-let [^Method m (try
+                           (.getDeclaredMethod clazz method-name (into-array Class []))
+                           (catch NoSuchMethodException _ nil))]
         (do
           (.setAccessible m true)
           (.invoke m obj (object-array 0)))
@@ -1116,6 +1124,11 @@
       (operation-metadata [_] (check-meta (operation-metadata op-fut)))
       (peek-operation-metadata [_] (check-meta (peek-operation-metadata op-fut))))))
 
+;; Deferred contract checks:
+;; - :lazy-seq wraps with `map` so large/infinite paged responses are never eagerly realized.
+;; - :operation-future validates IOperationFuture immediately (catches raw OperationFuture leaks)
+;;   while deferring response/metadata schema checks until deref or metadata access.
+;; - :completable-future checks type immediately and attaches .thenApply for response validation.
 (defn- check-return-active!
   [contract res mode]
   (cond
@@ -1179,14 +1192,59 @@
     :else
     (validate-return-value! (:schema contract) res (boolean (:nullable? contract)) mode contract)))
 
-(defn check-return!
-  "Validates a facade function return value against its canonical :returns contract
-   when g/*strict-mode* is active (:warn or :throw). Zero overhead when :off."
+(defn check-return-val!
+  "Runtime implementation of `check-return!`."
   [contract res]
   (let [mode (effective-strict-mode *strict-mode* :to-edn)]
     (if (or (= :off mode) (nil? contract))
       res
       (check-return-active! contract res mode))))
+
+(defmacro check-return!
+  "Validates a return value against its canonical :returns contract when g/*strict-mode*
+   is active (:warn or :throw). Inlines a fast-path check so when *strict-mode* is :off
+   or false (production default), `contract` is not evaluated and `res` passes through."
+  [contract res]
+  `(let [res# ~res]
+     (if (or (false? *strict-mode*) (= :off *strict-mode*))
+       res#
+       (check-return-val! ~contract res#))))
+
+(defmulti -execute!
+  "Internal multimethod backing `gcp.global/execute!`, dispatched on `:op`.
+   Package core namespaces register handlers via `(defmethod g/-execute! :gcp.<pkg>/<Op> [cmd] ...)`.
+   Callers should invoke `gcp.global/execute!` so strict return-contract checking applies uniformly."
+  :op)
+
+(defmethod -execute! :default
+  [cmd]
+  (let [op (when (map? cmd) (:op cmd))]
+    (if (nil? op)
+      (throw (ex-info "Cannot execute command without an :op key"
+                      {:cmd cmd}))
+      (let [op-ns (when (keyword? op) (namespace op))]
+        (throw (ex-info (str "No gcp.global/-execute! method registered for :op " (pr-str op)
+                             (when op-ns
+                               (str ". Ensure namespace " op-ns " (or its facade) has been required.")))
+                        {:op op :cmd cmd}))))))
+
+(defn- check-return-for-op!
+  [op res]
+  (if-let [cmd-fn (requiring-resolve 'gcp.dwim/command-by-cmd)]
+    (if-let [contract (:returns (cmd-fn op))]
+      (check-return-val! contract res)
+      res)
+    res))
+
+(defn execute!
+  "Executes a normalized GCP command map via the centralized `g/-execute!` multimethod.
+   When `g/*strict-mode*` is `:off` or `false` (production default), tail-calls `(-execute! cmd)`
+   directly with zero contract-lookup overhead. When `:warn` or `:throw`, validates the return
+   value against the command's canonical `:returns` contract."
+  [cmd]
+  (if (or (false? *strict-mode*) (= :off *strict-mode*))
+    (-execute! cmd)
+    (check-return-for-op! (:op cmd) (-execute! cmd))))
 
 (defn- synthesize-arities-from-arglists
   [arglists]
@@ -1202,6 +1260,9 @@
                                         al))])))
           arglists)))
 
+;; Pre-compile schemas against (mopts) and register via m/-register-function-schema!
+;; directly because malli.instrument/-strument! only forwards [:scope :report :gen]
+;; (ignoring :registry) and malli.instrument/collect! uses Malli's default registry.
 (defn- collect-malli-var!
   [v]
   (let [{:keys [ns name arglists] :as m} (meta v)]

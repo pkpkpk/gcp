@@ -542,7 +542,15 @@
       (doseq [[op cmd] cmds]
         (is (resolve (:facade cmd)) (str "missing facade for " op))
         (is (g/schema op) (str "missing schema for " op))
-        (is (get-method gsc/execute! op) (str "missing execute! method for " op)))))
+        (is (get-method g/-execute! op) (str "missing g/-execute! method for " op)))))
+
+  (testing "calling a generated [& args] facade with invalid arity throws DWIM ExceptionInfo (not ArityException)"
+    (try
+      (gcp.storage/get-bucket)
+      (is false "expected ExceptionInfo for 0-arg call to gcp.storage/get-bucket")
+      (catch clojure.lang.ExceptionInfo ex
+        (is (= 0 (:arity (ex-data ex))))
+        (is (re-find #"Invalid arity" (ex-message ex))))))
 
   (testing "arity errors produce dwim ArityException without internal errors"
     (try

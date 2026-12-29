@@ -56,6 +56,8 @@
                                            (cond-> {}
                                              (:arities cmd) (assoc :arities (into (sorted-map) (:arities cmd)))
                                              (:returns cmd) (assoc :returns (:returns cmd)))])
+                            ;; Also scan :ops-overrides namespaces so aux/data-plane vars
+                            ;; carrying :gcp/contract are included in snapshots and clj-kondo.
                             extra-nss (->> (keys ops-overrides)
                                            (keep (fn [sym]
                                                    (when-let [ns-str (and (symbol? sym) (namespace sym))]
@@ -106,6 +108,7 @@
         {:additive {:op op-sym :kind :doc-updated}})
 
       ;; Tightening nullable -> non-nullable on output is safe/additive for callers
+      ;; (breaking changes are: removed op, removed/changed arity, or incompatible return change).
       (and (map? old-clean) (map? new-clean)
            (= (dissoc old-clean :nullable?) (dissoc new-clean :nullable?))
            (true? (:nullable? old-clean))

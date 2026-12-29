@@ -397,3 +397,36 @@
                    :equivalence-verified? true})]
         (is (string/includes? url "library_version=2.82.0.2"))
         (is (not (string/includes? url "library_version=unknown")))))))
+
+(deftest check-return-macro-prod-noop-test
+  (testing "check-return! macro does not evaluate contract expression when *strict-mode* is :off"
+    (binding [g/*strict-mode* :off]
+      (is (= :ok
+             (g/check-return! (throw (ex-info "should-not-eval" {})) :ok))))))
+
+(deftest global-execute-multimethod-test
+  (testing ":default rejects missing :op and unregistered :op with namespace hint"
+    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"without an :op key"
+                          (g/execute! {:foo 1})))
+    (is (thrown-with-msg? clojure.lang.ExceptionInfo #"Ensure namespace gcp\.fake\.ns"
+                          (g/execute! {:op :gcp.fake.ns/UnregisteredOp}))))
+
+  (testing "g/execute! dispatches to g/-execute! and checks :returns only when strict mode is active"
+    (let [op :gcp.test.exec/EchoItem]
+      (try
+        (dwim/register-command! {:cmd     op
+                                 :facade  'gcp.test.exec/echo-item
+                                 :arities {1 [:catn [:item :any]]}
+                                 :returns {:schema [:map [:id :int]]}})
+        (defmethod g/-execute! op [{:keys [item]}] item)
+        (binding [g/*strict-mode* :off]
+          (is (= {:id "raw-ok-when-off"}
+                 (g/execute! {:op op :item {:id "raw-ok-when-off"}}))))
+        (binding [g/*strict-mode* :throw]
+          (is (= {:id 42}
+                 (g/execute! {:op op :item {:id 42}})))
+          (is (thrown? clojure.lang.ExceptionInfo
+                       (g/execute! {:op op :item {:id "bad"}}))))
+        (finally
+          (remove-method g/-execute! op)
+          (swap! dwim/*commands* dissoc op))))))

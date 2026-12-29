@@ -62,6 +62,8 @@
                    :doc "Explicit Pub/Sub emulator host:port override (falls back to PUBSUB_EMULATOR_HOST)."}
     :non-empty-string]])
 
+;; Identity-keyed map lets from-edn return a raw ^Publisher (preserving Java interop)
+;; while still guaranteeing any emulator ManagedChannel we created is closed on shutdown.
 (defonce ^:private ^Map emulator-channels
   (Collections/synchronizedMap (IdentityHashMap.)))
 
@@ -168,7 +170,7 @@
   [^Publisher publisher]
   (some-> (.getHedgingSettings publisher) HedgingSettings/to-edn))
 
-(defn default-on-failure [throwable msg]
+(defn default-on-failure [^Throwable throwable msg]
   (throw (ex-info (str "publish-message error: " (.getMessage throwable))
                   {:cause throwable
                    :msg   msg})))

@@ -79,7 +79,7 @@
 
 (g/include-registry! "gcp.iam-policy.principal-access-boundary-policies.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreatePrincipalAccessBoundaryPolicyAsync
@@ -105,7 +105,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.principal-access-boundary-policies.core/CreatePrincipalAccessBoundaryPolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createPrincipalAccessBoundaryPolicyAsync cli (CreatePrincipalAccessBoundaryPolicyRequest/from-edn request))
@@ -138,7 +138,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.principal-access-boundary-policies.core/DeletePrincipalAccessBoundaryPolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deletePrincipalAccessBoundaryPolicyAsync cli (DeletePrincipalAccessBoundaryPolicyRequest/from-edn request))
@@ -171,7 +171,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.principal-access-boundary-policies.core/GetPrincipalAccessBoundaryPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getPrincipalAccessBoundaryPolicy cli (GetPrincipalAccessBoundaryPolicyRequest/from-edn request))]
     (PrincipalAccessBoundaryPolicy/to-edn response)))
@@ -202,7 +202,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.principal-access-boundary-policies.core/ListPrincipalAccessBoundaryPolicies [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listPrincipalAccessBoundaryPolicies cli (ListPrincipalAccessBoundaryPoliciesRequest/from-edn request))]
     (map PrincipalAccessBoundaryPolicy/to-edn (seq (.iterateAll response)))))
@@ -233,7 +233,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.principal-access-boundary-policies.core/SearchPrincipalAccessBoundaryPolicyBindings [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.principal-access-boundary-policies.core/SearchPrincipalAccessBoundaryPolicyBindings [{c :client :keys [request]}]
   (let [cli (client c)
         response (.searchPrincipalAccessBoundaryPolicyBindings cli (SearchPrincipalAccessBoundaryPolicyBindingsRequest/from-edn request))]
     (map PolicyBinding/to-edn (seq (.iterateAll response)))))
@@ -262,7 +262,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.principal-access-boundary-policies.core/UpdatePrincipalAccessBoundaryPolicyAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.updatePrincipalAccessBoundaryPolicyAsync cli (UpdatePrincipalAccessBoundaryPolicyRequest/from-edn request))

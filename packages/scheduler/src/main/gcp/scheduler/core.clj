@@ -104,7 +104,7 @@
 
 (g/include-registry! "gcp.scheduler.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateJob
@@ -130,7 +130,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.scheduler.core/CreateJob [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.scheduler.core/CreateJob [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createJob cli (CreateJobRequest/from-edn request))]
     (Job/to-edn response)))
@@ -161,7 +161,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.scheduler.core/DeleteJob [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.scheduler.core/DeleteJob [{c :client :keys [request]}]
   (let [cli (client c)]
     (.deleteJob cli (DeleteJobRequest/from-edn request))
     nil))
@@ -192,7 +192,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.scheduler.core/GetJob [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.scheduler.core/GetJob [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getJob cli (GetJobRequest/from-edn request))]
     (Job/to-edn response)))
@@ -223,7 +223,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.scheduler.core/GetLocation [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.scheduler.core/GetLocation [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getLocation cli (location/GetLocationRequest-from-edn request))]
     (location/Location-to-edn response)))
@@ -254,7 +254,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.scheduler.core/ListJobs [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.scheduler.core/ListJobs [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listJobs cli (ListJobsRequest/from-edn request))]
     (map Job/to-edn (seq (.iterateAll response)))))
@@ -283,7 +283,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.scheduler.core/ListLocations [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.scheduler.core/ListLocations [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listLocations cli (location/ListLocationsRequest-from-edn request))]
     (map location/Location-to-edn (seq (.iterateAll response)))))
@@ -314,7 +314,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.scheduler.core/PauseJob [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.scheduler.core/PauseJob [{c :client :keys [request]}]
   (let [cli (client c)
         response (.pauseJob cli (PauseJobRequest/from-edn request))]
     (Job/to-edn response)))
@@ -345,7 +345,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.scheduler.core/ResumeJob [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.scheduler.core/ResumeJob [{c :client :keys [request]}]
   (let [cli (client c)
         response (.resumeJob cli (ResumeJobRequest/from-edn request))]
     (Job/to-edn response)))
@@ -376,7 +376,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.scheduler.core/RunJob [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.scheduler.core/RunJob [{c :client :keys [request]}]
   (let [cli (client c)
         response (.runJob cli (RunJobRequest/from-edn request))]
     (Job/to-edn response)))
@@ -405,7 +405,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.scheduler.core/UpdateJob [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.scheduler.core/UpdateJob [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateJob cli (UpdateJobRequest/from-edn request))]
     (Job/to-edn response)))

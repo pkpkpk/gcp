@@ -341,7 +341,7 @@
     (and project subscription) (str "projects/" project "/subscriptions/" subscription)
     :else            (conform-subscription-resource-string subscription)))
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SubscriptionList
@@ -374,7 +374,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionList [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionList [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)
         response (.listSubscriptions client (ListSubscriptionsRequest/from-edn request))]
     (map Subscription/to-edn (seq (.iterateAll response)))))
@@ -410,7 +410,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionGet [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionGet [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (try
       (when-some [res (Subscription/to-edn (.getSubscription client (GetSubscriptionRequest/from-edn request)))]
@@ -476,7 +476,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)
         response (.createSubscription client (Subscription/from-edn request))]
     (Subscription/to-edn response)))
@@ -512,7 +512,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (.deleteSubscription client (DeleteSubscriptionRequest/from-edn request))))
 
@@ -571,7 +571,7 @@
                                   subscription (assoc :subscription subscription)
                                   updateMask (assoc :updateMask updateMask))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionUpdate [{:keys [subscriptionAdmin request subscription updateMask]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionUpdate [{:keys [subscriptionAdmin request subscription updateMask]}]
   (let [client (client subscriptionAdmin)]
     (Subscription/to-edn
       (if updateMask
@@ -622,7 +622,7 @@
                                     (some? client) (assoc :subscriptionAdmin client)
                                     (some? returnImmediately) (assoc :returnImmediately returnImmediately)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionPull [{:keys [subscriptionAdmin request returnImmediately]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionPull [{:keys [subscriptionAdmin request returnImmediately]}]
   (let [client (client subscriptionAdmin)]
     (PullResponse/to-edn
       (if (some? returnImmediately)
@@ -663,7 +663,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionAcknowledge [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionAcknowledge [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (.acknowledge client (AcknowledgeRequest/from-edn request))))
 
@@ -705,7 +705,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyAckDeadline [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyAckDeadline [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (.modifyAckDeadline client (ModifyAckDeadlineRequest/from-edn request))))
 
@@ -743,7 +743,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyPushConfig [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyPushConfig [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (.modifyPushConfig client (ModifyPushConfigRequest/from-edn request))))
 
@@ -778,7 +778,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SnapshotList [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SnapshotList [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)
         response (.listSnapshots client (ListSnapshotsRequest/from-edn request))]
     (map Snapshot/to-edn (seq (.iterateAll response)))))
@@ -814,7 +814,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SnapshotGet [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SnapshotGet [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (try
       (Snapshot/to-edn (.getSnapshot client (GetSnapshotRequest/from-edn request)))
@@ -856,7 +856,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SnapshotCreate [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SnapshotCreate [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (Snapshot/to-edn (.createSnapshot client (CreateSnapshotRequest/from-edn request)))))
 
@@ -891,7 +891,7 @@
                                   snapshot (assoc :snapshot snapshot)
                                   updateMask (assoc :updateMask updateMask))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SnapshotUpdate [{:keys [subscriptionAdmin request snapshot updateMask]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SnapshotUpdate [{:keys [subscriptionAdmin request snapshot updateMask]}]
   (let [client (client subscriptionAdmin)]
     (Snapshot/to-edn
       (if updateMask
@@ -929,7 +929,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SnapshotDelete [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SnapshotDelete [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (.deleteSnapshot client (DeleteSnapshotRequest/from-edn request))))
 
@@ -965,7 +965,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionSeek [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionSeek [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (SeekResponse/to-edn (.seek client (SeekRequest/from-edn request)))))
 
@@ -1000,7 +1000,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionGetIamPolicy [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionGetIamPolicy [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (iam/Policy-to-edn (.getIamPolicy client (iam/GetIamPolicyRequest-from-edn request)))))
 
@@ -1038,7 +1038,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionSetIamPolicy [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionSetIamPolicy [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (iam/Policy-to-edn (.setIamPolicy client (iam/SetIamPolicyRequest-from-edn request)))))
 
@@ -1076,7 +1076,7 @@
                                            :request resolved-req}
                                     (some? client) (assoc :subscriptionAdmin client)))))})
 
-(defmethod execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionTestIamPermissions [{:keys [subscriptionAdmin request]}]
+(defmethod g/-execute! :gcp.pubsub.SubscriptionAdmin/SubscriptionTestIamPermissions [{:keys [subscriptionAdmin request]}]
   (let [client (client subscriptionAdmin)]
     (iam/TestIamPermissionsResponse-to-edn
       (.testIamPermissions client (iam/TestIamPermissionsRequest-from-edn request)))))

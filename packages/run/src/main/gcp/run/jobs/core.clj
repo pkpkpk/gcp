@@ -97,7 +97,7 @@
 
 (g/include-registry! "gcp.run.jobs.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateJobAsync
@@ -123,7 +123,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.jobs.core/CreateJobAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.jobs.core/CreateJobAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createJobAsync cli (CreateJobRequest/from-edn request))
@@ -156,7 +156,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.jobs.core/DeleteJobAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.jobs.core/DeleteJobAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteJobAsync cli (DeleteJobRequest/from-edn request))
@@ -189,7 +189,7 @@
                                :request (or request {:resource resource})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.jobs.core/GetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.jobs.core/GetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIamPolicy cli (v1/GetIamPolicyRequest-from-edn request))]
     (v1/Policy-to-edn response)))
@@ -220,7 +220,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.jobs.core/GetJob [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.jobs.core/GetJob [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getJob cli (GetJobRequest/from-edn request))]
     (Job/to-edn response)))
@@ -251,7 +251,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.jobs.core/ListJobs [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.jobs.core/ListJobs [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listJobs cli (ListJobsRequest/from-edn request))]
     (map Job/to-edn (seq (.iterateAll response)))))
@@ -282,7 +282,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.jobs.core/RunJobAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.jobs.core/RunJobAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.runJobAsync cli (RunJobRequest/from-edn request))
@@ -313,7 +313,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.jobs.core/SetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.jobs.core/SetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.setIamPolicy cli (v1/SetIamPolicyRequest-from-edn request))]
     (v1/Policy-to-edn response)))
@@ -342,7 +342,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.jobs.core/TestIamPermissions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.jobs.core/TestIamPermissions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.testIamPermissions cli (v1/TestIamPermissionsRequest-from-edn request))]
     (v1/TestIamPermissionsResponse-to-edn response)))
@@ -371,7 +371,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.jobs.core/UpdateJobAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.jobs.core/UpdateJobAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.updateJobAsync cli (UpdateJobRequest/from-edn request))

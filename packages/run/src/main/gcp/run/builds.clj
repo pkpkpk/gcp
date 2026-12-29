@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.builds
-  {:gcp.dev/facade-hash "09178565-1fae-5427-8f90-0cabb8d8684d"}
+  {:gcp.dev/facade-hash "28a0be0a-131c-5f19-8adc-7dd9cfb2ad36"}
   (:require
    [gcp.run.builds.core :as core]
    [gcp.global :as g]
@@ -65,9 +65,5 @@ See Also:
                 (gcp.global/explain :gcp.run.builds.core/SubmitBuild <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.builds.core/SubmitBuild}
-  ([cmd]
-   (g/check-return! (:returns core/SubmitBuild-command)
-                    (core/execute! (core/->SubmitBuild [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/SubmitBuild-command)
-                    (core/execute! (core/->SubmitBuild [client request])))))
+  [& args]
+  (g/execute! (core/->SubmitBuild (vec args))))

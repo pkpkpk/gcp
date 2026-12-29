@@ -6,7 +6,8 @@
     [gcp.bigquery :as bq]
     [gcp.global :as g])
   (:import
-   (java.nio.channels Channels)))
+   (java.io OutputStream)
+   (java.nio.channels Channels WritableByteChannel)))
 
 (def ^:private aux-schemas
   {:gcp.bigquery.aux/export-format  [:enum "JSON" "CSV" "AVRO" "PARQUET"]
@@ -308,7 +309,7 @@
   ([client tableId jobId cfg]
    (let [cfg     (merge {:destinationTable tableId
                          :formatOptions    {:type "CSV"}} cfg)
-         channel (writer* client jobId cfg)
+         ^WritableByteChannel channel (writer* client jobId cfg)
          stream  (Channels/newOutputStream channel)]
      (io/writer stream))))
 
@@ -330,7 +331,7 @@
               :autodetect true
               :formatOptions formatOptions}
          jobId {:job (str "load_local_file__" (filename-without-ext file) "__" (random-uuid))}]
-     (let [writer (writer* client jobId cfg)]
-       (with-open [stream (Channels/newOutputStream writer)]
+     (let [^WritableByteChannel writer (writer* client jobId cfg)]
+       (with-open [^OutputStream stream (Channels/newOutputStream writer)]
          (io/copy file stream))
        (get-job* client jobId)))))

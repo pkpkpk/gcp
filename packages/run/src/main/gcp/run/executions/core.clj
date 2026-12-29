@@ -63,7 +63,7 @@
 
 (g/include-registry! "gcp.run.executions.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CancelExecutionAsync
@@ -91,7 +91,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.executions.core/CancelExecutionAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.executions.core/CancelExecutionAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.cancelExecutionAsync cli (CancelExecutionRequest/from-edn request))
@@ -124,7 +124,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.executions.core/DeleteExecutionAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.executions.core/DeleteExecutionAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteExecutionAsync cli (DeleteExecutionRequest/from-edn request))
@@ -157,7 +157,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.executions.core/GetExecution [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.executions.core/GetExecution [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getExecution cli (GetExecutionRequest/from-edn request))]
     (Execution/to-edn response)))
@@ -188,7 +188,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.executions.core/ListExecutions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.executions.core/ListExecutions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listExecutions cli (ListExecutionsRequest/from-edn request))]
     (map Execution/to-edn (seq (.iterateAll response)))))

@@ -416,7 +416,7 @@
 
 (g/include-registry! "gcp.artifact-registry.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! BatchDeleteVersionsAsync
@@ -442,7 +442,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/BatchDeleteVersionsAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/BatchDeleteVersionsAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.batchDeleteVersionsAsync cli (BatchDeleteVersionsRequest/from-edn request))
@@ -473,7 +473,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/CreateAttachmentAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/CreateAttachmentAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createAttachmentAsync cli (CreateAttachmentRequest/from-edn request))
@@ -504,7 +504,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/CreateRepositoryAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/CreateRepositoryAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createRepositoryAsync cli (CreateRepositoryRequest/from-edn request))
@@ -535,7 +535,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/CreateRule [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/CreateRule [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createRule cli (CreateRuleRequest/from-edn request))]
     (Rule/to-edn response)))
@@ -564,7 +564,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/CreateTag [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/CreateTag [{c :client :keys [request]}]
   (let [cli (client c)
         response (.createTag cli (CreateTagRequest/from-edn request))]
     (Tag/to-edn response)))
@@ -595,7 +595,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/DeleteAttachmentAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/DeleteAttachmentAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteAttachmentAsync cli (DeleteAttachmentRequest/from-edn request))
@@ -628,7 +628,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/DeleteFileAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/DeleteFileAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteFileAsync cli (DeleteFileRequest/from-edn request))
@@ -661,7 +661,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/DeletePackageAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/DeletePackageAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deletePackageAsync cli (DeletePackageRequest/from-edn request))
@@ -694,7 +694,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/DeleteRepositoryAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/DeleteRepositoryAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteRepositoryAsync cli (DeleteRepositoryRequest/from-edn request))
@@ -727,7 +727,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/DeleteRule [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/DeleteRule [{c :client :keys [request]}]
   (let [cli (client c)]
     (.deleteRule cli (DeleteRuleRequest/from-edn request))
     nil))
@@ -758,7 +758,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/DeleteTag [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/DeleteTag [{c :client :keys [request]}]
   (let [cli (client c)]
     (.deleteTag cli (DeleteTagRequest/from-edn request))
     nil))
@@ -789,7 +789,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/DeleteVersionAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/DeleteVersionAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteVersionAsync cli (DeleteVersionRequest/from-edn request))
@@ -820,7 +820,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ExportArtifactAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ExportArtifactAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.exportArtifactAsync cli (ExportArtifactRequest/from-edn request))
@@ -853,7 +853,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetAttachment [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetAttachment [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getAttachment cli (GetAttachmentRequest/from-edn request))]
     (Attachment/to-edn response)))
@@ -884,7 +884,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetDockerImage [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetDockerImage [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getDockerImage cli (GetDockerImageRequest/from-edn request))]
     (DockerImage/to-edn response)))
@@ -915,7 +915,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetFile [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetFile [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getFile cli (GetFileRequest/from-edn request))]
     (File/to-edn response)))
@@ -946,7 +946,7 @@
                                :request (or request {:resource resource})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIamPolicy cli (iam/GetIamPolicyRequest-from-edn request))]
     (iam/Policy-to-edn response)))
@@ -977,7 +977,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetLocation [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetLocation [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getLocation cli (location/GetLocationRequest-from-edn request))]
     (location/Location-to-edn response)))
@@ -1008,7 +1008,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetMavenArtifact [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetMavenArtifact [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getMavenArtifact cli (GetMavenArtifactRequest/from-edn request))]
     (MavenArtifact/to-edn response)))
@@ -1039,7 +1039,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetNpmPackage [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetNpmPackage [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getNpmPackage cli (GetNpmPackageRequest/from-edn request))]
     (NpmPackage/to-edn response)))
@@ -1070,7 +1070,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetPackage [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetPackage [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getPackage cli (GetPackageRequest/from-edn request))]
     (Package/to-edn response)))
@@ -1101,7 +1101,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetProjectSettings [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetProjectSettings [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getProjectSettings cli (GetProjectSettingsRequest/from-edn request))]
     (ProjectSettings/to-edn response)))
@@ -1132,7 +1132,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetPythonPackage [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetPythonPackage [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getPythonPackage cli (GetPythonPackageRequest/from-edn request))]
     (PythonPackage/to-edn response)))
@@ -1163,7 +1163,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetRepository [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetRepository [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getRepository cli (GetRepositoryRequest/from-edn request))]
     (Repository/to-edn response)))
@@ -1194,7 +1194,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetRule [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetRule [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getRule cli (GetRuleRequest/from-edn request))]
     (Rule/to-edn response)))
@@ -1225,7 +1225,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetTag [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetTag [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getTag cli (GetTagRequest/from-edn request))]
     (Tag/to-edn response)))
@@ -1256,7 +1256,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetVPCSCConfig [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetVPCSCConfig [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getVPCSCConfig cli (GetVPCSCConfigRequest/from-edn request))]
     (VPCSCConfig/to-edn response)))
@@ -1287,7 +1287,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/GetVersion [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/GetVersion [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getVersion cli (GetVersionRequest/from-edn request))]
     (Version/to-edn response)))
@@ -1316,7 +1316,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ImportAptArtifactsAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ImportAptArtifactsAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.importAptArtifactsAsync cli (ImportAptArtifactsRequest/from-edn request))
@@ -1347,7 +1347,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ImportYumArtifactsAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ImportYumArtifactsAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.importYumArtifactsAsync cli (ImportYumArtifactsRequest/from-edn request))
@@ -1380,7 +1380,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListAttachments [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListAttachments [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listAttachments cli (ListAttachmentsRequest/from-edn request))]
     (map Attachment/to-edn (seq (.iterateAll response)))))
@@ -1411,7 +1411,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListDockerImages [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListDockerImages [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listDockerImages cli (ListDockerImagesRequest/from-edn request))]
     (map DockerImage/to-edn (seq (.iterateAll response)))))
@@ -1442,7 +1442,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListFiles [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListFiles [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listFiles cli (ListFilesRequest/from-edn request))]
     (map File/to-edn (seq (.iterateAll response)))))
@@ -1471,7 +1471,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListLocations [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListLocations [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listLocations cli (location/ListLocationsRequest-from-edn request))]
     (map location/Location-to-edn (seq (.iterateAll response)))))
@@ -1502,7 +1502,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListMavenArtifacts [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListMavenArtifacts [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listMavenArtifacts cli (ListMavenArtifactsRequest/from-edn request))]
     (map MavenArtifact/to-edn (seq (.iterateAll response)))))
@@ -1533,7 +1533,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListNpmPackages [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListNpmPackages [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listNpmPackages cli (ListNpmPackagesRequest/from-edn request))]
     (map NpmPackage/to-edn (seq (.iterateAll response)))))
@@ -1564,7 +1564,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListPackages [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListPackages [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listPackages cli (ListPackagesRequest/from-edn request))]
     (map Package/to-edn (seq (.iterateAll response)))))
@@ -1595,7 +1595,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListPythonPackages [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListPythonPackages [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listPythonPackages cli (ListPythonPackagesRequest/from-edn request))]
     (map PythonPackage/to-edn (seq (.iterateAll response)))))
@@ -1626,7 +1626,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListRepositories [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListRepositories [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listRepositories cli (ListRepositoriesRequest/from-edn request))]
     (map Repository/to-edn (seq (.iterateAll response)))))
@@ -1657,7 +1657,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListRules [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListRules [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listRules cli (ListRulesRequest/from-edn request))]
     (map Rule/to-edn (seq (.iterateAll response)))))
@@ -1688,7 +1688,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListTags [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListTags [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listTags cli (ListTagsRequest/from-edn request))]
     (map Tag/to-edn (seq (.iterateAll response)))))
@@ -1719,7 +1719,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/ListVersions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/ListVersions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listVersions cli (ListVersionsRequest/from-edn request))]
     (map Version/to-edn (seq (.iterateAll response)))))
@@ -1748,7 +1748,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/SetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/SetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.setIamPolicy cli (iam/SetIamPolicyRequest-from-edn request))]
     (iam/Policy-to-edn response)))
@@ -1777,7 +1777,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/TestIamPermissions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/TestIamPermissions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.testIamPermissions cli (iam/TestIamPermissionsRequest-from-edn request))]
     (iam/TestIamPermissionsResponse-to-edn response)))
@@ -1806,7 +1806,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/UpdateFile [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/UpdateFile [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateFile cli (UpdateFileRequest/from-edn request))]
     (File/to-edn response)))
@@ -1835,7 +1835,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/UpdatePackage [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/UpdatePackage [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updatePackage cli (UpdatePackageRequest/from-edn request))]
     (Package/to-edn response)))
@@ -1864,7 +1864,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/UpdateProjectSettings [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/UpdateProjectSettings [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateProjectSettings cli (UpdateProjectSettingsRequest/from-edn request))]
     (ProjectSettings/to-edn response)))
@@ -1893,7 +1893,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/UpdateRepository [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/UpdateRepository [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateRepository cli (UpdateRepositoryRequest/from-edn request))]
     (Repository/to-edn response)))
@@ -1922,7 +1922,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/UpdateRule [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/UpdateRule [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateRule cli (UpdateRuleRequest/from-edn request))]
     (Rule/to-edn response)))
@@ -1951,7 +1951,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/UpdateTag [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/UpdateTag [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateTag cli (UpdateTagRequest/from-edn request))]
     (Tag/to-edn response)))
@@ -1980,7 +1980,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/UpdateVPCSCConfig [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/UpdateVPCSCConfig [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateVPCSCConfig cli (UpdateVPCSCConfigRequest/from-edn request))]
     (VPCSCConfig/to-edn response)))
@@ -2009,7 +2009,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.artifact-registry.core/UpdateVersion [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.artifact-registry.core/UpdateVersion [{c :client :keys [request]}]
   (let [cli (client c)
         response (.updateVersion cli (UpdateVersionRequest/from-edn request))]
     (Version/to-edn response)))

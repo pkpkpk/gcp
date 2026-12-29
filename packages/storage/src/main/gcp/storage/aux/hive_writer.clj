@@ -10,7 +10,10 @@
    [gcp.storage :as storage]
    [jsonista.core :as j])
   (:import
+   (com.google.api.core ApiFuture)
+   (com.google.cloud.storage BlobWriteSession)
    (io.opentelemetry.api GlobalOpenTelemetry)
+   (io.opentelemetry.api.metrics LongCounter ObservableLongMeasurement)
    (java.nio ByteBuffer)
    (java.nio.channels WritableByteChannel)
    (java.nio.charset StandardCharsets)
@@ -44,11 +47,11 @@
 (g/include-registry! "gcp.storage.aux.hive-writer"
                       {:gcp.storage.aux.hive-writer/options options-schema})
 
-(def ^:private date-formatter
+(def ^:private ^DateTimeFormatter date-formatter
   (-> (DateTimeFormatter/ofPattern "yyyy-MM-dd")
       (.withZone ZoneOffset/UTC)))
 
-(def ^:private hour-formatter
+(def ^:private ^DateTimeFormatter hour-formatter
   (-> (DateTimeFormatter/ofPattern "HH")
       (.withZone ZoneOffset/UTC)))
 
@@ -67,7 +70,7 @@
 
 (defonce ^:private counter-cache (atom {}))
 
-(defn- get-counter
+(defn- ^LongCounter get-counter
   [metric-name description]
   (let [k [metric-name description]]
     (or (get @counter-cache k)
@@ -83,20 +86,22 @@
    Fails gracefully if OTel is not initialized or available."
   [metric-name description]
   (try
-    (.add (get-counter metric-name description) 1)
+    (.add ^LongCounter (get-counter metric-name description) 1)
     (catch Throwable _)))
 
 (defn- register-queue-gauge!
   "Registers an asynchronous Gauge to observe the current size of the queue.
    This provides early-warning visibility before dropped events occur."
-  [queue service-prefix]
+  [^ArrayBlockingQueue queue service-prefix]
   (try
     (-> (GlobalOpenTelemetry/getMeter "gcp.storage.aux.hive-writer")
         (.gaugeBuilder (str "telemetry.queue_depth." (string/replace service-prefix #"/" "_")))
         (.setDescription "Current number of telemetry events buffered in the Hive-Writer queue")
         (.setUnit "events")
         (.ofLongs)
-        (.buildWithCallback #(.record % (long (.size queue)))))
+        (.buildWithCallback (reify java.util.function.Consumer
+                              (accept [_ m]
+                                (.record ^ObservableLongMeasurement m (long (.size queue)))))))
     (catch Throwable _)))
 
 #!=============================================================================
@@ -131,11 +136,11 @@
 (defn- finalize-session!
   "Closes the WritableByteChannel and blocks until the BlobWriteSession future resolves,
    ensuring the file is fully committed to GCS."
-  [session channel]
+  [^BlobWriteSession session channel]
   (when channel
     (.close ^WritableByteChannel channel))
   (when session
-    (.. session getResult get))) ; block until flushed
+    (.get ^ApiFuture (.getResult session)))) ; block until flushed
 
 (defn- safe-finalize!
   [on-error phase session channel context]
@@ -151,7 +156,7 @@
         path          (str servicePrefix "/" (current-hive-prefix) "/"
                            replicaId "-" new-stream-id "-" (random-uuid) ".jsonl")
         _             (inc-metric! "telemetry.session_rotations" "Count of Hive-Writer session rotations")
-        s             (open-session storage bucketName path)
+        ^BlobWriteSession s (open-session storage bucketName path)
         ch            (.open s)]
     [s ch (System/currentTimeMillis) path]))
 
@@ -173,8 +178,8 @@
     :or   {openBackoffMs 500}}]
   (loop [session nil
          channel nil
-         session-start 0
-         session-bytes 0
+         session-start nil
+         session-bytes nil
          current-path nil]
     (let [event (.poll ^ArrayBlockingQueue queue 100 TimeUnit/MILLISECONDS)]
       (if (and (nil? event) (= :stopping @state))
@@ -183,22 +188,23 @@
           (reset! state :stopped)
           :stopped)
         (if (nil? event)
-          ;; Idle tick: never open a 0-byte session; flush aged-out session if open.
-          (if (and session (rotate? session-start session-bytes maxSessionMs maxSessionBytes))
+          ;; Invariant 1 — idle tick: never open a 0-byte GCS object; only flush an aged-out session.
+          (if (and session (rotate? (long (or session-start 0)) (long (or session-bytes 0)) maxSessionMs maxSessionBytes))
             (do
               (safe-finalize! onError :rotate-idle session channel {:path current-path})
-              (recur nil nil 0 0 nil))
+              (recur nil nil nil nil nil))
             (recur session channel session-start session-bytes current-path))
-          ;; Non-nil event arrived: rotate first if needed (resetting bytes to 0).
-          (let [need-rotate? (and session (rotate? session-start session-bytes maxSessionMs maxSessionBytes))
+          ;; Invariant 2 — rotation resets base-bytes to 0 BEFORE opening/writing the next event.
+          (let [need-rotate? (and session (rotate? (long (or session-start 0)) (long (or session-bytes 0)) maxSessionMs maxSessionBytes))
                 _            (when need-rotate?
                                (safe-finalize! onError :rotate session channel {:path current-path}))
                 base-session (if need-rotate? nil session)
                 base-channel (if need-rotate? nil channel)
-                base-start   (if need-rotate? 0 session-start)
-                base-bytes   (if need-rotate? 0 session-bytes)
+                base-start   (if need-rotate? 0 (long (or session-start 0)))
+                base-bytes   (if need-rotate? 0 (long (or session-bytes 0)))
                 base-path    (if need-rotate? nil current-path)
                 [next-s next-c next-start next-bytes next-path]
+                ;; Invariant 3 — `opened` atom tracks freshly opened sessions so mid-write errors still finalize them.
                 (let [opened (atom (when base-session [base-session base-channel base-path]))]
                   (try
                     (let [[s ch started path] (if (nil? base-session)
@@ -221,7 +227,7 @@
                           (try (Thread/sleep (long openBackoffMs))
                                (catch InterruptedException _
                                  (.interrupt (Thread/currentThread)))))
-                        [nil nil 0 0 nil]))))]
+                        [nil nil nil nil nil]))))]
             (recur next-s next-c next-start next-bytes next-path)))))))
 
 (defn- resolve-max-session-ms

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.instances
-  {:gcp.dev/facade-hash "1153afb6-a8b8-50d4-a6ba-aaa8bbd3a271"}
+  {:gcp.dev/facade-hash "06e9a401-76e0-5973-acc5-11f0fff4d297"}
   (:require
    [gcp.run.instances.core :as core]
    [gcp.global :as g]
@@ -65,12 +65,8 @@ See Also:
                 (gcp.global/explain :gcp.run.instances.core/GetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.instances.core/GetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/GetIamPolicy-command)
-                    (core/execute! (core/->GetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetIamPolicy-command)
-                    (core/execute! (core/->GetIamPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->GetIamPolicy (vec args))))
 
 (defn set-iam-policy
   "Sets the IAM Access control policy for the specified Instance. Overwrites any existing policy.
@@ -118,12 +114,8 @@ See Also:
                 (gcp.global/explain :gcp.run.instances.core/SetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.instances.core/SetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/SetIamPolicy-command)
-                    (core/execute! (core/->SetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/SetIamPolicy-command)
-                    (core/execute! (core/->SetIamPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->SetIamPolicy (vec args))))
 
 (defn test-iam-permissions
   "Returns the IAM permissions that the caller holds on the specified Cloud Run Instance.
@@ -165,12 +157,8 @@ See Also:
                 (gcp.global/explain :gcp.run.instances.core/TestIamPermissions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.instances.core/TestIamPermissions}
-  ([cmd]
-   (g/check-return! (:returns core/TestIamPermissions-command)
-                    (core/execute! (core/->TestIamPermissions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/TestIamPermissions-command)
-                    (core/execute! (core/->TestIamPermissions [client request])))))
+  [& args]
+  (g/execute! (core/->TestIamPermissions (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! INSTANCES
@@ -219,12 +207,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.instances.core/CreateInstanceAsync}
-  ([cmd]
-   (g/check-return! (:returns core/CreateInstanceAsync-command)
-                    (core/execute! (core/->CreateInstanceAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreateInstanceAsync-command)
-                    (core/execute! (core/->CreateInstanceAsync [client request])))))
+  [& args]
+  (g/execute! (core/->CreateInstanceAsync (vec args))))
 
 (defn delete-instance-async
   "Deletes a Cloud Run instance asynchronously, returning a wrapped OperationFuture that yields the deleted instance as EDN on @fut.
@@ -274,12 +258,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.instances.core/DeleteInstanceAsync}
-  ([cmd]
-   (g/check-return! (:returns core/DeleteInstanceAsync-command)
-                    (core/execute! (core/->DeleteInstanceAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeleteInstanceAsync-command)
-                    (core/execute! (core/->DeleteInstanceAsync [client request])))))
+  [& args]
+  (g/execute! (core/->DeleteInstanceAsync (vec args))))
 
 (defn get-instance
   "Gets an Instance.
@@ -322,12 +302,8 @@ See Also:
                 (gcp.global/explain :gcp.run.instances.core/GetInstance <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.instances.core/GetInstance}
-  ([cmd]
-   (g/check-return! (:returns core/GetInstance-command)
-                    (core/execute! (core/->GetInstance [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetInstance-command)
-                    (core/execute! (core/->GetInstance [client request])))))
+  [& args]
+  (g/execute! (core/->GetInstance (vec args))))
 
 (defn list-instances
   "Lists Instances. Results are sorted by creation time, descending.
@@ -372,12 +348,8 @@ See Also:
                 (gcp.global/explain :gcp.run.instances.core/ListInstances <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.instances.core/ListInstances}
-  ([cmd]
-   (g/check-return! (:returns core/ListInstances-command)
-                    (core/execute! (core/->ListInstances [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListInstances-command)
-                    (core/execute! (core/->ListInstances [client request])))))
+  [& args]
+  (g/execute! (core/->ListInstances (vec args))))
 
 (defn start-instance-async
   "Starts an Instance asynchronously, returning a wrapped OperationFuture that yields the started instance as EDN on @fut.
@@ -423,12 +395,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.instances.core/StartInstanceAsync}
-  ([cmd]
-   (g/check-return! (:returns core/StartInstanceAsync-command)
-                    (core/execute! (core/->StartInstanceAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/StartInstanceAsync-command)
-                    (core/execute! (core/->StartInstanceAsync [client request])))))
+  [& args]
+  (g/execute! (core/->StartInstanceAsync (vec args))))
 
 (defn stop-instance-async
   "Stops an Instance asynchronously, returning a wrapped OperationFuture that yields the stopped instance as EDN on @fut.
@@ -476,12 +444,8 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.instances.core/StopInstanceAsync}
-  ([cmd]
-   (g/check-return! (:returns core/StopInstanceAsync-command)
-                    (core/execute! (core/->StopInstanceAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/StopInstanceAsync-command)
-                    (core/execute! (core/->StopInstanceAsync [client request])))))
+  [& args]
+  (g/execute! (core/->StopInstanceAsync (vec args))))
 
 (defn update-instance-async
   "Asynchronously updates a Cloud Run Instance, returning a wrapped OperationFuture that yields the updated instance as EDN on @fut.
@@ -530,9 +494,5 @@ See Also:
                 https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException
                 https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.run.instances.core/UpdateInstanceAsync}
-  ([cmd]
-   (g/check-return! (:returns core/UpdateInstanceAsync-command)
-                    (core/execute! (core/->UpdateInstanceAsync [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdateInstanceAsync-command)
-                    (core/execute! (core/->UpdateInstanceAsync [client request])))))
+  [& args]
+  (g/execute! (core/->UpdateInstanceAsync (vec args))))

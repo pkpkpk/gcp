@@ -70,7 +70,7 @@
 
 (g/include-registry! "gcp.storage.transfer-manager.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! DownloadBlobs
@@ -95,7 +95,7 @@
                              :config config}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage.transfer-manager.core/DownloadBlobs [{c :client :keys [blobs config]}]
+(defmethod g/-execute! :gcp.storage.transfer-manager.core/DownloadBlobs [{c :client :keys [blobs config]}]
   (let [cli      (client c)
         response (.downloadBlobs cli
                                  (mapv BlobInfo/from-edn blobs)
@@ -125,7 +125,7 @@
                              :config config}
                       (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.storage.transfer-manager.core/UploadFiles [{c :client :keys [files config]}]
+(defmethod g/-execute! :gcp.storage.transfer-manager.core/UploadFiles [{c :client :keys [files config]}]
   (let [cli      (client c)
         response (.uploadFiles cli
                                (mapv ->path files)

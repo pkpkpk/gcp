@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager
-  {:gcp.dev/facade-hash "168b3bbd-b894-5ab5-813a-7ce8615f5a77"}
+  {:gcp.dev/facade-hash "18722aa3-7b66-558d-b2ca-565c085a8582"}
   (:require
    [gcp.secretmanager.core :as core]
    [gcp.global :as g]
@@ -65,12 +65,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/GetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/GetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/GetIamPolicy-command)
-                    (core/execute! (core/->GetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetIamPolicy-command)
-                    (core/execute! (core/->GetIamPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->GetIamPolicy (vec args))))
 
 (defn set-iam-policy
   "Sets the access control policy on the specified secret, replacing any existing policy.
@@ -106,12 +102,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/SetIamPolicy <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/SetIamPolicy}
-  ([cmd]
-   (g/check-return! (:returns core/SetIamPolicy-command)
-                    (core/execute! (core/->SetIamPolicy [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/SetIamPolicy-command)
-                    (core/execute! (core/->SetIamPolicy [client request])))))
+  [& args]
+  (g/execute! (core/->SetIamPolicy (vec args))))
 
 (defn test-iam-permissions
   "Tests specified IAM permissions for a caller on a secret resource.
@@ -157,12 +149,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/TestIamPermissions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/TestIamPermissions}
-  ([cmd]
-   (g/check-return! (:returns core/TestIamPermissions-command)
-                    (core/execute! (core/->TestIamPermissions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/TestIamPermissions-command)
-                    (core/execute! (core/->TestIamPermissions [client request])))))
+  [& args]
+  (g/execute! (core/->TestIamPermissions (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! ROTATION
@@ -212,12 +200,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/EnableManagedRotation <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/EnableManagedRotation}
-  ([cmd]
-   (g/check-return! (:returns core/EnableManagedRotation-command)
-                    (core/execute! (core/->EnableManagedRotation [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/EnableManagedRotation-command)
-                    (core/execute! (core/->EnableManagedRotation [client request])))))
+  [& args]
+  (g/execute! (core/->EnableManagedRotation (vec args))))
 
 (defn rotate-secret
   "Do a managed rotation for a Secret. Can only be triggered after managed rotation has been enabled.
@@ -260,12 +244,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/RotateSecret <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/RotateSecret}
-  ([cmd]
-   (g/check-return! (:returns core/RotateSecret-command)
-                    (core/execute! (core/->RotateSecret [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/RotateSecret-command)
-                    (core/execute! (core/->RotateSecret [client request])))))
+  [& args]
+  (g/execute! (core/->RotateSecret (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! SECRETS
@@ -315,12 +295,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/CreateSecret <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/CreateSecret}
-  ([cmd]
-   (g/check-return! (:returns core/CreateSecret-command)
-                    (core/execute! (core/->CreateSecret [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/CreateSecret-command)
-                    (core/execute! (core/->CreateSecret [client request])))))
+  [& args]
+  (g/execute! (core/->CreateSecret (vec args))))
 
 (defn delete-secret
   "Deletes a Secret.
@@ -364,12 +340,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/DeleteSecret <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/DeleteSecret}
-  ([cmd]
-   (g/check-return! (:returns core/DeleteSecret-command)
-                    (core/execute! (core/->DeleteSecret [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DeleteSecret-command)
-                    (core/execute! (core/->DeleteSecret [client request])))))
+  [& args]
+  (g/execute! (core/->DeleteSecret (vec args))))
 
 (defn get-secret
   "Gets metadata for a given Secret.
@@ -414,12 +386,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/GetSecret <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/GetSecret}
-  ([cmd]
-   (g/check-return! (:returns core/GetSecret-command)
-                    (core/execute! (core/->GetSecret [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetSecret-command)
-                    (core/execute! (core/->GetSecret [client request])))))
+  [& args]
+  (g/execute! (core/->GetSecret (vec args))))
 
 (defn list-secrets
   "Lists Secrets in the specified project or location.
@@ -467,12 +435,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/ListSecrets <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/ListSecrets}
-  ([cmd]
-   (g/check-return! (:returns core/ListSecrets-command)
-                    (core/execute! (core/->ListSecrets [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListSecrets-command)
-                    (core/execute! (core/->ListSecrets [client request])))))
+  [& args]
+  (g/execute! (core/->ListSecrets (vec args))))
 
 (defn update-secret
   "Updates metadata of an existing Secret, such as its labels or annotations.
@@ -515,12 +479,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/UpdateSecret <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/UpdateSecret}
-  ([cmd]
-   (g/check-return! (:returns core/UpdateSecret-command)
-                    (core/execute! (core/->UpdateSecret [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/UpdateSecret-command)
-                    (core/execute! (core/->UpdateSecret [client request])))))
+  [& args]
+  (g/execute! (core/->UpdateSecret (vec args))))
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! VERSIONS
@@ -566,12 +526,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/AccessSecretVersion <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/AccessSecretVersion}
-  ([cmd]
-   (g/check-return! (:returns core/AccessSecretVersion-command)
-                    (core/execute! (core/->AccessSecretVersion [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/AccessSecretVersion-command)
-                    (core/execute! (core/->AccessSecretVersion [client request])))))
+  [& args]
+  (g/execute! (core/->AccessSecretVersion (vec args))))
 
 (defn add-secret-version
   "Creates a new secret version containing payload data and attaches it to an existing secret.
@@ -622,12 +578,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/AddSecretVersion <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/AddSecretVersion}
-  ([cmd]
-   (g/check-return! (:returns core/AddSecretVersion-command)
-                    (core/execute! (core/->AddSecretVersion [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/AddSecretVersion-command)
-                    (core/execute! (core/->AddSecretVersion [client request])))))
+  [& args]
+  (g/execute! (core/->AddSecretVersion (vec args))))
 
 (defn destroy-secret-version
   "Destroys a SecretVersion, setting its state to DESTROYED and irrevocably destroying the secret payload data.
@@ -677,12 +629,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/DestroySecretVersion <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/DestroySecretVersion}
-  ([cmd]
-   (g/check-return! (:returns core/DestroySecretVersion-command)
-                    (core/execute! (core/->DestroySecretVersion [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DestroySecretVersion-command)
-                    (core/execute! (core/->DestroySecretVersion [client request])))))
+  [& args]
+  (g/execute! (core/->DestroySecretVersion (vec args))))
 
 (defn disable-secret-version
   "Disables a SecretVersion, setting its state to DISABLED.
@@ -727,12 +675,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/DisableSecretVersion <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/DisableSecretVersion}
-  ([cmd]
-   (g/check-return! (:returns core/DisableSecretVersion-command)
-                    (core/execute! (core/->DisableSecretVersion [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/DisableSecretVersion-command)
-                    (core/execute! (core/->DisableSecretVersion [client request])))))
+  [& args]
+  (g/execute! (core/->DisableSecretVersion (vec args))))
 
 (defn enable-secret-version
   "Enables a SecretVersion, setting its state to ENABLED.
@@ -777,12 +721,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/EnableSecretVersion <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/EnableSecretVersion}
-  ([cmd]
-   (g/check-return! (:returns core/EnableSecretVersion-command)
-                    (core/execute! (core/->EnableSecretVersion [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/EnableSecretVersion-command)
-                    (core/execute! (core/->EnableSecretVersion [client request])))))
+  [& args]
+  (g/execute! (core/->EnableSecretVersion (vec args))))
 
 (defn get-secret-version
   "Gets metadata for a SecretVersion. `projects/*/secrets/*/versions/latest` is an alias to the most recently created version.
@@ -827,12 +767,8 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/GetSecretVersion <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/GetSecretVersion}
-  ([cmd]
-   (g/check-return! (:returns core/GetSecretVersion-command)
-                    (core/execute! (core/->GetSecretVersion [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/GetSecretVersion-command)
-                    (core/execute! (core/->GetSecretVersion [client request])))))
+  [& args]
+  (g/execute! (core/->GetSecretVersion (vec args))))
 
 (defn list-secret-versions
   "Lists SecretVersions for a secret. This call does not return secret data.
@@ -877,9 +813,5 @@ See Also:
                 (gcp.global/explain :gcp.secretmanager.core/ListSecretVersions <args>)
   Docs:         https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library"
   {:gcp/cmd :gcp.secretmanager.core/ListSecretVersions}
-  ([cmd]
-   (g/check-return! (:returns core/ListSecretVersions-command)
-                    (core/execute! (core/->ListSecretVersions [cmd]))))
-  ([client request]
-   (g/check-return! (:returns core/ListSecretVersions-command)
-                    (core/execute! (core/->ListSecretVersions [client request])))))
+  [& args]
+  (g/execute! (core/->ListSecretVersions (vec args))))

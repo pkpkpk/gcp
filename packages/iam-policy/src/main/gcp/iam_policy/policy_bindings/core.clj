@@ -78,7 +78,7 @@
 
 (g/include-registry! "gcp.iam-policy.policy-bindings.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreatePolicyBindingAsync
@@ -104,7 +104,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policy-bindings.core/CreatePolicyBindingAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createPolicyBindingAsync cli (CreatePolicyBindingRequest/from-edn request))
@@ -137,7 +137,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policy-bindings.core/DeletePolicyBindingAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deletePolicyBindingAsync cli (DeletePolicyBindingRequest/from-edn request))
@@ -170,7 +170,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policy-bindings.core/GetPolicyBinding [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policy-bindings.core/GetPolicyBinding [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getPolicyBinding cli (GetPolicyBindingRequest/from-edn request))]
     (PolicyBinding/to-edn response)))
@@ -201,7 +201,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policy-bindings.core/ListPolicyBindings [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policy-bindings.core/ListPolicyBindings [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listPolicyBindings cli (ListPolicyBindingsRequest/from-edn request))]
     (map PolicyBinding/to-edn (seq (.iterateAll response)))))
@@ -233,7 +233,7 @@
                                :request (or request {:parent parent :target target})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policy-bindings.core/SearchTargetPolicyBindings [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policy-bindings.core/SearchTargetPolicyBindings [{c :client :keys [request]}]
   (let [cli (client c)
         response (.searchTargetPolicyBindings cli (SearchTargetPolicyBindingsRequest/from-edn request))]
     (map PolicyBinding/to-edn (seq (.iterateAll response)))))
@@ -262,7 +262,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.iam-policy.policy-bindings.core/UpdatePolicyBindingAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.updatePolicyBindingAsync cli (UpdatePolicyBindingRequest/from-edn request))

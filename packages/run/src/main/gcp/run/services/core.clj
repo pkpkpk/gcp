@@ -89,7 +89,7 @@
 
 (g/include-registry! "gcp.run.services.core" registry)
 
-(defmulti execute! :op)
+(def execute! g/execute!)
 
 #!----------------------------------------------------------------------------------------------------------------------
 #! CreateServiceAsync
@@ -115,7 +115,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.services.core/CreateServiceAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.services.core/CreateServiceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.createServiceAsync cli (CreateServiceRequest/from-edn request))
@@ -148,7 +148,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.services.core/DeleteServiceAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.services.core/DeleteServiceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.deleteServiceAsync cli (DeleteServiceRequest/from-edn request))
@@ -181,7 +181,7 @@
                                :request (or request {:resource resource})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.services.core/GetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.services.core/GetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getIamPolicy cli (v1/GetIamPolicyRequest-from-edn request))]
     (v1/Policy-to-edn response)))
@@ -212,7 +212,7 @@
                                :request (or request {:name name})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.services.core/GetService [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.services.core/GetService [{c :client :keys [request]}]
   (let [cli (client c)
         response (.getService cli (GetServiceRequest/from-edn request))]
     (Service/to-edn response)))
@@ -243,7 +243,7 @@
                                :request (or request {:parent parent})}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.services.core/ListServices [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.services.core/ListServices [{c :client :keys [request]}]
   (let [cli (client c)
         response (.listServices cli (ListServicesRequest/from-edn request))]
     (map Service/to-edn (seq (.iterateAll response)))))
@@ -272,7 +272,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.services.core/SetIamPolicy [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.services.core/SetIamPolicy [{c :client :keys [request]}]
   (let [cli (client c)
         response (.setIamPolicy cli (v1/SetIamPolicyRequest-from-edn request))]
     (v1/Policy-to-edn response)))
@@ -301,7 +301,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.services.core/TestIamPermissions [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.services.core/TestIamPermissions [{c :client :keys [request]}]
   (let [cli (client c)
         response (.testIamPermissions cli (v1/TestIamPermissionsRequest-from-edn request))]
     (v1/TestIamPermissionsResponse-to-edn response)))
@@ -330,7 +330,7 @@
                                :request request}
                         (some? client) (assoc :client client))))})
 
-(defmethod execute! :gcp.run.services.core/UpdateServiceAsync [{c :client :keys [request]}]
+(defmethod g/-execute! :gcp.run.services.core/UpdateServiceAsync [{c :client :keys [request]}]
   (let [cli (client c)]
     (g/wrap-operation-future
       (.updateServiceAsync cli (UpdateServiceRequest/from-edn request))
