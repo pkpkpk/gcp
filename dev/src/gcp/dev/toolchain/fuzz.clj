@@ -47,6 +47,18 @@
 
 (def TRIAL_BATCH_SIZE 10)
 
+(def ^:private GC_HEAP_THRESHOLD 0.85)
+
+(defn- maybe-gc!
+  "Triggers a GC hint only when JVM heap utilization exceeds GC_HEAP_THRESHOLD."
+  []
+  (let [rt    (Runtime/getRuntime)
+        max-m (.maxMemory rt)
+        used  (- (.totalMemory rt) (.freeMemory rt))]
+    (when (and (pos? max-m)
+               (> (/ (double used) (double max-m)) GC_HEAP_THRESHOLD))
+      (System/gc))))
+
 (defn check
   [property options]
   (let [num-tests (or (:num-tests options) (:tests options) 100)
@@ -64,7 +76,7 @@
                          (let [total-run (+ tests-run chunk-size)]
                            (if (< total-run num-tests)
                              (do
-                               (System/gc) ;; Clear young/tenured memory between trial chunks
+                               (maybe-gc!) ;; Only nudge GC under high heap pressure
                                (recur total-run (hash [current-seed total-run])))
                              (assoc res :num-tests total-run :seed seed)))
                          res)))))]
@@ -100,7 +112,7 @@
           (if (:pass? res)
             (do
               (tel/log! :info ["Stage passed" (:name stage) "for" sk])
-              (System/gc) ;; Force cleanup of test.check garbage before the next (larger) stage
+              (maybe-gc!) ;; Only nudge GC under high heap pressure before the next stage
               (recur (rest stages) (conj history (merge stage {:seed stage-seed :result :pass}))))
             (do
               (tel/log! :error ["Certification Stage Failed" stage res "for" sk])
@@ -329,27 +341,34 @@
   "Checks if the certification for the file is stale compared to the package manifest.
    Uses fast :fqcn / :file-git-sha ns-metadata lookup: when :manifest matches, returns false
    immediately; when :manifest bumped (e.g. :superficial SDK release), checks whether the
-   upstream Java file is unchanged in the synced worktree."
-  [file-or-path]
-  (let [file    (io/file file-or-path)
-        ns-meta (try (u/source-ns-meta (slurp file)) (catch Exception _ nil))]
-    (if-let [cert (:gcp.dev/certification ns-meta)]
-      (let [fqcn    (or (:fqcn ns-meta) (pkg/target-file->fqcn file))
-            pkg-key (when fqcn (pkg/lookup-pkg-key fqcn))]
-        (if pkg-key
-          (let [manifest     (pkg/manifest pkg-key)
-                current-hash (u/hasch manifest)
-                file-hash    (:manifest cert)]
-            (if (= current-hash file-hash)
-              false
-              (not (java-file-unchanged? (pkg/as-pkg pkg-key) fqcn (:file-git-sha ns-meta)))))
-          true)) ;; Unknown package, assume stale
-      true))) ;; Not certified
+   upstream Java file is unchanged in the synced worktree.
+   Optional ctx map supports {:pkg :pkg-key :fqcn :manifest-hash} to avoid redundant lookups."
+  ([file-or-path]
+   (certification-stale? file-or-path nil))
+  ([file-or-path {:keys [pkg pkg-key fqcn manifest-hash]}]
+   (let [file    (io/file file-or-path)
+         ns-meta (try (u/source-ns-meta (slurp file)) (catch Exception _ nil))]
+     (if-let [cert (:gcp.dev/certification ns-meta)]
+       (let [fqcn    (or fqcn
+                         (:fqcn ns-meta)
+                         (if-let [p (or pkg pkg-key)]
+                           (pkg/target-file->fqcn p file)
+                           (pkg/target-file->fqcn file)))
+             pkg-key (or pkg-key (when fqcn (pkg/lookup-pkg-key fqcn)))]
+         (if pkg-key
+           (let [current-hash (or manifest-hash (u/hasch (pkg/manifest pkg-key)))
+                 file-hash    (:manifest cert)]
+             (if (= current-hash file-hash)
+               false
+               (not (java-file-unchanged? (or pkg (pkg/as-pkg pkg-key)) fqcn (:file-git-sha ns-meta)))))
+           true)) ;; Unknown package, assume stale
+       true)))) ;; Not certified
 
 (defn certify-file
   "Certifies a generated file by loading it and running the fuzz certification protocol.
    Accepts a java.io.File or path string.
-   On success, updates the file with certification metadata including manifest hash."
+   On success, updates the file with certification metadata including manifest hash.
+   Optional options map supports {:fqcn :pkg-key :pkg :manifest-hash :skip-sdk-check?}."
   ([file-or-path]
    (certify-file file-or-path nil))
   ([file-or-path options]
@@ -360,22 +379,28 @@
          ns-sym  (second ns-form)
          sk      (ns-sym->schema-key ns-sym)
          _ (println "schema-key: " sk)
-         fqcn    (or (pkg/target-file->fqcn file)
-                     (:fqcn (u/source-ns-meta content)))
+         fqcn    (or (:fqcn options)
+                     (:fqcn (u/source-ns-meta content))
+                     (if-let [p (or (:pkg options) (:pkg-key options))]
+                       (pkg/target-file->fqcn p file)
+                       (pkg/target-file->fqcn file)))
          _ (assert (some? fqcn) (str "Could not determine fqcn for file: " file))
          _ (println "Certifying file..." file "for" fqcn)
-         pkg-key (pkg/lookup-pkg-key fqcn)]
+         pkg-key (or (:pkg-key options) (pkg/lookup-pkg-key fqcn))]
      (assert (some? pkg-key) (str "could not determine package-key for fqcn:" fqcn))
-     (pkg/assert-runtime-sdk! pkg-key)
+     (when-not (:skip-sdk-check? options)
+       (pkg/assert-runtime-sdk! pkg-key))
      (println "pkg:" pkg-key)
      (if (and pkg-key fqcn)
-       (let [original-ns *ns*]
+       (let [original-ns   *ns*
+             manifest-hash (or (:manifest-hash options)
+                               (u/hasch (pkg/manifest pkg-key)))]
          (try
            (println "requiring " ns-sym)
            (binding [g/*verify-schemas* true]
              (require :reload ns-sym))
            (println "successfully required " ns-sym)
-           (let [node          (pkg/analyze-class fqcn)
+           (let [node          (pkg/analyze-class (or (:pkg options) pkg-key) fqcn)
                  category      (:category node)
                  sk-props      (g/properties sk)
                  top-level-cat (:gcp/category sk-props)]
@@ -383,9 +408,7 @@
                (read-only-category? top-level-cat)
                (do
                  (tel/log! :info ["Skipping certification for read-only file" file])
-                 (let [manifest       (pkg/manifest pkg-key)
-                       manifest-hash  (u/hasch manifest)
-                       results        {:protocol-hash CERTIFICATION_HASH
+                 (let [results        {:protocol-hash CERTIFICATION_HASH
                                        :base-seed     0
                                        :timestamp     (str (Instant/now))
                                        :skipped       true
@@ -399,9 +422,7 @@
                (write-only-category? top-level-cat)
                (do
                  (tel/log! :info ["Skipping certification for write-only file" file])
-                 (let [manifest       (pkg/manifest pkg-key)
-                       manifest-hash  (u/hasch manifest)
-                       results        {:protocol-hash CERTIFICATION_HASH
+                 (let [results        {:protocol-hash CERTIFICATION_HASH
                                        :base-seed     0
                                        :timestamp     (str (Instant/now))
                                        :skipped       true
@@ -415,9 +436,7 @@
                (= :client category)
                (do
                  (tel/log! :info ["Skipping certification for client file" file])
-                 (let [manifest       (pkg/manifest pkg-key)
-                       manifest-hash  (u/hasch manifest)
-                       results        {:protocol-hash CERTIFICATION_HASH
+                 (let [results        {:protocol-hash CERTIFICATION_HASH
                                        :base-seed     0
                                        :timestamp     (str (Instant/now))
                                        :skipped       true
@@ -456,9 +475,7 @@
                                            (do
                                              (tel/log! :error ["Validation Failed" (g/humanize (g/explain sk rt-edn))])
                                              false))))]
-                   (let [manifest              (pkg/manifest pkg-key)
-                         manifest-hash         (u/hasch manifest)
-                         _                     (println "starting certification protocol")
+                   (let [_                     (println "starting certification protocol")
                          results               (run-certification-protocol sk generator verify-fn options)
                          results-with-manifest (assoc results :manifest manifest-hash)
                          ;; Convert to sorted-map for deterministic output

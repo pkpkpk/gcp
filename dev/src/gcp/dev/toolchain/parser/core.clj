@@ -3,6 +3,7 @@
    Orchestrates the parsing process, including file discovery, caching, and Git integration."
   (:require
    [clojure.java.io :as io]
+   [clojure.java.shell :as sh]
    [clojure.string :as string]
    [gcp.dev.toolchain.parser.ast :as ast]
    [taoensso.telemere :as tel])
@@ -14,11 +15,26 @@
 
 (def cache-dir (or (System/getenv "GCP_CACHE_PATH") ".gcp_cache"))
 
+;; Bumped on every reload of parser.core (intentionally def, not defonce).
+(def LOADED (System/nanoTime))
+
+(defonce ^:private *package-ast-cache (atom {}))
+(defonce ^:private *file-git-sha-cache (atom {}))
+(defonce ^:private *parser-hash-cache (atom nil))
+
 (tel/add-handler! :default/console (tel/handler:console {:stream :err}))
 
-(defn clear-cache
-  "Deletes the entire cache directory."
+(defn clear-memory-cache!
+  "Clears in-memory package AST and git SHA caches."
   []
+  (reset! *package-ast-cache {})
+  (reset! *file-git-sha-cache {})
+  (reset! *parser-hash-cache nil))
+
+(defn clear-cache
+  "Clears in-memory caches and deletes the entire cache directory."
+  []
+  (clear-memory-cache!)
   (let [dir (io/file cache-dir)]
     (when (.exists dir)
       (run! io/delete-file (reverse (file-seq dir)))
@@ -44,13 +60,32 @@
         bytes (.digest digest (.getBytes s "UTF-8"))]
     (apply str (map (partial format "%02x") bytes))))
 
-(def parser-source-hash
+(defn- compute-parser-source-hash []
   (try
     (let [res (io/resource "gcp/dev/toolchain/parser/ast.clj")]
       (if res
         (sha256 (slurp res))
         "unknown"))
     (catch Exception _ "unknown")))
+
+(def parser-source-hash (compute-parser-source-hash))
+
+(defn current-parser-source-hash
+  "Returns the current SHA-256 of parser/ast.clj, recomputing automatically whenever
+   gcp.dev.toolchain.parser.ast is reloaded (even without reloading parser.core)."
+  []
+  (let [ast-loaded ast/LOADED
+        cached @*parser-hash-cache]
+    (if (= (:ast-loaded cached) ast-loaded)
+      (:hash cached)
+      (let [h (compute-parser-source-hash)]
+        (reset! *parser-hash-cache {:ast-loaded ast-loaded :hash h})
+        h))))
+
+(defn parser-version-key
+  "Composite reload/source version key for in-memory AST caches."
+  []
+  [LOADED ast/LOADED (current-parser-source-hash)])
 
 (defmacro time-stage [name & body]
   `(let [start# (System/nanoTime)
@@ -61,20 +96,27 @@
      res#))
 
 (defn get-file-git-sha
-  "Gets the latest git commit SHA for a specific file."
+  "Gets the latest git commit SHA for a specific file (memoized in-memory by [path mtime length])."
   [file-path]
-  (try
-    (let [file (io/file file-path)
-          dir (.getParent file)
-          name (.getName file)
-          {:keys [exit out]} (clojure.java.shell/sh "git" "log" "-n" "1" "--format=%H" name :dir dir)]
-      (when (zero? exit) (string/trim out)))
-    (catch Exception _ nil)))
+  (let [^File file (io/file file-path)
+        abs-path (.getAbsolutePath file)
+        cache-key [abs-path (.lastModified file) (.length file)]]
+    (if-let [cached (get @*file-git-sha-cache cache-key)]
+      cached
+      (try
+        (let [dir (.getParent file)
+              name (.getName file)
+              {:keys [exit out]} (sh/sh "git" "log" "-n" "1" "--format=%H" name :dir dir)
+              sha (when (zero? exit) (string/trim out))]
+          (when (seq sha)
+            (swap! *file-git-sha-cache assoc cache-key sha))
+          sha)
+        (catch Exception _ nil)))))
 
 (defn get-cache-path
   "Determines the cache file path for a given file based on its content hash and parser version."
   [file-git-sha file-path]
-  (let [hash-key (sha256 (str parser-source-hash file-git-sha (.getAbsolutePath (io/file file-path))))]
+  (let [hash-key (sha256 (str (current-parser-source-hash) file-git-sha (.getAbsolutePath (io/file file-path))))]
     (io/file cache-dir (str hash-key ".edn"))))
 
 (defn parse-file-cached
@@ -116,13 +158,79 @@
           (.toText (.parse (.asJavadocComment (.get comment))))
           nil)))))
 
-(defn get-git-sha
-  "Gets the current HEAD SHA for a git directory."
+(defn- find-git-dir
+  "Finds the effective git metadata directory for `dir`, resolving worktree `.git` files."
+  ^File [dir]
+  (loop [^File curr (let [f (io/file dir)]
+                      (if (.isDirectory f) f (.getParentFile f)))]
+    (when curr
+      (let [dot-git (io/file curr ".git")]
+        (cond
+          (.isDirectory dot-git)
+          dot-git
+
+          (.isFile dot-git)
+          (let [line (string/trim (slurp dot-git))]
+            (when (string/starts-with? line "gitdir:")
+              (let [target (string/trim (subs line (count "gitdir:")))
+                    f (io/file target)]
+                (if (.isAbsolute f) f (io/file curr target)))))
+
+          :else
+          (recur (.getParentFile curr)))))))
+
+(defn- read-packed-ref
+  [^File common-dir ref-name]
+  (let [packed (io/file common-dir "packed-refs")]
+    (when (.isFile packed)
+      (some (fn [line]
+              (when (and (not (string/blank? line))
+                         (not (string/starts-with? line "#"))
+                         (not (string/starts-with? line "^")))
+                (let [[sha r] (string/split (string/trim line) #"\s+" 2)]
+                  (when (= r ref-name) sha))))
+            (string/split-lines (slurp packed))))))
+
+(defn- read-git-head-sha
+  "Reads HEAD SHA directly from `.git/HEAD` (works for both standard repos and worktrees)
+   with zero subprocess forks so HEAD changes are always observed immediately."
   [dir]
   (try
-    (let [{:keys [exit out]} (clojure.java.shell/sh "git" "rev-parse" "HEAD" :dir dir)]
-      (when (zero? exit) (string/trim out)))
+    (when-let [^File git-dir (find-git-dir dir)]
+      (let [head-file (io/file git-dir "HEAD")]
+        (when (.isFile head-file)
+          (let [head (string/trim (slurp head-file))]
+            (cond
+              (re-matches #"[0-9a-fA-F]{40}" head)
+              head
+
+              (string/starts-with? head "ref:")
+              (let [ref-name (string/trim (subs head (count "ref:")))
+                    direct-ref (io/file git-dir ref-name)
+                    common-dir (let [cd (io/file git-dir "commondir")]
+                                 (if (.isFile cd)
+                                   (let [p (string/trim (slurp cd))
+                                         f (io/file p)]
+                                     (if (.isAbsolute f) f (.getCanonicalFile (io/file git-dir p))))
+                                   git-dir))
+                    common-ref (io/file common-dir ref-name)]
+                (cond
+                  (.isFile direct-ref) (string/trim (slurp direct-ref))
+                  (.isFile common-ref) (string/trim (slurp common-ref))
+                  :else (read-packed-ref common-dir ref-name))))))))
     (catch Exception _ nil)))
+
+(defn get-git-sha
+  "Gets the current HEAD SHA for a git directory. Reads `.git/HEAD` directly in Java
+   (zero subprocess fork, always fresh on HEAD changes), falling back to `git rev-parse HEAD`."
+  [dir]
+  (when dir
+    (or (read-git-head-sha dir)
+        (try
+          (let [{:keys [exit out]} (sh/sh "git" "rev-parse" "HEAD" :dir (.getAbsolutePath (io/file dir)))
+                sha (when (zero? exit) (string/trim out))]
+            (when (seq sha) sha))
+          (catch Exception _ nil)))))
 
 (defn get-git-tag
   "Gets the latest tag for a git directory."
@@ -211,169 +319,178 @@
 (defn analyze-package
   "Analyzes a package (directory of Java files).
    Orchestrates parsing of individual files (cached), and aggregates the results into a package AST.
-   Also manages a package-level cache to skip re-aggregation if nothing has changed."
+   Also manages an in-memory and package-level disk cache to skip re-aggregation if nothing has changed."
   [path files options]
   (let [sdk-root (or (find-pom-root path)
                      (if (.isDirectory (io/file path)) path (.getParent (io/file path))))
         repo-sha (get-git-sha sdk-root)
         files-hash (sha256 (string/join "," (sort (map #(.getAbsolutePath %) files))))
-        package-cache-key (sha256 (str parser-source-hash repo-sha (.getAbsolutePath (io/file path)) files-hash))
+        src-hash (current-parser-source-hash)
+        package-cache-key (sha256 (str src-hash repo-sha (.getAbsolutePath (io/file path)) files-hash))
+        mem-key [(parser-version-key) package-cache-key options]
         package-cache-file (io/file cache-dir (str "pkg-" package-cache-key ".edn"))]
     (tel/log! :debug (str "Analyzing package path: " path))
-    (if (.exists package-cache-file)
+    (if-let [cached (get @*package-ast-cache mem-key)]
       (do
-        (tel/log! :debug (str "Package cache hit: " (.getName package-cache-file)))
-        (try
-          (read-string (slurp package-cache-file))
-          (catch Exception e
-            (tel/log! :error (str "Error reading package cache file: " (.getAbsolutePath package-cache-file) " Error: " (.getMessage e)))
-            ;; If read fails, rename to .bad and recurse to re-generate (safe fallback)
-            (.renameTo package-cache-file (io/file (str (.getAbsolutePath package-cache-file) ".bad")))
-            (analyze-package path files options))))
-      (do
-        (tel/log! :debug "Package cache miss. Analyzing package...")
-        (let [;; Create a map of directory -> set of simple class names (peers)
-              ;; This ensures that we only consider classes in the SAME directory/package as peers,
-              ;; avoiding issues with name collisions across sibling/nested packages.
-              dir-peers (reduce
-                          (fn [acc file]
-                            (if (string/ends-with? (.getName file) ".java")
-                              (let [dir (.getAbsolutePath (.getParentFile file))
-                                    name (let [n (.getName file)] (subs n 0 (- (count n) 5)))]
-                                (update acc dir (fnil conj #{}) name))
-                              acc))
-                          {}
-                          files)
+        (tel/log! :debug (str "Package memory cache hit: " package-cache-key))
+        cached)
+      (if (.exists package-cache-file)
+        (do
+          (tel/log! :debug (str "Package cache hit: " (.getName package-cache-file)))
+          (try
+            (let [pkg-ast (read-string (slurp package-cache-file))]
+              (swap! *package-ast-cache assoc mem-key pkg-ast)
+              pkg-ast)
+            (catch Exception e
+              (tel/log! :error (str "Error reading package cache file: " (.getAbsolutePath package-cache-file) " Error: " (.getMessage e)))
+              ;; If read fails, rename to .bad and recurse to re-generate (safe fallback)
+              (.renameTo package-cache-file (io/file (str (.getAbsolutePath package-cache-file) ".bad")))
+              (analyze-package path files options))))
+        (do
+          (tel/log! :debug "Package cache miss. Analyzing package...")
+          (let [;; Create a map of directory -> set of simple class names (peers)
+                ;; This ensures that we only consider classes in the SAME directory/package as peers,
+                ;; avoiding issues with name collisions across sibling/nested packages.
+                dir-peers (reduce
+                            (fn [acc file]
+                              (if (string/ends-with? (.getName file) ".java")
+                                (let [dir (.getAbsolutePath (.getParentFile file))
+                                      name (let [n (.getName file)] (subs n 0 (- (count n) 5)))]
+                                  (update acc dir (fnil conj #{}) name))
+                                acc))
+                            {}
+                            files)
 
-              ;; Scan for nested types to resolve inherited nested classes (e.g. Type in TableDefinition)
-              nested-peers (reduce
-                             (fn [acc file]
-                               (if (string/ends-with? (.getName file) ".java")
-                                 (try
-                                   (let [dir (.getAbsolutePath (.getParentFile file))
-                                         cu (StaticJavaParser/parse (FileInputStream. file))
-                                         nested-map (ast/scan-nested-types cu)]
-                                     (if (seq nested-map)
-                                       (update acc dir (fnil merge {}) nested-map)
+                ;; Scan for nested types to resolve inherited nested classes (e.g. Type in TableDefinition)
+                nested-peers (reduce
+                               (fn [acc file]
+                                 (if (string/ends-with? (.getName file) ".java")
+                                   (try
+                                     (let [dir (.getAbsolutePath (.getParentFile file))
+                                           cu (StaticJavaParser/parse (FileInputStream. file))
+                                           nested-map (ast/scan-nested-types cu)]
+                                       (if (seq nested-map)
+                                         (update acc dir (fnil merge {}) nested-map)
+                                         acc))
+                                     (catch Exception e
+                                       (tel/log! :warn ["Failed to scan nested types for" (.getName file) ":" (.getMessage e)])
                                        acc))
-                                   (catch Exception e
-                                     (tel/log! :warn ["Failed to scan nested types for" (.getName file) ":" (.getMessage e)])
-                                     acc))
-                                 acc))
-                             {}
-                             files)
+                                   acc))
+                               {}
+                               files)
 
-              options-with-peers (assoc options :dir-peers dir-peers :nested-peers nested-peers)
+                options-with-peers (assoc options :dir-peers dir-peers :nested-peers nested-peers)
 
-              ;; To find the "root" package of the artifact, we look for files with the shortest path.
-              ;; We scan until we find one that yields a valid package declaration.
-              sorted-files (->> files
-                                (remove #(let [n (.getName %)]
-                                           (or (string/ends-with? n "module-info.java")
-                                               (string/ends-with? n "package-info.java"))))
-                                (sort-by #(count (.getPath %))))
-              package-name (some (fn [f]
-                                   (let [nodes (parse-file-cached (.getPath f) options-with-peers)]
-                                     (:package (first nodes))))
-                                 sorted-files)
-              ;; We still look for package-info.java for documentation, preferentially the one at the root
-              root-package-info (->> files
-                                     (filter #(string/ends-with? (.getName %) "package-info.java"))
-                                     (sort-by #(count (.getPath %)))
-                                     first)
+                ;; To find the "root" package of the artifact, we look for files with the shortest path.
+                ;; We scan until we find one that yields a valid package declaration.
+                sorted-files (->> files
+                                  (remove #(let [n (.getName %)]
+                                             (or (string/ends-with? n "module-info.java")
+                                                 (string/ends-with? n "package-info.java"))))
+                                  (sort-by #(count (.getPath %))))
+                package-name (some (fn [f]
+                                     (let [nodes (parse-file-cached (.getPath f) options-with-peers)]
+                                       (:package (first nodes))))
+                                   sorted-files)
+                ;; We still look for package-info.java for documentation, preferentially the one at the root
+                root-package-info (->> files
+                                       (filter #(string/ends-with? (.getName %) "package-info.java"))
+                                       (sort-by #(count (.getPath %)))
+                                       first)
 
-              ;; Create a hash of the file paths to ensure cache invalidation if the file set changes
-              ;; files-hash (sha256 (string/join "," (sort (map #(.getAbsolutePath %) files))))
-              ;; ALREADY CALCULATED ABOVE
+                ;; Create a hash of the file paths to ensure cache invalidation if the file set changes
+                ;; files-hash (sha256 (string/join "," (sort (map #(.getAbsolutePath %) files))))
+                ;; ALREADY CALCULATED ABOVE
 
-              class-name-map (time-stage "Parsing Classes (Cached)"
-                               (reduce (fn [acc f]
-                                         (let [res (parse-file-cached (.getPath f) options-with-peers)]
-                                           (if (seq res)
-                                             (reduce (fn [inner-acc node]
-                                                       (let [fqcn (:fqcn node)
-                                                             key-str (if (and package-name fqcn
-                                                                              (string/starts-with? fqcn package-name))
-                                                                       (let [suffix (subs fqcn (count package-name))]
-                                                                         (if (string/starts-with? suffix ".")
-                                                                           (subs suffix 1)
-                                                                           suffix))
-                                                                       (or fqcn (:className node)))]
-                                                         (assoc inner-acc key-str node)))
-                                                     acc
-                                                     (flatten-nodes res))
-                                             acc)))
-                                       {}
-                                       files))
-              by-fqcn (reduce-kv (fn [m _ {:keys [fqcn] :as node}]
-                                   (assoc m fqcn node))
-                                 {}
-                                 class-name-map)
-              name->fqcn (reduce-kv (fn [m name {:keys [fqcn] :as node}]
-                                      (assoc m name fqcn))
-                                    {}
-                                    class-name-map)
-              git-sha (time-stage "Getting Repo SHA" repo-sha) ;; Use pre-calculated
-              git-tag (time-stage "Getting Repo Tag" (or (get-git-tag sdk-root)
-                                                         (get-pom-version sdk-root)))
-              package-doc (time-stage "Extracting Package Doc"
-                            (when root-package-info
-                              (let [cu (StaticJavaParser/parse (FileInputStream. root-package-info))]
-                                (when-let [pkg (.getPackageDeclaration cu)]
-                                  (if (.isPresent pkg)
-                                    (extract-javadoc (.get pkg))
-                                    nil)))))
-              by-fqcn (let [inheritance-map (reduce-kv
-                                              (fn [acc fqcn node]
-                                                (reduce (fn [inner-acc parent]
-                                                          (update inner-acc (str parent) (fnil conj #{}) fqcn))
-                                                        acc
-                                                        (concat (:extends node) (:implements node))))
-                                              {}
-                                              by-fqcn)]
-                        (reduce-kv
-                          (fn [acc fqcn node]
-                            (if-let [sub-fqcns (get inheritance-map fqcn)]
-                              (let [sub-nodes (keep #(get by-fqcn %) sub-fqcns)
-                                    variant-map (reduce (fn [m sub]
-                                                          (if-let [d (:discriminator sub)]
-                                                            (assoc m d (symbol (:fqcn sub)))
-                                                            m))
-                                                        {}
-                                                        sub-nodes)
-                                    node' (assoc node :subclasses (into #{} (map symbol) sub-fqcns))]
-                                (assoc acc fqcn (if (seq variant-map)
-                                                  (assoc node' :variant-mappings variant-map)
-                                                  node')))
-                              acc))
-                          by-fqcn
-                          by-fqcn))
-              by-fqcn (letfn [(sync-nested [node]
-                                (if (seq (:nested node))
-                                  (assoc node :nested (mapv #(sync-nested (get by-fqcn (:fqcn %))) (:nested node)))
-                                  node))]
-                        (reduce-kv
-                          (fn [acc fqcn node]
-                            (assoc acc fqcn (sync-nested node)))
-                          {}
-                          by-fqcn))
-              by-fqcn (promote-fluent-config-factories by-fqcn)
-              service-clients (->> (vals class-name-map)
-                                   (filter #(= (:category %) :client))
-                                   (mapv #(symbol (:fqcn %))))
-              pkg-ast (sorted-map :sdk-name (get-sdk-name path)
-                                  :path (.getAbsolutePath (io/file path))
-                                  :package-name package-name
-                                  :git-sha git-sha
-                                  :git-tag git-tag
-                                  :doc package-doc
-                                  :service-clients service-clients
-                                  :class/by-fqcn by-fqcn
-                                  :class/name->fqcn name->fqcn)]
-          (io/make-parents package-cache-file)
-          (time-stage "Writing Package Cache"
-            (binding [*print-length* nil
-                      *print-level* nil]
-              (tel/log! :info (str "Writing package cache for " (get-sdk-name path) " to: " (.getAbsolutePath package-cache-file)))
-              (spit package-cache-file (pr-str pkg-ast))))
-          pkg-ast)))))
+                class-name-map (time-stage "Parsing Classes (Cached)"
+                                 (reduce (fn [acc f]
+                                           (let [res (parse-file-cached (.getPath f) options-with-peers)]
+                                             (if (seq res)
+                                               (reduce (fn [inner-acc node]
+                                                         (let [fqcn (:fqcn node)
+                                                               key-str (if (and package-name fqcn
+                                                                                (string/starts-with? fqcn package-name))
+                                                                         (let [suffix (subs fqcn (count package-name))]
+                                                                           (if (string/starts-with? suffix ".")
+                                                                             (subs suffix 1)
+                                                                             suffix))
+                                                                         (or fqcn (:className node)))]
+                                                           (assoc inner-acc key-str node)))
+                                                       acc
+                                                       (flatten-nodes res))
+                                               acc)))
+                                         {}
+                                         files))
+                by-fqcn (reduce-kv (fn [m _ {:keys [fqcn] :as node}]
+                                     (assoc m fqcn node))
+                                   {}
+                                   class-name-map)
+                name->fqcn (reduce-kv (fn [m name {:keys [fqcn] :as node}]
+                                        (assoc m name fqcn))
+                                      {}
+                                      class-name-map)
+                git-sha (time-stage "Getting Repo SHA" repo-sha) ;; Use pre-calculated
+                git-tag (time-stage "Getting Repo Tag" (or (get-git-tag sdk-root)
+                                                           (get-pom-version sdk-root)))
+                package-doc (time-stage "Extracting Package Doc"
+                              (when root-package-info
+                                (let [cu (StaticJavaParser/parse (FileInputStream. root-package-info))]
+                                  (when-let [pkg (.getPackageDeclaration cu)]
+                                    (if (.isPresent pkg)
+                                      (extract-javadoc (.get pkg))
+                                      nil)))))
+                by-fqcn (let [inheritance-map (reduce-kv
+                                                (fn [acc fqcn node]
+                                                  (reduce (fn [inner-acc parent]
+                                                            (update inner-acc (str parent) (fnil conj #{}) fqcn))
+                                                          acc
+                                                          (concat (:extends node) (:implements node))))
+                                                {}
+                                                by-fqcn)]
+                          (reduce-kv
+                            (fn [acc fqcn node]
+                              (if-let [sub-fqcns (get inheritance-map fqcn)]
+                                (let [sub-nodes (keep #(get by-fqcn %) sub-fqcns)
+                                      variant-map (reduce (fn [m sub]
+                                                            (if-let [d (:discriminator sub)]
+                                                              (assoc m d (symbol (:fqcn sub)))
+                                                              m))
+                                                          {}
+                                                          sub-nodes)
+                                      node' (assoc node :subclasses (into #{} (map symbol) sub-fqcns))]
+                                  (assoc acc fqcn (if (seq variant-map)
+                                                    (assoc node' :variant-mappings variant-map)
+                                                    node')))
+                                acc))
+                            by-fqcn
+                            by-fqcn))
+                by-fqcn (letfn [(sync-nested [node]
+                                  (if (seq (:nested node))
+                                    (assoc node :nested (mapv #(sync-nested (get by-fqcn (:fqcn %))) (:nested node)))
+                                    node))]
+                          (reduce-kv
+                            (fn [acc fqcn node]
+                              (assoc acc fqcn (sync-nested node)))
+                            {}
+                            by-fqcn))
+                by-fqcn (promote-fluent-config-factories by-fqcn)
+                service-clients (->> (vals class-name-map)
+                                     (filter #(= (:category %) :client))
+                                     (mapv #(symbol (:fqcn %))))
+                pkg-ast (sorted-map :sdk-name (get-sdk-name path)
+                                    :path (.getAbsolutePath (io/file path))
+                                    :package-name package-name
+                                    :git-sha git-sha
+                                    :git-tag git-tag
+                                    :doc package-doc
+                                    :service-clients service-clients
+                                    :class/by-fqcn by-fqcn
+                                    :class/name->fqcn name->fqcn)]
+            (io/make-parents package-cache-file)
+            (time-stage "Writing Package Cache"
+              (binding [*print-length* nil
+                        *print-level* nil]
+                (tel/log! :info (str "Writing package cache for " (get-sdk-name path) " to: " (.getAbsolutePath package-cache-file)))
+                (spit package-cache-file (pr-str pkg-ast))))
+            (swap! *package-ast-cache assoc mem-key pkg-ast)
+            pkg-ast))))))

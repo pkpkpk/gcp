@@ -18,6 +18,9 @@
    (com.github.javaparser.javadoc Javadoc)
    (java.io File FileInputStream)))
 
+;; Bumped on every reload of parser.ast (intentionally def, not defonce).
+(def LOADED (System/nanoTime))
+
 (defn extract-type-parameters
   "Extracts type parameter names from a type declaration."
   [^TypeDeclaration type-decl]

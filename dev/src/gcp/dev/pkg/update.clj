@@ -47,20 +47,28 @@
                                  :include-impl-only? true})))
 
 (defn certify-fqcn
-  "Compiles (if non-custom) and fuzz-certifies a single FQCN after asserting runtime SDK version."
-  [fqcn]
-  (let [pkg-key (p/lookup-pkg-key fqcn)]
-    (if (contains? (p/packages) pkg-key)
-      (do
-        (p/assert-runtime-sdk! pkg-key)
-        (let [pkg (p/parse pkg-key)
-              custom? (contains? (:custom-namespace-mappings pkg) (symbol (str fqcn)))
-              target (p/target-file fqcn)]
-          (when-not custom?
-            (let [node (p/analyze-class pkg-key fqcn)]
-              (compiler/compile-to-file node target)))
-          (fuzz/certify-file target)))
-      (tel/log! :info ["Skipping certification for foreign type:" fqcn]))))
+  "Compiles (if non-custom) and fuzz-certifies a single FQCN after asserting runtime SDK version.
+   Optional ctx map supports {:parsed-pkgs :verified-sdks :manifest-hashes} to reuse pre-resolved state."
+  ([fqcn]
+   (certify-fqcn nil fqcn))
+  ([ctx fqcn]
+   (let [pkg-key (p/lookup-pkg-key fqcn)]
+     (if (contains? (p/packages) pkg-key)
+       (do
+         (when-not (contains? (:verified-sdks ctx) pkg-key)
+           (p/assert-runtime-sdk! pkg-key))
+         (let [pkg     (or (get-in ctx [:parsed-pkgs pkg-key]) (p/parse pkg-key))
+               custom? (contains? (:custom-namespace-mappings pkg) (symbol (str fqcn)))
+               target  (p/target-file pkg fqcn)]
+           (when-not custom?
+             (let [node (p/analyze-class pkg fqcn)]
+               (compiler/compile-to-file node target)))
+           (fuzz/certify-file target {:pkg             pkg
+                                      :pkg-key         pkg-key
+                                      :fqcn            fqcn
+                                      :skip-sdk-check? true
+                                      :manifest-hash   (get-in ctx [:manifest-hashes pkg-key])})))
+       (tel/log! :info ["Skipping certification for foreign type:" fqcn])))))
 
 (defn certify-graph
   "Compiles and fuzz-certifies the dependency graph for fqcns in topological order."
@@ -69,12 +77,15 @@
         pkg-keys (into #{}
                        (comp (keep p/lookup-pkg-key)
                              (filter #(contains? (p/packages) %)))
-                       (concat fqcns order))]
-    (doseq [pkg-key pkg-keys]
-      (p/assert-runtime-sdk! pkg-key))
+                       (concat fqcns order))
+        _ (doseq [pkg-key pkg-keys]
+            (p/assert-runtime-sdk! pkg-key))
+        ctx {:verified-sdks   pkg-keys
+             :parsed-pkgs     (into {} (map (juxt identity p/parse)) pkg-keys)
+             :manifest-hashes (into {} (map (juxt identity (comp u/hasch p/manifest))) pkg-keys)}]
     (doseq [node order]
       (try
-        (certify-fqcn node)
+        (certify-fqcn ctx node)
         (catch Throwable t
           (tel/log! :error ["FAILED certifying" node])
           (throw t))))
@@ -160,14 +171,25 @@
          _ (sync/assert-worktree-ready! pkg)
          roots (package-certify-roots pkg)
          order (if (seq roots) (p/topological-order-many roots) [])
+         pkg-keys (into #{pkg-key}
+                        (comp (keep p/lookup-pkg-key)
+                              (filter #(contains? (p/packages) %)))
+                        (concat (:support-packages pkg) order))
+         parsed-pkgs     (into {} (map (juxt identity p/parse)) pkg-keys)
+         manifest-hashes (into {} (map (juxt identity (comp u/hasch p/manifest))) pkg-keys)
          {:keys [missing stale]}
          (reduce (fn [acc fqcn]
-                   (let [target (p/target-file fqcn)]
+                   (let [node-pkg-key (p/lookup-pkg-key fqcn)
+                         node-pkg     (get parsed-pkgs node-pkg-key)
+                         target       (p/target-file (or node-pkg node-pkg-key) fqcn)]
                      (cond
                        (or (nil? target) (not (.exists target)))
                        (update acc :missing conj {:fqcn fqcn :file (some-> target .getPath)})
 
-                       (fuzz/certification-stale? target)
+                       (fuzz/certification-stale? target {:pkg           node-pkg
+                                                          :pkg-key       node-pkg-key
+                                                          :fqcn          fqcn
+                                                          :manifest-hash (get manifest-hashes node-pkg-key)})
                        (update acc :stale conj {:fqcn fqcn :file (.getPath target)})
 
                        :else acc)))

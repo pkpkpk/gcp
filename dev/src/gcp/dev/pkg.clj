@@ -13,6 +13,7 @@
    [gcp.dev.pkg.sync :as sync]
    [gcp.dev.toolchain.analyzer :as analyzer]
    [gcp.dev.toolchain.parser :as parser]
+   [gcp.dev.toolchain.parser.core :as parser-core]
    [gcp.dev.toolchain.shared :as shared]
    [gcp.dev.util :as u]
    [malli.core :as m])
@@ -148,7 +149,16 @@
 
 #!----------------------------------------------------------------------------------------------------------------------
 
+(defonce ^:private *parse-cache (atom {}))
+
+(defn clear-memory-cache!
+  "Clears in-memory parsed package and parser/git SHA caches without deleting .gcp_cache."
+  []
+  (reset! *parse-cache {})
+  (parser-core/clear-memory-cache!))
+
 (defn clear-cache []
+  (reset! *parse-cache {})
   (parser/clear-cache)
   (git/clear-cache!))
 
@@ -166,7 +176,8 @@
 
 (defn parse
   "Analyzes a package specified by keyword (e.g. :bigquery), static definition map, or path string.
-   Returns the parsed package AST with :type :parsed."
+   Returns the parsed package AST with :type :parsed. Memoized in-memory across calls until
+   parser.core reloads, the package definition or repo HEAD changes, or clear-cache is called."
   [pkg-like]
   (cond
     (keyword? pkg-like)
@@ -174,7 +185,22 @@
       (parse pkg-def)
       (throw (ex-info "Unknown package keyword" {:package pkg-like :available (keys (packages))})))
     (map? pkg-like)
-    (pkg/parse pkg-like)
+    (if (= (:type pkg-like) :parsed)
+      pkg-like
+      (let [src-root (layout/package-source-root pkg-like)
+            repo-sha (when src-root (parser-core/get-git-sha src-root))
+            cache-key [(parser-core/parser-version-key)
+                       (some-> src-root .getAbsolutePath)
+                       repo-sha
+                       (select-keys pkg-like [:name :package-root :bindings-target-root
+                                              :include :exclude :exempt-types :opaque-types
+                                              :custom-namespace-mappings :support-packages
+                                              :package-prefixes :parser-options])]]
+        (if-let [cached (get @*parse-cache cache-key)]
+          cached
+          (let [parsed (pkg/parse pkg-like)]
+            (swap! *parse-cache assoc cache-key parsed)
+            parsed))))
     :else
     (throw (ex-info "Invalid argument to parse" {:arg pkg-like}))))
 
