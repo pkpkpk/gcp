@@ -5,13 +5,16 @@
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.iam.v3.SearchTargetPolicyBindingsRequest"
    :gcp.dev/certification
-     {:base-seed 1798407307517
+     {:base-seed 1798637260888
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407307517 :standard 1798407307518 :stress 1798407307519}
+        {:smoke 1798637260888 :standard 1798637260889 :stress 1798637260890}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:09.891280755Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:40.892631193Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.v3 SearchTargetPolicyBindingsRequest
             SearchTargetPolicyBindingsRequest$Builder]))
@@ -35,18 +38,19 @@
 
 (defn to-edn
   [^SearchTargetPolicyBindingsRequest arg]
-  {:post [(global/strict! :gcp.iam-policy.v3/SearchTargetPolicyBindingsRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg), :target (.getTarget arg)}
-      (some->> (.getFilter arg)
-               (not= ""))
-        (assoc :filter (.getFilter arg))
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg)))))
+    (let [res (cond-> {:parent (.getParent arg), :target (.getTarget arg)}
+                (some->> (.getFilter arg)
+                         (not= ""))
+                  (assoc :filter (.getFilter arg))
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg)))]
+      (global/strict! :gcp.iam-policy.v3/SearchTargetPolicyBindingsRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

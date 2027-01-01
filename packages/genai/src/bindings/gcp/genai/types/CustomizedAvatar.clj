@@ -4,13 +4,15 @@
    :file-git-sha "8e8146a3a8d6d37e8fe691a6f96e7fd2b055d988"
    :fqcn "com.google.genai.types.CustomizedAvatar"
    :gcp.dev/certification
-     {:base-seed 1798405628982
+     {:base-seed 1798637225064
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405628982 :standard 1798405628983 :stress 1798405628984}
+        {:smoke 1798637225064 :standard 1798637225065 :stress 1798637225066}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:07:11.168845141Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.079512910Z"}}
+  (:refer-clojure :only
+                  [assoc byte-array cond-> declare defn get let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types CustomizedAvatar CustomizedAvatar$Builder]))
 
@@ -28,16 +30,18 @@
 
 (defn to-edn
   [^CustomizedAvatar arg]
-  {:post [(global/strict! :gcp.genai.types/CustomizedAvatar % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.imageData arg)) (assoc :imageData
-                                      (when (.isPresent (.imageData arg))
-                                        (seq (.get (.imageData arg)))))
-      (.isPresent (.imageMimeType arg)) (assoc :imageMimeType
-                                          (when (.isPresent (.imageMimeType
-                                                              arg))
-                                            (.get (.imageMimeType arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.imageData arg))
+                  (assoc :imageData
+                    (when (.isPresent (.imageData arg))
+                      (seq (.get (.imageData arg)))))
+                (.isPresent (.imageMimeType arg))
+                  (assoc :imageMimeType
+                    (when (.isPresent (.imageMimeType arg))
+                      (.get (.imageMimeType arg)))))]
+      (global/strict! :gcp.genai.types/CustomizedAvatar res :to-edn)
+      res)))
 
 (def schema
   [:map

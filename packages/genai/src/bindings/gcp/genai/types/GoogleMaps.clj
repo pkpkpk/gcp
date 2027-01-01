@@ -4,13 +4,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GoogleMaps"
    :gcp.dev/certification
-     {:base-seed 1798405529402
+     {:base-seed 1798637223323
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405529402 :standard 1798405529403 :stress 1798405529404}
+        {:smoke 1798637223323 :standard 1798637223324 :stress 1798637223325}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:05:31.651694016Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.332083316Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.AuthConfig :as AuthConfig]
             [gcp.genai.types.GoogleMapsGroundingTypes :as
              GoogleMapsGroundingTypes]
@@ -35,20 +36,23 @@
 
 (defn to-edn
   [^GoogleMaps arg]
-  {:post [(global/strict! :gcp.genai.types/GoogleMaps % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.authConfig arg)) (assoc :authConfig
-                                       (when (.isPresent (.authConfig arg))
-                                         (AuthConfig/to-edn (.get (.authConfig
-                                                                    arg)))))
-      (.isPresent (.enableWidget arg)) (assoc :enableWidget
-                                         (when (.isPresent (.enableWidget arg))
-                                           (.get (.enableWidget arg))))
-      (.isPresent (.groundingTypes arg))
-        (assoc :groundingTypes
-          (when (.isPresent (.groundingTypes arg))
-            (GoogleMapsGroundingTypes/to-edn (.get (.groundingTypes arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.authConfig arg))
+                  (assoc :authConfig
+                    (when (.isPresent (.authConfig arg))
+                      (AuthConfig/to-edn (.get (.authConfig arg)))))
+                (.isPresent (.enableWidget arg))
+                  (assoc :enableWidget
+                    (when (.isPresent (.enableWidget arg))
+                      (.get (.enableWidget arg))))
+                (.isPresent (.groundingTypes arg))
+                  (assoc :groundingTypes
+                    (when (.isPresent (.groundingTypes arg))
+                      (GoogleMapsGroundingTypes/to-edn (.get (.groundingTypes
+                                                               arg))))))]
+      (global/strict! :gcp.genai.types/GoogleMaps res :to-edn)
+      res)))
 
 (def schema
   [:map

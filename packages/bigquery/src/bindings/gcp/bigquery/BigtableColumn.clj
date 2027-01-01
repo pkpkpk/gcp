@@ -4,13 +4,15 @@
    :file-git-sha "8ef4330789702c93ec5ef8843f2202ccea1e9e36"
    :fqcn "com.google.cloud.bigquery.BigtableColumn"
    :gcp.dev/certification
-     {:base-seed 1798404764706
+     {:base-seed 1798637181950
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404764706 :standard 1798404764707 :stress 1798404764708}
+        {:smoke 1798637181950 :standard 1798637181951 :stress 1798637181952}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:52:45.994594946Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:21.954953617Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery BigtableColumn BigtableColumn$Builder]))
 
@@ -33,22 +35,24 @@
 
 (defn to-edn
   [^BigtableColumn arg]
-  {:post [(global/strict! :gcp.bigquery/BigtableColumn % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getEncoding arg)
-               (not= ""))
-        (assoc :encoding (.getEncoding arg))
-      (some->> (.getFieldName arg)
-               (not= ""))
-        (assoc :fieldName (.getFieldName arg))
-      (.getOnlyReadLatest arg) (assoc :onlyReadLatest (.getOnlyReadLatest arg))
-      (some->> (.getQualifierEncoded arg)
-               (not= ""))
-        (assoc :qualifierEncoded (.getQualifierEncoded arg))
-      (some->> (.getType arg)
-               (not= ""))
-        (assoc :type (.getType arg)))))
+    (let [res (cond-> {}
+                (some->> (.getEncoding arg)
+                         (not= ""))
+                  (assoc :encoding (.getEncoding arg))
+                (some->> (.getFieldName arg)
+                         (not= ""))
+                  (assoc :fieldName (.getFieldName arg))
+                (.getOnlyReadLatest arg) (assoc :onlyReadLatest
+                                           (.getOnlyReadLatest arg))
+                (some->> (.getQualifierEncoded arg)
+                         (not= ""))
+                  (assoc :qualifierEncoded (.getQualifierEncoded arg))
+                (some->> (.getType arg)
+                         (not= ""))
+                  (assoc :type (.getType arg)))]
+      (global/strict! :gcp.bigquery/BigtableColumn res :to-edn)
+      res)))
 
 (def schema
   [:map

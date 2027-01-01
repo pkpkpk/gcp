@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.scheduler.v1.AppEngineRouting"
    :gcp.dev/certification
-     {:base-seed 1798408796745
+     {:base-seed 1798637263707
       :manifest "1437b3c6-d027-566e-be0c-8d9f3459a3d0"
       :passed-stages
-        {:smoke 1798408796745 :standard 1798408796746 :stress 1798408796747}
+        {:smoke 1798637263707 :standard 1798637263708 :stress 1798637263709}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:59:59.570989441Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:43.711382598Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.scheduler.v1 AppEngineRouting
             AppEngineRouting$Builder]))
@@ -31,21 +33,22 @@
 
 (defn to-edn
   [^AppEngineRouting arg]
-  {:post [(global/strict! :gcp.scheduler.v1/AppEngineRouting % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getHost arg)
-               (not= ""))
-        (assoc :host (.getHost arg))
-      (some->> (.getInstance arg)
-               (not= ""))
-        (assoc :instance (.getInstance arg))
-      (some->> (.getService arg)
-               (not= ""))
-        (assoc :service (.getService arg))
-      (some->> (.getVersion arg)
-               (not= ""))
-        (assoc :version (.getVersion arg)))))
+    (let [res (cond-> {}
+                (some->> (.getHost arg)
+                         (not= ""))
+                  (assoc :host (.getHost arg))
+                (some->> (.getInstance arg)
+                         (not= ""))
+                  (assoc :instance (.getInstance arg))
+                (some->> (.getService arg)
+                         (not= ""))
+                  (assoc :service (.getService arg))
+                (some->> (.getVersion arg)
+                         (not= ""))
+                  (assoc :version (.getVersion arg)))]
+      (global/strict! :gcp.scheduler.v1/AppEngineRouting res :to-edn)
+      res)))
 
 (def schema
   [:map

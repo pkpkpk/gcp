@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.GoModule"
    :gcp.dev/certification
-     {:base-seed 1798404162282
+     {:base-seed 1798637248946
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404162282 :standard 1798404162283 :stress 1798404162284}
+        {:smoke 1798637248946 :standard 1798637248947 :stress 1798637248948}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:42:43.684686894Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:28.951604124Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 GoModule GoModule$Builder]
@@ -35,19 +37,22 @@
 
 (defn to-edn
   [^GoModule arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/GoModule % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.hasUpdateTime arg) (assoc :updateTime
-                             (protobuf/Timestamp-to-edn (.getUpdateTime arg)))
-      (some->> (.getVersion arg)
-               (not= ""))
-        (assoc :version (.getVersion arg)))))
+    (let [res (cond-> {}
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg)))
+                (some->> (.getVersion arg)
+                         (not= ""))
+                  (assoc :version (.getVersion arg)))]
+      (global/strict! :gcp.artifact-registry.v1/GoModule res :to-edn)
+      res)))
 
 (def schema
   [:map

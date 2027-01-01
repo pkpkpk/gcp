@@ -4,13 +4,14 @@
    :file-git-sha "b0712f63d8d91427e5c92c50162265757bff4b33"
    :fqcn "com.google.genai.types.LanguageHints"
    :gcp.dev/certification
-     {:base-seed 1798405648976
+     {:base-seed 1798637225324
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405648976 :standard 1798405648977 :stress 1798405648978}
+        {:smoke 1798637225324 :standard 1798637225325 :stress 1798637225326}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:07:31.324390174Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.329095209Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types LanguageHints LanguageHints$Builder]))
 
@@ -26,13 +27,14 @@
 
 (defn to-edn
   [^LanguageHints arg]
-  {:post [(global/strict! :gcp.genai.types/LanguageHints % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.languageCodes arg))
-        (assoc :languageCodes
-          (when (.isPresent (.languageCodes arg))
-            (seq (.get (.languageCodes arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.languageCodes arg))
+                  (assoc :languageCodes
+                    (when (.isPresent (.languageCodes arg))
+                      (seq (.get (.languageCodes arg))))))]
+      (global/strict! :gcp.genai.types/LanguageHints res :to-edn)
+      res)))
 
 (def schema
   [:map

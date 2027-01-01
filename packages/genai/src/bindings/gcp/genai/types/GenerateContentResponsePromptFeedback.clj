@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GenerateContentResponsePromptFeedback"
    :gcp.dev/certification
-     {:base-seed 1798405991764
+     {:base-seed 1798637231218
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405991764 :standard 1798405991765 :stress 1798405991766}
+        {:smoke 1798637231218 :standard 1798637231219 :stress 1798637231220}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:13:14.109547190Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:11.271487156Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.BlockedReason :as BlockedReason]
             [gcp.genai.types.SafetyRating :as SafetyRating]
             [gcp.global :as global])
@@ -37,23 +38,24 @@
 
 (defn to-edn
   [^GenerateContentResponsePromptFeedback arg]
-  {:post [(global/strict! :gcp.genai.types/GenerateContentResponsePromptFeedback
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.blockReason arg)) (assoc :blockReason
-                                        (when (.isPresent (.blockReason arg))
-                                          (BlockedReason/to-edn
-                                            (.get (.blockReason arg)))))
-      (.isPresent (.blockReasonMessage arg))
-        (assoc :blockReasonMessage
-          (when (.isPresent (.blockReasonMessage arg))
-            (.get (.blockReasonMessage arg))))
-      (.isPresent (.safetyRatings arg))
-        (assoc :safetyRatings
-          (when (.isPresent (.safetyRatings arg))
-            (mapv SafetyRating/to-edn (.get (.safetyRatings arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.blockReason arg))
+                  (assoc :blockReason
+                    (when (.isPresent (.blockReason arg))
+                      (BlockedReason/to-edn (.get (.blockReason arg)))))
+                (.isPresent (.blockReasonMessage arg))
+                  (assoc :blockReasonMessage
+                    (when (.isPresent (.blockReasonMessage arg))
+                      (.get (.blockReasonMessage arg))))
+                (.isPresent (.safetyRatings arg))
+                  (assoc :safetyRatings
+                    (when (.isPresent (.safetyRatings arg))
+                      (mapv SafetyRating/to-edn (.get (.safetyRatings arg))))))]
+      (global/strict! :gcp.genai.types/GenerateContentResponsePromptFeedback
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

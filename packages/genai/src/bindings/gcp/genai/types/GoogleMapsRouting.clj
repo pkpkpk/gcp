@@ -5,13 +5,14 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.GoogleMapsRouting"
    :gcp.dev/certification
-     {:base-seed 1798405522689
+     {:base-seed 1798637223256
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405522689 :standard 1798405522690 :stress 1798405522691}
+        {:smoke 1798637223256 :standard 1798637223257 :stress 1798637223258}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:05:24.870116659Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.258586375Z"}}
+  (:refer-clojure :only [cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types GoogleMapsRouting
             GoogleMapsRouting$Builder]))
@@ -25,8 +26,10 @@
 
 (defn to-edn
   [^GoogleMapsRouting arg]
-  {:post [(global/strict! :gcp.genai.types/GoogleMapsRouting % :to-edn)]}
-  (when arg (cond-> {})))
+  (when arg
+    (let [res (cond-> {})]
+      (global/strict! :gcp.genai.types/GoogleMapsRouting res :to-edn)
+      res)))
 
 (def schema
   [:map

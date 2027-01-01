@@ -4,13 +4,14 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.ListModelsConfig"
    :gcp.dev/certification
-     {:base-seed 1798406590317
+     {:base-seed 1798637246380
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406590317 :standard 1798406590318 :stress 1798406590319}
+        {:smoke 1798637246380 :standard 1798637246381 :stress 1798637246382}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:23:12.712560190Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:26.392474420Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types ListModelsConfig ListModelsConfig$Builder]))
@@ -34,24 +35,28 @@
 
 (defn to-edn
   [^ListModelsConfig arg]
-  {:post [(global/strict! :gcp.genai.types/ListModelsConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.filter arg))
-        (assoc :filter (when (.isPresent (.filter arg)) (.get (.filter arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.pageSize arg)) (assoc :pageSize
-                                     (when (.isPresent (.pageSize arg))
-                                       (.get (.pageSize arg))))
-      (.isPresent (.pageToken arg)) (assoc :pageToken
-                                      (when (.isPresent (.pageToken arg))
-                                        (.get (.pageToken arg))))
-      (.isPresent (.queryBase arg)) (assoc :queryBase
-                                      (when (.isPresent (.queryBase arg))
-                                        (.get (.queryBase arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.filter arg)) (assoc :filter
+                                             (when (.isPresent (.filter arg))
+                                               (.get (.filter arg))))
+                (.isPresent (.httpOptions arg))
+                  (assoc :httpOptions
+                    (when (.isPresent (.httpOptions arg))
+                      (HttpOptions/to-edn (.get (.httpOptions arg)))))
+                (.isPresent (.pageSize arg))
+                  (assoc :pageSize
+                    (when (.isPresent (.pageSize arg)) (.get (.pageSize arg))))
+                (.isPresent (.pageToken arg)) (assoc :pageToken
+                                                (when (.isPresent (.pageToken
+                                                                    arg))
+                                                  (.get (.pageToken arg))))
+                (.isPresent (.queryBase arg)) (assoc :queryBase
+                                                (when (.isPresent (.queryBase
+                                                                    arg))
+                                                  (.get (.queryBase arg)))))]
+      (global/strict! :gcp.genai.types/ListModelsConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

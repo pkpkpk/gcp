@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.UpdatePolicyBindingRequest"
    :gcp.dev/certification
-     {:base-seed 1798407310099
+     {:base-seed 1798637260920
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407310099 :standard 1798407310100 :stress 1798407310101}
+        {:smoke 1798637260920 :standard 1798637260921 :stress 1798637260922}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:12.593994723Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:40.960476391Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.iam-policy.v3.PolicyBinding :as PolicyBinding])
@@ -37,13 +38,16 @@
 
 (defn to-edn
   [^UpdatePolicyBindingRequest arg]
-  {:post
-     [(global/strict! :gcp.iam-policy.v3/UpdatePolicyBindingRequest % :to-edn)]}
   (when arg
-    (cond-> {:policyBinding (PolicyBinding/to-edn (.getPolicyBinding arg))}
-      (.hasUpdateMask arg) (assoc :updateMask
-                             (protobuf/FieldMask-to-edn (.getUpdateMask arg)))
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:policyBinding (PolicyBinding/to-edn (.getPolicyBinding
+                                                              arg))}
+                (.hasUpdateMask arg) (assoc :updateMask
+                                       (protobuf/FieldMask-to-edn
+                                         (.getUpdateMask arg)))
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict! :gcp.iam-policy.v3/UpdatePolicyBindingRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

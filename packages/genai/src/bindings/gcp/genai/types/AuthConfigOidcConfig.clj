@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.AuthConfigOidcConfig"
    :gcp.dev/certification
-     {:base-seed 1798405216683
+     {:base-seed 1798637219143
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405216683 :standard 1798405216684 :stress 1798405216685}
+        {:smoke 1798637219143 :standard 1798637219144 :stress 1798637219145}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:00:18.894081885Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.146854667Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AuthConfigOidcConfig
             AuthConfigOidcConfig$Builder]))
@@ -29,16 +30,17 @@
 
 (defn to-edn
   [^AuthConfigOidcConfig arg]
-  {:post [(global/strict! :gcp.genai.types/AuthConfigOidcConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.idToken arg)) (assoc :idToken
-                                    (when (.isPresent (.idToken arg))
-                                      (.get (.idToken arg))))
-      (.isPresent (.serviceAccount arg)) (assoc :serviceAccount
-                                           (when (.isPresent (.serviceAccount
-                                                               arg))
-                                             (.get (.serviceAccount arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.idToken arg)) (assoc :idToken
+                                              (when (.isPresent (.idToken arg))
+                                                (.get (.idToken arg))))
+                (.isPresent (.serviceAccount arg))
+                  (assoc :serviceAccount
+                    (when (.isPresent (.serviceAccount arg))
+                      (.get (.serviceAccount arg)))))]
+      (global/strict! :gcp.genai.types/AuthConfigOidcConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

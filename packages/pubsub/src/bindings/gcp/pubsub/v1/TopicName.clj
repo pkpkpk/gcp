@@ -4,13 +4,16 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.pubsub.v1.TopicName"
    :gcp.dev/certification
-     {:base-seed 1798407519246
+     {:base-seed 1798637201430
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407519246 :standard 1798407519247 :stress 1798407519248}
+        {:smoke 1798637201430 :standard 1798637201431 :stress 1798637201432}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:38:41.896228918Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:41.437379803Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 TopicName TopicName$Builder]))
 
@@ -26,13 +29,13 @@
 
 (defn to-edn
   [^TopicName arg]
-  {:post [(global/strict! :gcp.pubsub.v1/TopicName % :to-edn)]}
   (when arg
-    (cond-> {:project (.getProject arg), :topic (.getTopic arg)}
-      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getFieldValuesMap arg))))))
+    (let [res (cond-> {:project (.getProject arg), :topic (.getTopic arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg))))]
+      (global/strict! :gcp.pubsub.v1/TopicName res :to-edn)
+      res)))
 
 (def schema
   [:map

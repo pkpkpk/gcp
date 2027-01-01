@@ -5,13 +5,14 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.ProminentPeople"
    :gcp.dev/certification
-     {:base-seed 1798405685642
+     {:base-seed 1798637225630
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405685642 :standard 1798405685643 :stress 1798405685644}
+        {:smoke 1798637225630 :standard 1798637225631 :stress 1798637225632}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:08:07.847971885Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.632576346Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ProminentPeople ProminentPeople$Known]))
 
@@ -33,8 +34,10 @@
 
 (defn to-edn
   [^ProminentPeople arg]
-  {:post [(global/strict! :gcp.genai.types/ProminentPeople % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/ProminentPeople res :to-edn)
+      res)))
 
 (def schema
   [:enum

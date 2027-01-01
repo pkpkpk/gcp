@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ListServicesResponse"
    :gcp.dev/certification
-     {:base-seed 1798408573694
+     {:base-seed 1798637215718
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408573694 :standard 1798408573695 :stress 1798408573696}
+        {:smoke 1798637215718 :standard 1798637215719 :stress 1798637215720}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:56:16.854018827Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:55.989734814Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.Service :as Service])
@@ -35,17 +38,19 @@
 
 (defn to-edn
   [^ListServicesResponse arg]
-  {:post [(global/strict! :gcp.run.v2/ListServicesResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg))
-      (seq (.getServicesList arg))
-        (assoc :services (mapv Service/to-edn (.getServicesList arg)))
-      (seq (.getUnreachableList arg)) (assoc :unreachable
-                                        (protobuf/ProtocolStringList-to-edn
-                                          (.getUnreachableList arg))))))
+    (let [res (cond-> {}
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg))
+                (seq (.getServicesList arg))
+                  (assoc :services (mapv Service/to-edn (.getServicesList arg)))
+                (seq (.getUnreachableList arg))
+                  (assoc :unreachable
+                    (protobuf/ProtocolStringList-to-edn (.getUnreachableList
+                                                          arg))))]
+      (global/strict! :gcp.run.v2/ListServicesResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

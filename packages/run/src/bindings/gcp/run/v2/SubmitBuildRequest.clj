@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.SubmitBuildRequest"
    :gcp.dev/certification
-     {:base-seed 1798408468794
+     {:base-seed 1798637212817
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408468794 :standard 1798408468795 :stress 1798408468796}
+        {:smoke 1798637212817 :standard 1798637212818 :stress 1798637212819}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:54:31.864604150Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:52.870521332Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   seq simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.StorageSource :as StorageSource])
@@ -61,9 +64,8 @@
       (.setEnableAutomaticUpdates builder (get arg :enableAutomaticUpdates)))
     (when (seq (get arg :environmentVariables))
       (.putAllEnvironmentVariables builder
-                                   (into {}
-                                         (map (fn [[k v]] [(name k) v]))
-                                         (get arg :environmentVariables))))
+                                   (global/stringify-keys
+                                     (get arg :environmentVariables))))
     (when (some? (get arg :functionTarget))
       (.setFunctionTarget builder (get arg :functionTarget)))
     (when (some? (get arg :projectDescriptor))
@@ -84,9 +86,7 @@
                                          (.getEnableAutomaticUpdates arg))
       (seq (.getEnvironmentVariablesMap arg))
         (assoc :environmentVariables
-          (into {}
-                (map (fn [[k v]] [(keyword k) v]))
-                (.getEnvironmentVariablesMap arg)))
+          (global/keywordize-keys (.getEnvironmentVariablesMap arg)))
       (some->> (.getFunctionTarget arg)
                (not= ""))
         (assoc :functionTarget (.getFunctionTarget arg))
@@ -193,39 +193,45 @@
 
 (defn to-edn
   [^SubmitBuildRequest arg]
-  {:post [(global/strict! :gcp.run.v2/SubmitBuildRequest % :to-edn)]}
   (when arg
-    (let [res (cond-> {:imageUri (.getImageUri arg), :parent (.getParent arg)}
-                (some->> (.getClient arg)
-                         (not= ""))
-                  (assoc :client (.getClient arg))
-                (some->> (.getMachineType arg)
-                         (not= ""))
-                  (assoc :machineType (.getMachineType arg))
-                (.getReleaseTrack arg) (assoc :releaseTrack
-                                         (.name (.getReleaseTrack arg)))
-                (some->> (.getServiceAccount arg)
-                         (not= ""))
-                  (assoc :serviceAccount (.getServiceAccount arg))
-                (seq (.getTagsList arg)) (assoc :tags
-                                           (protobuf/ProtocolStringList-to-edn
-                                             (.getTagsList arg)))
-                (some->> (.getWorkerPool arg)
-                         (not= ""))
-                  (assoc :workerPool (.getWorkerPool arg)))
-          res (case (.name (.getBuildTypeCase arg))
-                "BUILDPACK_BUILD" (assoc res
-                                    :buildpackBuild (BuildpacksBuild-to-edn
-                                                      (.getBuildpackBuild arg)))
-                "DOCKER_BUILD" (assoc res
-                                 :dockerBuild (DockerBuild-to-edn
-                                                (.getDockerBuild arg)))
-                res)
-          res (case (.name (.getSourceCase arg))
-                "STORAGE_SOURCE" (assoc res
-                                   :storageSource (StorageSource/to-edn
-                                                    (.getStorageSource arg)))
+    (let [res (let [res (cond-> {:imageUri (.getImageUri arg),
+                                 :parent (.getParent arg)}
+                          (some->> (.getClient arg)
+                                   (not= ""))
+                            (assoc :client (.getClient arg))
+                          (some->> (.getMachineType arg)
+                                   (not= ""))
+                            (assoc :machineType (.getMachineType arg))
+                          (.getReleaseTrack arg)
+                            (assoc :releaseTrack (.name (.getReleaseTrack arg)))
+                          (some->> (.getServiceAccount arg)
+                                   (not= ""))
+                            (assoc :serviceAccount (.getServiceAccount arg))
+                          (seq (.getTagsList arg))
+                            (assoc :tags
+                              (protobuf/ProtocolStringList-to-edn (.getTagsList
+                                                                    arg)))
+                          (some->> (.getWorkerPool arg)
+                                   (not= ""))
+                            (assoc :workerPool (.getWorkerPool arg)))
+                    res (case (.name (.getBuildTypeCase arg))
+                          "BUILDPACK_BUILD" (assoc res
+                                              :buildpackBuild
+                                                (BuildpacksBuild-to-edn
+                                                  (.getBuildpackBuild arg)))
+                          "DOCKER_BUILD" (assoc res
+                                           :dockerBuild (DockerBuild-to-edn
+                                                          (.getDockerBuild
+                                                            arg)))
+                          res)
+                    res (case (.name (.getSourceCase arg))
+                          "STORAGE_SOURCE" (assoc res
+                                             :storageSource
+                                               (StorageSource/to-edn
+                                                 (.getStorageSource arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.run.v2/SubmitBuildRequest res :to-edn)
       res)))
 
 (def schema

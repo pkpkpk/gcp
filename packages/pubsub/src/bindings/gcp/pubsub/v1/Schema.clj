@@ -5,13 +5,16 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.Schema"
    :gcp.dev/certification
-     {:base-seed 1798407589539
+     {:base-seed 1798637202609
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407589539 :standard 1798407589540 :stress 1798407589541}
+        {:smoke 1798637202609 :standard 1798637202610 :stress 1798637202611}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:52.602290852Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:42.643511219Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.pubsub.v1.CompiledProtoSchema :as CompiledProtoSchema])
@@ -66,25 +69,28 @@
 
 (defn to-edn
   [^Schema arg]
-  {:post [(global/strict! :gcp.pubsub.v1/Schema % :to-edn)]}
   (when arg
-    (let [res (cond-> {:name (.getName arg)}
-                (some->> (.getDefinition arg)
-                         (not= ""))
-                  (assoc :definition (.getDefinition arg))
-                (.hasRevisionCreateTime arg) (assoc :revisionCreateTime
-                                               (protobuf/Timestamp-to-edn
-                                                 (.getRevisionCreateTime arg)))
-                (some->> (.getRevisionId arg)
-                         (not= ""))
-                  (assoc :revisionId (.getRevisionId arg))
-                (.getType arg) (assoc :type (.name (.getType arg))))
-          res (case (.name (.getConfigurationCase arg))
-                "COMPILED_PROTO_SCHEMA" (assoc res
-                                          :compiledProtoSchema
-                                            (CompiledProtoSchema/to-edn
-                                              (.getCompiledProtoSchema arg)))
+    (let [res (let [res (cond-> {:name (.getName arg)}
+                          (some->> (.getDefinition arg)
+                                   (not= ""))
+                            (assoc :definition (.getDefinition arg))
+                          (.hasRevisionCreateTime arg)
+                            (assoc :revisionCreateTime
+                              (protobuf/Timestamp-to-edn (.getRevisionCreateTime
+                                                           arg)))
+                          (some->> (.getRevisionId arg)
+                                   (not= ""))
+                            (assoc :revisionId (.getRevisionId arg))
+                          (.getType arg) (assoc :type (.name (.getType arg))))
+                    res (case (.name (.getConfigurationCase arg))
+                          "COMPILED_PROTO_SCHEMA"
+                            (assoc res
+                              :compiledProtoSchema (CompiledProtoSchema/to-edn
+                                                     (.getCompiledProtoSchema
+                                                       arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.pubsub.v1/Schema res :to-edn)
       res)))
 
 (def schema

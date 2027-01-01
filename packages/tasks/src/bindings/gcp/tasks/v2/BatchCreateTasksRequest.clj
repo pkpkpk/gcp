@@ -5,13 +5,16 @@
    :file-git-sha "3ece96405896145d50509b549580389cd8a3503a"
    :fqcn "com.google.cloud.tasks.v2.BatchCreateTasksRequest"
    :gcp.dev/certification
-     {:base-seed 1798409804839
+     {:base-seed 1798637273589
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409804839 :standard 1798409804840 :stress 1798409804841}
+        {:smoke 1798637273589 :standard 1798637273590 :stress 1798637273591}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:16:48.551599133Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:53.696449558Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.tasks.v2.CreateTaskRequest :as CreateTaskRequest])
   (:import [com.google.cloud.tasks.v2 BatchCreateTasksRequest
@@ -33,13 +36,15 @@
 
 (defn to-edn
   [^BatchCreateTasksRequest arg]
-  {:post [(global/strict! :gcp.tasks.v2/BatchCreateTasksRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg),
-             :requests (mapv CreateTaskRequest/to-edn (.getRequestsList arg))}
-      (some->> (.getRequestId arg)
-               (not= ""))
-        (assoc :requestId (.getRequestId arg)))))
+    (let [res (cond-> {:parent (.getParent arg),
+                       :requests (mapv CreateTaskRequest/to-edn
+                                   (.getRequestsList arg))}
+                (some->> (.getRequestId arg)
+                         (not= ""))
+                  (assoc :requestId (.getRequestId arg)))]
+      (global/strict! :gcp.tasks.v2/BatchCreateTasksRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

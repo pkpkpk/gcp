@@ -4,13 +4,14 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.Segment"
    :gcp.dev/certification
-     {:base-seed 1798405815963
+     {:base-seed 1798637228441
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405815963 :standard 1798405815964 :stress 1798405815965}
+        {:smoke 1798637228441 :standard 1798637228442 :stress 1798637228443}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:10:18.612673794Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.446066328Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Segment Segment$Builder]))
 
@@ -31,20 +32,24 @@
 
 (defn to-edn
   [^Segment arg]
-  {:post [(global/strict! :gcp.genai.types/Segment % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.endIndex arg)) (assoc :endIndex
-                                     (when (.isPresent (.endIndex arg))
-                                       (.get (.endIndex arg))))
-      (.isPresent (.partIndex arg)) (assoc :partIndex
-                                      (when (.isPresent (.partIndex arg))
-                                        (.get (.partIndex arg))))
-      (.isPresent (.startIndex arg)) (assoc :startIndex
-                                       (when (.isPresent (.startIndex arg))
-                                         (.get (.startIndex arg))))
-      (.isPresent (.text arg))
-        (assoc :text (when (.isPresent (.text arg)) (.get (.text arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.endIndex arg))
+                  (assoc :endIndex
+                    (when (.isPresent (.endIndex arg)) (.get (.endIndex arg))))
+                (.isPresent (.partIndex arg)) (assoc :partIndex
+                                                (when (.isPresent (.partIndex
+                                                                    arg))
+                                                  (.get (.partIndex arg))))
+                (.isPresent (.startIndex arg)) (assoc :startIndex
+                                                 (when (.isPresent (.startIndex
+                                                                     arg))
+                                                   (.get (.startIndex arg))))
+                (.isPresent (.text arg)) (assoc :text
+                                           (when (.isPresent (.text arg))
+                                             (.get (.text arg)))))]
+      (global/strict! :gcp.genai.types/Segment res :to-edn)
+      res)))
 
 (def schema
   [:map

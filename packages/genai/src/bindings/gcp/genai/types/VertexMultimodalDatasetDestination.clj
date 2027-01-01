@@ -5,13 +5,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.VertexMultimodalDatasetDestination"
    :gcp.dev/certification
-     {:base-seed 1798406012160
+     {:base-seed 1798637233058
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406012160 :standard 1798406012161 :stress 1798406012162}
+        {:smoke 1798637233058 :standard 1798637233059 :stress 1798637233060}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:13:34.438476962Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:13.062299845Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types VertexMultimodalDatasetDestination
             VertexMultimodalDatasetDestination$Builder]))
@@ -32,18 +33,20 @@
 
 (defn to-edn
   [^VertexMultimodalDatasetDestination arg]
-  {:post [(global/strict! :gcp.genai.types/VertexMultimodalDatasetDestination
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.bigqueryDestination arg))
-        (assoc :bigqueryDestination
-          (when (.isPresent (.bigqueryDestination arg))
-            (.get (.bigqueryDestination arg))))
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.bigqueryDestination arg))
+                  (assoc :bigqueryDestination
+                    (when (.isPresent (.bigqueryDestination arg))
+                      (.get (.bigqueryDestination arg))))
+                (.isPresent (.displayName arg))
+                  (assoc :displayName
+                    (when (.isPresent (.displayName arg))
+                      (.get (.displayName arg)))))]
+      (global/strict! :gcp.genai.types/VertexMultimodalDatasetDestination
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.tasks.v2.Attempt"
    :gcp.dev/certification
-     {:base-seed 1798409754748
+     {:base-seed 1798637272830
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409754748 :standard 1798409754749 :stress 1798409754750}
+        {:smoke 1798637272830 :standard 1798637272831 :stress 1798637272832}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:15:58.460250379Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:52.841799340Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.foreign.com.google.rpc :as rpc]
             [gcp.global :as global])
@@ -41,18 +42,22 @@
 
 (defn to-edn
   [^Attempt arg]
-  {:post [(global/strict! :gcp.tasks.v2/Attempt % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasDispatchTime arg)
-        (assoc :dispatchTime (protobuf/Timestamp-to-edn (.getDispatchTime arg)))
-      (.hasResponseStatus arg) (assoc :responseStatus
-                                 (rpc/Status-to-edn (.getResponseStatus arg)))
-      (.hasResponseTime arg)
-        (assoc :responseTime (protobuf/Timestamp-to-edn (.getResponseTime arg)))
-      (.hasScheduleTime arg) (assoc :scheduleTime
-                               (protobuf/Timestamp-to-edn (.getScheduleTime
-                                                            arg))))))
+    (let [res (cond-> {}
+                (.hasDispatchTime arg) (assoc :dispatchTime
+                                         (protobuf/Timestamp-to-edn
+                                           (.getDispatchTime arg)))
+                (.hasResponseStatus arg) (assoc :responseStatus
+                                           (rpc/Status-to-edn
+                                             (.getResponseStatus arg)))
+                (.hasResponseTime arg) (assoc :responseTime
+                                         (protobuf/Timestamp-to-edn
+                                           (.getResponseTime arg)))
+                (.hasScheduleTime arg) (assoc :scheduleTime
+                                         (protobuf/Timestamp-to-edn
+                                           (.getScheduleTime arg))))]
+      (global/strict! :gcp.tasks.v2/Attempt res :to-edn)
+      res)))
 
 (def schema
   [:map

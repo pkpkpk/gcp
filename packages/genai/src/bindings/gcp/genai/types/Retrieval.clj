@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.Retrieval"
    :gcp.dev/certification
-     {:base-seed 1798405311613
+     {:base-seed 1798637220142
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405311613 :standard 1798405311614 :stress 1798405311615}
+        {:smoke 1798637220142 :standard 1798637220143 :stress 1798637220144}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:54.231788971Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.179621978Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ExternalApi :as ExternalApi]
             [gcp.genai.types.VertexAISearch :as VertexAISearch]
             [gcp.genai.types.VertexRagStore :as VertexRagStore]
@@ -38,25 +39,26 @@
 
 (defn to-edn
   [^Retrieval arg]
-  {:post [(global/strict! :gcp.genai.types/Retrieval % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.disableAttribution arg))
-        (assoc :disableAttribution
-          (when (.isPresent (.disableAttribution arg))
-            (.get (.disableAttribution arg))))
-      (.isPresent (.externalApi arg)) (assoc :externalApi
-                                        (when (.isPresent (.externalApi arg))
-                                          (ExternalApi/to-edn
-                                            (.get (.externalApi arg)))))
-      (.isPresent (.vertexAiSearch arg))
-        (assoc :vertexAiSearch
-          (when (.isPresent (.vertexAiSearch arg))
-            (VertexAISearch/to-edn (.get (.vertexAiSearch arg)))))
-      (.isPresent (.vertexRagStore arg))
-        (assoc :vertexRagStore
-          (when (.isPresent (.vertexRagStore arg))
-            (VertexRagStore/to-edn (.get (.vertexRagStore arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.disableAttribution arg))
+                  (assoc :disableAttribution
+                    (when (.isPresent (.disableAttribution arg))
+                      (.get (.disableAttribution arg))))
+                (.isPresent (.externalApi arg))
+                  (assoc :externalApi
+                    (when (.isPresent (.externalApi arg))
+                      (ExternalApi/to-edn (.get (.externalApi arg)))))
+                (.isPresent (.vertexAiSearch arg))
+                  (assoc :vertexAiSearch
+                    (when (.isPresent (.vertexAiSearch arg))
+                      (VertexAISearch/to-edn (.get (.vertexAiSearch arg)))))
+                (.isPresent (.vertexRagStore arg))
+                  (assoc :vertexRagStore
+                    (when (.isPresent (.vertexRagStore arg))
+                      (VertexRagStore/to-edn (.get (.vertexRagStore arg))))))]
+      (global/strict! :gcp.genai.types/Retrieval res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,14 @@
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.iam.v3.GetAccessPolicyRequest"
    :gcp.dev/certification
-     {:base-seed 1798407315900
+     {:base-seed 1798637261015
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407315900 :standard 1798407315901 :stress 1798407315902}
+        {:smoke 1798637261015 :standard 1798637261016 :stress 1798637261017}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:18.442010517Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:41.018549352Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.v3 GetAccessPolicyRequest
             GetAccessPolicyRequest$Builder]))
@@ -27,8 +28,10 @@
 
 (defn to-edn
   [^GetAccessPolicyRequest arg]
-  {:post [(global/strict! :gcp.iam-policy.v3/GetAccessPolicyRequest % :to-edn)]}
-  (when arg (cond-> {:name (.getName arg)})))
+  (when arg
+    (let [res (cond-> {:name (.getName arg)})]
+      (global/strict! :gcp.iam-policy.v3/GetAccessPolicyRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

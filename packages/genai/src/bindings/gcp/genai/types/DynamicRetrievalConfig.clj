@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.DynamicRetrievalConfig"
    :gcp.dev/certification
-     {:base-seed 1798405552080
+     {:base-seed 1798637223528
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405552080 :standard 1798405552081 :stress 1798405552082}
+        {:smoke 1798637223528 :standard 1798637223529 :stress 1798637223530}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:05:54.290225782Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.545215773Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn float get let some? when])
   (:require [gcp.genai.types.DynamicRetrievalConfigMode :as
              DynamicRetrievalConfigMode]
             [gcp.global :as global])
@@ -31,17 +32,18 @@
 
 (defn to-edn
   [^DynamicRetrievalConfig arg]
-  {:post [(global/strict! :gcp.genai.types/DynamicRetrievalConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.dynamicThreshold arg)) (assoc :dynamicThreshold
-                                             (when (.isPresent
-                                                     (.dynamicThreshold arg))
-                                               (.get (.dynamicThreshold arg))))
-      (.isPresent (.mode arg)) (assoc :mode
-                                 (when (.isPresent (.mode arg))
-                                   (DynamicRetrievalConfigMode/to-edn
-                                     (.get (.mode arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.dynamicThreshold arg))
+                  (assoc :dynamicThreshold
+                    (when (.isPresent (.dynamicThreshold arg))
+                      (.get (.dynamicThreshold arg))))
+                (.isPresent (.mode arg)) (assoc :mode
+                                           (when (.isPresent (.mode arg))
+                                             (DynamicRetrievalConfigMode/to-edn
+                                               (.get (.mode arg))))))]
+      (global/strict! :gcp.genai.types/DynamicRetrievalConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

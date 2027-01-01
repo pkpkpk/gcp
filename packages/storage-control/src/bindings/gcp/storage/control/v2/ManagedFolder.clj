@@ -5,13 +5,16 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.ManagedFolder"
    :gcp.dev/certification
-     {:base-seed 1798410663408
+     {:base-seed 1798637268948
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410663408 :standard 1798410663409 :stress 1798410663410}
+        {:smoke 1798637268948 :standard 1798637268949 :stress 1798637268950}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:31:07.236197124Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:48.967355033Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf Timestamp]
@@ -88,12 +91,9 @@
   (let [builder (ManagedFolder$RapidCacheConfig/newBuilder)]
     (when (seq (get arg :policies))
       (.putAllPolicies builder
-                       (into {}
-                             (map (fn [[k v]]
-                                    [(name k)
-                                     (RapidCacheConfig$RapidCachePolicy-from-edn
-                                       v)]))
-                             (get arg :policies))))
+                       (global/stringify-keys
+                         (get arg :policies)
+                         RapidCacheConfig$RapidCachePolicy-from-edn)))
     (.build builder)))
 
 (defn RapidCacheConfig-to-edn
@@ -102,11 +102,8 @@
     (cond-> {}
       (seq (.getPoliciesMap arg))
         (assoc :policies
-          (into {}
-                (map (fn [[k v]] [(keyword k)
-                                  (RapidCacheConfig$RapidCachePolicy-to-edn
-                                    v)]))
-                (.getPoliciesMap arg))))))
+          (global/keywordize-keys (.getPoliciesMap arg)
+                                  RapidCacheConfig$RapidCachePolicy-to-edn)))))
 
 (def RapidCacheConfig-schema
   [:map
@@ -145,20 +142,24 @@
 
 (defn to-edn
   [^ManagedFolder arg]
-  {:post [(global/strict! :gcp.storage.control.v2/ManagedFolder % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (.getMetageneration arg) (assoc :metageneration (.getMetageneration arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.hasRapidCacheConfig arg) (assoc :rapidCacheConfig
-                                   (RapidCacheConfig-to-edn
-                                     (.getRapidCacheConfig arg)))
-      (.hasUpdateTime arg)
-        (assoc :updateTime (protobuf/Timestamp-to-edn (.getUpdateTime arg))))))
+    (let [res (cond-> {}
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (.getMetageneration arg) (assoc :metageneration
+                                           (.getMetageneration arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.hasRapidCacheConfig arg) (assoc :rapidCacheConfig
+                                             (RapidCacheConfig-to-edn
+                                               (.getRapidCacheConfig arg)))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg))))]
+      (global/strict! :gcp.storage.control.v2/ManagedFolder res :to-edn)
+      res)))
 
 (def schema
   [:map

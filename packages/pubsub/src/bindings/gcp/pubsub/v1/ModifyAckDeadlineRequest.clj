@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.ModifyAckDeadlineRequest"
    :gcp.dev/certification
-     {:base-seed 1798407871729
+     {:base-seed 1798637204132
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407871729 :standard 1798407871730 :stress 1798407871731}
+        {:smoke 1798637204132 :standard 1798637204133 :stress 1798637204134}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:44:40.308165932Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:44.147391218Z"}}
+  (:refer-clojure :only [cond-> declare defn get int let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf ProtocolStringList]
@@ -34,11 +35,13 @@
 
 (defn to-edn
   [^ModifyAckDeadlineRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/ModifyAckDeadlineRequest % :to-edn)]}
   (when arg
-    (cond-> {:ackDeadlineSeconds (.getAckDeadlineSeconds arg),
-             :ackIds (protobuf/ProtocolStringList-to-edn (.getAckIdsList arg)),
-             :subscription (.getSubscription arg)})))
+    (let [res (cond-> {:ackDeadlineSeconds (.getAckDeadlineSeconds arg),
+                       :ackIds (protobuf/ProtocolStringList-to-edn
+                                 (.getAckIdsList arg)),
+                       :subscription (.getSubscription arg)})]
+      (global/strict! :gcp.pubsub.v1/ModifyAckDeadlineRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

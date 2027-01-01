@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GenerateImagesResponse"
    :gcp.dev/certification
-     {:base-seed 1798406281913
+     {:base-seed 1798637240410
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406281913 :standard 1798406281914 :stress 1798406281915}
+        {:smoke 1798637240410 :standard 1798637240411 :stress 1798637240412}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:18:04.466006689Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:20.475125156Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.GeneratedImage :as GeneratedImage]
             [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.genai.types.Image :as Image]
@@ -40,23 +41,26 @@
 
 (defn to-edn
   [^GenerateImagesResponse arg]
-  {:post [(global/strict! :gcp.genai.types/GenerateImagesResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.generatedImages arg))
-        (assoc :generatedImages
-          (when (.isPresent (.generatedImages arg))
-            (mapv GeneratedImage/to-edn (.get (.generatedImages arg)))))
-      (seq (.images arg)) (assoc :images (mapv Image/to-edn (.images arg)))
-      (.isPresent (.positivePromptSafetyAttributes arg))
-        (assoc :positivePromptSafetyAttributes
-          (when (.isPresent (.positivePromptSafetyAttributes arg))
-            (SafetyAttributes/to-edn (.get (.positivePromptSafetyAttributes
-                                             arg)))))
-      (.isPresent (.sdkHttpResponse arg))
-        (assoc :sdkHttpResponse
-          (when (.isPresent (.sdkHttpResponse arg))
-            (HttpResponse/to-edn (.get (.sdkHttpResponse arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.generatedImages arg))
+                  (assoc :generatedImages
+                    (when (.isPresent (.generatedImages arg))
+                      (mapv GeneratedImage/to-edn
+                        (.get (.generatedImages arg)))))
+                (seq (.images arg)) (assoc :images
+                                      (mapv Image/to-edn (.images arg)))
+                (.isPresent (.positivePromptSafetyAttributes arg))
+                  (assoc :positivePromptSafetyAttributes
+                    (when (.isPresent (.positivePromptSafetyAttributes arg))
+                      (SafetyAttributes/to-edn
+                        (.get (.positivePromptSafetyAttributes arg)))))
+                (.isPresent (.sdkHttpResponse arg))
+                  (assoc :sdkHttpResponse
+                    (when (.isPresent (.sdkHttpResponse arg))
+                      (HttpResponse/to-edn (.get (.sdkHttpResponse arg))))))]
+      (global/strict! :gcp.genai.types/GenerateImagesResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

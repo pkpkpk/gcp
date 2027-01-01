@@ -5,13 +5,15 @@
    :file-git-sha "3ece96405896145d50509b549580389cd8a3503a"
    :fqcn "com.google.cloud.tasks.v2.Queue"
    :gcp.dev/certification
-     {:base-seed 1798409839836
+     {:base-seed 1798637274018
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409839836 :standard 1798409839837 :stress 1798409839838}
+        {:smoke 1798637274018 :standard 1798637274019 :stress 1798637274020}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:17:23.697762137Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:54.059973280Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.tasks.v2.AppEngineRouting :as AppEngineRouting]
@@ -62,27 +64,31 @@
 
 (defn to-edn
   [^Queue arg]
-  {:post [(global/strict! :gcp.tasks.v2/Queue % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasAppEngineRoutingOverride arg)
-        (assoc :appEngineRoutingOverride
-          (AppEngineRouting/to-edn (.getAppEngineRoutingOverride arg)))
-      (.hasHttpTarget arg) (assoc :httpTarget
-                             (HttpTarget/to-edn (.getHttpTarget arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.hasPurgeTime arg) (assoc :purgeTime
-                            (protobuf/Timestamp-to-edn (.getPurgeTime arg)))
-      (.hasRateLimits arg) (assoc :rateLimits
-                             (RateLimits/to-edn (.getRateLimits arg)))
-      (.hasRetryConfig arg) (assoc :retryConfig
-                              (RetryConfig/to-edn (.getRetryConfig arg)))
-      (.hasStackdriverLoggingConfig arg)
-        (assoc :stackdriverLoggingConfig
-          (StackdriverLoggingConfig/to-edn (.getStackdriverLoggingConfig arg)))
-      (.getState arg) (assoc :state (.name (.getState arg))))))
+    (let [res
+            (cond-> {}
+              (.hasAppEngineRoutingOverride arg)
+                (assoc :appEngineRoutingOverride
+                  (AppEngineRouting/to-edn (.getAppEngineRoutingOverride arg)))
+              (.hasHttpTarget arg) (assoc :httpTarget
+                                     (HttpTarget/to-edn (.getHttpTarget arg)))
+              (some->> (.getName arg)
+                       (not= ""))
+                (assoc :name (.getName arg))
+              (.hasPurgeTime arg) (assoc :purgeTime
+                                    (protobuf/Timestamp-to-edn (.getPurgeTime
+                                                                 arg)))
+              (.hasRateLimits arg) (assoc :rateLimits
+                                     (RateLimits/to-edn (.getRateLimits arg)))
+              (.hasRetryConfig arg)
+                (assoc :retryConfig (RetryConfig/to-edn (.getRetryConfig arg)))
+              (.hasStackdriverLoggingConfig arg)
+                (assoc :stackdriverLoggingConfig
+                  (StackdriverLoggingConfig/to-edn (.getStackdriverLoggingConfig
+                                                     arg)))
+              (.getState arg) (assoc :state (.name (.getState arg))))]
+      (global/strict! :gcp.tasks.v2/Queue res :to-edn)
+      res)))
 
 (def schema
   [:map

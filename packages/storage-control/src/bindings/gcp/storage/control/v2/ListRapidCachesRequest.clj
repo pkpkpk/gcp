@@ -5,13 +5,16 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.ListRapidCachesRequest"
    :gcp.dev/certification
-     {:base-seed 1798410860844
+     {:base-seed 1798637271082
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410860844 :standard 1798410860845 :stress 1798410860846}
+        {:smoke 1798637271082 :standard 1798637271083 :stress 1798637271084}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:34:24.284413467Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:51.086969992Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 ListRapidCachesRequest
             ListRapidCachesRequest$Builder]))
@@ -33,18 +36,19 @@
 
 (defn to-edn
   [^ListRapidCachesRequest arg]
-  {:post [(global/strict! :gcp.storage.control.v2/ListRapidCachesRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg)}
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg))
-      (some->> (.getRequestId arg)
-               (not= ""))
-        (assoc :requestId (.getRequestId arg)))))
+    (let [res (cond-> {:parent (.getParent arg)}
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg))
+                (some->> (.getRequestId arg)
+                         (not= ""))
+                  (assoc :requestId (.getRequestId arg)))]
+      (global/strict! :gcp.storage.control.v2/ListRapidCachesRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

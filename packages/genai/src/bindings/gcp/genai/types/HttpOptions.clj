@@ -4,13 +4,16 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.HttpOptions"
    :gcp.dev/certification
-     {:base-seed 1798405232640
+     {:base-seed 1798637219304
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405232640 :standard 1798405232641 :stress 1798405232642}
+        {:smoke 1798637219304 :standard 1798637219305 :stress 1798637219306}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:00:34.930604022Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.322454487Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let seq simple-keyword?
+                   some? when])
   (:require [gcp.genai.types.HttpRetryOptions :as HttpRetryOptions]
             [gcp.genai.types.ResourceScope :as ResourceScope]
             [gcp.global :as global])
@@ -30,12 +33,9 @@
                              (ResourceScope/from-edn
                                (get arg :baseUrlResourceScope))))
     (when (seq (get arg :extraBody))
-      (.extraBody
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :extraBody))))
+      (.extraBody builder (global/stringify-keys (get arg :extraBody))))
     (when (seq (get arg :headers))
-      (.headers builder
-                (into {} (map (fn [[k v]] [(name k) v])) (get arg :headers))))
+      (.headers builder (global/stringify-keys (get arg :headers))))
     (when (some? (get arg :retryOptions))
       (.retryOptions builder
                      (HttpRetryOptions/from-edn (get arg :retryOptions))))
@@ -45,35 +45,37 @@
 
 (defn to-edn
   [^HttpOptions arg]
-  {:post [(global/strict! :gcp.genai.types/HttpOptions % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.apiVersion arg)) (assoc :apiVersion
-                                       (when (.isPresent (.apiVersion arg))
-                                         (.get (.apiVersion arg))))
-      (.isPresent (.baseUrl arg)) (assoc :baseUrl
-                                    (when (.isPresent (.baseUrl arg))
-                                      (.get (.baseUrl arg))))
-      (.isPresent (.baseUrlResourceScope arg))
-        (assoc :baseUrlResourceScope
-          (when (.isPresent (.baseUrlResourceScope arg))
-            (ResourceScope/to-edn (.get (.baseUrlResourceScope arg)))))
-      (.isPresent (.extraBody arg)) (assoc :extraBody
-                                      (when (.isPresent (.extraBody arg))
-                                        (into {}
-                                              (map (fn [[k v]] [(keyword k) v]))
-                                              (.get (.extraBody arg)))))
-      (.isPresent (.headers arg))
-        (assoc :headers
-          (when (.isPresent (.headers arg))
-            (into {} (map (fn [[k v]] [(keyword k) v])) (.get (.headers arg)))))
-      (.isPresent (.retryOptions arg)) (assoc :retryOptions
-                                         (when (.isPresent (.retryOptions arg))
-                                           (HttpRetryOptions/to-edn
-                                             (.get (.retryOptions arg)))))
-      (.isPresent (.timeout arg)) (assoc :timeout
-                                    (when (.isPresent (.timeout arg))
-                                      (.get (.timeout arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.apiVersion arg)) (assoc :apiVersion
+                                                 (when (.isPresent (.apiVersion
+                                                                     arg))
+                                                   (.get (.apiVersion arg))))
+                (.isPresent (.baseUrl arg)) (assoc :baseUrl
+                                              (when (.isPresent (.baseUrl arg))
+                                                (.get (.baseUrl arg))))
+                (.isPresent (.baseUrlResourceScope arg))
+                  (assoc :baseUrlResourceScope
+                    (when (.isPresent (.baseUrlResourceScope arg))
+                      (ResourceScope/to-edn (.get (.baseUrlResourceScope
+                                                    arg)))))
+                (.isPresent (.extraBody arg))
+                  (assoc :extraBody
+                    (when (.isPresent (.extraBody arg))
+                      (global/keywordize-keys (.get (.extraBody arg)))))
+                (.isPresent (.headers arg)) (assoc :headers
+                                              (when (.isPresent (.headers arg))
+                                                (global/keywordize-keys
+                                                  (.get (.headers arg)))))
+                (.isPresent (.retryOptions arg))
+                  (assoc :retryOptions
+                    (when (.isPresent (.retryOptions arg))
+                      (HttpRetryOptions/to-edn (.get (.retryOptions arg)))))
+                (.isPresent (.timeout arg)) (assoc :timeout
+                                              (when (.isPresent (.timeout arg))
+                                                (.get (.timeout arg)))))]
+      (global/strict! :gcp.genai.types/HttpOptions res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.scheduler.v1.PubsubTarget"
    :gcp.dev/certification
-     {:base-seed 1798408812603
+     {:base-seed 1798637263939
       :manifest "1437b3c6-d027-566e-be0c-8d9f3459a3d0"
       :passed-stages
-        {:smoke 1798408812603 :standard 1798408812604 :stress 1798408812605}
+        {:smoke 1798637263939 :standard 1798637263940 :stress 1798637263941}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:00:15.562152252Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:43.962341457Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.scheduler.v1 PubsubTarget PubsubTarget$Builder]
@@ -24,9 +27,7 @@
   (global/strict! :gcp.scheduler.v1/PubsubTarget arg :from-edn)
   (let [builder (PubsubTarget/newBuilder)]
     (when (seq (get arg :attributes))
-      (.putAllAttributes
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :attributes))))
+      (.putAllAttributes builder (global/stringify-keys (get arg :attributes))))
     (when (some? (get arg :data))
       (.setData builder (protobuf/ByteString-from-edn (get arg :data))))
     (when (some? (get arg :topicName))
@@ -35,14 +36,15 @@
 
 (defn to-edn
   [^PubsubTarget arg]
-  {:post [(global/strict! :gcp.scheduler.v1/PubsubTarget % :to-edn)]}
   (when arg
-    (cond-> {:topicName (.getTopicName arg)}
-      (seq (.getAttributesMap arg))
-        (assoc :attributes
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getAttributesMap arg)))
-      (.getData arg) (assoc :data
-                       (protobuf/ByteString-to-edn (.getData arg))))))
+    (let [res (cond-> {:topicName (.getTopicName arg)}
+                (seq (.getAttributesMap arg)) (assoc :attributes
+                                                (global/keywordize-keys
+                                                  (.getAttributesMap arg)))
+                (.getData arg) (assoc :data
+                                 (protobuf/ByteString-to-edn (.getData arg))))]
+      (global/strict! :gcp.scheduler.v1/PubsubTarget res :to-edn)
+      res)))
 
 (def schema
   [:map

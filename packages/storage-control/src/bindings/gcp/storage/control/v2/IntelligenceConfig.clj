@@ -5,13 +5,16 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.IntelligenceConfig"
    :gcp.dev/certification
-     {:base-seed 1798410671973
+     {:base-seed 1798637269095
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410671973 :standard 1798410671974 :stress 1798410671975}
+        {:smoke 1798637269095 :standard 1798637269096 :stress 1798637269097}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:31:15.692993834Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:49.131436500Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   seq some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf ProtocolStringList Timestamp]
@@ -368,24 +371,26 @@
 
 (defn to-edn
   [^IntelligenceConfig arg]
-  {:post
-     [(global/strict! :gcp.storage.control.v2/IntelligenceConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getEditionConfig arg) (assoc :editionConfig
-                                (.name (.getEditionConfig arg)))
-      (.hasEffectiveIntelligenceConfig arg)
-        (assoc :effectiveIntelligenceConfig
-          (EffectiveIntelligenceConfig-to-edn (.getEffectiveIntelligenceConfig
-                                                arg)))
-      (.hasFilter arg) (assoc :filter (Filter-to-edn (.getFilter arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.hasTrialConfig arg) (assoc :trialConfig
-                              (TrialConfig-to-edn (.getTrialConfig arg)))
-      (.hasUpdateTime arg)
-        (assoc :updateTime (protobuf/Timestamp-to-edn (.getUpdateTime arg))))))
+    (let [res
+            (cond-> {}
+              (.getEditionConfig arg) (assoc :editionConfig
+                                        (.name (.getEditionConfig arg)))
+              (.hasEffectiveIntelligenceConfig arg)
+                (assoc :effectiveIntelligenceConfig
+                  (EffectiveIntelligenceConfig-to-edn
+                    (.getEffectiveIntelligenceConfig arg)))
+              (.hasFilter arg) (assoc :filter (Filter-to-edn (.getFilter arg)))
+              (some->> (.getName arg)
+                       (not= ""))
+                (assoc :name (.getName arg))
+              (.hasTrialConfig arg)
+                (assoc :trialConfig (TrialConfig-to-edn (.getTrialConfig arg)))
+              (.hasUpdateTime arg) (assoc :updateTime
+                                     (protobuf/Timestamp-to-edn (.getUpdateTime
+                                                                  arg))))]
+      (global/strict! :gcp.storage.control.v2/IntelligenceConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,14 @@
    :file-git-sha "8e8146a3a8d6d37e8fe691a6f96e7fd2b055d988"
    :fqcn "com.google.genai.types.AvatarConfig"
    :gcp.dev/certification
-     {:base-seed 1798405632166
+     {:base-seed 1798637225114
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405632166 :standard 1798405632167 :stress 1798405632168}
+        {:smoke 1798637225114 :standard 1798637225115 :stress 1798637225116}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:07:14.806203604Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.131811584Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.CustomizedAvatar :as CustomizedAvatar]
             [gcp.global :as global])
   (:import [com.google.genai.types AvatarConfig AvatarConfig$Builder]))
@@ -35,24 +36,26 @@
 
 (defn to-edn
   [^AvatarConfig arg]
-  {:post [(global/strict! :gcp.genai.types/AvatarConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.audioBitrateBps arg)) (assoc :audioBitrateBps
-                                            (when (.isPresent (.audioBitrateBps
-                                                                arg))
-                                              (.get (.audioBitrateBps arg))))
-      (.isPresent (.avatarName arg)) (assoc :avatarName
-                                       (when (.isPresent (.avatarName arg))
-                                         (.get (.avatarName arg))))
-      (.isPresent (.customizedAvatar arg))
-        (assoc :customizedAvatar
-          (when (.isPresent (.customizedAvatar arg))
-            (CustomizedAvatar/to-edn (.get (.customizedAvatar arg)))))
-      (.isPresent (.videoBitrateBps arg)) (assoc :videoBitrateBps
-                                            (when (.isPresent (.videoBitrateBps
-                                                                arg))
-                                              (.get (.videoBitrateBps arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.audioBitrateBps arg))
+                  (assoc :audioBitrateBps
+                    (when (.isPresent (.audioBitrateBps arg))
+                      (.get (.audioBitrateBps arg))))
+                (.isPresent (.avatarName arg)) (assoc :avatarName
+                                                 (when (.isPresent (.avatarName
+                                                                     arg))
+                                                   (.get (.avatarName arg))))
+                (.isPresent (.customizedAvatar arg))
+                  (assoc :customizedAvatar
+                    (when (.isPresent (.customizedAvatar arg))
+                      (CustomizedAvatar/to-edn (.get (.customizedAvatar arg)))))
+                (.isPresent (.videoBitrateBps arg))
+                  (assoc :videoBitrateBps
+                    (when (.isPresent (.videoBitrateBps arg))
+                      (.get (.videoBitrateBps arg)))))]
+      (global/strict! :gcp.genai.types/AvatarConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

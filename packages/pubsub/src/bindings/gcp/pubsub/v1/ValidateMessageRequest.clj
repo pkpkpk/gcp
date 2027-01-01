@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.ValidateMessageRequest"
    :gcp.dev/certification
-     {:base-seed 1798407773242
+     {:base-seed 1798637203760
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407773242 :standard 1798407773243 :stress 1798407773244}
+        {:smoke 1798637203760 :standard 1798637203761 :stress 1798637203762}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:43:02.513952724Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:43.819173392Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.pubsub.v1.Schema :as Schema])
@@ -46,17 +49,20 @@
 
 (defn to-edn
   [^ValidateMessageRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/ValidateMessageRequest % :to-edn)]}
   (when arg
-    (let [res (cond-> {:parent (.getParent arg)}
-                (.getEncoding arg) (assoc :encoding (.name (.getEncoding arg)))
-                (.getMessage arg) (assoc :message
-                                    (protobuf/ByteString-to-edn (.getMessage
-                                                                  arg))))
-          res (case (.name (.getSchemaSpecCase arg))
-                "NAME" (assoc res :name (.getName arg))
-                "SCHEMA" (assoc res :schema (Schema/to-edn (.getSchema arg)))
+    (let [res (let [res (cond-> {:parent (.getParent arg)}
+                          (.getEncoding arg) (assoc :encoding
+                                               (.name (.getEncoding arg)))
+                          (.getMessage arg) (assoc :message
+                                              (protobuf/ByteString-to-edn
+                                                (.getMessage arg))))
+                    res (case (.name (.getSchemaSpecCase arg))
+                          "NAME" (assoc res :name (.getName arg))
+                          "SCHEMA" (assoc res
+                                     :schema (Schema/to-edn (.getSchema arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.pubsub.v1/ValidateMessageRequest res :to-edn)
       res)))
 
 (def schema

@@ -5,13 +5,14 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.UpdateInstanceRequest"
    :gcp.dev/certification
-     {:base-seed 1798408458532
+     {:base-seed 1798637212420
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408458532 :standard 1798408458533 :stress 1798408458534}
+        {:smoke 1798637212420 :standard 1798637212421 :stress 1798637212422}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:54:21.874608877Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:52.690385654Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.Instance :as Instance])
@@ -38,13 +39,17 @@
 
 (defn to-edn
   [^UpdateInstanceRequest arg]
-  {:post [(global/strict! :gcp.run.v2/UpdateInstanceRequest % :to-edn)]}
   (when arg
-    (cond-> {:instance (Instance/to-edn (.getInstance arg))}
-      (.getAllowMissing arg) (assoc :allowMissing (.getAllowMissing arg))
-      (.hasUpdateMask arg) (assoc :updateMask
-                             (protobuf/FieldMask-to-edn (.getUpdateMask arg)))
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:instance (Instance/to-edn (.getInstance arg))}
+                (.getAllowMissing arg) (assoc :allowMissing
+                                         (.getAllowMissing arg))
+                (.hasUpdateMask arg) (assoc :updateMask
+                                       (protobuf/FieldMask-to-edn
+                                         (.getUpdateMask arg)))
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict! :gcp.run.v2/UpdateInstanceRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

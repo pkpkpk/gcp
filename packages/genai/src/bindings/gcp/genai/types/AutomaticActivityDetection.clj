@@ -4,13 +4,14 @@
    :file-git-sha "0e0b6c7ebdbe31977557478efefca738a3917e44"
    :fqcn "com.google.genai.types.AutomaticActivityDetection"
    :gcp.dev/certification
-     {:base-seed 1798406254518
+     {:base-seed 1798637239263
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406254518 :standard 1798406254519 :stress 1798406254520}
+        {:smoke 1798637239263 :standard 1798637239264 :stress 1798637239265}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:17:36.899736109Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:19.268336435Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.EndSensitivity :as EndSensitivity]
             [gcp.genai.types.StartSensitivity :as StartSensitivity]
             [gcp.global :as global])
@@ -40,30 +41,31 @@
 
 (defn to-edn
   [^AutomaticActivityDetection arg]
-  {:post
-     [(global/strict! :gcp.genai.types/AutomaticActivityDetection % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.disabled arg)) (assoc :disabled
-                                     (when (.isPresent (.disabled arg))
-                                       (.get (.disabled arg))))
-      (.isPresent (.endOfSpeechSensitivity arg))
-        (assoc :endOfSpeechSensitivity
-          (when (.isPresent (.endOfSpeechSensitivity arg))
-            (EndSensitivity/to-edn (.get (.endOfSpeechSensitivity arg)))))
-      (.isPresent (.prefixPaddingMs arg)) (assoc :prefixPaddingMs
-                                            (when (.isPresent (.prefixPaddingMs
-                                                                arg))
-                                              (.get (.prefixPaddingMs arg))))
-      (.isPresent (.silenceDurationMs arg))
-        (assoc :silenceDurationMs
-          (when (.isPresent (.silenceDurationMs arg))
-            (.get (.silenceDurationMs arg))))
-      (.isPresent (.startOfSpeechSensitivity arg))
-        (assoc :startOfSpeechSensitivity
-          (when (.isPresent (.startOfSpeechSensitivity arg))
-            (StartSensitivity/to-edn (.get (.startOfSpeechSensitivity
-                                             arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.disabled arg))
+                  (assoc :disabled
+                    (when (.isPresent (.disabled arg)) (.get (.disabled arg))))
+                (.isPresent (.endOfSpeechSensitivity arg))
+                  (assoc :endOfSpeechSensitivity
+                    (when (.isPresent (.endOfSpeechSensitivity arg))
+                      (EndSensitivity/to-edn (.get (.endOfSpeechSensitivity
+                                                     arg)))))
+                (.isPresent (.prefixPaddingMs arg))
+                  (assoc :prefixPaddingMs
+                    (when (.isPresent (.prefixPaddingMs arg))
+                      (.get (.prefixPaddingMs arg))))
+                (.isPresent (.silenceDurationMs arg))
+                  (assoc :silenceDurationMs
+                    (when (.isPresent (.silenceDurationMs arg))
+                      (.get (.silenceDurationMs arg))))
+                (.isPresent (.startOfSpeechSensitivity arg))
+                  (assoc :startOfSpeechSensitivity
+                    (when (.isPresent (.startOfSpeechSensitivity arg))
+                      (StartSensitivity/to-edn (.get (.startOfSpeechSensitivity
+                                                       arg))))))]
+      (global/strict! :gcp.genai.types/AutomaticActivityDetection res :to-edn)
+      res)))
 
 (def schema
   [:map

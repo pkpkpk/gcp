@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v2.DenyRule"
    :gcp.dev/certification
-     {:base-seed 1798407338742
+     {:base-seed 1798637261396
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407338742 :standard 1798407338743 :stress 1798407338744}
+        {:smoke 1798637261396 :standard 1798637261397 :stress 1798637261398}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:41.230516257Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:41.441362322Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.foreign.com.google.type :as type]
             [gcp.global :as global])
@@ -41,25 +42,29 @@
 
 (defn to-edn
   [^DenyRule arg]
-  {:post [(global/strict! :gcp.iam-policy.v2/DenyRule % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasDenialCondition arg) (assoc :denialCondition
-                                  (type/Expr-to-edn (.getDenialCondition arg)))
-      (seq (.getDeniedPermissionsList arg))
-        (assoc :deniedPermissions
-          (protobuf/ProtocolStringList-to-edn (.getDeniedPermissionsList arg)))
-      (seq (.getDeniedPrincipalsList arg)) (assoc :deniedPrincipals
-                                             (protobuf/ProtocolStringList-to-edn
-                                               (.getDeniedPrincipalsList arg)))
-      (seq (.getExceptionPermissionsList arg))
-        (assoc :exceptionPermissions
-          (protobuf/ProtocolStringList-to-edn (.getExceptionPermissionsList
-                                                arg)))
-      (seq (.getExceptionPrincipalsList arg))
-        (assoc :exceptionPrincipals
-          (protobuf/ProtocolStringList-to-edn (.getExceptionPrincipalsList
-                                                arg))))))
+    (let [res (cond-> {}
+                (.hasDenialCondition arg) (assoc :denialCondition
+                                            (type/Expr-to-edn
+                                              (.getDenialCondition arg)))
+                (seq (.getDeniedPermissionsList arg))
+                  (assoc :deniedPermissions
+                    (protobuf/ProtocolStringList-to-edn
+                      (.getDeniedPermissionsList arg)))
+                (seq (.getDeniedPrincipalsList arg))
+                  (assoc :deniedPrincipals
+                    (protobuf/ProtocolStringList-to-edn
+                      (.getDeniedPrincipalsList arg)))
+                (seq (.getExceptionPermissionsList arg))
+                  (assoc :exceptionPermissions
+                    (protobuf/ProtocolStringList-to-edn
+                      (.getExceptionPermissionsList arg)))
+                (seq (.getExceptionPrincipalsList arg))
+                  (assoc :exceptionPrincipals
+                    (protobuf/ProtocolStringList-to-edn
+                      (.getExceptionPrincipalsList arg))))]
+      (global/strict! :gcp.iam-policy.v2/DenyRule res :to-edn)
+      res)))
 
 (def schema
   [:map

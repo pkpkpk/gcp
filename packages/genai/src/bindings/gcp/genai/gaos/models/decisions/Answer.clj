@@ -5,13 +5,14 @@
    :file-git-sha "237e9a307db588cbf40d4051fdc717970b6165be"
    :fqcn "com.google.genai.gaos.models.decisions.Answer"
    :gcp.dev/certification
-     {:base-seed 1798406490621
+     {:base-seed 1798637243295
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406490621 :standard 1798406490622 :stress 1798406490623}
+        {:smoke 1798637243295 :standard 1798637243296 :stress 1798637243297}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:21:33.597342145Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:23.307518407Z"}}
+  (:refer-clojure :only [case declare defn get let when])
   (:require [gcp.genai.gaos.models.decisions.ChoiceAnswer :as ChoiceAnswer]
             [gcp.genai.gaos.models.decisions.NoulAnswer :as NoulAnswer]
             [gcp.genai.gaos.models.decisions.ScoreAnswer :as ScoreAnswer]
@@ -30,12 +31,13 @@
 
 (defn to-edn
   [^Answer arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.decisions/Answer % :to-edn)]}
   (when arg
-    (case (.type arg)
-      "choice" (ChoiceAnswer/to-edn arg)
-      "score" (ScoreAnswer/to-edn arg)
-      "noul" (NoulAnswer/to-edn arg))))
+    (let [res (case (.type arg)
+                "choice" (ChoiceAnswer/to-edn arg)
+                "score" (ScoreAnswer/to-edn arg)
+                "noul" (NoulAnswer/to-edn arg))]
+      (global/strict! :gcp.genai.gaos.models.decisions/Answer res :to-edn)
+      res)))
 
 (def schema
   [:or

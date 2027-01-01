@@ -6,13 +6,14 @@
    :fqcn
      "com.google.genai.gaos.models.interactions.PageProcessingOptionsContentLayer"
    :gcp.dev/certification
-     {:base-seed 1798406198378
+     {:base-seed 1798637238748
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406198378 :standard 1798406198379 :stress 1798406198380}
+        {:smoke 1798637238748 :standard 1798637238749 :stress 1798637238750}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:16:41.189075731Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:18.750395117Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import
     [com.google.genai.gaos.models.interactions PageProcessingOptionsContentLayer
@@ -42,12 +43,13 @@
 
 (defn to-edn
   [^PageProcessingOptionsContentLayer arg]
-  {:post
-     [(global/strict!
+  (when arg
+    (let [res (.value arg)]
+      (global/strict!
         :gcp.genai.gaos.models.interactions/PageProcessingOptionsContentLayer
-        %
-        :to-edn)]}
-  (when arg (.value arg)))
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:enum

@@ -4,13 +4,14 @@
    :file-git-sha "513953fe71832d80b4738afd59cf541e56fd10d2"
    :fqcn "com.google.genai.gaos.models.interactions.VideoContentMimeType"
    :gcp.dev/certification
-     {:base-seed 1798405925614
+     {:base-seed 1798637230052
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405925614 :standard 1798405925615 :stress 1798405925616}
+        {:smoke 1798637230052 :standard 1798637230053 :stress 1798637230054}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:12:07.894786328Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:10.054028452Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions VideoContentMimeType
             VideoContentMimeType$VideoContentMimeTypeEnum]))
@@ -39,11 +40,12 @@
 
 (defn to-edn
   [^VideoContentMimeType arg]
-  {:post [(global/strict!
-            :gcp.genai.gaos.models.interactions/VideoContentMimeType
-            %
-            :to-edn)]}
-  (when arg (.value arg)))
+  (when arg
+    (let [res (.value arg)]
+      (global/strict! :gcp.genai.gaos.models.interactions/VideoContentMimeType
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:enum

@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.WorkerPool"
    :gcp.dev/certification
-     {:base-seed 1798408426138
+     {:base-seed 1798637210457
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408426138 :standard 1798408426139 :stress 1798408426140}
+        {:smoke 1798637210457 :standard 1798637210458 :stress 1798637210459}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:53:49.586346018Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:50.739952475Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.BinaryAuthorization :as BinaryAuthorization]
@@ -32,9 +35,8 @@
   (global/strict! :gcp.run.v2/WorkerPool arg :from-edn)
   (let [builder (WorkerPool/newBuilder)]
     (when (seq (get arg :annotations))
-      (.putAllAnnotations
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :annotations))))
+      (.putAllAnnotations builder
+                          (global/stringify-keys (get arg :annotations))))
     (when (some? (get arg :binaryAuthorization))
       (.setBinaryAuthorization builder
                                (BinaryAuthorization/from-edn
@@ -69,9 +71,7 @@
                              (mapv InstanceSplit/from-edn
                                (get arg :instanceSplits))))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :lastModifier))
       (.setLastModifier builder (get arg :lastModifier)))
     (when (some? (get arg :latestCreatedRevision))
@@ -105,77 +105,87 @@
 
 (defn to-edn
   [^WorkerPool arg]
-  {:post [(global/strict! :gcp.run.v2/WorkerPool % :to-edn)]}
   (when arg
-    (cond-> {:template (WorkerPoolRevisionTemplate/to-edn (.getTemplate arg))}
-      (seq (.getAnnotationsMap arg))
-        (assoc :annotations
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getAnnotationsMap arg)))
-      (.hasBinaryAuthorization arg) (assoc :binaryAuthorization
-                                      (BinaryAuthorization/to-edn
-                                        (.getBinaryAuthorization arg)))
-      (some->> (.getClient arg)
-               (not= ""))
-        (assoc :client (.getClient arg))
-      (some->> (.getClientVersion arg)
-               (not= ""))
-        (assoc :clientVersion (.getClientVersion arg))
-      (seq (.getConditionsList arg))
-        (assoc :conditions (mapv Condition/to-edn (.getConditionsList arg)))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (some->> (.getCreator arg)
-               (not= ""))
-        (assoc :creator (.getCreator arg))
-      (.hasDeleteTime arg) (assoc :deleteTime
-                             (protobuf/Timestamp-to-edn (.getDeleteTime arg)))
-      (some->> (.getDescription arg)
-               (not= ""))
-        (assoc :description (.getDescription arg))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.hasExpireTime arg) (assoc :expireTime
-                             (protobuf/Timestamp-to-edn (.getExpireTime arg)))
-      (.getGeneration arg) (assoc :generation (.getGeneration arg))
-      (seq (.getInstanceSplitStatusesList arg))
-        (assoc :instanceSplitStatuses
-          (mapv InstanceSplitStatus/to-edn (.getInstanceSplitStatusesList arg)))
-      (seq (.getInstanceSplitsList arg)) (assoc :instanceSplits
-                                           (mapv InstanceSplit/to-edn
-                                             (.getInstanceSplitsList arg)))
-      (seq (.getLabelsMap arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabelsMap arg)))
-      (some->> (.getLastModifier arg)
-               (not= ""))
-        (assoc :lastModifier (.getLastModifier arg))
-      (some->> (.getLatestCreatedRevision arg)
-               (not= ""))
-        (assoc :latestCreatedRevision (.getLatestCreatedRevision arg))
-      (some->> (.getLatestReadyRevision arg)
-               (not= ""))
-        (assoc :latestReadyRevision (.getLatestReadyRevision arg))
-      (.getLaunchStage arg) (assoc :launchStage (.name (.getLaunchStage arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.getObservedGeneration arg) (assoc :observedGeneration
-                                     (.getObservedGeneration arg))
-      (.getReconciling arg) (assoc :reconciling (.getReconciling arg))
-      (.getSatisfiesPzs arg) (assoc :satisfiesPzs (.getSatisfiesPzs arg))
-      (.hasScaling arg) (assoc :scaling
-                          (WorkerPoolScaling/to-edn (.getScaling arg)))
-      (.hasTerminalCondition arg) (assoc :terminalCondition
-                                    (Condition/to-edn (.getTerminalCondition
-                                                        arg)))
-      (.getThreatDetectionEnabled arg) (assoc :threatDetectionEnabled
-                                         (.getThreatDetectionEnabled arg))
-      (some->> (.getUid arg)
-               (not= ""))
-        (assoc :uid (.getUid arg))
-      (.hasUpdateTime arg)
-        (assoc :updateTime (protobuf/Timestamp-to-edn (.getUpdateTime arg))))))
+    (let [res (cond-> {:template (WorkerPoolRevisionTemplate/to-edn
+                                   (.getTemplate arg))}
+                (seq (.getAnnotationsMap arg)) (assoc :annotations
+                                                 (global/keywordize-keys
+                                                   (.getAnnotationsMap arg)))
+                (.hasBinaryAuthorization arg)
+                  (assoc :binaryAuthorization
+                    (BinaryAuthorization/to-edn (.getBinaryAuthorization arg)))
+                (some->> (.getClient arg)
+                         (not= ""))
+                  (assoc :client (.getClient arg))
+                (some->> (.getClientVersion arg)
+                         (not= ""))
+                  (assoc :clientVersion (.getClientVersion arg))
+                (seq (.getConditionsList arg)) (assoc :conditions
+                                                 (mapv Condition/to-edn
+                                                   (.getConditionsList arg)))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (some->> (.getCreator arg)
+                         (not= ""))
+                  (assoc :creator (.getCreator arg))
+                (.hasDeleteTime arg) (assoc :deleteTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getDeleteTime arg)))
+                (some->> (.getDescription arg)
+                         (not= ""))
+                  (assoc :description (.getDescription arg))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (.hasExpireTime arg) (assoc :expireTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getExpireTime arg)))
+                (.getGeneration arg) (assoc :generation (.getGeneration arg))
+                (seq (.getInstanceSplitStatusesList arg))
+                  (assoc :instanceSplitStatuses
+                    (mapv InstanceSplitStatus/to-edn
+                      (.getInstanceSplitStatusesList arg)))
+                (seq (.getInstanceSplitsList arg))
+                  (assoc :instanceSplits
+                    (mapv InstanceSplit/to-edn (.getInstanceSplitsList arg)))
+                (seq (.getLabelsMap arg))
+                  (assoc :labels (global/keywordize-keys (.getLabelsMap arg)))
+                (some->> (.getLastModifier arg)
+                         (not= ""))
+                  (assoc :lastModifier (.getLastModifier arg))
+                (some->> (.getLatestCreatedRevision arg)
+                         (not= ""))
+                  (assoc :latestCreatedRevision (.getLatestCreatedRevision arg))
+                (some->> (.getLatestReadyRevision arg)
+                         (not= ""))
+                  (assoc :latestReadyRevision (.getLatestReadyRevision arg))
+                (.getLaunchStage arg) (assoc :launchStage
+                                        (.name (.getLaunchStage arg)))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.getObservedGeneration arg) (assoc :observedGeneration
+                                               (.getObservedGeneration arg))
+                (.getReconciling arg) (assoc :reconciling (.getReconciling arg))
+                (.getSatisfiesPzs arg) (assoc :satisfiesPzs
+                                         (.getSatisfiesPzs arg))
+                (.hasScaling arg)
+                  (assoc :scaling (WorkerPoolScaling/to-edn (.getScaling arg)))
+                (.hasTerminalCondition arg) (assoc :terminalCondition
+                                              (Condition/to-edn
+                                                (.getTerminalCondition arg)))
+                (.getThreatDetectionEnabled arg) (assoc :threatDetectionEnabled
+                                                   (.getThreatDetectionEnabled
+                                                     arg))
+                (some->> (.getUid arg)
+                         (not= ""))
+                  (assoc :uid (.getUid arg))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg))))]
+      (global/strict! :gcp.run.v2/WorkerPool res :to-edn)
+      res)))
 
 (def schema
   [:map

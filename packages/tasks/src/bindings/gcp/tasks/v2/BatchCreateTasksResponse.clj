@@ -5,13 +5,14 @@
    :file-git-sha "3ece96405896145d50509b549580389cd8a3503a"
    :fqcn "com.google.cloud.tasks.v2.BatchCreateTasksResponse"
    :gcp.dev/certification
-     {:base-seed 1798409777837
+     {:base-seed 1798637273198
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409777837 :standard 1798409777838 :stress 1798409777839}
+        {:smoke 1798637273198 :standard 1798637273199 :stress 1798637273200}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:16:22.029736452Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:53.286520205Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.global :as global]
             [gcp.tasks.v2.Task :as Task])
   (:import [com.google.cloud.tasks.v2 BatchCreateTasksResponse
@@ -29,11 +30,12 @@
 
 (defn to-edn
   [^BatchCreateTasksResponse arg]
-  {:post [(global/strict! :gcp.tasks.v2/BatchCreateTasksResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getTasksList arg)) (assoc :tasks
-                                  (mapv Task/to-edn (.getTasksList arg))))))
+    (let [res (cond-> {}
+                (seq (.getTasksList arg))
+                  (assoc :tasks (mapv Task/to-edn (.getTasksList arg))))]
+      (global/strict! :gcp.tasks.v2/BatchCreateTasksResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

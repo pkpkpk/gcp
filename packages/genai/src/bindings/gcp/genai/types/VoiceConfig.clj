@@ -4,13 +4,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.VoiceConfig"
    :gcp.dev/certification
-     {:base-seed 1798405735288
+     {:base-seed 1798637226051
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405735288 :standard 1798405735289 :stress 1798405735290}
+        {:smoke 1798637226051 :standard 1798637226052 :stress 1798637226053}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:08:57.550641074Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:06.080545735Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.PrebuiltVoiceConfig :as PrebuiltVoiceConfig]
             [gcp.genai.types.ReplicatedVoiceConfig :as ReplicatedVoiceConfig]
             [gcp.global :as global])
@@ -35,19 +36,23 @@
 
 (defn to-edn
   [^VoiceConfig arg]
-  {:post [(global/strict! :gcp.genai.types/VoiceConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.prebuiltVoiceConfig arg))
-        (assoc :prebuiltVoiceConfig
-          (when (.isPresent (.prebuiltVoiceConfig arg))
-            (PrebuiltVoiceConfig/to-edn (.get (.prebuiltVoiceConfig arg)))))
-      (.isPresent (.replicatedVoiceConfig arg))
-        (assoc :replicatedVoiceConfig
-          (when (.isPresent (.replicatedVoiceConfig arg))
-            (ReplicatedVoiceConfig/to-edn (.get (.replicatedVoiceConfig arg)))))
-      (.isPresent (.voice arg))
-        (assoc :voice (when (.isPresent (.voice arg)) (.get (.voice arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.prebuiltVoiceConfig arg))
+                  (assoc :prebuiltVoiceConfig
+                    (when (.isPresent (.prebuiltVoiceConfig arg))
+                      (PrebuiltVoiceConfig/to-edn (.get (.prebuiltVoiceConfig
+                                                          arg)))))
+                (.isPresent (.replicatedVoiceConfig arg))
+                  (assoc :replicatedVoiceConfig
+                    (when (.isPresent (.replicatedVoiceConfig arg))
+                      (ReplicatedVoiceConfig/to-edn
+                        (.get (.replicatedVoiceConfig arg)))))
+                (.isPresent (.voice arg)) (assoc :voice
+                                            (when (.isPresent (.voice arg))
+                                              (.get (.voice arg)))))]
+      (global/strict! :gcp.genai.types/VoiceConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

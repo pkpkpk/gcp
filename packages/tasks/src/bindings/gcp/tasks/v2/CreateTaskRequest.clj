@@ -5,13 +5,14 @@
    :file-git-sha "3ece96405896145d50509b549580389cd8a3503a"
    :fqcn "com.google.cloud.tasks.v2.CreateTaskRequest"
    :gcp.dev/certification
-     {:base-seed 1798409800993
+     {:base-seed 1798637273458
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409800993 :standard 1798409800994 :stress 1798409800995}
+        {:smoke 1798637273458 :standard 1798637273459 :stress 1798637273460}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:16:44.679126486Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:53.553034325Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global]
             [gcp.tasks.v2.Task :as Task])
   (:import [com.google.cloud.tasks.v2 CreateTaskRequest
@@ -32,11 +33,13 @@
 
 (defn to-edn
   [^CreateTaskRequest arg]
-  {:post [(global/strict! :gcp.tasks.v2/CreateTaskRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg), :task (Task/to-edn (.getTask arg))}
-      (.getResponseView arg) (assoc :responseView
-                               (.name (.getResponseView arg))))))
+    (let [res (cond-> {:parent (.getParent arg),
+                       :task (Task/to-edn (.getTask arg))}
+                (.getResponseView arg) (assoc :responseView
+                                         (.name (.getResponseView arg))))]
+      (global/strict! :gcp.tasks.v2/CreateTaskRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

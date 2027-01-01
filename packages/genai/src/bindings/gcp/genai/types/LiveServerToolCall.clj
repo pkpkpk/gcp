@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.LiveServerToolCall"
    :gcp.dev/certification
-     {:base-seed 1798406605303
+     {:base-seed 1798637246584
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406605303 :standard 1798406605304 :stress 1798406605305}
+        {:smoke 1798637246584 :standard 1798637246585 :stress 1798637246586}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:23:27.682328099Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:26.594967980Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.FunctionCall :as FunctionCall]
             [gcp.global :as global])
   (:import [com.google.genai.types LiveServerToolCall
@@ -30,13 +31,14 @@
 
 (defn to-edn
   [^LiveServerToolCall arg]
-  {:post [(global/strict! :gcp.genai.types/LiveServerToolCall % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.functionCalls arg))
-        (assoc :functionCalls
-          (when (.isPresent (.functionCalls arg))
-            (mapv FunctionCall/to-edn (.get (.functionCalls arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.functionCalls arg))
+                  (assoc :functionCalls
+                    (when (.isPresent (.functionCalls arg))
+                      (mapv FunctionCall/to-edn (.get (.functionCalls arg))))))]
+      (global/strict! :gcp.genai.types/LiveServerToolCall res :to-edn)
+      res)))
 
 (def schema
   [:map

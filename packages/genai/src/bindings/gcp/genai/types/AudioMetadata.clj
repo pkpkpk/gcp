@@ -5,13 +5,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.AudioMetadata"
    :gcp.dev/certification
-     {:base-seed 1798405369047
+     {:base-seed 1798637220726
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405369047 :standard 1798405369048 :stress 1798405369049}
+        {:smoke 1798637220726 :standard 1798637220727 :stress 1798637220728}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:51.240258683Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.750575353Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AudioMetadata AudioMetadata$Builder]))
 
@@ -29,15 +30,18 @@
 
 (defn to-edn
   [^AudioMetadata arg]
-  {:post [(global/strict! :gcp.genai.types/AudioMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.endOffset arg)) (assoc :endOffset
-                                      (when (.isPresent (.endOffset arg))
-                                        (.get (.endOffset arg))))
-      (.isPresent (.startOffset arg)) (assoc :startOffset
-                                        (when (.isPresent (.startOffset arg))
-                                          (.get (.startOffset arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.endOffset arg)) (assoc :endOffset
+                                                (when (.isPresent (.endOffset
+                                                                    arg))
+                                                  (.get (.endOffset arg))))
+                (.isPresent (.startOffset arg))
+                  (assoc :startOffset
+                    (when (.isPresent (.startOffset arg))
+                      (.get (.startOffset arg)))))]
+      (global/strict! :gcp.genai.types/AudioMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

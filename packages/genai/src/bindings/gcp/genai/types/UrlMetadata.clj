@@ -4,13 +4,14 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.UrlMetadata"
    :gcp.dev/certification
-     {:base-seed 1798405840052
+     {:base-seed 1798637228819
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405840052 :standard 1798405840053 :stress 1798405840054}
+        {:smoke 1798637228819 :standard 1798637228820 :stress 1798637228821}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:10:42.258075117Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.823932779Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.UrlRetrievalStatus :as UrlRetrievalStatus]
             [gcp.global :as global])
   (:import [com.google.genai.types UrlMetadata UrlMetadata$Builder]))
@@ -31,16 +32,19 @@
 
 (defn to-edn
   [^UrlMetadata arg]
-  {:post [(global/strict! :gcp.genai.types/UrlMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.retrievedUrl arg)) (assoc :retrievedUrl
-                                         (when (.isPresent (.retrievedUrl arg))
-                                           (.get (.retrievedUrl arg))))
-      (.isPresent (.urlRetrievalStatus arg))
-        (assoc :urlRetrievalStatus
-          (when (.isPresent (.urlRetrievalStatus arg))
-            (UrlRetrievalStatus/to-edn (.get (.urlRetrievalStatus arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.retrievedUrl arg))
+                  (assoc :retrievedUrl
+                    (when (.isPresent (.retrievedUrl arg))
+                      (.get (.retrievedUrl arg))))
+                (.isPresent (.urlRetrievalStatus arg))
+                  (assoc :urlRetrievalStatus
+                    (when (.isPresent (.urlRetrievalStatus arg))
+                      (UrlRetrievalStatus/to-edn (.get (.urlRetrievalStatus
+                                                         arg))))))]
+      (global/strict! :gcp.genai.types/UrlMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

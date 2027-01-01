@@ -5,13 +5,14 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.SandboxConfiguration"
    :gcp.dev/certification
-     {:base-seed 1798408314377
+     {:base-seed 1798637207213
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408314377 :standard 1798408314378 :stress 1798408314379}
+        {:smoke 1798637207213 :standard 1798637207214 :stress 1798637207215}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:51:57.018839693Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:47.258281567Z"}}
+  (:refer-clojure :only [cond-> declare defn get let mapv seq when])
   (:require [gcp.global :as global]
             [gcp.run.v2.SandboxTemplate :as SandboxTemplate])
   (:import [com.google.cloud.run.v2 SandboxConfiguration
@@ -30,10 +31,11 @@
 
 (defn to-edn
   [^SandboxConfiguration arg]
-  {:post [(global/strict! :gcp.run.v2/SandboxConfiguration % :to-edn)]}
   (when arg
-    (cond-> {:templates (mapv SandboxTemplate/to-edn
-                          (.getTemplatesList arg))})))
+    (let [res (cond-> {:templates (mapv SandboxTemplate/to-edn
+                                    (.getTemplatesList arg))})]
+      (global/strict! :gcp.run.v2/SandboxConfiguration res :to-edn)
+      res)))
 
 (def schema
   [:map

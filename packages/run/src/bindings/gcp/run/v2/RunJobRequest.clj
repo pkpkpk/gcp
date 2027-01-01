@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.RunJobRequest"
    :gcp.dev/certification
-     {:base-seed 1798408590960
+     {:base-seed 1798637216377
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408590960 :standard 1798408590961 :stress 1798408590962}
+        {:smoke 1798637216377 :standard 1798637216378 :stress 1798637216379}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:56:33.642236872Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:56.392033967Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv not= seq some->>
+                   some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.EnvVar :as EnvVar])
@@ -169,15 +172,17 @@
 
 (defn to-edn
   [^RunJobRequest arg]
-  {:post [(global/strict! :gcp.run.v2/RunJobRequest % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.hasOverrides arg) (assoc :overrides
-                            (Overrides-to-edn (.getOverrides arg)))
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:name (.getName arg)}
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (.hasOverrides arg) (assoc :overrides
+                                      (Overrides-to-edn (.getOverrides arg)))
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict! :gcp.run.v2/RunJobRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

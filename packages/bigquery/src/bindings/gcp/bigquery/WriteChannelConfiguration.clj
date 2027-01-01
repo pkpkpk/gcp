@@ -5,13 +5,16 @@
    :file-git-sha "de961473b1d4c361814b939126c8aabea7cb1d5e"
    :fqcn "com.google.cloud.bigquery.WriteChannelConfiguration"
    :gcp.dev/certification
-     {:base-seed 1798404930180
+     {:base-seed 1798637195850
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404930180 :standard 1798404930181 :stress 1798404930182}
+        {:smoke 1798637195850 :standard 1798637195851 :stress 1798637195852}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:32.901269456Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:36.221212951Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn fn get int let mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.ConnectionProperty :as ConnectionProperty]
             [gcp.bigquery.CsvOptions :as CsvOptions]
@@ -59,8 +62,7 @@
     (when (some? (get arg :ignoreUnknownValues))
       (.setIgnoreUnknownValues builder (get arg :ignoreUnknownValues)))
     (when (seq (get arg :labels))
-      (.setLabels builder
-                  (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.setLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :maxBadRecords))
       (.setMaxBadRecords builder (int (get arg :maxBadRecords))))
     (when (some? (get arg :nullMarker))
@@ -85,46 +87,52 @@
 
 (defn to-edn
   [^WriteChannelConfiguration arg]
-  {:post [(global/strict! :gcp.bigquery/WriteChannelConfiguration % :to-edn)]}
   (when arg
-    (cond-> {:destinationTable (TableId/to-edn (.getDestinationTable arg))}
-      (.getAutodetect arg) (assoc :autodetect (.getAutodetect arg))
-      (.getClustering arg) (assoc :clustering
-                             (Clustering/to-edn (.getClustering arg)))
-      (seq (.getConnectionProperties arg)) (assoc :connectionProperties
-                                             (mapv ConnectionProperty/to-edn
-                                               (.getConnectionProperties arg)))
-      (.getCreateDisposition arg) (assoc :createDisposition
-                                    (.name (.getCreateDisposition arg)))
-      (.getCreateSession arg) (assoc :createSession (.getCreateSession arg))
-      (seq (.getDecimalTargetTypes arg)) (assoc :decimalTargetTypes
-                                           (seq (.getDecimalTargetTypes arg)))
-      (.getDestinationEncryptionConfiguration arg)
-        (assoc :destinationEncryptionConfiguration
-          (EncryptionConfiguration/to-edn
-            (.getDestinationEncryptionConfiguration arg)))
-      (.getCsvOptions arg) (assoc :formatOptions
-                             (CsvOptions/to-edn (.getCsvOptions arg)))
-      (.ignoreUnknownValues arg) (assoc :ignoreUnknownValues
-                                   (.ignoreUnknownValues arg))
-      (seq (.getLabels arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabels arg)))
-      (.getMaxBadRecords arg) (assoc :maxBadRecords (.getMaxBadRecords arg))
-      (some->> (.getNullMarker arg)
-               (not= ""))
-        (assoc :nullMarker (.getNullMarker arg))
-      (.getSchema arg) (assoc :schema (Schema/to-edn (.getSchema arg)))
-      (seq (.getSchemaUpdateOptions arg)) (assoc :schemaUpdateOptions
-                                            (mapv (fn [e] (.name e))
-                                              (.getSchemaUpdateOptions arg)))
-      (.getTimePartitioning arg) (assoc :timePartitioning
-                                   (TimePartitioning/to-edn
-                                     (.getTimePartitioning arg)))
-      (.getUseAvroLogicalTypes arg) (assoc :useAvroLogicalTypes
-                                      (.getUseAvroLogicalTypes arg))
-      (.getWriteDisposition arg) (assoc :writeDisposition
-                                   (.name (.getWriteDisposition arg))))))
+    (let [res (cond-> {:destinationTable (TableId/to-edn (.getDestinationTable
+                                                           arg))}
+                (.getAutodetect arg) (assoc :autodetect (.getAutodetect arg))
+                (.getClustering arg) (assoc :clustering
+                                       (Clustering/to-edn (.getClustering arg)))
+                (seq (.getConnectionProperties arg))
+                  (assoc :connectionProperties
+                    (mapv ConnectionProperty/to-edn
+                      (.getConnectionProperties arg)))
+                (.getCreateDisposition arg)
+                  (assoc :createDisposition (.name (.getCreateDisposition arg)))
+                (.getCreateSession arg) (assoc :createSession
+                                          (.getCreateSession arg))
+                (seq (.getDecimalTargetTypes arg))
+                  (assoc :decimalTargetTypes (seq (.getDecimalTargetTypes arg)))
+                (.getDestinationEncryptionConfiguration arg)
+                  (assoc :destinationEncryptionConfiguration
+                    (EncryptionConfiguration/to-edn
+                      (.getDestinationEncryptionConfiguration arg)))
+                (.getCsvOptions arg) (assoc :formatOptions
+                                       (CsvOptions/to-edn (.getCsvOptions arg)))
+                (.ignoreUnknownValues arg) (assoc :ignoreUnknownValues
+                                             (.ignoreUnknownValues arg))
+                (seq (.getLabels arg))
+                  (assoc :labels (global/keywordize-keys (.getLabels arg)))
+                (.getMaxBadRecords arg) (assoc :maxBadRecords
+                                          (.getMaxBadRecords arg))
+                (some->> (.getNullMarker arg)
+                         (not= ""))
+                  (assoc :nullMarker (.getNullMarker arg))
+                (.getSchema arg) (assoc :schema
+                                   (Schema/to-edn (.getSchema arg)))
+                (seq (.getSchemaUpdateOptions arg))
+                  (assoc :schemaUpdateOptions
+                    (mapv JobInfo$SchemaUpdateOption/.name
+                      (.getSchemaUpdateOptions arg)))
+                (.getTimePartitioning arg) (assoc :timePartitioning
+                                             (TimePartitioning/to-edn
+                                               (.getTimePartitioning arg)))
+                (.getUseAvroLogicalTypes arg) (assoc :useAvroLogicalTypes
+                                                (.getUseAvroLogicalTypes arg))
+                (.getWriteDisposition arg)
+                  (assoc :writeDisposition (.name (.getWriteDisposition arg))))]
+      (global/strict! :gcp.bigquery/WriteChannelConfiguration res :to-edn)
+      res)))
 
 (def schema
   [:map

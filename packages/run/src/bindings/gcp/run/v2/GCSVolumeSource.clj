@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.GCSVolumeSource"
    :gcp.dev/certification
-     {:base-seed 1798408327340
+     {:base-seed 1798637207366
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408327340 :standard 1798408327341 :stress 1798408327342}
+        {:smoke 1798637207366 :standard 1798637207367 :stress 1798637207368}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:52:09.946101896Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:47.376263090Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.run.v2 GCSVolumeSource GCSVolumeSource$Builder]
@@ -32,16 +35,18 @@
 
 (defn to-edn
   [^GCSVolumeSource arg]
-  {:post [(global/strict! :gcp.run.v2/GCSVolumeSource % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getBucket arg)
-               (not= ""))
-        (assoc :bucket (.getBucket arg))
-      (seq (.getMountOptionsList arg)) (assoc :mountOptions
-                                         (protobuf/ProtocolStringList-to-edn
-                                           (.getMountOptionsList arg)))
-      (.getReadOnly arg) (assoc :readOnly (.getReadOnly arg)))))
+    (let [res (cond-> {}
+                (some->> (.getBucket arg)
+                         (not= ""))
+                  (assoc :bucket (.getBucket arg))
+                (seq (.getMountOptionsList arg))
+                  (assoc :mountOptions
+                    (protobuf/ProtocolStringList-to-edn (.getMountOptionsList
+                                                          arg)))
+                (.getReadOnly arg) (assoc :readOnly (.getReadOnly arg)))]
+      (global/strict! :gcp.run.v2/GCSVolumeSource res :to-edn)
+      res)))
 
 (def schema
   [:map

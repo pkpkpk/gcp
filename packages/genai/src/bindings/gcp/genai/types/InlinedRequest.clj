@@ -4,13 +4,16 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.InlinedRequest"
    :gcp.dev/certification
-     {:base-seed 1798405763992
+     {:base-seed 1798637227121
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405763992 :standard 1798405763993 :stress 1798405763994}
+        {:smoke 1798637227121 :standard 1798637227122 :stress 1798637227123}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:09:27.377123828Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:07.798732218Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv seq simple-keyword?
+                   some? when])
   (:require [gcp.genai.types.Content :as Content]
             [gcp.genai.types.GenerateContentConfig :as GenerateContentConfig]
             [gcp.global :as global])
@@ -27,31 +30,31 @@
     (when (seq (get arg :contents))
       (.contents builder (mapv Content/from-edn (get arg :contents))))
     (when (seq (get arg :metadata))
-      (.metadata builder
-                 (into {} (map (fn [[k v]] [(name k) v])) (get arg :metadata))))
+      (.metadata builder (global/stringify-keys (get arg :metadata))))
     (when (some? (get arg :model)) (.model builder (get arg :model)))
     (.build builder)))
 
 (defn to-edn
   [^InlinedRequest arg]
-  {:post [(global/strict! :gcp.genai.types/InlinedRequest % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.config arg)) (assoc :config
-                                   (when (.isPresent (.config arg))
-                                     (GenerateContentConfig/to-edn
-                                       (.get (.config arg)))))
-      (.isPresent (.contents arg)) (assoc :contents
-                                     (when (.isPresent (.contents arg))
-                                       (mapv Content/to-edn
-                                         (.get (.contents arg)))))
-      (.isPresent (.metadata arg)) (assoc :metadata
-                                     (when (.isPresent (.metadata arg))
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.get (.metadata arg)))))
-      (.isPresent (.model arg))
-        (assoc :model (when (.isPresent (.model arg)) (.get (.model arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.config arg)) (assoc :config
+                                             (when (.isPresent (.config arg))
+                                               (GenerateContentConfig/to-edn
+                                                 (.get (.config arg)))))
+                (.isPresent (.contents arg))
+                  (assoc :contents
+                    (when (.isPresent (.contents arg))
+                      (mapv Content/to-edn (.get (.contents arg)))))
+                (.isPresent (.metadata arg))
+                  (assoc :metadata
+                    (when (.isPresent (.metadata arg))
+                      (global/keywordize-keys (.get (.metadata arg)))))
+                (.isPresent (.model arg)) (assoc :model
+                                            (when (.isPresent (.model arg))
+                                              (.get (.model arg)))))]
+      (global/strict! :gcp.genai.types/InlinedRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

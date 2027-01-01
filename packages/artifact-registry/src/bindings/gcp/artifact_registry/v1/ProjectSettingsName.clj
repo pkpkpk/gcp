@@ -4,13 +4,16 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.devtools.artifactregistry.v1.ProjectSettingsName"
    :gcp.dev/certification
-     {:base-seed 1798404238404
+     {:base-seed 1798637251093
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404238404 :standard 1798404238405 :stress 1798404238406}
+        {:smoke 1798637251093 :standard 1798637251094 :stress 1798637251095}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:43:59.778330322Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:31.098948218Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 ProjectSettingsName
             ProjectSettingsName$Builder]))
@@ -26,14 +29,13 @@
 
 (defn to-edn
   [^ProjectSettingsName arg]
-  {:post
-     [(global/strict! :gcp.artifact-registry.v1/ProjectSettingsName % :to-edn)]}
   (when arg
-    (cond-> {:project (.getProject arg)}
-      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getFieldValuesMap arg))))))
+    (let [res (cond-> {:project (.getProject arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg))))]
+      (global/strict! :gcp.artifact-registry.v1/ProjectSettingsName res :to-edn)
+      res)))
 
 (def schema
   [:map

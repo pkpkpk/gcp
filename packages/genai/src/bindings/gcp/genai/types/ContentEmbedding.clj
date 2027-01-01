@@ -4,13 +4,14 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.ContentEmbedding"
    :gcp.dev/certification
-     {:base-seed 1798405938992
+     {:base-seed 1798637230206
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405938992 :standard 1798405938993 :stress 1798405938994}
+        {:smoke 1798637230206 :standard 1798637230207 :stress 1798637230208}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:12:21.683080660Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:10.236796207Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.genai.types.ContentEmbeddingStatistics :as
              ContentEmbeddingStatistics]
             [gcp.global :as global])
@@ -30,16 +31,18 @@
 
 (defn to-edn
   [^ContentEmbedding arg]
-  {:post [(global/strict! :gcp.genai.types/ContentEmbedding % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.statistics arg)) (assoc :statistics
-                                       (when (.isPresent (.statistics arg))
-                                         (ContentEmbeddingStatistics/to-edn
-                                           (.get (.statistics arg)))))
-      (.isPresent (.values arg)) (assoc :values
-                                   (when (.isPresent (.values arg))
-                                     (seq (.get (.values arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.statistics arg))
+                  (assoc :statistics
+                    (when (.isPresent (.statistics arg))
+                      (ContentEmbeddingStatistics/to-edn (.get (.statistics
+                                                                 arg)))))
+                (.isPresent (.values arg)) (assoc :values
+                                             (when (.isPresent (.values arg))
+                                               (seq (.get (.values arg))))))]
+      (global/strict! :gcp.genai.types/ContentEmbedding res :to-edn)
+      res)))
 
 (def schema
   [:map

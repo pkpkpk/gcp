@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.EnvVar"
    :gcp.dev/certification
-     {:base-seed 1798408270879
+     {:base-seed 1798637206506
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408270879 :standard 1798408270880 :stress 1798408270881}
+        {:smoke 1798637206506 :standard 1798637206507 :stress 1798637206508}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:51:14.024674799Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.526589987Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.run.v2.EnvVarSource :as EnvVarSource])
   (:import [com.google.cloud.run.v2 EnvVar EnvVar$Builder EnvVar$ValuesCase]))
@@ -39,15 +42,17 @@
 
 (defn to-edn
   [^EnvVar arg]
-  {:post [(global/strict! :gcp.run.v2/EnvVar % :to-edn)]}
   (when arg
-    (let [res (cond-> {:name (.getName arg)})
-          res (case (.name (.getValuesCase arg))
-                "VALUE" (assoc res :value (.getValue arg))
-                "VALUE_SOURCE" (assoc res
-                                 :valueSource (EnvVarSource/to-edn
-                                                (.getValueSource arg)))
+    (let [res (let [res (cond-> {:name (.getName arg)})
+                    res (case (.name (.getValuesCase arg))
+                          "VALUE" (assoc res :value (.getValue arg))
+                          "VALUE_SOURCE" (assoc res
+                                           :valueSource (EnvVarSource/to-edn
+                                                          (.getValueSource
+                                                            arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.run.v2/EnvVar res :to-edn)
       res)))
 
 (def schema

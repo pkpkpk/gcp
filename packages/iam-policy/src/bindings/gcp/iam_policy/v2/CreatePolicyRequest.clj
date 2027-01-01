@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v2.CreatePolicyRequest"
    :gcp.dev/certification
-     {:base-seed 1798407358471
+     {:base-seed 1798637261803
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407358471 :standard 1798407358472 :stress 1798407358473}
+        {:smoke 1798637261803 :standard 1798637261804 :stress 1798637261805}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:36:01.540765339Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:41.852221264Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
             [gcp.iam-policy.v2.Policy :as Policy])
   (:import [com.google.iam.v2 CreatePolicyRequest CreatePolicyRequest$Builder]))
@@ -31,12 +33,14 @@
 
 (defn to-edn
   [^CreatePolicyRequest arg]
-  {:post [(global/strict! :gcp.iam-policy.v2/CreatePolicyRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg), :policy (Policy/to-edn (.getPolicy arg))}
-      (some->> (.getPolicyId arg)
-               (not= ""))
-        (assoc :policyId (.getPolicyId arg)))))
+    (let [res (cond-> {:parent (.getParent arg),
+                       :policy (Policy/to-edn (.getPolicy arg))}
+                (some->> (.getPolicyId arg)
+                         (not= ""))
+                  (assoc :policyId (.getPolicyId arg)))]
+      (global/strict! :gcp.iam-policy.v2/CreatePolicyRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

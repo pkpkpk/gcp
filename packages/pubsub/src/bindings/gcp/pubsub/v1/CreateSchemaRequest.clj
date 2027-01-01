@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.CreateSchemaRequest"
    :gcp.dev/certification
-     {:base-seed 1798407593101
+     {:base-seed 1798637202669
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407593101 :standard 1798407593102 :stress 1798407593103}
+        {:smoke 1798637202669 :standard 1798637202670 :stress 1798637202671}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:55.792812795Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:42.788583714Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
             [gcp.pubsub.v1.Schema :as Schema])
   (:import [com.google.pubsub.v1 CreateSchemaRequest
@@ -32,12 +34,14 @@
 
 (defn to-edn
   [^CreateSchemaRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/CreateSchemaRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg), :schema (Schema/to-edn (.getSchema arg))}
-      (some->> (.getSchemaId arg)
-               (not= ""))
-        (assoc :schemaId (.getSchemaId arg)))))
+    (let [res (cond-> {:parent (.getParent arg),
+                       :schema (Schema/to-edn (.getSchema arg))}
+                (some->> (.getSchemaId arg)
+                         (not= ""))
+                  (assoc :schemaId (.getSchemaId arg)))]
+      (global/strict! :gcp.pubsub.v1/CreateSchemaRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

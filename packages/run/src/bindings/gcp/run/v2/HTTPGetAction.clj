@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.HTTPGetAction"
    :gcp.dev/certification
-     {:base-seed 1798408280963
+     {:base-seed 1798637206602
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408280963 :standard 1798408280964 :stress 1798408280965}
+        {:smoke 1798637206602 :standard 1798637206603 :stress 1798637206604}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:51:23.536627745Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.607359799Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv not= seq some->>
+                   some? when])
   (:require [gcp.global :as global]
             [gcp.run.v2.HTTPHeader :as HTTPHeader])
   (:import [com.google.cloud.run.v2 HTTPGetAction HTTPGetAction$Builder]))
@@ -31,15 +34,17 @@
 
 (defn to-edn
   [^HTTPGetAction arg]
-  {:post [(global/strict! :gcp.run.v2/HTTPGetAction % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getHttpHeadersList arg))
-        (assoc :httpHeaders (mapv HTTPHeader/to-edn (.getHttpHeadersList arg)))
-      (some->> (.getPath arg)
-               (not= ""))
-        (assoc :path (.getPath arg))
-      (.getPort arg) (assoc :port (.getPort arg)))))
+    (let [res (cond-> {}
+                (seq (.getHttpHeadersList arg)) (assoc :httpHeaders
+                                                  (mapv HTTPHeader/to-edn
+                                                    (.getHttpHeadersList arg)))
+                (some->> (.getPath arg)
+                         (not= ""))
+                  (assoc :path (.getPath arg))
+                (.getPort arg) (assoc :port (.getPort arg)))]
+      (global/strict! :gcp.run.v2/HTTPGetAction res :to-edn)
+      res)))
 
 (def schema
   [:map

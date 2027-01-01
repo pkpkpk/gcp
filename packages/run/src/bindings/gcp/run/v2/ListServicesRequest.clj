@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ListServicesRequest"
    :gcp.dev/certification
-     {:base-seed 1798408515232
+     {:base-seed 1798637213829
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408515232 :standard 1798408515233 :stress 1798408515234}
+        {:smoke 1798637213829 :standard 1798637213830 :stress 1798637213831}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:55:18.298532145Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:53.833702100Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 ListServicesRequest
             ListServicesRequest$Builder]))
@@ -33,14 +36,16 @@
 
 (defn to-edn
   [^ListServicesRequest arg]
-  {:post [(global/strict! :gcp.run.v2/ListServicesRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg)}
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg))
-      (.getShowDeleted arg) (assoc :showDeleted (.getShowDeleted arg)))))
+    (let [res (cond-> {:parent (.getParent arg)}
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg))
+                (.getShowDeleted arg) (assoc :showDeleted
+                                        (.getShowDeleted arg)))]
+      (global/strict! :gcp.run.v2/ListServicesRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

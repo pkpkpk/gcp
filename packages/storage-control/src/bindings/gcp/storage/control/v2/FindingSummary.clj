@@ -5,13 +5,16 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.FindingSummary"
    :gcp.dev/certification
-     {:base-seed 1798410688527
+     {:base-seed 1798637269310
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410688527 :standard 1798410688528 :stress 1798410688529}
+        {:smoke 1798637269310 :standard 1798637269311 :stress 1798637269312}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:31:32.230478512Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:49.339439890Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn float get let
+                   long mapv not= seq some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf Timestamp]
@@ -143,22 +146,25 @@
 
 (defn to-edn
   [^FindingSummary arg]
-  {:post [(global/strict! :gcp.storage.control.v2/FindingSummary % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getCategory arg) (assoc :category (.name (.getCategory arg)))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (.getSeverity arg) (assoc :severity (.name (.getSeverity arg)))
-      (seq (.getSummaryDetailsList arg)) (assoc :summaryDetails
-                                           (mapv SummaryDetails-to-edn
-                                             (.getSummaryDetailsList arg)))
-      (some->> (.getTargetResource arg)
-               (not= ""))
-        (assoc :targetResource (.getTargetResource arg))
-      (.getType arg) (assoc :type (.name (.getType arg)))
-      (.hasUpdateTime arg)
-        (assoc :updateTime (protobuf/Timestamp-to-edn (.getUpdateTime arg))))))
+    (let [res (cond-> {}
+                (.getCategory arg) (assoc :category (.name (.getCategory arg)))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (.getSeverity arg) (assoc :severity (.name (.getSeverity arg)))
+                (seq (.getSummaryDetailsList arg))
+                  (assoc :summaryDetails
+                    (mapv SummaryDetails-to-edn (.getSummaryDetailsList arg)))
+                (some->> (.getTargetResource arg)
+                         (not= ""))
+                  (assoc :targetResource (.getTargetResource arg))
+                (.getType arg) (assoc :type (.name (.getType arg)))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg))))]
+      (global/strict! :gcp.storage.control.v2/FindingSummary res :to-edn)
+      res)))
 
 (def schema
   [:map

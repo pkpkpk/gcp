@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfigFilter"
    :gcp.dev/certification
-     {:base-seed 1798405286339
+     {:base-seed 1798637219836
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405286339 :standard 1798405286340 :stress 1798405286341}
+        {:smoke 1798637219836 :standard 1798637219837 :stress 1798637219838}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:28.663344377Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.839824835Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn double get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types RagRetrievalConfigFilter
             RagRetrievalConfigFilter$Builder]))
@@ -34,21 +35,22 @@
 
 (defn to-edn
   [^RagRetrievalConfigFilter arg]
-  {:post [(global/strict! :gcp.genai.types/RagRetrievalConfigFilter % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.metadataFilter arg)) (assoc :metadataFilter
-                                           (when (.isPresent (.metadataFilter
-                                                               arg))
-                                             (.get (.metadataFilter arg))))
-      (.isPresent (.vectorDistanceThreshold arg))
-        (assoc :vectorDistanceThreshold
-          (when (.isPresent (.vectorDistanceThreshold arg))
-            (.get (.vectorDistanceThreshold arg))))
-      (.isPresent (.vectorSimilarityThreshold arg))
-        (assoc :vectorSimilarityThreshold
-          (when (.isPresent (.vectorSimilarityThreshold arg))
-            (.get (.vectorSimilarityThreshold arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.metadataFilter arg))
+                  (assoc :metadataFilter
+                    (when (.isPresent (.metadataFilter arg))
+                      (.get (.metadataFilter arg))))
+                (.isPresent (.vectorDistanceThreshold arg))
+                  (assoc :vectorDistanceThreshold
+                    (when (.isPresent (.vectorDistanceThreshold arg))
+                      (.get (.vectorDistanceThreshold arg))))
+                (.isPresent (.vectorSimilarityThreshold arg))
+                  (assoc :vectorSimilarityThreshold
+                    (when (.isPresent (.vectorSimilarityThreshold arg))
+                      (.get (.vectorSimilarityThreshold arg)))))]
+      (global/strict! :gcp.genai.types/RagRetrievalConfigFilter res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,15 @@
    :file-git-sha "17048eda00b935598f0454d66e5f3da8e1d0979c"
    :fqcn "com.google.cloud.bigquery.IndexUnusedReason"
    :gcp.dev/certification
-     {:base-seed 1798404812319
+     {:base-seed 1798637184584
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404812319 :standard 1798404812320 :stress 1798404812321}
+        {:smoke 1798637184584 :standard 1798637184585 :stress 1798637184586}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:33.688876037Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:24.589788612Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery IndexUnusedReason
@@ -32,20 +34,21 @@
 
 (defn to-edn
   [^IndexUnusedReason arg]
-  {:post [(global/strict! :gcp.bigquery/IndexUnusedReason % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getBaseTableId arg) (assoc :baseTableId
-                              (TableId/to-edn (.getBaseTableId arg)))
-      (some->> (.getCode arg)
-               (not= ""))
-        (assoc :code (.getCode arg))
-      (some->> (.getIndexName arg)
-               (not= ""))
-        (assoc :indexName (.getIndexName arg))
-      (some->> (.getMessage arg)
-               (not= ""))
-        (assoc :message (.getMessage arg)))))
+    (let [res (cond-> {}
+                (.getBaseTableId arg) (assoc :baseTableId
+                                        (TableId/to-edn (.getBaseTableId arg)))
+                (some->> (.getCode arg)
+                         (not= ""))
+                  (assoc :code (.getCode arg))
+                (some->> (.getIndexName arg)
+                         (not= ""))
+                  (assoc :indexName (.getIndexName arg))
+                (some->> (.getMessage arg)
+                         (not= ""))
+                  (assoc :message (.getMessage arg)))]
+      (global/strict! :gcp.bigquery/IndexUnusedReason res :to-edn)
+      res)))
 
 (def schema
   [:map

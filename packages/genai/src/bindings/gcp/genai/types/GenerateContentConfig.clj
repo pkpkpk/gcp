@@ -5,13 +5,16 @@
    :file-git-sha "a955c64ab69a3429e13de759fc332fb7984fd05c"
    :fqcn "com.google.genai.types.GenerateContentConfig"
    :gcp.dev/certification
-     {:base-seed 1798405759535
+     {:base-seed 1798637226496
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405759535 :standard 1798405759536 :stress 1798405759537}
+        {:smoke 1798637226496 :standard 1798637226497 :stress 1798637226498}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:09:22.891056194Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:07.048399180Z"}}
+  (:refer-clojure :only
+                  [assoc byte-array cond-> declare defn float get int let mapv
+                   seq simple-keyword? some? when])
   (:require [gcp.genai.types.AudioTranscriptionConfig :as
              AudioTranscriptionConfig]
             [gcp.genai.types.AutomaticFunctionCallingConfig :as
@@ -78,8 +81,7 @@
     (when (some? (get arg :imageConfig))
       (.imageConfig builder (ImageConfig/from-edn (get arg :imageConfig))))
     (when (seq (get arg :labels))
-      (.labels builder
-               (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.labels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :logprobs))
       (.logprobs builder (int (get arg :logprobs))))
     (when (some? (get arg :maxOutputTokens))
@@ -142,160 +144,169 @@
 
 (defn to-edn
   [^GenerateContentConfig arg]
-  {:post [(global/strict! :gcp.genai.types/GenerateContentConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.audioTimestamp arg)) (assoc :audioTimestamp
-                                           (when (.isPresent (.audioTimestamp
-                                                               arg))
-                                             (.get (.audioTimestamp arg))))
-      (.isPresent (.audioTranscriptionConfig arg))
-        (assoc :audioTranscriptionConfig
-          (when (.isPresent (.audioTranscriptionConfig arg))
-            (AudioTranscriptionConfig/to-edn (.get (.audioTranscriptionConfig
-                                                     arg)))))
-      (.isPresent (.automaticContinuation arg))
-        (assoc :automaticContinuation
-          (when (.isPresent (.automaticContinuation arg))
-            (.get (.automaticContinuation arg))))
-      (.isPresent (.automaticFunctionCalling arg))
-        (assoc :automaticFunctionCalling
-          (when (.isPresent (.automaticFunctionCalling arg))
-            (AutomaticFunctionCallingConfig/to-edn
-              (.get (.automaticFunctionCalling arg)))))
-      (.isPresent (.cacheControl arg)) (assoc :cacheControl
-                                         (when (.isPresent (.cacheControl arg))
-                                           (RequestCacheControl/to-edn
-                                             (.get (.cacheControl arg)))))
-      (.isPresent (.cachedContent arg))
-        (assoc :cachedContent
-          (when (.isPresent (.cachedContent arg)) (.get (.cachedContent arg))))
-      (.isPresent (.candidateCount arg)) (assoc :candidateCount
-                                           (when (.isPresent (.candidateCount
-                                                               arg))
-                                             (.get (.candidateCount arg))))
-      (.isPresent (.continuationToken arg))
-        (assoc :continuationToken
-          (when (.isPresent (.continuationToken arg))
-            (seq (.get (.continuationToken arg)))))
-      (.isPresent (.enableEnhancedCivicAnswers arg))
-        (assoc :enableEnhancedCivicAnswers
-          (when (.isPresent (.enableEnhancedCivicAnswers arg))
-            (.get (.enableEnhancedCivicAnswers arg))))
-      (.isPresent (.frequencyPenalty arg)) (assoc :frequencyPenalty
-                                             (when (.isPresent
-                                                     (.frequencyPenalty arg))
-                                               (.get (.frequencyPenalty arg))))
-      (.isPresent (.generationOutputConfig arg))
-        (assoc :generationOutputConfig
-          (when (.isPresent (.generationOutputConfig arg))
-            (GenerationOutputConfig/to-edn (.get (.generationOutputConfig
-                                                   arg)))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.imageConfig arg)) (assoc :imageConfig
-                                        (when (.isPresent (.imageConfig arg))
-                                          (ImageConfig/to-edn
-                                            (.get (.imageConfig arg)))))
-      (.isPresent (.labels arg))
-        (assoc :labels
-          (when (.isPresent (.labels arg))
-            (into {} (map (fn [[k v]] [(keyword k) v])) (.get (.labels arg)))))
-      (.isPresent (.logprobs arg)) (assoc :logprobs
-                                     (when (.isPresent (.logprobs arg))
-                                       (.get (.logprobs arg))))
-      (.isPresent (.maxOutputTokens arg)) (assoc :maxOutputTokens
-                                            (when (.isPresent (.maxOutputTokens
-                                                                arg))
-                                              (.get (.maxOutputTokens arg))))
-      (.isPresent (.mediaResolution arg))
-        (assoc :mediaResolution
-          (when (.isPresent (.mediaResolution arg))
-            (MediaResolution/to-edn (.get (.mediaResolution arg)))))
-      (.isPresent (.modelArmorConfig arg))
-        (assoc :modelArmorConfig
-          (when (.isPresent (.modelArmorConfig arg))
-            (ModelArmorConfig/to-edn (.get (.modelArmorConfig arg)))))
-      (.isPresent (.modelSelectionConfig arg))
-        (assoc :modelSelectionConfig
-          (when (.isPresent (.modelSelectionConfig arg))
-            (ModelSelectionConfig/to-edn (.get (.modelSelectionConfig arg)))))
-      (.isPresent (.presencePenalty arg)) (assoc :presencePenalty
-                                            (when (.isPresent (.presencePenalty
-                                                                arg))
-                                              (.get (.presencePenalty arg))))
-      (.isPresent (.responseJsonSchema arg))
-        (assoc :responseJsonSchema
-          (when (.isPresent (.responseJsonSchema arg))
-            (.get (.responseJsonSchema arg))))
-      (.isPresent (.responseLogprobs arg)) (assoc :responseLogprobs
-                                             (when (.isPresent
-                                                     (.responseLogprobs arg))
-                                               (.get (.responseLogprobs arg))))
-      (.isPresent (.responseMimeType arg)) (assoc :responseMimeType
-                                             (when (.isPresent
-                                                     (.responseMimeType arg))
-                                               (.get (.responseMimeType arg))))
-      (.isPresent (.responseModalities arg))
-        (assoc :responseModalities
-          (when (.isPresent (.responseModalities arg))
-            (seq (.get (.responseModalities arg)))))
-      (.isPresent (.responseSchema arg))
-        (assoc :responseSchema
-          (when (.isPresent (.responseSchema arg))
-            (Schema/to-edn (.get (.responseSchema arg)))))
-      (.isPresent (.routingConfig arg))
-        (assoc :routingConfig
-          (when (.isPresent (.routingConfig arg))
-            (GenerationConfigRoutingConfig/to-edn (.get (.routingConfig arg)))))
-      (.isPresent (.safetySettings arg))
-        (assoc :safetySettings
-          (when (.isPresent (.safetySettings arg))
-            (mapv SafetySetting/to-edn (.get (.safetySettings arg)))))
-      (.isPresent (.seed arg))
-        (assoc :seed (when (.isPresent (.seed arg)) (.get (.seed arg))))
-      (.isPresent (.serviceTier arg)) (assoc :serviceTier
-                                        (when (.isPresent (.serviceTier arg))
-                                          (ServiceTier/to-edn
-                                            (.get (.serviceTier arg)))))
-      (.isPresent (.shouldReturnHttpResponse arg))
-        (assoc :shouldReturnHttpResponse
-          (when (.isPresent (.shouldReturnHttpResponse arg))
-            (.get (.shouldReturnHttpResponse arg))))
-      (.isPresent (.speechConfig arg)) (assoc :speechConfig
-                                         (when (.isPresent (.speechConfig arg))
-                                           (SpeechConfig/to-edn
-                                             (.get (.speechConfig arg)))))
-      (.isPresent (.stopSequences arg)) (assoc :stopSequences
-                                          (when (.isPresent (.stopSequences
-                                                              arg))
-                                            (seq (.get (.stopSequences arg)))))
-      (.isPresent (.store arg))
-        (assoc :store (when (.isPresent (.store arg)) (.get (.store arg))))
-      (.isPresent (.systemInstruction arg))
-        (assoc :systemInstruction
-          (when (.isPresent (.systemInstruction arg))
-            (Content/to-edn (.get (.systemInstruction arg)))))
-      (.isPresent (.temperature arg)) (assoc :temperature
-                                        (when (.isPresent (.temperature arg))
-                                          (.get (.temperature arg))))
-      (.isPresent (.thinkingConfig arg))
-        (assoc :thinkingConfig
-          (when (.isPresent (.thinkingConfig arg))
-            (ThinkingConfig/to-edn (.get (.thinkingConfig arg)))))
-      (.isPresent (.toolConfig arg)) (assoc :toolConfig
-                                       (when (.isPresent (.toolConfig arg))
-                                         (ToolConfig/to-edn (.get (.toolConfig
-                                                                    arg)))))
-      (.isPresent (.tools arg)) (assoc :tools
-                                  (when (.isPresent (.tools arg))
-                                    (mapv Tool/to-edn (.get (.tools arg)))))
-      (.isPresent (.topK arg))
-        (assoc :topK (when (.isPresent (.topK arg)) (.get (.topK arg))))
-      (.isPresent (.topP arg))
-        (assoc :topP (when (.isPresent (.topP arg)) (.get (.topP arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.audioTimestamp arg))
+                (assoc :audioTimestamp
+                  (when (.isPresent (.audioTimestamp arg))
+                    (.get (.audioTimestamp arg))))
+              (.isPresent (.audioTranscriptionConfig arg))
+                (assoc :audioTranscriptionConfig
+                  (when (.isPresent (.audioTranscriptionConfig arg))
+                    (AudioTranscriptionConfig/to-edn
+                      (.get (.audioTranscriptionConfig arg)))))
+              (.isPresent (.automaticContinuation arg))
+                (assoc :automaticContinuation
+                  (when (.isPresent (.automaticContinuation arg))
+                    (.get (.automaticContinuation arg))))
+              (.isPresent (.automaticFunctionCalling arg))
+                (assoc :automaticFunctionCalling
+                  (when (.isPresent (.automaticFunctionCalling arg))
+                    (AutomaticFunctionCallingConfig/to-edn
+                      (.get (.automaticFunctionCalling arg)))))
+              (.isPresent (.cacheControl arg))
+                (assoc :cacheControl
+                  (when (.isPresent (.cacheControl arg))
+                    (RequestCacheControl/to-edn (.get (.cacheControl arg)))))
+              (.isPresent (.cachedContent arg))
+                (assoc :cachedContent
+                  (when (.isPresent (.cachedContent arg))
+                    (.get (.cachedContent arg))))
+              (.isPresent (.candidateCount arg))
+                (assoc :candidateCount
+                  (when (.isPresent (.candidateCount arg))
+                    (.get (.candidateCount arg))))
+              (.isPresent (.continuationToken arg))
+                (assoc :continuationToken
+                  (when (.isPresent (.continuationToken arg))
+                    (seq (.get (.continuationToken arg)))))
+              (.isPresent (.enableEnhancedCivicAnswers arg))
+                (assoc :enableEnhancedCivicAnswers
+                  (when (.isPresent (.enableEnhancedCivicAnswers arg))
+                    (.get (.enableEnhancedCivicAnswers arg))))
+              (.isPresent (.frequencyPenalty arg))
+                (assoc :frequencyPenalty
+                  (when (.isPresent (.frequencyPenalty arg))
+                    (.get (.frequencyPenalty arg))))
+              (.isPresent (.generationOutputConfig arg))
+                (assoc :generationOutputConfig
+                  (when (.isPresent (.generationOutputConfig arg))
+                    (GenerationOutputConfig/to-edn
+                      (.get (.generationOutputConfig arg)))))
+              (.isPresent (.httpOptions arg))
+                (assoc :httpOptions
+                  (when (.isPresent (.httpOptions arg))
+                    (HttpOptions/to-edn (.get (.httpOptions arg)))))
+              (.isPresent (.imageConfig arg))
+                (assoc :imageConfig
+                  (when (.isPresent (.imageConfig arg))
+                    (ImageConfig/to-edn (.get (.imageConfig arg)))))
+              (.isPresent (.labels arg)) (assoc :labels
+                                           (when (.isPresent (.labels arg))
+                                             (global/keywordize-keys
+                                               (.get (.labels arg)))))
+              (.isPresent (.logprobs arg)) (assoc :logprobs
+                                             (when (.isPresent (.logprobs arg))
+                                               (.get (.logprobs arg))))
+              (.isPresent (.maxOutputTokens arg))
+                (assoc :maxOutputTokens
+                  (when (.isPresent (.maxOutputTokens arg))
+                    (.get (.maxOutputTokens arg))))
+              (.isPresent (.mediaResolution arg))
+                (assoc :mediaResolution
+                  (when (.isPresent (.mediaResolution arg))
+                    (MediaResolution/to-edn (.get (.mediaResolution arg)))))
+              (.isPresent (.modelArmorConfig arg))
+                (assoc :modelArmorConfig
+                  (when (.isPresent (.modelArmorConfig arg))
+                    (ModelArmorConfig/to-edn (.get (.modelArmorConfig arg)))))
+              (.isPresent (.modelSelectionConfig arg))
+                (assoc :modelSelectionConfig
+                  (when (.isPresent (.modelSelectionConfig arg))
+                    (ModelSelectionConfig/to-edn (.get (.modelSelectionConfig
+                                                         arg)))))
+              (.isPresent (.presencePenalty arg))
+                (assoc :presencePenalty
+                  (when (.isPresent (.presencePenalty arg))
+                    (.get (.presencePenalty arg))))
+              (.isPresent (.responseJsonSchema arg))
+                (assoc :responseJsonSchema
+                  (when (.isPresent (.responseJsonSchema arg))
+                    (.get (.responseJsonSchema arg))))
+              (.isPresent (.responseLogprobs arg))
+                (assoc :responseLogprobs
+                  (when (.isPresent (.responseLogprobs arg))
+                    (.get (.responseLogprobs arg))))
+              (.isPresent (.responseMimeType arg))
+                (assoc :responseMimeType
+                  (when (.isPresent (.responseMimeType arg))
+                    (.get (.responseMimeType arg))))
+              (.isPresent (.responseModalities arg))
+                (assoc :responseModalities
+                  (when (.isPresent (.responseModalities arg))
+                    (seq (.get (.responseModalities arg)))))
+              (.isPresent (.responseSchema arg))
+                (assoc :responseSchema
+                  (when (.isPresent (.responseSchema arg))
+                    (Schema/to-edn (.get (.responseSchema arg)))))
+              (.isPresent (.routingConfig arg))
+                (assoc :routingConfig
+                  (when (.isPresent (.routingConfig arg))
+                    (GenerationConfigRoutingConfig/to-edn (.get (.routingConfig
+                                                                  arg)))))
+              (.isPresent (.safetySettings arg))
+                (assoc :safetySettings
+                  (when (.isPresent (.safetySettings arg))
+                    (mapv SafetySetting/to-edn (.get (.safetySettings arg)))))
+              (.isPresent (.seed arg))
+                (assoc :seed (when (.isPresent (.seed arg)) (.get (.seed arg))))
+              (.isPresent (.serviceTier arg))
+                (assoc :serviceTier
+                  (when (.isPresent (.serviceTier arg))
+                    (ServiceTier/to-edn (.get (.serviceTier arg)))))
+              (.isPresent (.shouldReturnHttpResponse arg))
+                (assoc :shouldReturnHttpResponse
+                  (when (.isPresent (.shouldReturnHttpResponse arg))
+                    (.get (.shouldReturnHttpResponse arg))))
+              (.isPresent (.speechConfig arg))
+                (assoc :speechConfig
+                  (when (.isPresent (.speechConfig arg))
+                    (SpeechConfig/to-edn (.get (.speechConfig arg)))))
+              (.isPresent (.stopSequences arg))
+                (assoc :stopSequences
+                  (when (.isPresent (.stopSequences arg))
+                    (seq (.get (.stopSequences arg)))))
+              (.isPresent (.store arg)) (assoc :store
+                                          (when (.isPresent (.store arg))
+                                            (.get (.store arg))))
+              (.isPresent (.systemInstruction arg))
+                (assoc :systemInstruction
+                  (when (.isPresent (.systemInstruction arg))
+                    (Content/to-edn (.get (.systemInstruction arg)))))
+              (.isPresent (.temperature arg)) (assoc :temperature
+                                                (when (.isPresent (.temperature
+                                                                    arg))
+                                                  (.get (.temperature arg))))
+              (.isPresent (.thinkingConfig arg))
+                (assoc :thinkingConfig
+                  (when (.isPresent (.thinkingConfig arg))
+                    (ThinkingConfig/to-edn (.get (.thinkingConfig arg)))))
+              (.isPresent (.toolConfig arg))
+                (assoc :toolConfig
+                  (when (.isPresent (.toolConfig arg))
+                    (ToolConfig/to-edn (.get (.toolConfig arg)))))
+              (.isPresent (.tools arg)) (assoc :tools
+                                          (when (.isPresent (.tools arg))
+                                            (mapv Tool/to-edn
+                                              (.get (.tools arg)))))
+              (.isPresent (.topK arg))
+                (assoc :topK (when (.isPresent (.topK arg)) (.get (.topK arg))))
+              (.isPresent (.topP arg)) (assoc :topP
+                                         (when (.isPresent (.topP arg))
+                                           (.get (.topP arg)))))]
+      (global/strict! :gcp.genai.types/GenerateContentConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

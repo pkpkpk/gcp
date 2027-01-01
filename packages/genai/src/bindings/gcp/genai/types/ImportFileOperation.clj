@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ImportFileOperation"
    :gcp.dev/certification
-     {:base-seed 1798406628112
+     {:base-seed 1798637247333
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406628112 :standard 1798406628113 :stress 1798406628114}
+        {:smoke 1798637247333 :standard 1798637247334 :stress 1798637247335}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:23:50.890301908Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:27.339195574Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.genai.types.ImportFileResponse :as ImportFileResponse]
             [gcp.global :as global])
   (:import [com.google.genai.types ImportFileOperation
@@ -24,11 +25,9 @@
   (let [builder (ImportFileOperation/builder)]
     (when (some? (get arg :done)) (.done builder (get arg :done)))
     (when (seq (get arg :error))
-      (.error builder
-              (into {} (map (fn [[k v]] [(name k) v])) (get arg :error))))
+      (.error builder (global/stringify-keys (get arg :error))))
     (when (seq (get arg :metadata))
-      (.metadata builder
-                 (into {} (map (fn [[k v]] [(name k) v])) (get arg :metadata))))
+      (.metadata builder (global/stringify-keys (get arg :metadata))))
     (when (some? (get arg :name)) (.name builder (get arg :name)))
     (when (some? (get arg :response))
       (.response builder (ImportFileResponse/from-edn (get arg :response))))
@@ -36,13 +35,14 @@
 
 (defn to-edn
   [^ImportFileOperation arg]
-  {:post [(global/strict! :gcp.genai.types/ImportFileOperation % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.response arg)) (assoc :response
-                                     (when (.isPresent (.response arg))
-                                       (ImportFileResponse/to-edn
-                                         (.get (.response arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.response arg))
+                  (assoc :response
+                    (when (.isPresent (.response arg))
+                      (ImportFileResponse/to-edn (.get (.response arg))))))]
+      (global/strict! :gcp.genai.types/ImportFileOperation res :to-edn)
+      res)))
 
 (def schema
   [:map

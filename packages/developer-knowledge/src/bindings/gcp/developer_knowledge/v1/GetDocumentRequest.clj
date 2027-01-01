@@ -5,13 +5,14 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.developers.knowledge.v1.GetDocumentRequest"
    :gcp.dev/certification
-     {:base-seed 1798405062694
+     {:base-seed 1798637255383
       :manifest "048ee4b0-fd83-5119-bc12-9fa0ae8c6ef5"
       :passed-stages
-        {:smoke 1798405062694 :standard 1798405062695 :stress 1798405062696}
+        {:smoke 1798637255383 :standard 1798637255384 :stress 1798637255385}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:57:44.883953267Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:35.387803815Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.developers.knowledge.v1 DocumentView GetDocumentRequest
             GetDocumentRequest$Builder]))
@@ -29,12 +30,13 @@
 
 (defn to-edn
   [^GetDocumentRequest arg]
-  {:post [(global/strict! :gcp.developer-knowledge.v1/GetDocumentRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (.getView arg) (assoc :view (.name (.getView arg))))))
+    (let [res (cond-> {:name (.getName arg)}
+                (.getView arg) (assoc :view (.name (.getView arg))))]
+      (global/strict! :gcp.developer-knowledge.v1/GetDocumentRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

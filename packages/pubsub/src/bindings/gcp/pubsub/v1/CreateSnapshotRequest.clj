@@ -5,13 +5,16 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.CreateSnapshotRequest"
    :gcp.dev/certification
-     {:base-seed 1798407945935
+     {:base-seed 1798637204407
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407945935 :standard 1798407945936 :stress 1798407945937}
+        {:smoke 1798637204407 :standard 1798637204408 :stress 1798637204409}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:45:56.817067132Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:44.421084456Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 CreateSnapshotRequest
             CreateSnapshotRequest$Builder]))
@@ -23,28 +26,25 @@
   (global/strict! :gcp.pubsub.v1/CreateSnapshotRequest arg :from-edn)
   (let [builder (CreateSnapshotRequest/newBuilder)]
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :name)) (.setName builder (get arg :name)))
     (when (some? (get arg :subscription))
       (.setSubscription builder (get arg :subscription)))
     (when (seq (get arg :tags))
-      (.putAllTags builder
-                   (into {} (map (fn [[k v]] [(name k) v])) (get arg :tags))))
+      (.putAllTags builder (global/stringify-keys (get arg :tags))))
     (.build builder)))
 
 (defn to-edn
   [^CreateSnapshotRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/CreateSnapshotRequest % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg), :subscription (.getSubscription arg)}
-      (seq (.getLabelsMap arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabelsMap arg)))
-      (seq (.getTagsMap arg))
-        (assoc :tags
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getTagsMap arg))))))
+    (let [res (cond-> {:name (.getName arg),
+                       :subscription (.getSubscription arg)}
+                (seq (.getLabelsMap arg))
+                  (assoc :labels (global/keywordize-keys (.getLabelsMap arg)))
+                (seq (.getTagsMap arg))
+                  (assoc :tags (global/keywordize-keys (.getTagsMap arg))))]
+      (global/strict! :gcp.pubsub.v1/CreateSnapshotRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

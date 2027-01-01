@@ -4,13 +4,16 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.SegmentImageConfig"
    :gcp.dev/certification
-     {:base-seed 1798406522648
+     {:base-seed 1798637244936
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406522648 :standard 1798406522649 :stress 1798406522650}
+        {:smoke 1798637244936 :standard 1798637244937 :stress 1798637244938}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:22:05.230044294Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:24.986516296Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn float get int let seq
+                   simple-keyword? some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.genai.types.SegmentMode :as SegmentMode]
             [gcp.global :as global])
@@ -30,8 +33,7 @@
     (when (some? (get arg :httpOptions))
       (.httpOptions builder (HttpOptions/from-edn (get arg :httpOptions))))
     (when (seq (get arg :labels))
-      (.labels builder
-               (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.labels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :maskDilation))
       (.maskDilation builder (float (get arg :maskDilation))))
     (when (some? (get arg :maxPredictions))
@@ -42,35 +44,38 @@
 
 (defn to-edn
   [^SegmentImageConfig arg]
-  {:post [(global/strict! :gcp.genai.types/SegmentImageConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.binaryColorThreshold arg))
-        (assoc :binaryColorThreshold
-          (when (.isPresent (.binaryColorThreshold arg))
-            (.get (.binaryColorThreshold arg))))
-      (.isPresent (.confidenceThreshold arg))
-        (assoc :confidenceThreshold
-          (when (.isPresent (.confidenceThreshold arg))
-            (.get (.confidenceThreshold arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.labels arg))
-        (assoc :labels
-          (when (.isPresent (.labels arg))
-            (into {} (map (fn [[k v]] [(keyword k) v])) (.get (.labels arg)))))
-      (.isPresent (.maskDilation arg)) (assoc :maskDilation
-                                         (when (.isPresent (.maskDilation arg))
-                                           (.get (.maskDilation arg))))
-      (.isPresent (.maxPredictions arg)) (assoc :maxPredictions
-                                           (when (.isPresent (.maxPredictions
-                                                               arg))
-                                             (.get (.maxPredictions arg))))
-      (.isPresent (.mode arg)) (assoc :mode
-                                 (when (.isPresent (.mode arg))
-                                   (SegmentMode/to-edn (.get (.mode arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.binaryColorThreshold arg))
+                  (assoc :binaryColorThreshold
+                    (when (.isPresent (.binaryColorThreshold arg))
+                      (.get (.binaryColorThreshold arg))))
+                (.isPresent (.confidenceThreshold arg))
+                  (assoc :confidenceThreshold
+                    (when (.isPresent (.confidenceThreshold arg))
+                      (.get (.confidenceThreshold arg))))
+                (.isPresent (.httpOptions arg))
+                  (assoc :httpOptions
+                    (when (.isPresent (.httpOptions arg))
+                      (HttpOptions/to-edn (.get (.httpOptions arg)))))
+                (.isPresent (.labels arg)) (assoc :labels
+                                             (when (.isPresent (.labels arg))
+                                               (global/keywordize-keys
+                                                 (.get (.labels arg)))))
+                (.isPresent (.maskDilation arg))
+                  (assoc :maskDilation
+                    (when (.isPresent (.maskDilation arg))
+                      (.get (.maskDilation arg))))
+                (.isPresent (.maxPredictions arg))
+                  (assoc :maxPredictions
+                    (when (.isPresent (.maxPredictions arg))
+                      (.get (.maxPredictions arg))))
+                (.isPresent (.mode arg)) (assoc :mode
+                                           (when (.isPresent (.mode arg))
+                                             (SegmentMode/to-edn
+                                               (.get (.mode arg))))))]
+      (global/strict! :gcp.genai.types/SegmentImageConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

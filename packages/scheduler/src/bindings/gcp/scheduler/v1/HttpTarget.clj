@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.scheduler.v1.HttpTarget"
    :gcp.dev/certification
-     {:base-seed 1798408809088
+     {:base-seed 1798637263868
       :manifest "1437b3c6-d027-566e-be0c-8d9f3459a3d0"
       :passed-stages
-        {:smoke 1798408809088 :standard 1798408809089 :stress 1798408809090}
+        {:smoke 1798637263868 :standard 1798637263869 :stress 1798637263870}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:00:12.423714634Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:43.911785193Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let seq
+                   simple-keyword? some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.scheduler.v1.OAuthToken :as OAuthToken]
@@ -40,9 +43,7 @@
     (when (some? (get arg :body))
       (.setBody builder (protobuf/ByteString-from-edn (get arg :body))))
     (when (seq (get arg :headers))
-      (.putAllHeaders
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :headers))))
+      (.putAllHeaders builder (global/stringify-keys (get arg :headers))))
     (when (some? (get arg :httpMethod))
       (.setHttpMethod builder (HttpMethod/valueOf (get arg :httpMethod))))
     (when (some? (get arg :uri)) (.setUri builder (get arg :uri)))
@@ -54,25 +55,26 @@
 
 (defn to-edn
   [^HttpTarget arg]
-  {:post [(global/strict! :gcp.scheduler.v1/HttpTarget % :to-edn)]}
   (when arg
-    (let [res (cond-> {:uri (.getUri arg)}
-                (.getBody arg) (assoc :body
-                                 (protobuf/ByteString-to-edn (.getBody arg)))
-                (seq (.getHeadersMap arg)) (assoc :headers
-                                             (into {}
-                                                   (map (fn [[k v]] [(keyword k)
-                                                                     v]))
-                                                   (.getHeadersMap arg)))
-                (.getHttpMethod arg) (assoc :httpMethod
-                                       (.name (.getHttpMethod arg))))
-          res (case (.name (.getAuthorizationHeaderCase arg))
-                "OAUTH_TOKEN" (assoc res
-                                :oauthToken (OAuthToken/to-edn (.getOauthToken
-                                                                 arg)))
-                "OIDC_TOKEN"
-                  (assoc res :oidcToken (OidcToken/to-edn (.getOidcToken arg)))
+    (let [res (let [res (cond-> {:uri (.getUri arg)}
+                          (.getBody arg) (assoc :body
+                                           (protobuf/ByteString-to-edn (.getBody
+                                                                         arg)))
+                          (seq (.getHeadersMap arg)) (assoc :headers
+                                                       (global/keywordize-keys
+                                                         (.getHeadersMap arg)))
+                          (.getHttpMethod arg) (assoc :httpMethod
+                                                 (.name (.getHttpMethod arg))))
+                    res (case (.name (.getAuthorizationHeaderCase arg))
+                          "OAUTH_TOKEN" (assoc res
+                                          :oauthToken (OAuthToken/to-edn
+                                                        (.getOauthToken arg)))
+                          "OIDC_TOKEN" (assoc res
+                                         :oidcToken (OidcToken/to-edn
+                                                      (.getOidcToken arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.scheduler.v1/HttpTarget res :to-edn)
       res)))
 
 (def schema

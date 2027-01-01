@@ -4,13 +4,16 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.TextContent"
    :gcp.dev/certification
-     {:base-seed 1798406089536
+     {:base-seed 1798637237236
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406089536 :standard 1798406089537 :stress 1798406089538}
+        {:smoke 1798637237236 :standard 1798637237237 :stress 1798637237238}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:14:51.915755858Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:17.252808672Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.genai.gaos.models.interactions.Annotation :as Annotation]
             [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions TextContent
@@ -29,18 +32,19 @@
 
 (defn to-edn
   [^TextContent arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/TextContent
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:text (when (.isPresent (.text arg)) (.get (.text arg)))}
-      (.isPresent (.annotations arg)) (assoc :annotations
-                                        (when (.isPresent (.annotations arg))
-                                          (mapv Annotation/to-edn
-                                            (.get (.annotations arg)))))
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg)))))
+    (let [res (cond-> {:text (when (.isPresent (.text arg)) (.get (.text arg)))}
+                (.isPresent (.annotations arg))
+                  (assoc :annotations
+                    (when (.isPresent (.annotations arg))
+                      (mapv Annotation/to-edn (.get (.annotations arg)))))
+                (some->> (.type arg)
+                         (not= ""))
+                  (assoc :type (.type arg)))]
+      (global/strict! :gcp.genai.gaos.models.interactions/TextContent
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

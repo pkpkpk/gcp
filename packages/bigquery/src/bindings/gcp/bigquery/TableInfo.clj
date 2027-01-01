@@ -5,13 +5,16 @@
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.TableInfo"
    :gcp.dev/certification
-     {:base-seed 1798404942018
+     {:base-seed 1798637196702
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404942018 :standard 1798404942019 :stress 1798404942020}
+        {:smoke 1798637196702 :standard 1798637196703 :stress 1798637196704}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:47.417007177Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:38.327291613Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.bigquery.CloneDefinition :as CloneDefinition]
             [gcp.bigquery.EncryptionConfiguration :as EncryptionConfiguration]
             [gcp.bigquery.TableConstraints :as TableConstraints]
@@ -45,14 +48,12 @@
     (when (some? (get arg :friendlyName))
       (.setFriendlyName builder (get arg :friendlyName)))
     (when (seq (get arg :labels))
-      (.setLabels builder
-                  (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.setLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :requirePartitionFilter))
       (.setRequirePartitionFilter builder (get arg :requirePartitionFilter)))
     (when (seq (get arg :resourceTags))
-      (.setResourceTags
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :resourceTags))))
+      (.setResourceTags builder
+                        (global/stringify-keys (get arg :resourceTags))))
     (when (some? (get arg :tableConstraints))
       (.setTableConstraints builder
                             (TableConstraints/from-edn
@@ -61,67 +62,74 @@
 
 (defn to-edn
   [^TableInfo arg]
-  {:post [(global/strict! :gcp.bigquery/TableInfo % :to-edn)]}
   (when arg
-    (cond-> {:definition (TableDefinition/to-edn (.getDefinition arg)),
-             :tableId (TableId/to-edn (.getTableId arg))}
-      (.getCloneDefinition arg) (assoc :cloneDefinition
-                                  (CloneDefinition/to-edn (.getCloneDefinition
-                                                            arg)))
-      (.getCreationTime arg) (assoc :creationTime (.getCreationTime arg))
-      (some->> (.getDefaultCollation arg)
-               (not= ""))
-        (assoc :defaultCollation (.getDefaultCollation arg))
-      (some->> (.getDescription arg)
-               (not= ""))
-        (assoc :description (.getDescription arg))
-      (.getEncryptionConfiguration arg) (assoc :encryptionConfiguration
-                                          (EncryptionConfiguration/to-edn
-                                            (.getEncryptionConfiguration arg)))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.getExpirationTime arg) (assoc :expirationTime (.getExpirationTime arg))
-      (some->> (.getFriendlyName arg)
-               (not= ""))
-        (assoc :friendlyName (.getFriendlyName arg))
-      (some->> (.getGeneratedId arg)
-               (not= ""))
-        (assoc :generatedId (.getGeneratedId arg))
-      (seq (.getLabels arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabels arg)))
-      (.getLastModifiedTime arg) (assoc :lastModifiedTime
-                                   (.getLastModifiedTime arg))
-      (.getNumActiveLogicalBytes arg) (assoc :numActiveLogicalBytes
-                                        (.getNumActiveLogicalBytes arg))
-      (.getNumActivePhysicalBytes arg) (assoc :numActivePhysicalBytes
-                                         (.getNumActivePhysicalBytes arg))
-      (.getNumBytes arg) (assoc :numBytes (.getNumBytes arg))
-      (.getNumLongTermBytes arg) (assoc :numLongTermBytes
-                                   (.getNumLongTermBytes arg))
-      (.getNumLongTermLogicalBytes arg) (assoc :numLongTermLogicalBytes
-                                          (.getNumLongTermLogicalBytes arg))
-      (.getNumLongTermPhysicalBytes arg) (assoc :numLongTermPhysicalBytes
-                                           (.getNumLongTermPhysicalBytes arg))
-      (.getNumRows arg) (assoc :numRows (.getNumRows arg))
-      (.getNumTimeTravelPhysicalBytes arg)
-        (assoc :numTimeTravelPhysicalBytes (.getNumTimeTravelPhysicalBytes arg))
-      (.getNumTotalLogicalBytes arg) (assoc :numTotalLogicalBytes
-                                       (.getNumTotalLogicalBytes arg))
-      (.getNumTotalPhysicalBytes arg) (assoc :numTotalPhysicalBytes
-                                        (.getNumTotalPhysicalBytes arg))
-      (.getRequirePartitionFilter arg) (assoc :requirePartitionFilter
-                                         (.getRequirePartitionFilter arg))
-      (seq (.getResourceTags arg))
-        (assoc :resourceTags
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getResourceTags arg)))
-      (some->> (.getSelfLink arg)
-               (not= ""))
-        (assoc :selfLink (.getSelfLink arg))
-      (.getTableConstraints arg) (assoc :tableConstraints
-                                   (TableConstraints/to-edn
-                                     (.getTableConstraints arg))))))
+    (let [res
+            (cond-> {:definition (TableDefinition/to-edn (.getDefinition arg)),
+                     :tableId (TableId/to-edn (.getTableId arg))}
+              (.getCloneDefinition arg) (assoc :cloneDefinition
+                                          (CloneDefinition/to-edn
+                                            (.getCloneDefinition arg)))
+              (.getCreationTime arg) (assoc :creationTime
+                                       (.getCreationTime arg))
+              (some->> (.getDefaultCollation arg)
+                       (not= ""))
+                (assoc :defaultCollation (.getDefaultCollation arg))
+              (some->> (.getDescription arg)
+                       (not= ""))
+                (assoc :description (.getDescription arg))
+              (.getEncryptionConfiguration arg)
+                (assoc :encryptionConfiguration
+                  (EncryptionConfiguration/to-edn (.getEncryptionConfiguration
+                                                    arg)))
+              (some->> (.getEtag arg)
+                       (not= ""))
+                (assoc :etag (.getEtag arg))
+              (.getExpirationTime arg) (assoc :expirationTime
+                                         (.getExpirationTime arg))
+              (some->> (.getFriendlyName arg)
+                       (not= ""))
+                (assoc :friendlyName (.getFriendlyName arg))
+              (some->> (.getGeneratedId arg)
+                       (not= ""))
+                (assoc :generatedId (.getGeneratedId arg))
+              (seq (.getLabels arg))
+                (assoc :labels (global/keywordize-keys (.getLabels arg)))
+              (.getLastModifiedTime arg) (assoc :lastModifiedTime
+                                           (.getLastModifiedTime arg))
+              (.getNumActiveLogicalBytes arg) (assoc :numActiveLogicalBytes
+                                                (.getNumActiveLogicalBytes arg))
+              (.getNumActivePhysicalBytes arg)
+                (assoc :numActivePhysicalBytes (.getNumActivePhysicalBytes arg))
+              (.getNumBytes arg) (assoc :numBytes (.getNumBytes arg))
+              (.getNumLongTermBytes arg) (assoc :numLongTermBytes
+                                           (.getNumLongTermBytes arg))
+              (.getNumLongTermLogicalBytes arg) (assoc :numLongTermLogicalBytes
+                                                  (.getNumLongTermLogicalBytes
+                                                    arg))
+              (.getNumLongTermPhysicalBytes arg)
+                (assoc :numLongTermPhysicalBytes
+                  (.getNumLongTermPhysicalBytes arg))
+              (.getNumRows arg) (assoc :numRows (.getNumRows arg))
+              (.getNumTimeTravelPhysicalBytes arg)
+                (assoc :numTimeTravelPhysicalBytes
+                  (.getNumTimeTravelPhysicalBytes arg))
+              (.getNumTotalLogicalBytes arg) (assoc :numTotalLogicalBytes
+                                               (.getNumTotalLogicalBytes arg))
+              (.getNumTotalPhysicalBytes arg) (assoc :numTotalPhysicalBytes
+                                                (.getNumTotalPhysicalBytes arg))
+              (.getRequirePartitionFilter arg)
+                (assoc :requirePartitionFilter (.getRequirePartitionFilter arg))
+              (seq (.getResourceTags arg)) (assoc :resourceTags
+                                             (global/keywordize-keys
+                                               (.getResourceTags arg)))
+              (some->> (.getSelfLink arg)
+                       (not= ""))
+                (assoc :selfLink (.getSelfLink arg))
+              (.getTableConstraints arg) (assoc :tableConstraints
+                                           (TableConstraints/to-edn
+                                             (.getTableConstraints arg))))]
+      (global/strict! :gcp.bigquery/TableInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

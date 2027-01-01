@@ -4,13 +4,14 @@
    :file-git-sha "e17ad6f3b917cc04d2433378494d5680121c4457"
    :fqcn "com.google.cloud.bigquery.PolicyTags"
    :gcp.dev/certification
-     {:base-seed 1798404779238
+     {:base-seed 1798637182221
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404779238 :standard 1798404779239 :stress 1798404779240}
+        {:smoke 1798637182221 :standard 1798637182222 :stress 1798637182223}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:00.625779532Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:22.225601856Z"}}
+  (:refer-clojure :only [cond-> declare defn get let seq when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery PolicyTags PolicyTags$Builder]))
 
@@ -25,8 +26,10 @@
 
 (defn to-edn
   [^PolicyTags arg]
-  {:post [(global/strict! :gcp.bigquery/PolicyTags % :to-edn)]}
-  (when arg (cond-> {:names (seq (.getNames arg))})))
+  (when arg
+    (let [res (cond-> {:names (seq (.getNames arg))})]
+      (global/strict! :gcp.bigquery/PolicyTags res :to-edn)
+      res)))
 
 (def schema
   [:map

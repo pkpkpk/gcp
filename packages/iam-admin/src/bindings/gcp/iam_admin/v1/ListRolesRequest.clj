@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.ListRolesRequest"
    :gcp.dev/certification
-     {:base-seed 1798407192837
+     {:base-seed 1798637257895
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798407192837 :standard 1798407192838 :stress 1798407192839}
+        {:smoke 1798637257895 :standard 1798637257896 :stress 1798637257897}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:33:15.450233603Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:37.900652010Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 ListRolesRequest ListRolesRequest$Builder
             RoleView]))
@@ -35,18 +38,19 @@
 
 (defn to-edn
   [^ListRolesRequest arg]
-  {:post [(global/strict! :gcp.iam-admin.v1/ListRolesRequest % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg))
-      (some->> (.getParent arg)
-               (not= ""))
-        (assoc :parent (.getParent arg))
-      (.getShowDeleted arg) (assoc :showDeleted (.getShowDeleted arg))
-      (.getView arg) (assoc :view (.name (.getView arg))))))
+    (let [res (cond-> {}
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg))
+                (some->> (.getParent arg)
+                         (not= ""))
+                  (assoc :parent (.getParent arg))
+                (.getShowDeleted arg) (assoc :showDeleted (.getShowDeleted arg))
+                (.getView arg) (assoc :view (.name (.getView arg))))]
+      (global/strict! :gcp.iam-admin.v1/ListRolesRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ListJobsResponse"
    :gcp.dev/certification
-     {:base-seed 1798408570061
+     {:base-seed 1798637215416
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408570061 :standard 1798408570062 :stress 1798408570063}
+        {:smoke 1798637215416 :standard 1798637215417 :stress 1798637215418}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:56:13.232346090Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:55.669264184Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.run.v2.Job :as Job])
   (:import [com.google.cloud.run.v2 ListJobsResponse ListJobsResponse$Builder]))
@@ -30,14 +33,15 @@
 
 (defn to-edn
   [^ListJobsResponse arg]
-  {:post [(global/strict! :gcp.run.v2/ListJobsResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getJobsList arg)) (assoc :jobs
-                                 (mapv Job/to-edn (.getJobsList arg)))
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg)))))
+    (let [res (cond-> {}
+                (seq (.getJobsList arg)) (assoc :jobs
+                                           (mapv Job/to-edn (.getJobsList arg)))
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg)))]
+      (global/strict! :gcp.run.v2/ListJobsResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

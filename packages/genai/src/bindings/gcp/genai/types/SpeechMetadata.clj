@@ -4,13 +4,14 @@
    :file-git-sha "c229a62034f1f195fa662fde617da1a1761b5950"
    :fqcn "com.google.genai.types.SpeechMetadata"
    :gcp.dev/certification
-     {:base-seed 1798405446656
+     {:base-seed 1798637221650
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405446656 :standard 1798405446657 :stress 1798405446658}
+        {:smoke 1798637221650 :standard 1798637221651 :stress 1798637221652}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:04:08.812716275Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:01.654147069Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types SpeechMetadata SpeechMetadata$Builder]))
 
@@ -26,14 +27,16 @@
 
 (defn to-edn
   [^SpeechMetadata arg]
-  {:post [(global/strict! :gcp.genai.types/SpeechMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.speaker arg)) (assoc :speaker
-                                    (when (.isPresent (.speaker arg))
-                                      (.get (.speaker arg))))
-      (.isPresent (.style arg))
-        (assoc :style (when (.isPresent (.style arg)) (.get (.style arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.speaker arg)) (assoc :speaker
+                                              (when (.isPresent (.speaker arg))
+                                                (.get (.speaker arg))))
+                (.isPresent (.style arg)) (assoc :style
+                                            (when (.isPresent (.style arg))
+                                              (.get (.style arg)))))]
+      (global/strict! :gcp.genai.types/SpeechMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

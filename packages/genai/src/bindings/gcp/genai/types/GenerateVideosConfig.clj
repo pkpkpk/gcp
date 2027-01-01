@@ -4,13 +4,16 @@
    :file-git-sha "e089fcb3d99a03cc1ecb7786b8ef58966c25ac4d"
    :fqcn "com.google.genai.types.GenerateVideosConfig"
    :gcp.dev/certification
-     {:base-seed 1798406624461
+     {:base-seed 1798637247234
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406624461 :standard 1798406624462 :stress 1798406624463}
+        {:smoke 1798637247234 :standard 1798637247235 :stress 1798637247236}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:23:46.973308508Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:27.306002209Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv seq
+                   simple-keyword? some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.genai.types.Image :as Image]
             [gcp.genai.types.ImageResizeMode :as ImageResizeMode]
@@ -46,8 +49,7 @@
     (when (some? (get arg :httpOptions))
       (.httpOptions builder (HttpOptions/from-edn (get arg :httpOptions))))
     (when (seq (get arg :labels))
-      (.labels builder
-               (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.labels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :lastFrame))
       (.lastFrame builder (Image/from-edn (get arg :lastFrame))))
     (when (some? (get arg :mask))
@@ -78,79 +80,89 @@
 
 (defn to-edn
   [^GenerateVideosConfig arg]
-  {:post [(global/strict! :gcp.genai.types/GenerateVideosConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.aspectRatio arg)) (assoc :aspectRatio
-                                        (when (.isPresent (.aspectRatio arg))
-                                          (.get (.aspectRatio arg))))
-      (.isPresent (.compressionQuality arg))
-        (assoc :compressionQuality
-          (when (.isPresent (.compressionQuality arg))
-            (VideoCompressionQuality/to-edn (.get (.compressionQuality arg)))))
-      (.isPresent (.durationSeconds arg)) (assoc :durationSeconds
-                                            (when (.isPresent (.durationSeconds
-                                                                arg))
-                                              (.get (.durationSeconds arg))))
-      (.isPresent (.enhancePrompt arg))
-        (assoc :enhancePrompt
-          (when (.isPresent (.enhancePrompt arg)) (.get (.enhancePrompt arg))))
-      (.isPresent (.fps arg))
-        (assoc :fps (when (.isPresent (.fps arg)) (.get (.fps arg))))
-      (.isPresent (.generateAudio arg))
-        (assoc :generateAudio
-          (when (.isPresent (.generateAudio arg)) (.get (.generateAudio arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.labels arg))
-        (assoc :labels
-          (when (.isPresent (.labels arg))
-            (into {} (map (fn [[k v]] [(keyword k) v])) (.get (.labels arg)))))
-      (.isPresent (.lastFrame arg)) (assoc :lastFrame
-                                      (when (.isPresent (.lastFrame arg))
-                                        (Image/to-edn (.get (.lastFrame arg)))))
-      (.isPresent (.mask arg)) (assoc :mask
-                                 (when (.isPresent (.mask arg))
-                                   (VideoGenerationMask/to-edn (.get (.mask
-                                                                       arg)))))
-      (.isPresent (.negativePrompt arg)) (assoc :negativePrompt
-                                           (when (.isPresent (.negativePrompt
-                                                               arg))
-                                             (.get (.negativePrompt arg))))
-      (.isPresent (.numberOfVideos arg)) (assoc :numberOfVideos
-                                           (when (.isPresent (.numberOfVideos
-                                                               arg))
-                                             (.get (.numberOfVideos arg))))
-      (.isPresent (.outputGcsUri arg)) (assoc :outputGcsUri
-                                         (when (.isPresent (.outputGcsUri arg))
-                                           (.get (.outputGcsUri arg))))
-      (.isPresent (.personGeneration arg)) (assoc :personGeneration
-                                             (when (.isPresent
-                                                     (.personGeneration arg))
-                                               (.get (.personGeneration arg))))
-      (.isPresent (.pubsubTopic arg)) (assoc :pubsubTopic
-                                        (when (.isPresent (.pubsubTopic arg))
-                                          (.get (.pubsubTopic arg))))
-      (.isPresent (.referenceImages arg))
-        (assoc :referenceImages
-          (when (.isPresent (.referenceImages arg))
-            (mapv VideoGenerationReferenceImage/to-edn
-              (.get (.referenceImages arg)))))
-      (.isPresent (.resizeMode arg)) (assoc :resizeMode
-                                       (when (.isPresent (.resizeMode arg))
-                                         (ImageResizeMode/to-edn
-                                           (.get (.resizeMode arg)))))
-      (.isPresent (.resolution arg)) (assoc :resolution
-                                       (when (.isPresent (.resolution arg))
-                                         (.get (.resolution arg))))
-      (.isPresent (.seed arg))
-        (assoc :seed (when (.isPresent (.seed arg)) (.get (.seed arg))))
-      (.isPresent (.webhookConfig arg))
-        (assoc :webhookConfig
-          (when (.isPresent (.webhookConfig arg))
-            (WebhookConfig/to-edn (.get (.webhookConfig arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.aspectRatio arg)) (assoc :aspectRatio
+                                                  (when (.isPresent
+                                                          (.aspectRatio arg))
+                                                    (.get (.aspectRatio arg))))
+                (.isPresent (.compressionQuality arg))
+                  (assoc :compressionQuality
+                    (when (.isPresent (.compressionQuality arg))
+                      (VideoCompressionQuality/to-edn (.get (.compressionQuality
+                                                              arg)))))
+                (.isPresent (.durationSeconds arg))
+                  (assoc :durationSeconds
+                    (when (.isPresent (.durationSeconds arg))
+                      (.get (.durationSeconds arg))))
+                (.isPresent (.enhancePrompt arg))
+                  (assoc :enhancePrompt
+                    (when (.isPresent (.enhancePrompt arg))
+                      (.get (.enhancePrompt arg))))
+                (.isPresent (.fps arg))
+                  (assoc :fps (when (.isPresent (.fps arg)) (.get (.fps arg))))
+                (.isPresent (.generateAudio arg))
+                  (assoc :generateAudio
+                    (when (.isPresent (.generateAudio arg))
+                      (.get (.generateAudio arg))))
+                (.isPresent (.httpOptions arg))
+                  (assoc :httpOptions
+                    (when (.isPresent (.httpOptions arg))
+                      (HttpOptions/to-edn (.get (.httpOptions arg)))))
+                (.isPresent (.labels arg)) (assoc :labels
+                                             (when (.isPresent (.labels arg))
+                                               (global/keywordize-keys
+                                                 (.get (.labels arg)))))
+                (.isPresent (.lastFrame arg))
+                  (assoc :lastFrame
+                    (when (.isPresent (.lastFrame arg))
+                      (Image/to-edn (.get (.lastFrame arg)))))
+                (.isPresent (.mask arg)) (assoc :mask
+                                           (when (.isPresent (.mask arg))
+                                             (VideoGenerationMask/to-edn
+                                               (.get (.mask arg)))))
+                (.isPresent (.negativePrompt arg))
+                  (assoc :negativePrompt
+                    (when (.isPresent (.negativePrompt arg))
+                      (.get (.negativePrompt arg))))
+                (.isPresent (.numberOfVideos arg))
+                  (assoc :numberOfVideos
+                    (when (.isPresent (.numberOfVideos arg))
+                      (.get (.numberOfVideos arg))))
+                (.isPresent (.outputGcsUri arg))
+                  (assoc :outputGcsUri
+                    (when (.isPresent (.outputGcsUri arg))
+                      (.get (.outputGcsUri arg))))
+                (.isPresent (.personGeneration arg))
+                  (assoc :personGeneration
+                    (when (.isPresent (.personGeneration arg))
+                      (.get (.personGeneration arg))))
+                (.isPresent (.pubsubTopic arg)) (assoc :pubsubTopic
+                                                  (when (.isPresent
+                                                          (.pubsubTopic arg))
+                                                    (.get (.pubsubTopic arg))))
+                (.isPresent (.referenceImages arg))
+                  (assoc :referenceImages
+                    (when (.isPresent (.referenceImages arg))
+                      (mapv VideoGenerationReferenceImage/to-edn
+                        (.get (.referenceImages arg)))))
+                (.isPresent (.resizeMode arg))
+                  (assoc :resizeMode
+                    (when (.isPresent (.resizeMode arg))
+                      (ImageResizeMode/to-edn (.get (.resizeMode arg)))))
+                (.isPresent (.resolution arg)) (assoc :resolution
+                                                 (when (.isPresent (.resolution
+                                                                     arg))
+                                                   (.get (.resolution arg))))
+                (.isPresent (.seed arg)) (assoc :seed
+                                           (when (.isPresent (.seed arg))
+                                             (.get (.seed arg))))
+                (.isPresent (.webhookConfig arg))
+                  (assoc :webhookConfig
+                    (when (.isPresent (.webhookConfig arg))
+                      (WebhookConfig/to-edn (.get (.webhookConfig arg))))))]
+      (global/strict! :gcp.genai.types/GenerateVideosConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

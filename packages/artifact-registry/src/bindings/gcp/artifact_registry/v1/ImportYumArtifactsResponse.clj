@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ImportYumArtifactsResponse"
    :gcp.dev/certification
-     {:base-seed 1798404229582
+     {:base-seed 1798637250916
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404229582 :standard 1798404229583 :stress 1798404229584}
+        {:smoke 1798637250916 :standard 1798637250917 :stress 1798637250918}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:43:50.972242095Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:30.949961492Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.artifact-registry.v1.ImportYumArtifactsErrorInfo :as
              ImportYumArtifactsErrorInfo]
             [gcp.artifact-registry.v1.YumArtifact :as YumArtifact]
@@ -38,17 +39,19 @@
 
 (defn to-edn
   [^ImportYumArtifactsResponse arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/ImportYumArtifactsResponse
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getErrorsList arg)) (assoc :errors
-                                   (mapv ImportYumArtifactsErrorInfo/to-edn
-                                     (.getErrorsList arg)))
-      (seq (.getYumArtifactsList arg)) (assoc :yumArtifacts
-                                         (mapv YumArtifact/to-edn
-                                           (.getYumArtifactsList arg))))))
+    (let [res (cond-> {}
+                (seq (.getErrorsList arg))
+                  (assoc :errors
+                    (mapv ImportYumArtifactsErrorInfo/to-edn
+                      (.getErrorsList arg)))
+                (seq (.getYumArtifactsList arg))
+                  (assoc :yumArtifacts
+                    (mapv YumArtifact/to-edn (.getYumArtifactsList arg))))]
+      (global/strict! :gcp.artifact-registry.v1/ImportYumArtifactsResponse
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

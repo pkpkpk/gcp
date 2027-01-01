@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.OperationMetadata"
    :gcp.dev/certification
-     {:base-seed 1798404336853
+     {:base-seed 1798637253211
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404336853 :standard 1798404336854 :stress 1798404336855}
+        {:smoke 1798637253211 :standard 1798637253212 :stress 1798637253213}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:45:38.227051985Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:33.213469629Z"}}
+  (:refer-clojure :only [cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 OperationMetadata
             OperationMetadata$Builder]))
@@ -25,9 +26,10 @@
 
 (defn to-edn
   [^OperationMetadata arg]
-  {:post
-     [(global/strict! :gcp.artifact-registry.v1/OperationMetadata % :to-edn)]}
-  (when arg (cond-> {})))
+  (when arg
+    (let [res (cond-> {})]
+      (global/strict! :gcp.artifact-registry.v1/OperationMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

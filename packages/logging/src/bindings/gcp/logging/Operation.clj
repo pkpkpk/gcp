@@ -5,13 +5,14 @@
    :file-git-sha "8f205cb4a2676357c1941b554cc8bfd19e316b11"
    :fqcn "com.google.cloud.logging.Operation"
    :gcp.dev/certification
-     {:base-seed 1798407461049
+     {:base-seed 1798636930608
       :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :passed-stages
-        {:smoke 1798407461049 :standard 1798407461050 :stress 1798407461051}
+        {:smoke 1798636930608 :standard 1798636930609 :stress 1798636930610}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:37:43.450023914Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:22:10.618649607Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.logging Operation Operation$Builder]))
 
@@ -27,11 +28,12 @@
 
 (defn to-edn
   [^Operation arg]
-  {:post [(global/strict! :gcp.logging/Operation % :to-edn)]}
   (when arg
-    (cond-> {:id (.getId arg), :producer (.getProducer arg)}
-      (.first arg) (assoc :first (.first arg))
-      (.last arg) (assoc :last (.last arg)))))
+    (let [res (cond-> {:id (.getId arg), :producer (.getProducer arg)}
+                (.first arg) (assoc :first (.first arg))
+                (.last arg) (assoc :last (.last arg)))]
+      (global/strict! :gcp.logging/Operation res :to-edn)
+      res)))
 
 (def schema
   [:map

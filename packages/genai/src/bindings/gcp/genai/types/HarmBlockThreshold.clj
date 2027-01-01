@@ -5,13 +5,14 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.HarmBlockThreshold"
    :gcp.dev/certification
-     {:base-seed 1798405715462
+     {:base-seed 1798637225851
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405715462 :standard 1798405715463 :stress 1798405715464}
+        {:smoke 1798637225851 :standard 1798637225852 :stress 1798637225853}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:08:37.722958491Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.853441166Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types HarmBlockThreshold
             HarmBlockThreshold$Known]))
@@ -34,8 +35,10 @@
 
 (defn to-edn
   [^HarmBlockThreshold arg]
-  {:post [(global/strict! :gcp.genai.types/HarmBlockThreshold % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/HarmBlockThreshold res :to-edn)
+      res)))
 
 (def schema
   [:enum

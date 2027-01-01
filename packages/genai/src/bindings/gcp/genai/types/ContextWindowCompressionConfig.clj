@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ContextWindowCompressionConfig"
    :gcp.dev/certification
-     {:base-seed 1798406235865
+     {:base-seed 1798637239137
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406235865 :standard 1798406235866 :stress 1798406235867}
+        {:smoke 1798637239137 :standard 1798637239138 :stress 1798637239139}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:17:18.527632880Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:19.141808951Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.genai.types.SlidingWindow :as SlidingWindow]
             [gcp.global :as global])
   (:import [com.google.genai.types ContextWindowCompressionConfig
@@ -32,19 +33,20 @@
 
 (defn to-edn
   [^ContextWindowCompressionConfig arg]
-  {:post [(global/strict! :gcp.genai.types/ContextWindowCompressionConfig
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.slidingWindow arg))
-        (assoc :slidingWindow
-          (when (.isPresent (.slidingWindow arg))
-            (SlidingWindow/to-edn (.get (.slidingWindow arg)))))
-      (.isPresent (.triggerTokens arg)) (assoc :triggerTokens
-                                          (when (.isPresent (.triggerTokens
-                                                              arg))
-                                            (.get (.triggerTokens arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.slidingWindow arg))
+                  (assoc :slidingWindow
+                    (when (.isPresent (.slidingWindow arg))
+                      (SlidingWindow/to-edn (.get (.slidingWindow arg)))))
+                (.isPresent (.triggerTokens arg))
+                  (assoc :triggerTokens
+                    (when (.isPresent (.triggerTokens arg))
+                      (.get (.triggerTokens arg)))))]
+      (global/strict! :gcp.genai.types/ContextWindowCompressionConfig
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

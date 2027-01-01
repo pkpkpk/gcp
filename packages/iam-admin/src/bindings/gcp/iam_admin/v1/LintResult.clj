@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.LintResult"
    :gcp.dev/certification
-     {:base-seed 1798407071482
+     {:base-seed 1798637256305
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798407071482 :standard 1798407071483 :stress 1798407071484}
+        {:smoke 1798637256305 :standard 1798637256306 :stress 1798637256307}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:31:13.632950899Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:36.311596079Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 LintResult LintResult$Builder
             LintResult$Level LintResult$Severity]))
@@ -61,21 +64,23 @@
 
 (defn to-edn
   [^LintResult arg]
-  {:post [(global/strict! :gcp.iam-admin.v1/LintResult % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getDebugMessage arg)
-               (not= ""))
-        (assoc :debugMessage (.getDebugMessage arg))
-      (some->> (.getFieldName arg)
-               (not= ""))
-        (assoc :fieldName (.getFieldName arg))
-      (.getLevel arg) (assoc :level (.name (.getLevel arg)))
-      (.getLocationOffset arg) (assoc :locationOffset (.getLocationOffset arg))
-      (.getSeverity arg) (assoc :severity (.name (.getSeverity arg)))
-      (some->> (.getValidationUnitName arg)
-               (not= ""))
-        (assoc :validationUnitName (.getValidationUnitName arg)))))
+    (let [res (cond-> {}
+                (some->> (.getDebugMessage arg)
+                         (not= ""))
+                  (assoc :debugMessage (.getDebugMessage arg))
+                (some->> (.getFieldName arg)
+                         (not= ""))
+                  (assoc :fieldName (.getFieldName arg))
+                (.getLevel arg) (assoc :level (.name (.getLevel arg)))
+                (.getLocationOffset arg) (assoc :locationOffset
+                                           (.getLocationOffset arg))
+                (.getSeverity arg) (assoc :severity (.name (.getSeverity arg)))
+                (some->> (.getValidationUnitName arg)
+                         (not= ""))
+                  (assoc :validationUnitName (.getValidationUnitName arg)))]
+      (global/strict! :gcp.iam-admin.v1/LintResult res :to-edn)
+      res)))
 
 (def schema
   [:map

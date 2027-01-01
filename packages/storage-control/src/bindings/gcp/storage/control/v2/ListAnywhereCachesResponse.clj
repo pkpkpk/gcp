@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.ListAnywhereCachesResponse"
    :gcp.dev/certification
-     {:base-seed 1798410643369
+     {:base-seed 1798637268770
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410643369 :standard 1798410643370 :stress 1798410643371}
+        {:smoke 1798637268770 :standard 1798637268771 :stress 1798637268772}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:30:46.931070199Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:48.778525132Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.storage.control.v2.AnywhereCache :as AnywhereCache])
   (:import [com.google.storage.control.v2 ListAnywhereCachesResponse
@@ -35,17 +38,18 @@
 
 (defn to-edn
   [^ListAnywhereCachesResponse arg]
-  {:post [(global/strict! :gcp.storage.control.v2/ListAnywhereCachesResponse
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getAnywhereCachesList arg)) (assoc :anywhereCaches
-                                           (mapv AnywhereCache/to-edn
-                                             (.getAnywhereCachesList arg)))
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg)))))
+    (let [res (cond-> {}
+                (seq (.getAnywhereCachesList arg))
+                  (assoc :anywhereCaches
+                    (mapv AnywhereCache/to-edn (.getAnywhereCachesList arg)))
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg)))]
+      (global/strict! :gcp.storage.control.v2/ListAnywhereCachesResponse
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

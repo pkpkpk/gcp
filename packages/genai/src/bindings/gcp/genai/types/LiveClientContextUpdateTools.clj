@@ -5,13 +5,14 @@
    :file-git-sha "89ef7e58d273fb42c02593e57ed60f98d2fe35c5"
    :fqcn "com.google.genai.types.LiveClientContextUpdateTools"
    :gcp.dev/certification
-     {:base-seed 1798406071106
+     {:base-seed 1798637236677
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406071106 :standard 1798406071107 :stress 1798406071108}
+        {:smoke 1798637236677 :standard 1798637236678 :stress 1798637236679}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:14:33.523909974Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:16.776223088Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.Tool :as Tool]
             [gcp.global :as global])
   (:import [com.google.genai.types LiveClientContextUpdateTools
@@ -29,13 +30,14 @@
 
 (defn to-edn
   [^LiveClientContextUpdateTools arg]
-  {:post
-     [(global/strict! :gcp.genai.types/LiveClientContextUpdateTools % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.tools arg)) (assoc :tools
-                                  (when (.isPresent (.tools arg))
-                                    (mapv Tool/to-edn (.get (.tools arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.tools arg)) (assoc :tools
+                                            (when (.isPresent (.tools arg))
+                                              (mapv Tool/to-edn
+                                                (.get (.tools arg))))))]
+      (global/strict! :gcp.genai.types/LiveClientContextUpdateTools res :to-edn)
+      res)))
 
 (def schema
   [:map

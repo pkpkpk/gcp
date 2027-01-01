@@ -5,13 +5,16 @@
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.Acl"
    :gcp.dev/certification
-     {:base-seed 1798404927394
+     {:base-seed 1798637195356
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404927394 :standard 1798404927395 :stress 1798404927396}
+        {:smoke 1798637195356 :standard 1798637195357 :stress 1798637195358}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:28.892717180Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:35.374979058Z"}}
+  (:refer-clojure :only
+                  [and case cond contains? declare defn ex-info get instance?
+                   let map? seq when])
   (:require [gcp.bigquery.DatasetId :as DatasetId]
             [gcp.bigquery.RoutineId :as RoutineId]
             [gcp.bigquery.TableId :as TableId]
@@ -346,25 +349,28 @@
 
 (defn to-edn
   [^Acl arg]
-  {:post [(global/strict! :gcp.bigquery/Acl % :to-edn)]}
   (when arg
-    (cond (and (.getEntity arg) (.getRole arg) (.getCondition arg))
-            {:entity (Entity-to-edn (.getEntity arg)),
-             :role (.name (.getRole arg)),
-             :condition (Expr-to-edn (.getCondition arg))}
-          (and (.getEntity arg) (.getRole arg)) {:entity (Entity-to-edn
-                                                           (.getEntity arg)),
-                                                 :role (.name (.getRole arg))}
-          (and (.getEntity arg)
-               (instance? Acl$DatasetAclEntity (.getEntity arg)))
-            {:datasetAclEntity (DatasetAclEntity-to-edn (.getEntity arg))}
-          (and (.getEntity arg) (instance? Acl$View (.getEntity arg)))
-            {:view (View-to-edn (.getEntity arg))}
-          (and (.getEntity arg) (instance? Acl$Routine (.getEntity arg)))
-            {:routine (Routine-to-edn (.getEntity arg))}
-          :else (throw (clojure.core/ex-info
-                         "failed to match edn for static-factory cond body"
-                         {:key :gcp.bigquery/Acl, :arg arg})))))
+    (let [res
+            (cond
+              (and (.getEntity arg) (.getRole arg) (.getCondition arg))
+                {:entity (Entity-to-edn (.getEntity arg)),
+                 :role (.name (.getRole arg)),
+                 :condition (Expr-to-edn (.getCondition arg))}
+              (and (.getEntity arg) (.getRole arg))
+                {:entity (Entity-to-edn (.getEntity arg)),
+                 :role (.name (.getRole arg))}
+              (and (.getEntity arg)
+                   (instance? Acl$DatasetAclEntity (.getEntity arg)))
+                {:datasetAclEntity (DatasetAclEntity-to-edn (.getEntity arg))}
+              (and (.getEntity arg) (instance? Acl$View (.getEntity arg)))
+                {:view (View-to-edn (.getEntity arg))}
+              (and (.getEntity arg) (instance? Acl$Routine (.getEntity arg)))
+                {:routine (Routine-to-edn (.getEntity arg))}
+              :else (throw (clojure.core/ex-info
+                             "failed to match edn for static-factory cond body"
+                             {:key :gcp.bigquery/Acl, :arg arg})))]
+      (global/strict! :gcp.bigquery/Acl res :to-edn)
+      res)))
 
 (def schema
   [:or

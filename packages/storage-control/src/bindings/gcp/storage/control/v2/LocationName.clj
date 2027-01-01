@@ -4,13 +4,16 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.storage.control.v2.LocationName"
    :gcp.dev/certification
-     {:base-seed 1798410824070
+     {:base-seed 1798637270736
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410824070 :standard 1798410824071 :stress 1798410824072}
+        {:smoke 1798637270736 :standard 1798637270737 :stress 1798637270738}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:33:47.769953432Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:50.742361431Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 LocationName LocationName$Builder]))
 
@@ -27,13 +30,13 @@
 
 (defn to-edn
   [^LocationName arg]
-  {:post [(global/strict! :gcp.storage.control.v2/LocationName % :to-edn)]}
   (when arg
-    (cond-> {:location (.getLocation arg), :project (.getProject arg)}
-      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getFieldValuesMap arg))))))
+    (let [res (cond-> {:location (.getLocation arg), :project (.getProject arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg))))]
+      (global/strict! :gcp.storage.control.v2/LocationName res :to-edn)
+      res)))
 
 (def schema
   [:map

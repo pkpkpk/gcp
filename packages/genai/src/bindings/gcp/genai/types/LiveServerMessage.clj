@@ -4,13 +4,14 @@
    :file-git-sha "5ffcf2b20c95bf7cd84070700383b105e849d7a3"
    :fqcn "com.google.genai.types.LiveServerMessage"
    :gcp.dev/certification
-     {:base-seed 1798406639329
+     {:base-seed 1798637247487
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406639329 :standard 1798406639330 :stress 1798406639331}
+        {:smoke 1798637247487 :standard 1798637247488 :stress 1798637247489}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:24:02.566370716Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:27.881210994Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.LiveServerContent :as LiveServerContent]
             [gcp.genai.types.LiveServerGoAway :as LiveServerGoAway]
             [gcp.genai.types.LiveServerSessionResumptionUpdate :as
@@ -67,48 +68,50 @@
 
 (defn to-edn
   [^LiveServerMessage arg]
-  {:post [(global/strict! :gcp.genai.types/LiveServerMessage % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.goAway arg)) (assoc :goAway
-                                   (when (.isPresent (.goAway arg))
-                                     (LiveServerGoAway/to-edn (.get (.goAway
-                                                                      arg)))))
-      (.isPresent (.serverContent arg))
-        (assoc :serverContent
-          (when (.isPresent (.serverContent arg))
-            (LiveServerContent/to-edn (.get (.serverContent arg)))))
-      (.isPresent (.sessionResumptionUpdate arg))
-        (assoc :sessionResumptionUpdate
-          (when (.isPresent (.sessionResumptionUpdate arg))
-            (LiveServerSessionResumptionUpdate/to-edn
-              (.get (.sessionResumptionUpdate arg)))))
-      (.isPresent (.toolCall arg)) (assoc :toolCall
-                                     (when (.isPresent (.toolCall arg))
-                                       (LiveServerToolCall/to-edn
-                                         (.get (.toolCall arg)))))
-      (.isPresent (.toolCallCancellation arg))
-        (assoc :toolCallCancellation
-          (when (.isPresent (.toolCallCancellation arg))
-            (LiveServerToolCallCancellation/to-edn (.get (.toolCallCancellation
-                                                           arg)))))
-      (.isPresent (.setupComplete arg))
-        (assoc :upComplete
-          (when (.isPresent (.setupComplete arg))
-            (LiveServerSetupComplete/to-edn (.get (.setupComplete arg)))))
-      (.isPresent (.usageMetadata arg))
-        (assoc :usageMetadata
-          (when (.isPresent (.usageMetadata arg))
-            (UsageMetadata/to-edn (.get (.usageMetadata arg)))))
-      (.isPresent (.voiceActivity arg))
-        (assoc :voiceActivity
-          (when (.isPresent (.voiceActivity arg))
-            (VoiceActivity/to-edn (.get (.voiceActivity arg)))))
-      (.isPresent (.voiceActivityDetectionSignal arg))
-        (assoc :voiceActivityDetectionSignal
-          (when (.isPresent (.voiceActivityDetectionSignal arg))
-            (VoiceActivityDetectionSignal/to-edn
-              (.get (.voiceActivityDetectionSignal arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.goAway arg)) (assoc :goAway
+                                             (when (.isPresent (.goAway arg))
+                                               (LiveServerGoAway/to-edn
+                                                 (.get (.goAway arg)))))
+                (.isPresent (.serverContent arg))
+                  (assoc :serverContent
+                    (when (.isPresent (.serverContent arg))
+                      (LiveServerContent/to-edn (.get (.serverContent arg)))))
+                (.isPresent (.sessionResumptionUpdate arg))
+                  (assoc :sessionResumptionUpdate
+                    (when (.isPresent (.sessionResumptionUpdate arg))
+                      (LiveServerSessionResumptionUpdate/to-edn
+                        (.get (.sessionResumptionUpdate arg)))))
+                (.isPresent (.toolCall arg))
+                  (assoc :toolCall
+                    (when (.isPresent (.toolCall arg))
+                      (LiveServerToolCall/to-edn (.get (.toolCall arg)))))
+                (.isPresent (.toolCallCancellation arg))
+                  (assoc :toolCallCancellation
+                    (when (.isPresent (.toolCallCancellation arg))
+                      (LiveServerToolCallCancellation/to-edn
+                        (.get (.toolCallCancellation arg)))))
+                (.isPresent (.setupComplete arg))
+                  (assoc :upComplete
+                    (when (.isPresent (.setupComplete arg))
+                      (LiveServerSetupComplete/to-edn (.get (.setupComplete
+                                                              arg)))))
+                (.isPresent (.usageMetadata arg))
+                  (assoc :usageMetadata
+                    (when (.isPresent (.usageMetadata arg))
+                      (UsageMetadata/to-edn (.get (.usageMetadata arg)))))
+                (.isPresent (.voiceActivity arg))
+                  (assoc :voiceActivity
+                    (when (.isPresent (.voiceActivity arg))
+                      (VoiceActivity/to-edn (.get (.voiceActivity arg)))))
+                (.isPresent (.voiceActivityDetectionSignal arg))
+                  (assoc :voiceActivityDetectionSignal
+                    (when (.isPresent (.voiceActivityDetectionSignal arg))
+                      (VoiceActivityDetectionSignal/to-edn
+                        (.get (.voiceActivityDetectionSignal arg))))))]
+      (global/strict! :gcp.genai.types/LiveServerMessage res :to-edn)
+      res)))
 
 (def schema
   [:map

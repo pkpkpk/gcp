@@ -5,13 +5,16 @@
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.iam.v3.PolicyBinding"
    :gcp.dev/certification
-     {:base-seed 1798407296907
+     {:base-seed 1798637260660
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407296907 :standard 1798407296908 :stress 1798407296909}
+        {:smoke 1798637260660 :standard 1798637260661 :stress 1798637260662}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:34:59.365706589Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:40.697215292Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   seq simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.foreign.com.google.type :as type]
             [gcp.global :as global])
@@ -99,9 +102,8 @@
   (global/strict! :gcp.iam-policy.v3/PolicyBinding arg :from-edn)
   (let [builder (PolicyBinding/newBuilder)]
     (when (seq (get arg :annotations))
-      (.putAllAnnotations
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :annotations))))
+      (.putAllAnnotations builder
+                          (global/stringify-keys (get arg :annotations))))
     (when (some? (get arg :condition))
       (.setCondition builder (type/Expr-from-edn (get arg :condition))))
     (when (some? (get arg :createTime))
@@ -127,34 +129,39 @@
 
 (defn to-edn
   [^PolicyBinding arg]
-  {:post [(global/strict! :gcp.iam-policy.v3/PolicyBinding % :to-edn)]}
   (when arg
-    (cond-> {:policy (.getPolicy arg), :target (Target-to-edn (.getTarget arg))}
-      (seq (.getAnnotationsMap arg))
-        (assoc :annotations
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getAnnotationsMap arg)))
-      (.hasCondition arg) (assoc :condition
-                            (type/Expr-to-edn (.getCondition arg)))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (some->> (.getDisplayName arg)
-               (not= ""))
-        (assoc :displayName (.getDisplayName arg))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.getPolicyKind arg) (assoc :policyKind (.name (.getPolicyKind arg)))
-      (some->> (.getPolicyUid arg)
-               (not= ""))
-        (assoc :policyUid (.getPolicyUid arg))
-      (some->> (.getUid arg)
-               (not= ""))
-        (assoc :uid (.getUid arg))
-      (.hasUpdateTime arg)
-        (assoc :updateTime (protobuf/Timestamp-to-edn (.getUpdateTime arg))))))
+    (let [res (cond-> {:policy (.getPolicy arg),
+                       :target (Target-to-edn (.getTarget arg))}
+                (seq (.getAnnotationsMap arg)) (assoc :annotations
+                                                 (global/keywordize-keys
+                                                   (.getAnnotationsMap arg)))
+                (.hasCondition arg) (assoc :condition
+                                      (type/Expr-to-edn (.getCondition arg)))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (some->> (.getDisplayName arg)
+                         (not= ""))
+                  (assoc :displayName (.getDisplayName arg))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.getPolicyKind arg) (assoc :policyKind
+                                       (.name (.getPolicyKind arg)))
+                (some->> (.getPolicyUid arg)
+                         (not= ""))
+                  (assoc :policyUid (.getPolicyUid arg))
+                (some->> (.getUid arg)
+                         (not= ""))
+                  (assoc :uid (.getUid arg))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg))))]
+      (global/strict! :gcp.iam-policy.v3/PolicyBinding res :to-edn)
+      res)))
 
 (def schema
   [:map

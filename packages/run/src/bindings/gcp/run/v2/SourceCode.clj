@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.SourceCode"
    :gcp.dev/certification
-     {:base-seed 1798408293943
+     {:base-seed 1798637206814
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408293943 :standard 1798408293944 :stress 1798408293945}
+        {:smoke 1798637206814 :standard 1798637206815 :stress 1798637206816}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:51:37.088007Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.839689929Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let long
+                   mapv seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 SourceCode SourceCode$Builder
             SourceCode$CloudStorageSource SourceCode$CloudStorageSource$Builder
@@ -155,18 +158,21 @@
 
 (defn to-edn
   [^SourceCode arg]
-  {:post [(global/strict! :gcp.run.v2/SourceCode % :to-edn)]}
   (when arg
-    (let [res (cond-> {})
-          res (case (.name (.getSourceTypeCase arg))
-                "CLOUD_STORAGE_SOURCE" (assoc res
-                                         :cloudStorageSource
-                                           (CloudStorageSource-to-edn
-                                             (.getCloudStorageSource arg)))
-                "INLINED_SOURCE" (assoc res
-                                   :inlinedSource (InlinedSource-to-edn
-                                                    (.getInlinedSource arg)))
+    (let [res (let [res (cond-> {})
+                    res (case (.name (.getSourceTypeCase arg))
+                          "CLOUD_STORAGE_SOURCE" (assoc res
+                                                   :cloudStorageSource
+                                                     (CloudStorageSource-to-edn
+                                                       (.getCloudStorageSource
+                                                         arg)))
+                          "INLINED_SOURCE" (assoc res
+                                             :inlinedSource
+                                               (InlinedSource-to-edn
+                                                 (.getInlinedSource arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.run.v2/SourceCode res :to-edn)
       res)))
 
 (def schema

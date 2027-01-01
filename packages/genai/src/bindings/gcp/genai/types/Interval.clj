@@ -5,13 +5,15 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.Interval"
    :gcp.dev/certification
-     {:base-seed 1798405532588
+     {:base-seed 1798637223357
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405532588 :standard 1798405532589 :stress 1798405532590}
+        {:smoke 1798637223357 :standard 1798637223358 :stress 1798637223359}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:05:34.826562808Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.362791920Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get instance? let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Interval Interval$Builder]))
 
@@ -35,15 +37,17 @@
 
 (defn to-edn
   [^Interval arg]
-  {:post [(global/strict! :gcp.genai.types/Interval % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.endTime arg)) (assoc :endTime
-                                    (when (.isPresent (.endTime arg))
-                                      (.get (.endTime arg))))
-      (.isPresent (.startTime arg)) (assoc :startTime
-                                      (when (.isPresent (.startTime arg))
-                                        (.get (.startTime arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.endTime arg)) (assoc :endTime
+                                              (when (.isPresent (.endTime arg))
+                                                (.get (.endTime arg))))
+                (.isPresent (.startTime arg)) (assoc :startTime
+                                                (when (.isPresent (.startTime
+                                                                    arg))
+                                                  (.get (.startTime arg)))))]
+      (global/strict! :gcp.genai.types/Interval res :to-edn)
+      res)))
 
 (def schema
   [:map

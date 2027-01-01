@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GoogleTypeDate"
    :gcp.dev/certification
-     {:base-seed 1798405949563
+     {:base-seed 1798637230388
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405949563 :standard 1798405949564 :stress 1798405949565}
+        {:smoke 1798637230388 :standard 1798637230389 :stress 1798637230390}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:12:31.764342841Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:10.391711237Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types GoogleTypeDate GoogleTypeDate$Builder]))
 
@@ -28,15 +29,18 @@
 
 (defn to-edn
   [^GoogleTypeDate arg]
-  {:post [(global/strict! :gcp.genai.types/GoogleTypeDate % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.day arg))
-        (assoc :day (when (.isPresent (.day arg)) (.get (.day arg))))
-      (.isPresent (.month arg))
-        (assoc :month (when (.isPresent (.month arg)) (.get (.month arg))))
-      (.isPresent (.year arg))
-        (assoc :year (when (.isPresent (.year arg)) (.get (.year arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.day arg))
+                  (assoc :day (when (.isPresent (.day arg)) (.get (.day arg))))
+                (.isPresent (.month arg)) (assoc :month
+                                            (when (.isPresent (.month arg))
+                                              (.get (.month arg))))
+                (.isPresent (.year arg)) (assoc :year
+                                           (when (.isPresent (.year arg))
+                                             (.get (.year arg)))))]
+      (global/strict! :gcp.genai.types/GoogleTypeDate res :to-edn)
+      res)))
 
 (def schema
   [:map

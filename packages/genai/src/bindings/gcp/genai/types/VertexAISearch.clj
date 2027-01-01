@@ -5,13 +5,15 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.VertexAISearch"
    :gcp.dev/certification
-     {:base-seed 1798405283235
+     {:base-seed 1798637219800
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405283235 :standard 1798405283236 :stress 1798405283237}
+        {:smoke 1798637219800 :standard 1798637219801 :stress 1798637219802}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:25.438897619Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.807425975Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv seq some? when])
   (:require [gcp.genai.types.VertexAISearchDataStoreSpec :as
              VertexAISearchDataStoreSpec]
             [gcp.global :as global])
@@ -37,24 +39,29 @@
 
 (defn to-edn
   [^VertexAISearch arg]
-  {:post [(global/strict! :gcp.genai.types/VertexAISearch % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.dataStoreSpecs arg))
-        (assoc :dataStoreSpecs
-          (when (.isPresent (.dataStoreSpecs arg))
-            (mapv VertexAISearchDataStoreSpec/to-edn
-              (.get (.dataStoreSpecs arg)))))
-      (.isPresent (.datastore arg)) (assoc :datastore
-                                      (when (.isPresent (.datastore arg))
-                                        (.get (.datastore arg))))
-      (.isPresent (.engine arg))
-        (assoc :engine (when (.isPresent (.engine arg)) (.get (.engine arg))))
-      (.isPresent (.filter arg))
-        (assoc :filter (when (.isPresent (.filter arg)) (.get (.filter arg))))
-      (.isPresent (.maxResults arg)) (assoc :maxResults
-                                       (when (.isPresent (.maxResults arg))
-                                         (.get (.maxResults arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.dataStoreSpecs arg))
+                  (assoc :dataStoreSpecs
+                    (when (.isPresent (.dataStoreSpecs arg))
+                      (mapv VertexAISearchDataStoreSpec/to-edn
+                        (.get (.dataStoreSpecs arg)))))
+                (.isPresent (.datastore arg)) (assoc :datastore
+                                                (when (.isPresent (.datastore
+                                                                    arg))
+                                                  (.get (.datastore arg))))
+                (.isPresent (.engine arg)) (assoc :engine
+                                             (when (.isPresent (.engine arg))
+                                               (.get (.engine arg))))
+                (.isPresent (.filter arg)) (assoc :filter
+                                             (when (.isPresent (.filter arg))
+                                               (.get (.filter arg))))
+                (.isPresent (.maxResults arg)) (assoc :maxResults
+                                                 (when (.isPresent (.maxResults
+                                                                     arg))
+                                                   (.get (.maxResults arg)))))]
+      (global/strict! :gcp.genai.types/VertexAISearch res :to-edn)
+      res)))
 
 (def schema
   [:map

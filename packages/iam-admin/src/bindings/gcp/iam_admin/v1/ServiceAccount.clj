@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.ServiceAccount"
    :gcp.dev/certification
-     {:base-seed 1798407084160
+     {:base-seed 1798637256496
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798407084160 :standard 1798407084161 :stress 1798407084162}
+        {:smoke 1798637256496 :standard 1798637256497 :stress 1798637256498}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:31:26.870282760Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:36.500977273Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 ServiceAccount ServiceAccount$Builder]))
 
@@ -39,31 +41,32 @@
 
 (defn to-edn
   [^ServiceAccount arg]
-  {:post [(global/strict! :gcp.iam-admin.v1/ServiceAccount % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getDescription arg)
-               (not= ""))
-        (assoc :description (.getDescription arg))
-      (.getDisabled arg) (assoc :disabled (.getDisabled arg))
-      (some->> (.getDisplayName arg)
-               (not= ""))
-        (assoc :displayName (.getDisplayName arg))
-      (some->> (.getEmail arg)
-               (not= ""))
-        (assoc :email (.getEmail arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (some->> (.getOauth2ClientId arg)
-               (not= ""))
-        (assoc :oauth2ClientId (.getOauth2ClientId arg))
-      (some->> (.getProjectId arg)
-               (not= ""))
-        (assoc :projectId (.getProjectId arg))
-      (some->> (.getUniqueId arg)
-               (not= ""))
-        (assoc :uniqueId (.getUniqueId arg)))))
+    (let [res (cond-> {}
+                (some->> (.getDescription arg)
+                         (not= ""))
+                  (assoc :description (.getDescription arg))
+                (.getDisabled arg) (assoc :disabled (.getDisabled arg))
+                (some->> (.getDisplayName arg)
+                         (not= ""))
+                  (assoc :displayName (.getDisplayName arg))
+                (some->> (.getEmail arg)
+                         (not= ""))
+                  (assoc :email (.getEmail arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (some->> (.getOauth2ClientId arg)
+                         (not= ""))
+                  (assoc :oauth2ClientId (.getOauth2ClientId arg))
+                (some->> (.getProjectId arg)
+                         (not= ""))
+                  (assoc :projectId (.getProjectId arg))
+                (some->> (.getUniqueId arg)
+                         (not= ""))
+                  (assoc :uniqueId (.getUniqueId arg)))]
+      (global/strict! :gcp.iam-admin.v1/ServiceAccount res :to-edn)
+      res)))
 
 (def schema
   [:map

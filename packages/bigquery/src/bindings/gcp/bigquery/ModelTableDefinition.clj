@@ -5,13 +5,16 @@
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.ModelTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1798404820298
+     {:base-seed 1798637185449
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404820298 :standard 1798404820299 :stress 1798404820300}
+        {:smoke 1798637185449 :standard 1798637185450 :stress 1798637185451}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:42.253604861Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:25.700979221Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= some->> some?
+                   when])
   (:require [gcp.bigquery.Schema :as Schema]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery ModelTableDefinition
@@ -31,14 +34,16 @@
 
 (defn to-edn
   [^ModelTableDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/ModelTableDefinition % :to-edn)]}
   (when arg
-    (cond-> {:type "MODEL"}
-      (some->> (.getLocation arg)
-               (not= ""))
-        (assoc :location (.getLocation arg))
-      (.getNumBytes arg) (assoc :numBytes (.getNumBytes arg))
-      (.getSchema arg) (assoc :schema (Schema/to-edn (.getSchema arg))))))
+    (let [res (cond-> {:type "MODEL"}
+                (some->> (.getLocation arg)
+                         (not= ""))
+                  (assoc :location (.getLocation arg))
+                (.getNumBytes arg) (assoc :numBytes (.getNumBytes arg))
+                (.getSchema arg) (assoc :schema
+                                   (Schema/to-edn (.getSchema arg))))]
+      (global/strict! :gcp.bigquery/ModelTableDefinition res :to-edn)
+      res)))
 
 (def schema
   [:map

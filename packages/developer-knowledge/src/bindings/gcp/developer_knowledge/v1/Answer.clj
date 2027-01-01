@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.developers.knowledge.v1.Answer"
    :gcp.dev/certification
-     {:base-seed 1798405058065
+     {:base-seed 1798637255300
       :manifest "048ee4b0-fd83-5119-bc12-9fa0ae8c6ef5"
       :passed-stages
-        {:smoke 1798405058065 :standard 1798405058066 :stress 1798405058067}
+        {:smoke 1798637255300 :standard 1798637255301 :stress 1798637255302}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:57:40.310251990Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:35.322703386Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get int let
+                   mapv not= seq some->> some? when])
   (:require [gcp.developer-knowledge.v1.DocumentChunk :as DocumentChunk]
             [gcp.global :as global])
   (:import [com.google.developers.knowledge.v1 Answer Answer$AnswerCitation
@@ -203,17 +206,19 @@
 
 (defn to-edn
   [^Answer arg]
-  {:post [(global/strict! :gcp.developer-knowledge.v1/Answer % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getAnswerText arg)
-               (not= ""))
-        (assoc :answerText (.getAnswerText arg))
-      (seq (.getCitationsList arg))
-        (assoc :citations (mapv AnswerCitation-to-edn (.getCitationsList arg)))
-      (seq (.getReferencesList arg)) (assoc :references
-                                       (mapv AnswerReference-to-edn
-                                         (.getReferencesList arg))))))
+    (let [res (cond-> {}
+                (some->> (.getAnswerText arg)
+                         (not= ""))
+                  (assoc :answerText (.getAnswerText arg))
+                (seq (.getCitationsList arg)) (assoc :citations
+                                                (mapv AnswerCitation-to-edn
+                                                  (.getCitationsList arg)))
+                (seq (.getReferencesList arg)) (assoc :references
+                                                 (mapv AnswerReference-to-edn
+                                                   (.getReferencesList arg))))]
+      (global/strict! :gcp.developer-knowledge.v1/Answer res :to-edn)
+      res)))
 
 (def schema
   [:map

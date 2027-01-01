@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.GetNpmPackageRequest"
    :gcp.dev/certification
-     {:base-seed 1798404283109
+     {:base-seed 1798637251974
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404283109 :standard 1798404283110 :stress 1798404283111}
+        {:smoke 1798637251974 :standard 1798637251975 :stress 1798637251976}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:44:44.489299747Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:31.976935024Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 GetNpmPackageRequest
             GetNpmPackageRequest$Builder]))
@@ -27,10 +28,12 @@
 
 (defn to-edn
   [^GetNpmPackageRequest arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/GetNpmPackageRequest
-                          %
-                          :to-edn)]}
-  (when arg (cond-> {:name (.getName arg)})))
+  (when arg
+    (let [res (cond-> {:name (.getName arg)})]
+      (global/strict! :gcp.artifact-registry.v1/GetNpmPackageRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

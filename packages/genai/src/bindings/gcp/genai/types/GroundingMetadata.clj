@@ -4,13 +4,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GroundingMetadata"
    :gcp.dev/certification
-     {:base-seed 1798405829657
+     {:base-seed 1798637228650
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405829657 :standard 1798405829658 :stress 1798405829659}
+        {:smoke 1798637228650 :standard 1798637228651 :stress 1798637228652}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:10:32.181758443Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.744228910Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.GroundingChunk :as GroundingChunk]
             [gcp.genai.types.GroundingMetadataSourceFlaggingUri :as
              GroundingMetadataSourceFlaggingUri]
@@ -60,46 +61,49 @@
 
 (defn to-edn
   [^GroundingMetadata arg]
-  {:post [(global/strict! :gcp.genai.types/GroundingMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.googleMapsWidgetContextToken arg))
-        (assoc :googleMapsWidgetContextToken
-          (when (.isPresent (.googleMapsWidgetContextToken arg))
-            (.get (.googleMapsWidgetContextToken arg))))
-      (.isPresent (.groundingChunks arg))
-        (assoc :groundingChunks
-          (when (.isPresent (.groundingChunks arg))
-            (mapv GroundingChunk/to-edn (.get (.groundingChunks arg)))))
-      (.isPresent (.groundingSupports arg))
-        (assoc :groundingSupports
-          (when (.isPresent (.groundingSupports arg))
-            (mapv GroundingSupport/to-edn (.get (.groundingSupports arg)))))
-      (.isPresent (.imageSearchQueries arg))
-        (assoc :imageSearchQueries
-          (when (.isPresent (.imageSearchQueries arg))
-            (seq (.get (.imageSearchQueries arg)))))
-      (.isPresent (.retrievalMetadata arg))
-        (assoc :retrievalMetadata
-          (when (.isPresent (.retrievalMetadata arg))
-            (RetrievalMetadata/to-edn (.get (.retrievalMetadata arg)))))
-      (.isPresent (.retrievalQueries arg))
-        (assoc :retrievalQueries
-          (when (.isPresent (.retrievalQueries arg))
-            (seq (.get (.retrievalQueries arg)))))
-      (.isPresent (.searchEntryPoint arg))
-        (assoc :searchEntryPoint
-          (when (.isPresent (.searchEntryPoint arg))
-            (SearchEntryPoint/to-edn (.get (.searchEntryPoint arg)))))
-      (.isPresent (.sourceFlaggingUris arg))
-        (assoc :sourceFlaggingUris
-          (when (.isPresent (.sourceFlaggingUris arg))
-            (mapv GroundingMetadataSourceFlaggingUri/to-edn
-              (.get (.sourceFlaggingUris arg)))))
-      (.isPresent (.webSearchQueries arg))
-        (assoc :webSearchQueries
-          (when (.isPresent (.webSearchQueries arg))
-            (seq (.get (.webSearchQueries arg))))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.googleMapsWidgetContextToken arg))
+                (assoc :googleMapsWidgetContextToken
+                  (when (.isPresent (.googleMapsWidgetContextToken arg))
+                    (.get (.googleMapsWidgetContextToken arg))))
+              (.isPresent (.groundingChunks arg))
+                (assoc :groundingChunks
+                  (when (.isPresent (.groundingChunks arg))
+                    (mapv GroundingChunk/to-edn (.get (.groundingChunks arg)))))
+              (.isPresent (.groundingSupports arg))
+                (assoc :groundingSupports
+                  (when (.isPresent (.groundingSupports arg))
+                    (mapv GroundingSupport/to-edn
+                      (.get (.groundingSupports arg)))))
+              (.isPresent (.imageSearchQueries arg))
+                (assoc :imageSearchQueries
+                  (when (.isPresent (.imageSearchQueries arg))
+                    (seq (.get (.imageSearchQueries arg)))))
+              (.isPresent (.retrievalMetadata arg))
+                (assoc :retrievalMetadata
+                  (when (.isPresent (.retrievalMetadata arg))
+                    (RetrievalMetadata/to-edn (.get (.retrievalMetadata arg)))))
+              (.isPresent (.retrievalQueries arg))
+                (assoc :retrievalQueries
+                  (when (.isPresent (.retrievalQueries arg))
+                    (seq (.get (.retrievalQueries arg)))))
+              (.isPresent (.searchEntryPoint arg))
+                (assoc :searchEntryPoint
+                  (when (.isPresent (.searchEntryPoint arg))
+                    (SearchEntryPoint/to-edn (.get (.searchEntryPoint arg)))))
+              (.isPresent (.sourceFlaggingUris arg))
+                (assoc :sourceFlaggingUris
+                  (when (.isPresent (.sourceFlaggingUris arg))
+                    (mapv GroundingMetadataSourceFlaggingUri/to-edn
+                      (.get (.sourceFlaggingUris arg)))))
+              (.isPresent (.webSearchQueries arg))
+                (assoc :webSearchQueries
+                  (when (.isPresent (.webSearchQueries arg))
+                    (seq (.get (.webSearchQueries arg))))))]
+      (global/strict! :gcp.genai.types/GroundingMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "3608a7545e1fa9b1094ae19c3397e292e4d43982"
    :fqcn "com.google.cloud.run.v2.Condition"
    :gcp.dev/certification
-     {:base-seed 1798408251190
+     {:base-seed 1798637206303
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408251190 :standard 1798408251191 :stress 1798408251192}
+        {:smoke 1798637206303 :standard 1798637206304 :stress 1798637206305}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:50:53.880237572Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.332293160Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.run.v2 Condition Condition$Builder
@@ -144,29 +147,36 @@
 
 (defn to-edn
   [^Condition arg]
-  {:post [(global/strict! :gcp.run.v2/Condition % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (.hasLastTransitionTime arg) (assoc :lastTransitionTime
-                                               (protobuf/Timestamp-to-edn
-                                                 (.getLastTransitionTime arg)))
-                (some->> (.getMessage arg)
-                         (not= ""))
-                  (assoc :message (.getMessage arg))
-                (.getSeverity arg) (assoc :severity (.name (.getSeverity arg)))
-                (.getState arg) (assoc :state (.name (.getState arg)))
-                (some->> (.getType arg)
-                         (not= ""))
-                  (assoc :type (.getType arg)))
-          res (case (.name (.getReasonsCase arg))
-                "EXECUTION_REASON"
-                  (assoc res :executionReason (.name (.getExecutionReason arg)))
-                "INSTANCE_REASON"
-                  (assoc res :instanceReason (.name (.getInstanceReason arg)))
-                "REASON" (assoc res :reason (.name (.getReason arg)))
-                "REVISION_REASON"
-                  (assoc res :revisionReason (.name (.getRevisionReason arg)))
+    (let [res (let [res (cond-> {}
+                          (.hasLastTransitionTime arg)
+                            (assoc :lastTransitionTime
+                              (protobuf/Timestamp-to-edn (.getLastTransitionTime
+                                                           arg)))
+                          (some->> (.getMessage arg)
+                                   (not= ""))
+                            (assoc :message (.getMessage arg))
+                          (.getSeverity arg) (assoc :severity
+                                               (.name (.getSeverity arg)))
+                          (.getState arg) (assoc :state (.name (.getState arg)))
+                          (some->> (.getType arg)
+                                   (not= ""))
+                            (assoc :type (.getType arg)))
+                    res (case (.name (.getReasonsCase arg))
+                          "EXECUTION_REASON" (assoc res
+                                               :executionReason
+                                                 (.name (.getExecutionReason
+                                                          arg)))
+                          "INSTANCE_REASON"
+                            (assoc res
+                              :instanceReason (.name (.getInstanceReason arg)))
+                          "REASON" (assoc res :reason (.name (.getReason arg)))
+                          "REVISION_REASON"
+                            (assoc res
+                              :revisionReason (.name (.getRevisionReason arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.run.v2/Condition res :to-edn)
       res)))
 
 (def schema

@@ -5,13 +5,16 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.decisions.ScoreQuestion"
    :gcp.dev/certification
-     {:base-seed 1798406118355
+     {:base-seed 1798637237892
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406118355 :standard 1798406118356 :stress 1798406118357}
+        {:smoke 1798637237892 :standard 1798637237893 :stress 1798637237894}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:15:20.723918779Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:17.942290407Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq some->> some?
+                   when])
   (:require [gcp.genai.gaos.models.decisions.ScoreQuestionInstructions :as
              ScoreQuestionInstructions]
             [gcp.global :as global])
@@ -34,18 +37,19 @@
 
 (defn to-edn
   [^ScoreQuestion arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.decisions/ScoreQuestion
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:criteria (when (.isPresent (.criteria arg))
-                         (seq (.get (.criteria arg)))),
-             :instructions (when (.isPresent (.instructions arg))
-                             (ScoreQuestionInstructions/to-edn
-                               (.get (.instructions arg))))}
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg)))))
+    (let [res (cond-> {:criteria (when (.isPresent (.criteria arg))
+                                   (seq (.get (.criteria arg)))),
+                       :instructions (when (.isPresent (.instructions arg))
+                                       (ScoreQuestionInstructions/to-edn
+                                         (.get (.instructions arg))))}
+                (some->> (.type arg)
+                         (not= ""))
+                  (assoc :type (.type arg)))]
+      (global/strict! :gcp.genai.gaos.models.decisions/ScoreQuestion
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.iam.credentials.v1.SignBlobResponse"
    :gcp.dev/certification
-     {:base-seed 1798407259976
+     {:base-seed 1798637258912
       :manifest "21899321-1b05-5410-81cc-6cf12d289606"
       :passed-stages
-        {:smoke 1798407259976 :standard 1798407259977 :stress 1798407259978}
+        {:smoke 1798637258912 :standard 1798637258913 :stress 1798637258914}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:34:22.436309858Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:38.930447550Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.iam.credentials.v1 SignBlobResponse
@@ -31,14 +33,16 @@
 
 (defn to-edn
   [^SignBlobResponse arg]
-  {:post [(global/strict! :gcp.iam-credentials.v1/SignBlobResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getKeyId arg)
-               (not= ""))
-        (assoc :keyId (.getKeyId arg))
-      (.getSignedBlob arg)
-        (assoc :signedBlob (protobuf/ByteString-to-edn (.getSignedBlob arg))))))
+    (let [res (cond-> {}
+                (some->> (.getKeyId arg)
+                         (not= ""))
+                  (assoc :keyId (.getKeyId arg))
+                (.getSignedBlob arg) (assoc :signedBlob
+                                       (protobuf/ByteString-to-edn
+                                         (.getSignedBlob arg))))]
+      (global/strict! :gcp.iam-credentials.v1/SignBlobResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

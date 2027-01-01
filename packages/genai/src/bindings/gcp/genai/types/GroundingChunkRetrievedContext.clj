@@ -5,13 +5,15 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GroundingChunkRetrievedContext"
    :gcp.dev/certification
-     {:base-seed 1798405802524
+     {:base-seed 1798637228252
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405802524 :standard 1798405802525 :stress 1798405802526}
+        {:smoke 1798637228252 :standard 1798637228253 :stress 1798637228254}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:10:04.908365782Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.278039129Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv seq some? when])
   (:require [gcp.genai.types.GroundingChunkCustomMetadata :as
              GroundingChunkCustomMetadata]
             [gcp.genai.types.RagChunk :as RagChunk]
@@ -45,39 +47,44 @@
 
 (defn to-edn
   [^GroundingChunkRetrievedContext arg]
-  {:post [(global/strict! :gcp.genai.types/GroundingChunkRetrievedContext
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.customMetadata arg))
-        (assoc :customMetadata
-          (when (.isPresent (.customMetadata arg))
-            (mapv GroundingChunkCustomMetadata/to-edn
-              (.get (.customMetadata arg)))))
-      (.isPresent (.documentName arg)) (assoc :documentName
-                                         (when (.isPresent (.documentName arg))
-                                           (.get (.documentName arg))))
-      (.isPresent (.fileSearchStore arg)) (assoc :fileSearchStore
-                                            (when (.isPresent (.fileSearchStore
-                                                                arg))
-                                              (.get (.fileSearchStore arg))))
-      (.isPresent (.mediaId arg)) (assoc :mediaId
-                                    (when (.isPresent (.mediaId arg))
-                                      (.get (.mediaId arg))))
-      (.isPresent (.pageNumber arg)) (assoc :pageNumber
-                                       (when (.isPresent (.pageNumber arg))
-                                         (.get (.pageNumber arg))))
-      (.isPresent (.ragChunk arg)) (assoc :ragChunk
-                                     (when (.isPresent (.ragChunk arg))
-                                       (RagChunk/to-edn (.get (.ragChunk
-                                                                arg)))))
-      (.isPresent (.text arg))
-        (assoc :text (when (.isPresent (.text arg)) (.get (.text arg))))
-      (.isPresent (.title arg))
-        (assoc :title (when (.isPresent (.title arg)) (.get (.title arg))))
-      (.isPresent (.uri arg))
-        (assoc :uri (when (.isPresent (.uri arg)) (.get (.uri arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.customMetadata arg))
+                (assoc :customMetadata
+                  (when (.isPresent (.customMetadata arg))
+                    (mapv GroundingChunkCustomMetadata/to-edn
+                      (.get (.customMetadata arg)))))
+              (.isPresent (.documentName arg)) (assoc :documentName
+                                                 (when (.isPresent
+                                                         (.documentName arg))
+                                                   (.get (.documentName arg))))
+              (.isPresent (.fileSearchStore arg))
+                (assoc :fileSearchStore
+                  (when (.isPresent (.fileSearchStore arg))
+                    (.get (.fileSearchStore arg))))
+              (.isPresent (.mediaId arg)) (assoc :mediaId
+                                            (when (.isPresent (.mediaId arg))
+                                              (.get (.mediaId arg))))
+              (.isPresent (.pageNumber arg)) (assoc :pageNumber
+                                               (when (.isPresent (.pageNumber
+                                                                   arg))
+                                                 (.get (.pageNumber arg))))
+              (.isPresent (.ragChunk arg)) (assoc :ragChunk
+                                             (when (.isPresent (.ragChunk arg))
+                                               (RagChunk/to-edn (.get (.ragChunk
+                                                                        arg)))))
+              (.isPresent (.text arg))
+                (assoc :text (when (.isPresent (.text arg)) (.get (.text arg))))
+              (.isPresent (.title arg)) (assoc :title
+                                          (when (.isPresent (.title arg))
+                                            (.get (.title arg))))
+              (.isPresent (.uri arg))
+                (assoc :uri (when (.isPresent (.uri arg)) (.get (.uri arg)))))]
+      (global/strict! :gcp.genai.types/GroundingChunkRetrievedContext
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

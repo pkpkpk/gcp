@@ -5,13 +5,15 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.FunctionResponseBlob"
    :gcp.dev/certification
-     {:base-seed 1798405401130
+     {:base-seed 1798637221066
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405401130 :standard 1798405401131 :stress 1798405401132}
+        {:smoke 1798637221066 :standard 1798637221067 :stress 1798637221068}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:03:23.425692528Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:01.095267695Z"}}
+  (:refer-clojure :only
+                  [assoc byte-array cond-> declare defn get let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types FunctionResponseBlob
             FunctionResponseBlob$Builder]))
@@ -30,17 +32,21 @@
 
 (defn to-edn
   [^FunctionResponseBlob arg]
-  {:post [(global/strict! :gcp.genai.types/FunctionResponseBlob % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.data arg))
-        (assoc :data (when (.isPresent (.data arg)) (seq (.get (.data arg)))))
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.mimeType arg)) (assoc :mimeType
-                                     (when (.isPresent (.mimeType arg))
-                                       (.get (.mimeType arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.data arg)) (assoc :data
+                                           (when (.isPresent (.data arg))
+                                             (seq (.get (.data arg)))))
+                (.isPresent (.displayName arg)) (assoc :displayName
+                                                  (when (.isPresent
+                                                          (.displayName arg))
+                                                    (.get (.displayName arg))))
+                (.isPresent (.mimeType arg)) (assoc :mimeType
+                                               (when (.isPresent (.mimeType
+                                                                   arg))
+                                                 (.get (.mimeType arg)))))]
+      (global/strict! :gcp.genai.types/FunctionResponseBlob res :to-edn)
+      res)))
 
 (def schema
   [:map

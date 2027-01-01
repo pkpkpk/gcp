@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.ListSnapshotsRequest"
    :gcp.dev/certification
-     {:base-seed 1798407881004
+     {:base-seed 1798637204171
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407881004 :standard 1798407881005 :stress 1798407881006}
+        {:smoke 1798637204171 :standard 1798637204172 :stress 1798637204173}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:44:51.514099816Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:44.175477270Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 ListSnapshotsRequest
             ListSnapshotsRequest$Builder]))
@@ -31,13 +34,14 @@
 
 (defn to-edn
   [^ListSnapshotsRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/ListSnapshotsRequest % :to-edn)]}
   (when arg
-    (cond-> {:project (.getProject arg)}
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg)))))
+    (let [res (cond-> {:project (.getProject arg)}
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg)))]
+      (global/strict! :gcp.pubsub.v1/ListSnapshotsRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

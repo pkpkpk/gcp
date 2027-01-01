@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.PublishRequest"
    :gcp.dev/certification
-     {:base-seed 1798407848345
+     {:base-seed 1798637204046
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407848345 :standard 1798407848346 :stress 1798407848347}
+        {:smoke 1798637204046 :standard 1798637204047 :stress 1798637204048}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:44:19.786463742Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:44.076446368Z"}}
+  (:refer-clojure :only [cond-> declare defn get let mapv seq some? when])
   (:require [gcp.global :as global]
             [gcp.pubsub.v1.PubsubMessage :as PubsubMessage])
   (:import [com.google.pubsub.v1 PublishRequest PublishRequest$Builder]))
@@ -30,10 +31,12 @@
 
 (defn to-edn
   [^PublishRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/PublishRequest % :to-edn)]}
   (when arg
-    (cond-> {:messages (mapv PubsubMessage/to-edn (.getMessagesList arg)),
-             :topic (.getTopic arg)})))
+    (let [res (cond-> {:messages (mapv PubsubMessage/to-edn
+                                   (.getMessagesList arg)),
+                       :topic (.getTopic arg)})]
+      (global/strict! :gcp.pubsub.v1/PublishRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

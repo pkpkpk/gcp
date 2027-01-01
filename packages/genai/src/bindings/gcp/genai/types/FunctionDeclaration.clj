@@ -5,13 +5,14 @@
    :file-git-sha "a37253910516da0ccd4073f3ff677c8eb2224eff"
    :fqcn "com.google.genai.types.FunctionDeclaration"
    :gcp.dev/certification
-     {:base-seed 1798405516266
+     {:base-seed 1798637223136
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405516266 :standard 1798405516267 :stress 1798405516268}
+        {:smoke 1798637223136 :standard 1798637223137 :stress 1798637223138}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:05:18.641246171Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.223487864Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Behavior :as Behavior]
             [gcp.genai.types.Schema :as Schema]
             [gcp.global :as global])
@@ -41,33 +42,37 @@
 
 (defn to-edn
   [^FunctionDeclaration arg]
-  {:post [(global/strict! :gcp.genai.types/FunctionDeclaration % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.behavior arg)) (assoc :behavior
-                                     (when (.isPresent (.behavior arg))
-                                       (Behavior/to-edn (.get (.behavior
-                                                                arg)))))
-      (.isPresent (.description arg)) (assoc :description
-                                        (when (.isPresent (.description arg))
-                                          (.get (.description arg))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
-      (.isPresent (.parameters arg)) (assoc :parameters
-                                       (when (.isPresent (.parameters arg))
-                                         (Schema/to-edn (.get (.parameters
-                                                                arg)))))
-      (.isPresent (.parametersJsonSchema arg))
-        (assoc :parametersJsonSchema
-          (when (.isPresent (.parametersJsonSchema arg))
-            (.get (.parametersJsonSchema arg))))
-      (.isPresent (.response arg)) (assoc :response
-                                     (when (.isPresent (.response arg))
-                                       (Schema/to-edn (.get (.response arg)))))
-      (.isPresent (.responseJsonSchema arg))
-        (assoc :responseJsonSchema
-          (when (.isPresent (.responseJsonSchema arg))
-            (.get (.responseJsonSchema arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.behavior arg))
+                  (assoc :behavior
+                    (when (.isPresent (.behavior arg))
+                      (Behavior/to-edn (.get (.behavior arg)))))
+                (.isPresent (.description arg)) (assoc :description
+                                                  (when (.isPresent
+                                                          (.description arg))
+                                                    (.get (.description arg))))
+                (.isPresent (.name arg)) (assoc :name
+                                           (when (.isPresent (.name arg))
+                                             (.get (.name arg))))
+                (.isPresent (.parameters arg))
+                  (assoc :parameters
+                    (when (.isPresent (.parameters arg))
+                      (Schema/to-edn (.get (.parameters arg)))))
+                (.isPresent (.parametersJsonSchema arg))
+                  (assoc :parametersJsonSchema
+                    (when (.isPresent (.parametersJsonSchema arg))
+                      (.get (.parametersJsonSchema arg))))
+                (.isPresent (.response arg))
+                  (assoc :response
+                    (when (.isPresent (.response arg))
+                      (Schema/to-edn (.get (.response arg)))))
+                (.isPresent (.responseJsonSchema arg))
+                  (assoc :responseJsonSchema
+                    (when (.isPresent (.responseJsonSchema arg))
+                      (.get (.responseJsonSchema arg)))))]
+      (global/strict! :gcp.genai.types/FunctionDeclaration res :to-edn)
+      res)))
 
 (def schema
   [:map

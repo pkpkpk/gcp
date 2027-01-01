@@ -5,13 +5,16 @@
    :file-git-sha "57129235c894855b12d94a2ea15539e924ce7ad5"
    :fqcn "com.google.cloud.secretmanager.v1.OperationMetadata"
    :gcp.dev/certification
-     {:base-seed 1798408894123
+     {:base-seed 1798637266180
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408894123 :standard 1798408894124 :stress 1798408894125}
+        {:smoke 1798637266180 :standard 1798637266181 :stress 1798637266182}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:01:36.907116463Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:46.188620401Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.secretmanager.v1 OperationMetadata
@@ -93,28 +96,31 @@
 
 (defn to-edn
   [^OperationMetadata arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/OperationMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getApiVersion arg)
-               (not= ""))
-        (assoc :apiVersion (.getApiVersion arg))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (.hasEndTime arg) (assoc :endTime
-                          (protobuf/Timestamp-to-edn (.getEndTime arg)))
-      (.hasProgress arg) (assoc :progress (Progress-to-edn (.getProgress arg)))
-      (.getRequestedCancellation arg) (assoc :requestedCancellation
-                                        (.getRequestedCancellation arg))
-      (some->> (.getStatusMessage arg)
-               (not= ""))
-        (assoc :statusMessage (.getStatusMessage arg))
-      (some->> (.getTarget arg)
-               (not= ""))
-        (assoc :target (.getTarget arg))
-      (some->> (.getVerb arg)
-               (not= ""))
-        (assoc :verb (.getVerb arg)))))
+    (let [res (cond-> {}
+                (some->> (.getApiVersion arg)
+                         (not= ""))
+                  (assoc :apiVersion (.getApiVersion arg))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (.hasEndTime arg)
+                  (assoc :endTime (protobuf/Timestamp-to-edn (.getEndTime arg)))
+                (.hasProgress arg) (assoc :progress
+                                     (Progress-to-edn (.getProgress arg)))
+                (.getRequestedCancellation arg)
+                  (assoc :requestedCancellation (.getRequestedCancellation arg))
+                (some->> (.getStatusMessage arg)
+                         (not= ""))
+                  (assoc :statusMessage (.getStatusMessage arg))
+                (some->> (.getTarget arg)
+                         (not= ""))
+                  (assoc :target (.getTarget arg))
+                (some->> (.getVerb arg)
+                         (not= ""))
+                  (assoc :verb (.getVerb arg)))]
+      (global/strict! :gcp.secretmanager.v1/OperationMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

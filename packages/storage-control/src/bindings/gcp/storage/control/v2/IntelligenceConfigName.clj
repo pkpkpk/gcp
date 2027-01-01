@@ -4,13 +4,16 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.storage.control.v2.IntelligenceConfigName"
    :gcp.dev/certification
-     {:base-seed 1798410738392
+     {:base-seed 1798637270077
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410738392 :standard 1798410738393 :stress 1798410738394}
+        {:smoke 1798637270077 :standard 1798637270078 :stress 1798637270079}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:32:21.933657031Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:50.084181174Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq simple-keyword?
+                   some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 IntelligenceConfigName
             IntelligenceConfigName$Builder
@@ -30,20 +33,21 @@
 
 (defn to-edn
   [^IntelligenceConfigName arg]
-  {:post [(global/strict! :gcp.storage.control.v2/IntelligenceConfigName
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:folder (.getFolder arg), :location (.getLocation arg)}
-      (seq (.getFieldValuesMap arg))
-        (assoc :fieldValuesMap
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getFieldValuesMap arg)))
-      (some->> (.getOrg arg)
-               (not= ""))
-        (assoc :org (.getOrg arg))
-      (some->> (.getProject arg)
-               (not= ""))
-        (assoc :project (.getProject arg)))))
+    (let [res (cond-> {:folder (.getFolder arg), :location (.getLocation arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg)))
+                (some->> (.getOrg arg)
+                         (not= ""))
+                  (assoc :org (.getOrg arg))
+                (some->> (.getProject arg)
+                         (not= ""))
+                  (assoc :project (.getProject arg)))]
+      (global/strict! :gcp.storage.control.v2/IntelligenceConfigName
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

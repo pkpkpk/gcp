@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.StorageSource"
    :gcp.dev/certification
-     {:base-seed 1798408465586
+     {:base-seed 1798637212744
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408465586 :standard 1798408465587 :stress 1798408465588}
+        {:smoke 1798637212744 :standard 1798637212745 :stress 1798637212746}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:54:28.281391396Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:52.748013011Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 StorageSource StorageSource$Builder]))
 
@@ -29,10 +30,11 @@
 
 (defn to-edn
   [^StorageSource arg]
-  {:post [(global/strict! :gcp.run.v2/StorageSource % :to-edn)]}
   (when arg
-    (cond-> {:bucket (.getBucket arg), :object (.getObject arg)}
-      (.getGeneration arg) (assoc :generation (.getGeneration arg)))))
+    (let [res (cond-> {:bucket (.getBucket arg), :object (.getObject arg)}
+                (.getGeneration arg) (assoc :generation (.getGeneration arg)))]
+      (global/strict! :gcp.run.v2/StorageSource res :to-edn)
+      res)))
 
 (def schema
   [:map

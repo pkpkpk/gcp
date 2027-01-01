@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ExternalApiElasticSearchParams"
    :gcp.dev/certification
-     {:base-seed 1798405270711
+     {:base-seed 1798637219664
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405270711 :standard 1798405270712 :stress 1798405270713}
+        {:smoke 1798637219664 :standard 1798637219665 :stress 1798637219666}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:12.893471910Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.668510721Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ExternalApiElasticSearchParams
             ExternalApiElasticSearchParams$Builder]))
@@ -31,20 +32,22 @@
 
 (defn to-edn
   [^ExternalApiElasticSearchParams arg]
-  {:post [(global/strict! :gcp.genai.types/ExternalApiElasticSearchParams
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.index arg))
-        (assoc :index (when (.isPresent (.index arg)) (.get (.index arg))))
-      (.isPresent (.numHits arg)) (assoc :numHits
-                                    (when (.isPresent (.numHits arg))
-                                      (.get (.numHits arg))))
-      (.isPresent (.searchTemplate arg)) (assoc :searchTemplate
-                                           (when (.isPresent (.searchTemplate
-                                                               arg))
-                                             (.get (.searchTemplate arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.index arg)) (assoc :index
+                                            (when (.isPresent (.index arg))
+                                              (.get (.index arg))))
+                (.isPresent (.numHits arg)) (assoc :numHits
+                                              (when (.isPresent (.numHits arg))
+                                                (.get (.numHits arg))))
+                (.isPresent (.searchTemplate arg))
+                  (assoc :searchTemplate
+                    (when (.isPresent (.searchTemplate arg))
+                      (.get (.searchTemplate arg)))))]
+      (global/strict! :gcp.genai.types/ExternalApiElasticSearchParams
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

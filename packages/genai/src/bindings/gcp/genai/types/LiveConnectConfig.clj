@@ -4,13 +4,16 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.LiveConnectConfig"
    :gcp.dev/certification
-     {:base-seed 1798406269249
+     {:base-seed 1798637239439
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406269249 :standard 1798406269250 :stress 1798406269251}
+        {:smoke 1798637239439 :standard 1798637239440 :stress 1798637239441}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:17:52.498497923Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:19.873114281Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn float fn get int let mapv seq
+                   simple-keyword? some? when])
   (:require
     [gcp.genai.types.AudioTranscriptionConfig :as AudioTranscriptionConfig]
     [gcp.genai.types.AvatarConfig :as AvatarConfig]
@@ -55,8 +58,7 @@
                                 (AudioTranscriptionConfig/from-edn
                                   (get arg :inputAudioTranscription))))
     (when (seq (get arg :labels))
-      (.labels builder
-               (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.labels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :maxOutputTokens))
       (.maxOutputTokens builder (int (get arg :maxOutputTokens))))
     (when (some? (get arg :mediaResolution))
@@ -115,100 +117,107 @@
 
 (defn to-edn
   [^LiveConnectConfig arg]
-  {:post [(global/strict! :gcp.genai.types/LiveConnectConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.avatarConfig arg)) (assoc :avatarConfig
-                                         (when (.isPresent (.avatarConfig arg))
-                                           (AvatarConfig/to-edn
-                                             (.get (.avatarConfig arg)))))
-      (.isPresent (.contextWindowCompression arg))
-        (assoc :contextWindowCompression
-          (when (.isPresent (.contextWindowCompression arg))
-            (ContextWindowCompressionConfig/to-edn
-              (.get (.contextWindowCompression arg)))))
-      (.isPresent (.enableAffectiveDialog arg))
-        (assoc :enableAffectiveDialog
-          (when (.isPresent (.enableAffectiveDialog arg))
-            (.get (.enableAffectiveDialog arg))))
-      (.isPresent (.explicitVadSignal arg))
-        (assoc :explicitVadSignal
-          (when (.isPresent (.explicitVadSignal arg))
-            (.get (.explicitVadSignal arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.inputAudioTranscription arg))
-        (assoc :inputAudioTranscription
-          (when (.isPresent (.inputAudioTranscription arg))
-            (AudioTranscriptionConfig/to-edn (.get (.inputAudioTranscription
-                                                     arg)))))
-      (.isPresent (.labels arg))
-        (assoc :labels
-          (when (.isPresent (.labels arg))
-            (into {} (map (fn [[k v]] [(keyword k) v])) (.get (.labels arg)))))
-      (.isPresent (.maxOutputTokens arg)) (assoc :maxOutputTokens
-                                            (when (.isPresent (.maxOutputTokens
-                                                                arg))
-                                              (.get (.maxOutputTokens arg))))
-      (.isPresent (.mediaResolution arg))
-        (assoc :mediaResolution
-          (when (.isPresent (.mediaResolution arg))
-            (MediaResolution/to-edn (.get (.mediaResolution arg)))))
-      (.isPresent (.outputAudioTranscription arg))
-        (assoc :outputAudioTranscription
-          (when (.isPresent (.outputAudioTranscription arg))
-            (AudioTranscriptionConfig/to-edn (.get (.outputAudioTranscription
-                                                     arg)))))
-      (.isPresent (.proactivity arg)) (assoc :proactivity
-                                        (when (.isPresent (.proactivity arg))
-                                          (ProactivityConfig/to-edn
-                                            (.get (.proactivity arg)))))
-      (.isPresent (.realtimeInputConfig arg))
-        (assoc :realtimeInputConfig
-          (when (.isPresent (.realtimeInputConfig arg))
-            (RealtimeInputConfig/to-edn (.get (.realtimeInputConfig arg)))))
-      (.isPresent (.responseModalities arg))
-        (assoc :responseModalities
-          (when (.isPresent (.responseModalities arg))
-            (mapv Modality/to-edn (.get (.responseModalities arg)))))
-      (.isPresent (.safetySettings arg))
-        (assoc :safetySettings
-          (when (.isPresent (.safetySettings arg))
-            (mapv SafetySetting/to-edn (.get (.safetySettings arg)))))
-      (.isPresent (.seed arg))
-        (assoc :seed (when (.isPresent (.seed arg)) (.get (.seed arg))))
-      (.isPresent (.sessionResumption arg))
-        (assoc :sessionResumption
-          (when (.isPresent (.sessionResumption arg))
-            (SessionResumptionConfig/to-edn (.get (.sessionResumption arg)))))
-      (.isPresent (.speechConfig arg)) (assoc :speechConfig
-                                         (when (.isPresent (.speechConfig arg))
-                                           (SpeechConfig/to-edn
-                                             (.get (.speechConfig arg)))))
-      (.isPresent (.systemInstruction arg))
-        (assoc :systemInstruction
-          (when (.isPresent (.systemInstruction arg))
-            (Content/to-edn (.get (.systemInstruction arg)))))
-      (.isPresent (.temperature arg)) (assoc :temperature
-                                        (when (.isPresent (.temperature arg))
-                                          (.get (.temperature arg))))
-      (.isPresent (.thinkingConfig arg))
-        (assoc :thinkingConfig
-          (when (.isPresent (.thinkingConfig arg))
-            (ThinkingConfig/to-edn (.get (.thinkingConfig arg)))))
-      (.isPresent (.tools arg)) (assoc :tools
-                                  (when (.isPresent (.tools arg))
-                                    (mapv Tool/to-edn (.get (.tools arg)))))
-      (.isPresent (.topK arg))
-        (assoc :topK (when (.isPresent (.topK arg)) (.get (.topK arg))))
-      (.isPresent (.topP arg))
-        (assoc :topP (when (.isPresent (.topP arg)) (.get (.topP arg))))
-      (.isPresent (.translationConfig arg))
-        (assoc :translationConfig
-          (when (.isPresent (.translationConfig arg))
-            (TranslationConfig/to-edn (.get (.translationConfig arg))))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.avatarConfig arg))
+                (assoc :avatarConfig
+                  (when (.isPresent (.avatarConfig arg))
+                    (AvatarConfig/to-edn (.get (.avatarConfig arg)))))
+              (.isPresent (.contextWindowCompression arg))
+                (assoc :contextWindowCompression
+                  (when (.isPresent (.contextWindowCompression arg))
+                    (ContextWindowCompressionConfig/to-edn
+                      (.get (.contextWindowCompression arg)))))
+              (.isPresent (.enableAffectiveDialog arg))
+                (assoc :enableAffectiveDialog
+                  (when (.isPresent (.enableAffectiveDialog arg))
+                    (.get (.enableAffectiveDialog arg))))
+              (.isPresent (.explicitVadSignal arg))
+                (assoc :explicitVadSignal
+                  (when (.isPresent (.explicitVadSignal arg))
+                    (.get (.explicitVadSignal arg))))
+              (.isPresent (.httpOptions arg))
+                (assoc :httpOptions
+                  (when (.isPresent (.httpOptions arg))
+                    (HttpOptions/to-edn (.get (.httpOptions arg)))))
+              (.isPresent (.inputAudioTranscription arg))
+                (assoc :inputAudioTranscription
+                  (when (.isPresent (.inputAudioTranscription arg))
+                    (AudioTranscriptionConfig/to-edn
+                      (.get (.inputAudioTranscription arg)))))
+              (.isPresent (.labels arg)) (assoc :labels
+                                           (when (.isPresent (.labels arg))
+                                             (global/keywordize-keys
+                                               (.get (.labels arg)))))
+              (.isPresent (.maxOutputTokens arg))
+                (assoc :maxOutputTokens
+                  (when (.isPresent (.maxOutputTokens arg))
+                    (.get (.maxOutputTokens arg))))
+              (.isPresent (.mediaResolution arg))
+                (assoc :mediaResolution
+                  (when (.isPresent (.mediaResolution arg))
+                    (MediaResolution/to-edn (.get (.mediaResolution arg)))))
+              (.isPresent (.outputAudioTranscription arg))
+                (assoc :outputAudioTranscription
+                  (when (.isPresent (.outputAudioTranscription arg))
+                    (AudioTranscriptionConfig/to-edn
+                      (.get (.outputAudioTranscription arg)))))
+              (.isPresent (.proactivity arg))
+                (assoc :proactivity
+                  (when (.isPresent (.proactivity arg))
+                    (ProactivityConfig/to-edn (.get (.proactivity arg)))))
+              (.isPresent (.realtimeInputConfig arg))
+                (assoc :realtimeInputConfig
+                  (when (.isPresent (.realtimeInputConfig arg))
+                    (RealtimeInputConfig/to-edn (.get (.realtimeInputConfig
+                                                        arg)))))
+              (.isPresent (.responseModalities arg))
+                (assoc :responseModalities
+                  (when (.isPresent (.responseModalities arg))
+                    (mapv Modality/to-edn (.get (.responseModalities arg)))))
+              (.isPresent (.safetySettings arg))
+                (assoc :safetySettings
+                  (when (.isPresent (.safetySettings arg))
+                    (mapv SafetySetting/to-edn (.get (.safetySettings arg)))))
+              (.isPresent (.seed arg))
+                (assoc :seed (when (.isPresent (.seed arg)) (.get (.seed arg))))
+              (.isPresent (.sessionResumption arg))
+                (assoc :sessionResumption
+                  (when (.isPresent (.sessionResumption arg))
+                    (SessionResumptionConfig/to-edn (.get (.sessionResumption
+                                                            arg)))))
+              (.isPresent (.speechConfig arg))
+                (assoc :speechConfig
+                  (when (.isPresent (.speechConfig arg))
+                    (SpeechConfig/to-edn (.get (.speechConfig arg)))))
+              (.isPresent (.systemInstruction arg))
+                (assoc :systemInstruction
+                  (when (.isPresent (.systemInstruction arg))
+                    (Content/to-edn (.get (.systemInstruction arg)))))
+              (.isPresent (.temperature arg)) (assoc :temperature
+                                                (when (.isPresent (.temperature
+                                                                    arg))
+                                                  (.get (.temperature arg))))
+              (.isPresent (.thinkingConfig arg))
+                (assoc :thinkingConfig
+                  (when (.isPresent (.thinkingConfig arg))
+                    (ThinkingConfig/to-edn (.get (.thinkingConfig arg)))))
+              (.isPresent (.tools arg)) (assoc :tools
+                                          (when (.isPresent (.tools arg))
+                                            (mapv Tool/to-edn
+                                              (.get (.tools arg)))))
+              (.isPresent (.topK arg))
+                (assoc :topK (when (.isPresent (.topK arg)) (.get (.topK arg))))
+              (.isPresent (.topP arg))
+                (assoc :topP (when (.isPresent (.topP arg)) (.get (.topP arg))))
+              (.isPresent (.translationConfig arg))
+                (assoc :translationConfig
+                  (when (.isPresent (.translationConfig arg))
+                    (TranslationConfig/to-edn (.get (.translationConfig
+                                                      arg))))))]
+      (global/strict! :gcp.genai.types/LiveConnectConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

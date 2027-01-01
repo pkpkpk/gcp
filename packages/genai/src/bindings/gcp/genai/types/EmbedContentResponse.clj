@@ -4,13 +4,14 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.EmbedContentResponse"
    :gcp.dev/certification
-     {:base-seed 1798406409514
+     {:base-seed 1798637242041
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406409514 :standard 1798406409515 :stress 1798406409516}
+        {:smoke 1798637242041 :standard 1798637242042 :stress 1798637242043}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:20:11.933527677Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:22.087092632Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.ContentEmbedding :as ContentEmbedding]
             [gcp.genai.types.EmbedContentMetadata :as EmbedContentMetadata]
             [gcp.genai.types.HttpResponse :as HttpResponse]
@@ -42,28 +43,30 @@
 
 (defn to-edn
   [^EmbedContentResponse arg]
-  {:post [(global/strict! :gcp.genai.types/EmbedContentResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.embeddings arg)) (assoc :embeddings
-                                       (when (.isPresent (.embeddings arg))
-                                         (mapv ContentEmbedding/to-edn
-                                           (.get (.embeddings arg)))))
-      (.isPresent (.metadata arg)) (assoc :metadata
-                                     (when (.isPresent (.metadata arg))
-                                       (EmbedContentMetadata/to-edn
-                                         (.get (.metadata arg)))))
-      (.isPresent (.sdkHttpResponse arg))
-        (assoc :sdkHttpResponse
-          (when (.isPresent (.sdkHttpResponse arg))
-            (HttpResponse/to-edn (.get (.sdkHttpResponse arg)))))
-      (.isPresent (.truncated arg)) (assoc :truncated
-                                      (when (.isPresent (.truncated arg))
-                                        (.get (.truncated arg))))
-      (.isPresent (.usageMetadata arg))
-        (assoc :usageMetadata
-          (when (.isPresent (.usageMetadata arg))
-            (UsageMetadata/to-edn (.get (.usageMetadata arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.embeddings arg))
+                  (assoc :embeddings
+                    (when (.isPresent (.embeddings arg))
+                      (mapv ContentEmbedding/to-edn (.get (.embeddings arg)))))
+                (.isPresent (.metadata arg))
+                  (assoc :metadata
+                    (when (.isPresent (.metadata arg))
+                      (EmbedContentMetadata/to-edn (.get (.metadata arg)))))
+                (.isPresent (.sdkHttpResponse arg))
+                  (assoc :sdkHttpResponse
+                    (when (.isPresent (.sdkHttpResponse arg))
+                      (HttpResponse/to-edn (.get (.sdkHttpResponse arg)))))
+                (.isPresent (.truncated arg)) (assoc :truncated
+                                                (when (.isPresent (.truncated
+                                                                    arg))
+                                                  (.get (.truncated arg))))
+                (.isPresent (.usageMetadata arg))
+                  (assoc :usageMetadata
+                    (when (.isPresent (.usageMetadata arg))
+                      (UsageMetadata/to-edn (.get (.usageMetadata arg))))))]
+      (global/strict! :gcp.genai.types/EmbedContentResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

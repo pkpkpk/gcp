@@ -5,13 +5,14 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.GetProjectIntelligenceConfigRequest"
    :gcp.dev/certification
-     {:base-seed 1798410832129
+     {:base-seed 1798637270801
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410832129 :standard 1798410832130 :stress 1798410832131}
+        {:smoke 1798637270801 :standard 1798637270802 :stress 1798637270803}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:33:56.017315295Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:50.803839916Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 GetProjectIntelligenceConfigRequest
             GetProjectIntelligenceConfigRequest$Builder]))
@@ -29,11 +30,13 @@
 
 (defn to-edn
   [^GetProjectIntelligenceConfigRequest arg]
-  {:post [(global/strict!
-            :gcp.storage.control.v2/GetProjectIntelligenceConfigRequest
-            %
-            :to-edn)]}
-  (when arg (cond-> {:name (.getName arg)})))
+  (when arg
+    (let [res (cond-> {:name (.getName arg)})]
+      (global/strict!
+        :gcp.storage.control.v2/GetProjectIntelligenceConfigRequest
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:map

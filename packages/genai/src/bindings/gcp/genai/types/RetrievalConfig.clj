@@ -4,13 +4,14 @@
    :file-git-sha "bf99a9215fe6035a702091263ab89bdea204f77e"
    :fqcn "com.google.genai.types.RetrievalConfig"
    :gcp.dev/certification
-     {:base-seed 1798405334082
+     {:base-seed 1798637220382
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405334082 :standard 1798405334083 :stress 1798405334084}
+        {:smoke 1798637220382 :standard 1798637220383 :stress 1798637220384}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:16.244938001Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.386449870Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.LatLng :as LatLng]
             [gcp.global :as global])
   (:import [com.google.genai.types RetrievalConfig RetrievalConfig$Builder]))
@@ -29,15 +30,18 @@
 
 (defn to-edn
   [^RetrievalConfig arg]
-  {:post [(global/strict! :gcp.genai.types/RetrievalConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.languageCode arg)) (assoc :languageCode
-                                         (when (.isPresent (.languageCode arg))
-                                           (.get (.languageCode arg))))
-      (.isPresent (.latLng arg)) (assoc :latLng
-                                   (when (.isPresent (.latLng arg))
-                                     (LatLng/to-edn (.get (.latLng arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.languageCode arg))
+                  (assoc :languageCode
+                    (when (.isPresent (.languageCode arg))
+                      (.get (.languageCode arg))))
+                (.isPresent (.latLng arg)) (assoc :latLng
+                                             (when (.isPresent (.latLng arg))
+                                               (LatLng/to-edn (.get (.latLng
+                                                                      arg))))))]
+      (global/strict! :gcp.genai.types/RetrievalConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

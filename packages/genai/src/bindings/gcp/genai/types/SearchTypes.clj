@@ -4,13 +4,14 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.SearchTypes"
    :gcp.dev/certification
-     {:base-seed 1798405542328
+     {:base-seed 1798637223431
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405542328 :standard 1798405542329 :stress 1798405542330}
+        {:smoke 1798637223431 :standard 1798637223432 :stress 1798637223433}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:05:44.783644478Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.435685169Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ImageSearch :as ImageSearch]
             [gcp.genai.types.WebSearch :as WebSearch]
             [gcp.global :as global])
@@ -30,17 +31,18 @@
 
 (defn to-edn
   [^SearchTypes arg]
-  {:post [(global/strict! :gcp.genai.types/SearchTypes % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.imageSearch arg)) (assoc :imageSearch
-                                        (when (.isPresent (.imageSearch arg))
-                                          (ImageSearch/to-edn
-                                            (.get (.imageSearch arg)))))
-      (.isPresent (.webSearch arg)) (assoc :webSearch
-                                      (when (.isPresent (.webSearch arg))
-                                        (WebSearch/to-edn (.get (.webSearch
-                                                                  arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.imageSearch arg))
+                  (assoc :imageSearch
+                    (when (.isPresent (.imageSearch arg))
+                      (ImageSearch/to-edn (.get (.imageSearch arg)))))
+                (.isPresent (.webSearch arg))
+                  (assoc :webSearch
+                    (when (.isPresent (.webSearch arg))
+                      (WebSearch/to-edn (.get (.webSearch arg))))))]
+      (global/strict! :gcp.genai.types/SearchTypes res :to-edn)
+      res)))
 
 (def schema
   [:map

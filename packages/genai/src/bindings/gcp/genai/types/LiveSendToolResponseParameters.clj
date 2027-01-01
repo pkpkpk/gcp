@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.LiveSendToolResponseParameters"
    :gcp.dev/certification
-     {:base-seed 1798406402184
+     {:base-seed 1798637241894
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406402184 :standard 1798406402185 :stress 1798406402186}
+        {:smoke 1798637241894 :standard 1798637241895 :stress 1798637241896}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:20:04.722082361Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:21.967401115Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.FunctionResponse :as FunctionResponse]
             [gcp.global :as global])
   (:import [com.google.genai.types LiveSendToolResponseParameters
@@ -30,15 +31,17 @@
 
 (defn to-edn
   [^LiveSendToolResponseParameters arg]
-  {:post [(global/strict! :gcp.genai.types/LiveSendToolResponseParameters
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.functionResponses arg))
-        (assoc :functionResponses
-          (when (.isPresent (.functionResponses arg))
-            (mapv FunctionResponse/to-edn (.get (.functionResponses arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.functionResponses arg))
+                  (assoc :functionResponses
+                    (when (.isPresent (.functionResponses arg))
+                      (mapv FunctionResponse/to-edn
+                        (.get (.functionResponses arg))))))]
+      (global/strict! :gcp.genai.types/LiveSendToolResponseParameters
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

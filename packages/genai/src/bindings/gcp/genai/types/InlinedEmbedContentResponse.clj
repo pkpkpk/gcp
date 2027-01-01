@@ -4,13 +4,16 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.InlinedEmbedContentResponse"
    :gcp.dev/certification
-     {:base-seed 1798405946230
+     {:base-seed 1798637230326
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405946230 :standard 1798405946231 :stress 1798405946232}
+        {:smoke 1798637230326 :standard 1798637230327 :stress 1798637230328}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:12:28.543320343Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:10.365305378Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.genai.types.JobError :as JobError]
             [gcp.genai.types.SingleEmbedContentResponse :as
              SingleEmbedContentResponse]
@@ -27,8 +30,7 @@
     (when (some? (get arg :error))
       (.error builder (JobError/from-edn (get arg :error))))
     (when (seq (get arg :metadata))
-      (.metadata builder
-                 (into {} (map (fn [[k v]] [(name k) v])) (get arg :metadata))))
+      (.metadata builder (global/stringify-keys (get arg :metadata))))
     (when (some? (get arg :response))
       (.response builder
                  (SingleEmbedContentResponse/from-edn (get arg :response))))
@@ -36,22 +38,23 @@
 
 (defn to-edn
   [^InlinedEmbedContentResponse arg]
-  {:post
-     [(global/strict! :gcp.genai.types/InlinedEmbedContentResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.error arg)) (assoc :error
-                                  (when (.isPresent (.error arg))
-                                    (JobError/to-edn (.get (.error arg)))))
-      (.isPresent (.metadata arg)) (assoc :metadata
-                                     (when (.isPresent (.metadata arg))
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.get (.metadata arg)))))
-      (.isPresent (.response arg)) (assoc :response
-                                     (when (.isPresent (.response arg))
-                                       (SingleEmbedContentResponse/to-edn
-                                         (.get (.response arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.error arg)) (assoc :error
+                                            (when (.isPresent (.error arg))
+                                              (JobError/to-edn (.get (.error
+                                                                       arg)))))
+                (.isPresent (.metadata arg))
+                  (assoc :metadata
+                    (when (.isPresent (.metadata arg))
+                      (global/keywordize-keys (.get (.metadata arg)))))
+                (.isPresent (.response arg))
+                  (assoc :response
+                    (when (.isPresent (.response arg))
+                      (SingleEmbedContentResponse/to-edn (.get (.response
+                                                                 arg))))))]
+      (global/strict! :gcp.genai.types/InlinedEmbedContentResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

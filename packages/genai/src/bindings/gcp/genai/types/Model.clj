@@ -4,13 +4,16 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.Model"
    :gcp.dev/certification
-     {:base-seed 1798406387429
+     {:base-seed 1798637241704
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406387429 :standard 1798406387430 :stress 1798406387431}
+        {:smoke 1798637241704 :standard 1798637241705 :stress 1798637241706}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:19:49.939971481Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:21.758615716Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn float get int let mapv seq
+                   simple-keyword? some? when])
   (:require [gcp.genai.types.Checkpoint :as Checkpoint]
             [gcp.genai.types.Endpoint :as Endpoint]
             [gcp.genai.types.TunedModelInfo :as TunedModelInfo]
@@ -36,8 +39,7 @@
     (when (some? (get arg :inputTokenLimit))
       (.inputTokenLimit builder (int (get arg :inputTokenLimit))))
     (when (seq (get arg :labels))
-      (.labels builder
-               (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.labels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :maxTemperature))
       (.maxTemperature builder (float (get arg :maxTemperature))))
     (when (some? (get arg :name)) (.name builder (get arg :name)))
@@ -58,66 +60,71 @@
 
 (defn to-edn
   [^Model arg]
-  {:post [(global/strict! :gcp.genai.types/Model % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.checkpoints arg)) (assoc :checkpoints
-                                        (when (.isPresent (.checkpoints arg))
-                                          (mapv Checkpoint/to-edn
-                                            (.get (.checkpoints arg)))))
-      (.isPresent (.defaultCheckpointId arg))
-        (assoc :defaultCheckpointId
-          (when (.isPresent (.defaultCheckpointId arg))
-            (.get (.defaultCheckpointId arg))))
-      (.isPresent (.description arg)) (assoc :description
-                                        (when (.isPresent (.description arg))
-                                          (.get (.description arg))))
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.endpoints arg)) (assoc :endpoints
-                                      (when (.isPresent (.endpoints arg))
-                                        (mapv Endpoint/to-edn
-                                          (.get (.endpoints arg)))))
-      (.isPresent (.inputTokenLimit arg)) (assoc :inputTokenLimit
-                                            (when (.isPresent (.inputTokenLimit
-                                                                arg))
-                                              (.get (.inputTokenLimit arg))))
-      (.isPresent (.labels arg))
-        (assoc :labels
-          (when (.isPresent (.labels arg))
-            (into {} (map (fn [[k v]] [(keyword k) v])) (.get (.labels arg)))))
-      (.isPresent (.maxTemperature arg)) (assoc :maxTemperature
-                                           (when (.isPresent (.maxTemperature
-                                                               arg))
-                                             (.get (.maxTemperature arg))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
-      (.isPresent (.outputTokenLimit arg)) (assoc :outputTokenLimit
-                                             (when (.isPresent
-                                                     (.outputTokenLimit arg))
-                                               (.get (.outputTokenLimit arg))))
-      (.isPresent (.supportedActions arg))
-        (assoc :supportedActions
-          (when (.isPresent (.supportedActions arg))
-            (seq (.get (.supportedActions arg)))))
-      (.isPresent (.temperature arg)) (assoc :temperature
-                                        (when (.isPresent (.temperature arg))
-                                          (.get (.temperature arg))))
-      (.isPresent (.thinking arg)) (assoc :thinking
-                                     (when (.isPresent (.thinking arg))
-                                       (.get (.thinking arg))))
-      (.isPresent (.topK arg))
-        (assoc :topK (when (.isPresent (.topK arg)) (.get (.topK arg))))
-      (.isPresent (.topP arg))
-        (assoc :topP (when (.isPresent (.topP arg)) (.get (.topP arg))))
-      (.isPresent (.tunedModelInfo arg))
-        (assoc :tunedModelInfo
-          (when (.isPresent (.tunedModelInfo arg))
-            (TunedModelInfo/to-edn (.get (.tunedModelInfo arg)))))
-      (.isPresent (.version arg)) (assoc :version
-                                    (when (.isPresent (.version arg))
-                                      (.get (.version arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.checkpoints arg))
+                (assoc :checkpoints
+                  (when (.isPresent (.checkpoints arg))
+                    (mapv Checkpoint/to-edn (.get (.checkpoints arg)))))
+              (.isPresent (.defaultCheckpointId arg))
+                (assoc :defaultCheckpointId
+                  (when (.isPresent (.defaultCheckpointId arg))
+                    (.get (.defaultCheckpointId arg))))
+              (.isPresent (.description arg)) (assoc :description
+                                                (when (.isPresent (.description
+                                                                    arg))
+                                                  (.get (.description arg))))
+              (.isPresent (.displayName arg)) (assoc :displayName
+                                                (when (.isPresent (.displayName
+                                                                    arg))
+                                                  (.get (.displayName arg))))
+              (.isPresent (.endpoints arg))
+                (assoc :endpoints
+                  (when (.isPresent (.endpoints arg))
+                    (mapv Endpoint/to-edn (.get (.endpoints arg)))))
+              (.isPresent (.inputTokenLimit arg))
+                (assoc :inputTokenLimit
+                  (when (.isPresent (.inputTokenLimit arg))
+                    (.get (.inputTokenLimit arg))))
+              (.isPresent (.labels arg)) (assoc :labels
+                                           (when (.isPresent (.labels arg))
+                                             (global/keywordize-keys
+                                               (.get (.labels arg)))))
+              (.isPresent (.maxTemperature arg))
+                (assoc :maxTemperature
+                  (when (.isPresent (.maxTemperature arg))
+                    (.get (.maxTemperature arg))))
+              (.isPresent (.name arg))
+                (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
+              (.isPresent (.outputTokenLimit arg))
+                (assoc :outputTokenLimit
+                  (when (.isPresent (.outputTokenLimit arg))
+                    (.get (.outputTokenLimit arg))))
+              (.isPresent (.supportedActions arg))
+                (assoc :supportedActions
+                  (when (.isPresent (.supportedActions arg))
+                    (seq (.get (.supportedActions arg)))))
+              (.isPresent (.temperature arg)) (assoc :temperature
+                                                (when (.isPresent (.temperature
+                                                                    arg))
+                                                  (.get (.temperature arg))))
+              (.isPresent (.thinking arg)) (assoc :thinking
+                                             (when (.isPresent (.thinking arg))
+                                               (.get (.thinking arg))))
+              (.isPresent (.topK arg))
+                (assoc :topK (when (.isPresent (.topK arg)) (.get (.topK arg))))
+              (.isPresent (.topP arg))
+                (assoc :topP (when (.isPresent (.topP arg)) (.get (.topP arg))))
+              (.isPresent (.tunedModelInfo arg))
+                (assoc :tunedModelInfo
+                  (when (.isPresent (.tunedModelInfo arg))
+                    (TunedModelInfo/to-edn (.get (.tunedModelInfo arg)))))
+              (.isPresent (.version arg)) (assoc :version
+                                            (when (.isPresent (.version arg))
+                                              (.get (.version arg)))))]
+      (global/strict! :gcp.genai.types/Model res :to-edn)
+      res)))
 
 (def schema
   [:map

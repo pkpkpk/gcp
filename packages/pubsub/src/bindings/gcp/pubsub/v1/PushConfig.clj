@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.PushConfig"
    :gcp.dev/certification
-     {:base-seed 1798407553980
+     {:base-seed 1798637201825
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407553980 :standard 1798407553981 :stress 1798407553982}
+        {:smoke 1798637201825 :standard 1798637201826 :stress 1798637201827}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:16.657873571Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:41.874751904Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   seq simple-keyword? some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 PushConfig PushConfig$AuthenticationMethodCase
             PushConfig$Builder PushConfig$NoWrapper PushConfig$NoWrapper$Builder
@@ -139,9 +142,7 @@
   (global/strict! :gcp.pubsub.v1/PushConfig arg :from-edn)
   (let [builder (PushConfig/newBuilder)]
     (when (seq (get arg :attributes))
-      (.putAllAttributes
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :attributes))))
+      (.putAllAttributes builder (global/stringify-keys (get arg :attributes))))
     (when (some? (get arg :pushEndpoint))
       (.setPushEndpoint builder (get arg :pushEndpoint)))
     (cond (contains? arg :oidcToken)
@@ -156,28 +157,30 @@
 
 (defn to-edn
   [^PushConfig arg]
-  {:post [(global/strict! :gcp.pubsub.v1/PushConfig % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (seq (.getAttributesMap arg))
-                  (assoc :attributes
-                    (into {}
-                          (map (fn [[k v]] [(keyword k) v]))
-                          (.getAttributesMap arg)))
-                (some->> (.getPushEndpoint arg)
-                         (not= ""))
-                  (assoc :pushEndpoint (.getPushEndpoint arg)))
-          res (case (.name (.getAuthenticationMethodCase arg))
-                "OIDC_TOKEN"
-                  (assoc res :oidcToken (OidcToken-to-edn (.getOidcToken arg)))
-                res)
-          res (case (.name (.getWrapperCase arg))
-                "NO_WRAPPER"
-                  (assoc res :noWrapper (NoWrapper-to-edn (.getNoWrapper arg)))
-                "PUBSUB_WRAPPER" (assoc res
-                                   :pubsubWrapper (PubsubWrapper-to-edn
-                                                    (.getPubsubWrapper arg)))
+    (let [res (let [res (cond-> {}
+                          (seq (.getAttributesMap arg))
+                            (assoc :attributes
+                              (global/keywordize-keys (.getAttributesMap arg)))
+                          (some->> (.getPushEndpoint arg)
+                                   (not= ""))
+                            (assoc :pushEndpoint (.getPushEndpoint arg)))
+                    res (case (.name (.getAuthenticationMethodCase arg))
+                          "OIDC_TOKEN" (assoc res
+                                         :oidcToken (OidcToken-to-edn
+                                                      (.getOidcToken arg)))
+                          res)
+                    res (case (.name (.getWrapperCase arg))
+                          "NO_WRAPPER" (assoc res
+                                         :noWrapper (NoWrapper-to-edn
+                                                      (.getNoWrapper arg)))
+                          "PUBSUB_WRAPPER" (assoc res
+                                             :pubsubWrapper
+                                               (PubsubWrapper-to-edn
+                                                 (.getPubsubWrapper arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.pubsub.v1/PushConfig res :to-edn)
       res)))
 
 (def schema

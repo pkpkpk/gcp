@@ -5,13 +5,16 @@
    :file-git-sha "57129235c894855b12d94a2ea15539e924ce7ad5"
    :fqcn "com.google.cloud.secretmanager.v1.Backup"
    :gcp.dev/certification
-     {:base-seed 1798408909908
+     {:base-seed 1798637266363
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408909908 :standard 1798408909909 :stress 1798408909910}
+        {:smoke 1798637266363 :standard 1798637266364 :stress 1798637266365}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:01:52.732937469Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:46.376149466Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.secretmanager.v1 Backup Backup$Builder
@@ -38,9 +41,7 @@
                       (protobuf/Timestamp-from-edn (get arg :createTime))))
     (when (some? (get arg :etag)) (.setEtag builder (get arg :etag)))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :name)) (.setName builder (get arg :name)))
     (when (some? (get arg :sourceSecret))
       (.setSourceSecret builder (get arg :sourceSecret)))
@@ -59,27 +60,31 @@
 
 (defn to-edn
   [^Backup arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/Backup % :to-edn)]}
   (when arg
-    (cond-> {:sourceSecret (.getSourceSecret arg)}
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (seq (.getLabelsMap arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabelsMap arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.hasSourceSecretCreateTime arg) (assoc :sourceSecretCreateTime
-                                         (protobuf/Timestamp-to-edn
-                                           (.getSourceSecretCreateTime arg)))
-      (.getState arg) (assoc :state (.name (.getState arg)))
-      (.hasUpdateTime arg) (assoc :updateTime
-                             (protobuf/Timestamp-to-edn (.getUpdateTime arg)))
-      (.getVersionCount arg) (assoc :versionCount (.getVersionCount arg)))))
+    (let [res (cond-> {:sourceSecret (.getSourceSecret arg)}
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (seq (.getLabelsMap arg))
+                  (assoc :labels (global/keywordize-keys (.getLabelsMap arg)))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.hasSourceSecretCreateTime arg) (assoc :sourceSecretCreateTime
+                                                   (protobuf/Timestamp-to-edn
+                                                     (.getSourceSecretCreateTime
+                                                       arg)))
+                (.getState arg) (assoc :state (.name (.getState arg)))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg)))
+                (.getVersionCount arg) (assoc :versionCount
+                                         (.getVersionCount arg)))]
+      (global/strict! :gcp.secretmanager.v1/Backup res :to-edn)
+      res)))
 
 (def schema
   [:map

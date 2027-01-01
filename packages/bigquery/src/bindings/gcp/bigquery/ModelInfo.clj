@@ -5,13 +5,16 @@
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ModelInfo"
    :gcp.dev/certification
-     {:base-seed 1798404925580
+     {:base-seed 1798637195160
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404925580 :standard 1798404925581 :stress 1798404925582}
+        {:smoke 1798637195160 :standard 1798637195161 :stress 1798637195162}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:27.071347211Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:35.238988510Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.api.services.bigquery.model.TrainingRun :as TrainingRun]
             [gcp.bigquery.EncryptionConfiguration :as EncryptionConfiguration]
             [gcp.bigquery.ModelId :as ModelId]
@@ -36,49 +39,53 @@
     (when (some? (get arg :friendlyName))
       (.setFriendlyName builder (get arg :friendlyName)))
     (when (seq (get arg :labels))
-      (.setLabels builder
-                  (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.setLabels builder (global/stringify-keys (get arg :labels))))
     (.build builder)))
 
 (defn to-edn
   [^ModelInfo arg]
-  {:post [(global/strict! :gcp.bigquery/ModelInfo % :to-edn)]}
   (when arg
-    (cond-> {:modelId (ModelId/to-edn (.getModelId arg))}
-      (.getCreationTime arg) (assoc :creationTime (.getCreationTime arg))
-      (some->> (.getDescription arg)
-               (not= ""))
-        (assoc :description (.getDescription arg))
-      (.getEncryptionConfiguration arg) (assoc :encryptionConfiguration
-                                          (EncryptionConfiguration/to-edn
-                                            (.getEncryptionConfiguration arg)))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.getExpirationTime arg) (assoc :expirationTime (.getExpirationTime arg))
-      (seq (.getFeatureColumns arg)) (assoc :featureColumnList
-                                       (mapv StandardSQL/StandardSQLField-to-edn
-                                         (.getFeatureColumns arg)))
-      (some->> (.getFriendlyName arg)
-               (not= ""))
-        (assoc :friendlyName (.getFriendlyName arg))
-      (seq (.getLabelColumns arg)) (assoc :labelColumnList
-                                     (mapv StandardSQL/StandardSQLField-to-edn
-                                       (.getLabelColumns arg)))
-      (seq (.getLabels arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabels arg)))
-      (.getLastModifiedTime arg) (assoc :lastModifiedTime
-                                   (.getLastModifiedTime arg))
-      (some->> (.getLocation arg)
-               (not= ""))
-        (assoc :location (.getLocation arg))
-      (some->> (.getModelType arg)
-               (not= ""))
-        (assoc :modelType (.getModelType arg))
-      (seq (.getTrainingRuns arg)) (assoc :trainingRunList
-                                     (mapv TrainingRun/to-edn
-                                       (.getTrainingRuns arg))))))
+    (let [res (cond-> {:modelId (ModelId/to-edn (.getModelId arg))}
+                (.getCreationTime arg) (assoc :creationTime
+                                         (.getCreationTime arg))
+                (some->> (.getDescription arg)
+                         (not= ""))
+                  (assoc :description (.getDescription arg))
+                (.getEncryptionConfiguration arg)
+                  (assoc :encryptionConfiguration
+                    (EncryptionConfiguration/to-edn (.getEncryptionConfiguration
+                                                      arg)))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (.getExpirationTime arg) (assoc :expirationTime
+                                           (.getExpirationTime arg))
+                (seq (.getFeatureColumns arg))
+                  (assoc :featureColumnList
+                    (mapv StandardSQL/StandardSQLField-to-edn
+                      (.getFeatureColumns arg)))
+                (some->> (.getFriendlyName arg)
+                         (not= ""))
+                  (assoc :friendlyName (.getFriendlyName arg))
+                (seq (.getLabelColumns arg))
+                  (assoc :labelColumnList
+                    (mapv StandardSQL/StandardSQLField-to-edn
+                      (.getLabelColumns arg)))
+                (seq (.getLabels arg))
+                  (assoc :labels (global/keywordize-keys (.getLabels arg)))
+                (.getLastModifiedTime arg) (assoc :lastModifiedTime
+                                             (.getLastModifiedTime arg))
+                (some->> (.getLocation arg)
+                         (not= ""))
+                  (assoc :location (.getLocation arg))
+                (some->> (.getModelType arg)
+                         (not= ""))
+                  (assoc :modelType (.getModelType arg))
+                (seq (.getTrainingRuns arg)) (assoc :trainingRunList
+                                               (mapv TrainingRun/to-edn
+                                                 (.getTrainingRuns arg))))]
+      (global/strict! :gcp.bigquery/ModelInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

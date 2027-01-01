@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.PublishResponse"
    :gcp.dev/certification
-     {:base-seed 1798407838559
+     {:base-seed 1798637204014
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407838559 :standard 1798407838560 :stress 1798407838561}
+        {:smoke 1798637204014 :standard 1798637204015 :stress 1798637204016}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:44:07.674551450Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:44.022641825Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf ProtocolStringList]
@@ -29,12 +30,14 @@
 
 (defn to-edn
   [^PublishResponse arg]
-  {:post [(global/strict! :gcp.pubsub.v1/PublishResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getMessageIdsList arg)) (assoc :messageIds
-                                       (protobuf/ProtocolStringList-to-edn
-                                         (.getMessageIdsList arg))))))
+    (let [res (cond-> {}
+                (seq (.getMessageIdsList arg))
+                  (assoc :messageIds
+                    (protobuf/ProtocolStringList-to-edn (.getMessageIdsList
+                                                          arg))))]
+      (global/strict! :gcp.pubsub.v1/PublishResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

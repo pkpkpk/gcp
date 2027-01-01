@@ -5,13 +5,15 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.StartInstanceRequest"
    :gcp.dev/certification
-     {:base-seed 1798408505869
+     {:base-seed 1798637213723
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408505869 :standard 1798408505870 :stress 1798408505871}
+        {:smoke 1798637213723 :standard 1798637213724 :stress 1798637213725}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:55:08.531035611Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:53.726931358Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 StartInstanceRequest
             StartInstanceRequest$Builder]))
@@ -30,13 +32,15 @@
 
 (defn to-edn
   [^StartInstanceRequest arg]
-  {:post [(global/strict! :gcp.run.v2/StartInstanceRequest % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:name (.getName arg)}
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict! :gcp.run.v2/StartInstanceRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

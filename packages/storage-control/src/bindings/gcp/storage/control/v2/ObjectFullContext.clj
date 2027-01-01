@@ -5,13 +5,15 @@
    :file-git-sha "6bf696fa2b83da2d7e006876286632b9079920d7"
    :fqcn "com.google.storage.control.v2.ObjectFullContext"
    :gcp.dev/certification
-     {:base-seed 1798410844778
+     {:base-seed 1798637270892
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410844778 :standard 1798410844779 :stress 1798410844780}
+        {:smoke 1798637270892 :standard 1798637270893 :stress 1798637270894}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:34:08.284341913Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:50.907034022Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf Timestamp]
@@ -50,22 +52,26 @@
 
 (defn to-edn
   [^ObjectFullContext arg]
-  {:post [(global/strict! :gcp.storage.control.v2/ObjectFullContext % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (.hasExtendedData arg) (assoc :extendedData
-                               (protobuf/Any-to-edn (.getExtendedData arg)))
-      (some->> (.getKey arg)
-               (not= ""))
-        (assoc :key (.getKey arg))
-      (.getType arg) (assoc :type (.name (.getType arg)))
-      (.hasUpdateTime arg) (assoc :updateTime
-                             (protobuf/Timestamp-to-edn (.getUpdateTime arg)))
-      (some->> (.getValue arg)
-               (not= ""))
-        (assoc :value (.getValue arg)))))
+    (let [res (cond-> {}
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (.hasExtendedData arg) (assoc :extendedData
+                                         (protobuf/Any-to-edn (.getExtendedData
+                                                                arg)))
+                (some->> (.getKey arg)
+                         (not= ""))
+                  (assoc :key (.getKey arg))
+                (.getType arg) (assoc :type (.name (.getType arg)))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg)))
+                (some->> (.getValue arg)
+                         (not= ""))
+                  (assoc :value (.getValue arg)))]
+      (global/strict! :gcp.storage.control.v2/ObjectFullContext res :to-edn)
+      res)))
 
 (def schema
   [:map

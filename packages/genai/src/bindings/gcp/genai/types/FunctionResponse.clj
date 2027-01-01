@@ -5,13 +5,16 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.FunctionResponse"
    :gcp.dev/certification
-     {:base-seed 1798405437069
+     {:base-seed 1798637221496
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405437069 :standard 1798405437070 :stress 1798405437071}
+        {:smoke 1798637221496 :standard 1798637221497 :stress 1798637221498}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:03:59.450251893Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:01.580981168Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv seq simple-keyword?
+                   some? when])
   (:require [gcp.genai.types.FunctionResponsePart :as FunctionResponsePart]
             [gcp.genai.types.FunctionResponseScheduling :as
              FunctionResponseScheduling]
@@ -29,8 +32,7 @@
     (when (seq (get arg :parts))
       (.parts builder (mapv FunctionResponsePart/from-edn (get arg :parts))))
     (when (seq (get arg :response))
-      (.response builder
-                 (into {} (map (fn [[k v]] [(name k) v])) (get arg :response))))
+      (.response builder (global/stringify-keys (get arg :response))))
     (when (some? (get arg :scheduling))
       (.scheduling builder
                    (FunctionResponseScheduling/from-edn (get arg :scheduling))))
@@ -40,29 +42,32 @@
 
 (defn to-edn
   [^FunctionResponse arg]
-  {:post [(global/strict! :gcp.genai.types/FunctionResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.id arg)) (assoc :id
-                               (when (.isPresent (.id arg)) (.get (.id arg))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
-      (.isPresent (.parts arg)) (assoc :parts
-                                  (when (.isPresent (.parts arg))
-                                    (mapv FunctionResponsePart/to-edn
-                                      (.get (.parts arg)))))
-      (.isPresent (.response arg)) (assoc :response
-                                     (when (.isPresent (.response arg))
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.get (.response arg)))))
-      (.isPresent (.scheduling arg)) (assoc :scheduling
-                                       (when (.isPresent (.scheduling arg))
-                                         (FunctionResponseScheduling/to-edn
-                                           (.get (.scheduling arg)))))
-      (.isPresent (.willContinue arg)) (assoc :willContinue
-                                         (when (.isPresent (.willContinue arg))
-                                           (.get (.willContinue arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.id arg))
+                  (assoc :id (when (.isPresent (.id arg)) (.get (.id arg))))
+                (.isPresent (.name arg)) (assoc :name
+                                           (when (.isPresent (.name arg))
+                                             (.get (.name arg))))
+                (.isPresent (.parts arg)) (assoc :parts
+                                            (when (.isPresent (.parts arg))
+                                              (mapv FunctionResponsePart/to-edn
+                                                (.get (.parts arg)))))
+                (.isPresent (.response arg))
+                  (assoc :response
+                    (when (.isPresent (.response arg))
+                      (global/keywordize-keys (.get (.response arg)))))
+                (.isPresent (.scheduling arg))
+                  (assoc :scheduling
+                    (when (.isPresent (.scheduling arg))
+                      (FunctionResponseScheduling/to-edn (.get (.scheduling
+                                                                 arg)))))
+                (.isPresent (.willContinue arg))
+                  (assoc :willContinue
+                    (when (.isPresent (.willContinue arg))
+                      (.get (.willContinue arg)))))]
+      (global/strict! :gcp.genai.types/FunctionResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

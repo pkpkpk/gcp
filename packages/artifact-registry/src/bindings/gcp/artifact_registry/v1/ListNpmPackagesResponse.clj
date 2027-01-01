@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ListNpmPackagesResponse"
    :gcp.dev/certification
-     {:base-seed 1798404208655
+     {:base-seed 1798637250406
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404208655 :standard 1798404208656 :stress 1798404208657}
+        {:smoke 1798637250406 :standard 1798637250407 :stress 1798637250408}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:43:30.144866362Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:30.418312418Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.artifact-registry.v1.NpmPackage :as NpmPackage]
             [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 ListNpmPackagesResponse
@@ -34,17 +37,18 @@
 
 (defn to-edn
   [^ListNpmPackagesResponse arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/ListNpmPackagesResponse
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg))
-      (seq (.getNpmPackagesList arg)) (assoc :npmPackages
-                                        (mapv NpmPackage/to-edn
-                                          (.getNpmPackagesList arg))))))
+    (let [res (cond-> {}
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg))
+                (seq (.getNpmPackagesList arg))
+                  (assoc :npmPackages
+                    (mapv NpmPackage/to-edn (.getNpmPackagesList arg))))]
+      (global/strict! :gcp.artifact-registry.v1/ListNpmPackagesResponse
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,15 @@
    :file-git-sha "f4502aa716b19dd5836c19ac14e3167601e7f8a3"
    :fqcn "com.google.cloud.bigquery.BiEngineReason"
    :gcp.dev/certification
-     {:base-seed 1798404865994
+     {:base-seed 1798637191089
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404865994 :standard 1798404865995 :stress 1798404865996}
+        {:smoke 1798637191089 :standard 1798637191090 :stress 1798637191091}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:27.371287787Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:31.094098392Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery BiEngineReason BiEngineReason$Builder]))
 
@@ -26,15 +28,16 @@
 
 (defn to-edn
   [^BiEngineReason arg]
-  {:post [(global/strict! :gcp.bigquery/BiEngineReason % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getCode arg)
-               (not= ""))
-        (assoc :code (.getCode arg))
-      (some->> (.getMessage arg)
-               (not= ""))
-        (assoc :message (.getMessage arg)))))
+    (let [res (cond-> {}
+                (some->> (.getCode arg)
+                         (not= ""))
+                  (assoc :code (.getCode arg))
+                (some->> (.getMessage arg)
+                         (not= ""))
+                  (assoc :message (.getMessage arg)))]
+      (global/strict! :gcp.bigquery/BiEngineReason res :to-edn)
+      res)))
 
 (def schema
   [:map

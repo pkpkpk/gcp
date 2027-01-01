@@ -5,13 +5,14 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.DataSplitResult"
    :gcp.dev/certification
-     {:base-seed 1798404916702
+     {:base-seed 1798637194752
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404916702 :standard 1798404916703 :stress 1798404916704}
+        {:smoke 1798637194752 :standard 1798637194753 :stress 1798637194754}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:18.099946413Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.758333371Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.api.services.bigquery.model.TableReference :as TableReference]
             [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model DataSplitResult]))
@@ -36,19 +37,20 @@
 
 (defn to-edn
   [^DataSplitResult arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/DataSplitResult
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getEvaluationTable arg) (assoc :evaluationTable
-                                  (TableReference/to-edn (.getEvaluationTable
-                                                           arg)))
-      (.getTestTable arg) (assoc :testTable
-                            (TableReference/to-edn (.getTestTable arg)))
-      (.getTrainingTable arg) (assoc :trainingTable
-                                (TableReference/to-edn (.getTrainingTable
-                                                         arg))))))
+    (let [res (cond-> {}
+                (.getEvaluationTable arg) (assoc :evaluationTable
+                                            (TableReference/to-edn
+                                              (.getEvaluationTable arg)))
+                (.getTestTable arg)
+                  (assoc :testTable (TableReference/to-edn (.getTestTable arg)))
+                (.getTrainingTable arg) (assoc :trainingTable
+                                          (TableReference/to-edn
+                                            (.getTrainingTable arg))))]
+      (global/strict! :gcp.api.services.bigquery.model/DataSplitResult
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

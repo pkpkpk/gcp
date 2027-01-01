@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.IntelligenceFinding"
    :gcp.dev/certification
-     {:base-seed 1798410705344
+     {:base-seed 1798637269663
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410705344 :standard 1798410705345 :stress 1798410705346}
+        {:smoke 1798637269663 :standard 1798637269664 :stress 1798637269665}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:31:49.045239284Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:49.740609176Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn double get let
+                   long mapv not= seq some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.foreign.com.google.rpc :as rpc]
             [gcp.foreign.com.google.type :as type]
@@ -1056,55 +1059,61 @@
 
 (defn to-edn
   [^IntelligenceFinding arg]
-  {:post
-     [(global/strict! :gcp.storage.control.v2/IntelligenceFinding % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (seq (.getAssociatedResourcesList arg))
-                  (assoc :associatedResources
-                    (protobuf/ProtocolStringList-to-edn
-                      (.getAssociatedResourcesList arg)))
-                (.getCategory arg) (assoc :category (.name (.getCategory arg)))
-                (.hasCreateTime arg) (assoc :createTime
-                                       (protobuf/Timestamp-to-edn
-                                         (.getCreateTime arg)))
-                (some->> (.getDescription arg)
-                         (not= ""))
-                  (assoc :description (.getDescription arg))
-                (some->> (.getName arg)
-                         (not= ""))
-                  (assoc :name (.getName arg))
-                (.hasObservationPeriod arg) (assoc :observationPeriod
-                                              (type/Interval-to-edn
-                                                (.getObservationPeriod arg)))
-                (.getSeverity arg) (assoc :severity (.name (.getSeverity arg)))
-                (some->> (.getTargetResource arg)
-                         (not= ""))
-                  (assoc :targetResource (.getTargetResource arg))
-                (.getType arg) (assoc :type (.name (.getType arg)))
-                (.hasUpdateTime arg) (assoc :updateTime
-                                       (protobuf/Timestamp-to-edn
-                                         (.getUpdateTime arg))))
-          res (case (.name (.getIntelligenceFindingDetailsCase arg))
-                "COLDLINE_AND_ARCHIVAL_STORAGE_OPERATIONS_SPIKE"
-                  (assoc res
-                    :coldlineAndArchivalStorageOperationsSpike
-                      (ColdlineAndArchivalStorageOperationsSpike-to-edn
-                        (.getColdlineAndArchivalStorageOperationsSpike arg)))
-                "CROSS_REGION_EGRESS_SPIKE"
-                  (assoc res
-                    :crossRegionEgressSpike (CrossRegionEgressSpike-to-edn
-                                              (.getCrossRegionEgressSpike arg)))
-                "STORAGE_GROWTH_ABOVE_TREND" (assoc res
-                                               :storageGrowthAboveTrend
-                                                 (StorageGrowthAboveTrend-to-edn
-                                                   (.getStorageGrowthAboveTrend
-                                                     arg)))
-                "THROTTLED_REQUESTS_SPIKE"
-                  (assoc res
-                    :throttledRequestsSpike (ThrottledRequestSpike-to-edn
-                                              (.getThrottledRequestsSpike arg)))
-                res)]
+    (let [res
+            (let [res (cond-> {}
+                        (seq (.getAssociatedResourcesList arg))
+                          (assoc :associatedResources
+                            (protobuf/ProtocolStringList-to-edn
+                              (.getAssociatedResourcesList arg)))
+                        (.getCategory arg) (assoc :category
+                                             (.name (.getCategory arg)))
+                        (.hasCreateTime arg) (assoc :createTime
+                                               (protobuf/Timestamp-to-edn
+                                                 (.getCreateTime arg)))
+                        (some->> (.getDescription arg)
+                                 (not= ""))
+                          (assoc :description (.getDescription arg))
+                        (some->> (.getName arg)
+                                 (not= ""))
+                          (assoc :name (.getName arg))
+                        (.hasObservationPeriod arg)
+                          (assoc :observationPeriod
+                            (type/Interval-to-edn (.getObservationPeriod arg)))
+                        (.getSeverity arg) (assoc :severity
+                                             (.name (.getSeverity arg)))
+                        (some->> (.getTargetResource arg)
+                                 (not= ""))
+                          (assoc :targetResource (.getTargetResource arg))
+                        (.getType arg) (assoc :type (.name (.getType arg)))
+                        (.hasUpdateTime arg) (assoc :updateTime
+                                               (protobuf/Timestamp-to-edn
+                                                 (.getUpdateTime arg))))
+                  res (case (.name (.getIntelligenceFindingDetailsCase arg))
+                        "COLDLINE_AND_ARCHIVAL_STORAGE_OPERATIONS_SPIKE"
+                          (assoc res
+                            :coldlineAndArchivalStorageOperationsSpike
+                              (ColdlineAndArchivalStorageOperationsSpike-to-edn
+                                (.getColdlineAndArchivalStorageOperationsSpike
+                                  arg)))
+                        "CROSS_REGION_EGRESS_SPIKE"
+                          (assoc res
+                            :crossRegionEgressSpike
+                              (CrossRegionEgressSpike-to-edn
+                                (.getCrossRegionEgressSpike arg)))
+                        "STORAGE_GROWTH_ABOVE_TREND"
+                          (assoc res
+                            :storageGrowthAboveTrend
+                              (StorageGrowthAboveTrend-to-edn
+                                (.getStorageGrowthAboveTrend arg)))
+                        "THROTTLED_REQUESTS_SPIKE"
+                          (assoc res
+                            :throttledRequestsSpike
+                              (ThrottledRequestSpike-to-edn
+                                (.getThrottledRequestsSpike arg)))
+                        res)]
+              res)]
+      (global/strict! :gcp.storage.control.v2/IntelligenceFinding res :to-edn)
       res)))
 
 (def schema

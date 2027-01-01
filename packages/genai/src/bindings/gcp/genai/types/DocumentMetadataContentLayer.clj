@@ -4,13 +4,14 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.DocumentMetadataContentLayer"
    :gcp.dev/certification
-     {:base-seed 1798405375705
+     {:base-seed 1798637220813
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405375705 :standard 1798405375706 :stress 1798405375707}
+        {:smoke 1798637220813 :standard 1798637220814 :stress 1798637220815}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:57.919756922Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.816128389Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types DocumentMetadataContentLayer
             DocumentMetadataContentLayer$Known]))
@@ -33,9 +34,10 @@
 
 (defn to-edn
   [^DocumentMetadataContentLayer arg]
-  {:post
-     [(global/strict! :gcp.genai.types/DocumentMetadataContentLayer % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/DocumentMetadataContentLayer res :to-edn)
+      res)))
 
 (def schema
   [:enum

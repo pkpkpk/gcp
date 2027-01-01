@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.AcknowledgeRequest"
    :gcp.dev/certification
-     {:base-seed 1798407550832
+     {:base-seed 1798637201742
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407550832 :standard 1798407550833 :stress 1798407550834}
+        {:smoke 1798637201742 :standard 1798637201743 :stress 1798637201744}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:13.465293703Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:41.759907861Z"}}
+  (:refer-clojure :only [cond-> declare defn get let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf ProtocolStringList]
@@ -32,10 +33,12 @@
 
 (defn to-edn
   [^AcknowledgeRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/AcknowledgeRequest % :to-edn)]}
   (when arg
-    (cond-> {:ackIds (protobuf/ProtocolStringList-to-edn (.getAckIdsList arg)),
-             :subscription (.getSubscription arg)})))
+    (let [res (cond-> {:ackIds (protobuf/ProtocolStringList-to-edn
+                                 (.getAckIdsList arg)),
+                       :subscription (.getSubscription arg)})]
+      (global/strict! :gcp.pubsub.v1/AcknowledgeRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

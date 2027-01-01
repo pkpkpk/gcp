@@ -5,13 +5,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.FileSearch"
    :gcp.dev/certification
-     {:base-seed 1798405502847
+     {:base-seed 1798637222754
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405502847 :standard 1798405502848 :stress 1798405502849}
+        {:smoke 1798637222754 :standard 1798637222755 :stress 1798637222756}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:05:05.019821900Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:02.759856332Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types FileSearch FileSearch$Builder]))
 
@@ -30,19 +31,21 @@
 
 (defn to-edn
   [^FileSearch arg]
-  {:post [(global/strict! :gcp.genai.types/FileSearch % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.fileSearchStoreNames arg))
-        (assoc :fileSearchStoreNames
-          (when (.isPresent (.fileSearchStoreNames arg))
-            (seq (.get (.fileSearchStoreNames arg)))))
-      (.isPresent (.metadataFilter arg)) (assoc :metadataFilter
-                                           (when (.isPresent (.metadataFilter
-                                                               arg))
-                                             (.get (.metadataFilter arg))))
-      (.isPresent (.topK arg))
-        (assoc :topK (when (.isPresent (.topK arg)) (.get (.topK arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.fileSearchStoreNames arg))
+                  (assoc :fileSearchStoreNames
+                    (when (.isPresent (.fileSearchStoreNames arg))
+                      (seq (.get (.fileSearchStoreNames arg)))))
+                (.isPresent (.metadataFilter arg))
+                  (assoc :metadataFilter
+                    (when (.isPresent (.metadataFilter arg))
+                      (.get (.metadataFilter arg))))
+                (.isPresent (.topK arg)) (assoc :topK
+                                           (when (.isPresent (.topK arg))
+                                             (.get (.topK arg)))))]
+      (global/strict! :gcp.genai.types/FileSearch res :to-edn)
+      res)))
 
 (def schema
   [:map

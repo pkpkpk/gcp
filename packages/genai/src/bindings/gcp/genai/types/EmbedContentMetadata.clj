@@ -4,13 +4,14 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.EmbedContentMetadata"
    :gcp.dev/certification
-     {:base-seed 1798406405931
+     {:base-seed 1798637241989
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406405931 :standard 1798406405932 :stress 1798406405933}
+        {:smoke 1798637241989 :standard 1798637241990 :stress 1798637241991}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:20:08.327096524Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:21.991989052Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types EmbedContentMetadata
             EmbedContentMetadata$Builder]))
@@ -27,13 +28,14 @@
 
 (defn to-edn
   [^EmbedContentMetadata arg]
-  {:post [(global/strict! :gcp.genai.types/EmbedContentMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.billableCharacterCount arg))
-        (assoc :billableCharacterCount
-          (when (.isPresent (.billableCharacterCount arg))
-            (.get (.billableCharacterCount arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.billableCharacterCount arg))
+                  (assoc :billableCharacterCount
+                    (when (.isPresent (.billableCharacterCount arg))
+                      (.get (.billableCharacterCount arg)))))]
+      (global/strict! :gcp.genai.types/EmbedContentMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

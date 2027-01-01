@@ -4,13 +4,14 @@
    :file-git-sha "4b4628c424710975db0422eeea18d21c10784c91"
    :fqcn "com.google.genai.types.ImageConfig"
    :gcp.dev/certification
-     {:base-seed 1798405688841
+     {:base-seed 1798637225670
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405688841 :standard 1798405688842 :stress 1798405688843}
+        {:smoke 1798637225670 :standard 1798637225671 :stress 1798637225672}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:08:11.028038137Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.678420515Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.Background :as Background]
             [gcp.genai.types.ImageConfigImageOutputOptions :as
              ImageConfigImageOutputOptions]
@@ -51,43 +52,47 @@
 
 (defn to-edn
   [^ImageConfig arg]
-  {:post [(global/strict! :gcp.genai.types/ImageConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.aspectRatio arg)) (assoc :aspectRatio
-                                        (when (.isPresent (.aspectRatio arg))
-                                          (.get (.aspectRatio arg))))
-      (.isPresent (.background arg)) (assoc :background
-                                       (when (.isPresent (.background arg))
-                                         (Background/to-edn (.get (.background
-                                                                    arg)))))
-      (.isPresent (.imageOutputOptions arg))
-        (assoc :imageOutputOptions
-          (when (.isPresent (.imageOutputOptions arg))
-            (ImageConfigImageOutputOptions/to-edn (.get (.imageOutputOptions
-                                                          arg)))))
-      (.isPresent (.imageSize arg)) (assoc :imageSize
-                                      (when (.isPresent (.imageSize arg))
-                                        (.get (.imageSize arg))))
-      (.isPresent (.outputCompressionQuality arg))
-        (assoc :outputCompressionQuality
-          (when (.isPresent (.outputCompressionQuality arg))
-            (.get (.outputCompressionQuality arg))))
-      (.isPresent (.outputMimeType arg)) (assoc :outputMimeType
-                                           (when (.isPresent (.outputMimeType
-                                                               arg))
-                                             (.get (.outputMimeType arg))))
-      (.isPresent (.personGeneration arg)) (assoc :personGeneration
-                                             (when (.isPresent
-                                                     (.personGeneration arg))
-                                               (.get (.personGeneration arg))))
-      (.isPresent (.prominentPeople arg))
-        (assoc :prominentPeople
-          (when (.isPresent (.prominentPeople arg))
-            (ProminentPeople/to-edn (.get (.prominentPeople arg)))))
-      (.isPresent (.task arg)) (assoc :task
-                                 (when (.isPresent (.task arg))
-                                   (ImageTask/to-edn (.get (.task arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.aspectRatio arg)) (assoc :aspectRatio
+                                                  (when (.isPresent
+                                                          (.aspectRatio arg))
+                                                    (.get (.aspectRatio arg))))
+                (.isPresent (.background arg))
+                  (assoc :background
+                    (when (.isPresent (.background arg))
+                      (Background/to-edn (.get (.background arg)))))
+                (.isPresent (.imageOutputOptions arg))
+                  (assoc :imageOutputOptions
+                    (when (.isPresent (.imageOutputOptions arg))
+                      (ImageConfigImageOutputOptions/to-edn
+                        (.get (.imageOutputOptions arg)))))
+                (.isPresent (.imageSize arg)) (assoc :imageSize
+                                                (when (.isPresent (.imageSize
+                                                                    arg))
+                                                  (.get (.imageSize arg))))
+                (.isPresent (.outputCompressionQuality arg))
+                  (assoc :outputCompressionQuality
+                    (when (.isPresent (.outputCompressionQuality arg))
+                      (.get (.outputCompressionQuality arg))))
+                (.isPresent (.outputMimeType arg))
+                  (assoc :outputMimeType
+                    (when (.isPresent (.outputMimeType arg))
+                      (.get (.outputMimeType arg))))
+                (.isPresent (.personGeneration arg))
+                  (assoc :personGeneration
+                    (when (.isPresent (.personGeneration arg))
+                      (.get (.personGeneration arg))))
+                (.isPresent (.prominentPeople arg))
+                  (assoc :prominentPeople
+                    (when (.isPresent (.prominentPeople arg))
+                      (ProminentPeople/to-edn (.get (.prominentPeople arg)))))
+                (.isPresent (.task arg)) (assoc :task
+                                           (when (.isPresent (.task arg))
+                                             (ImageTask/to-edn
+                                               (.get (.task arg))))))]
+      (global/strict! :gcp.genai.types/ImageConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

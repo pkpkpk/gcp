@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.secretmanager.v1.ListSecretVersionsResponse"
    :gcp.dev/certification
-     {:base-seed 1798408957124
+     {:base-seed 1798637266904
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408957124 :standard 1798408957125 :stress 1798408957126}
+        {:smoke 1798637266904 :standard 1798637266905 :stress 1798637266906}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:02:39.959481698Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:46.936363370Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv not= seq some->>
+                   some? when])
   (:require [gcp.global :as global]
             [gcp.secretmanager.v1.SecretVersion :as SecretVersion])
   (:import [com.google.cloud.secretmanager.v1 ListSecretVersionsResponse
@@ -36,17 +39,19 @@
 
 (defn to-edn
   [^ListSecretVersionsResponse arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/ListSecretVersionsResponse
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg))
-      (.getTotalSize arg) (assoc :totalSize (.getTotalSize arg))
-      (seq (.getVersionsList arg))
-        (assoc :versions (mapv SecretVersion/to-edn (.getVersionsList arg))))))
+    (let [res (cond-> {}
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg))
+                (.getTotalSize arg) (assoc :totalSize (.getTotalSize arg))
+                (seq (.getVersionsList arg)) (assoc :versions
+                                               (mapv SecretVersion/to-edn
+                                                 (.getVersionsList arg))))]
+      (global/strict! :gcp.secretmanager.v1/ListSecretVersionsResponse
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,15 @@
    :file-git-sha "80058fb2628f9767221b35433aff585e2a98685e"
    :fqcn "com.google.genai.gaos.models.interactions.DocumentProcessing"
    :gcp.dev/certification
-     {:base-seed 1798406221244
+     {:base-seed 1798637238945
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406221244 :standard 1798406221245 :stress 1798406221246}
+        {:smoke 1798637238945 :standard 1798637238946 :stress 1798637238947}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:17:03.675696762Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:18.961122889Z"}}
+  (:refer-clojure :only
+                  [and cond contains? declare defn ex-info get let map? when])
   (:require [gcp.genai.gaos.models.interactions.DocumentMediaProcessing :as
              DocumentMediaProcessing]
             [gcp.genai.gaos.models.interactions.DocumentProcessingEnum :as
@@ -55,24 +57,27 @@
 
 (defn to-edn
   [^DocumentProcessing arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/DocumentProcessing
-                          %
-                          :to-edn)]}
   (when arg
-    (cond (.isPresent (.documentMediaProcessing arg))
-            {:value (when (.isPresent (.documentMediaProcessing arg))
-                      (DocumentMediaProcessing/to-edn
-                        (.get (.documentMediaProcessing arg))))}
-          (.isPresent (.documentProcessingEnum arg))
-            {:value (when (.isPresent (.documentProcessingEnum arg))
-                      (DocumentProcessingEnum/to-edn
-                        (.get (.documentProcessingEnum arg))))}
-          :else (throw
-                  (clojure.core/ex-info
-                    "failed to match edn for static-factory cond body"
-                    {:key
-                       :gcp.genai.gaos.models.interactions/DocumentProcessing,
-                     :arg arg})))))
+    (let [res (cond
+                (.isPresent (.documentMediaProcessing arg))
+                  {:value (when (.isPresent (.documentMediaProcessing arg))
+                            (DocumentMediaProcessing/to-edn
+                              (.get (.documentMediaProcessing arg))))}
+                (.isPresent (.documentProcessingEnum arg))
+                  {:value (when (.isPresent (.documentProcessingEnum arg))
+                            (DocumentProcessingEnum/to-edn
+                              (.get (.documentProcessingEnum arg))))}
+                :else
+                  (throw
+                    (clojure.core/ex-info
+                      "failed to match edn for static-factory cond body"
+                      {:key
+                         :gcp.genai.gaos.models.interactions/DocumentProcessing,
+                       :arg arg})))]
+      (global/strict! :gcp.genai.gaos.models.interactions/DocumentProcessing
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:or

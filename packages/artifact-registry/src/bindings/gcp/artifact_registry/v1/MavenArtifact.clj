@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.MavenArtifact"
    :gcp.dev/certification
-     {:base-seed 1798404281327
+     {:base-seed 1798637251945
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404281327 :standard 1798404281328 :stress 1798404281329}
+        {:smoke 1798637251945 :standard 1798637251946 :stress 1798637251947}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:44:42.740314736Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:31.952198606Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 MavenArtifact
@@ -40,22 +42,25 @@
 
 (defn to-edn
   [^MavenArtifact arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/MavenArtifact % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg), :pomUri (.getPomUri arg)}
-      (some->> (.getArtifactId arg)
-               (not= ""))
-        (assoc :artifactId (.getArtifactId arg))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (some->> (.getGroupId arg)
-               (not= ""))
-        (assoc :groupId (.getGroupId arg))
-      (.hasUpdateTime arg) (assoc :updateTime
-                             (protobuf/Timestamp-to-edn (.getUpdateTime arg)))
-      (some->> (.getVersion arg)
-               (not= ""))
-        (assoc :version (.getVersion arg)))))
+    (let [res (cond-> {:name (.getName arg), :pomUri (.getPomUri arg)}
+                (some->> (.getArtifactId arg)
+                         (not= ""))
+                  (assoc :artifactId (.getArtifactId arg))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (some->> (.getGroupId arg)
+                         (not= ""))
+                  (assoc :groupId (.getGroupId arg))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg)))
+                (some->> (.getVersion arg)
+                         (not= ""))
+                  (assoc :version (.getVersion arg)))]
+      (global/strict! :gcp.artifact-registry.v1/MavenArtifact res :to-edn)
+      res)))
 
 (def schema
   [:map

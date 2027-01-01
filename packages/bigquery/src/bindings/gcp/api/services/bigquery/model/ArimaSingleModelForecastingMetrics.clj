@@ -6,13 +6,16 @@
    :fqcn
      "com.google.api.services.bigquery.model.ArimaSingleModelForecastingMetrics"
    :gcp.dev/certification
-     {:base-seed 1798404893116
+     {:base-seed 1798637194316
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404893116 :standard 1798404893117 :stress 1798404893118}
+        {:smoke 1798637194316 :standard 1798637194317 :stress 1798637194318}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:54.499075087Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.324098635Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq some->> some?
+                   when])
   (:require [gcp.api.services.bigquery.model.ArimaFittingMetrics :as
              ArimaFittingMetrics]
             [gcp.api.services.bigquery.model.ArimaOrder :as ArimaOrder]
@@ -53,30 +56,33 @@
 
 (defn to-edn
   [^ArimaSingleModelForecastingMetrics arg]
-  {:post [(global/strict!
-            :gcp.api.services.bigquery.model/ArimaSingleModelForecastingMetrics
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getArimaFittingMetrics arg) (assoc :arimaFittingMetrics
-                                      (ArimaFittingMetrics/to-edn
-                                        (.getArimaFittingMetrics arg)))
-      (.getHasDrift arg) (assoc :hasDrift (.getHasDrift arg))
-      (.getHasHolidayEffect arg) (assoc :hasHolidayEffect
-                                   (.getHasHolidayEffect arg))
-      (.getHasSpikesAndDips arg) (assoc :hasSpikesAndDips
-                                   (.getHasSpikesAndDips arg))
-      (.getHasStepChanges arg) (assoc :hasStepChanges (.getHasStepChanges arg))
-      (.getNonSeasonalOrder arg)
-        (assoc :nonSeasonalOrder (ArimaOrder/to-edn (.getNonSeasonalOrder arg)))
-      (seq (.getSeasonalPeriods arg)) (assoc :seasonalPeriods
-                                        (seq (.getSeasonalPeriods arg)))
-      (some->> (.getTimeSeriesId arg)
-               (not= ""))
-        (assoc :timeSeriesId (.getTimeSeriesId arg))
-      (seq (.getTimeSeriesIds arg)) (assoc :timeSeriesIds
-                                      (seq (.getTimeSeriesIds arg))))))
+    (let [res (cond-> {}
+                (.getArimaFittingMetrics arg)
+                  (assoc :arimaFittingMetrics
+                    (ArimaFittingMetrics/to-edn (.getArimaFittingMetrics arg)))
+                (.getHasDrift arg) (assoc :hasDrift (.getHasDrift arg))
+                (.getHasHolidayEffect arg) (assoc :hasHolidayEffect
+                                             (.getHasHolidayEffect arg))
+                (.getHasSpikesAndDips arg) (assoc :hasSpikesAndDips
+                                             (.getHasSpikesAndDips arg))
+                (.getHasStepChanges arg) (assoc :hasStepChanges
+                                           (.getHasStepChanges arg))
+                (.getNonSeasonalOrder arg) (assoc :nonSeasonalOrder
+                                             (ArimaOrder/to-edn
+                                               (.getNonSeasonalOrder arg)))
+                (seq (.getSeasonalPeriods arg))
+                  (assoc :seasonalPeriods (seq (.getSeasonalPeriods arg)))
+                (some->> (.getTimeSeriesId arg)
+                         (not= ""))
+                  (assoc :timeSeriesId (.getTimeSeriesId arg))
+                (seq (.getTimeSeriesIds arg)) (assoc :timeSeriesIds
+                                                (seq (.getTimeSeriesIds arg))))]
+      (global/strict!
+        :gcp.api.services.bigquery.model/ArimaSingleModelForecastingMetrics
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:map

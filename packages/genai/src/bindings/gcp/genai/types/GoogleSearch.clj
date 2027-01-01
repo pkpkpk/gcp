@@ -5,13 +5,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GoogleSearch"
    :gcp.dev/certification
-     {:base-seed 1798405545772
+     {:base-seed 1798637223471
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405545772 :standard 1798405545773 :stress 1798405545774}
+        {:smoke 1798637223471 :standard 1798637223472 :stress 1798637223473}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:05:48.045637176Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.480974252Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.genai.types.Interval :as Interval]
             [gcp.genai.types.PhishBlockThreshold :as PhishBlockThreshold]
             [gcp.genai.types.SearchTypes :as SearchTypes]
@@ -38,25 +39,27 @@
 
 (defn to-edn
   [^GoogleSearch arg]
-  {:post [(global/strict! :gcp.genai.types/GoogleSearch % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.blockingConfidence arg))
-        (assoc :blockingConfidence
-          (when (.isPresent (.blockingConfidence arg))
-            (PhishBlockThreshold/to-edn (.get (.blockingConfidence arg)))))
-      (.isPresent (.excludeDomains arg))
-        (assoc :excludeDomains
-          (when (.isPresent (.excludeDomains arg))
-            (seq (.get (.excludeDomains arg)))))
-      (.isPresent (.searchTypes arg)) (assoc :searchTypes
-                                        (when (.isPresent (.searchTypes arg))
-                                          (SearchTypes/to-edn
-                                            (.get (.searchTypes arg)))))
-      (.isPresent (.timeRangeFilter arg))
-        (assoc :timeRangeFilter
-          (when (.isPresent (.timeRangeFilter arg))
-            (Interval/to-edn (.get (.timeRangeFilter arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.blockingConfidence arg))
+                  (assoc :blockingConfidence
+                    (when (.isPresent (.blockingConfidence arg))
+                      (PhishBlockThreshold/to-edn (.get (.blockingConfidence
+                                                          arg)))))
+                (.isPresent (.excludeDomains arg))
+                  (assoc :excludeDomains
+                    (when (.isPresent (.excludeDomains arg))
+                      (seq (.get (.excludeDomains arg)))))
+                (.isPresent (.searchTypes arg))
+                  (assoc :searchTypes
+                    (when (.isPresent (.searchTypes arg))
+                      (SearchTypes/to-edn (.get (.searchTypes arg)))))
+                (.isPresent (.timeRangeFilter arg))
+                  (assoc :timeRangeFilter
+                    (when (.isPresent (.timeRangeFilter arg))
+                      (Interval/to-edn (.get (.timeRangeFilter arg))))))]
+      (global/strict! :gcp.genai.types/GoogleSearch res :to-edn)
+      res)))
 
 (def schema
   [:map

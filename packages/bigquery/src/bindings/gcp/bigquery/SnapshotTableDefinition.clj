@@ -4,13 +4,15 @@
    :file-git-sha "56d69efeaa90c9fa71e0c2c95412a1ad0c95dc90"
    :fqcn "com.google.cloud.bigquery.SnapshotTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1798404813930
+     {:base-seed 1798637184638
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404813930 :standard 1798404813931 :stress 1798404813932}
+        {:smoke 1798637184638 :standard 1798637184639 :stress 1798637184640}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:35.828104851Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:24.950631289Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.RangePartitioning :as RangePartitioning]
             [gcp.bigquery.Schema :as Schema]
@@ -44,23 +46,25 @@
 
 (defn to-edn
   [^SnapshotTableDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/SnapshotTableDefinition % :to-edn)]}
   (when arg
-    (cond-> {:type "SNAPSHOT"}
-      (.getBaseTableId arg) (assoc :baseTableId
-                              (TableId/to-edn (.getBaseTableId arg)))
-      (.getClustering arg) (assoc :clustering
-                             (Clustering/to-edn (.getClustering arg)))
-      (.getRangePartitioning arg) (assoc :rangePartitioning
-                                    (RangePartitioning/to-edn
-                                      (.getRangePartitioning arg)))
-      (.getSchema arg) (assoc :schema (Schema/to-edn (.getSchema arg)))
-      (some->> (.getSnapshotTime arg)
-               (not= ""))
-        (assoc :snapshotTime (.getSnapshotTime arg))
-      (.getTimePartitioning arg) (assoc :timePartitioning
-                                   (TimePartitioning/to-edn
-                                     (.getTimePartitioning arg))))))
+    (let [res (cond-> {:type "SNAPSHOT"}
+                (.getBaseTableId arg) (assoc :baseTableId
+                                        (TableId/to-edn (.getBaseTableId arg)))
+                (.getClustering arg) (assoc :clustering
+                                       (Clustering/to-edn (.getClustering arg)))
+                (.getRangePartitioning arg) (assoc :rangePartitioning
+                                              (RangePartitioning/to-edn
+                                                (.getRangePartitioning arg)))
+                (.getSchema arg) (assoc :schema
+                                   (Schema/to-edn (.getSchema arg)))
+                (some->> (.getSnapshotTime arg)
+                         (not= ""))
+                  (assoc :snapshotTime (.getSnapshotTime arg))
+                (.getTimePartitioning arg) (assoc :timePartitioning
+                                             (TimePartitioning/to-edn
+                                               (.getTimePartitioning arg))))]
+      (global/strict! :gcp.bigquery/SnapshotTableDefinition res :to-edn)
+      res)))
 
 (def schema
   [:map

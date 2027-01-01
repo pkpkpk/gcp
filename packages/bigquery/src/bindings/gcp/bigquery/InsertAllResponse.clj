@@ -8,10 +8,12 @@
      {:base-seed 0
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :read-only
       :skipped true
-      :timestamp "2026-12-27T20:55:39.861928761Z"}}
+      :timestamp "2026-12-30T13:26:36.474640262Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn fn into let map mapv seq when])
   (:require [gcp.bigquery.BigQueryError :as BigQueryError]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery InsertAllResponse]))
@@ -25,14 +27,15 @@
 
 (defn to-edn
   [^InsertAllResponse arg]
-  {:post [(global/strict! :gcp.bigquery/InsertAllResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getInsertErrors arg))
-        (assoc :insertErrors
-          (into {}
-                (map (fn [[k v]] [k (mapv BigQueryError/to-edn v)]))
-                (.getInsertErrors arg))))))
+    (let [res (cond-> {}
+                (seq (.getInsertErrors arg))
+                  (assoc :insertErrors
+                    (into {}
+                          (map (fn [[k v]] [k (mapv BigQueryError/to-edn v)]))
+                          (.getInsertErrors arg))))]
+      (global/strict! :gcp.bigquery/InsertAllResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

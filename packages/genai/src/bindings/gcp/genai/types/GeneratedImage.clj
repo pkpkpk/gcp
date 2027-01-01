@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GeneratedImage"
    :gcp.dev/certification
-     {:base-seed 1798405642347
+     {:base-seed 1798637225249
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405642347 :standard 1798405642348 :stress 1798405642349}
+        {:smoke 1798637225249 :standard 1798637225250 :stress 1798637225251}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:07:24.598797823Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.279429487Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Image :as Image]
             [gcp.genai.types.SafetyAttributes :as SafetyAttributes]
             [gcp.global :as global])
@@ -36,24 +37,26 @@
 
 (defn to-edn
   [^GeneratedImage arg]
-  {:post [(global/strict! :gcp.genai.types/GeneratedImage % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.enhancedPrompt arg)) (assoc :enhancedPrompt
-                                           (when (.isPresent (.enhancedPrompt
-                                                               arg))
-                                             (.get (.enhancedPrompt arg))))
-      (.isPresent (.image arg)) (assoc :image
-                                  (when (.isPresent (.image arg))
-                                    (Image/to-edn (.get (.image arg)))))
-      (.isPresent (.raiFilteredReason arg))
-        (assoc :raiFilteredReason
-          (when (.isPresent (.raiFilteredReason arg))
-            (.get (.raiFilteredReason arg))))
-      (.isPresent (.safetyAttributes arg))
-        (assoc :safetyAttributes
-          (when (.isPresent (.safetyAttributes arg))
-            (SafetyAttributes/to-edn (.get (.safetyAttributes arg))))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.enhancedPrompt arg))
+                (assoc :enhancedPrompt
+                  (when (.isPresent (.enhancedPrompt arg))
+                    (.get (.enhancedPrompt arg))))
+              (.isPresent (.image arg)) (assoc :image
+                                          (when (.isPresent (.image arg))
+                                            (Image/to-edn (.get (.image arg)))))
+              (.isPresent (.raiFilteredReason arg))
+                (assoc :raiFilteredReason
+                  (when (.isPresent (.raiFilteredReason arg))
+                    (.get (.raiFilteredReason arg))))
+              (.isPresent (.safetyAttributes arg))
+                (assoc :safetyAttributes
+                  (when (.isPresent (.safetyAttributes arg))
+                    (SafetyAttributes/to-edn (.get (.safetyAttributes arg))))))]
+      (global/strict! :gcp.genai.types/GeneratedImage res :to-edn)
+      res)))
 
 (def schema
   [:map

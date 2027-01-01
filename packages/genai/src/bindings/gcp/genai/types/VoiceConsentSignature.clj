@@ -4,13 +4,14 @@
    :file-git-sha "abcf4bb55883c6a7cb26c488c6a737c22aa40a71"
    :fqcn "com.google.genai.types.VoiceConsentSignature"
    :gcp.dev/certification
-     {:base-seed 1798405728765
+     {:base-seed 1798637225951
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405728765 :standard 1798405728766 :stress 1798405728767}
+        {:smoke 1798637225951 :standard 1798637225952 :stress 1798637225953}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:08:51.043558725Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.954780567Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types VoiceConsentSignature
             VoiceConsentSignature$Builder]))
@@ -27,12 +28,14 @@
 
 (defn to-edn
   [^VoiceConsentSignature arg]
-  {:post [(global/strict! :gcp.genai.types/VoiceConsentSignature % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.signature arg)) (assoc :signature
-                                      (when (.isPresent (.signature arg))
-                                        (.get (.signature arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.signature arg)) (assoc :signature
+                                                (when (.isPresent (.signature
+                                                                    arg))
+                                                  (.get (.signature arg)))))]
+      (global/strict! :gcp.genai.types/VoiceConsentSignature res :to-edn)
+      res)))
 
 (def schema
   [:map

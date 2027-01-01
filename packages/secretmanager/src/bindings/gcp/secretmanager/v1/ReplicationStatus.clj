@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.secretmanager.v1.ReplicationStatus"
    :gcp.dev/certification
-     {:base-seed 1798408947759
+     {:base-seed 1798637266757
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408947759 :standard 1798408947760 :stress 1798408947761}
+        {:smoke 1798637266757 :standard 1798637266758 :stress 1798637266759}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:02:30.765399936Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:46.783677008Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let mapv
+                   not= seq some->> some? when])
   (:require [gcp.global :as global]
             [gcp.secretmanager.v1.CustomerManagedEncryptionStatus :as
              CustomerManagedEncryptionStatus])
@@ -170,17 +173,19 @@
 
 (defn to-edn
   [^ReplicationStatus arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/ReplicationStatus % :to-edn)]}
   (when arg
-    (let [res (cond-> {})
-          res (case (.name (.getReplicationStatusCase arg))
-                "AUTOMATIC" (assoc res
-                              :automatic (AutomaticStatus-to-edn (.getAutomatic
-                                                                   arg)))
-                "USER_MANAGED" (assoc res
-                                 :userManaged (UserManagedStatus-to-edn
-                                                (.getUserManaged arg)))
+    (let [res (let [res (cond-> {})
+                    res (case (.name (.getReplicationStatusCase arg))
+                          "AUTOMATIC" (assoc res
+                                        :automatic (AutomaticStatus-to-edn
+                                                     (.getAutomatic arg)))
+                          "USER_MANAGED" (assoc res
+                                           :userManaged
+                                             (UserManagedStatus-to-edn
+                                               (.getUserManaged arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.secretmanager.v1/ReplicationStatus res :to-edn)
       res)))
 
 (def schema

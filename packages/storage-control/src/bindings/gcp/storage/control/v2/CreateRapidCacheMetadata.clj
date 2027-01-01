@@ -5,13 +5,14 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.CreateRapidCacheMetadata"
    :gcp.dev/certification
-     {:base-seed 1798410910082
+     {:base-seed 1798637271564
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410910082 :standard 1798410910083 :stress 1798410910084}
+        {:smoke 1798637271564 :standard 1798637271565 :stress 1798637271566}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:35:13.954775026Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:51.572411955Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.storage.control.v2.CommonLongRunningOperationMetadata :as
@@ -47,21 +48,26 @@
 
 (defn to-edn
   [^CreateRapidCacheMetadata arg]
-  {:post [(global/strict! :gcp.storage.control.v2/CreateRapidCacheMetadata
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasAdmissionPolicy arg) (assoc :admissionPolicy
-                                  (.getAdmissionPolicy arg))
-      (.hasCacheType arg) (assoc :cacheType (.getCacheType arg))
-      (.hasCommonMetadata arg) (assoc :commonMetadata
-                                 (CommonLongRunningOperationMetadata/to-edn
-                                   (.getCommonMetadata arg)))
-      (.hasIngestOnWrite arg) (assoc :ingestOnWrite (.getIngestOnWrite arg))
-      (.hasRapidCacheId arg) (assoc :rapidCacheId (.getRapidCacheId arg))
-      (.hasTtl arg) (assoc :ttl (protobuf/Duration-to-edn (.getTtl arg)))
-      (.hasZone arg) (assoc :zone (.getZone arg)))))
+    (let [res (cond-> {}
+                (.hasAdmissionPolicy arg) (assoc :admissionPolicy
+                                            (.getAdmissionPolicy arg))
+                (.hasCacheType arg) (assoc :cacheType (.getCacheType arg))
+                (.hasCommonMetadata arg)
+                  (assoc :commonMetadata
+                    (CommonLongRunningOperationMetadata/to-edn
+                      (.getCommonMetadata arg)))
+                (.hasIngestOnWrite arg) (assoc :ingestOnWrite
+                                          (.getIngestOnWrite arg))
+                (.hasRapidCacheId arg) (assoc :rapidCacheId
+                                         (.getRapidCacheId arg))
+                (.hasTtl arg) (assoc :ttl
+                                (protobuf/Duration-to-edn (.getTtl arg)))
+                (.hasZone arg) (assoc :zone (.getZone arg)))]
+      (global/strict! :gcp.storage.control.v2/CreateRapidCacheMetadata
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

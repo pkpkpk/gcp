@@ -5,13 +5,16 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.Part"
    :gcp.dev/certification
-     {:base-seed 1798405466370
+     {:base-seed 1798637221913
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405466370 :standard 1798405466371 :stress 1798405466372}
+        {:smoke 1798637221913 :standard 1798637221914 :stress 1798637221915}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:04:28.962231391Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:02.107492063Z"}}
+  (:refer-clojure :only
+                  [assoc byte-array cond-> declare defn get let seq
+                   simple-keyword? some? when])
   (:require [gcp.genai.types.AudioMetadata :as AudioMetadata]
             [gcp.genai.types.Blob :as Blob]
             [gcp.genai.types.CodeExecutionResult :as CodeExecutionResult]
@@ -77,9 +80,7 @@
                         (PartMediaResolution/from-edn (get arg
                                                            :mediaResolution))))
     (when (seq (get arg :partMetadata))
-      (.partMetadata
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :partMetadata))))
+      (.partMetadata builder (global/stringify-keys (get arg :partMetadata))))
     (when (some? (get arg :speechMetadata))
       (.speechMetadata builder
                        (SpeechMetadata/from-edn (get arg :speechMetadata))))
@@ -102,92 +103,94 @@
 
 (defn to-edn
   [^Part arg]
-  {:post [(global/strict! :gcp.genai.types/Part % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.audioMetadata arg))
-        (assoc :audioMetadata
-          (when (.isPresent (.audioMetadata arg))
-            (AudioMetadata/to-edn (.get (.audioMetadata arg)))))
-      (.isPresent (.audioTranscription arg))
-        (assoc :audioTranscription
-          (when (.isPresent (.audioTranscription arg))
-            (Transcription/to-edn (.get (.audioTranscription arg)))))
-      (.isPresent (.codeExecutionResult arg))
-        (assoc :codeExecutionResult
-          (when (.isPresent (.codeExecutionResult arg))
-            (CodeExecutionResult/to-edn (.get (.codeExecutionResult arg)))))
-      (.isPresent (.documentMetadata arg))
-        (assoc :documentMetadata
-          (when (.isPresent (.documentMetadata arg))
-            (DocumentMetadata/to-edn (.get (.documentMetadata arg)))))
-      (.isPresent (.executableCode arg))
-        (assoc :executableCode
-          (when (.isPresent (.executableCode arg))
-            (ExecutableCode/to-edn (.get (.executableCode arg)))))
-      (.isPresent (.fileData arg)) (assoc :fileData
-                                     (when (.isPresent (.fileData arg))
-                                       (FileData/to-edn (.get (.fileData
-                                                                arg)))))
-      (.isPresent (.functionCall arg)) (assoc :functionCall
-                                         (when (.isPresent (.functionCall arg))
-                                           (FunctionCall/to-edn
-                                             (.get (.functionCall arg)))))
-      (.isPresent (.functionResponse arg))
-        (assoc :functionResponse
-          (when (.isPresent (.functionResponse arg))
-            (FunctionResponse/to-edn (.get (.functionResponse arg)))))
-      (.isPresent (.imageMetadata arg))
-        (assoc :imageMetadata
-          (when (.isPresent (.imageMetadata arg))
-            (ImageMetadata/to-edn (.get (.imageMetadata arg)))))
-      (.isPresent (.inlineData arg)) (assoc :inlineData
-                                       (when (.isPresent (.inlineData arg))
-                                         (Blob/to-edn (.get (.inlineData
-                                                              arg)))))
-      (.isPresent (.mediaProcessing arg))
-        (assoc :mediaProcessing
-          (when (.isPresent (.mediaProcessing arg))
-            (MediaProcessing/to-edn (.get (.mediaProcessing arg)))))
-      (.isPresent (.mediaResolution arg))
-        (assoc :mediaResolution
-          (when (.isPresent (.mediaResolution arg))
-            (PartMediaResolution/to-edn (.get (.mediaResolution arg)))))
-      (.isPresent (.partMetadata arg)) (assoc :partMetadata
-                                         (when (.isPresent (.partMetadata arg))
-                                           (into {}
-                                                 (map (fn [[k v]] [(keyword k)
-                                                                   v]))
-                                                 (.get (.partMetadata arg)))))
-      (.isPresent (.speechMetadata arg))
-        (assoc :speechMetadata
-          (when (.isPresent (.speechMetadata arg))
-            (SpeechMetadata/to-edn (.get (.speechMetadata arg)))))
-      (.isPresent (.spreadsheetMetadata arg))
-        (assoc :spreadsheetMetadata
-          (when (.isPresent (.spreadsheetMetadata arg))
-            (SpreadsheetMetadata/to-edn (.get (.spreadsheetMetadata arg)))))
-      (.isPresent (.text arg))
-        (assoc :text (when (.isPresent (.text arg)) (.get (.text arg))))
-      (.isPresent (.thought arg)) (assoc :thought
-                                    (when (.isPresent (.thought arg))
-                                      (.get (.thought arg))))
-      (.isPresent (.thoughtSignature arg))
-        (assoc :thoughtSignature
-          (when (.isPresent (.thoughtSignature arg))
-            (seq (.get (.thoughtSignature arg)))))
-      (.isPresent (.toolCall arg)) (assoc :toolCall
-                                     (when (.isPresent (.toolCall arg))
-                                       (ToolCall/to-edn (.get (.toolCall
-                                                                arg)))))
-      (.isPresent (.toolResponse arg)) (assoc :toolResponse
-                                         (when (.isPresent (.toolResponse arg))
-                                           (ToolResponse/to-edn
-                                             (.get (.toolResponse arg)))))
-      (.isPresent (.videoMetadata arg))
-        (assoc :videoMetadata
-          (when (.isPresent (.videoMetadata arg))
-            (VideoMetadata/to-edn (.get (.videoMetadata arg))))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.audioMetadata arg))
+                (assoc :audioMetadata
+                  (when (.isPresent (.audioMetadata arg))
+                    (AudioMetadata/to-edn (.get (.audioMetadata arg)))))
+              (.isPresent (.audioTranscription arg))
+                (assoc :audioTranscription
+                  (when (.isPresent (.audioTranscription arg))
+                    (Transcription/to-edn (.get (.audioTranscription arg)))))
+              (.isPresent (.codeExecutionResult arg))
+                (assoc :codeExecutionResult
+                  (when (.isPresent (.codeExecutionResult arg))
+                    (CodeExecutionResult/to-edn (.get (.codeExecutionResult
+                                                        arg)))))
+              (.isPresent (.documentMetadata arg))
+                (assoc :documentMetadata
+                  (when (.isPresent (.documentMetadata arg))
+                    (DocumentMetadata/to-edn (.get (.documentMetadata arg)))))
+              (.isPresent (.executableCode arg))
+                (assoc :executableCode
+                  (when (.isPresent (.executableCode arg))
+                    (ExecutableCode/to-edn (.get (.executableCode arg)))))
+              (.isPresent (.fileData arg)) (assoc :fileData
+                                             (when (.isPresent (.fileData arg))
+                                               (FileData/to-edn (.get (.fileData
+                                                                        arg)))))
+              (.isPresent (.functionCall arg))
+                (assoc :functionCall
+                  (when (.isPresent (.functionCall arg))
+                    (FunctionCall/to-edn (.get (.functionCall arg)))))
+              (.isPresent (.functionResponse arg))
+                (assoc :functionResponse
+                  (when (.isPresent (.functionResponse arg))
+                    (FunctionResponse/to-edn (.get (.functionResponse arg)))))
+              (.isPresent (.imageMetadata arg))
+                (assoc :imageMetadata
+                  (when (.isPresent (.imageMetadata arg))
+                    (ImageMetadata/to-edn (.get (.imageMetadata arg)))))
+              (.isPresent (.inlineData arg))
+                (assoc :inlineData
+                  (when (.isPresent (.inlineData arg))
+                    (Blob/to-edn (.get (.inlineData arg)))))
+              (.isPresent (.mediaProcessing arg))
+                (assoc :mediaProcessing
+                  (when (.isPresent (.mediaProcessing arg))
+                    (MediaProcessing/to-edn (.get (.mediaProcessing arg)))))
+              (.isPresent (.mediaResolution arg))
+                (assoc :mediaResolution
+                  (when (.isPresent (.mediaResolution arg))
+                    (PartMediaResolution/to-edn (.get (.mediaResolution arg)))))
+              (.isPresent (.partMetadata arg))
+                (assoc :partMetadata
+                  (when (.isPresent (.partMetadata arg))
+                    (global/keywordize-keys (.get (.partMetadata arg)))))
+              (.isPresent (.speechMetadata arg))
+                (assoc :speechMetadata
+                  (when (.isPresent (.speechMetadata arg))
+                    (SpeechMetadata/to-edn (.get (.speechMetadata arg)))))
+              (.isPresent (.spreadsheetMetadata arg))
+                (assoc :spreadsheetMetadata
+                  (when (.isPresent (.spreadsheetMetadata arg))
+                    (SpreadsheetMetadata/to-edn (.get (.spreadsheetMetadata
+                                                        arg)))))
+              (.isPresent (.text arg))
+                (assoc :text (when (.isPresent (.text arg)) (.get (.text arg))))
+              (.isPresent (.thought arg)) (assoc :thought
+                                            (when (.isPresent (.thought arg))
+                                              (.get (.thought arg))))
+              (.isPresent (.thoughtSignature arg))
+                (assoc :thoughtSignature
+                  (when (.isPresent (.thoughtSignature arg))
+                    (seq (.get (.thoughtSignature arg)))))
+              (.isPresent (.toolCall arg)) (assoc :toolCall
+                                             (when (.isPresent (.toolCall arg))
+                                               (ToolCall/to-edn (.get (.toolCall
+                                                                        arg)))))
+              (.isPresent (.toolResponse arg))
+                (assoc :toolResponse
+                  (when (.isPresent (.toolResponse arg))
+                    (ToolResponse/to-edn (.get (.toolResponse arg)))))
+              (.isPresent (.videoMetadata arg))
+                (assoc :videoMetadata
+                  (when (.isPresent (.videoMetadata arg))
+                    (VideoMetadata/to-edn (.get (.videoMetadata arg))))))]
+      (global/strict! :gcp.genai.types/Part res :to-edn)
+      res)))
 
 (def schema
   [:map

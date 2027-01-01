@@ -4,13 +4,16 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.PlaceCitation"
    :gcp.dev/certification
-     {:base-seed 1798405346821
+     {:base-seed 1798637220507
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405346821 :standard 1798405346822 :stress 1798405346823}
+        {:smoke 1798637220507 :standard 1798637220508 :stress 1798637220509}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:29.027459511Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.515996215Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv not= seq some->>
+                   some? when])
   (:require [gcp.genai.gaos.models.interactions.ReviewSnippet :as ReviewSnippet]
             [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions PlaceCitation
@@ -38,31 +41,34 @@
 
 (defn to-edn
   [^PlaceCitation arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/PlaceCitation
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.endIndex arg)) (assoc :endIndex
-                                     (when (.isPresent (.endIndex arg))
-                                       (.get (.endIndex arg))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
-      (.isPresent (.placeId arg)) (assoc :placeId
-                                    (when (.isPresent (.placeId arg))
-                                      (.get (.placeId arg))))
-      (.isPresent (.reviewSnippets arg))
-        (assoc :reviewSnippets
-          (when (.isPresent (.reviewSnippets arg))
-            (mapv ReviewSnippet/to-edn (.get (.reviewSnippets arg)))))
-      (.isPresent (.startIndex arg)) (assoc :startIndex
-                                       (when (.isPresent (.startIndex arg))
-                                         (.get (.startIndex arg))))
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg))
-      (.isPresent (.url arg))
-        (assoc :url (when (.isPresent (.url arg)) (.get (.url arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.endIndex arg)) (assoc :endIndex
+                                             (when (.isPresent (.endIndex arg))
+                                               (.get (.endIndex arg))))
+              (.isPresent (.name arg))
+                (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
+              (.isPresent (.placeId arg)) (assoc :placeId
+                                            (when (.isPresent (.placeId arg))
+                                              (.get (.placeId arg))))
+              (.isPresent (.reviewSnippets arg))
+                (assoc :reviewSnippets
+                  (when (.isPresent (.reviewSnippets arg))
+                    (mapv ReviewSnippet/to-edn (.get (.reviewSnippets arg)))))
+              (.isPresent (.startIndex arg)) (assoc :startIndex
+                                               (when (.isPresent (.startIndex
+                                                                   arg))
+                                                 (.get (.startIndex arg))))
+              (some->> (.type arg)
+                       (not= ""))
+                (assoc :type (.type arg))
+              (.isPresent (.url arg))
+                (assoc :url (when (.isPresent (.url arg)) (.get (.url arg)))))]
+      (global/strict! :gcp.genai.gaos.models.interactions/PlaceCitation
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

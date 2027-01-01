@@ -4,13 +4,15 @@
    :file-git-sha "127b85ceb5cf9dcd5038fa44f43a756a3f90d22d"
    :fqcn "com.google.genai.types.HttpRetryOptions"
    :gcp.dev/certification
-     {:base-seed 1798405226486
+     {:base-seed 1798637219245
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405226486 :standard 1798405226487 :stress 1798405226488}
+        {:smoke 1798637219245 :standard 1798637219246 :stress 1798637219247}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:00:28.722052888Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.251114544Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn double get int let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types HttpRetryOptions HttpRetryOptions$Builder]))
 
@@ -36,27 +38,31 @@
 
 (defn to-edn
   [^HttpRetryOptions arg]
-  {:post [(global/strict! :gcp.genai.types/HttpRetryOptions % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.attempts arg)) (assoc :attempts
-                                     (when (.isPresent (.attempts arg))
-                                       (.get (.attempts arg))))
-      (.isPresent (.expBase arg)) (assoc :expBase
-                                    (when (.isPresent (.expBase arg))
-                                      (.get (.expBase arg))))
-      (.isPresent (.httpStatusCodes arg))
-        (assoc :httpStatusCodes
-          (when (.isPresent (.httpStatusCodes arg))
-            (seq (.get (.httpStatusCodes arg)))))
-      (.isPresent (.initialDelay arg)) (assoc :initialDelay
-                                         (when (.isPresent (.initialDelay arg))
-                                           (.get (.initialDelay arg))))
-      (.isPresent (.jitter arg))
-        (assoc :jitter (when (.isPresent (.jitter arg)) (.get (.jitter arg))))
-      (.isPresent (.maxDelay arg)) (assoc :maxDelay
-                                     (when (.isPresent (.maxDelay arg))
-                                       (.get (.maxDelay arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.attempts arg))
+                  (assoc :attempts
+                    (when (.isPresent (.attempts arg)) (.get (.attempts arg))))
+                (.isPresent (.expBase arg)) (assoc :expBase
+                                              (when (.isPresent (.expBase arg))
+                                                (.get (.expBase arg))))
+                (.isPresent (.httpStatusCodes arg))
+                  (assoc :httpStatusCodes
+                    (when (.isPresent (.httpStatusCodes arg))
+                      (seq (.get (.httpStatusCodes arg)))))
+                (.isPresent (.initialDelay arg))
+                  (assoc :initialDelay
+                    (when (.isPresent (.initialDelay arg))
+                      (.get (.initialDelay arg))))
+                (.isPresent (.jitter arg)) (assoc :jitter
+                                             (when (.isPresent (.jitter arg))
+                                               (.get (.jitter arg))))
+                (.isPresent (.maxDelay arg)) (assoc :maxDelay
+                                               (when (.isPresent (.maxDelay
+                                                                   arg))
+                                                 (.get (.maxDelay arg)))))]
+      (global/strict! :gcp.genai.types/HttpRetryOptions res :to-edn)
+      res)))
 
 (def schema
   [:map

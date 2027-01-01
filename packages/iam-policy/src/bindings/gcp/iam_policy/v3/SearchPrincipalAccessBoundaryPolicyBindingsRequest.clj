@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.SearchPrincipalAccessBoundaryPolicyBindingsRequest"
    :gcp.dev/certification
-     {:base-seed 1798407372854
+     {:base-seed 1798637262019
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407372854 :standard 1798407372855 :stress 1798407372856}
+        {:smoke 1798637262019 :standard 1798637262020 :stress 1798637262021}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:36:15.464257176Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:42.023022966Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.v3 SearchPrincipalAccessBoundaryPolicyBindingsRequest
             SearchPrincipalAccessBoundaryPolicyBindingsRequest$Builder]))
@@ -34,17 +37,17 @@
 
 (defn to-edn
   [^SearchPrincipalAccessBoundaryPolicyBindingsRequest arg]
-  {:post
-     [(global/strict!
-        :gcp.iam-policy.v3/SearchPrincipalAccessBoundaryPolicyBindingsRequest
-        %
-        :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg)))))
+    (let [res (cond-> {:name (.getName arg)}
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg)))]
+      (global/strict!
+        :gcp.iam-policy.v3/SearchPrincipalAccessBoundaryPolicyBindingsRequest
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:map

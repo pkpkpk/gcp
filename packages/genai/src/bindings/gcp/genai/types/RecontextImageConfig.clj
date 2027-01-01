@@ -4,13 +4,16 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RecontextImageConfig"
    :gcp.dev/certification
-     {:base-seed 1798406597526
+     {:base-seed 1798637246470
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406597526 :standard 1798406597527 :stress 1798406597528}
+        {:smoke 1798637246470 :standard 1798637246471 :stress 1798637246472}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:23:20.320802382Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:26.487713004Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let seq simple-keyword?
+                   some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.genai.types.PersonGeneration :as PersonGeneration]
             [gcp.genai.types.SafetyFilterLevel :as SafetyFilterLevel]
@@ -31,8 +34,7 @@
     (when (some? (get arg :httpOptions))
       (.httpOptions builder (HttpOptions/from-edn (get arg :httpOptions))))
     (when (seq (get arg :labels))
-      (.labels builder
-               (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.labels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :numberOfImages))
       (.numberOfImages builder (int (get arg :numberOfImages))))
     (when (some? (get arg :outputCompressionQuality))
@@ -55,48 +57,53 @@
 
 (defn to-edn
   [^RecontextImageConfig arg]
-  {:post [(global/strict! :gcp.genai.types/RecontextImageConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.baseSteps arg)) (assoc :baseSteps
-                                      (when (.isPresent (.baseSteps arg))
-                                        (.get (.baseSteps arg))))
-      (.isPresent (.enhancePrompt arg))
-        (assoc :enhancePrompt
-          (when (.isPresent (.enhancePrompt arg)) (.get (.enhancePrompt arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.labels arg))
-        (assoc :labels
-          (when (.isPresent (.labels arg))
-            (into {} (map (fn [[k v]] [(keyword k) v])) (.get (.labels arg)))))
-      (.isPresent (.numberOfImages arg)) (assoc :numberOfImages
-                                           (when (.isPresent (.numberOfImages
-                                                               arg))
-                                             (.get (.numberOfImages arg))))
-      (.isPresent (.outputCompressionQuality arg))
-        (assoc :outputCompressionQuality
-          (when (.isPresent (.outputCompressionQuality arg))
-            (.get (.outputCompressionQuality arg))))
-      (.isPresent (.outputGcsUri arg)) (assoc :outputGcsUri
-                                         (when (.isPresent (.outputGcsUri arg))
-                                           (.get (.outputGcsUri arg))))
-      (.isPresent (.outputMimeType arg)) (assoc :outputMimeType
-                                           (when (.isPresent (.outputMimeType
-                                                               arg))
-                                             (.get (.outputMimeType arg))))
-      (.isPresent (.personGeneration arg))
-        (assoc :personGeneration
-          (when (.isPresent (.personGeneration arg))
-            (PersonGeneration/to-edn (.get (.personGeneration arg)))))
-      (.isPresent (.safetyFilterLevel arg))
-        (assoc :safetyFilterLevel
-          (when (.isPresent (.safetyFilterLevel arg))
-            (SafetyFilterLevel/to-edn (.get (.safetyFilterLevel arg)))))
-      (.isPresent (.seed arg))
-        (assoc :seed (when (.isPresent (.seed arg)) (.get (.seed arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.baseSteps arg))
+                (assoc :baseSteps
+                  (when (.isPresent (.baseSteps arg)) (.get (.baseSteps arg))))
+              (.isPresent (.enhancePrompt arg))
+                (assoc :enhancePrompt
+                  (when (.isPresent (.enhancePrompt arg))
+                    (.get (.enhancePrompt arg))))
+              (.isPresent (.httpOptions arg))
+                (assoc :httpOptions
+                  (when (.isPresent (.httpOptions arg))
+                    (HttpOptions/to-edn (.get (.httpOptions arg)))))
+              (.isPresent (.labels arg)) (assoc :labels
+                                           (when (.isPresent (.labels arg))
+                                             (global/keywordize-keys
+                                               (.get (.labels arg)))))
+              (.isPresent (.numberOfImages arg))
+                (assoc :numberOfImages
+                  (when (.isPresent (.numberOfImages arg))
+                    (.get (.numberOfImages arg))))
+              (.isPresent (.outputCompressionQuality arg))
+                (assoc :outputCompressionQuality
+                  (when (.isPresent (.outputCompressionQuality arg))
+                    (.get (.outputCompressionQuality arg))))
+              (.isPresent (.outputGcsUri arg)) (assoc :outputGcsUri
+                                                 (when (.isPresent
+                                                         (.outputGcsUri arg))
+                                                   (.get (.outputGcsUri arg))))
+              (.isPresent (.outputMimeType arg))
+                (assoc :outputMimeType
+                  (when (.isPresent (.outputMimeType arg))
+                    (.get (.outputMimeType arg))))
+              (.isPresent (.personGeneration arg))
+                (assoc :personGeneration
+                  (when (.isPresent (.personGeneration arg))
+                    (PersonGeneration/to-edn (.get (.personGeneration arg)))))
+              (.isPresent (.safetyFilterLevel arg))
+                (assoc :safetyFilterLevel
+                  (when (.isPresent (.safetyFilterLevel arg))
+                    (SafetyFilterLevel/to-edn (.get (.safetyFilterLevel arg)))))
+              (.isPresent (.seed arg)) (assoc :seed
+                                         (when (.isPresent (.seed arg))
+                                           (.get (.seed arg)))))]
+      (global/strict! :gcp.genai.types/RecontextImageConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

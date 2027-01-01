@@ -5,13 +5,16 @@
    :file-git-sha "84ff08a441cffff0f25289c969a72239b1c806d7"
    :fqcn "com.google.cloud.bigquery.CsvOptions"
    :gcp.dev/certification
-     {:base-seed 1798404769601
+     {:base-seed 1798637182049
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404769601 :standard 1798404769602 :stress 1798404769603}
+        {:smoke 1798637182049 :standard 1798637182050 :stress 1798637182051}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:52:50.935621300Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:22.056207837Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery CsvOptions CsvOptions$Builder]))
 
@@ -42,29 +45,31 @@
 
 (defn to-edn
   [^CsvOptions arg]
-  {:post [(global/strict! :gcp.bigquery/CsvOptions % :to-edn)]}
   (when arg
-    (cond-> {:type "CSV"}
-      (.allowJaggedRows arg) (assoc :allowJaggedRows (.allowJaggedRows arg))
-      (.allowQuotedNewLines arg) (assoc :allowQuotedNewLines
-                                   (.allowQuotedNewLines arg))
-      (some->> (.getEncoding arg)
-               (not= ""))
-        (assoc :encoding (.getEncoding arg))
-      (some->> (.getFieldDelimiter arg)
-               (not= ""))
-        (assoc :fieldDelimiter (.getFieldDelimiter arg))
-      (some->> (.getNullMarker arg)
-               (not= ""))
-        (assoc :nullMarker (.getNullMarker arg))
-      (.getPreserveAsciiControlCharacters arg)
-        (assoc :preserveAsciiControlCharacters
-          (.getPreserveAsciiControlCharacters arg))
-      (some->> (.getQuote arg)
-               (not= ""))
-        (assoc :quote (.getQuote arg))
-      (.getSkipLeadingRows arg) (assoc :skipLeadingRows
-                                  (.getSkipLeadingRows arg)))))
+    (let [res (cond-> {:type "CSV"}
+                (.allowJaggedRows arg) (assoc :allowJaggedRows
+                                         (.allowJaggedRows arg))
+                (.allowQuotedNewLines arg) (assoc :allowQuotedNewLines
+                                             (.allowQuotedNewLines arg))
+                (some->> (.getEncoding arg)
+                         (not= ""))
+                  (assoc :encoding (.getEncoding arg))
+                (some->> (.getFieldDelimiter arg)
+                         (not= ""))
+                  (assoc :fieldDelimiter (.getFieldDelimiter arg))
+                (some->> (.getNullMarker arg)
+                         (not= ""))
+                  (assoc :nullMarker (.getNullMarker arg))
+                (.getPreserveAsciiControlCharacters arg)
+                  (assoc :preserveAsciiControlCharacters
+                    (.getPreserveAsciiControlCharacters arg))
+                (some->> (.getQuote arg)
+                         (not= ""))
+                  (assoc :quote (.getQuote arg))
+                (.getSkipLeadingRows arg) (assoc :skipLeadingRows
+                                            (.getSkipLeadingRows arg)))]
+      (global/strict! :gcp.bigquery/CsvOptions res :to-edn)
+      res)))
 
 (def schema
   [:map

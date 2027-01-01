@@ -5,13 +5,16 @@
    :file-git-sha "fa9f34de808626ae010d41189fc384584089f6ca"
    :fqcn "com.google.cloud.bigquery.DatasetInfo"
    :gcp.dev/certification
-     {:base-seed 1798404938209
+     {:base-seed 1798637196406
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404938209 :standard 1798404938210 :stress 1798404938211}
+        {:smoke 1798637196406 :standard 1798637196407 :stress 1798637196408}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:39.655298433Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:36.437607973Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.bigquery.Acl :as Acl]
             [gcp.bigquery.DatasetId :as DatasetId]
             [gcp.bigquery.EncryptionConfiguration :as EncryptionConfiguration]
@@ -50,72 +53,73 @@
     (when (some? (get arg :friendlyName))
       (.setFriendlyName builder (get arg :friendlyName)))
     (when (seq (get arg :labels))
-      (.setLabels builder
-                  (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.setLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :location))
       (.setLocation builder (get arg :location)))
     (when (some? (get arg :maxTimeTravelHours))
       (.setMaxTimeTravelHours builder (long (get arg :maxTimeTravelHours))))
     (when (seq (get arg :resourceTags))
-      (.setResourceTags
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :resourceTags))))
+      (.setResourceTags builder
+                        (global/stringify-keys (get arg :resourceTags))))
     (when (some? (get arg :storageBillingModel))
       (.setStorageBillingModel builder (get arg :storageBillingModel)))
     (.build builder)))
 
 (defn to-edn
   [^DatasetInfo arg]
-  {:post [(global/strict! :gcp.bigquery/DatasetInfo % :to-edn)]}
   (when arg
-    (cond-> {:datasetId (DatasetId/to-edn (.getDatasetId arg))}
-      (seq (.getAcl arg)) (assoc :acl (mapv Acl/to-edn (.getAcl arg)))
-      (.getCreationTime arg) (assoc :creationTime (.getCreationTime arg))
-      (some->> (.getDefaultCollation arg)
-               (not= ""))
-        (assoc :defaultCollation (.getDefaultCollation arg))
-      (.getDefaultEncryptionConfiguration arg)
-        (assoc :defaultEncryptionConfiguration
-          (EncryptionConfiguration/to-edn (.getDefaultEncryptionConfiguration
-                                            arg)))
-      (.getDefaultPartitionExpirationMs arg)
-        (assoc :defaultPartitionExpirationMs
-          (.getDefaultPartitionExpirationMs arg))
-      (.getDefaultTableLifetime arg) (assoc :defaultTableLifetime
-                                       (.getDefaultTableLifetime arg))
-      (some->> (.getDescription arg)
-               (not= ""))
-        (assoc :description (.getDescription arg))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.getExternalDatasetReference arg)
-        (assoc :externalDatasetReference
-          (ExternalDatasetReference/to-edn (.getExternalDatasetReference arg)))
-      (some->> (.getFriendlyName arg)
-               (not= ""))
-        (assoc :friendlyName (.getFriendlyName arg))
-      (some->> (.getGeneratedId arg)
-               (not= ""))
-        (assoc :generatedId (.getGeneratedId arg))
-      (seq (.getLabels arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabels arg)))
-      (.getLastModified arg) (assoc :lastModified (.getLastModified arg))
-      (some->> (.getLocation arg)
-               (not= ""))
-        (assoc :location (.getLocation arg))
-      (.getMaxTimeTravelHours arg) (assoc :maxTimeTravelHours
-                                     (.getMaxTimeTravelHours arg))
-      (seq (.getResourceTags arg))
-        (assoc :resourceTags
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getResourceTags arg)))
-      (some->> (.getSelfLink arg)
-               (not= ""))
-        (assoc :selfLink (.getSelfLink arg))
-      (some->> (.getStorageBillingModel arg)
-               (not= ""))
-        (assoc :storageBillingModel (.getStorageBillingModel arg)))))
+    (let [res (cond-> {:datasetId (DatasetId/to-edn (.getDatasetId arg))}
+                (seq (.getAcl arg)) (assoc :acl (mapv Acl/to-edn (.getAcl arg)))
+                (.getCreationTime arg) (assoc :creationTime
+                                         (.getCreationTime arg))
+                (some->> (.getDefaultCollation arg)
+                         (not= ""))
+                  (assoc :defaultCollation (.getDefaultCollation arg))
+                (.getDefaultEncryptionConfiguration arg)
+                  (assoc :defaultEncryptionConfiguration
+                    (EncryptionConfiguration/to-edn
+                      (.getDefaultEncryptionConfiguration arg)))
+                (.getDefaultPartitionExpirationMs arg)
+                  (assoc :defaultPartitionExpirationMs
+                    (.getDefaultPartitionExpirationMs arg))
+                (.getDefaultTableLifetime arg) (assoc :defaultTableLifetime
+                                                 (.getDefaultTableLifetime arg))
+                (some->> (.getDescription arg)
+                         (not= ""))
+                  (assoc :description (.getDescription arg))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (.getExternalDatasetReference arg)
+                  (assoc :externalDatasetReference
+                    (ExternalDatasetReference/to-edn
+                      (.getExternalDatasetReference arg)))
+                (some->> (.getFriendlyName arg)
+                         (not= ""))
+                  (assoc :friendlyName (.getFriendlyName arg))
+                (some->> (.getGeneratedId arg)
+                         (not= ""))
+                  (assoc :generatedId (.getGeneratedId arg))
+                (seq (.getLabels arg))
+                  (assoc :labels (global/keywordize-keys (.getLabels arg)))
+                (.getLastModified arg) (assoc :lastModified
+                                         (.getLastModified arg))
+                (some->> (.getLocation arg)
+                         (not= ""))
+                  (assoc :location (.getLocation arg))
+                (.getMaxTimeTravelHours arg) (assoc :maxTimeTravelHours
+                                               (.getMaxTimeTravelHours arg))
+                (seq (.getResourceTags arg)) (assoc :resourceTags
+                                               (global/keywordize-keys
+                                                 (.getResourceTags arg)))
+                (some->> (.getSelfLink arg)
+                         (not= ""))
+                  (assoc :selfLink (.getSelfLink arg))
+                (some->> (.getStorageBillingModel arg)
+                         (not= ""))
+                  (assoc :storageBillingModel (.getStorageBillingModel arg)))]
+      (global/strict! :gcp.bigquery/DatasetInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

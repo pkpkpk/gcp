@@ -4,13 +4,14 @@
    :file-git-sha "8c3cca49e8cc23466f8cecb59fd8b52cbdfa1877"
    :fqcn "com.google.genai.gaos.models.interactions.ImageReferenceType"
    :gcp.dev/certification
-     {:base-seed 1798405200802
+     {:base-seed 1798637219002
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405200802 :standard 1798405200803 :stress 1798405200804}
+        {:smoke 1798637219002 :standard 1798637219003 :stress 1798637219004}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:00:03.024166678Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.004412026Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions ImageReferenceType
             ImageReferenceType$ImageReferenceTypeEnum]))
@@ -38,10 +39,12 @@
 
 (defn to-edn
   [^ImageReferenceType arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/ImageReferenceType
-                          %
-                          :to-edn)]}
-  (when arg (.value arg)))
+  (when arg
+    (let [res (.value arg)]
+      (global/strict! :gcp.genai.gaos.models.interactions/ImageReferenceType
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:enum

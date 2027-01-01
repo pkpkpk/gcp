@@ -5,13 +5,14 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.GroundingChunk"
    :gcp.dev/certification
-     {:base-seed 1798405809364
+     {:base-seed 1798637228339
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405809364 :standard 1798405809365 :stress 1798405809366}
+        {:smoke 1798637228339 :standard 1798637228340 :stress 1798637228341}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:10:11.648745137Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.384288116Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.GroundingChunkImage :as GroundingChunkImage]
             [gcp.genai.types.GroundingChunkMaps :as GroundingChunkMaps]
             [gcp.genai.types.GroundingChunkRetrievedContext :as
@@ -40,26 +41,27 @@
 
 (defn to-edn
   [^GroundingChunk arg]
-  {:post [(global/strict! :gcp.genai.types/GroundingChunk % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.image arg)) (assoc :image
-                                  (when (.isPresent (.image arg))
-                                    (GroundingChunkImage/to-edn (.get (.image
-                                                                        arg)))))
-      (.isPresent (.maps arg)) (assoc :maps
-                                 (when (.isPresent (.maps arg))
-                                   (GroundingChunkMaps/to-edn (.get (.maps
-                                                                      arg)))))
-      (.isPresent (.retrievedContext arg))
-        (assoc :retrievedContext
-          (when (.isPresent (.retrievedContext arg))
-            (GroundingChunkRetrievedContext/to-edn (.get (.retrievedContext
-                                                           arg)))))
-      (.isPresent (.web arg)) (assoc :web
-                                (when (.isPresent (.web arg))
-                                  (GroundingChunkWeb/to-edn (.get (.web
-                                                                    arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.image arg)) (assoc :image
+                                            (when (.isPresent (.image arg))
+                                              (GroundingChunkImage/to-edn
+                                                (.get (.image arg)))))
+                (.isPresent (.maps arg)) (assoc :maps
+                                           (when (.isPresent (.maps arg))
+                                             (GroundingChunkMaps/to-edn
+                                               (.get (.maps arg)))))
+                (.isPresent (.retrievedContext arg))
+                  (assoc :retrievedContext
+                    (when (.isPresent (.retrievedContext arg))
+                      (GroundingChunkRetrievedContext/to-edn
+                        (.get (.retrievedContext arg)))))
+                (.isPresent (.web arg)) (assoc :web
+                                          (when (.isPresent (.web arg))
+                                            (GroundingChunkWeb/to-edn
+                                              (.get (.web arg))))))]
+      (global/strict! :gcp.genai.types/GroundingChunk res :to-edn)
+      res)))
 
 (def schema
   [:map

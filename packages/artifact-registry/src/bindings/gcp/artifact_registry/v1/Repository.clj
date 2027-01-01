@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.Repository"
    :gcp.dev/certification
-     {:base-seed 1798404177770
+     {:base-seed 1798637249632
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404177770 :standard 1798404177771 :stress 1798404177772}
+        {:smoke 1798637249632 :standard 1798637249633 :stress 1798637249634}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:42:59.495417748Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:29.753736936Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let long
+                   not= seq simple-keyword? some->> some? when])
   (:require [gcp.artifact-registry.v1.CleanupPolicy :as CleanupPolicy]
             [gcp.artifact-registry.v1.RemoteRepositoryConfig :as
              RemoteRepositoryConfig]
@@ -267,11 +270,9 @@
   (global/strict! :gcp.artifact-registry.v1/Repository arg :from-edn)
   (let [builder (Repository/newBuilder)]
     (when (seq (get arg :cleanupPolicies))
-      (.putAllCleanupPolicies
-        builder
-        (into {}
-              (map (fn [[k v]] [(name k) (CleanupPolicy/from-edn v)]))
-              (get arg :cleanupPolicies))))
+      (.putAllCleanupPolicies builder
+                              (global/stringify-keys (get arg :cleanupPolicies)
+                                                     CleanupPolicy/from-edn)))
     (when (some? (get arg :cleanupPolicyDryRun))
       (.setCleanupPolicyDryRun builder (get arg :cleanupPolicyDryRun)))
     (when (some? (get arg :createTime))
@@ -286,9 +287,7 @@
     (when (some? (get arg :kmsKeyName))
       (.setKmsKeyName builder (get arg :kmsKeyName)))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :mode))
       (.setMode builder (Repository$Mode/valueOf (get arg :mode))))
     (when (some? (get arg :name)) (.setName builder (get arg :name)))
@@ -328,73 +327,76 @@
 
 (defn to-edn
   [^Repository arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/Repository % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (seq (.getCleanupPoliciesMap arg))
-                  (assoc :cleanupPolicies
-                    (into {}
-                          (map (fn [[k v]] [(keyword k)
-                                            (CleanupPolicy/to-edn v)]))
-                          (.getCleanupPoliciesMap arg)))
-                (.getCleanupPolicyDryRun arg) (assoc :cleanupPolicyDryRun
-                                                (.getCleanupPolicyDryRun arg))
-                (.hasCreateTime arg) (assoc :createTime
-                                       (protobuf/Timestamp-to-edn
-                                         (.getCreateTime arg)))
-                (some->> (.getDescription arg)
-                         (not= ""))
-                  (assoc :description (.getDescription arg))
-                (.getDisallowUnspecifiedMode arg)
-                  (assoc :disallowUnspecifiedMode
-                    (.getDisallowUnspecifiedMode arg))
-                (.getFormat arg) (assoc :format (.name (.getFormat arg)))
-                (some->> (.getKmsKeyName arg)
-                         (not= ""))
-                  (assoc :kmsKeyName (.getKmsKeyName arg))
-                (seq (.getLabelsMap arg)) (assoc :labels
-                                            (into {}
-                                                  (map (fn [[k v]] [(keyword k)
-                                                                    v]))
-                                                  (.getLabelsMap arg)))
-                (.getMode arg) (assoc :mode (.name (.getMode arg)))
-                (some->> (.getName arg)
-                         (not= ""))
-                  (assoc :name (.getName arg))
-                (some->> (.getRegistryUri arg)
-                         (not= ""))
-                  (assoc :registryUri (.getRegistryUri arg))
-                (.getSatisfiesPzi arg) (assoc :satisfiesPzi
-                                         (.getSatisfiesPzi arg))
-                (.getSatisfiesPzs arg) (assoc :satisfiesPzs
-                                         (.getSatisfiesPzs arg))
-                (.getSizeBytes arg) (assoc :sizeBytes (.getSizeBytes arg))
-                (.hasUpdateTime arg) (assoc :updateTime
-                                       (protobuf/Timestamp-to-edn
-                                         (.getUpdateTime arg)))
-                (.hasVulnerabilityScanningConfig arg)
-                  (assoc :vulnerabilityScanningConfig
-                    (VulnerabilityScanningConfig-to-edn
-                      (.getVulnerabilityScanningConfig arg))))
-          res (case (.name (.getFormatConfigCase arg))
-                "DOCKER_CONFIG" (assoc res
-                                  :dockerConfig (DockerRepositoryConfig-to-edn
-                                                  (.getDockerConfig arg)))
-                "MAVEN_CONFIG" (assoc res
-                                 :mavenConfig (MavenRepositoryConfig-to-edn
-                                                (.getMavenConfig arg)))
-                res)
-          res (case (.name (.getModeConfigCase arg))
-                "REMOTE_REPOSITORY_CONFIG"
-                  (assoc res
-                    :remoteRepositoryConfig (RemoteRepositoryConfig/to-edn
-                                              (.getRemoteRepositoryConfig arg)))
-                "VIRTUAL_REPOSITORY_CONFIG" (assoc res
-                                              :virtualRepositoryConfig
-                                                (VirtualRepositoryConfig/to-edn
-                                                  (.getVirtualRepositoryConfig
-                                                    arg)))
-                res)]
+    (let [res
+            (let [res
+                    (cond-> {}
+                      (seq (.getCleanupPoliciesMap arg))
+                        (assoc :cleanupPolicies
+                          (global/keywordize-keys (.getCleanupPoliciesMap arg)
+                                                  CleanupPolicy/to-edn))
+                      (.getCleanupPolicyDryRun arg) (assoc :cleanupPolicyDryRun
+                                                      (.getCleanupPolicyDryRun
+                                                        arg))
+                      (.hasCreateTime arg) (assoc :createTime
+                                             (protobuf/Timestamp-to-edn
+                                               (.getCreateTime arg)))
+                      (some->> (.getDescription arg)
+                               (not= ""))
+                        (assoc :description (.getDescription arg))
+                      (.getDisallowUnspecifiedMode arg)
+                        (assoc :disallowUnspecifiedMode
+                          (.getDisallowUnspecifiedMode arg))
+                      (.getFormat arg) (assoc :format (.name (.getFormat arg)))
+                      (some->> (.getKmsKeyName arg)
+                               (not= ""))
+                        (assoc :kmsKeyName (.getKmsKeyName arg))
+                      (seq (.getLabelsMap arg)) (assoc :labels
+                                                  (global/keywordize-keys
+                                                    (.getLabelsMap arg)))
+                      (.getMode arg) (assoc :mode (.name (.getMode arg)))
+                      (some->> (.getName arg)
+                               (not= ""))
+                        (assoc :name (.getName arg))
+                      (some->> (.getRegistryUri arg)
+                               (not= ""))
+                        (assoc :registryUri (.getRegistryUri arg))
+                      (.getSatisfiesPzi arg) (assoc :satisfiesPzi
+                                               (.getSatisfiesPzi arg))
+                      (.getSatisfiesPzs arg) (assoc :satisfiesPzs
+                                               (.getSatisfiesPzs arg))
+                      (.getSizeBytes arg) (assoc :sizeBytes (.getSizeBytes arg))
+                      (.hasUpdateTime arg) (assoc :updateTime
+                                             (protobuf/Timestamp-to-edn
+                                               (.getUpdateTime arg)))
+                      (.hasVulnerabilityScanningConfig arg)
+                        (assoc :vulnerabilityScanningConfig
+                          (VulnerabilityScanningConfig-to-edn
+                            (.getVulnerabilityScanningConfig arg))))
+                  res (case (.name (.getFormatConfigCase arg))
+                        "DOCKER_CONFIG" (assoc res
+                                          :dockerConfig
+                                            (DockerRepositoryConfig-to-edn
+                                              (.getDockerConfig arg)))
+                        "MAVEN_CONFIG" (assoc res
+                                         :mavenConfig
+                                           (MavenRepositoryConfig-to-edn
+                                             (.getMavenConfig arg)))
+                        res)
+                  res (case (.name (.getModeConfigCase arg))
+                        "REMOTE_REPOSITORY_CONFIG"
+                          (assoc res
+                            :remoteRepositoryConfig
+                              (RemoteRepositoryConfig/to-edn
+                                (.getRemoteRepositoryConfig arg)))
+                        "VIRTUAL_REPOSITORY_CONFIG"
+                          (assoc res
+                            :virtualRepositoryConfig
+                              (VirtualRepositoryConfig/to-edn
+                                (.getVirtualRepositoryConfig arg)))
+                        res)]
+              res)]
+      (global/strict! :gcp.artifact-registry.v1/Repository res :to-edn)
       res)))
 
 (def schema

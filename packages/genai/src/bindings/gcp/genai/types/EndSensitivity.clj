@@ -4,13 +4,14 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.EndSensitivity"
    :gcp.dev/certification
-     {:base-seed 1798406042479
+     {:base-seed 1798637236205
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406042479 :standard 1798406042480 :stress 1798406042481}
+        {:smoke 1798637236205 :standard 1798637236206 :stress 1798637236207}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:14:04.771795838Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:16.207544786Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types EndSensitivity EndSensitivity$Known]))
 
@@ -31,8 +32,10 @@
 
 (defn to-edn
   [^EndSensitivity arg]
-  {:post [(global/strict! :gcp.genai.types/EndSensitivity % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/EndSensitivity res :to-edn)
+      res)))
 
 (def schema
   [:enum

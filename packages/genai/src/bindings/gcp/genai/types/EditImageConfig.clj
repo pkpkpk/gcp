@@ -4,13 +4,16 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.EditImageConfig"
    :gcp.dev/certification
-     {:base-seed 1798406511572
+     {:base-seed 1798637244782
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406511572 :standard 1798406511573 :stress 1798406511574}
+        {:smoke 1798637244782 :standard 1798637244783 :stress 1798637244784}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:21:54.076670463Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:24.820187709Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn float get int let seq
+                   simple-keyword? some? when])
   (:require [gcp.genai.types.EditMode :as EditMode]
             [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.genai.types.ImagePromptLanguage :as ImagePromptLanguage]
@@ -40,8 +43,7 @@
     (when (some? (get arg :includeSafetyAttributes))
       (.includeSafetyAttributes builder (get arg :includeSafetyAttributes)))
     (when (seq (get arg :labels))
-      (.labels builder
-               (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.labels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :language))
       (.language builder (ImagePromptLanguage/from-edn (get arg :language))))
     (when (some? (get arg :negativePrompt))
@@ -68,71 +70,77 @@
 
 (defn to-edn
   [^EditImageConfig arg]
-  {:post [(global/strict! :gcp.genai.types/EditImageConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.aspectRatio arg)) (assoc :aspectRatio
-                                        (when (.isPresent (.aspectRatio arg))
-                                          (.get (.aspectRatio arg))))
-      (.isPresent (.baseSteps arg)) (assoc :baseSteps
-                                      (when (.isPresent (.baseSteps arg))
-                                        (.get (.baseSteps arg))))
-      (.isPresent (.editMode arg)) (assoc :editMode
-                                     (when (.isPresent (.editMode arg))
-                                       (EditMode/to-edn (.get (.editMode
-                                                                arg)))))
-      (.isPresent (.guidanceScale arg))
-        (assoc :guidanceScale
-          (when (.isPresent (.guidanceScale arg)) (.get (.guidanceScale arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.includeRaiReason arg)) (assoc :includeRaiReason
-                                             (when (.isPresent
-                                                     (.includeRaiReason arg))
-                                               (.get (.includeRaiReason arg))))
-      (.isPresent (.includeSafetyAttributes arg))
-        (assoc :includeSafetyAttributes
-          (when (.isPresent (.includeSafetyAttributes arg))
-            (.get (.includeSafetyAttributes arg))))
-      (.isPresent (.labels arg))
-        (assoc :labels
-          (when (.isPresent (.labels arg))
-            (into {} (map (fn [[k v]] [(keyword k) v])) (.get (.labels arg)))))
-      (.isPresent (.language arg)) (assoc :language
-                                     (when (.isPresent (.language arg))
-                                       (ImagePromptLanguage/to-edn
-                                         (.get (.language arg)))))
-      (.isPresent (.negativePrompt arg)) (assoc :negativePrompt
-                                           (when (.isPresent (.negativePrompt
-                                                               arg))
-                                             (.get (.negativePrompt arg))))
-      (.isPresent (.numberOfImages arg)) (assoc :numberOfImages
-                                           (when (.isPresent (.numberOfImages
-                                                               arg))
-                                             (.get (.numberOfImages arg))))
-      (.isPresent (.outputCompressionQuality arg))
-        (assoc :outputCompressionQuality
-          (when (.isPresent (.outputCompressionQuality arg))
-            (.get (.outputCompressionQuality arg))))
-      (.isPresent (.outputGcsUri arg)) (assoc :outputGcsUri
-                                         (when (.isPresent (.outputGcsUri arg))
-                                           (.get (.outputGcsUri arg))))
-      (.isPresent (.outputMimeType arg)) (assoc :outputMimeType
-                                           (when (.isPresent (.outputMimeType
-                                                               arg))
-                                             (.get (.outputMimeType arg))))
-      (.isPresent (.personGeneration arg))
-        (assoc :personGeneration
-          (when (.isPresent (.personGeneration arg))
-            (PersonGeneration/to-edn (.get (.personGeneration arg)))))
-      (.isPresent (.safetyFilterLevel arg))
-        (assoc :safetyFilterLevel
-          (when (.isPresent (.safetyFilterLevel arg))
-            (SafetyFilterLevel/to-edn (.get (.safetyFilterLevel arg)))))
-      (.isPresent (.seed arg))
-        (assoc :seed (when (.isPresent (.seed arg)) (.get (.seed arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.aspectRatio arg)) (assoc :aspectRatio
+                                                (when (.isPresent (.aspectRatio
+                                                                    arg))
+                                                  (.get (.aspectRatio arg))))
+              (.isPresent (.baseSteps arg))
+                (assoc :baseSteps
+                  (when (.isPresent (.baseSteps arg)) (.get (.baseSteps arg))))
+              (.isPresent (.editMode arg)) (assoc :editMode
+                                             (when (.isPresent (.editMode arg))
+                                               (EditMode/to-edn (.get (.editMode
+                                                                        arg)))))
+              (.isPresent (.guidanceScale arg))
+                (assoc :guidanceScale
+                  (when (.isPresent (.guidanceScale arg))
+                    (.get (.guidanceScale arg))))
+              (.isPresent (.httpOptions arg))
+                (assoc :httpOptions
+                  (when (.isPresent (.httpOptions arg))
+                    (HttpOptions/to-edn (.get (.httpOptions arg)))))
+              (.isPresent (.includeRaiReason arg))
+                (assoc :includeRaiReason
+                  (when (.isPresent (.includeRaiReason arg))
+                    (.get (.includeRaiReason arg))))
+              (.isPresent (.includeSafetyAttributes arg))
+                (assoc :includeSafetyAttributes
+                  (when (.isPresent (.includeSafetyAttributes arg))
+                    (.get (.includeSafetyAttributes arg))))
+              (.isPresent (.labels arg)) (assoc :labels
+                                           (when (.isPresent (.labels arg))
+                                             (global/keywordize-keys
+                                               (.get (.labels arg)))))
+              (.isPresent (.language arg)) (assoc :language
+                                             (when (.isPresent (.language arg))
+                                               (ImagePromptLanguage/to-edn
+                                                 (.get (.language arg)))))
+              (.isPresent (.negativePrompt arg))
+                (assoc :negativePrompt
+                  (when (.isPresent (.negativePrompt arg))
+                    (.get (.negativePrompt arg))))
+              (.isPresent (.numberOfImages arg))
+                (assoc :numberOfImages
+                  (when (.isPresent (.numberOfImages arg))
+                    (.get (.numberOfImages arg))))
+              (.isPresent (.outputCompressionQuality arg))
+                (assoc :outputCompressionQuality
+                  (when (.isPresent (.outputCompressionQuality arg))
+                    (.get (.outputCompressionQuality arg))))
+              (.isPresent (.outputGcsUri arg)) (assoc :outputGcsUri
+                                                 (when (.isPresent
+                                                         (.outputGcsUri arg))
+                                                   (.get (.outputGcsUri arg))))
+              (.isPresent (.outputMimeType arg))
+                (assoc :outputMimeType
+                  (when (.isPresent (.outputMimeType arg))
+                    (.get (.outputMimeType arg))))
+              (.isPresent (.personGeneration arg))
+                (assoc :personGeneration
+                  (when (.isPresent (.personGeneration arg))
+                    (PersonGeneration/to-edn (.get (.personGeneration arg)))))
+              (.isPresent (.safetyFilterLevel arg))
+                (assoc :safetyFilterLevel
+                  (when (.isPresent (.safetyFilterLevel arg))
+                    (SafetyFilterLevel/to-edn (.get (.safetyFilterLevel arg)))))
+              (.isPresent (.seed arg)) (assoc :seed
+                                         (when (.isPresent (.seed arg))
+                                           (.get (.seed arg)))))]
+      (global/strict! :gcp.genai.types/EditImageConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

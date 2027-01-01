@@ -4,13 +4,14 @@
    :file-git-sha "3344fa132e307d14b2078a8931096974db2c638c"
    :fqcn "com.google.genai.types.AudioTranscriptionConfigMode"
    :gcp.dev/certification
-     {:base-seed 1798405645549
+     {:base-seed 1798637225297
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405645549 :standard 1798405645550 :stress 1798405645551}
+        {:smoke 1798637225297 :standard 1798637225298 :stress 1798637225299}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:07:27.733354281Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.300105217Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AudioTranscriptionConfigMode
             AudioTranscriptionConfigMode$Known]))
@@ -33,9 +34,10 @@
 
 (defn to-edn
   [^AudioTranscriptionConfigMode arg]
-  {:post
-     [(global/strict! :gcp.genai.types/AudioTranscriptionConfigMode % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/AudioTranscriptionConfigMode res :to-edn)
+      res)))
 
 (def schema
   [:enum

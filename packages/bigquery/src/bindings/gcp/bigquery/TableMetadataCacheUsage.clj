@@ -4,13 +4,15 @@
    :file-git-sha "cddead933ec9e24f8173156d6bdc3b0c4cb4cf8d"
    :fqcn "com.google.cloud.bigquery.TableMetadataCacheUsage"
    :gcp.dev/certification
-     {:base-seed 1798404816217
+     {:base-seed 1798637184992
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404816217 :standard 1798404816218 :stress 1798404816219}
+        {:smoke 1798637184992 :standard 1798637184993 :stress 1798637184994}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:37.590284028Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:24.998571952Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery TableMetadataCacheUsage
@@ -46,19 +48,21 @@
 
 (defn to-edn
   [^TableMetadataCacheUsage arg]
-  {:post [(global/strict! :gcp.bigquery/TableMetadataCacheUsage % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getExplanation arg)
-               (not= ""))
-        (assoc :explanation (.getExplanation arg))
-      (.getTableReference arg) (assoc :tableReference
-                                 (TableId/to-edn (.getTableReference arg)))
-      (some->> (.getTableType arg)
-               (not= ""))
-        (assoc :tableType (.getTableType arg))
-      (.getUnusedReason arg) (assoc :unusedReason
-                               (.name (.getUnusedReason arg))))))
+    (let [res (cond-> {}
+                (some->> (.getExplanation arg)
+                         (not= ""))
+                  (assoc :explanation (.getExplanation arg))
+                (.getTableReference arg) (assoc :tableReference
+                                           (TableId/to-edn (.getTableReference
+                                                             arg)))
+                (some->> (.getTableType arg)
+                         (not= ""))
+                  (assoc :tableType (.getTableType arg))
+                (.getUnusedReason arg) (assoc :unusedReason
+                                         (.name (.getUnusedReason arg))))]
+      (global/strict! :gcp.bigquery/TableMetadataCacheUsage res :to-edn)
+      res)))
 
 (def schema
   [:map

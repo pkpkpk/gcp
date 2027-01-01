@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ApiKeyConfig"
    :gcp.dev/certification
-     {:base-seed 1798405251898
+     {:base-seed 1798637219481
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405251898 :standard 1798405251899 :stress 1798405251900}
+        {:smoke 1798637219481 :standard 1798637219482 :stress 1798637219483}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:00:54.220653904Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.486672062Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpElementLocation :as HttpElementLocation]
             [gcp.global :as global])
   (:import [com.google.genai.types ApiKeyConfig ApiKeyConfig$Builder]))
@@ -35,21 +36,26 @@
 
 (defn to-edn
   [^ApiKeyConfig arg]
-  {:post [(global/strict! :gcp.genai.types/ApiKeyConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.apiKeySecret arg)) (assoc :apiKeySecret
-                                         (when (.isPresent (.apiKeySecret arg))
-                                           (.get (.apiKeySecret arg))))
-      (.isPresent (.apiKeyString arg)) (assoc :apiKeyString
-                                         (when (.isPresent (.apiKeyString arg))
-                                           (.get (.apiKeyString arg))))
-      (.isPresent (.httpElementLocation arg))
-        (assoc :httpElementLocation
-          (when (.isPresent (.httpElementLocation arg))
-            (HttpElementLocation/to-edn (.get (.httpElementLocation arg)))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.apiKeySecret arg))
+                  (assoc :apiKeySecret
+                    (when (.isPresent (.apiKeySecret arg))
+                      (.get (.apiKeySecret arg))))
+                (.isPresent (.apiKeyString arg))
+                  (assoc :apiKeyString
+                    (when (.isPresent (.apiKeyString arg))
+                      (.get (.apiKeyString arg))))
+                (.isPresent (.httpElementLocation arg))
+                  (assoc :httpElementLocation
+                    (when (.isPresent (.httpElementLocation arg))
+                      (HttpElementLocation/to-edn (.get (.httpElementLocation
+                                                          arg)))))
+                (.isPresent (.name arg)) (assoc :name
+                                           (when (.isPresent (.name arg))
+                                             (.get (.name arg)))))]
+      (global/strict! :gcp.genai.types/ApiKeyConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

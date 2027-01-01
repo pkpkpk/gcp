@@ -5,13 +5,14 @@
    :file-git-sha "b8494ccd48e85642ca968f81edde3bb70f27c236"
    :fqcn "com.google.genai.types.MediaProcessing"
    :gcp.dev/certification
-     {:base-seed 1798405407876
+     {:base-seed 1798637221145
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405407876 :standard 1798405407877 :stress 1798405407878}
+        {:smoke 1798637221145 :standard 1798637221146 :stress 1798637221147}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:03:30.104496158Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:01.148164193Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types MediaProcessing MediaProcessing$Known]))
 
@@ -32,8 +33,10 @@
 
 (defn to-edn
   [^MediaProcessing arg]
-  {:post [(global/strict! :gcp.genai.types/MediaProcessing % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/MediaProcessing res :to-edn)
+      res)))
 
 (def schema
   [:enum

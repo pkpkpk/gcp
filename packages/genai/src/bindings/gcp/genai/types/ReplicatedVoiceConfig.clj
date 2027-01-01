@@ -4,13 +4,15 @@
    :file-git-sha "abcf4bb55883c6a7cb26c488c6a737c22aa40a71"
    :fqcn "com.google.genai.types.ReplicatedVoiceConfig"
    :gcp.dev/certification
-     {:base-seed 1798405732060
+     {:base-seed 1798637225992
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405732060 :standard 1798405732061 :stress 1798405732062}
+        {:smoke 1798637225992 :standard 1798637225993 :stress 1798637225994}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:08:54.290125248Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:06.019866241Z"}}
+  (:refer-clojure :only
+                  [assoc byte-array cond-> declare defn get let seq some? when])
   (:require [gcp.genai.types.VoiceConsentSignature :as VoiceConsentSignature]
             [gcp.global :as global])
   (:import [com.google.genai.types ReplicatedVoiceConfig
@@ -35,23 +37,26 @@
 
 (defn to-edn
   [^ReplicatedVoiceConfig arg]
-  {:post [(global/strict! :gcp.genai.types/ReplicatedVoiceConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.consentAudio arg)) (assoc :consentAudio
-                                         (when (.isPresent (.consentAudio arg))
-                                           (seq (.get (.consentAudio arg)))))
-      (.isPresent (.mimeType arg)) (assoc :mimeType
-                                     (when (.isPresent (.mimeType arg))
-                                       (.get (.mimeType arg))))
-      (.isPresent (.voiceConsentSignature arg))
-        (assoc :voiceConsentSignature
-          (when (.isPresent (.voiceConsentSignature arg))
-            (VoiceConsentSignature/to-edn (.get (.voiceConsentSignature arg)))))
-      (.isPresent (.voiceSampleAudio arg))
-        (assoc :voiceSampleAudio
-          (when (.isPresent (.voiceSampleAudio arg))
-            (seq (.get (.voiceSampleAudio arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.consentAudio arg))
+                  (assoc :consentAudio
+                    (when (.isPresent (.consentAudio arg))
+                      (seq (.get (.consentAudio arg)))))
+                (.isPresent (.mimeType arg))
+                  (assoc :mimeType
+                    (when (.isPresent (.mimeType arg)) (.get (.mimeType arg))))
+                (.isPresent (.voiceConsentSignature arg))
+                  (assoc :voiceConsentSignature
+                    (when (.isPresent (.voiceConsentSignature arg))
+                      (VoiceConsentSignature/to-edn
+                        (.get (.voiceConsentSignature arg)))))
+                (.isPresent (.voiceSampleAudio arg))
+                  (assoc :voiceSampleAudio
+                    (when (.isPresent (.voiceSampleAudio arg))
+                      (seq (.get (.voiceSampleAudio arg))))))]
+      (global/strict! :gcp.genai.types/ReplicatedVoiceConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

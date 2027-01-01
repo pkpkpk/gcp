@@ -4,13 +4,14 @@
    :file-git-sha "e8448b2de3b7f4929b2228b1d014d9385ded0c7a"
    :fqcn "com.google.genai.gaos.models.interactions.DocumentContentMimeType"
    :gcp.dev/certification
-     {:base-seed 1798406194861
+     {:base-seed 1798637238730
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406194861 :standard 1798406194862 :stress 1798406194863}
+        {:smoke 1798637238730 :standard 1798637238731 :stress 1798637238732}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:16:37.276962796Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:18.732205814Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions DocumentContentMimeType
             DocumentContentMimeType$DocumentContentMimeTypeEnum]))
@@ -47,11 +48,13 @@
 
 (defn to-edn
   [^DocumentContentMimeType arg]
-  {:post [(global/strict!
-            :gcp.genai.gaos.models.interactions/DocumentContentMimeType
-            %
-            :to-edn)]}
-  (when arg (.value arg)))
+  (when arg
+    (let [res (.value arg)]
+      (global/strict!
+        :gcp.genai.gaos.models.interactions/DocumentContentMimeType
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:enum

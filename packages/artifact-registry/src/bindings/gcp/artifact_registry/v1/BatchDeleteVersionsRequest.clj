@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.BatchDeleteVersionsRequest"
    :gcp.dev/certification
-     {:base-seed 1798404351388
+     {:base-seed 1798637253438
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404351388 :standard 1798404351389 :stress 1798404351390}
+        {:smoke 1798637253438 :standard 1798637253439 :stress 1798637253440}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:45:52.903648899Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:33.452649667Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 BatchDeleteVersionsRequest
@@ -34,15 +37,18 @@
 
 (defn to-edn
   [^BatchDeleteVersionsRequest arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/BatchDeleteVersionsRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:names (protobuf/ProtocolStringList-to-edn (.getNamesList arg))}
-      (some->> (.getParent arg)
-               (not= ""))
-        (assoc :parent (.getParent arg))
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:names (protobuf/ProtocolStringList-to-edn (.getNamesList
+                                                                    arg))}
+                (some->> (.getParent arg)
+                         (not= ""))
+                  (assoc :parent (.getParent arg))
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict! :gcp.artifact-registry.v1/BatchDeleteVersionsRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

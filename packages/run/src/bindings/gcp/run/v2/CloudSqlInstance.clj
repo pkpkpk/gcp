@@ -5,13 +5,14 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.CloudSqlInstance"
    :gcp.dev/certification
-     {:base-seed 1798408321050
+     {:base-seed 1798637207305
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408321050 :standard 1798408321051 :stress 1798408321052}
+        {:smoke 1798637207305 :standard 1798637207306 :stress 1798637207307}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:52:03.742609227Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:47.314079333Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.run.v2 CloudSqlInstance CloudSqlInstance$Builder]
@@ -29,12 +30,14 @@
 
 (defn to-edn
   [^CloudSqlInstance arg]
-  {:post [(global/strict! :gcp.run.v2/CloudSqlInstance % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getInstancesList arg)) (assoc :instances
-                                      (protobuf/ProtocolStringList-to-edn
-                                        (.getInstancesList arg))))))
+    (let [res (cond-> {}
+                (seq (.getInstancesList arg))
+                  (assoc :instances
+                    (protobuf/ProtocolStringList-to-edn (.getInstancesList
+                                                          arg))))]
+      (global/strict! :gcp.run.v2/CloudSqlInstance res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,16 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.cloud.secretmanager.v1.SecretName"
    :gcp.dev/certification
-     {:base-seed 1798408900257
+     {:base-seed 1798637266245
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408900257 :standard 1798408900258 :stress 1798408900259}
+        {:smoke 1798637266245 :standard 1798637266246 :stress 1798637266247}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:01:43.479703225Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:46.252179616Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq simple-keyword?
+                   some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.secretmanager.v1 SecretName SecretName$Builder
             SecretName$ProjectLocationSecretBuilder]))
@@ -27,15 +30,16 @@
 
 (defn to-edn
   [^SecretName arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/SecretName % :to-edn)]}
   (when arg
-    (cond-> {:project (.getProject arg), :secret (.getSecret arg)}
-      (seq (.getFieldValuesMap arg))
-        (assoc :fieldValuesMap
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getFieldValuesMap arg)))
-      (some->> (.getLocation arg)
-               (not= ""))
-        (assoc :location (.getLocation arg)))))
+    (let [res (cond-> {:project (.getProject arg), :secret (.getSecret arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg)))
+                (some->> (.getLocation arg)
+                         (not= ""))
+                  (assoc :location (.getLocation arg)))]
+      (global/strict! :gcp.secretmanager.v1/SecretName res :to-edn)
+      res)))
 
 (def schema
   [:map

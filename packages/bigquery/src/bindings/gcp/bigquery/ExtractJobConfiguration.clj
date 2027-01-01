@@ -5,13 +5,16 @@
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.ExtractJobConfiguration"
    :gcp.dev/certification
-     {:base-seed 1798404848488
+     {:base-seed 1798637188596
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404848488 :standard 1798404848489 :stress 1798404848490}
+        {:smoke 1798637188596 :standard 1798637188597 :stress 1798637188598}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:09.834423839Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:28.615586908Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.bigquery.ModelId :as ModelId]
             [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
@@ -34,8 +37,7 @@
     (when (some? (get arg :jobTimeoutMs))
       (.setJobTimeoutMs builder (long (get arg :jobTimeoutMs))))
     (when (some? (get arg :labels))
-      (.setLabels builder
-                  (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.setLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :printHeader))
       (.setPrintHeader builder (get arg :printHeader)))
     (when (some? (get arg :reservation))
@@ -48,32 +50,33 @@
 
 (defn to-edn
   [^ExtractJobConfiguration arg]
-  {:post [(global/strict! :gcp.bigquery/ExtractJobConfiguration % :to-edn)]}
   (when arg
-    (cond-> {:destinationUris (seq (.getDestinationUris arg)),
-             :sourceTable (TableId/to-edn (.getSourceTable arg)),
-             :type "EXTRACT"}
-      (some->> (.getCompression arg)
-               (not= ""))
-        (assoc :compression (.getCompression arg))
-      (some->> (.getFieldDelimiter arg)
-               (not= ""))
-        (assoc :fieldDelimiter (.getFieldDelimiter arg))
-      (some->> (.getFormat arg)
-               (not= ""))
-        (assoc :format (.getFormat arg))
-      (.getJobTimeoutMs arg) (assoc :jobTimeoutMs (.getJobTimeoutMs arg))
-      (seq (.getLabels arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabels arg)))
-      (.printHeader arg) (assoc :printHeader (.printHeader arg))
-      (some->> (.getReservation arg)
-               (not= ""))
-        (assoc :reservation (.getReservation arg))
-      (.getSourceModel arg) (assoc :sourceModel
-                              (ModelId/to-edn (.getSourceModel arg)))
-      (.getUseAvroLogicalTypes arg) (assoc :useAvroLogicalTypes
-                                      (.getUseAvroLogicalTypes arg)))))
+    (let [res (cond-> {:destinationUris (seq (.getDestinationUris arg)),
+                       :sourceTable (TableId/to-edn (.getSourceTable arg)),
+                       :type "EXTRACT"}
+                (some->> (.getCompression arg)
+                         (not= ""))
+                  (assoc :compression (.getCompression arg))
+                (some->> (.getFieldDelimiter arg)
+                         (not= ""))
+                  (assoc :fieldDelimiter (.getFieldDelimiter arg))
+                (some->> (.getFormat arg)
+                         (not= ""))
+                  (assoc :format (.getFormat arg))
+                (.getJobTimeoutMs arg) (assoc :jobTimeoutMs
+                                         (.getJobTimeoutMs arg))
+                (seq (.getLabels arg))
+                  (assoc :labels (global/keywordize-keys (.getLabels arg)))
+                (.printHeader arg) (assoc :printHeader (.printHeader arg))
+                (some->> (.getReservation arg)
+                         (not= ""))
+                  (assoc :reservation (.getReservation arg))
+                (.getSourceModel arg) (assoc :sourceModel
+                                        (ModelId/to-edn (.getSourceModel arg)))
+                (.getUseAvroLogicalTypes arg) (assoc :useAvroLogicalTypes
+                                                (.getUseAvroLogicalTypes arg)))]
+      (global/strict! :gcp.bigquery/ExtractJobConfiguration res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.ServiceAccountKey"
    :gcp.dev/certification
-     {:base-seed 1798407165645
+     {:base-seed 1798637257520
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798407165645 :standard 1798407165646 :stress 1798407165647}
+        {:smoke 1798637257520 :standard 1798637257521 :stress 1798637257522}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:32:48.255703624Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:37.555395171Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.iam.admin.v1 ListServiceAccountKeysRequest$KeyType
@@ -64,31 +66,33 @@
 
 (defn to-edn
   [^ServiceAccountKey arg]
-  {:post [(global/strict! :gcp.iam-admin.v1/ServiceAccountKey % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getDisabled arg) (assoc :disabled (.getDisabled arg))
-      (.getKeyAlgorithm arg) (assoc :keyAlgorithm
-                               (.name (.getKeyAlgorithm arg)))
-      (.getKeyOrigin arg) (assoc :keyOrigin (.name (.getKeyOrigin arg)))
-      (.getKeyType arg) (assoc :keyType (.name (.getKeyType arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.getPrivateKeyData arg) (assoc :privateKeyData
-                                 (protobuf/ByteString-to-edn (.getPrivateKeyData
-                                                               arg)))
-      (.getPrivateKeyType arg) (assoc :privateKeyType
-                                 (.name (.getPrivateKeyType arg)))
-      (.getPublicKeyData arg) (assoc :publicKeyData
-                                (protobuf/ByteString-to-edn (.getPublicKeyData
-                                                              arg)))
-      (.hasValidAfterTime arg) (assoc :validAfterTime
-                                 (protobuf/Timestamp-to-edn (.getValidAfterTime
-                                                              arg)))
-      (.hasValidBeforeTime arg) (assoc :validBeforeTime
-                                  (protobuf/Timestamp-to-edn
-                                    (.getValidBeforeTime arg))))))
+    (let [res (cond-> {}
+                (.getDisabled arg) (assoc :disabled (.getDisabled arg))
+                (.getKeyAlgorithm arg) (assoc :keyAlgorithm
+                                         (.name (.getKeyAlgorithm arg)))
+                (.getKeyOrigin arg) (assoc :keyOrigin
+                                      (.name (.getKeyOrigin arg)))
+                (.getKeyType arg) (assoc :keyType (.name (.getKeyType arg)))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.getPrivateKeyData arg) (assoc :privateKeyData
+                                           (protobuf/ByteString-to-edn
+                                             (.getPrivateKeyData arg)))
+                (.getPrivateKeyType arg) (assoc :privateKeyType
+                                           (.name (.getPrivateKeyType arg)))
+                (.getPublicKeyData arg) (assoc :publicKeyData
+                                          (protobuf/ByteString-to-edn
+                                            (.getPublicKeyData arg)))
+                (.hasValidAfterTime arg) (assoc :validAfterTime
+                                           (protobuf/Timestamp-to-edn
+                                             (.getValidAfterTime arg)))
+                (.hasValidBeforeTime arg) (assoc :validBeforeTime
+                                            (protobuf/Timestamp-to-edn
+                                              (.getValidBeforeTime arg))))]
+      (global/strict! :gcp.iam-admin.v1/ServiceAccountKey res :to-edn)
+      res)))
 
 (def schema
   [:map

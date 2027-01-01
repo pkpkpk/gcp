@@ -5,13 +5,16 @@
    :file-git-sha "ea3067e8ff721dec38528af2a8da1c7d5ce32932"
    :fqcn "com.google.cloud.storage.BlobInfo"
    :gcp.dev/certification
-     {:base-seed 1798410534480
+     {:base-seed 1798637119102
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798410534480 :standard 1798410534481 :stress 1798410534482}
+        {:smoke 1798637119102 :standard 1798637119103 :stress 1798637119104}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:28:58.189611699Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:25:19.229263491Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.global :as global]
             [gcp.storage.Acl :as Acl]
             [gcp.storage.BlobId :as BlobId])
@@ -119,23 +122,18 @@
   (let [builder (BlobInfo$ObjectContexts/newBuilder)]
     (when (seq (get arg :custom))
       (.setCustom builder
-                  (into {}
-                        (map (fn [[k v]] [(name k)
-                                          (ObjectCustomContextPayload-from-edn
-                                            v)]))
-                        (get arg :custom))))
+                  (global/stringify-keys (get arg :custom)
+                                         ObjectCustomContextPayload-from-edn)))
     (.build builder)))
 
 (defn ObjectContexts-to-edn
   [^BlobInfo$ObjectContexts arg]
   (when arg
     (cond-> {}
-      (seq (.getCustom arg))
-        (assoc :custom
-          (into {}
-                (map (fn [[k v]] [(keyword k)
-                                  (ObjectCustomContextPayload-to-edn v)]))
-                (.getCustom arg))))))
+      (seq (.getCustom arg)) (assoc :custom
+                               (global/keywordize-keys
+                                 (.getCustom arg)
+                                 ObjectCustomContextPayload-to-edn)))))
 
 (def ObjectContexts-schema
   [:map
@@ -212,9 +210,7 @@
     (when (some? (get arg :md5FromHexString))
       (.setMd5FromHexString builder (get arg :md5FromHexString)))
     (when (seq (get arg :metadata))
-      (.setMetadata
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :metadata))))
+      (.setMetadata builder (global/stringify-keys (get arg :metadata))))
     (when (some? (get arg :retention))
       (.setRetention builder (Retention-from-edn (get arg :retention))))
     (when (some? (get arg :storageClass))
@@ -229,88 +225,95 @@
 
 (defn to-edn
   [^BlobInfo arg]
-  {:post [(global/strict! :gcp.storage/BlobInfo % :to-edn)]}
   (when arg
-    (cond-> {:blobId (BlobId/to-edn (.getBlobId arg))}
-      (seq (.getAcl arg)) (assoc :acl (mapv Acl/to-edn (.getAcl arg)))
-      (some->> (.getBucket arg)
-               (not= ""))
-        (assoc :bucket (.getBucket arg))
-      (some->> (.getCacheControl arg)
-               (not= ""))
-        (assoc :cacheControl (.getCacheControl arg))
-      (.getComponentCount arg) (assoc :componentCount (.getComponentCount arg))
-      (some->> (.getContentDisposition arg)
-               (not= ""))
-        (assoc :contentDisposition (.getContentDisposition arg))
-      (some->> (.getContentEncoding arg)
-               (not= ""))
-        (assoc :contentEncoding (.getContentEncoding arg))
-      (some->> (.getContentLanguage arg)
-               (not= ""))
-        (assoc :contentLanguage (.getContentLanguage arg))
-      (some->> (.getContentType arg)
-               (not= ""))
-        (assoc :contentType (.getContentType arg))
-      (.getContexts arg) (assoc :contexts
-                           (ObjectContexts-to-edn (.getContexts arg)))
-      (some->> (.getCrc32c arg)
-               (not= ""))
-        (assoc :crc32c (.getCrc32c arg))
-      (.getCreateTimeOffsetDateTime arg) (assoc :createTime
-                                           (.getCreateTimeOffsetDateTime arg))
-      (.getCustomTimeOffsetDateTime arg) (assoc :customTime
-                                           (.getCustomTimeOffsetDateTime arg))
-      (.getCustomerEncryption arg) (assoc :customerEncryption
-                                     (CustomerEncryption-to-edn
-                                       (.getCustomerEncryption arg)))
-      (.getDeleteTimeOffsetDateTime arg) (assoc :deleteTime
-                                           (.getDeleteTimeOffsetDateTime arg))
-      (.isDirectory arg) (assoc :directory (.isDirectory arg))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.getEventBasedHold arg) (assoc :eventBasedHold (.getEventBasedHold arg))
-      (some->> (.getGeneratedId arg)
-               (not= ""))
-        (assoc :generatedId (.getGeneratedId arg))
-      (.getGeneration arg) (assoc :generation (.getGeneration arg))
-      (.getHardDeleteTime arg) (assoc :hardDeleteTime (.getHardDeleteTime arg))
-      (some->> (.getKmsKeyName arg)
-               (not= ""))
-        (assoc :kmsKeyName (.getKmsKeyName arg))
-      (some->> (.getMd5 arg)
-               (not= ""))
-        (assoc :md5 (.getMd5 arg))
-      (some->> (.getMediaLink arg)
-               (not= ""))
-        (assoc :mediaLink (.getMediaLink arg))
-      (seq (.getMetadata arg))
-        (assoc :metadata
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getMetadata arg)))
-      (.getMetageneration arg) (assoc :metageneration (.getMetageneration arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.getOwner arg) (assoc :owner (Acl/Entity-to-edn (.getOwner arg)))
-      (.getRetention arg) (assoc :retention
-                            (Retention-to-edn (.getRetention arg)))
-      (.getRetentionExpirationTimeOffsetDateTime arg)
-        (assoc :retentionExpirationTime
-          (.getRetentionExpirationTimeOffsetDateTime arg))
-      (some->> (.getSelfLink arg)
-               (not= ""))
-        (assoc :selfLink (.getSelfLink arg))
-      (.getSize arg) (assoc :size (.getSize arg))
-      (.getSoftDeleteTime arg) (assoc :softDeleteTime (.getSoftDeleteTime arg))
-      (.getStorageClass arg) (assoc :storageClass
-                               (.name (.getStorageClass arg)))
-      (.getTemporaryHold arg) (assoc :temporaryHold (.getTemporaryHold arg))
-      (.getTimeStorageClassUpdatedOffsetDateTime arg)
-        (assoc :timeStorageClassUpdated
-          (.getTimeStorageClassUpdatedOffsetDateTime arg))
-      (.getUpdateTimeOffsetDateTime arg)
-        (assoc :updateTime (.getUpdateTimeOffsetDateTime arg)))))
+    (let [res (cond-> {:blobId (BlobId/to-edn (.getBlobId arg))}
+                (seq (.getAcl arg)) (assoc :acl (mapv Acl/to-edn (.getAcl arg)))
+                (some->> (.getBucket arg)
+                         (not= ""))
+                  (assoc :bucket (.getBucket arg))
+                (some->> (.getCacheControl arg)
+                         (not= ""))
+                  (assoc :cacheControl (.getCacheControl arg))
+                (.getComponentCount arg) (assoc :componentCount
+                                           (.getComponentCount arg))
+                (some->> (.getContentDisposition arg)
+                         (not= ""))
+                  (assoc :contentDisposition (.getContentDisposition arg))
+                (some->> (.getContentEncoding arg)
+                         (not= ""))
+                  (assoc :contentEncoding (.getContentEncoding arg))
+                (some->> (.getContentLanguage arg)
+                         (not= ""))
+                  (assoc :contentLanguage (.getContentLanguage arg))
+                (some->> (.getContentType arg)
+                         (not= ""))
+                  (assoc :contentType (.getContentType arg))
+                (.getContexts arg) (assoc :contexts
+                                     (ObjectContexts-to-edn (.getContexts arg)))
+                (some->> (.getCrc32c arg)
+                         (not= ""))
+                  (assoc :crc32c (.getCrc32c arg))
+                (.getCreateTimeOffsetDateTime arg)
+                  (assoc :createTime (.getCreateTimeOffsetDateTime arg))
+                (.getCustomTimeOffsetDateTime arg)
+                  (assoc :customTime (.getCustomTimeOffsetDateTime arg))
+                (.getCustomerEncryption arg) (assoc :customerEncryption
+                                               (CustomerEncryption-to-edn
+                                                 (.getCustomerEncryption arg)))
+                (.getDeleteTimeOffsetDateTime arg)
+                  (assoc :deleteTime (.getDeleteTimeOffsetDateTime arg))
+                (.isDirectory arg) (assoc :directory (.isDirectory arg))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (.getEventBasedHold arg) (assoc :eventBasedHold
+                                           (.getEventBasedHold arg))
+                (some->> (.getGeneratedId arg)
+                         (not= ""))
+                  (assoc :generatedId (.getGeneratedId arg))
+                (.getGeneration arg) (assoc :generation (.getGeneration arg))
+                (.getHardDeleteTime arg) (assoc :hardDeleteTime
+                                           (.getHardDeleteTime arg))
+                (some->> (.getKmsKeyName arg)
+                         (not= ""))
+                  (assoc :kmsKeyName (.getKmsKeyName arg))
+                (some->> (.getMd5 arg)
+                         (not= ""))
+                  (assoc :md5 (.getMd5 arg))
+                (some->> (.getMediaLink arg)
+                         (not= ""))
+                  (assoc :mediaLink (.getMediaLink arg))
+                (seq (.getMetadata arg))
+                  (assoc :metadata (global/keywordize-keys (.getMetadata arg)))
+                (.getMetageneration arg) (assoc :metageneration
+                                           (.getMetageneration arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.getOwner arg) (assoc :owner
+                                  (Acl/Entity-to-edn (.getOwner arg)))
+                (.getRetention arg) (assoc :retention
+                                      (Retention-to-edn (.getRetention arg)))
+                (.getRetentionExpirationTimeOffsetDateTime arg)
+                  (assoc :retentionExpirationTime
+                    (.getRetentionExpirationTimeOffsetDateTime arg))
+                (some->> (.getSelfLink arg)
+                         (not= ""))
+                  (assoc :selfLink (.getSelfLink arg))
+                (.getSize arg) (assoc :size (.getSize arg))
+                (.getSoftDeleteTime arg) (assoc :softDeleteTime
+                                           (.getSoftDeleteTime arg))
+                (.getStorageClass arg) (assoc :storageClass
+                                         (.name (.getStorageClass arg)))
+                (.getTemporaryHold arg) (assoc :temporaryHold
+                                          (.getTemporaryHold arg))
+                (.getTimeStorageClassUpdatedOffsetDateTime arg)
+                  (assoc :timeStorageClassUpdated
+                    (.getTimeStorageClassUpdatedOffsetDateTime arg))
+                (.getUpdateTimeOffsetDateTime arg)
+                  (assoc :updateTime (.getUpdateTimeOffsetDateTime arg)))]
+      (global/strict! :gcp.storage/BlobInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.ExecutionTemplate"
    :gcp.dev/certification
-     {:base-seed 1798408388499
+     {:base-seed 1798637209406
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408388499 :standard 1798408388500 :stress 1798408388501}
+        {:smoke 1798637209406 :standard 1798637209407 :stress 1798637209408}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:53:11.428230020Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:49.606423523Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.global :as global]
             [gcp.run.v2.TaskTemplate :as TaskTemplate])
   (:import [com.google.cloud.run.v2 ExecutionTemplate
@@ -24,18 +27,15 @@
   (global/strict! :gcp.run.v2/ExecutionTemplate arg :from-edn)
   (let [builder (ExecutionTemplate/newBuilder)]
     (when (seq (get arg :annotations))
-      (.putAllAnnotations
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :annotations))))
+      (.putAllAnnotations builder
+                          (global/stringify-keys (get arg :annotations))))
     (when (some? (get arg :client)) (.setClient builder (get arg :client)))
     (when (some? (get arg :clientVersion))
       (.setClientVersion builder (get arg :clientVersion)))
     (when (some? (get arg :delayExecution))
       (.setDelayExecution builder (get arg :delayExecution)))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :parallelism))
       (.setParallelism builder (int (get arg :parallelism))))
     (when (some? (get arg :taskCount))
@@ -46,24 +46,25 @@
 
 (defn to-edn
   [^ExecutionTemplate arg]
-  {:post [(global/strict! :gcp.run.v2/ExecutionTemplate % :to-edn)]}
   (when arg
-    (cond-> {:template (TaskTemplate/to-edn (.getTemplate arg))}
-      (seq (.getAnnotationsMap arg))
-        (assoc :annotations
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getAnnotationsMap arg)))
-      (some->> (.getClient arg)
-               (not= ""))
-        (assoc :client (.getClient arg))
-      (some->> (.getClientVersion arg)
-               (not= ""))
-        (assoc :clientVersion (.getClientVersion arg))
-      (.hasDelayExecution arg) (assoc :delayExecution (.getDelayExecution arg))
-      (seq (.getLabelsMap arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabelsMap arg)))
-      (.getParallelism arg) (assoc :parallelism (.getParallelism arg))
-      (.getTaskCount arg) (assoc :taskCount (.getTaskCount arg)))))
+    (let [res (cond-> {:template (TaskTemplate/to-edn (.getTemplate arg))}
+                (seq (.getAnnotationsMap arg)) (assoc :annotations
+                                                 (global/keywordize-keys
+                                                   (.getAnnotationsMap arg)))
+                (some->> (.getClient arg)
+                         (not= ""))
+                  (assoc :client (.getClient arg))
+                (some->> (.getClientVersion arg)
+                         (not= ""))
+                  (assoc :clientVersion (.getClientVersion arg))
+                (.hasDelayExecution arg) (assoc :delayExecution
+                                           (.getDelayExecution arg))
+                (seq (.getLabelsMap arg))
+                  (assoc :labels (global/keywordize-keys (.getLabelsMap arg)))
+                (.getParallelism arg) (assoc :parallelism (.getParallelism arg))
+                (.getTaskCount arg) (assoc :taskCount (.getTaskCount arg)))]
+      (global/strict! :gcp.run.v2/ExecutionTemplate res :to-edn)
+      res)))
 
 (def schema
   [:map

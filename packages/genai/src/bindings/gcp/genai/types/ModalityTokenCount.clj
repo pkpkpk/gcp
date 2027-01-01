@@ -5,13 +5,14 @@
    :file-git-sha "df1288b41fb885186781caa62321085034cac6eb"
    :fqcn "com.google.genai.types.ModalityTokenCount"
    :gcp.dev/certification
-     {:base-seed 1798405318268
+     {:base-seed 1798637220226
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405318268 :standard 1798405318269 :stress 1798405318270}
+        {:smoke 1798637220226 :standard 1798637220227 :stress 1798637220228}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:00.429627845Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.230695943Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.MediaModality :as MediaModality]
             [gcp.global :as global])
   (:import [com.google.genai.types ModalityTokenCount
@@ -31,16 +32,18 @@
 
 (defn to-edn
   [^ModalityTokenCount arg]
-  {:post [(global/strict! :gcp.genai.types/ModalityTokenCount % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.modality arg)) (assoc :modality
-                                     (when (.isPresent (.modality arg))
-                                       (MediaModality/to-edn (.get (.modality
-                                                                     arg)))))
-      (.isPresent (.tokenCount arg)) (assoc :tokenCount
-                                       (when (.isPresent (.tokenCount arg))
-                                         (.get (.tokenCount arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.modality arg))
+                  (assoc :modality
+                    (when (.isPresent (.modality arg))
+                      (MediaModality/to-edn (.get (.modality arg)))))
+                (.isPresent (.tokenCount arg)) (assoc :tokenCount
+                                                 (when (.isPresent (.tokenCount
+                                                                     arg))
+                                                   (.get (.tokenCount arg)))))]
+      (global/strict! :gcp.genai.types/ModalityTokenCount res :to-edn)
+      res)))
 
 (def schema
   [:map

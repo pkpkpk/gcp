@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.Job"
    :gcp.dev/certification
-     {:base-seed 1798408566269
+     {:base-seed 1798637215074
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408566269 :standard 1798408566270 :stress 1798408566271}
+        {:smoke 1798637215074 :standard 1798637215075 :stress 1798637215076}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:56:09.576096082Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:55.369434500Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get int let
+                   long mapv not= seq simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.BinaryAuthorization :as BinaryAuthorization]
@@ -41,9 +44,8 @@
   (global/strict! :gcp.run.v2/Job arg :from-edn)
   (let [builder (Job/newBuilder)]
     (when (seq (get arg :annotations))
-      (.putAllAnnotations
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :annotations))))
+      (.putAllAnnotations builder
+                          (global/stringify-keys (get arg :annotations))))
     (when (some? (get arg :binaryAuthorization))
       (.setBinaryAuthorization builder
                                (BinaryAuthorization/from-edn
@@ -73,9 +75,7 @@
     (when (some? (get arg :generation))
       (.setGeneration builder (long (get arg :generation))))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :lastModifier))
       (.setLastModifier builder (get arg :lastModifier)))
     (when (some? (get arg :latestCreatedExecution))
@@ -108,83 +108,88 @@
 
 (defn to-edn
   [^Job arg]
-  {:post [(global/strict! :gcp.run.v2/Job % :to-edn)]}
   (when arg
-    (let [res (cond-> {:template (ExecutionTemplate/to-edn (.getTemplate arg))}
-                (seq (.getAnnotationsMap arg))
-                  (assoc :annotations
-                    (into {}
-                          (map (fn [[k v]] [(keyword k) v]))
-                          (.getAnnotationsMap arg)))
-                (.hasBinaryAuthorization arg)
-                  (assoc :binaryAuthorization
-                    (BinaryAuthorization/to-edn (.getBinaryAuthorization arg)))
-                (some->> (.getClient arg)
-                         (not= ""))
-                  (assoc :client (.getClient arg))
-                (some->> (.getClientVersion arg)
-                         (not= ""))
-                  (assoc :clientVersion (.getClientVersion arg))
-                (seq (.getConditionsList arg)) (assoc :conditions
-                                                 (mapv Condition/to-edn
-                                                   (.getConditionsList arg)))
-                (.hasCreateTime arg) (assoc :createTime
-                                       (protobuf/Timestamp-to-edn
-                                         (.getCreateTime arg)))
-                (some->> (.getCreator arg)
-                         (not= ""))
-                  (assoc :creator (.getCreator arg))
-                (.hasDeleteTime arg) (assoc :deleteTime
-                                       (protobuf/Timestamp-to-edn
-                                         (.getDeleteTime arg)))
-                (some->> (.getEtag arg)
-                         (not= ""))
-                  (assoc :etag (.getEtag arg))
-                (.getExecutionCount arg) (assoc :executionCount
-                                           (.getExecutionCount arg))
-                (.hasExpireTime arg) (assoc :expireTime
-                                       (protobuf/Timestamp-to-edn
-                                         (.getExpireTime arg)))
-                (.getFunctionalType arg) (assoc :functionalType
-                                           (.name (.getFunctionalType arg)))
-                (.getGeneration arg) (assoc :generation (.getGeneration arg))
-                (seq (.getLabelsMap arg)) (assoc :labels
-                                            (into {}
-                                                  (map (fn [[k v]] [(keyword k)
-                                                                    v]))
-                                                  (.getLabelsMap arg)))
-                (some->> (.getLastModifier arg)
-                         (not= ""))
-                  (assoc :lastModifier (.getLastModifier arg))
-                (.hasLatestCreatedExecution arg) (assoc :latestCreatedExecution
-                                                   (ExecutionReference/to-edn
-                                                     (.getLatestCreatedExecution
+    (let [res
+            (let [res
+                    (cond-> {:template (ExecutionTemplate/to-edn (.getTemplate
+                                                                   arg))}
+                      (seq (.getAnnotationsMap arg))
+                        (assoc :annotations
+                          (global/keywordize-keys (.getAnnotationsMap arg)))
+                      (.hasBinaryAuthorization arg)
+                        (assoc :binaryAuthorization
+                          (BinaryAuthorization/to-edn (.getBinaryAuthorization
+                                                        arg)))
+                      (some->> (.getClient arg)
+                               (not= ""))
+                        (assoc :client (.getClient arg))
+                      (some->> (.getClientVersion arg)
+                               (not= ""))
+                        (assoc :clientVersion (.getClientVersion arg))
+                      (seq (.getConditionsList arg))
+                        (assoc :conditions
+                          (mapv Condition/to-edn (.getConditionsList arg)))
+                      (.hasCreateTime arg) (assoc :createTime
+                                             (protobuf/Timestamp-to-edn
+                                               (.getCreateTime arg)))
+                      (some->> (.getCreator arg)
+                               (not= ""))
+                        (assoc :creator (.getCreator arg))
+                      (.hasDeleteTime arg) (assoc :deleteTime
+                                             (protobuf/Timestamp-to-edn
+                                               (.getDeleteTime arg)))
+                      (some->> (.getEtag arg)
+                               (not= ""))
+                        (assoc :etag (.getEtag arg))
+                      (.getExecutionCount arg) (assoc :executionCount
+                                                 (.getExecutionCount arg))
+                      (.hasExpireTime arg) (assoc :expireTime
+                                             (protobuf/Timestamp-to-edn
+                                               (.getExpireTime arg)))
+                      (.getFunctionalType arg)
+                        (assoc :functionalType (.name (.getFunctionalType arg)))
+                      (.getGeneration arg) (assoc :generation
+                                             (.getGeneration arg))
+                      (seq (.getLabelsMap arg)) (assoc :labels
+                                                  (global/keywordize-keys
+                                                    (.getLabelsMap arg)))
+                      (some->> (.getLastModifier arg)
+                               (not= ""))
+                        (assoc :lastModifier (.getLastModifier arg))
+                      (.hasLatestCreatedExecution arg)
+                        (assoc :latestCreatedExecution
+                          (ExecutionReference/to-edn (.getLatestCreatedExecution
                                                        arg)))
-                (.getLaunchStage arg) (assoc :launchStage
-                                        (.name (.getLaunchStage arg)))
-                (some->> (.getName arg)
-                         (not= ""))
-                  (assoc :name (.getName arg))
-                (.getObservedGeneration arg) (assoc :observedGeneration
-                                               (.getObservedGeneration arg))
-                (.getReconciling arg) (assoc :reconciling (.getReconciling arg))
-                (.getSatisfiesPzs arg) (assoc :satisfiesPzs
-                                         (.getSatisfiesPzs arg))
-                (.hasTerminalCondition arg) (assoc :terminalCondition
-                                              (Condition/to-edn
-                                                (.getTerminalCondition arg)))
-                (some->> (.getUid arg)
-                         (not= ""))
-                  (assoc :uid (.getUid arg))
-                (.hasUpdateTime arg) (assoc :updateTime
-                                       (protobuf/Timestamp-to-edn
-                                         (.getUpdateTime arg))))
-          res (case (.name (.getCreateExecutionCase arg))
-                "RUN_EXECUTION_TOKEN"
-                  (assoc res :runExecutionToken (.getRunExecutionToken arg))
-                "START_EXECUTION_TOKEN"
-                  (assoc res :startExecutionToken (.getStartExecutionToken arg))
-                res)]
+                      (.getLaunchStage arg) (assoc :launchStage
+                                              (.name (.getLaunchStage arg)))
+                      (some->> (.getName arg)
+                               (not= ""))
+                        (assoc :name (.getName arg))
+                      (.getObservedGeneration arg)
+                        (assoc :observedGeneration (.getObservedGeneration arg))
+                      (.getReconciling arg) (assoc :reconciling
+                                              (.getReconciling arg))
+                      (.getSatisfiesPzs arg) (assoc :satisfiesPzs
+                                               (.getSatisfiesPzs arg))
+                      (.hasTerminalCondition arg)
+                        (assoc :terminalCondition
+                          (Condition/to-edn (.getTerminalCondition arg)))
+                      (some->> (.getUid arg)
+                               (not= ""))
+                        (assoc :uid (.getUid arg))
+                      (.hasUpdateTime arg) (assoc :updateTime
+                                             (protobuf/Timestamp-to-edn
+                                               (.getUpdateTime arg))))
+                  res (case (.name (.getCreateExecutionCase arg))
+                        "RUN_EXECUTION_TOKEN" (assoc res
+                                                :runExecutionToken
+                                                  (.getRunExecutionToken arg))
+                        "START_EXECUTION_TOKEN"
+                          (assoc res
+                            :startExecutionToken (.getStartExecutionToken arg))
+                        res)]
+              res)]
+      (global/strict! :gcp.run.v2/Job res :to-edn)
       res)))
 
 (def schema

@@ -5,13 +5,14 @@
    :file-git-sha "88f6e069a97c2f6115e2e3f0cecbd8a393d026bb"
    :fqcn "com.google.genai.types.LiveServerSessionResumptionUpdate"
    :gcp.dev/certification
-     {:base-seed 1798406350705
+     {:base-seed 1798637241170
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406350705 :standard 1798406350706 :stress 1798406350707}
+        {:smoke 1798637241170 :standard 1798637241171 :stress 1798637241172}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:19:13.311585930Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:21.174015215Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types LiveServerSessionResumptionUpdate
             LiveServerSessionResumptionUpdate$Builder]))
@@ -36,21 +37,24 @@
 
 (defn to-edn
   [^LiveServerSessionResumptionUpdate arg]
-  {:post [(global/strict! :gcp.genai.types/LiveServerSessionResumptionUpdate
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.lastConsumedClientMessageIndex arg))
-        (assoc :lastConsumedClientMessageIndex
-          (when (.isPresent (.lastConsumedClientMessageIndex arg))
-            (.get (.lastConsumedClientMessageIndex arg))))
-      (.isPresent (.newHandle arg)) (assoc :newHandle
-                                      (when (.isPresent (.newHandle arg))
-                                        (.get (.newHandle arg))))
-      (.isPresent (.resumable arg)) (assoc :resumable
-                                      (when (.isPresent (.resumable arg))
-                                        (.get (.resumable arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.lastConsumedClientMessageIndex arg))
+                  (assoc :lastConsumedClientMessageIndex
+                    (when (.isPresent (.lastConsumedClientMessageIndex arg))
+                      (.get (.lastConsumedClientMessageIndex arg))))
+                (.isPresent (.newHandle arg)) (assoc :newHandle
+                                                (when (.isPresent (.newHandle
+                                                                    arg))
+                                                  (.get (.newHandle arg))))
+                (.isPresent (.resumable arg)) (assoc :resumable
+                                                (when (.isPresent (.resumable
+                                                                    arg))
+                                                  (.get (.resumable arg)))))]
+      (global/strict! :gcp.genai.types/LiveServerSessionResumptionUpdate
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

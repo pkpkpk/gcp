@@ -5,13 +5,16 @@
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.iam.v3.ListAccessPoliciesRequest"
    :gcp.dev/certification
-     {:base-seed 1798407355841
+     {:base-seed 1798637261771
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407355841 :standard 1798407355842 :stress 1798407355843}
+        {:smoke 1798637261771 :standard 1798637261772 :stress 1798637261773}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:58.258701606Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:41.775331766Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.v3 ListAccessPoliciesRequest
             ListAccessPoliciesRequest$Builder]))
@@ -31,14 +34,14 @@
 
 (defn to-edn
   [^ListAccessPoliciesRequest arg]
-  {:post
-     [(global/strict! :gcp.iam-policy.v3/ListAccessPoliciesRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg)}
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg)))))
+    (let [res (cond-> {:parent (.getParent arg)}
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg)))]
+      (global/strict! :gcp.iam-policy.v3/ListAccessPoliciesRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.decisions.ChoiceQuestion"
    :gcp.dev/certification
-     {:base-seed 1798406100516
+     {:base-seed 1798637237473
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406100516 :standard 1798406100517 :stress 1798406100518}
+        {:smoke 1798637237473 :standard 1798637237474 :stress 1798637237475}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:15:02.883643658Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:17.527512581Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq simple-keyword?
+                   some->> some? when])
   (:require [gcp.genai.gaos.models.decisions.ChoiceQuestionInstructions :as
              ChoiceQuestionInstructions]
             [gcp.global :as global])
@@ -25,8 +28,7 @@
   (global/strict! :gcp.genai.gaos.models.decisions/ChoiceQuestion arg :from-edn)
   (let [builder (ChoiceQuestion/builder)]
     (when (seq (get arg :criteria))
-      (.criteria builder
-                 (into {} (map (fn [[k v]] [(name k) v])) (get arg :criteria))))
+      (.criteria builder (global/stringify-keys (get arg :criteria))))
     (when (some? (get arg :instructions))
       (.instructions builder
                      (ChoiceQuestionInstructions/from-edn (get arg
@@ -35,20 +37,20 @@
 
 (defn to-edn
   [^ChoiceQuestion arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.decisions/ChoiceQuestion
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:criteria (when (.isPresent (.criteria arg))
-                         (into {}
-                               (map (fn [[k v]] [(keyword k) v]))
-                               (.get (.criteria arg)))),
-             :instructions (when (.isPresent (.instructions arg))
-                             (ChoiceQuestionInstructions/to-edn
-                               (.get (.instructions arg))))}
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg)))))
+    (let [res (cond-> {:criteria (when (.isPresent (.criteria arg))
+                                   (global/keywordize-keys (.get (.criteria
+                                                                   arg)))),
+                       :instructions (when (.isPresent (.instructions arg))
+                                       (ChoiceQuestionInstructions/to-edn
+                                         (.get (.instructions arg))))}
+                (some->> (.type arg)
+                         (not= ""))
+                  (assoc :type (.type arg)))]
+      (global/strict! :gcp.genai.gaos.models.decisions/ChoiceQuestion
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

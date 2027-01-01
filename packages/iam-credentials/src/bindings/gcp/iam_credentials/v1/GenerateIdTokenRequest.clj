@@ -4,13 +4,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.iam.credentials.v1.GenerateIdTokenRequest"
    :gcp.dev/certification
-     {:base-seed 1798407249788
+     {:base-seed 1798637258769
       :manifest "21899321-1b05-5410-81cc-6cf12d289606"
       :passed-stages
-        {:smoke 1798407249788 :standard 1798407249789 :stress 1798407249790}
+        {:smoke 1798637258769 :standard 1798637258770 :stress 1798637258771}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:34:12.128813406Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:38.779345860Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.iam.credentials.v1 GenerateIdTokenRequest
@@ -34,15 +35,18 @@
 
 (defn to-edn
   [^GenerateIdTokenRequest arg]
-  {:post [(global/strict! :gcp.iam-credentials.v1/GenerateIdTokenRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:audience (.getAudience arg), :name (.getName arg)}
-      (seq (.getDelegatesList arg)) (assoc :delegates
-                                      (protobuf/ProtocolStringList-to-edn
-                                        (.getDelegatesList arg)))
-      (.getIncludeEmail arg) (assoc :includeEmail (.getIncludeEmail arg)))))
+    (let [res (cond-> {:audience (.getAudience arg), :name (.getName arg)}
+                (seq (.getDelegatesList arg))
+                  (assoc :delegates
+                    (protobuf/ProtocolStringList-to-edn (.getDelegatesList
+                                                          arg)))
+                (.getIncludeEmail arg) (assoc :includeEmail
+                                         (.getIncludeEmail arg)))]
+      (global/strict! :gcp.iam-credentials.v1/GenerateIdTokenRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ContainerPort"
    :gcp.dev/certification
-     {:base-seed 1798408261689
+     {:base-seed 1798637206414
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408261689 :standard 1798408261690 :stress 1798408261691}
+        {:smoke 1798637206414 :standard 1798637206415 :stress 1798637206416}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:51:04.272602560Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.416957715Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 ContainerPort ContainerPort$Builder]))
 
@@ -28,13 +31,15 @@
 
 (defn to-edn
   [^ContainerPort arg]
-  {:post [(global/strict! :gcp.run.v2/ContainerPort % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getContainerPort arg) (assoc :containerPort (.getContainerPort arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg)))))
+    (let [res (cond-> {}
+                (.getContainerPort arg) (assoc :containerPort
+                                          (.getContainerPort arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg)))]
+      (global/strict! :gcp.run.v2/ContainerPort res :to-edn)
+      res)))
 
 (def schema
   [:map

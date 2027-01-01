@@ -5,13 +5,15 @@
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.JobInfo"
    :gcp.dev/certification
-     {:base-seed 1798404876858
+     {:base-seed 1798637191531
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404876858 :standard 1798404876859 :stress 1798404876860}
+        {:smoke 1798637191531 :standard 1798637191532 :stress 1798637191533}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:41.959825686Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.060945961Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.bigquery.JobConfiguration :as JobConfiguration]
             [gcp.bigquery.JobId :as JobId]
             [gcp.bigquery.JobStatus :as JobStatus]
@@ -67,25 +69,29 @@
 
 (defn to-edn
   [^JobInfo arg]
-  {:post [(global/strict! :gcp.bigquery/JobInfo % :to-edn)]}
   (when arg
-    (cond-> {:configuration (JobConfiguration/to-edn (.getConfiguration arg))}
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (some->> (.getGeneratedId arg)
-               (not= ""))
-        (assoc :generatedId (.getGeneratedId arg))
-      (.getJobId arg) (assoc :jobId (JobId/to-edn (.getJobId arg)))
-      (some->> (.getSelfLink arg)
-               (not= ""))
-        (assoc :selfLink (.getSelfLink arg))
-      (.getStatistics arg) (assoc :statistics
-                             (JobStatistics/to-edn (.getStatistics arg)))
-      (.getStatus arg) (assoc :status (JobStatus/to-edn (.getStatus arg)))
-      (some->> (.getUserEmail arg)
-               (not= ""))
-        (assoc :userEmail (.getUserEmail arg)))))
+    (let [res (cond-> {:configuration (JobConfiguration/to-edn
+                                        (.getConfiguration arg))}
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (some->> (.getGeneratedId arg)
+                         (not= ""))
+                  (assoc :generatedId (.getGeneratedId arg))
+                (.getJobId arg) (assoc :jobId (JobId/to-edn (.getJobId arg)))
+                (some->> (.getSelfLink arg)
+                         (not= ""))
+                  (assoc :selfLink (.getSelfLink arg))
+                (.getStatistics arg) (assoc :statistics
+                                       (JobStatistics/to-edn (.getStatistics
+                                                               arg)))
+                (.getStatus arg) (assoc :status
+                                   (JobStatus/to-edn (.getStatus arg)))
+                (some->> (.getUserEmail arg)
+                         (not= ""))
+                  (assoc :userEmail (.getUserEmail arg)))]
+      (global/strict! :gcp.bigquery/JobInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

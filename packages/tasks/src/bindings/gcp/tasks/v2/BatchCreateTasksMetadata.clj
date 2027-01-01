@@ -5,13 +5,16 @@
    :file-git-sha "3ece96405896145d50509b549580389cd8a3503a"
    :fqcn "com.google.cloud.tasks.v2.BatchCreateTasksMetadata"
    :gcp.dev/certification
-     {:base-seed 1798409870663
+     {:base-seed 1798637274377
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409870663 :standard 1798409870664 :stress 1798409870665}
+        {:smoke 1798637274377 :standard 1798637274378 :stress 1798637274379}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:17:58.465867337Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:56.710432012Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn fn get into let map seq some?
+                   update-vals when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.foreign.com.google.rpc :as rpc]
             [gcp.global :as global])
@@ -39,10 +42,8 @@
       (.setEndTime builder (protobuf/Timestamp-from-edn (get arg :endTime))))
     (when (seq (get arg :failedRequests))
       (.putAllFailedRequests builder
-                             (into {}
-                                   (map (fn [[k v]] [k
-                                                     (rpc/Status-from-edn v)]))
-                                   (get arg :failedRequests))))
+                             (update-vals (get arg :failedRequests)
+                                          rpc/Status-from-edn)))
     (when (some? (get arg :startTime))
       (.setStartTime builder
                      (protobuf/Timestamp-from-edn (get arg :startTime))))
@@ -53,19 +54,21 @@
 
 (defn to-edn
   [^BatchCreateTasksMetadata arg]
-  {:post [(global/strict! :gcp.tasks.v2/BatchCreateTasksMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasEndTime arg) (assoc :endTime
-                          (protobuf/Timestamp-to-edn (.getEndTime arg)))
-      (seq (.getFailedRequestsMap arg))
-        (assoc :failedRequests
-          (into {}
-                (map (fn [[k v]] [k (rpc/Status-to-edn v)]))
-                (.getFailedRequestsMap arg)))
-      (.hasStartTime arg) (assoc :startTime
-                            (protobuf/Timestamp-to-edn (.getStartTime arg)))
-      (.getState arg) (assoc :state (.name (.getState arg))))))
+    (let [res (cond-> {}
+                (.hasEndTime arg)
+                  (assoc :endTime (protobuf/Timestamp-to-edn (.getEndTime arg)))
+                (seq (.getFailedRequestsMap arg))
+                  (assoc :failedRequests
+                    (into {}
+                          (map (fn [[k v]] [k (rpc/Status-to-edn v)]))
+                          (.getFailedRequestsMap arg)))
+                (.hasStartTime arg) (assoc :startTime
+                                      (protobuf/Timestamp-to-edn (.getStartTime
+                                                                   arg)))
+                (.getState arg) (assoc :state (.name (.getState arg))))]
+      (global/strict! :gcp.tasks.v2/BatchCreateTasksMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

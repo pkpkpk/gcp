@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ExternalApi"
    :gcp.dev/certification
-     {:base-seed 1798405276807
+     {:base-seed 1798637219726
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405276807 :standard 1798405276808 :stress 1798405276809}
+        {:smoke 1798637219726 :standard 1798637219727 :stress 1798637219728}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:18.938893715Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.739792767Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ApiAuth :as ApiAuth]
             [gcp.genai.types.ApiSpec :as ApiSpec]
             [gcp.genai.types.AuthConfig :as AuthConfig]
@@ -47,32 +48,35 @@
 
 (defn to-edn
   [^ExternalApi arg]
-  {:post [(global/strict! :gcp.genai.types/ExternalApi % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.apiAuth arg)) (assoc :apiAuth
-                                    (when (.isPresent (.apiAuth arg))
-                                      (ApiAuth/to-edn (.get (.apiAuth arg)))))
-      (.isPresent (.apiSpec arg)) (assoc :apiSpec
-                                    (when (.isPresent (.apiSpec arg))
-                                      (ApiSpec/to-edn (.get (.apiSpec arg)))))
-      (.isPresent (.authConfig arg)) (assoc :authConfig
-                                       (when (.isPresent (.authConfig arg))
-                                         (AuthConfig/to-edn (.get (.authConfig
-                                                                    arg)))))
-      (.isPresent (.elasticSearchParams arg))
-        (assoc :elasticSearchParams
-          (when (.isPresent (.elasticSearchParams arg))
-            (ExternalApiElasticSearchParams/to-edn (.get (.elasticSearchParams
-                                                           arg)))))
-      (.isPresent (.endpoint arg)) (assoc :endpoint
-                                     (when (.isPresent (.endpoint arg))
-                                       (.get (.endpoint arg))))
-      (.isPresent (.simpleSearchParams arg))
-        (assoc :simpleSearchParams
-          (when (.isPresent (.simpleSearchParams arg))
-            (ExternalApiSimpleSearchParams/to-edn (.get (.simpleSearchParams
-                                                          arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.apiAuth arg)) (assoc :apiAuth
+                                              (when (.isPresent (.apiAuth arg))
+                                                (ApiAuth/to-edn (.get (.apiAuth
+                                                                        arg)))))
+                (.isPresent (.apiSpec arg)) (assoc :apiSpec
+                                              (when (.isPresent (.apiSpec arg))
+                                                (ApiSpec/to-edn (.get (.apiSpec
+                                                                        arg)))))
+                (.isPresent (.authConfig arg))
+                  (assoc :authConfig
+                    (when (.isPresent (.authConfig arg))
+                      (AuthConfig/to-edn (.get (.authConfig arg)))))
+                (.isPresent (.elasticSearchParams arg))
+                  (assoc :elasticSearchParams
+                    (when (.isPresent (.elasticSearchParams arg))
+                      (ExternalApiElasticSearchParams/to-edn
+                        (.get (.elasticSearchParams arg)))))
+                (.isPresent (.endpoint arg))
+                  (assoc :endpoint
+                    (when (.isPresent (.endpoint arg)) (.get (.endpoint arg))))
+                (.isPresent (.simpleSearchParams arg))
+                  (assoc :simpleSearchParams
+                    (when (.isPresent (.simpleSearchParams arg))
+                      (ExternalApiSimpleSearchParams/to-edn
+                        (.get (.simpleSearchParams arg))))))]
+      (global/strict! :gcp.genai.types/ExternalApi res :to-edn)
+      res)))
 
 (def schema
   [:map

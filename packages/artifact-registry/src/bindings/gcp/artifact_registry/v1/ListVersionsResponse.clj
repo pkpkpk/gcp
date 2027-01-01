@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ListVersionsResponse"
    :gcp.dev/certification
-     {:base-seed 1798404331187
+     {:base-seed 1798637253109
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404331187 :standard 1798404331188 :stress 1798404331189}
+        {:smoke 1798637253109 :standard 1798637253110 :stress 1798637253111}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:45:32.643896534Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:33.144348466Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.artifact-registry.v1.Version :as Version]
             [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 ListVersionsResponse
@@ -31,16 +34,18 @@
 
 (defn to-edn
   [^ListVersionsResponse arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/ListVersionsResponse
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg))
-      (seq (.getVersionsList arg))
-        (assoc :versions (mapv Version/to-edn (.getVersionsList arg))))))
+    (let [res (cond-> {}
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg))
+                (seq (.getVersionsList arg)) (assoc :versions
+                                               (mapv Version/to-edn
+                                                 (.getVersionsList arg))))]
+      (global/strict! :gcp.artifact-registry.v1/ListVersionsResponse
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

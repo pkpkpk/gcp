@@ -4,13 +4,14 @@
    :file-git-sha "eabd2d18516ba0584986932fad433fd0fa1c08dd"
    :fqcn "com.google.genai.types.GenerationOutputConfig"
    :gcp.dev/certification
-     {:base-seed 1798405672136
+     {:base-seed 1798637225543
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405672136 :standard 1798405672137 :stress 1798405672138}
+        {:smoke 1798637225543 :standard 1798637225544 :stress 1798637225545}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:07:54.321402419Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.546621557Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types GenerationOutputConfig
             GenerationOutputConfig$Builder]))
@@ -27,13 +28,14 @@
 
 (defn to-edn
   [^GenerationOutputConfig arg]
-  {:post [(global/strict! :gcp.genai.types/GenerationOutputConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.outputUriPrefix arg)) (assoc :outputUriPrefix
-                                            (when (.isPresent (.outputUriPrefix
-                                                                arg))
-                                              (.get (.outputUriPrefix arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.outputUriPrefix arg))
+                  (assoc :outputUriPrefix
+                    (when (.isPresent (.outputUriPrefix arg))
+                      (.get (.outputUriPrefix arg)))))]
+      (global/strict! :gcp.genai.types/GenerationOutputConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

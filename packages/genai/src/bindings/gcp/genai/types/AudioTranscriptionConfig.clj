@@ -4,13 +4,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.AudioTranscriptionConfig"
    :gcp.dev/certification
-     {:base-seed 1798405652335
+     {:base-seed 1798637225369
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405652335 :standard 1798405652336 :stress 1798405652337}
+        {:smoke 1798637225369 :standard 1798637225370 :stress 1798637225371}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:07:34.598936792Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.379784918Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.genai.types.AudioTranscriptionConfigMode :as
              AudioTranscriptionConfigMode]
             [gcp.genai.types.LanguageAuto :as LanguageAuto]
@@ -48,43 +49,46 @@
 
 (defn to-edn
   [^AudioTranscriptionConfig arg]
-  {:post [(global/strict! :gcp.genai.types/AudioTranscriptionConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.adaptationPhrases arg))
-        (assoc :adaptationPhrases
-          (when (.isPresent (.adaptationPhrases arg))
-            (seq (.get (.adaptationPhrases arg)))))
-      (.isPresent (.customVocabulary arg))
-        (assoc :customVocabulary
-          (when (.isPresent (.customVocabulary arg))
-            (seq (.get (.customVocabulary arg)))))
-      (.isPresent (.diarization arg)) (assoc :diarization
-                                        (when (.isPresent (.diarization arg))
-                                          (.get (.diarization arg))))
-      (.isPresent (.languageAuto arg)) (assoc :languageAuto
-                                         (when (.isPresent (.languageAuto arg))
-                                           (LanguageAuto/to-edn
-                                             (.get (.languageAuto arg)))))
-      (.isPresent (.languageCodes arg)) (assoc :languageCodes
-                                          (when (.isPresent (.languageCodes
-                                                              arg))
-                                            (seq (.get (.languageCodes arg)))))
-      (.isPresent (.languageHints arg))
-        (assoc :languageHints
-          (when (.isPresent (.languageHints arg))
-            (LanguageHints/to-edn (.get (.languageHints arg)))))
-      (.isPresent (.mode arg)) (assoc :mode
-                                 (when (.isPresent (.mode arg))
-                                   (AudioTranscriptionConfigMode/to-edn
-                                     (.get (.mode arg)))))
-      (.isPresent (.sourceText arg)) (assoc :sourceText
-                                       (when (.isPresent (.sourceText arg))
-                                         (.get (.sourceText arg))))
-      (.isPresent (.wordTimestamp arg)) (assoc :wordTimestamp
-                                          (when (.isPresent (.wordTimestamp
-                                                              arg))
-                                            (.get (.wordTimestamp arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.adaptationPhrases arg))
+                  (assoc :adaptationPhrases
+                    (when (.isPresent (.adaptationPhrases arg))
+                      (seq (.get (.adaptationPhrases arg)))))
+                (.isPresent (.customVocabulary arg))
+                  (assoc :customVocabulary
+                    (when (.isPresent (.customVocabulary arg))
+                      (seq (.get (.customVocabulary arg)))))
+                (.isPresent (.diarization arg)) (assoc :diarization
+                                                  (when (.isPresent
+                                                          (.diarization arg))
+                                                    (.get (.diarization arg))))
+                (.isPresent (.languageAuto arg))
+                  (assoc :languageAuto
+                    (when (.isPresent (.languageAuto arg))
+                      (LanguageAuto/to-edn (.get (.languageAuto arg)))))
+                (.isPresent (.languageCodes arg))
+                  (assoc :languageCodes
+                    (when (.isPresent (.languageCodes arg))
+                      (seq (.get (.languageCodes arg)))))
+                (.isPresent (.languageHints arg))
+                  (assoc :languageHints
+                    (when (.isPresent (.languageHints arg))
+                      (LanguageHints/to-edn (.get (.languageHints arg)))))
+                (.isPresent (.mode arg))
+                  (assoc :mode
+                    (when (.isPresent (.mode arg))
+                      (AudioTranscriptionConfigMode/to-edn (.get (.mode arg)))))
+                (.isPresent (.sourceText arg)) (assoc :sourceText
+                                                 (when (.isPresent (.sourceText
+                                                                     arg))
+                                                   (.get (.sourceText arg))))
+                (.isPresent (.wordTimestamp arg))
+                  (assoc :wordTimestamp
+                    (when (.isPresent (.wordTimestamp arg))
+                      (.get (.wordTimestamp arg)))))]
+      (global/strict! :gcp.genai.types/AudioTranscriptionConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,14 @@
    :file-git-sha "80058fb2628f9767221b35433aff585e2a98685e"
    :fqcn "com.google.genai.gaos.models.interactions.DocumentMediaProcessing"
    :gcp.dev/certification
-     {:base-seed 1798406217591
+     {:base-seed 1798637238892
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406217591 :standard 1798406217592 :stress 1798406217593}
+        {:smoke 1798637238892 :standard 1798637238893 :stress 1798637238894}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:17:00.030972408Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:18.902020225Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let when])
   (:require [gcp.genai.gaos.models.interactions.DocumentStaticMediaProcessing
              :as DocumentStaticMediaProcessing]
             [gcp.global :as global])
@@ -32,17 +33,18 @@
 
 (defn to-edn
   [^DocumentMediaProcessing arg]
-  {:post [(global/strict!
-            :gcp.genai.gaos.models.interactions/DocumentMediaProcessing
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {}
-      (.documentStaticMediaProcessing arg)
-        (assoc :documentStaticMediaProcessing
-          (when (.isPresent (.documentStaticMediaProcessing arg))
-            (DocumentStaticMediaProcessing/to-edn
-              (.get (.documentStaticMediaProcessing arg))))))))
+    (let [res (cond-> {}
+                (.documentStaticMediaProcessing arg)
+                  (assoc :documentStaticMediaProcessing
+                    (when (.isPresent (.documentStaticMediaProcessing arg))
+                      (DocumentStaticMediaProcessing/to-edn
+                        (.get (.documentStaticMediaProcessing arg))))))]
+      (global/strict!
+        :gcp.genai.gaos.models.interactions/DocumentMediaProcessing
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:or

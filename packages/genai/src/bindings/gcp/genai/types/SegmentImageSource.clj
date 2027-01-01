@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.SegmentImageSource"
    :gcp.dev/certification
-     {:base-seed 1798406545803
+     {:base-seed 1798637245678
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406545803 :standard 1798406545804 :stress 1798406545805}
+        {:smoke 1798637245678 :standard 1798637245679 :stress 1798637245680}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:22:28.224589610Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:25.710045937Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Image :as Image]
             [gcp.genai.types.ScribbleImage :as ScribbleImage]
             [gcp.global :as global])
@@ -33,18 +34,21 @@
 
 (defn to-edn
   [^SegmentImageSource arg]
-  {:post [(global/strict! :gcp.genai.types/SegmentImageSource % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.image arg)) (assoc :image
-                                  (when (.isPresent (.image arg))
-                                    (Image/to-edn (.get (.image arg)))))
-      (.isPresent (.prompt arg))
-        (assoc :prompt (when (.isPresent (.prompt arg)) (.get (.prompt arg))))
-      (.isPresent (.scribbleImage arg))
-        (assoc :scribbleImage
-          (when (.isPresent (.scribbleImage arg))
-            (ScribbleImage/to-edn (.get (.scribbleImage arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.image arg)) (assoc :image
+                                            (when (.isPresent (.image arg))
+                                              (Image/to-edn (.get (.image
+                                                                    arg)))))
+                (.isPresent (.prompt arg)) (assoc :prompt
+                                             (when (.isPresent (.prompt arg))
+                                               (.get (.prompt arg))))
+                (.isPresent (.scribbleImage arg))
+                  (assoc :scribbleImage
+                    (when (.isPresent (.scribbleImage arg))
+                      (ScribbleImage/to-edn (.get (.scribbleImage arg))))))]
+      (global/strict! :gcp.genai.types/SegmentImageSource res :to-edn)
+      res)))
 
 (def schema
   [:map

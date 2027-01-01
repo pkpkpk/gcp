@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.developers.knowledge.v1.AnswerQueryResponse"
    :gcp.dev/certification
-     {:base-seed 1798405060395
+     {:base-seed 1798637255346
       :manifest "048ee4b0-fd83-5119-bc12-9fa0ae8c6ef5"
       :passed-stages
-        {:smoke 1798405060395 :standard 1798405060396 :stress 1798405060397}
+        {:smoke 1798637255346 :standard 1798637255347 :stress 1798637255348}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:57:42.612661643Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:35.360122329Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.developer-knowledge.v1.Answer :as Answer]
             [gcp.global :as global])
   (:import [com.google.developers.knowledge.v1 AnswerQueryResponse
@@ -29,12 +30,14 @@
 
 (defn to-edn
   [^AnswerQueryResponse arg]
-  {:post [(global/strict! :gcp.developer-knowledge.v1/AnswerQueryResponse
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasAnswer arg) (assoc :answer (Answer/to-edn (.getAnswer arg))))))
+    (let [res (cond-> {}
+                (.hasAnswer arg) (assoc :answer
+                                   (Answer/to-edn (.getAnswer arg))))]
+      (global/strict! :gcp.developer-knowledge.v1/AnswerQueryResponse
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

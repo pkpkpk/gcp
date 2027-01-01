@@ -5,13 +5,14 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.GroundingChunkImage"
    :gcp.dev/certification
-     {:base-seed 1798405768394
+     {:base-seed 1798637227828
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405768394 :standard 1798405768395 :stress 1798405768396}
+        {:smoke 1798637227828 :standard 1798637227829 :stress 1798637227830}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:09:30.759382281Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:07.833285422Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types GroundingChunkImage
             GroundingChunkImage$Builder]))
@@ -31,19 +32,23 @@
 
 (defn to-edn
   [^GroundingChunkImage arg]
-  {:post [(global/strict! :gcp.genai.types/GroundingChunkImage % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.domain arg))
-        (assoc :domain (when (.isPresent (.domain arg)) (.get (.domain arg))))
-      (.isPresent (.imageUri arg)) (assoc :imageUri
-                                     (when (.isPresent (.imageUri arg))
-                                       (.get (.imageUri arg))))
-      (.isPresent (.sourceUri arg)) (assoc :sourceUri
-                                      (when (.isPresent (.sourceUri arg))
-                                        (.get (.sourceUri arg))))
-      (.isPresent (.title arg))
-        (assoc :title (when (.isPresent (.title arg)) (.get (.title arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.domain arg)) (assoc :domain
+                                             (when (.isPresent (.domain arg))
+                                               (.get (.domain arg))))
+                (.isPresent (.imageUri arg))
+                  (assoc :imageUri
+                    (when (.isPresent (.imageUri arg)) (.get (.imageUri arg))))
+                (.isPresent (.sourceUri arg)) (assoc :sourceUri
+                                                (when (.isPresent (.sourceUri
+                                                                    arg))
+                                                  (.get (.sourceUri arg))))
+                (.isPresent (.title arg)) (assoc :title
+                                            (when (.isPresent (.title arg))
+                                              (.get (.title arg)))))]
+      (global/strict! :gcp.genai.types/GroundingChunkImage res :to-edn)
+      res)))
 
 (def schema
   [:map

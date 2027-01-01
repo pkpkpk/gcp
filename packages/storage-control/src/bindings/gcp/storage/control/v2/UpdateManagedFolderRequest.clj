@@ -5,13 +5,16 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.UpdateManagedFolderRequest"
    :gcp.dev/certification
-     {:base-seed 1798410667759
+     {:base-seed 1798637268997
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410667759 :standard 1798410667760 :stress 1798410667761}
+        {:smoke 1798637268997 :standard 1798637268998 :stress 1798637268999}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:31:11.550238528Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:49.010585334Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.storage.control.v2.ManagedFolder :as ManagedFolder])
@@ -45,20 +48,24 @@
 
 (defn to-edn
   [^UpdateManagedFolderRequest arg]
-  {:post [(global/strict! :gcp.storage.control.v2/UpdateManagedFolderRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:managedFolder (ManagedFolder/to-edn (.getManagedFolder arg))}
-      (.hasIfMetagenerationMatch arg) (assoc :ifMetagenerationMatch
-                                        (.getIfMetagenerationMatch arg))
-      (.hasIfMetagenerationNotMatch arg) (assoc :ifMetagenerationNotMatch
-                                           (.getIfMetagenerationNotMatch arg))
-      (some->> (.getRequestId arg)
-               (not= ""))
-        (assoc :requestId (.getRequestId arg))
-      (.hasUpdateMask arg)
-        (assoc :updateMask (protobuf/FieldMask-to-edn (.getUpdateMask arg))))))
+    (let [res (cond-> {:managedFolder (ManagedFolder/to-edn (.getManagedFolder
+                                                              arg))}
+                (.hasIfMetagenerationMatch arg)
+                  (assoc :ifMetagenerationMatch (.getIfMetagenerationMatch arg))
+                (.hasIfMetagenerationNotMatch arg)
+                  (assoc :ifMetagenerationNotMatch
+                    (.getIfMetagenerationNotMatch arg))
+                (some->> (.getRequestId arg)
+                         (not= ""))
+                  (assoc :requestId (.getRequestId arg))
+                (.hasUpdateMask arg) (assoc :updateMask
+                                       (protobuf/FieldMask-to-edn
+                                         (.getUpdateMask arg))))]
+      (global/strict! :gcp.storage.control.v2/UpdateManagedFolderRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

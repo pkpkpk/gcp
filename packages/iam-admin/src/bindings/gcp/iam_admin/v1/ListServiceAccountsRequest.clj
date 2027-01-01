@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.ListServiceAccountsRequest"
    :gcp.dev/certification
-     {:base-seed 1798407068196
+     {:base-seed 1798637256256
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798407068196 :standard 1798407068197 :stress 1798407068198}
+        {:smoke 1798637256256 :standard 1798637256257 :stress 1798637256258}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:31:10.715052649Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:36.260233659Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 ListServiceAccountsRequest
             ListServiceAccountsRequest$Builder]))
@@ -31,14 +34,14 @@
 
 (defn to-edn
   [^ListServiceAccountsRequest arg]
-  {:post
-     [(global/strict! :gcp.iam-admin.v1/ListServiceAccountsRequest % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg)))))
+    (let [res (cond-> {:name (.getName arg)}
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg)))]
+      (global/strict! :gcp.iam-admin.v1/ListServiceAccountsRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

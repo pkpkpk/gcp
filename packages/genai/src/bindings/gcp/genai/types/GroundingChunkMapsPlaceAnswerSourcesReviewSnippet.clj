@@ -5,13 +5,14 @@
    :fqcn
      "com.google.genai.types.GroundingChunkMapsPlaceAnswerSourcesReviewSnippet"
    :gcp.dev/certification
-     {:base-seed 1798405775442
+     {:base-seed 1798637227920
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405775442 :standard 1798405775443 :stress 1798405775444}
+        {:smoke 1798637227920 :standard 1798637227921 :stress 1798637227922}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:09:37.696246318Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:07.927790393Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require
     [gcp.genai.types.GroundingChunkMapsPlaceAnswerSourcesAuthorAttribution :as
      GroundingChunkMapsPlaceAnswerSourcesAuthorAttribution]
@@ -49,35 +50,40 @@
 
 (defn to-edn
   [^GroundingChunkMapsPlaceAnswerSourcesReviewSnippet arg]
-  {:post [(global/strict!
-            :gcp.genai.types/GroundingChunkMapsPlaceAnswerSourcesReviewSnippet
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.authorAttribution arg))
-        (assoc :authorAttribution
-          (when (.isPresent (.authorAttribution arg))
-            (GroundingChunkMapsPlaceAnswerSourcesAuthorAttribution/to-edn
-              (.get (.authorAttribution arg)))))
-      (.isPresent (.flagContentUri arg)) (assoc :flagContentUri
-                                           (when (.isPresent (.flagContentUri
-                                                               arg))
-                                             (.get (.flagContentUri arg))))
-      (.isPresent (.googleMapsUri arg))
-        (assoc :googleMapsUri
-          (when (.isPresent (.googleMapsUri arg)) (.get (.googleMapsUri arg))))
-      (.isPresent (.relativePublishTimeDescription arg))
-        (assoc :relativePublishTimeDescription
-          (when (.isPresent (.relativePublishTimeDescription arg))
-            (.get (.relativePublishTimeDescription arg))))
-      (.isPresent (.review arg))
-        (assoc :review (when (.isPresent (.review arg)) (.get (.review arg))))
-      (.isPresent (.reviewId arg)) (assoc :reviewId
-                                     (when (.isPresent (.reviewId arg))
-                                       (.get (.reviewId arg))))
-      (.isPresent (.title arg))
-        (assoc :title (when (.isPresent (.title arg)) (.get (.title arg)))))))
+    (let
+      [res (cond-> {}
+             (.isPresent (.authorAttribution arg))
+               (assoc :authorAttribution
+                 (when (.isPresent (.authorAttribution arg))
+                   (GroundingChunkMapsPlaceAnswerSourcesAuthorAttribution/to-edn
+                     (.get (.authorAttribution arg)))))
+             (.isPresent (.flagContentUri arg))
+               (assoc :flagContentUri
+                 (when (.isPresent (.flagContentUri arg))
+                   (.get (.flagContentUri arg))))
+             (.isPresent (.googleMapsUri arg)) (assoc :googleMapsUri
+                                                 (when (.isPresent
+                                                         (.googleMapsUri arg))
+                                                   (.get (.googleMapsUri arg))))
+             (.isPresent (.relativePublishTimeDescription arg))
+               (assoc :relativePublishTimeDescription
+                 (when (.isPresent (.relativePublishTimeDescription arg))
+                   (.get (.relativePublishTimeDescription arg))))
+             (.isPresent (.review arg)) (assoc :review
+                                          (when (.isPresent (.review arg))
+                                            (.get (.review arg))))
+             (.isPresent (.reviewId arg)) (assoc :reviewId
+                                            (when (.isPresent (.reviewId arg))
+                                              (.get (.reviewId arg))))
+             (.isPresent (.title arg)) (assoc :title
+                                         (when (.isPresent (.title arg))
+                                           (.get (.title arg)))))]
+      (global/strict!
+        :gcp.genai.types/GroundingChunkMapsPlaceAnswerSourcesReviewSnippet
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:map

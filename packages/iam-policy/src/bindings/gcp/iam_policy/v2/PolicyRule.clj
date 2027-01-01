@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v2.PolicyRule"
    :gcp.dev/certification
-     {:base-seed 1798407341457
+     {:base-seed 1798637261474
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407341457 :standard 1798407341458 :stress 1798407341459}
+        {:smoke 1798637261474 :standard 1798637261475 :stress 1798637261476}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:44.027483081Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:41.506507521Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   some->> some? when])
   (:require [gcp.global :as global]
             [gcp.iam-policy.v2.DenyRule :as DenyRule])
   (:import [com.google.iam.v2 PolicyRule PolicyRule$Builder
@@ -39,16 +42,18 @@
 
 (defn to-edn
   [^PolicyRule arg]
-  {:post [(global/strict! :gcp.iam-policy.v2/PolicyRule % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (some->> (.getDescription arg)
-                         (not= ""))
-                  (assoc :description (.getDescription arg)))
-          res (case (.name (.getKindCase arg))
-                "DENY_RULE" (assoc res
-                              :denyRule (DenyRule/to-edn (.getDenyRule arg)))
+    (let [res (let [res (cond-> {}
+                          (some->> (.getDescription arg)
+                                   (not= ""))
+                            (assoc :description (.getDescription arg)))
+                    res (case (.name (.getKindCase arg))
+                          "DENY_RULE" (assoc res
+                                        :denyRule (DenyRule/to-edn (.getDenyRule
+                                                                     arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.iam-policy.v2/PolicyRule res :to-edn)
       res)))
 
 (def schema

@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.secretmanager.v1.SecretPayload"
    :gcp.dev/certification
-     {:base-seed 1798408903653
+     {:base-seed 1798637266275
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408903653 :standard 1798408903654 :stress 1798408903655}
+        {:smoke 1798637266275 :standard 1798637266276 :stress 1798637266277}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:01:46.582152175Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:46.290891014Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.secretmanager.v1 SecretPayload
@@ -32,11 +33,13 @@
 
 (defn to-edn
   [^SecretPayload arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/SecretPayload % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getData arg) (assoc :data (protobuf/ByteString-to-edn (.getData arg)))
-      (.hasDataCrc32C arg) (assoc :dataCrc32C (.getDataCrc32C arg)))))
+    (let [res (cond-> {}
+                (.getData arg) (assoc :data
+                                 (protobuf/ByteString-to-edn (.getData arg)))
+                (.hasDataCrc32C arg) (assoc :dataCrc32C (.getDataCrc32C arg)))]
+      (global/strict! :gcp.secretmanager.v1/SecretPayload res :to-edn)
+      res)))
 
 (def schema
   [:map

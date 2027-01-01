@@ -5,13 +5,14 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.pubsub.v1.Compression"
    :gcp.dev/certification
-     {:base-seed 1798407525344
+     {:base-seed 1798637201494
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407525344 :standard 1798407525345 :stress 1798407525346}
+        {:smoke 1798637201494 :standard 1798637201495 :stress 1798637201496}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:38:48.019931053Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:41.499207444Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 Compression Compression$Builder
             Compression$CompressionAlgorithm Compression$CompressionMode]))
@@ -57,10 +58,12 @@
 
 (defn to-edn
   [^Compression arg]
-  {:post [(global/strict! :gcp.pubsub.v1/Compression % :to-edn)]}
   (when arg
-    (cond-> {:compressionAlgorithm (.name (.getCompressionAlgorithm arg)),
-             :compressionMode (.name (.getCompressionMode arg))})))
+    (let [res (cond-> {:compressionAlgorithm (.name (.getCompressionAlgorithm
+                                                      arg)),
+                       :compressionMode (.name (.getCompressionMode arg))})]
+      (global/strict! :gcp.pubsub.v1/Compression res :to-edn)
+      res)))
 
 (def schema
   [:map

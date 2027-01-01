@@ -5,13 +5,16 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.SpreadsheetMetadata"
    :gcp.dev/certification
-     {:base-seed 1798405420781
+     {:base-seed 1798637221243
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405420781 :standard 1798405420782 :stress 1798405420783}
+        {:smoke 1798637221243 :standard 1798637221244 :stress 1798637221245}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:03:43.016511491Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:01.250156590Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn fn get int let mapv seq some?
+                   when])
   (:require [gcp.genai.types.SpreadsheetMetadataContentLayer :as
              SpreadsheetMetadataContentLayer]
             [gcp.global :as global])
@@ -44,20 +47,23 @@
 
 (defn to-edn
   [^SpreadsheetMetadata arg]
-  {:post [(global/strict! :gcp.genai.types/SpreadsheetMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.contentLayers arg))
-        (assoc :contentLayers
-          (when (.isPresent (.contentLayers arg))
-            (mapv SpreadsheetMetadataContentLayer/to-edn
-              (.get (.contentLayers arg)))))
-      (.isPresent (.sheetIndex arg)) (assoc :sheetIndex
-                                       (when (.isPresent (.sheetIndex arg))
-                                         (.get (.sheetIndex arg))))
-      (.isPresent (.visibleCells arg)) (assoc :visibleCells
-                                         (when (.isPresent (.visibleCells arg))
-                                           (.get (.visibleCells arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.contentLayers arg))
+                  (assoc :contentLayers
+                    (when (.isPresent (.contentLayers arg))
+                      (mapv SpreadsheetMetadataContentLayer/to-edn
+                        (.get (.contentLayers arg)))))
+                (.isPresent (.sheetIndex arg)) (assoc :sheetIndex
+                                                 (when (.isPresent (.sheetIndex
+                                                                     arg))
+                                                   (.get (.sheetIndex arg))))
+                (.isPresent (.visibleCells arg))
+                  (assoc :visibleCells
+                    (when (.isPresent (.visibleCells arg))
+                      (.get (.visibleCells arg)))))]
+      (global/strict! :gcp.genai.types/SpreadsheetMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

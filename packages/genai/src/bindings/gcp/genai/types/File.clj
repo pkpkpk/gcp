@@ -4,13 +4,16 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.File"
    :gcp.dev/certification
-     {:base-seed 1798405864422
+     {:base-seed 1798637229440
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405864422 :standard 1798405864423 :stress 1798405864424}
+        {:smoke 1798637229440 :standard 1798637229441 :stress 1798637229442}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:11:06.759132442Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:09.459917824Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get instance? let long seq
+                   simple-keyword? some? when])
   (:require [gcp.genai.types.FileSource :as FileSource]
             [gcp.genai.types.FileState :as FileState]
             [gcp.genai.types.FileStatus :as FileStatus]
@@ -57,60 +60,66 @@
                      (.toInstant (get arg :updateTime)))))
     (when (some? (get arg :uri)) (.uri builder (get arg :uri)))
     (when (seq (get arg :videoMetadata))
-      (.videoMetadata
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :videoMetadata))))
+      (.videoMetadata builder (global/stringify-keys (get arg :videoMetadata))))
     (.build builder)))
 
 (defn to-edn
   [^File arg]
-  {:post [(global/strict! :gcp.genai.types/File % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.createTime arg)) (assoc :createTime
-                                       (when (.isPresent (.createTime arg))
-                                         (.get (.createTime arg))))
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.downloadUri arg)) (assoc :downloadUri
-                                        (when (.isPresent (.downloadUri arg))
-                                          (.get (.downloadUri arg))))
-      (.isPresent (.error arg)) (assoc :error
-                                  (when (.isPresent (.error arg))
-                                    (FileStatus/to-edn (.get (.error arg)))))
-      (.isPresent (.expirationTime arg)) (assoc :expirationTime
-                                           (when (.isPresent (.expirationTime
-                                                               arg))
-                                             (.get (.expirationTime arg))))
-      (.isPresent (.mimeType arg)) (assoc :mimeType
-                                     (when (.isPresent (.mimeType arg))
-                                       (.get (.mimeType arg))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
-      (.isPresent (.sha256Hash arg)) (assoc :sha256Hash
-                                       (when (.isPresent (.sha256Hash arg))
-                                         (.get (.sha256Hash arg))))
-      (.isPresent (.sizeBytes arg)) (assoc :sizeBytes
-                                      (when (.isPresent (.sizeBytes arg))
-                                        (.get (.sizeBytes arg))))
-      (.isPresent (.source arg)) (assoc :source
-                                   (when (.isPresent (.source arg))
-                                     (FileSource/to-edn (.get (.source arg)))))
-      (.isPresent (.state arg)) (assoc :state
-                                  (when (.isPresent (.state arg))
-                                    (FileState/to-edn (.get (.state arg)))))
-      (.isPresent (.updateTime arg)) (assoc :updateTime
-                                       (when (.isPresent (.updateTime arg))
-                                         (.get (.updateTime arg))))
-      (.isPresent (.uri arg))
-        (assoc :uri (when (.isPresent (.uri arg)) (.get (.uri arg))))
-      (.isPresent (.videoMetadata arg))
-        (assoc :videoMetadata
-          (when (.isPresent (.videoMetadata arg))
-            (into {}
-                  (map (fn [[k v]] [(keyword k) v]))
-                  (.get (.videoMetadata arg))))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.createTime arg)) (assoc :createTime
+                                               (when (.isPresent (.createTime
+                                                                   arg))
+                                                 (.get (.createTime arg))))
+              (.isPresent (.displayName arg)) (assoc :displayName
+                                                (when (.isPresent (.displayName
+                                                                    arg))
+                                                  (.get (.displayName arg))))
+              (.isPresent (.downloadUri arg)) (assoc :downloadUri
+                                                (when (.isPresent (.downloadUri
+                                                                    arg))
+                                                  (.get (.downloadUri arg))))
+              (.isPresent (.error arg)) (assoc :error
+                                          (when (.isPresent (.error arg))
+                                            (FileStatus/to-edn (.get (.error
+                                                                       arg)))))
+              (.isPresent (.expirationTime arg))
+                (assoc :expirationTime
+                  (when (.isPresent (.expirationTime arg))
+                    (.get (.expirationTime arg))))
+              (.isPresent (.mimeType arg)) (assoc :mimeType
+                                             (when (.isPresent (.mimeType arg))
+                                               (.get (.mimeType arg))))
+              (.isPresent (.name arg))
+                (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
+              (.isPresent (.sha256Hash arg)) (assoc :sha256Hash
+                                               (when (.isPresent (.sha256Hash
+                                                                   arg))
+                                                 (.get (.sha256Hash arg))))
+              (.isPresent (.sizeBytes arg))
+                (assoc :sizeBytes
+                  (when (.isPresent (.sizeBytes arg)) (.get (.sizeBytes arg))))
+              (.isPresent (.source arg)) (assoc :source
+                                           (when (.isPresent (.source arg))
+                                             (FileSource/to-edn (.get (.source
+                                                                        arg)))))
+              (.isPresent (.state arg)) (assoc :state
+                                          (when (.isPresent (.state arg))
+                                            (FileState/to-edn (.get (.state
+                                                                      arg)))))
+              (.isPresent (.updateTime arg)) (assoc :updateTime
+                                               (when (.isPresent (.updateTime
+                                                                   arg))
+                                                 (.get (.updateTime arg))))
+              (.isPresent (.uri arg))
+                (assoc :uri (when (.isPresent (.uri arg)) (.get (.uri arg))))
+              (.isPresent (.videoMetadata arg))
+                (assoc :videoMetadata
+                  (when (.isPresent (.videoMetadata arg))
+                    (global/keywordize-keys (.get (.videoMetadata arg))))))]
+      (global/strict! :gcp.genai.types/File res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.UpdateTopicRequest"
    :gcp.dev/certification
-     {:base-seed 1798407978960
+     {:base-seed 1798637204538
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407978960 :standard 1798407978961 :stress 1798407978962}
+        {:smoke 1798637204538 :standard 1798637204539 :stress 1798637204540}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:46:29.352520574Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:44.631056072Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.pubsub.v1.Topic :as Topic])
@@ -34,10 +35,12 @@
 
 (defn to-edn
   [^UpdateTopicRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/UpdateTopicRequest % :to-edn)]}
   (when arg
-    (cond-> {:topic (Topic/to-edn (.getTopic arg)),
-             :updateMask (protobuf/FieldMask-to-edn (.getUpdateMask arg))})))
+    (let [res (cond-> {:topic (Topic/to-edn (.getTopic arg)),
+                       :updateMask (protobuf/FieldMask-to-edn (.getUpdateMask
+                                                                arg))})]
+      (global/strict! :gcp.pubsub.v1/UpdateTopicRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

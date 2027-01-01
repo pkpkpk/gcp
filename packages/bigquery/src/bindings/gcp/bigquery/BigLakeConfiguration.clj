@@ -4,13 +4,15 @@
    :file-git-sha "e2cca4df5f4702e16942211dfa4c5274d41bb12e"
    :fqcn "com.google.cloud.bigquery.BigLakeConfiguration"
    :gcp.dev/certification
-     {:base-seed 1798404822487
+     {:base-seed 1798637185726
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404822487 :standard 1798404822488 :stress 1798404822489}
+        {:smoke 1798637185726 :standard 1798637185727 :stress 1798637185728}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:43.868990141Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:25.730657121Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery BigLakeConfiguration
             BigLakeConfiguration$Builder]))
@@ -33,21 +35,22 @@
 
 (defn to-edn
   [^BigLakeConfiguration arg]
-  {:post [(global/strict! :gcp.bigquery/BigLakeConfiguration % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getConnectionId arg)
-               (not= ""))
-        (assoc :connectionId (.getConnectionId arg))
-      (some->> (.getFileFormat arg)
-               (not= ""))
-        (assoc :fileFormat (.getFileFormat arg))
-      (some->> (.getStorageUri arg)
-               (not= ""))
-        (assoc :storageUri (.getStorageUri arg))
-      (some->> (.getTableFormat arg)
-               (not= ""))
-        (assoc :tableFormat (.getTableFormat arg)))))
+    (let [res (cond-> {}
+                (some->> (.getConnectionId arg)
+                         (not= ""))
+                  (assoc :connectionId (.getConnectionId arg))
+                (some->> (.getFileFormat arg)
+                         (not= ""))
+                  (assoc :fileFormat (.getFileFormat arg))
+                (some->> (.getStorageUri arg)
+                         (not= ""))
+                  (assoc :storageUri (.getStorageUri arg))
+                (some->> (.getTableFormat arg)
+                         (not= ""))
+                  (assoc :tableFormat (.getTableFormat arg)))]
+      (global/strict! :gcp.bigquery/BigLakeConfiguration res :to-edn)
+      res)))
 
 (def schema
   [:map

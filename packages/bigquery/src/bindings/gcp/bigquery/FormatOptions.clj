@@ -5,13 +5,14 @@
    :file-git-sha "e8841639b4b2fac7b3b2ce601ec4b50cb354a9e1"
    :fqcn "com.google.cloud.bigquery.FormatOptions"
    :gcp.dev/certification
-     {:base-seed 1798404775703
+     {:base-seed 1798637182160
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404775703 :standard 1798404775704 :stress 1798404775705}
+        {:smoke 1798637182160 :standard 1798637182161 :stress 1798637182162}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:52:57.038541525Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:22.169816116Z"}}
+  (:refer-clojure :only [case declare defn get let when])
   (:require [gcp.bigquery.AvroOptions :as AvroOptions]
             [gcp.bigquery.BigtableOptions :as BigtableOptions]
             [gcp.bigquery.CsvOptions :as CsvOptions]
@@ -39,18 +40,19 @@
 
 (defn to-edn
   [^FormatOptions arg]
-  {:post [(global/strict! :gcp.bigquery/FormatOptions % :to-edn)]}
   (when arg
-    (case (.getType arg)
-      "ORC" {:type "ORC"}
-      "ICEBERG" {:type "ICEBERG"}
-      "NEWLINE_DELIMITED_JSON" {:type "NEWLINE_DELIMITED_JSON"}
-      "DATASTORE_BACKUP" (DatastoreBackupOptions/to-edn arg)
-      "BIGTABLE" (BigtableOptions/to-edn arg)
-      "CSV" (CsvOptions/to-edn arg)
-      "PARQUET" (ParquetOptions/to-edn arg)
-      "AVRO" (AvroOptions/to-edn arg)
-      "GOOGLE_SHEETS" (GoogleSheetsOptions/to-edn arg))))
+    (let [res (case (.getType arg)
+                "ORC" {:type "ORC"}
+                "ICEBERG" {:type "ICEBERG"}
+                "NEWLINE_DELIMITED_JSON" {:type "NEWLINE_DELIMITED_JSON"}
+                "DATASTORE_BACKUP" (DatastoreBackupOptions/to-edn arg)
+                "BIGTABLE" (BigtableOptions/to-edn arg)
+                "CSV" (CsvOptions/to-edn arg)
+                "PARQUET" (ParquetOptions/to-edn arg)
+                "AVRO" (AvroOptions/to-edn arg)
+                "GOOGLE_SHEETS" (GoogleSheetsOptions/to-edn arg))]
+      (global/strict! :gcp.bigquery/FormatOptions res :to-edn)
+      res)))
 
 (def schema
   [:or

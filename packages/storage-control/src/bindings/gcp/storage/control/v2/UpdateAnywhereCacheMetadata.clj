@@ -5,13 +5,14 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.UpdateAnywhereCacheMetadata"
    :gcp.dev/certification
-     {:base-seed 1798410684439
+     {:base-seed 1798637269255
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410684439 :standard 1798410684440 :stress 1798410684441}
+        {:smoke 1798637269255 :standard 1798637269256 :stress 1798637269257}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:31:28.145743226Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:49.263465635Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.storage.control.v2.CommonLongRunningOperationMetadata :as
@@ -45,21 +46,25 @@
 
 (defn to-edn
   [^UpdateAnywhereCacheMetadata arg]
-  {:post [(global/strict! :gcp.storage.control.v2/UpdateAnywhereCacheMetadata
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasAdmissionPolicy arg) (assoc :admissionPolicy
-                                  (.getAdmissionPolicy arg))
-      (.hasAnywhereCacheId arg) (assoc :anywhereCacheId
-                                  (.getAnywhereCacheId arg))
-      (.hasCommonMetadata arg) (assoc :commonMetadata
-                                 (CommonLongRunningOperationMetadata/to-edn
-                                   (.getCommonMetadata arg)))
-      (.hasIngestOnWrite arg) (assoc :ingestOnWrite (.getIngestOnWrite arg))
-      (.hasTtl arg) (assoc :ttl (protobuf/Duration-to-edn (.getTtl arg)))
-      (.hasZone arg) (assoc :zone (.getZone arg)))))
+    (let [res (cond-> {}
+                (.hasAdmissionPolicy arg) (assoc :admissionPolicy
+                                            (.getAdmissionPolicy arg))
+                (.hasAnywhereCacheId arg) (assoc :anywhereCacheId
+                                            (.getAnywhereCacheId arg))
+                (.hasCommonMetadata arg)
+                  (assoc :commonMetadata
+                    (CommonLongRunningOperationMetadata/to-edn
+                      (.getCommonMetadata arg)))
+                (.hasIngestOnWrite arg) (assoc :ingestOnWrite
+                                          (.getIngestOnWrite arg))
+                (.hasTtl arg) (assoc :ttl
+                                (protobuf/Duration-to-edn (.getTtl arg)))
+                (.hasZone arg) (assoc :zone (.getZone arg)))]
+      (global/strict! :gcp.storage.control.v2/UpdateAnywhereCacheMetadata
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

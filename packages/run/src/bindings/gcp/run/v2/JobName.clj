@@ -4,13 +4,16 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.cloud.run.v2.JobName"
    :gcp.dev/certification
-     {:base-seed 1798408495336
+     {:base-seed 1798637213122
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408495336 :standard 1798408495337 :stress 1798408495338}
+        {:smoke 1798637213122 :standard 1798637213123 :stress 1798637213124}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:54:58.000069294Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:53.129445201Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 JobName JobName$Builder]))
 
@@ -28,15 +31,15 @@
 
 (defn to-edn
   [^JobName arg]
-  {:post [(global/strict! :gcp.run.v2/JobName % :to-edn)]}
   (when arg
-    (cond-> {:job (.getJob arg),
-             :location (.getLocation arg),
-             :project (.getProject arg)}
-      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getFieldValuesMap arg))))))
+    (let [res (cond-> {:job (.getJob arg),
+                       :location (.getLocation arg),
+                       :project (.getProject arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg))))]
+      (global/strict! :gcp.run.v2/JobName res :to-edn)
+      res)))
 
 (def schema
   [:map

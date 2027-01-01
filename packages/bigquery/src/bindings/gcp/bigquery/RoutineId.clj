@@ -4,13 +4,14 @@
    :file-git-sha "5410f6bbd78031621045db8ac9f56dc8ab6bb837"
    :fqcn "com.google.cloud.bigquery.RoutineId"
    :gcp.dev/certification
-     {:base-seed 1798404839909
+     {:base-seed 1798637188423
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404839909 :standard 1798404839910 :stress 1798404839911}
+        {:smoke 1798637188423 :standard 1798637188424 :stress 1798637188425}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:01.397704981Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:28.426233013Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery RoutineId]))
 
@@ -25,10 +26,11 @@
 
 (defn to-edn
   [^RoutineId arg]
-  {:post [(global/strict! :gcp.bigquery/RoutineId % :to-edn)]}
   (when arg
-    (cond-> {:dataset (.getDataset arg), :routine (.getRoutine arg)}
-      (.getProject arg) (assoc :project (.getProject arg)))))
+    (let [res (cond-> {:dataset (.getDataset arg), :routine (.getRoutine arg)}
+                (.getProject arg) (assoc :project (.getProject arg)))]
+      (global/strict! :gcp.bigquery/RoutineId res :to-edn)
+      res)))
 
 (def schema
   [:map

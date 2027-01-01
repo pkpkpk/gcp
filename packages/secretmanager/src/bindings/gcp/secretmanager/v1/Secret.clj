@@ -5,13 +5,16 @@
    :file-git-sha "57129235c894855b12d94a2ea15539e924ce7ad5"
    :fqcn "com.google.cloud.secretmanager.v1.Secret"
    :gcp.dev/certification
-     {:base-seed 1798408883881
+     {:base-seed 1798637265936
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408883881 :standard 1798408883882 :stress 1798408883883}
+        {:smoke 1798637265936 :standard 1798637265937 :stress 1798637265938}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:01:27.404547809Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:46.007313068Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let mapv
+                   not= seq simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.iam.v1 :as v1]
             [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
@@ -66,9 +69,8 @@
   (global/strict! :gcp.secretmanager.v1/Secret arg :from-edn)
   (let [builder (Secret/newBuilder)]
     (when (seq (get arg :annotations))
-      (.putAllAnnotations
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :annotations))))
+      (.putAllAnnotations builder
+                          (global/stringify-keys (get arg :annotations))))
     (when (some? (get arg :createTime))
       (.setCreateTime builder
                       (protobuf/Timestamp-from-edn (get arg :createTime))))
@@ -78,9 +80,7 @@
                                        (get arg :customerManagedEncryption))))
     (when (some? (get arg :etag)) (.setEtag builder (get arg :etag)))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :name)) (.setName builder (get arg :name)))
     (when (some? (get arg :policyMember))
       (.setPolicyMember builder
@@ -96,14 +96,12 @@
     (when (some? (get arg :state))
       (.setState builder (Secret$State/valueOf (get arg :state))))
     (when (seq (get arg :tags))
-      (.putAllTags builder
-                   (into {} (map (fn [[k v]] [(name k) v])) (get arg :tags))))
+      (.putAllTags builder (global/stringify-keys (get arg :tags))))
     (when (seq (get arg :topics))
       (.addAllTopics builder (mapv Topic/from-edn (get arg :topics))))
     (when (seq (get arg :versionAliases))
-      (.putAllVersionAliases
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :versionAliases))))
+      (.putAllVersionAliases builder
+                             (global/stringify-keys (get arg :versionAliases))))
     (when (some? (get arg :versionDestroyTtl))
       (.setVersionDestroyTtl builder
                              (protobuf/Duration-from-edn
@@ -117,63 +115,60 @@
 
 (defn to-edn
   [^Secret arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/Secret % :to-edn)]}
   (when arg
     (let [res
-            (cond-> {}
-              (seq (.getAnnotationsMap arg)) (assoc :annotations
-                                               (into {}
-                                                     (map (fn [[k v]] [(keyword
-                                                                         k) v]))
-                                                     (.getAnnotationsMap arg)))
-              (.hasCreateTime arg) (assoc :createTime
-                                     (protobuf/Timestamp-to-edn (.getCreateTime
-                                                                  arg)))
-              (.hasCustomerManagedEncryption arg)
-                (assoc :customerManagedEncryption
-                  (CustomerManagedEncryption/to-edn
-                    (.getCustomerManagedEncryption arg)))
-              (some->> (.getEtag arg)
-                       (not= ""))
-                (assoc :etag (.getEtag arg))
-              (seq (.getLabelsMap arg)) (assoc :labels
-                                          (into {}
-                                                (map (fn [[k v]] [(keyword k)
-                                                                  v]))
-                                                (.getLabelsMap arg)))
-              (some->> (.getName arg)
-                       (not= ""))
-                (assoc :name (.getName arg))
-              (.hasPolicyMember arg) (assoc :policyMember
-                                       (v1/ResourcePolicyMember-to-edn
-                                         (.getPolicyMember arg)))
-              (.hasReplication arg)
-                (assoc :replication (Replication/to-edn (.getReplication arg)))
-              (.hasRotation arg) (assoc :rotation
-                                   (Rotation/to-edn (.getRotation arg)))
-              (.getSecretType arg) (assoc :secretType
-                                     (.name (.getSecretType arg)))
-              (.getState arg) (assoc :state (.name (.getState arg)))
-              (seq (.getTagsMap arg)) (assoc :tags
-                                        (into {}
-                                              (map (fn [[k v]] [(keyword k) v]))
-                                              (.getTagsMap arg)))
-              (seq (.getTopicsList arg))
-                (assoc :topics (mapv Topic/to-edn (.getTopicsList arg)))
-              (seq (.getVersionAliasesMap arg))
-                (assoc :versionAliases
-                  (into {}
-                        (map (fn [[k v]] [(keyword k) v]))
-                        (.getVersionAliasesMap arg)))
-              (.hasVersionDestroyTtl arg) (assoc :versionDestroyTtl
-                                            (protobuf/Duration-to-edn
-                                              (.getVersionDestroyTtl arg))))
-          res (case (.name (.getExpirationCase arg))
-                "EXPIRE_TIME" (assoc res
-                                :expireTime (protobuf/Timestamp-to-edn
-                                              (.getExpireTime arg)))
-                "TTL" (assoc res :ttl (protobuf/Duration-to-edn (.getTtl arg)))
-                res)]
+            (let [res
+                    (cond-> {}
+                      (seq (.getAnnotationsMap arg))
+                        (assoc :annotations
+                          (global/keywordize-keys (.getAnnotationsMap arg)))
+                      (.hasCreateTime arg) (assoc :createTime
+                                             (protobuf/Timestamp-to-edn
+                                               (.getCreateTime arg)))
+                      (.hasCustomerManagedEncryption arg)
+                        (assoc :customerManagedEncryption
+                          (CustomerManagedEncryption/to-edn
+                            (.getCustomerManagedEncryption arg)))
+                      (some->> (.getEtag arg)
+                               (not= ""))
+                        (assoc :etag (.getEtag arg))
+                      (seq (.getLabelsMap arg)) (assoc :labels
+                                                  (global/keywordize-keys
+                                                    (.getLabelsMap arg)))
+                      (some->> (.getName arg)
+                               (not= ""))
+                        (assoc :name (.getName arg))
+                      (.hasPolicyMember arg) (assoc :policyMember
+                                               (v1/ResourcePolicyMember-to-edn
+                                                 (.getPolicyMember arg)))
+                      (.hasReplication arg) (assoc :replication
+                                              (Replication/to-edn
+                                                (.getReplication arg)))
+                      (.hasRotation arg) (assoc :rotation
+                                           (Rotation/to-edn (.getRotation arg)))
+                      (.getSecretType arg) (assoc :secretType
+                                             (.name (.getSecretType arg)))
+                      (.getState arg) (assoc :state (.name (.getState arg)))
+                      (seq (.getTagsMap arg))
+                        (assoc :tags (global/keywordize-keys (.getTagsMap arg)))
+                      (seq (.getTopicsList arg))
+                        (assoc :topics (mapv Topic/to-edn (.getTopicsList arg)))
+                      (seq (.getVersionAliasesMap arg))
+                        (assoc :versionAliases
+                          (global/keywordize-keys (.getVersionAliasesMap arg)))
+                      (.hasVersionDestroyTtl arg) (assoc :versionDestroyTtl
+                                                    (protobuf/Duration-to-edn
+                                                      (.getVersionDestroyTtl
+                                                        arg))))
+                  res (case (.name (.getExpirationCase arg))
+                        "EXPIRE_TIME" (assoc res
+                                        :expireTime (protobuf/Timestamp-to-edn
+                                                      (.getExpireTime arg)))
+                        "TTL" (assoc res
+                                :ttl (protobuf/Duration-to-edn (.getTtl arg)))
+                        res)]
+              res)]
+      (global/strict! :gcp.secretmanager.v1/Secret res :to-edn)
       res)))
 
 (def schema

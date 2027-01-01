@@ -5,13 +5,16 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.IngestionDataSourceSettings"
    :gcp.dev/certification
-     {:base-seed 1798407563968
+     {:base-seed 1798637202098
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407563968 :standard 1798407563969 :stress 1798407563970}
+        {:smoke 1798637202098 :standard 1798637202099 :stress 1798637202100}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:26.657781169Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:42.143701143Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.pubsub.v1.PlatformLogsSettings :as PlatformLogsSettings])
@@ -695,29 +698,33 @@
 
 (defn to-edn
   [^IngestionDataSourceSettings arg]
-  {:post
-     [(global/strict! :gcp.pubsub.v1/IngestionDataSourceSettings % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (.hasPlatformLogsSettings arg) (assoc :platformLogsSettings
-                                                 (PlatformLogsSettings/to-edn
-                                                   (.getPlatformLogsSettings
-                                                     arg))))
-          res
-            (case (.name (.getSourceCase arg))
-              "AWS_KINESIS"
-                (assoc res :awsKinesis (AwsKinesis-to-edn (.getAwsKinesis arg)))
-              "AWS_MSK" (assoc res :awsMsk (AwsMsk-to-edn (.getAwsMsk arg)))
-              "AZURE_EVENT_HUBS" (assoc res
-                                   :azureEventHubs (AzureEventHubs-to-edn
-                                                     (.getAzureEventHubs arg)))
-              "CLOUD_STORAGE" (assoc res
-                                :cloudStorage (CloudStorage-to-edn
-                                                (.getCloudStorage arg)))
-              "CONFLUENT_CLOUD" (assoc res
-                                  :confluentCloud (ConfluentCloud-to-edn
-                                                    (.getConfluentCloud arg)))
-              res)]
+    (let [res (let [res (cond-> {}
+                          (.hasPlatformLogsSettings arg)
+                            (assoc :platformLogsSettings
+                              (PlatformLogsSettings/to-edn
+                                (.getPlatformLogsSettings arg))))
+                    res (case (.name (.getSourceCase arg))
+                          "AWS_KINESIS" (assoc res
+                                          :awsKinesis (AwsKinesis-to-edn
+                                                        (.getAwsKinesis arg)))
+                          "AWS_MSK" (assoc res
+                                      :awsMsk (AwsMsk-to-edn (.getAwsMsk arg)))
+                          "AZURE_EVENT_HUBS" (assoc res
+                                               :azureEventHubs
+                                                 (AzureEventHubs-to-edn
+                                                   (.getAzureEventHubs arg)))
+                          "CLOUD_STORAGE" (assoc res
+                                            :cloudStorage (CloudStorage-to-edn
+                                                            (.getCloudStorage
+                                                              arg)))
+                          "CONFLUENT_CLOUD" (assoc res
+                                              :confluentCloud
+                                                (ConfluentCloud-to-edn
+                                                  (.getConfluentCloud arg)))
+                          res)]
+                res)]
+      (global/strict! :gcp.pubsub.v1/IngestionDataSourceSettings res :to-edn)
       res)))
 
 (def schema

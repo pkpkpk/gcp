@@ -5,13 +5,15 @@
    :file-git-sha "cffb8e2fbe4e20be85bf0e65f049a60293133c25"
    :fqcn "com.google.genai.types.SearchEntryPoint"
    :gcp.dev/certification
-     {:base-seed 1798405826361
+     {:base-seed 1798637228569
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405826361 :standard 1798405826362 :stress 1798405826363}
+        {:smoke 1798637228569 :standard 1798637228570 :stress 1798637228571}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:10:28.600693506Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.585677686Z"}}
+  (:refer-clojure :only
+                  [assoc byte-array cond-> declare defn get let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types SearchEntryPoint SearchEntryPoint$Builder]))
 
@@ -29,16 +31,17 @@
 
 (defn to-edn
   [^SearchEntryPoint arg]
-  {:post [(global/strict! :gcp.genai.types/SearchEntryPoint % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.renderedContent arg)) (assoc :renderedContent
-                                            (when (.isPresent (.renderedContent
-                                                                arg))
-                                              (.get (.renderedContent arg))))
-      (.isPresent (.sdkBlob arg)) (assoc :sdkBlob
-                                    (when (.isPresent (.sdkBlob arg))
-                                      (seq (.get (.sdkBlob arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.renderedContent arg))
+                  (assoc :renderedContent
+                    (when (.isPresent (.renderedContent arg))
+                      (.get (.renderedContent arg))))
+                (.isPresent (.sdkBlob arg)) (assoc :sdkBlob
+                                              (when (.isPresent (.sdkBlob arg))
+                                                (seq (.get (.sdkBlob arg))))))]
+      (global/strict! :gcp.genai.types/SearchEntryPoint res :to-edn)
+      res)))
 
 (def schema
   [:map

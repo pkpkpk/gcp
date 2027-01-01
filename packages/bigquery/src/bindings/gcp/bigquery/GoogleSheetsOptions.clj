@@ -4,13 +4,16 @@
    :file-git-sha "e0fe2fa71024889dfc47b91f8c9bbacf5540d7d8"
    :fqcn "com.google.cloud.bigquery.GoogleSheetsOptions"
    :gcp.dev/certification
-     {:base-seed 1798404772757
+     {:base-seed 1798637182105
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404772757 :standard 1798404772758 :stress 1798404772759}
+        {:smoke 1798637182105 :standard 1798637182106 :stress 1798637182107}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:52:54.000028629Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:22.108920636Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery GoogleSheetsOptions
             GoogleSheetsOptions$Builder]))
@@ -28,14 +31,15 @@
 
 (defn to-edn
   [^GoogleSheetsOptions arg]
-  {:post [(global/strict! :gcp.bigquery/GoogleSheetsOptions % :to-edn)]}
   (when arg
-    (cond-> {:type "GOOGLE_SHEETS"}
-      (some->> (.getRange arg)
-               (not= ""))
-        (assoc :range (.getRange arg))
-      (.getSkipLeadingRows arg) (assoc :skipLeadingRows
-                                  (.getSkipLeadingRows arg)))))
+    (let [res (cond-> {:type "GOOGLE_SHEETS"}
+                (some->> (.getRange arg)
+                         (not= ""))
+                  (assoc :range (.getRange arg))
+                (.getSkipLeadingRows arg) (assoc :skipLeadingRows
+                                            (.getSkipLeadingRows arg)))]
+      (global/strict! :gcp.bigquery/GoogleSheetsOptions res :to-edn)
+      res)))
 
 (def schema
   [:map

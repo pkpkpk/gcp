@@ -5,13 +5,15 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.EmptyDirVolumeSource"
    :gcp.dev/certification
-     {:base-seed 1798408324219
+     {:base-seed 1798637207339
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408324219 :standard 1798408324220 :stress 1798408324221}
+        {:smoke 1798637207339 :standard 1798637207340 :stress 1798637207341}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:52:06.878344400Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:47.342662575Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 EmptyDirVolumeSource
             EmptyDirVolumeSource$Builder EmptyDirVolumeSource$Medium]))
@@ -40,13 +42,14 @@
 
 (defn to-edn
   [^EmptyDirVolumeSource arg]
-  {:post [(global/strict! :gcp.run.v2/EmptyDirVolumeSource % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getMedium arg) (assoc :medium (.name (.getMedium arg)))
-      (some->> (.getSizeLimit arg)
-               (not= ""))
-        (assoc :sizeLimit (.getSizeLimit arg)))))
+    (let [res (cond-> {}
+                (.getMedium arg) (assoc :medium (.name (.getMedium arg)))
+                (some->> (.getSizeLimit arg)
+                         (not= ""))
+                  (assoc :sizeLimit (.getSizeLimit arg)))]
+      (global/strict! :gcp.run.v2/EmptyDirVolumeSource res :to-edn)
+      res)))
 
 (def schema
   [:map

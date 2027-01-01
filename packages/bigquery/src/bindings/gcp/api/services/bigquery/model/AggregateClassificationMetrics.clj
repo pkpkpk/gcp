@@ -5,13 +5,14 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.AggregateClassificationMetrics"
    :gcp.dev/certification
-     {:base-seed 1798404902419
+     {:base-seed 1798637194480
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404902419 :standard 1798404902420 :stress 1798404902421}
+        {:smoke 1798637194480 :standard 1798637194481 :stress 1798637194482}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:03.819382790Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.485453234Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn double get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model
             AggregateClassificationMetrics]))
@@ -41,19 +42,20 @@
 
 (defn to-edn
   [^AggregateClassificationMetrics arg]
-  {:post [(global/strict!
-            :gcp.api.services.bigquery.model/AggregateClassificationMetrics
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getAccuracy arg) (assoc :accuracy (.getAccuracy arg))
-      (.getF1Score arg) (assoc :f1Score (.getF1Score arg))
-      (.getLogLoss arg) (assoc :logLoss (.getLogLoss arg))
-      (.getPrecision arg) (assoc :precision (.getPrecision arg))
-      (.getRecall arg) (assoc :recall (.getRecall arg))
-      (.getRocAuc arg) (assoc :rocAuc (.getRocAuc arg))
-      (.getThreshold arg) (assoc :threshold (.getThreshold arg)))))
+    (let [res (cond-> {}
+                (.getAccuracy arg) (assoc :accuracy (.getAccuracy arg))
+                (.getF1Score arg) (assoc :f1Score (.getF1Score arg))
+                (.getLogLoss arg) (assoc :logLoss (.getLogLoss arg))
+                (.getPrecision arg) (assoc :precision (.getPrecision arg))
+                (.getRecall arg) (assoc :recall (.getRecall arg))
+                (.getRocAuc arg) (assoc :rocAuc (.getRocAuc arg))
+                (.getThreshold arg) (assoc :threshold (.getThreshold arg)))]
+      (global/strict!
+        :gcp.api.services.bigquery.model/AggregateClassificationMetrics
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:map

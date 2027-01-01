@@ -5,13 +5,14 @@
    :file-git-sha "5716305543f07985b191b54882156a8385f35ea0"
    :fqcn "com.google.genai.types.ExecutableCode"
    :gcp.dev/certification
-     {:base-seed 1798405385029
+     {:base-seed 1798637220895
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405385029 :standard 1798405385030 :stress 1798405385031}
+        {:smoke 1798637220895 :standard 1798637220896 :stress 1798637220897}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:03:07.186303289Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.899677270Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Language :as Language]
             [gcp.global :as global])
   (:import [com.google.genai.types ExecutableCode ExecutableCode$Builder]))
@@ -30,17 +31,19 @@
 
 (defn to-edn
   [^ExecutableCode arg]
-  {:post [(global/strict! :gcp.genai.types/ExecutableCode % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.code arg))
-        (assoc :code (when (.isPresent (.code arg)) (.get (.code arg))))
-      (.isPresent (.id arg)) (assoc :id
-                               (when (.isPresent (.id arg)) (.get (.id arg))))
-      (.isPresent (.language arg)) (assoc :language
-                                     (when (.isPresent (.language arg))
-                                       (Language/to-edn (.get (.language
-                                                                arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.code arg)) (assoc :code
+                                           (when (.isPresent (.code arg))
+                                             (.get (.code arg))))
+                (.isPresent (.id arg))
+                  (assoc :id (when (.isPresent (.id arg)) (.get (.id arg))))
+                (.isPresent (.language arg))
+                  (assoc :language
+                    (when (.isPresent (.language arg))
+                      (Language/to-edn (.get (.language arg))))))]
+      (global/strict! :gcp.genai.types/ExecutableCode res :to-edn)
+      res)))
 
 (def schema
   [:map

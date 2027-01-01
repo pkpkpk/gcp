@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ImportAptArtifactsErrorInfo"
    :gcp.dev/certification
-     {:base-seed 1798404268078
+     {:base-seed 1798637251655
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404268078 :standard 1798404268079 :stress 1798404268080}
+        {:smoke 1798637251655 :standard 1798637251656 :stress 1798637251657}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:44:29.566159503Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:31.686460318Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let some?
+                   when])
   (:require [gcp.artifact-registry.v1.ImportAptArtifactsGcsSource :as
              ImportAptArtifactsGcsSource]
             [gcp.foreign.com.google.rpc :as rpc]
@@ -47,18 +50,20 @@
 
 (defn to-edn
   [^ImportAptArtifactsErrorInfo arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/ImportAptArtifactsErrorInfo
-                          %
-                          :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (.hasError arg) (assoc :error
-                                  (rpc/Status-to-edn (.getError arg))))
-          res (case (.name (.getSourceCase arg))
-                "GCS_SOURCE" (assoc res
-                               :gcsSource (ImportAptArtifactsGcsSource/to-edn
-                                            (.getGcsSource arg)))
+    (let [res (let [res (cond-> {}
+                          (.hasError arg)
+                            (assoc :error (rpc/Status-to-edn (.getError arg))))
+                    res (case (.name (.getSourceCase arg))
+                          "GCS_SOURCE" (assoc res
+                                         :gcsSource
+                                           (ImportAptArtifactsGcsSource/to-edn
+                                             (.getGcsSource arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.artifact-registry.v1/ImportAptArtifactsErrorInfo
+                      res
+                      :to-edn)
       res)))
 
 (def schema

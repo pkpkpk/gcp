@@ -4,13 +4,16 @@
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ConnectionSettings"
    :gcp.dev/certification
-     {:base-seed 1798404795485
+     {:base-seed 1798637183752
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404795485 :standard 1798404795486 :stress 1798404795487}
+        {:smoke 1798637183752 :standard 1798637183753 :stress 1798637183754}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:18.019077065Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:24.289027787Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn fn get int let long mapv seq
+                   simple-keyword? some? when])
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.ConnectionProperty :as ConnectionProperty]
             [gcp.bigquery.DatasetId :as DatasetId]
@@ -89,11 +92,10 @@
                                (mapv JobInfo$SchemaUpdateOption/valueOf
                                  (get arg :schemaUpdateOptions))))
     (when (seq (get arg :tableDefinitions))
-      (.setTableDefinitions
-        builder
-        (into {}
-              (map (fn [[k v]] [(name k) (ExternalTableDefinition/from-edn v)]))
-              (get arg :tableDefinitions))))
+      (.setTableDefinitions builder
+                            (global/stringify-keys
+                              (get arg :tableDefinitions)
+                              ExternalTableDefinition/from-edn)))
     (when (some? (get arg :timePartitioning))
       (.setTimePartitioning builder
                             (TimePartitioning/from-edn
@@ -117,67 +119,78 @@
 
 (defn to-edn
   [^ConnectionSettings arg]
-  {:post [(global/strict! :gcp.bigquery/ConnectionSettings % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getAllowLargeResults arg) (assoc :allowLargeResults
-                                    (.getAllowLargeResults arg))
-      (.getClustering arg) (assoc :clustering
-                             (Clustering/to-edn (.getClustering arg)))
-      (seq (.getConnectionProperties arg)) (assoc :connectionProperties
-                                             (mapv ConnectionProperty/to-edn
-                                               (.getConnectionProperties arg)))
-      (.getCreateDisposition arg) (assoc :createDisposition
-                                    (.name (.getCreateDisposition arg)))
-      (.getCreateSession arg) (assoc :createSession (.getCreateSession arg))
-      (.getDefaultDataset arg) (assoc :defaultDataset
-                                 (DatasetId/to-edn (.getDefaultDataset arg)))
-      (.getDestinationEncryptionConfiguration arg)
-        (assoc :destinationEncryptionConfiguration
-          (EncryptionConfiguration/to-edn
-            (.getDestinationEncryptionConfiguration arg)))
-      (.getDestinationTable arg) (assoc :destinationTable
-                                   (TableId/to-edn (.getDestinationTable arg)))
-      (.getFlattenResults arg) (assoc :flattenResults (.getFlattenResults arg))
-      (.getJobTimeoutMs arg) (assoc :jobTimeoutMs (.getJobTimeoutMs arg))
-      (.getMaxResultPerPage arg) (assoc :maxResultPerPage
-                                   (.getMaxResultPerPage arg))
-      (.getMaxResults arg) (assoc :maxResults (.getMaxResults arg))
-      (.getMaximumBillingTier arg) (assoc :maximumBillingTier
-                                     (.getMaximumBillingTier arg))
-      (.getMaximumBytesBilled arg) (assoc :maximumBytesBilled
-                                     (.getMaximumBytesBilled arg))
-      (.getMinResultSize arg) (assoc :minResultSize (.getMinResultSize arg))
-      (.getNumBufferedRows arg) (assoc :numBufferedRows
-                                  (.getNumBufferedRows arg))
-      (.getPriority arg) (assoc :priority
-                           (QueryJobConfiguration/Priority-to-edn (.getPriority
-                                                                    arg)))
-      (.getRangePartitioning arg) (assoc :rangePartitioning
-                                    (RangePartitioning/to-edn
-                                      (.getRangePartitioning arg)))
-      (.getRequestTimeout arg) (assoc :requestTimeout (.getRequestTimeout arg))
-      (seq (.getSchemaUpdateOptions arg)) (assoc :schemaUpdateOptions
-                                            (mapv (fn [e] (.name e))
-                                              (.getSchemaUpdateOptions arg)))
-      (seq (.getTableDefinitions arg))
-        (assoc :tableDefinitions
-          (into {}
-                (map (fn [[k v]] [(keyword k)
-                                  (ExternalTableDefinition/to-edn v)]))
-                (.getTableDefinitions arg)))
-      (.getTimePartitioning arg) (assoc :timePartitioning
-                                   (TimePartitioning/to-edn
-                                     (.getTimePartitioning arg)))
-      (.getTotalToPageRowCountRatio arg) (assoc :totalToPageRowCountRatio
-                                           (.getTotalToPageRowCountRatio arg))
-      (.getUseQueryCache arg) (assoc :useQueryCache (.getUseQueryCache arg))
-      (.getUseReadAPI arg) (assoc :useReadAPI (.getUseReadAPI arg))
-      (seq (.getUserDefinedFunctions arg)) (assoc :userDefinedFunctions
-                                             (mapv UserDefinedFunction/to-edn
-                                               (.getUserDefinedFunctions arg)))
-      (.getWriteDisposition arg) (assoc :writeDisposition
-                                   (.name (.getWriteDisposition arg))))))
+    (let [res (cond-> {}
+                (.getAllowLargeResults arg) (assoc :allowLargeResults
+                                              (.getAllowLargeResults arg))
+                (.getClustering arg) (assoc :clustering
+                                       (Clustering/to-edn (.getClustering arg)))
+                (seq (.getConnectionProperties arg))
+                  (assoc :connectionProperties
+                    (mapv ConnectionProperty/to-edn
+                      (.getConnectionProperties arg)))
+                (.getCreateDisposition arg)
+                  (assoc :createDisposition (.name (.getCreateDisposition arg)))
+                (.getCreateSession arg) (assoc :createSession
+                                          (.getCreateSession arg))
+                (.getDefaultDataset arg) (assoc :defaultDataset
+                                           (DatasetId/to-edn (.getDefaultDataset
+                                                               arg)))
+                (.getDestinationEncryptionConfiguration arg)
+                  (assoc :destinationEncryptionConfiguration
+                    (EncryptionConfiguration/to-edn
+                      (.getDestinationEncryptionConfiguration arg)))
+                (.getDestinationTable arg) (assoc :destinationTable
+                                             (TableId/to-edn
+                                               (.getDestinationTable arg)))
+                (.getFlattenResults arg) (assoc :flattenResults
+                                           (.getFlattenResults arg))
+                (.getJobTimeoutMs arg) (assoc :jobTimeoutMs
+                                         (.getJobTimeoutMs arg))
+                (.getMaxResultPerPage arg) (assoc :maxResultPerPage
+                                             (.getMaxResultPerPage arg))
+                (.getMaxResults arg) (assoc :maxResults (.getMaxResults arg))
+                (.getMaximumBillingTier arg) (assoc :maximumBillingTier
+                                               (.getMaximumBillingTier arg))
+                (.getMaximumBytesBilled arg) (assoc :maximumBytesBilled
+                                               (.getMaximumBytesBilled arg))
+                (.getMinResultSize arg) (assoc :minResultSize
+                                          (.getMinResultSize arg))
+                (.getNumBufferedRows arg) (assoc :numBufferedRows
+                                            (.getNumBufferedRows arg))
+                (.getPriority arg) (assoc :priority
+                                     (QueryJobConfiguration/Priority-to-edn
+                                       (.getPriority arg)))
+                (.getRangePartitioning arg) (assoc :rangePartitioning
+                                              (RangePartitioning/to-edn
+                                                (.getRangePartitioning arg)))
+                (.getRequestTimeout arg) (assoc :requestTimeout
+                                           (.getRequestTimeout arg))
+                (seq (.getSchemaUpdateOptions arg))
+                  (assoc :schemaUpdateOptions
+                    (mapv JobInfo$SchemaUpdateOption/.name
+                      (.getSchemaUpdateOptions arg)))
+                (seq (.getTableDefinitions arg))
+                  (assoc :tableDefinitions
+                    (global/keywordize-keys (.getTableDefinitions arg)
+                                            ExternalTableDefinition/to-edn))
+                (.getTimePartitioning arg) (assoc :timePartitioning
+                                             (TimePartitioning/to-edn
+                                               (.getTimePartitioning arg)))
+                (.getTotalToPageRowCountRatio arg)
+                  (assoc :totalToPageRowCountRatio
+                    (.getTotalToPageRowCountRatio arg))
+                (.getUseQueryCache arg) (assoc :useQueryCache
+                                          (.getUseQueryCache arg))
+                (.getUseReadAPI arg) (assoc :useReadAPI (.getUseReadAPI arg))
+                (seq (.getUserDefinedFunctions arg))
+                  (assoc :userDefinedFunctions
+                    (mapv UserDefinedFunction/to-edn
+                      (.getUserDefinedFunctions arg)))
+                (.getWriteDisposition arg)
+                  (assoc :writeDisposition (.name (.getWriteDisposition arg))))]
+      (global/strict! :gcp.bigquery/ConnectionSettings res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.FeatureValue"
    :gcp.dev/certification
-     {:base-seed 1798404887872
+     {:base-seed 1798637194213
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404887872 :standard 1798404887873 :stress 1798404887874}
+        {:smoke 1798637194213 :standard 1798637194214 :stress 1798637194215}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:49.291361713Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.218904542Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn double get let not= some->> some?
+                   when])
   (:require [gcp.api.services.bigquery.model.CategoricalValue :as
              CategoricalValue]
             [gcp.global :as global])
@@ -35,18 +38,18 @@
 
 (defn to-edn
   [^FeatureValue arg]
-  {:post
-     [(global/strict! :gcp.api.services.bigquery.model/FeatureValue % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getCategoricalValue arg) (assoc :categoricalValue
-                                   (CategoricalValue/to-edn
-                                     (.getCategoricalValue arg)))
-      (some->> (.getFeatureColumn arg)
-               (not= ""))
-        (assoc :featureColumn (.getFeatureColumn arg))
-      (.getNumericalValue arg) (assoc :numericalValue
-                                 (.getNumericalValue arg)))))
+    (let [res (cond-> {}
+                (.getCategoricalValue arg) (assoc :categoricalValue
+                                             (CategoricalValue/to-edn
+                                               (.getCategoricalValue arg)))
+                (some->> (.getFeatureColumn arg)
+                         (not= ""))
+                  (assoc :featureColumn (.getFeatureColumn arg))
+                (.getNumericalValue arg) (assoc :numericalValue
+                                           (.getNumericalValue arg)))]
+      (global/strict! :gcp.api.services.bigquery.model/FeatureValue res :to-edn)
+      res)))
 
 (def schema
   [:map

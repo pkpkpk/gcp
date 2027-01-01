@@ -5,13 +5,15 @@
    :file-git-sha "efb34974e8a6525d246ba6d83468498d57654404"
    :fqcn "com.google.cloud.secretmanager.v1.CloudSqlSingleUserCredentials"
    :gcp.dev/certification
-     {:base-seed 1798408960124
+     {:base-seed 1798637266959
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408960124 :standard 1798408960125 :stress 1798408960126}
+        {:smoke 1798637266959 :standard 1798637266960 :stress 1798637266961}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:02:43.294869875Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:46.962882658Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.secretmanager.v1 CloudSqlSingleUserCredentials
             CloudSqlSingleUserCredentials$Builder]))
@@ -34,14 +36,16 @@
 
 (defn to-edn
   [^CloudSqlSingleUserCredentials arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/CloudSqlSingleUserCredentials
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:instanceId (.getInstanceId arg), :username (.getUsername arg)}
-      (some->> (.getPassword arg)
-               (not= ""))
-        (assoc :password (.getPassword arg)))))
+    (let [res (cond-> {:instanceId (.getInstanceId arg),
+                       :username (.getUsername arg)}
+                (some->> (.getPassword arg)
+                         (not= ""))
+                  (assoc :password (.getPassword arg)))]
+      (global/strict! :gcp.secretmanager.v1/CloudSqlSingleUserCredentials
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

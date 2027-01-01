@@ -4,13 +4,16 @@
    :file-git-sha "8c3cca49e8cc23466f8cecb59fd8b52cbdfa1877"
    :fqcn "com.google.genai.gaos.models.interactions.URLCitation"
    :gcp.dev/certification
-     {:base-seed 1798405352974
+     {:base-seed 1798637220574
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405352974 :standard 1798405352975 :stress 1798405352976}
+        {:smoke 1798637220574 :standard 1798637220575 :stress 1798637220576}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:35.124135328Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.580202046Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions URLCitation
             URLCitation$Builder]))
@@ -32,27 +35,31 @@
 
 (defn to-edn
   [^URLCitation arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/URLCitation
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.endIndex arg)) (assoc :endIndex
-                                     (when (.isPresent (.endIndex arg))
-                                       (.get (.endIndex arg))))
-      (.isPresent (.imageUrl arg)) (assoc :imageUrl
-                                     (when (.isPresent (.imageUrl arg))
-                                       (.get (.imageUrl arg))))
-      (.isPresent (.startIndex arg)) (assoc :startIndex
-                                       (when (.isPresent (.startIndex arg))
-                                         (.get (.startIndex arg))))
-      (.isPresent (.title arg))
-        (assoc :title (when (.isPresent (.title arg)) (.get (.title arg))))
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg))
-      (.isPresent (.url arg))
-        (assoc :url (when (.isPresent (.url arg)) (.get (.url arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.endIndex arg))
+                  (assoc :endIndex
+                    (when (.isPresent (.endIndex arg)) (.get (.endIndex arg))))
+                (.isPresent (.imageUrl arg))
+                  (assoc :imageUrl
+                    (when (.isPresent (.imageUrl arg)) (.get (.imageUrl arg))))
+                (.isPresent (.startIndex arg)) (assoc :startIndex
+                                                 (when (.isPresent (.startIndex
+                                                                     arg))
+                                                   (.get (.startIndex arg))))
+                (.isPresent (.title arg)) (assoc :title
+                                            (when (.isPresent (.title arg))
+                                              (.get (.title arg))))
+                (some->> (.type arg)
+                         (not= ""))
+                  (assoc :type (.type arg))
+                (.isPresent (.url arg)) (assoc :url
+                                          (when (.isPresent (.url arg))
+                                            (.get (.url arg)))))]
+      (global/strict! :gcp.genai.gaos.models.interactions/URLCitation
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

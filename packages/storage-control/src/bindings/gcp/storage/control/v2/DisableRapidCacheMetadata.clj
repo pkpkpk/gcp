@@ -5,13 +5,14 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.storage.control.v2.DisableRapidCacheMetadata"
    :gcp.dev/certification
-     {:base-seed 1798410758667
+     {:base-seed 1798637270232
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410758667 :standard 1798410758668 :stress 1798410758669}
+        {:smoke 1798637270232 :standard 1798637270233 :stress 1798637270234}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:32:42.575720961Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:50.239652047Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global]
             [gcp.storage.control.v2.CommonLongRunningOperationMetadata :as
              CommonLongRunningOperationMetadata])
@@ -39,17 +40,20 @@
 
 (defn to-edn
   [^DisableRapidCacheMetadata arg]
-  {:post [(global/strict! :gcp.storage.control.v2/DisableRapidCacheMetadata
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasCacheType arg) (assoc :cacheType (.getCacheType arg))
-      (.hasCommonMetadata arg) (assoc :commonMetadata
-                                 (CommonLongRunningOperationMetadata/to-edn
-                                   (.getCommonMetadata arg)))
-      (.hasRapidCacheId arg) (assoc :rapidCacheId (.getRapidCacheId arg))
-      (.hasZone arg) (assoc :zone (.getZone arg)))))
+    (let [res (cond-> {}
+                (.hasCacheType arg) (assoc :cacheType (.getCacheType arg))
+                (.hasCommonMetadata arg)
+                  (assoc :commonMetadata
+                    (CommonLongRunningOperationMetadata/to-edn
+                      (.getCommonMetadata arg)))
+                (.hasRapidCacheId arg) (assoc :rapidCacheId
+                                         (.getRapidCacheId arg))
+                (.hasZone arg) (assoc :zone (.getZone arg)))]
+      (global/strict! :gcp.storage.control.v2/DisableRapidCacheMetadata
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

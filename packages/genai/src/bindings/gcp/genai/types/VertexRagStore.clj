@@ -5,13 +5,16 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.VertexRagStore"
    :gcp.dev/certification
-     {:base-seed 1798405308378
+     {:base-seed 1798637220079
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405308378 :standard 1798405308379 :stress 1798405308380}
+        {:smoke 1798637220079 :standard 1798637220080 :stress 1798637220081}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:50.675161147Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.106513068Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn double get int let mapv seq some?
+                   when])
   (:require [gcp.genai.types.RagRetrievalConfig :as RagRetrievalConfig]
             [gcp.genai.types.VertexRagStoreRagResource :as
              VertexRagStoreRagResource]
@@ -45,31 +48,36 @@
 
 (defn to-edn
   [^VertexRagStore arg]
-  {:post [(global/strict! :gcp.genai.types/VertexRagStore % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.ragCorpora arg)) (assoc :ragCorpora
-                                       (when (.isPresent (.ragCorpora arg))
-                                         (seq (.get (.ragCorpora arg)))))
-      (.isPresent (.ragResources arg))
-        (assoc :ragResources
-          (when (.isPresent (.ragResources arg))
-            (mapv VertexRagStoreRagResource/to-edn (.get (.ragResources arg)))))
-      (.isPresent (.ragRetrievalConfig arg))
-        (assoc :ragRetrievalConfig
-          (when (.isPresent (.ragRetrievalConfig arg))
-            (RagRetrievalConfig/to-edn (.get (.ragRetrievalConfig arg)))))
-      (.isPresent (.similarityTopK arg)) (assoc :similarityTopK
-                                           (when (.isPresent (.similarityTopK
-                                                               arg))
-                                             (.get (.similarityTopK arg))))
-      (.isPresent (.storeContext arg)) (assoc :storeContext
-                                         (when (.isPresent (.storeContext arg))
-                                           (.get (.storeContext arg))))
-      (.isPresent (.vectorDistanceThreshold arg))
-        (assoc :vectorDistanceThreshold
-          (when (.isPresent (.vectorDistanceThreshold arg))
-            (.get (.vectorDistanceThreshold arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.ragCorpora arg))
+                  (assoc :ragCorpora
+                    (when (.isPresent (.ragCorpora arg))
+                      (seq (.get (.ragCorpora arg)))))
+                (.isPresent (.ragResources arg))
+                  (assoc :ragResources
+                    (when (.isPresent (.ragResources arg))
+                      (mapv VertexRagStoreRagResource/to-edn
+                        (.get (.ragResources arg)))))
+                (.isPresent (.ragRetrievalConfig arg))
+                  (assoc :ragRetrievalConfig
+                    (when (.isPresent (.ragRetrievalConfig arg))
+                      (RagRetrievalConfig/to-edn (.get (.ragRetrievalConfig
+                                                         arg)))))
+                (.isPresent (.similarityTopK arg))
+                  (assoc :similarityTopK
+                    (when (.isPresent (.similarityTopK arg))
+                      (.get (.similarityTopK arg))))
+                (.isPresent (.storeContext arg))
+                  (assoc :storeContext
+                    (when (.isPresent (.storeContext arg))
+                      (.get (.storeContext arg))))
+                (.isPresent (.vectorDistanceThreshold arg))
+                  (assoc :vectorDistanceThreshold
+                    (when (.isPresent (.vectorDistanceThreshold arg))
+                      (.get (.vectorDistanceThreshold arg)))))]
+      (global/strict! :gcp.genai.types/VertexRagStore res :to-edn)
+      res)))
 
 (def schema
   [:map

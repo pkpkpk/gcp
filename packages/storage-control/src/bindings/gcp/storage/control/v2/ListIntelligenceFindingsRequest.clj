@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.ListIntelligenceFindingsRequest"
    :gcp.dev/certification
-     {:base-seed 1798410840712
+     {:base-seed 1798637270857
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410840712 :standard 1798410840713 :stress 1798410840714}
+        {:smoke 1798637270857 :standard 1798637270858 :stress 1798637270859}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:34:04.416964452Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:50.860954683Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 ListIntelligenceFindingsRequest
             ListIntelligenceFindingsRequest$Builder]))
@@ -34,19 +37,19 @@
 
 (defn to-edn
   [^ListIntelligenceFindingsRequest arg]
-  {:post [(global/strict!
-            :gcp.storage.control.v2/ListIntelligenceFindingsRequest
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg)}
-      (some->> (.getFilter arg)
-               (not= ""))
-        (assoc :filter (.getFilter arg))
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg)))))
+    (let [res (cond-> {:parent (.getParent arg)}
+                (some->> (.getFilter arg)
+                         (not= ""))
+                  (assoc :filter (.getFilter arg))
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg)))]
+      (global/strict! :gcp.storage.control.v2/ListIntelligenceFindingsRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

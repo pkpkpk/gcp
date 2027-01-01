@@ -4,13 +4,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.Tool"
    :gcp.dev/certification
-     {:base-seed 1798405578687
+     {:base-seed 1798637223889
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405578687 :standard 1798405578688 :stress 1798405578689}
+        {:smoke 1798637223889 :standard 1798637223890 :stress 1798637223891}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:06:21.047878458Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.977270946Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.ComputerUse :as ComputerUse]
             [gcp.genai.types.EnterpriseWebSearch :as EnterpriseWebSearch]
             [gcp.genai.types.FileSearch :as FileSearch]
@@ -76,69 +77,74 @@
 
 (defn to-edn
   [^Tool arg]
-  {:post [(global/strict! :gcp.genai.types/Tool % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.codeExecution arg))
-        (assoc :codeExecution
-          (when (.isPresent (.codeExecution arg))
-            (ToolCodeExecution/to-edn (.get (.codeExecution arg)))))
-      (.isPresent (.computerUse arg)) (assoc :computerUse
-                                        (when (.isPresent (.computerUse arg))
-                                          (ComputerUse/to-edn
-                                            (.get (.computerUse arg)))))
-      (.isPresent (.enterpriseWebSearch arg))
-        (assoc :enterpriseWebSearch
-          (when (.isPresent (.enterpriseWebSearch arg))
-            (EnterpriseWebSearch/to-edn (.get (.enterpriseWebSearch arg)))))
-      (.isPresent (.exaAiSearch arg)) (assoc :exaAiSearch
-                                        (when (.isPresent (.exaAiSearch arg))
-                                          (ToolExaAiSearch/to-edn
-                                            (.get (.exaAiSearch arg)))))
-      (.isPresent (.fileSearch arg)) (assoc :fileSearch
-                                       (when (.isPresent (.fileSearch arg))
-                                         (FileSearch/to-edn (.get (.fileSearch
-                                                                    arg)))))
-      (.isPresent (.functionDeclarations arg))
-        (assoc :functionDeclarations
-          (when (.isPresent (.functionDeclarations arg))
-            (mapv FunctionDeclaration/to-edn
-              (.get (.functionDeclarations arg)))))
-      (.isPresent (.functionInstances arg))
-        (assoc :functionInstances
-          (when (.isPresent (.functionInstances arg))
-            (.get (.functionInstances arg))))
-      (.isPresent (.functions arg)) (assoc :functions
-                                      (when (.isPresent (.functions arg))
-                                        (seq (.get (.functions arg)))))
-      (.isPresent (.googleMaps arg)) (assoc :googleMaps
-                                       (when (.isPresent (.googleMaps arg))
-                                         (GoogleMaps/to-edn (.get (.googleMaps
-                                                                    arg)))))
-      (.isPresent (.googleSearch arg)) (assoc :googleSearch
-                                         (when (.isPresent (.googleSearch arg))
-                                           (GoogleSearch/to-edn
-                                             (.get (.googleSearch arg)))))
-      (.isPresent (.googleSearchRetrieval arg))
-        (assoc :googleSearchRetrieval
-          (when (.isPresent (.googleSearchRetrieval arg))
-            (GoogleSearchRetrieval/to-edn (.get (.googleSearchRetrieval arg)))))
-      (.isPresent (.mcpServers arg)) (assoc :mcpServers
-                                       (when (.isPresent (.mcpServers arg))
-                                         (mapv McpServer/to-edn
-                                           (.get (.mcpServers arg)))))
-      (.isPresent (.parallelAiSearch arg))
-        (assoc :parallelAiSearch
-          (when (.isPresent (.parallelAiSearch arg))
-            (ToolParallelAiSearch/to-edn (.get (.parallelAiSearch arg)))))
-      (.isPresent (.retrieval arg)) (assoc :retrieval
-                                      (when (.isPresent (.retrieval arg))
-                                        (Retrieval/to-edn (.get (.retrieval
-                                                                  arg)))))
-      (.isPresent (.urlContext arg)) (assoc :urlContext
-                                       (when (.isPresent (.urlContext arg))
-                                         (UrlContext/to-edn (.get (.urlContext
-                                                                    arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.codeExecution arg))
+                  (assoc :codeExecution
+                    (when (.isPresent (.codeExecution arg))
+                      (ToolCodeExecution/to-edn (.get (.codeExecution arg)))))
+                (.isPresent (.computerUse arg))
+                  (assoc :computerUse
+                    (when (.isPresent (.computerUse arg))
+                      (ComputerUse/to-edn (.get (.computerUse arg)))))
+                (.isPresent (.enterpriseWebSearch arg))
+                  (assoc :enterpriseWebSearch
+                    (when (.isPresent (.enterpriseWebSearch arg))
+                      (EnterpriseWebSearch/to-edn (.get (.enterpriseWebSearch
+                                                          arg)))))
+                (.isPresent (.exaAiSearch arg))
+                  (assoc :exaAiSearch
+                    (when (.isPresent (.exaAiSearch arg))
+                      (ToolExaAiSearch/to-edn (.get (.exaAiSearch arg)))))
+                (.isPresent (.fileSearch arg))
+                  (assoc :fileSearch
+                    (when (.isPresent (.fileSearch arg))
+                      (FileSearch/to-edn (.get (.fileSearch arg)))))
+                (.isPresent (.functionDeclarations arg))
+                  (assoc :functionDeclarations
+                    (when (.isPresent (.functionDeclarations arg))
+                      (mapv FunctionDeclaration/to-edn
+                        (.get (.functionDeclarations arg)))))
+                (.isPresent (.functionInstances arg))
+                  (assoc :functionInstances
+                    (when (.isPresent (.functionInstances arg))
+                      (.get (.functionInstances arg))))
+                (.isPresent (.functions arg))
+                  (assoc :functions
+                    (when (.isPresent (.functions arg))
+                      (seq (.get (.functions arg)))))
+                (.isPresent (.googleMaps arg))
+                  (assoc :googleMaps
+                    (when (.isPresent (.googleMaps arg))
+                      (GoogleMaps/to-edn (.get (.googleMaps arg)))))
+                (.isPresent (.googleSearch arg))
+                  (assoc :googleSearch
+                    (when (.isPresent (.googleSearch arg))
+                      (GoogleSearch/to-edn (.get (.googleSearch arg)))))
+                (.isPresent (.googleSearchRetrieval arg))
+                  (assoc :googleSearchRetrieval
+                    (when (.isPresent (.googleSearchRetrieval arg))
+                      (GoogleSearchRetrieval/to-edn
+                        (.get (.googleSearchRetrieval arg)))))
+                (.isPresent (.mcpServers arg))
+                  (assoc :mcpServers
+                    (when (.isPresent (.mcpServers arg))
+                      (mapv McpServer/to-edn (.get (.mcpServers arg)))))
+                (.isPresent (.parallelAiSearch arg))
+                  (assoc :parallelAiSearch
+                    (when (.isPresent (.parallelAiSearch arg))
+                      (ToolParallelAiSearch/to-edn (.get (.parallelAiSearch
+                                                           arg)))))
+                (.isPresent (.retrieval arg))
+                  (assoc :retrieval
+                    (when (.isPresent (.retrieval arg))
+                      (Retrieval/to-edn (.get (.retrieval arg)))))
+                (.isPresent (.urlContext arg))
+                  (assoc :urlContext
+                    (when (.isPresent (.urlContext arg))
+                      (UrlContext/to-edn (.get (.urlContext arg))))))]
+      (global/strict! :gcp.genai.types/Tool res :to-edn)
+      res)))
 
 (def schema
   [:map

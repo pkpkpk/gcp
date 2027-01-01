@@ -4,13 +4,14 @@
    :file-git-sha "f9171e5e8fc559f5900cb7ce007945230911d8c4"
    :fqcn "com.google.cloud.bigquery.MaterializedViewDefinition"
    :gcp.dev/certification
-     {:base-seed 1798404817833
+     {:base-seed 1798637185049
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404817833 :standard 1798404817834 :stress 1798404817835}
+        {:smoke 1798637185049 :standard 1798637185050 :stress 1798637185051}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:40.020328227Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:25.403917863Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.RangePartitioning :as RangePartitioning]
             [gcp.bigquery.Schema :as Schema]
@@ -45,23 +46,26 @@
 
 (defn to-edn
   [^MaterializedViewDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/MaterializedViewDefinition % :to-edn)]}
   (when arg
-    (cond-> {:query (.getQuery arg), :type "MATERIALIZED_VIEW"}
-      (.getClustering arg) (assoc :clustering
-                             (Clustering/to-edn (.getClustering arg)))
-      (.getEnableRefresh arg) (assoc :enableRefresh (.getEnableRefresh arg))
-      (.getLastRefreshTime arg) (assoc :lastRefreshTime
-                                  (.getLastRefreshTime arg))
-      (.getRangePartitioning arg) (assoc :rangePartitioning
-                                    (RangePartitioning/to-edn
-                                      (.getRangePartitioning arg)))
-      (.getRefreshIntervalMs arg) (assoc :refreshIntervalMs
-                                    (.getRefreshIntervalMs arg))
-      (.getSchema arg) (assoc :schema (Schema/to-edn (.getSchema arg)))
-      (.getTimePartitioning arg) (assoc :timePartitioning
-                                   (TimePartitioning/to-edn
-                                     (.getTimePartitioning arg))))))
+    (let [res (cond-> {:query (.getQuery arg), :type "MATERIALIZED_VIEW"}
+                (.getClustering arg) (assoc :clustering
+                                       (Clustering/to-edn (.getClustering arg)))
+                (.getEnableRefresh arg) (assoc :enableRefresh
+                                          (.getEnableRefresh arg))
+                (.getLastRefreshTime arg) (assoc :lastRefreshTime
+                                            (.getLastRefreshTime arg))
+                (.getRangePartitioning arg) (assoc :rangePartitioning
+                                              (RangePartitioning/to-edn
+                                                (.getRangePartitioning arg)))
+                (.getRefreshIntervalMs arg) (assoc :refreshIntervalMs
+                                              (.getRefreshIntervalMs arg))
+                (.getSchema arg) (assoc :schema
+                                   (Schema/to-edn (.getSchema arg)))
+                (.getTimePartitioning arg) (assoc :timePartitioning
+                                             (TimePartitioning/to-edn
+                                               (.getTimePartitioning arg))))]
+      (global/strict! :gcp.bigquery/MaterializedViewDefinition res :to-edn)
+      res)))
 
 (def schema
   [:map

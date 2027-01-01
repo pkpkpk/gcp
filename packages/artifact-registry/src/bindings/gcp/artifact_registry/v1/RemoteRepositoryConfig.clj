@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.RemoteRepositoryConfig"
    :gcp.dev/certification
-     {:base-seed 1798404172103
+     {:base-seed 1798637249402
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404172103 :standard 1798404172104 :stress 1798404172105}
+        {:smoke 1798637249402 :standard 1798637249403 :stress 1798637249404}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:42:53.683724555Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:29.470627450Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   some->> some? when])
   (:require [gcp.global :as global])
   (:import
     [com.google.devtools.artifactregistry.v1 RemoteRepositoryConfig
@@ -1091,47 +1094,52 @@
 
 (defn to-edn
   [^RemoteRepositoryConfig arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/RemoteRepositoryConfig
-                          %
-                          :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (some->> (.getDescription arg)
-                         (not= ""))
-                  (assoc :description (.getDescription arg))
-                (.getDisableUpstreamValidation arg)
-                  (assoc :disableUpstreamValidation
-                    (.getDisableUpstreamValidation arg))
-                (.hasUpstreamCredentials arg)
-                  (assoc :upstreamCredentials
-                    (UpstreamCredentials-to-edn (.getUpstreamCredentials arg))))
-          res (case (.name (.getRemoteSourceCase arg))
-                "APT_REPOSITORY" (assoc res
-                                   :aptRepository (AptRepository-to-edn
-                                                    (.getAptRepository arg)))
-                "COMMON_REPOSITORY" (assoc res
-                                      :commonRepository
-                                        (CommonRemoteRepository-to-edn
-                                          (.getCommonRepository arg)))
-                "DOCKER_REPOSITORY" (assoc res
-                                      :dockerRepository (DockerRepository-to-edn
-                                                          (.getDockerRepository
-                                                            arg)))
-                "MAVEN_REPOSITORY" (assoc res
-                                     :mavenRepository (MavenRepository-to-edn
-                                                        (.getMavenRepository
-                                                          arg)))
-                "NPM_REPOSITORY" (assoc res
-                                   :npmRepository (NpmRepository-to-edn
-                                                    (.getNpmRepository arg)))
-                "PYTHON_REPOSITORY" (assoc res
-                                      :pythonRepository (PythonRepository-to-edn
-                                                          (.getPythonRepository
-                                                            arg)))
-                "YUM_REPOSITORY" (assoc res
-                                   :yumRepository (YumRepository-to-edn
-                                                    (.getYumRepository arg)))
+    (let [res (let [res (cond-> {}
+                          (some->> (.getDescription arg)
+                                   (not= ""))
+                            (assoc :description (.getDescription arg))
+                          (.getDisableUpstreamValidation arg)
+                            (assoc :disableUpstreamValidation
+                              (.getDisableUpstreamValidation arg))
+                          (.hasUpstreamCredentials arg)
+                            (assoc :upstreamCredentials
+                              (UpstreamCredentials-to-edn
+                                (.getUpstreamCredentials arg))))
+                    res (case (.name (.getRemoteSourceCase arg))
+                          "APT_REPOSITORY" (assoc res
+                                             :aptRepository
+                                               (AptRepository-to-edn
+                                                 (.getAptRepository arg)))
+                          "COMMON_REPOSITORY" (assoc res
+                                                :commonRepository
+                                                  (CommonRemoteRepository-to-edn
+                                                    (.getCommonRepository arg)))
+                          "DOCKER_REPOSITORY" (assoc res
+                                                :dockerRepository
+                                                  (DockerRepository-to-edn
+                                                    (.getDockerRepository arg)))
+                          "MAVEN_REPOSITORY" (assoc res
+                                               :mavenRepository
+                                                 (MavenRepository-to-edn
+                                                   (.getMavenRepository arg)))
+                          "NPM_REPOSITORY" (assoc res
+                                             :npmRepository
+                                               (NpmRepository-to-edn
+                                                 (.getNpmRepository arg)))
+                          "PYTHON_REPOSITORY" (assoc res
+                                                :pythonRepository
+                                                  (PythonRepository-to-edn
+                                                    (.getPythonRepository arg)))
+                          "YUM_REPOSITORY" (assoc res
+                                             :yumRepository
+                                               (YumRepository-to-edn
+                                                 (.getYumRepository arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.artifact-registry.v1/RemoteRepositoryConfig
+                      res
+                      :to-edn)
       res)))
 
 (def schema

@@ -4,13 +4,14 @@
    :file-git-sha "cd173282e8cd4f18253bfafdad56a2c73e324602"
    :fqcn "com.google.genai.types.SpeechConfig"
    :gcp.dev/certification
-     {:base-seed 1798405749328
+     {:base-seed 1798637226252
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405749328 :standard 1798405749329 :stress 1798405749330}
+        {:smoke 1798637226252 :standard 1798637226253 :stress 1798637226254}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:09:11.606065161Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:06.307272474Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.MultiSpeakerVoiceConfig :as
              MultiSpeakerVoiceConfig]
             [gcp.genai.types.TextNormalization :as TextNormalization]
@@ -40,25 +41,28 @@
 
 (defn to-edn
   [^SpeechConfig arg]
-  {:post [(global/strict! :gcp.genai.types/SpeechConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.languageCode arg)) (assoc :languageCode
-                                         (when (.isPresent (.languageCode arg))
-                                           (.get (.languageCode arg))))
-      (.isPresent (.multiSpeakerVoiceConfig arg))
-        (assoc :multiSpeakerVoiceConfig
-          (when (.isPresent (.multiSpeakerVoiceConfig arg))
-            (MultiSpeakerVoiceConfig/to-edn (.get (.multiSpeakerVoiceConfig
-                                                    arg)))))
-      (.isPresent (.textNormalization arg))
-        (assoc :textNormalization
-          (when (.isPresent (.textNormalization arg))
-            (TextNormalization/to-edn (.get (.textNormalization arg)))))
-      (.isPresent (.voiceConfig arg)) (assoc :voiceConfig
-                                        (when (.isPresent (.voiceConfig arg))
-                                          (VoiceConfig/to-edn
-                                            (.get (.voiceConfig arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.languageCode arg))
+                  (assoc :languageCode
+                    (when (.isPresent (.languageCode arg))
+                      (.get (.languageCode arg))))
+                (.isPresent (.multiSpeakerVoiceConfig arg))
+                  (assoc :multiSpeakerVoiceConfig
+                    (when (.isPresent (.multiSpeakerVoiceConfig arg))
+                      (MultiSpeakerVoiceConfig/to-edn
+                        (.get (.multiSpeakerVoiceConfig arg)))))
+                (.isPresent (.textNormalization arg))
+                  (assoc :textNormalization
+                    (when (.isPresent (.textNormalization arg))
+                      (TextNormalization/to-edn (.get (.textNormalization
+                                                        arg)))))
+                (.isPresent (.voiceConfig arg))
+                  (assoc :voiceConfig
+                    (when (.isPresent (.voiceConfig arg))
+                      (VoiceConfig/to-edn (.get (.voiceConfig arg))))))]
+      (global/strict! :gcp.genai.types/SpeechConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

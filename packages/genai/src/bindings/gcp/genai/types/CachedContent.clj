@@ -5,13 +5,15 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.CachedContent"
    :gcp.dev/certification
-     {:base-seed 1798406593915
+     {:base-seed 1798637246427
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406593915 :standard 1798406593916 :stress 1798406593917}
+        {:smoke 1798637246427 :standard 1798637246428 :stress 1798637246429}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:23:16.272111316Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:26.435304392Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get instance? let some? when])
   (:require [gcp.genai.types.CachedContentUsageMetadata :as
              CachedContentUsageMetadata]
             [gcp.global :as global])
@@ -50,29 +52,37 @@
 
 (defn to-edn
   [^CachedContent arg]
-  {:post [(global/strict! :gcp.genai.types/CachedContent % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.createTime arg)) (assoc :createTime
-                                       (when (.isPresent (.createTime arg))
-                                         (.get (.createTime arg))))
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.expireTime arg)) (assoc :expireTime
-                                       (when (.isPresent (.expireTime arg))
-                                         (.get (.expireTime arg))))
-      (.isPresent (.model arg))
-        (assoc :model (when (.isPresent (.model arg)) (.get (.model arg))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
-      (.isPresent (.updateTime arg)) (assoc :updateTime
-                                       (when (.isPresent (.updateTime arg))
-                                         (.get (.updateTime arg))))
-      (.isPresent (.usageMetadata arg))
-        (assoc :usageMetadata
-          (when (.isPresent (.usageMetadata arg))
-            (CachedContentUsageMetadata/to-edn (.get (.usageMetadata arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.createTime arg)) (assoc :createTime
+                                                 (when (.isPresent (.createTime
+                                                                     arg))
+                                                   (.get (.createTime arg))))
+                (.isPresent (.displayName arg)) (assoc :displayName
+                                                  (when (.isPresent
+                                                          (.displayName arg))
+                                                    (.get (.displayName arg))))
+                (.isPresent (.expireTime arg)) (assoc :expireTime
+                                                 (when (.isPresent (.expireTime
+                                                                     arg))
+                                                   (.get (.expireTime arg))))
+                (.isPresent (.model arg)) (assoc :model
+                                            (when (.isPresent (.model arg))
+                                              (.get (.model arg))))
+                (.isPresent (.name arg)) (assoc :name
+                                           (when (.isPresent (.name arg))
+                                             (.get (.name arg))))
+                (.isPresent (.updateTime arg)) (assoc :updateTime
+                                                 (when (.isPresent (.updateTime
+                                                                     arg))
+                                                   (.get (.updateTime arg))))
+                (.isPresent (.usageMetadata arg))
+                  (assoc :usageMetadata
+                    (when (.isPresent (.usageMetadata arg))
+                      (CachedContentUsageMetadata/to-edn (.get (.usageMetadata
+                                                                 arg))))))]
+      (global/strict! :gcp.genai.types/CachedContent res :to-edn)
+      res)))
 
 (def schema
   [:map

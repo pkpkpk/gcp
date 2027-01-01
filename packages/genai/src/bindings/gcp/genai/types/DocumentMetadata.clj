@@ -5,13 +5,16 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.DocumentMetadata"
    :gcp.dev/certification
-     {:base-seed 1798405378835
+     {:base-seed 1798637220844
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405378835 :standard 1798405378836 :stress 1798405378837}
+        {:smoke 1798637220844 :standard 1798637220845 :stress 1798637220846}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:03:01.059114763Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.849971114Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn fn get int let mapv seq some?
+                   when])
   (:require [gcp.genai.types.DocumentMetadataContentLayer :as
              DocumentMetadataContentLayer]
             [gcp.global :as global])
@@ -43,20 +46,22 @@
 
 (defn to-edn
   [^DocumentMetadata arg]
-  {:post [(global/strict! :gcp.genai.types/DocumentMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.contentLayers arg))
-        (assoc :contentLayers
-          (when (.isPresent (.contentLayers arg))
-            (mapv DocumentMetadataContentLayer/to-edn
-              (.get (.contentLayers arg)))))
-      (.isPresent (.endPage arg)) (assoc :endPage
-                                    (when (.isPresent (.endPage arg))
-                                      (.get (.endPage arg))))
-      (.isPresent (.startPage arg)) (assoc :startPage
-                                      (when (.isPresent (.startPage arg))
-                                        (.get (.startPage arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.contentLayers arg))
+                  (assoc :contentLayers
+                    (when (.isPresent (.contentLayers arg))
+                      (mapv DocumentMetadataContentLayer/to-edn
+                        (.get (.contentLayers arg)))))
+                (.isPresent (.endPage arg)) (assoc :endPage
+                                              (when (.isPresent (.endPage arg))
+                                                (.get (.endPage arg))))
+                (.isPresent (.startPage arg)) (assoc :startPage
+                                                (when (.isPresent (.startPage
+                                                                    arg))
+                                                  (.get (.startPage arg)))))]
+      (global/strict! :gcp.genai.types/DocumentMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

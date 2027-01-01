@@ -7,10 +7,13 @@
      {:base-seed 0
       :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :client
       :skipped true
-      :timestamp "2026-12-27T21:37:44.007265239Z"}}
+      :timestamp "2026-12-30T13:22:10.811843557Z"}}
+  (:refer-clojure :only
+                  [case conj defn fn int into-array nth reduce-kv reduced
+                   simple-keyword?])
   (:require [gcp.foreign.com.google.cloud :as cloud]
             [gcp.global :as global]
             [gcp.logging.custom.LogDestinationName :as LogDestinationName])
@@ -94,9 +97,8 @@
             :resource (conj acc
                             (Logging$WriteOption/resource
                               (cloud/MonitoredResource-from-edn v)))
-            :labels (conj acc
-                          (Logging$WriteOption/labels
-                            (into {} (map (fn [[k v]] [(name k) v])) v)))
+            :labels
+              (conj acc (Logging$WriteOption/labels (global/stringify-keys v)))
             :destination (conj acc
                                (Logging$WriteOption/destination
                                  (LogDestinationName/from-edn v)))
@@ -109,22 +111,22 @@
   (defn ^Logging$WriteOption WriteOption-from-edn
     [arg]
     (global/strict! :gcp.logging/Logging.WriteOption arg :from-edn)
-    (reduce-kv
-      (fn [acc k v]
-        (case k
-          :logName (reduced (Logging$WriteOption/logName v))
-          :resource (reduced (Logging$WriteOption/resource
-                               (cloud/MonitoredResource-from-edn v)))
-          :labels (reduced (Logging$WriteOption/labels
-                             (into {} (map (fn [[k v]] [(name k) v])) v)))
-          :destination (reduced (Logging$WriteOption/destination
-                                  (LogDestinationName/from-edn v)))
-          :autoPopulateMetadata (reduced
-                                  (Logging$WriteOption/autoPopulateMetadata v))
-          :partialSuccess (reduced (Logging$WriteOption/partialSuccess v))
-          acc))
-      nil
-      arg)))
+    (reduce-kv (fn [acc k v]
+                 (case k
+                   :logName (reduced (Logging$WriteOption/logName v))
+                   :resource (reduced (Logging$WriteOption/resource
+                                        (cloud/MonitoredResource-from-edn v)))
+                   :labels (reduced (Logging$WriteOption/labels
+                                      (global/stringify-keys v)))
+                   :destination (reduced (Logging$WriteOption/destination
+                                           (LogDestinationName/from-edn v)))
+                   :autoPopulateMetadata
+                     (reduced (Logging$WriteOption/autoPopulateMetadata v))
+                   :partialSuccess (reduced (Logging$WriteOption/partialSuccess
+                                              v))
+                   acc))
+               nil
+               arg)))
 
 (def WriteOption-schema
   [:maybe

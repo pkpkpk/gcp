@@ -5,13 +5,14 @@
    :file-git-sha "322c61ae47058e3f1747474e5461c0d61ab9a4cd"
    :fqcn "com.google.cloud.bigquery.FieldList"
    :gcp.dev/certification
-     {:base-seed 1798404782586
+     {:base-seed 1798637182285
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404782586 :standard 1798404782587 :stress 1798404782588}
+        {:smoke 1798637182285 :standard 1798637182286 :stress 1798637182287}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:04.653186088Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:22.483265106Z"}}
+  (:refer-clojure :only [declare defn let mapv when])
   (:require [gcp.bigquery.custom :as custom]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery FieldList]))
@@ -25,8 +26,10 @@
 
 (defn to-edn
   [^FieldList arg]
-  {:post [(global/strict! :gcp.bigquery/FieldList % :to-edn)]}
-  (when arg (mapv custom/Field-to-edn arg)))
+  (when arg
+    (let [res (mapv custom/Field-to-edn arg)]
+      (global/strict! :gcp.bigquery/FieldList res :to-edn)
+      res)))
 
 (def schema
   [:sequential

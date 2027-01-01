@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.secretmanager.v1.RotateSecretRequest"
    :gcp.dev/certification
-     {:base-seed 1798408988183
+     {:base-seed 1798637267337
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408988183 :standard 1798408988184 :stress 1798408988185}
+        {:smoke 1798637267337 :standard 1798637267338 :stress 1798637267339}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:03:10.922242021Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:47.340233415Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.secretmanager.v1 RotateSecretRequest
             RotateSecretRequest$Builder]))
@@ -27,8 +28,10 @@
 
 (defn to-edn
   [^RotateSecretRequest arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/RotateSecretRequest % :to-edn)]}
-  (when arg (cond-> {:parent (.getParent arg)})))
+  (when arg
+    (let [res (cond-> {:parent (.getParent arg)})]
+      (global/strict! :gcp.secretmanager.v1/RotateSecretRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

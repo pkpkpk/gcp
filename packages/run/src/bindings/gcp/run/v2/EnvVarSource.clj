@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.EnvVarSource"
    :gcp.dev/certification
-     {:base-seed 1798408267840
+     {:base-seed 1798637206468
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408267840 :standard 1798408267841 :stress 1798408267842}
+        {:smoke 1798637206468 :standard 1798637206469 :stress 1798637206470}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:51:10.341981423Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.471396473Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global]
             [gcp.run.v2.SecretKeySelector :as SecretKeySelector])
   (:import [com.google.cloud.run.v2 EnvVarSource EnvVarSource$Builder]))
@@ -29,12 +30,13 @@
 
 (defn to-edn
   [^EnvVarSource arg]
-  {:post [(global/strict! :gcp.run.v2/EnvVarSource % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasSecretKeyRef arg) (assoc :secretKeyRef
-                               (SecretKeySelector/to-edn (.getSecretKeyRef
-                                                           arg))))))
+    (let [res (cond-> {}
+                (.hasSecretKeyRef arg) (assoc :secretKeyRef
+                                         (SecretKeySelector/to-edn
+                                           (.getSecretKeyRef arg))))]
+      (global/strict! :gcp.run.v2/EnvVarSource res :to-edn)
+      res)))
 
 (def schema
   [:map

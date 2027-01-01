@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ListVersionsRequest"
    :gcp.dev/certification
-     {:base-seed 1798404275800
+     {:base-seed 1798637251847
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404275800 :standard 1798404275801 :stress 1798404275802}
+        {:smoke 1798637251847 :standard 1798637251848 :stress 1798637251849}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:44:37.254298304Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:31.853084268Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 ListVersionsRequest
             ListVersionsRequest$Builder VersionView]))
@@ -35,24 +38,24 @@
 
 (defn to-edn
   [^ListVersionsRequest arg]
-  {:post
-     [(global/strict! :gcp.artifact-registry.v1/ListVersionsRequest % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getFilter arg)
-               (not= ""))
-        (assoc :filter (.getFilter arg))
-      (some->> (.getOrderBy arg)
-               (not= ""))
-        (assoc :orderBy (.getOrderBy arg))
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg))
-      (some->> (.getParent arg)
-               (not= ""))
-        (assoc :parent (.getParent arg))
-      (.getView arg) (assoc :view (.name (.getView arg))))))
+    (let [res (cond-> {}
+                (some->> (.getFilter arg)
+                         (not= ""))
+                  (assoc :filter (.getFilter arg))
+                (some->> (.getOrderBy arg)
+                         (not= ""))
+                  (assoc :orderBy (.getOrderBy arg))
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg))
+                (some->> (.getParent arg)
+                         (not= ""))
+                  (assoc :parent (.getParent arg))
+                (.getView arg) (assoc :view (.name (.getView arg))))]
+      (global/strict! :gcp.artifact-registry.v1/ListVersionsRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ListExecutionsResponse"
    :gcp.dev/certification
-     {:base-seed 1798408440548
+     {:base-seed 1798637211410
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408440548 :standard 1798408440549 :stress 1798408440550}
+        {:smoke 1798637211410 :standard 1798637211411 :stress 1798637211412}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:54:04.028427119Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:51.603941263Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.run.v2.Execution :as Execution])
   (:import [com.google.cloud.run.v2 ListExecutionsResponse
@@ -32,14 +35,16 @@
 
 (defn to-edn
   [^ListExecutionsResponse arg]
-  {:post [(global/strict! :gcp.run.v2/ListExecutionsResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getExecutionsList arg))
-        (assoc :executions (mapv Execution/to-edn (.getExecutionsList arg)))
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg)))))
+    (let [res (cond-> {}
+                (seq (.getExecutionsList arg)) (assoc :executions
+                                                 (mapv Execution/to-edn
+                                                   (.getExecutionsList arg)))
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg)))]
+      (global/strict! :gcp.run.v2/ListExecutionsResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

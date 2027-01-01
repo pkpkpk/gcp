@@ -5,13 +5,16 @@
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.iam.v3.AccessPolicy"
    :gcp.dev/certification
-     {:base-seed 1798407335872
+     {:base-seed 1798637261328
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407335872 :standard 1798407335873 :stress 1798407335874}
+        {:smoke 1798637261328 :standard 1798637261329 :stress 1798637261330}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:38.503330590Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:41.366070824Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq simple-keyword?
+                   some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.iam-policy.v3.AccessPolicyDetails :as AccessPolicyDetails])
@@ -25,9 +28,8 @@
   (global/strict! :gcp.iam-policy.v3/AccessPolicy arg :from-edn)
   (let [builder (AccessPolicy/newBuilder)]
     (when (seq (get arg :annotations))
-      (.putAllAnnotations
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :annotations))))
+      (.putAllAnnotations builder
+                          (global/stringify-keys (get arg :annotations))))
     (when (some? (get arg :createTime))
       (.setCreateTime builder
                       (protobuf/Timestamp-from-edn (get arg :createTime))))
@@ -45,30 +47,34 @@
 
 (defn to-edn
   [^AccessPolicy arg]
-  {:post [(global/strict! :gcp.iam-policy.v3/AccessPolicy % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getAnnotationsMap arg))
-        (assoc :annotations
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getAnnotationsMap arg)))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (.hasDetails arg) (assoc :details
-                          (AccessPolicyDetails/to-edn (.getDetails arg)))
-      (some->> (.getDisplayName arg)
-               (not= ""))
-        (assoc :displayName (.getDisplayName arg))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (some->> (.getUid arg)
-               (not= ""))
-        (assoc :uid (.getUid arg))
-      (.hasUpdateTime arg)
-        (assoc :updateTime (protobuf/Timestamp-to-edn (.getUpdateTime arg))))))
+    (let [res (cond-> {}
+                (seq (.getAnnotationsMap arg)) (assoc :annotations
+                                                 (global/keywordize-keys
+                                                   (.getAnnotationsMap arg)))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (.hasDetails arg) (assoc :details
+                                    (AccessPolicyDetails/to-edn (.getDetails
+                                                                  arg)))
+                (some->> (.getDisplayName arg)
+                         (not= ""))
+                  (assoc :displayName (.getDisplayName arg))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (some->> (.getUid arg)
+                         (not= ""))
+                  (assoc :uid (.getUid arg))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg))))]
+      (global/strict! :gcp.iam-policy.v3/AccessPolicy res :to-edn)
+      res)))
 
 (def schema
   [:map

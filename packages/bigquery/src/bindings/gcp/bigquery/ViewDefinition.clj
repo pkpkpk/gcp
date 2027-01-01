@@ -5,13 +5,14 @@
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ViewDefinition"
    :gcp.dev/certification
-     {:base-seed 1798404831556
+     {:base-seed 1798637186310
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404831556 :standard 1798404831557 :stress 1798404831558}
+        {:smoke 1798637186310 :standard 1798637186311 :stress 1798637186312}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:53.844494054Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:26.646565591Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.bigquery.Schema :as Schema]
             [gcp.bigquery.UserDefinedFunction :as UserDefinedFunction]
             [gcp.global :as global])
@@ -35,14 +36,17 @@
 
 (defn to-edn
   [^ViewDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/ViewDefinition % :to-edn)]}
   (when arg
-    (cond-> {:query (.getQuery arg), :type "VIEW"}
-      (.getSchema arg) (assoc :schema (Schema/to-edn (.getSchema arg)))
-      (.useLegacySql arg) (assoc :useLegacySql (.useLegacySql arg))
-      (seq (.getUserDefinedFunctions arg))
-        (assoc :userDefinedFunctions
-          (mapv UserDefinedFunction/to-edn (.getUserDefinedFunctions arg))))))
+    (let [res (cond-> {:query (.getQuery arg), :type "VIEW"}
+                (.getSchema arg) (assoc :schema
+                                   (Schema/to-edn (.getSchema arg)))
+                (.useLegacySql arg) (assoc :useLegacySql (.useLegacySql arg))
+                (seq (.getUserDefinedFunctions arg))
+                  (assoc :userDefinedFunctions
+                    (mapv UserDefinedFunction/to-edn
+                      (.getUserDefinedFunctions arg))))]
+      (global/strict! :gcp.bigquery/ViewDefinition res :to-edn)
+      res)))
 
 (def schema
   [:map

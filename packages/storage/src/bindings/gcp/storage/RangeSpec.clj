@@ -5,13 +5,16 @@
    :file-git-sha "4c0c5cae89d470b6f1304b1b386867d51f5a3ca1"
    :fqcn "com.google.cloud.storage.RangeSpec"
    :gcp.dev/certification
-     {:base-seed 1798410558134
+     {:base-seed 1798637120545
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798410558134 :standard 1798410558135 :stress 1798410558136}
+        {:smoke 1798637120545 :standard 1798637120546 :stress 1798637120547}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:29:21.842779812Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:25:20.550969837Z"}}
+  (:refer-clojure :only
+                  [and assoc cond cond-> contains? declare defn empty? ex-info
+                   get int? let long map? nil? or when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage RangeSpec RangeSpec$RangeSpecWithMaxLength
             RangeSpec$RangeSpecWithoutLimit]))
@@ -85,17 +88,19 @@
 
 (defn to-edn
   [^RangeSpec arg]
-  {:post [(global/strict! :gcp.storage/RangeSpec % :to-edn)]}
   (when arg
-    (cond (and (.begin arg) (.isPresent (.maxLength arg)))
-            {:begin (.begin arg),
-             :maxLength (when (.isPresent (.maxLength arg))
-                          (.getAsLong (.maxLength arg)))}
-          (.begin arg) {:begin (.begin arg)}
-          true {}
-          :else (throw (clojure.core/ex-info
-                         "failed to match edn for static-factory cond body"
-                         {:key :gcp.storage/RangeSpec, :arg arg})))))
+    (let [res (cond (and (.begin arg) (.isPresent (.maxLength arg)))
+                      {:begin (.begin arg),
+                       :maxLength (when (.isPresent (.maxLength arg))
+                                    (.getAsLong (.maxLength arg)))}
+                    (.begin arg) {:begin (.begin arg)}
+                    true {}
+                    :else (throw
+                            (clojure.core/ex-info
+                              "failed to match edn for static-factory cond body"
+                              {:key :gcp.storage/RangeSpec, :arg arg})))]
+      (global/strict! :gcp.storage/RangeSpec res :to-edn)
+      res)))
 
 (def schema
   [:or

@@ -4,13 +4,16 @@
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.iam.v3.AccessPolicyName"
    :gcp.dev/certification
-     {:base-seed 1798407312801
+     {:base-seed 1798637260987
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407312801 :standard 1798407312802 :stress 1798407312803}
+        {:smoke 1798637260987 :standard 1798637260988 :stress 1798637260989}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:15.678737760Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:40.994556444Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq simple-keyword?
+                   some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.v3 AccessPolicyName AccessPolicyName$Builder
             AccessPolicyName$FolderLocationAccessPolicyBuilder
@@ -32,20 +35,21 @@
 
 (defn to-edn
   [^AccessPolicyName arg]
-  {:post [(global/strict! :gcp.iam-policy.v3/AccessPolicyName % :to-edn)]}
   (when arg
-    (cond-> {:accessPolicy (.getAccessPolicy arg),
-             :location (.getLocation arg),
-             :organization (.getOrganization arg)}
-      (seq (.getFieldValuesMap arg))
-        (assoc :fieldValuesMap
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getFieldValuesMap arg)))
-      (some->> (.getFolder arg)
-               (not= ""))
-        (assoc :folder (.getFolder arg))
-      (some->> (.getProject arg)
-               (not= ""))
-        (assoc :project (.getProject arg)))))
+    (let [res (cond-> {:accessPolicy (.getAccessPolicy arg),
+                       :location (.getLocation arg),
+                       :organization (.getOrganization arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg)))
+                (some->> (.getFolder arg)
+                         (not= ""))
+                  (assoc :folder (.getFolder arg))
+                (some->> (.getProject arg)
+                         (not= ""))
+                  (assoc :project (.getProject arg)))]
+      (global/strict! :gcp.iam-policy.v3/AccessPolicyName res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,15 @@
    :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.HmacKey"
    :gcp.dev/certification
-     {:base-seed 1798410566172
+     {:base-seed 1798637120661
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798410566172 :standard 1798410566173 :stress 1798410566174}
+        {:smoke 1798637120661 :standard 1798637120662 :stress 1798637120663}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:29:29.450902693Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:25:20.679870092Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
             [gcp.storage.ServiceAccount :as ServiceAccount])
   (:import [com.google.cloud.storage HmacKey HmacKey$Builder
@@ -122,11 +124,13 @@
 
 (defn to-edn
   [^HmacKey arg]
-  {:post [(global/strict! :gcp.storage/HmacKey % :to-edn)]}
   (when arg
-    (cond-> {:secretKey (.getSecretKey arg)}
-      (.getMetadata arg) (assoc :metadata
-                           (HmacKeyMetadata-to-edn (.getMetadata arg))))))
+    (let [res (cond-> {:secretKey (.getSecretKey arg)}
+                (.getMetadata arg) (assoc :metadata
+                                     (HmacKeyMetadata-to-edn (.getMetadata
+                                                               arg))))]
+      (global/strict! :gcp.storage/HmacKey res :to-edn)
+      res)))
 
 (def schema
   [:map

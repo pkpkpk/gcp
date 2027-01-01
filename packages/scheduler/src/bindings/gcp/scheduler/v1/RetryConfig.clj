@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.scheduler.v1.RetryConfig"
    :gcp.dev/certification
-     {:base-seed 1798408815724
+     {:base-seed 1798637263990
       :manifest "1437b3c6-d027-566e-be0c-8d9f3459a3d0"
       :passed-stages
-        {:smoke 1798408815724 :standard 1798408815725 :stress 1798408815726}
+        {:smoke 1798637263990 :standard 1798637263991 :stress 1798637263992}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:00:18.503596489Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:43.995764669Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.scheduler.v1 RetryConfig RetryConfig$Builder]
@@ -43,20 +44,22 @@
 
 (defn to-edn
   [^RetryConfig arg]
-  {:post [(global/strict! :gcp.scheduler.v1/RetryConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasMaxBackoffDuration arg) (assoc :maxBackoffDuration
-                                     (protobuf/Duration-to-edn
-                                       (.getMaxBackoffDuration arg)))
-      (.getMaxDoublings arg) (assoc :maxDoublings (.getMaxDoublings arg))
-      (.hasMaxRetryDuration arg) (assoc :maxRetryDuration
-                                   (protobuf/Duration-to-edn
-                                     (.getMaxRetryDuration arg)))
-      (.hasMinBackoffDuration arg) (assoc :minBackoffDuration
-                                     (protobuf/Duration-to-edn
-                                       (.getMinBackoffDuration arg)))
-      (.getRetryCount arg) (assoc :retryCount (.getRetryCount arg)))))
+    (let [res (cond-> {}
+                (.hasMaxBackoffDuration arg) (assoc :maxBackoffDuration
+                                               (protobuf/Duration-to-edn
+                                                 (.getMaxBackoffDuration arg)))
+                (.getMaxDoublings arg) (assoc :maxDoublings
+                                         (.getMaxDoublings arg))
+                (.hasMaxRetryDuration arg) (assoc :maxRetryDuration
+                                             (protobuf/Duration-to-edn
+                                               (.getMaxRetryDuration arg)))
+                (.hasMinBackoffDuration arg) (assoc :minBackoffDuration
+                                               (protobuf/Duration-to-edn
+                                                 (.getMinBackoffDuration arg)))
+                (.getRetryCount arg) (assoc :retryCount (.getRetryCount arg)))]
+      (global/strict! :gcp.scheduler.v1/RetryConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

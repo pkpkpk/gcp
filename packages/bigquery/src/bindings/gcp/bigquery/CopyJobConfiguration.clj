@@ -5,13 +5,16 @@
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.CopyJobConfiguration"
    :gcp.dev/certification
-     {:base-seed 1798404845202
+     {:base-seed 1798637188518
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404845202 :standard 1798404845203 :stress 1798404845204}
+        {:smoke 1798637188518 :standard 1798637188519 :stress 1798637188520}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:06.672088914Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:28.541901846Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.bigquery.EncryptionConfiguration :as EncryptionConfiguration]
             [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
@@ -42,8 +45,7 @@
     (when (some? (get arg :jobTimeoutMs))
       (.setJobTimeoutMs builder (long (get arg :jobTimeoutMs))))
     (when (some? (get arg :labels))
-      (.setLabels builder
-                  (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.setLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :operationType))
       (.setOperationType builder (get arg :operationType)))
     (when (some? (get arg :reservation))
@@ -56,32 +58,36 @@
 
 (defn to-edn
   [^CopyJobConfiguration arg]
-  {:post [(global/strict! :gcp.bigquery/CopyJobConfiguration % :to-edn)]}
   (when arg
-    (cond-> {:destinationTable (TableId/to-edn (.getDestinationTable arg)),
-             :sourceTables (mapv TableId/to-edn (.getSourceTables arg)),
-             :type "COPY"}
-      (.getCreateDisposition arg) (assoc :createDisposition
-                                    (.name (.getCreateDisposition arg)))
-      (.getDestinationEncryptionConfiguration arg)
-        (assoc :destinationEncryptionConfiguration
-          (EncryptionConfiguration/to-edn
-            (.getDestinationEncryptionConfiguration arg)))
-      (some->> (.getDestinationExpirationTime arg)
-               (not= ""))
-        (assoc :destinationExpirationTime (.getDestinationExpirationTime arg))
-      (.getJobTimeoutMs arg) (assoc :jobTimeoutMs (.getJobTimeoutMs arg))
-      (seq (.getLabels arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabels arg)))
-      (some->> (.getOperationType arg)
-               (not= ""))
-        (assoc :operationType (.getOperationType arg))
-      (some->> (.getReservation arg)
-               (not= ""))
-        (assoc :reservation (.getReservation arg))
-      (.getWriteDisposition arg) (assoc :writeDisposition
-                                   (.name (.getWriteDisposition arg))))))
+    (let [res (cond-> {:destinationTable (TableId/to-edn (.getDestinationTable
+                                                           arg)),
+                       :sourceTables (mapv TableId/to-edn
+                                       (.getSourceTables arg)),
+                       :type "COPY"}
+                (.getCreateDisposition arg)
+                  (assoc :createDisposition (.name (.getCreateDisposition arg)))
+                (.getDestinationEncryptionConfiguration arg)
+                  (assoc :destinationEncryptionConfiguration
+                    (EncryptionConfiguration/to-edn
+                      (.getDestinationEncryptionConfiguration arg)))
+                (some->> (.getDestinationExpirationTime arg)
+                         (not= ""))
+                  (assoc :destinationExpirationTime
+                    (.getDestinationExpirationTime arg))
+                (.getJobTimeoutMs arg) (assoc :jobTimeoutMs
+                                         (.getJobTimeoutMs arg))
+                (seq (.getLabels arg))
+                  (assoc :labels (global/keywordize-keys (.getLabels arg)))
+                (some->> (.getOperationType arg)
+                         (not= ""))
+                  (assoc :operationType (.getOperationType arg))
+                (some->> (.getReservation arg)
+                         (not= ""))
+                  (assoc :reservation (.getReservation arg))
+                (.getWriteDisposition arg)
+                  (assoc :writeDisposition (.name (.getWriteDisposition arg))))]
+      (global/strict! :gcp.bigquery/CopyJobConfiguration res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfig"
    :gcp.dev/certification
-     {:base-seed 1798405302249
+     {:base-seed 1798637219990
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405302249 :standard 1798405302250 :stress 1798405302251}
+        {:smoke 1798637219990 :standard 1798637219991 :stress 1798637219992}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:44.443835300Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.012035201Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require
     [gcp.genai.types.RagRetrievalConfigFilter :as RagRetrievalConfigFilter]
     [gcp.genai.types.RagRetrievalConfigHybridSearch :as
@@ -41,23 +42,26 @@
 
 (defn to-edn
   [^RagRetrievalConfig arg]
-  {:post [(global/strict! :gcp.genai.types/RagRetrievalConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.filter arg)) (assoc :filter
-                                   (when (.isPresent (.filter arg))
-                                     (RagRetrievalConfigFilter/to-edn
-                                       (.get (.filter arg)))))
-      (.isPresent (.hybridSearch arg))
-        (assoc :hybridSearch
-          (when (.isPresent (.hybridSearch arg))
-            (RagRetrievalConfigHybridSearch/to-edn (.get (.hybridSearch arg)))))
-      (.isPresent (.ranking arg)) (assoc :ranking
-                                    (when (.isPresent (.ranking arg))
-                                      (RagRetrievalConfigRanking/to-edn
-                                        (.get (.ranking arg)))))
-      (.isPresent (.topK arg))
-        (assoc :topK (when (.isPresent (.topK arg)) (.get (.topK arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.filter arg)) (assoc :filter
+                                             (when (.isPresent (.filter arg))
+                                               (RagRetrievalConfigFilter/to-edn
+                                                 (.get (.filter arg)))))
+                (.isPresent (.hybridSearch arg))
+                  (assoc :hybridSearch
+                    (when (.isPresent (.hybridSearch arg))
+                      (RagRetrievalConfigHybridSearch/to-edn
+                        (.get (.hybridSearch arg)))))
+                (.isPresent (.ranking arg))
+                  (assoc :ranking
+                    (when (.isPresent (.ranking arg))
+                      (RagRetrievalConfigRanking/to-edn (.get (.ranking arg)))))
+                (.isPresent (.topK arg)) (assoc :topK
+                                           (when (.isPresent (.topK arg))
+                                             (.get (.topK arg)))))]
+      (global/strict! :gcp.genai.types/RagRetrievalConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

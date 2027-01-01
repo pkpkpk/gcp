@@ -4,13 +4,14 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.GroundingSupport"
    :gcp.dev/certification
-     {:base-seed 1798405819679
+     {:base-seed 1798637228482
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405819679 :standard 1798405819680 :stress 1798405819681}
+        {:smoke 1798637228482 :standard 1798637228483 :stress 1798637228484}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:10:22.007095023Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.503178208Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.genai.types.Segment :as Segment]
             [gcp.global :as global])
   (:import [com.google.genai.types GroundingSupport GroundingSupport$Builder]))
@@ -33,25 +34,26 @@
 
 (defn to-edn
   [^GroundingSupport arg]
-  {:post [(global/strict! :gcp.genai.types/GroundingSupport % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.confidenceScores arg))
-        (assoc :confidenceScores
-          (when (.isPresent (.confidenceScores arg))
-            (seq (.get (.confidenceScores arg)))))
-      (.isPresent (.groundingChunkIndices arg))
-        (assoc :groundingChunkIndices
-          (when (.isPresent (.groundingChunkIndices arg))
-            (seq (.get (.groundingChunkIndices arg)))))
-      (.isPresent (.renderedParts arg)) (assoc :renderedParts
-                                          (when (.isPresent (.renderedParts
-                                                              arg))
-                                            (seq (.get (.renderedParts arg)))))
-      (.isPresent (.segment arg)) (assoc :segment
-                                    (when (.isPresent (.segment arg))
-                                      (Segment/to-edn (.get (.segment
-                                                              arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.confidenceScores arg))
+                  (assoc :confidenceScores
+                    (when (.isPresent (.confidenceScores arg))
+                      (seq (.get (.confidenceScores arg)))))
+                (.isPresent (.groundingChunkIndices arg))
+                  (assoc :groundingChunkIndices
+                    (when (.isPresent (.groundingChunkIndices arg))
+                      (seq (.get (.groundingChunkIndices arg)))))
+                (.isPresent (.renderedParts arg))
+                  (assoc :renderedParts
+                    (when (.isPresent (.renderedParts arg))
+                      (seq (.get (.renderedParts arg)))))
+                (.isPresent (.segment arg)) (assoc :segment
+                                              (when (.isPresent (.segment arg))
+                                                (Segment/to-edn
+                                                  (.get (.segment arg))))))]
+      (global/strict! :gcp.genai.types/GroundingSupport res :to-edn)
+      res)))
 
 (def schema
   [:map

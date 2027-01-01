@@ -5,13 +5,16 @@
    :file-git-sha "4c8b704dc49b7fdb0d61ac141575d46eba34d407"
    :fqcn "com.google.cloud.bigquery.RemoteFunctionOptions"
    :gcp.dev/certification
-     {:base-seed 1798404933107
+     {:base-seed 1798637196249
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404933107 :standard 1798404933108 :stress 1798404933109}
+        {:smoke 1798637196249 :standard 1798637196250 :stress 1798637196251}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:34.654137729Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:36.257868386Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery RemoteFunctionOptions
             RemoteFunctionOptions$Builder]))
@@ -30,29 +33,27 @@
       (.setMaxBatchingRows builder (long (get arg :maxBatchingRows))))
     (when (seq (get arg :userDefinedContext))
       (.setUserDefinedContext builder
-                              (into {}
-                                    (map (fn [[k v]] [(name k) v]))
-                                    (get arg :userDefinedContext))))
+                              (global/stringify-keys
+                                (get arg :userDefinedContext))))
     (.build builder)))
 
 (defn to-edn
   [^RemoteFunctionOptions arg]
-  {:post [(global/strict! :gcp.bigquery/RemoteFunctionOptions % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getConnection arg)
-               (not= ""))
-        (assoc :connection (.getConnection arg))
-      (some->> (.getEndpoint arg)
-               (not= ""))
-        (assoc :endpoint (.getEndpoint arg))
-      (.getMaxBatchingRows arg) (assoc :maxBatchingRows
-                                  (.getMaxBatchingRows arg))
-      (seq (.getUserDefinedContext arg)) (assoc :userDefinedContext
-                                           (into
-                                             {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getUserDefinedContext arg))))))
+    (let [res (cond-> {}
+                (some->> (.getConnection arg)
+                         (not= ""))
+                  (assoc :connection (.getConnection arg))
+                (some->> (.getEndpoint arg)
+                         (not= ""))
+                  (assoc :endpoint (.getEndpoint arg))
+                (.getMaxBatchingRows arg) (assoc :maxBatchingRows
+                                            (.getMaxBatchingRows arg))
+                (seq (.getUserDefinedContext arg))
+                  (assoc :userDefinedContext
+                    (global/keywordize-keys (.getUserDefinedContext arg))))]
+      (global/strict! :gcp.bigquery/RemoteFunctionOptions res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "fc7006b1e9e1325ebb21077c7e310bc31b1a9ba6"
    :fqcn "com.google.cloud.logging.HttpRequest"
    :gcp.dev/certification
-     {:base-seed 1798407467150
+     {:base-seed 1798636930900
       :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :passed-stages
-        {:smoke 1798407467150 :standard 1798407467151 :stress 1798407467152}
+        {:smoke 1798636930900 :standard 1798636930901 :stress 1798636930902}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:37:49.885315699Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:22:10.926226577Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let long not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.logging HttpRequest HttpRequest$Builder
             HttpRequest$RequestMethod]))
@@ -64,36 +67,40 @@
 
 (defn to-edn
   [^HttpRequest arg]
-  {:post [(global/strict! :gcp.logging/HttpRequest % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getCacheFillBytes arg) (assoc :cacheFillBytes (.getCacheFillBytes arg))
-      (.cacheHit arg) (assoc :cacheHit (.cacheHit arg))
-      (.cacheLookup arg) (assoc :cacheLookup (.cacheLookup arg))
-      (.cacheValidatedWithOriginServer arg)
-        (assoc :cacheValidatedWithOriginServer
-          (.cacheValidatedWithOriginServer arg))
-      (.getLatencyDuration arg) (assoc :latency (.getLatencyDuration arg))
-      (some->> (.getReferer arg)
-               (not= ""))
-        (assoc :referer (.getReferer arg))
-      (some->> (.getRemoteIp arg)
-               (not= ""))
-        (assoc :remoteIp (.getRemoteIp arg))
-      (.getRequestMethod arg) (assoc :requestMethod
-                                (.name (.getRequestMethod arg)))
-      (.getRequestSize arg) (assoc :requestSize (.getRequestSize arg))
-      (some->> (.getRequestUrl arg)
-               (not= ""))
-        (assoc :requestUrl (.getRequestUrl arg))
-      (.getResponseSize arg) (assoc :responseSize (.getResponseSize arg))
-      (some->> (.getServerIp arg)
-               (not= ""))
-        (assoc :serverIp (.getServerIp arg))
-      (.getStatus arg) (assoc :status (.getStatus arg))
-      (some->> (.getUserAgent arg)
-               (not= ""))
-        (assoc :userAgent (.getUserAgent arg)))))
+    (let [res (cond-> {}
+                (.getCacheFillBytes arg) (assoc :cacheFillBytes
+                                           (.getCacheFillBytes arg))
+                (.cacheHit arg) (assoc :cacheHit (.cacheHit arg))
+                (.cacheLookup arg) (assoc :cacheLookup (.cacheLookup arg))
+                (.cacheValidatedWithOriginServer arg)
+                  (assoc :cacheValidatedWithOriginServer
+                    (.cacheValidatedWithOriginServer arg))
+                (.getLatencyDuration arg) (assoc :latency
+                                            (.getLatencyDuration arg))
+                (some->> (.getReferer arg)
+                         (not= ""))
+                  (assoc :referer (.getReferer arg))
+                (some->> (.getRemoteIp arg)
+                         (not= ""))
+                  (assoc :remoteIp (.getRemoteIp arg))
+                (.getRequestMethod arg) (assoc :requestMethod
+                                          (.name (.getRequestMethod arg)))
+                (.getRequestSize arg) (assoc :requestSize (.getRequestSize arg))
+                (some->> (.getRequestUrl arg)
+                         (not= ""))
+                  (assoc :requestUrl (.getRequestUrl arg))
+                (.getResponseSize arg) (assoc :responseSize
+                                         (.getResponseSize arg))
+                (some->> (.getServerIp arg)
+                         (not= ""))
+                  (assoc :serverIp (.getServerIp arg))
+                (.getStatus arg) (assoc :status (.getStatus arg))
+                (some->> (.getUserAgent arg)
+                         (not= ""))
+                  (assoc :userAgent (.getUserAgent arg)))]
+      (global/strict! :gcp.logging/HttpRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

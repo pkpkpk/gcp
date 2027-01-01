@@ -5,13 +5,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.Checkpoint"
    :gcp.dev/certification
-     {:base-seed 1798406376642
+     {:base-seed 1798637241593
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406376642 :standard 1798406376643 :stress 1798406376644}
+        {:smoke 1798637241593 :standard 1798637241594 :stress 1798637241595}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:19:38.967080267Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:21.597619596Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Checkpoint Checkpoint$Builder]))
 
@@ -29,16 +30,20 @@
 
 (defn to-edn
   [^Checkpoint arg]
-  {:post [(global/strict! :gcp.genai.types/Checkpoint % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.checkpointId arg)) (assoc :checkpointId
-                                         (when (.isPresent (.checkpointId arg))
-                                           (.get (.checkpointId arg))))
-      (.isPresent (.epoch arg))
-        (assoc :epoch (when (.isPresent (.epoch arg)) (.get (.epoch arg))))
-      (.isPresent (.step arg))
-        (assoc :step (when (.isPresent (.step arg)) (.get (.step arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.checkpointId arg))
+                  (assoc :checkpointId
+                    (when (.isPresent (.checkpointId arg))
+                      (.get (.checkpointId arg))))
+                (.isPresent (.epoch arg)) (assoc :epoch
+                                            (when (.isPresent (.epoch arg))
+                                              (.get (.epoch arg))))
+                (.isPresent (.step arg)) (assoc :step
+                                           (when (.isPresent (.step arg))
+                                             (.get (.step arg)))))]
+      (global/strict! :gcp.genai.types/Checkpoint res :to-edn)
+      res)))
 
 (def schema
   [:map

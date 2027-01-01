@@ -4,13 +4,16 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.cloud.secretmanager.v1.ProjectName"
    :gcp.dev/certification
-     {:base-seed 1798408941340
+     {:base-seed 1798637266672
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408941340 :standard 1798408941341 :stress 1798408941342}
+        {:smoke 1798637266672 :standard 1798637266673 :stress 1798637266674}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:02:24.143373053Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:46.677949335Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.secretmanager.v1 ProjectName ProjectName$Builder]))
 
@@ -25,13 +28,13 @@
 
 (defn to-edn
   [^ProjectName arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/ProjectName % :to-edn)]}
   (when arg
-    (cond-> {:project (.getProject arg)}
-      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getFieldValuesMap arg))))))
+    (let [res (cond-> {:project (.getProject arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg))))]
+      (global/strict! :gcp.secretmanager.v1/ProjectName res :to-edn)
+      res)))
 
 (def schema
   [:map

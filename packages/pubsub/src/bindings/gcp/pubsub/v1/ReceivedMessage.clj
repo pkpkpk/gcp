@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.ReceivedMessage"
    :gcp.dev/certification
-     {:base-seed 1798407602372
+     {:base-seed 1798637202855
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407602372 :standard 1798407602373 :stress 1798407602374}
+        {:smoke 1798637202855 :standard 1798637202856 :stress 1798637202857}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:40:05.185764581Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:42.879646059Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.pubsub.v1.PubsubMessage :as PubsubMessage])
   (:import [com.google.pubsub.v1 ReceivedMessage ReceivedMessage$Builder]))
@@ -31,16 +34,17 @@
 
 (defn to-edn
   [^ReceivedMessage arg]
-  {:post [(global/strict! :gcp.pubsub.v1/ReceivedMessage % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getAckId arg)
-               (not= ""))
-        (assoc :ackId (.getAckId arg))
-      (.getDeliveryAttempt arg) (assoc :deliveryAttempt
-                                  (.getDeliveryAttempt arg))
-      (.hasMessage arg) (assoc :message
-                          (PubsubMessage/to-edn (.getMessage arg))))))
+    (let [res (cond-> {}
+                (some->> (.getAckId arg)
+                         (not= ""))
+                  (assoc :ackId (.getAckId arg))
+                (.getDeliveryAttempt arg) (assoc :deliveryAttempt
+                                            (.getDeliveryAttempt arg))
+                (.hasMessage arg) (assoc :message
+                                    (PubsubMessage/to-edn (.getMessage arg))))]
+      (global/strict! :gcp.pubsub.v1/ReceivedMessage res :to-edn)
+      res)))
 
 (def schema
   [:map

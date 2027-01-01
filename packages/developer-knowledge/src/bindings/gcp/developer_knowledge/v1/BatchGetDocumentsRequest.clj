@@ -5,13 +5,14 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.developers.knowledge.v1.BatchGetDocumentsRequest"
    :gcp.dev/certification
-     {:base-seed 1798405053167
+     {:base-seed 1798637255194
       :manifest "048ee4b0-fd83-5119-bc12-9fa0ae8c6ef5"
       :passed-stages
-        {:smoke 1798405053167 :standard 1798405053168 :stress 1798405053169}
+        {:smoke 1798637255194 :standard 1798637255195 :stress 1798637255196}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:57:35.600190012Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:35.209815977Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.developers.knowledge.v1 BatchGetDocumentsRequest
@@ -33,12 +34,14 @@
 
 (defn to-edn
   [^BatchGetDocumentsRequest arg]
-  {:post [(global/strict! :gcp.developer-knowledge.v1/BatchGetDocumentsRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:names (protobuf/ProtocolStringList-to-edn (.getNamesList arg))}
-      (.getView arg) (assoc :view (.name (.getView arg))))))
+    (let [res (cond-> {:names (protobuf/ProtocolStringList-to-edn (.getNamesList
+                                                                    arg))}
+                (.getView arg) (assoc :view (.name (.getView arg))))]
+      (global/strict! :gcp.developer-knowledge.v1/BatchGetDocumentsRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

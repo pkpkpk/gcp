@@ -4,13 +4,14 @@
    :file-git-sha "88f6e069a97c2f6115e2e3f0cecbd8a393d026bb"
    :fqcn "com.google.genai.types.BatchJobDestination"
    :gcp.dev/certification
-     {:base-seed 1798406015812
+     {:base-seed 1798637233159
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406015812 :standard 1798406015813 :stress 1798406015814}
+        {:smoke 1798637233159 :standard 1798637233160 :stress 1798637233161}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:13:39.888071126Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:13.895110200Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.InlinedEmbedContentResponse :as
              InlinedEmbedContentResponse]
             [gcp.genai.types.InlinedResponse :as InlinedResponse]
@@ -48,33 +49,38 @@
 
 (defn to-edn
   [^BatchJobDestination arg]
-  {:post [(global/strict! :gcp.genai.types/BatchJobDestination % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.bigqueryUri arg)) (assoc :bigqueryUri
-                                        (when (.isPresent (.bigqueryUri arg))
-                                          (.get (.bigqueryUri arg))))
-      (.isPresent (.fileName arg)) (assoc :fileName
-                                     (when (.isPresent (.fileName arg))
-                                       (.get (.fileName arg))))
-      (.isPresent (.format arg))
-        (assoc :format (when (.isPresent (.format arg)) (.get (.format arg))))
-      (.isPresent (.gcsUri arg))
-        (assoc :gcsUri (when (.isPresent (.gcsUri arg)) (.get (.gcsUri arg))))
-      (.isPresent (.inlinedEmbedContentResponses arg))
-        (assoc :inlinedEmbedContentResponses
-          (when (.isPresent (.inlinedEmbedContentResponses arg))
-            (mapv InlinedEmbedContentResponse/to-edn
-              (.get (.inlinedEmbedContentResponses arg)))))
-      (.isPresent (.inlinedResponses arg))
-        (assoc :inlinedResponses
-          (when (.isPresent (.inlinedResponses arg))
-            (mapv InlinedResponse/to-edn (.get (.inlinedResponses arg)))))
-      (.isPresent (.vertexDataset arg))
-        (assoc :vertexDataset
-          (when (.isPresent (.vertexDataset arg))
-            (VertexMultimodalDatasetDestination/to-edn (.get (.vertexDataset
-                                                               arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.bigqueryUri arg)) (assoc :bigqueryUri
+                                                  (when (.isPresent
+                                                          (.bigqueryUri arg))
+                                                    (.get (.bigqueryUri arg))))
+                (.isPresent (.fileName arg))
+                  (assoc :fileName
+                    (when (.isPresent (.fileName arg)) (.get (.fileName arg))))
+                (.isPresent (.format arg)) (assoc :format
+                                             (when (.isPresent (.format arg))
+                                               (.get (.format arg))))
+                (.isPresent (.gcsUri arg)) (assoc :gcsUri
+                                             (when (.isPresent (.gcsUri arg))
+                                               (.get (.gcsUri arg))))
+                (.isPresent (.inlinedEmbedContentResponses arg))
+                  (assoc :inlinedEmbedContentResponses
+                    (when (.isPresent (.inlinedEmbedContentResponses arg))
+                      (mapv InlinedEmbedContentResponse/to-edn
+                        (.get (.inlinedEmbedContentResponses arg)))))
+                (.isPresent (.inlinedResponses arg))
+                  (assoc :inlinedResponses
+                    (when (.isPresent (.inlinedResponses arg))
+                      (mapv InlinedResponse/to-edn
+                        (.get (.inlinedResponses arg)))))
+                (.isPresent (.vertexDataset arg))
+                  (assoc :vertexDataset
+                    (when (.isPresent (.vertexDataset arg))
+                      (VertexMultimodalDatasetDestination/to-edn
+                        (.get (.vertexDataset arg))))))]
+      (global/strict! :gcp.genai.types/BatchJobDestination res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,15 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.decisions.NoulQuestion"
    :gcp.dev/certification
-     {:base-seed 1798406111338
+     {:base-seed 1798637237705
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406111338 :standard 1798406111339 :stress 1798406111340}
+        {:smoke 1798637237705 :standard 1798637237706 :stress 1798637237707}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:15:13.763102499Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:17.752658734Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.genai.gaos.models.decisions.NoulCriteria :as NoulCriteria]
             [gcp.genai.gaos.models.decisions.NoulQuestionInstructions :as
              NoulQuestionInstructions]
@@ -34,19 +36,19 @@
 
 (defn to-edn
   [^NoulQuestion arg]
-  {:post
-     [(global/strict! :gcp.genai.gaos.models.decisions/NoulQuestion % :to-edn)]}
   (when arg
-    (cond-> {:instructions (when (.isPresent (.instructions arg))
-                             (NoulQuestionInstructions/to-edn
-                               (.get (.instructions arg))))}
-      (.isPresent (.criteria arg)) (assoc :criteria
-                                     (when (.isPresent (.criteria arg))
-                                       (NoulCriteria/to-edn (.get (.criteria
-                                                                    arg)))))
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg)))))
+    (let [res (cond-> {:instructions (when (.isPresent (.instructions arg))
+                                       (NoulQuestionInstructions/to-edn
+                                         (.get (.instructions arg))))}
+                (.isPresent (.criteria arg))
+                  (assoc :criteria
+                    (when (.isPresent (.criteria arg))
+                      (NoulCriteria/to-edn (.get (.criteria arg)))))
+                (some->> (.type arg)
+                         (not= ""))
+                  (assoc :type (.type arg)))]
+      (global/strict! :gcp.genai.gaos.models.decisions/NoulQuestion res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.ListSchemasRequest"
    :gcp.dev/certification
-     {:base-seed 1798407860489
+     {:base-seed 1798637204101
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407860489 :standard 1798407860490 :stress 1798407860491}
+        {:smoke 1798637204101 :standard 1798637204102 :stress 1798637204103}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:44:30.676321120Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:44.107140090Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 ListSchemasRequest ListSchemasRequest$Builder
             SchemaView]))
@@ -33,14 +36,15 @@
 
 (defn to-edn
   [^ListSchemasRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/ListSchemasRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg)}
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg))
-      (.getView arg) (assoc :view (.name (.getView arg))))))
+    (let [res (cond-> {:parent (.getParent arg)}
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg))
+                (.getView arg) (assoc :view (.name (.getView arg))))]
+      (global/strict! :gcp.pubsub.v1/ListSchemasRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

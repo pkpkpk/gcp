@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.AutomaticFunctionCallingConfig"
    :gcp.dev/certification
-     {:base-seed 1798405655573
+     {:base-seed 1798637225411
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405655573 :standard 1798405655574 :stress 1798405655575}
+        {:smoke 1798637225411 :standard 1798637225412 :stress 1798637225413}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:07:37.753258039Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.415451435Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AutomaticFunctionCallingConfig
             AutomaticFunctionCallingConfig$Builder]))
@@ -30,22 +31,23 @@
 
 (defn to-edn
   [^AutomaticFunctionCallingConfig arg]
-  {:post [(global/strict! :gcp.genai.types/AutomaticFunctionCallingConfig
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.disable arg)) (assoc :disable
-                                    (when (.isPresent (.disable arg))
-                                      (.get (.disable arg))))
-      (.isPresent (.ignoreCallHistory arg))
-        (assoc :ignoreCallHistory
-          (when (.isPresent (.ignoreCallHistory arg))
-            (.get (.ignoreCallHistory arg))))
-      (.isPresent (.maximumRemoteCalls arg))
-        (assoc :maximumRemoteCalls
-          (when (.isPresent (.maximumRemoteCalls arg))
-            (.get (.maximumRemoteCalls arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.disable arg)) (assoc :disable
+                                              (when (.isPresent (.disable arg))
+                                                (.get (.disable arg))))
+                (.isPresent (.ignoreCallHistory arg))
+                  (assoc :ignoreCallHistory
+                    (when (.isPresent (.ignoreCallHistory arg))
+                      (.get (.ignoreCallHistory arg))))
+                (.isPresent (.maximumRemoteCalls arg))
+                  (assoc :maximumRemoteCalls
+                    (when (.isPresent (.maximumRemoteCalls arg))
+                      (.get (.maximumRemoteCalls arg)))))]
+      (global/strict! :gcp.genai.types/AutomaticFunctionCallingConfig
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

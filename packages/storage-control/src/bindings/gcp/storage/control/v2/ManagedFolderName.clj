@@ -4,13 +4,16 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.storage.control.v2.ManagedFolderName"
    :gcp.dev/certification
-     {:base-seed 1798410659505
+     {:base-seed 1798637268898
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410659505 :standard 1798410659506 :stress 1798410659507}
+        {:smoke 1798637268898 :standard 1798637268899 :stress 1798637268900}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:31:03.027532550Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:48.904999084Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 ManagedFolderName
             ManagedFolderName$Builder]))
@@ -29,15 +32,15 @@
 
 (defn to-edn
   [^ManagedFolderName arg]
-  {:post [(global/strict! :gcp.storage.control.v2/ManagedFolderName % :to-edn)]}
   (when arg
-    (cond-> {:bucket (.getBucket arg),
-             :managedFolder (.getManagedFolder arg),
-             :project (.getProject arg)}
-      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getFieldValuesMap arg))))))
+    (let [res (cond-> {:bucket (.getBucket arg),
+                       :managedFolder (.getManagedFolder arg),
+                       :project (.getProject arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg))))]
+      (global/strict! :gcp.storage.control.v2/ManagedFolderName res :to-edn)
+      res)))
 
 (def schema
   [:map

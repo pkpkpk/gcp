@@ -5,13 +5,16 @@
    :file-git-sha "3ece96405896145d50509b549580389cd8a3503a"
    :fqcn "com.google.cloud.tasks.v2.Task"
    :gcp.dev/certification
-     {:base-seed 1798409774112
+     {:base-seed 1798637273078
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409774112 :standard 1798409774113 :stress 1798409774114}
+        {:smoke 1798637273078 :standard 1798637273079 :stress 1798637273080}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:16:17.655651781Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:53.169035025Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get int let
+                   not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.tasks.v2.AppEngineHttpRequest :as AppEngineHttpRequest]
@@ -83,42 +86,48 @@
 
 (defn to-edn
   [^Task arg]
-  {:post [(global/strict! :gcp.tasks.v2/Task % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (.hasCreateTime arg) (assoc :createTime
-                                       (protobuf/Timestamp-to-edn
-                                         (.getCreateTime arg)))
-                (.getDispatchCount arg) (assoc :dispatchCount
-                                          (.getDispatchCount arg))
-                (.hasDispatchDeadline arg) (assoc :dispatchDeadline
-                                             (protobuf/Duration-to-edn
-                                               (.getDispatchDeadline arg)))
-                (.hasFirstAttempt arg)
-                  (assoc :firstAttempt (Attempt/to-edn (.getFirstAttempt arg)))
-                (.hasLastAttempt arg) (assoc :lastAttempt
-                                        (Attempt/to-edn (.getLastAttempt arg)))
-                (some->> (.getName arg)
-                         (not= ""))
-                  (assoc :name (.getName arg))
-                (.getResponseCount arg) (assoc :responseCount
-                                          (.getResponseCount arg))
-                (.hasRetryConfig arg) (assoc :retryConfig
-                                        (RetryConfig/to-edn (.getRetryConfig
-                                                              arg)))
-                (.hasScheduleTime arg) (assoc :scheduleTime
-                                         (protobuf/Timestamp-to-edn
-                                           (.getScheduleTime arg)))
-                (.getView arg) (assoc :view (.name (.getView arg))))
-          res (case (.name (.getMessageTypeCase arg))
-                "APP_ENGINE_HTTP_REQUEST" (assoc res
-                                            :appEngineHttpRequest
-                                              (AppEngineHttpRequest/to-edn
-                                                (.getAppEngineHttpRequest arg)))
-                "HTTP_REQUEST" (assoc res
-                                 :httpRequest (HttpRequest/to-edn
-                                                (.getHttpRequest arg)))
+    (let [res (let [res (cond-> {}
+                          (.hasCreateTime arg) (assoc :createTime
+                                                 (protobuf/Timestamp-to-edn
+                                                   (.getCreateTime arg)))
+                          (.getDispatchCount arg) (assoc :dispatchCount
+                                                    (.getDispatchCount arg))
+                          (.hasDispatchDeadline arg) (assoc :dispatchDeadline
+                                                       (protobuf/Duration-to-edn
+                                                         (.getDispatchDeadline
+                                                           arg)))
+                          (.hasFirstAttempt arg) (assoc :firstAttempt
+                                                   (Attempt/to-edn
+                                                     (.getFirstAttempt arg)))
+                          (.hasLastAttempt arg) (assoc :lastAttempt
+                                                  (Attempt/to-edn
+                                                    (.getLastAttempt arg)))
+                          (some->> (.getName arg)
+                                   (not= ""))
+                            (assoc :name (.getName arg))
+                          (.getResponseCount arg) (assoc :responseCount
+                                                    (.getResponseCount arg))
+                          (.hasRetryConfig arg) (assoc :retryConfig
+                                                  (RetryConfig/to-edn
+                                                    (.getRetryConfig arg)))
+                          (.hasScheduleTime arg) (assoc :scheduleTime
+                                                   (protobuf/Timestamp-to-edn
+                                                     (.getScheduleTime arg)))
+                          (.getView arg) (assoc :view (.name (.getView arg))))
+                    res (case (.name (.getMessageTypeCase arg))
+                          "APP_ENGINE_HTTP_REQUEST"
+                            (assoc res
+                              :appEngineHttpRequest (AppEngineHttpRequest/to-edn
+                                                      (.getAppEngineHttpRequest
+                                                        arg)))
+                          "HTTP_REQUEST" (assoc res
+                                           :httpRequest (HttpRequest/to-edn
+                                                          (.getHttpRequest
+                                                            arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.tasks.v2/Task res :to-edn)
       res)))
 
 (def schema

@@ -5,13 +5,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.FunctionResponsePart"
    :gcp.dev/certification
-     {:base-seed 1798405430263
+     {:base-seed 1798637221369
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405430263 :standard 1798405430264 :stress 1798405430265}
+        {:smoke 1798637221369 :standard 1798637221370 :stress 1798637221371}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:03:52.551849819Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:01.438421822Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.AudioMetadata :as AudioMetadata]
             [gcp.genai.types.DocumentMetadata :as DocumentMetadata]
             [gcp.genai.types.FunctionResponseBlob :as FunctionResponseBlob]
@@ -62,41 +63,44 @@
 
 (defn to-edn
   [^FunctionResponsePart arg]
-  {:post [(global/strict! :gcp.genai.types/FunctionResponsePart % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.audioMetadata arg))
-        (assoc :audioMetadata
-          (when (.isPresent (.audioMetadata arg))
-            (AudioMetadata/to-edn (.get (.audioMetadata arg)))))
-      (.isPresent (.documentMetadata arg))
-        (assoc :documentMetadata
-          (when (.isPresent (.documentMetadata arg))
-            (DocumentMetadata/to-edn (.get (.documentMetadata arg)))))
-      (.isPresent (.fileData arg)) (assoc :fileData
-                                     (when (.isPresent (.fileData arg))
-                                       (FunctionResponseFileData/to-edn
-                                         (.get (.fileData arg)))))
-      (.isPresent (.inlineData arg)) (assoc :inlineData
-                                       (when (.isPresent (.inlineData arg))
-                                         (FunctionResponseBlob/to-edn
-                                           (.get (.inlineData arg)))))
-      (.isPresent (.mediaProcessing arg))
-        (assoc :mediaProcessing
-          (when (.isPresent (.mediaProcessing arg))
-            (MediaProcessing/to-edn (.get (.mediaProcessing arg)))))
-      (.isPresent (.mediaResolution arg))
-        (assoc :mediaResolution
-          (when (.isPresent (.mediaResolution arg))
-            (PartMediaResolution/to-edn (.get (.mediaResolution arg)))))
-      (.isPresent (.spreadsheetMetadata arg))
-        (assoc :spreadsheetMetadata
-          (when (.isPresent (.spreadsheetMetadata arg))
-            (SpreadsheetMetadata/to-edn (.get (.spreadsheetMetadata arg)))))
-      (.isPresent (.videoMetadata arg))
-        (assoc :videoMetadata
-          (when (.isPresent (.videoMetadata arg))
-            (VideoMetadata/to-edn (.get (.videoMetadata arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.audioMetadata arg))
+                  (assoc :audioMetadata
+                    (when (.isPresent (.audioMetadata arg))
+                      (AudioMetadata/to-edn (.get (.audioMetadata arg)))))
+                (.isPresent (.documentMetadata arg))
+                  (assoc :documentMetadata
+                    (when (.isPresent (.documentMetadata arg))
+                      (DocumentMetadata/to-edn (.get (.documentMetadata arg)))))
+                (.isPresent (.fileData arg))
+                  (assoc :fileData
+                    (when (.isPresent (.fileData arg))
+                      (FunctionResponseFileData/to-edn (.get (.fileData arg)))))
+                (.isPresent (.inlineData arg))
+                  (assoc :inlineData
+                    (when (.isPresent (.inlineData arg))
+                      (FunctionResponseBlob/to-edn (.get (.inlineData arg)))))
+                (.isPresent (.mediaProcessing arg))
+                  (assoc :mediaProcessing
+                    (when (.isPresent (.mediaProcessing arg))
+                      (MediaProcessing/to-edn (.get (.mediaProcessing arg)))))
+                (.isPresent (.mediaResolution arg))
+                  (assoc :mediaResolution
+                    (when (.isPresent (.mediaResolution arg))
+                      (PartMediaResolution/to-edn (.get (.mediaResolution
+                                                          arg)))))
+                (.isPresent (.spreadsheetMetadata arg))
+                  (assoc :spreadsheetMetadata
+                    (when (.isPresent (.spreadsheetMetadata arg))
+                      (SpreadsheetMetadata/to-edn (.get (.spreadsheetMetadata
+                                                          arg)))))
+                (.isPresent (.videoMetadata arg))
+                  (assoc :videoMetadata
+                    (when (.isPresent (.videoMetadata arg))
+                      (VideoMetadata/to-edn (.get (.videoMetadata arg))))))]
+      (global/strict! :gcp.genai.types/FunctionResponsePart res :to-edn)
+      res)))
 
 (def schema
   [:map

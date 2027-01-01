@@ -4,13 +4,15 @@
    :file-git-sha "8c3cca49e8cc23466f8cecb59fd8b52cbdfa1877"
    :fqcn "com.google.genai.gaos.models.interactions.ImageURLCitation"
    :gcp.dev/certification
-     {:base-seed 1798405207417
+     {:base-seed 1798637219070
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405207417 :standard 1798405207418 :stress 1798405207419}
+        {:smoke 1798637219070 :standard 1798637219071 :stress 1798637219072}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:00:09.673219310Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.075278666Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions ImageURLCitation
             ImageURLCitation$Builder]))
@@ -30,21 +32,24 @@
 
 (defn to-edn
   [^ImageURLCitation arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/ImageURLCitation
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.imageUrl arg)) (assoc :imageUrl
-                                     (when (.isPresent (.imageUrl arg))
-                                       (.get (.imageUrl arg))))
-      (.isPresent (.title arg))
-        (assoc :title (when (.isPresent (.title arg)) (.get (.title arg))))
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg))
-      (.isPresent (.url arg))
-        (assoc :url (when (.isPresent (.url arg)) (.get (.url arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.imageUrl arg))
+                  (assoc :imageUrl
+                    (when (.isPresent (.imageUrl arg)) (.get (.imageUrl arg))))
+                (.isPresent (.title arg)) (assoc :title
+                                            (when (.isPresent (.title arg))
+                                              (.get (.title arg))))
+                (some->> (.type arg)
+                         (not= ""))
+                  (assoc :type (.type arg))
+                (.isPresent (.url arg)) (assoc :url
+                                          (when (.isPresent (.url arg))
+                                            (.get (.url arg)))))]
+      (global/strict! :gcp.genai.gaos.models.interactions/ImageURLCitation
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

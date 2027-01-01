@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.tasks.v2.OidcToken"
    :gcp.dev/certification
-     {:base-seed 1798409762229
+     {:base-seed 1798637272891
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409762229 :standard 1798409762230 :stress 1798409762231}
+        {:smoke 1798637272891 :standard 1798637272892 :stress 1798637272893}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:16:06.420595901Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:52.894990099Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.tasks.v2 OidcToken OidcToken$Builder]))
 
@@ -29,15 +31,16 @@
 
 (defn to-edn
   [^OidcToken arg]
-  {:post [(global/strict! :gcp.tasks.v2/OidcToken % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getAudience arg)
-               (not= ""))
-        (assoc :audience (.getAudience arg))
-      (some->> (.getServiceAccountEmail arg)
-               (not= ""))
-        (assoc :serviceAccountEmail (.getServiceAccountEmail arg)))))
+    (let [res (cond-> {}
+                (some->> (.getAudience arg)
+                         (not= ""))
+                  (assoc :audience (.getAudience arg))
+                (some->> (.getServiceAccountEmail arg)
+                         (not= ""))
+                  (assoc :serviceAccountEmail (.getServiceAccountEmail arg)))]
+      (global/strict! :gcp.tasks.v2/OidcToken res :to-edn)
+      res)))
 
 (def schema
   [:map

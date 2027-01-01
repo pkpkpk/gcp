@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.PrincipalAccessBoundaryPolicyDetails"
    :gcp.dev/certification
-     {:base-seed 1798407289134
+     {:base-seed 1798637260498
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407289134 :standard 1798407289135 :stress 1798407289136}
+        {:smoke 1798637260498 :standard 1798637260499 :stress 1798637260500}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:34:51.519678697Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:40.517020584Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.iam-policy.v3.PrincipalAccessBoundaryPolicyRule :as
              PrincipalAccessBoundaryPolicyRule])
@@ -36,16 +39,16 @@
 
 (defn to-edn
   [^PrincipalAccessBoundaryPolicyDetails arg]
-  {:post [(global/strict!
-            :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicyDetails
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {:rules (mapv PrincipalAccessBoundaryPolicyRule/to-edn
-                      (.getRulesList arg))}
-      (some->> (.getEnforcementVersion arg)
-               (not= ""))
-        (assoc :enforcementVersion (.getEnforcementVersion arg)))))
+    (let [res (cond-> {:rules (mapv PrincipalAccessBoundaryPolicyRule/to-edn
+                                (.getRulesList arg))}
+                (some->> (.getEnforcementVersion arg)
+                         (not= ""))
+                  (assoc :enforcementVersion (.getEnforcementVersion arg)))]
+      (global/strict! :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicyDetails
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

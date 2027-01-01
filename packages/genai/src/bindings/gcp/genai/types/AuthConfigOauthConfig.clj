@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.AuthConfigOauthConfig"
    :gcp.dev/certification
-     {:base-seed 1798405261155
+     {:base-seed 1798637219568
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405261155 :standard 1798405261156 :stress 1798405261157}
+        {:smoke 1798637219568 :standard 1798637219569 :stress 1798637219570}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:03.294037418Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.572224988Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AuthConfigOauthConfig
             AuthConfigOauthConfig$Builder]))
@@ -29,16 +30,18 @@
 
 (defn to-edn
   [^AuthConfigOauthConfig arg]
-  {:post [(global/strict! :gcp.genai.types/AuthConfigOauthConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.accessToken arg)) (assoc :accessToken
-                                        (when (.isPresent (.accessToken arg))
-                                          (.get (.accessToken arg))))
-      (.isPresent (.serviceAccount arg)) (assoc :serviceAccount
-                                           (when (.isPresent (.serviceAccount
-                                                               arg))
-                                             (.get (.serviceAccount arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.accessToken arg)) (assoc :accessToken
+                                                  (when (.isPresent
+                                                          (.accessToken arg))
+                                                    (.get (.accessToken arg))))
+                (.isPresent (.serviceAccount arg))
+                  (assoc :serviceAccount
+                    (when (.isPresent (.serviceAccount arg))
+                      (.get (.serviceAccount arg)))))]
+      (global/strict! :gcp.genai.types/AuthConfigOauthConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

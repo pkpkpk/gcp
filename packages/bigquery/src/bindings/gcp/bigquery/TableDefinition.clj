@@ -4,13 +4,14 @@
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.TableDefinition"
    :gcp.dev/certification
-     {:base-seed 1798404834348
+     {:base-seed 1798637186825
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404834348 :standard 1798404834349 :stress 1798404834350}
+        {:smoke 1798637186825 :standard 1798637186826 :stress 1798637186827}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:59.680335971Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:28.402461723Z"}}
+  (:refer-clojure :only [case declare defn get let when])
   (:require [gcp.bigquery.ExternalTableDefinition :as ExternalTableDefinition]
             [gcp.bigquery.MaterializedViewDefinition :as
              MaterializedViewDefinition]
@@ -36,15 +37,16 @@
 
 (defn to-edn
   [^TableDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/TableDefinition % :to-edn)]}
   (when arg
-    (case (.name (.getType arg))
-      "SNAPSHOT" (SnapshotTableDefinition/to-edn arg)
-      "EXTERNAL" (ExternalTableDefinition/to-edn arg)
-      "MATERIALIZED_VIEW" (MaterializedViewDefinition/to-edn arg)
-      "TABLE" (StandardTableDefinition/to-edn arg)
-      "VIEW" (ViewDefinition/to-edn arg)
-      "MODEL" (ModelTableDefinition/to-edn arg))))
+    (let [res (case (.name (.getType arg))
+                "SNAPSHOT" (SnapshotTableDefinition/to-edn arg)
+                "EXTERNAL" (ExternalTableDefinition/to-edn arg)
+                "MATERIALIZED_VIEW" (MaterializedViewDefinition/to-edn arg)
+                "TABLE" (StandardTableDefinition/to-edn arg)
+                "VIEW" (ViewDefinition/to-edn arg)
+                "MODEL" (ModelTableDefinition/to-edn arg))]
+      (global/strict! :gcp.bigquery/TableDefinition res :to-edn)
+      res)))
 
 (def schema
   [:or

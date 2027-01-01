@@ -5,13 +5,15 @@
    :file-git-sha "57129235c894855b12d94a2ea15539e924ce7ad5"
    :fqcn "com.google.cloud.secretmanager.v1.RestoreBackupRequest"
    :gcp.dev/certification
-     {:base-seed 1798408919429
+     {:base-seed 1798637266463
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408919429 :standard 1798408919430 :stress 1798408919431}
+        {:smoke 1798637266463 :standard 1798637266464 :stress 1798637266465}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:02:02.300469132Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:46.467927725Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.secretmanager.v1 RestoreBackupRequest
             RestoreBackupRequest$Builder]))
@@ -33,15 +35,16 @@
 
 (defn to-edn
   [^RestoreBackupRequest arg]
-  {:post
-     [(global/strict! :gcp.secretmanager.v1/RestoreBackupRequest % :to-edn)]}
   (when arg
-    (cond-> {:destinationSecretId (.getDestinationSecretId arg),
-             :destinationSecretParent (.getDestinationSecretParent arg),
-             :name (.getName arg)}
-      (some->> (.getKmsKeyName arg)
-               (not= ""))
-        (assoc :kmsKeyName (.getKmsKeyName arg)))))
+    (let [res (cond-> {:destinationSecretId (.getDestinationSecretId arg),
+                       :destinationSecretParent (.getDestinationSecretParent
+                                                  arg),
+                       :name (.getName arg)}
+                (some->> (.getKmsKeyName arg)
+                         (not= ""))
+                  (assoc :kmsKeyName (.getKmsKeyName arg)))]
+      (global/strict! :gcp.secretmanager.v1/RestoreBackupRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

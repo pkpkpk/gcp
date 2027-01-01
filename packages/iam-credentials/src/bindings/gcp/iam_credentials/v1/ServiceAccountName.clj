@@ -4,13 +4,16 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.cloud.iam.credentials.v1.ServiceAccountName"
    :gcp.dev/certification
-     {:base-seed 1798407262525
+     {:base-seed 1798637258953
       :manifest "21899321-1b05-5410-81cc-6cf12d289606"
       :passed-stages
-        {:smoke 1798407262525 :standard 1798407262526 :stress 1798407262527}
+        {:smoke 1798637258953 :standard 1798637258954 :stress 1798637258955}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:34:24.870037298Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:38.959647489Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.iam.credentials.v1 ServiceAccountName
             ServiceAccountName$Builder]))
@@ -28,15 +31,14 @@
 
 (defn to-edn
   [^ServiceAccountName arg]
-  {:post
-     [(global/strict! :gcp.iam-credentials.v1/ServiceAccountName % :to-edn)]}
   (when arg
-    (cond-> {:project (.getProject arg),
-             :serviceAccount (.getServiceAccount arg)}
-      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getFieldValuesMap arg))))))
+    (let [res (cond-> {:project (.getProject arg),
+                       :serviceAccount (.getServiceAccount arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg))))]
+      (global/strict! :gcp.iam-credentials.v1/ServiceAccountName res :to-edn)
+      res)))
 
 (def schema
   [:map

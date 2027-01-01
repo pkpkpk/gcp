@@ -5,13 +5,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.CustomMetadata"
    :gcp.dev/certification
-     {:base-seed 1798405898335
+     {:base-seed 1798637229767
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405898335 :standard 1798405898336 :stress 1798405898337}
+        {:smoke 1798637229767 :standard 1798637229768 :stress 1798637229769}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:11:40.624363297Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:09.785422677Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn float get let some? when])
   (:require [gcp.genai.types.StringList :as StringList]
             [gcp.global :as global])
   (:import [com.google.genai.types CustomMetadata CustomMetadata$Builder]))
@@ -34,21 +35,24 @@
 
 (defn to-edn
   [^CustomMetadata arg]
-  {:post [(global/strict! :gcp.genai.types/CustomMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.key arg))
-        (assoc :key (when (.isPresent (.key arg)) (.get (.key arg))))
-      (.isPresent (.numericValue arg)) (assoc :numericValue
-                                         (when (.isPresent (.numericValue arg))
-                                           (.get (.numericValue arg))))
-      (.isPresent (.stringListValue arg))
-        (assoc :stringListValue
-          (when (.isPresent (.stringListValue arg))
-            (StringList/to-edn (.get (.stringListValue arg)))))
-      (.isPresent (.stringValue arg)) (assoc :stringValue
-                                        (when (.isPresent (.stringValue arg))
-                                          (.get (.stringValue arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.key arg))
+                  (assoc :key (when (.isPresent (.key arg)) (.get (.key arg))))
+                (.isPresent (.numericValue arg))
+                  (assoc :numericValue
+                    (when (.isPresent (.numericValue arg))
+                      (.get (.numericValue arg))))
+                (.isPresent (.stringListValue arg))
+                  (assoc :stringListValue
+                    (when (.isPresent (.stringListValue arg))
+                      (StringList/to-edn (.get (.stringListValue arg)))))
+                (.isPresent (.stringValue arg))
+                  (assoc :stringValue
+                    (when (.isPresent (.stringValue arg))
+                      (.get (.stringValue arg)))))]
+      (global/strict! :gcp.genai.types/CustomMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

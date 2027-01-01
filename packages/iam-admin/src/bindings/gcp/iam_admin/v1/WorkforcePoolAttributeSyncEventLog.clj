@@ -5,13 +5,15 @@
    :file-git-sha "efb34974e8a6525d246ba6d83468498d57654404"
    :fqcn "com.google.iam.admin.v1.WorkforcePoolAttributeSyncEventLog"
    :gcp.dev/certification
-     {:base-seed 1798407121558
+     {:base-seed 1798637256988
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798407121558 :standard 1798407121559 :stress 1798407121560}
+        {:smoke 1798637256988 :standard 1798637256989 :stress 1798637256990}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:32:03.958743575Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:36.992507574Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 WorkforcePoolAttributeSyncEventLog
             WorkforcePoolAttributeSyncEventLog$Builder]))
@@ -32,20 +34,21 @@
 
 (defn to-edn
   [^WorkforcePoolAttributeSyncEventLog arg]
-  {:post [(global/strict! :gcp.iam-admin.v1/WorkforcePoolAttributeSyncEventLog
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getFailureReason arg)
-               (not= ""))
-        (assoc :failureReason (.getFailureReason arg))
-      (some->> (.getMessage arg)
-               (not= ""))
-        (assoc :message (.getMessage arg))
-      (some->> (.getSubject arg)
-               (not= ""))
-        (assoc :subject (.getSubject arg)))))
+    (let [res (cond-> {}
+                (some->> (.getFailureReason arg)
+                         (not= ""))
+                  (assoc :failureReason (.getFailureReason arg))
+                (some->> (.getMessage arg)
+                         (not= ""))
+                  (assoc :message (.getMessage arg))
+                (some->> (.getSubject arg)
+                         (not= ""))
+                  (assoc :subject (.getSubject arg)))]
+      (global/strict! :gcp.iam-admin.v1/WorkforcePoolAttributeSyncEventLog
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

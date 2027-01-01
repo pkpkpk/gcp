@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.BinaryAuthorization"
    :gcp.dev/certification
-     {:base-seed 1798408244366
+     {:base-seed 1798637206173
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408244366 :standard 1798408244367 :stress 1798408244368}
+        {:smoke 1798637206173 :standard 1798637206174 :stress 1798637206175}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:50:47.019814575Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.193123569Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 BinaryAuthorization
             BinaryAuthorization$BinauthzMethodCase
@@ -40,17 +43,19 @@
 
 (defn to-edn
   [^BinaryAuthorization arg]
-  {:post [(global/strict! :gcp.run.v2/BinaryAuthorization % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (some->> (.getBreakglassJustification arg)
-                         (not= ""))
-                  (assoc :breakglassJustification
-                    (.getBreakglassJustification arg)))
-          res (case (.name (.getBinauthzMethodCase arg))
-                "POLICY" (assoc res :policy (.getPolicy arg))
-                "USE_DEFAULT" (assoc res :useDefault (.getUseDefault arg))
+    (let [res (let [res (cond-> {}
+                          (some->> (.getBreakglassJustification arg)
+                                   (not= ""))
+                            (assoc :breakglassJustification
+                              (.getBreakglassJustification arg)))
+                    res (case (.name (.getBinauthzMethodCase arg))
+                          "POLICY" (assoc res :policy (.getPolicy arg))
+                          "USE_DEFAULT" (assoc res
+                                          :useDefault (.getUseDefault arg))
+                          res)]
                 res)]
+      (global/strict! :gcp.run.v2/BinaryAuthorization res :to-edn)
       res)))
 
 (def schema

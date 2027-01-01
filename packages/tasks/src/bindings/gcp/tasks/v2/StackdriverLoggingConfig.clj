@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.tasks.v2.StackdriverLoggingConfig"
    :gcp.dev/certification
-     {:base-seed 1798409820385
+     {:base-seed 1798637273798
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409820385 :standard 1798409820386 :stress 1798409820387}
+        {:smoke 1798637273798 :standard 1798637273799 :stress 1798637273800}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:17:03.934766987Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:53.800628755Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn double get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.tasks.v2 StackdriverLoggingConfig
             StackdriverLoggingConfig$Builder]))
@@ -28,10 +29,12 @@
 
 (defn to-edn
   [^StackdriverLoggingConfig arg]
-  {:post [(global/strict! :gcp.tasks.v2/StackdriverLoggingConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getSamplingRatio arg) (assoc :samplingRatio (.getSamplingRatio arg)))))
+    (let [res (cond-> {}
+                (.getSamplingRatio arg) (assoc :samplingRatio
+                                          (.getSamplingRatio arg)))]
+      (global/strict! :gcp.tasks.v2/StackdriverLoggingConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

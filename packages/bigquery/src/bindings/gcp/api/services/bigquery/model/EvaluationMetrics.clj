@@ -5,13 +5,14 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.EvaluationMetrics"
    :gcp.dev/certification
-     {:base-seed 1798404914530
+     {:base-seed 1798637194698
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404914530 :standard 1798404914531 :stress 1798404914532}
+        {:smoke 1798637194698 :standard 1798637194699 :stress 1798637194700}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:16.337164737Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.724592412Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require
     [gcp.api.services.bigquery.model.ArimaForecastingMetrics :as
      ArimaForecastingMetrics]
@@ -69,34 +70,37 @@
 
 (defn to-edn
   [^EvaluationMetrics arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/EvaluationMetrics
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getArimaForecastingMetrics arg) (assoc :arimaForecastingMetrics
-                                          (ArimaForecastingMetrics/to-edn
-                                            (.getArimaForecastingMetrics arg)))
-      (.getBinaryClassificationMetrics arg)
-        (assoc :binaryClassificationMetrics
-          (BinaryClassificationMetrics/to-edn (.getBinaryClassificationMetrics
-                                                arg)))
-      (.getClusteringMetrics arg) (assoc :clusteringMetrics
-                                    (ClusteringMetrics/to-edn
-                                      (.getClusteringMetrics arg)))
-      (.getDimensionalityReductionMetrics arg)
-        (assoc :dimensionalityReductionMetrics
-          (DimensionalityReductionMetrics/to-edn
-            (.getDimensionalityReductionMetrics arg)))
-      (.getMultiClassClassificationMetrics arg)
-        (assoc :multiClassClassificationMetrics
-          (MultiClassClassificationMetrics/to-edn
-            (.getMultiClassClassificationMetrics arg)))
-      (.getRankingMetrics arg)
-        (assoc :rankingMetrics (RankingMetrics/to-edn (.getRankingMetrics arg)))
-      (.getRegressionMetrics arg) (assoc :regressionMetrics
-                                    (RegressionMetrics/to-edn
-                                      (.getRegressionMetrics arg))))))
+    (let [res (cond-> {}
+                (.getArimaForecastingMetrics arg)
+                  (assoc :arimaForecastingMetrics
+                    (ArimaForecastingMetrics/to-edn (.getArimaForecastingMetrics
+                                                      arg)))
+                (.getBinaryClassificationMetrics arg)
+                  (assoc :binaryClassificationMetrics
+                    (BinaryClassificationMetrics/to-edn
+                      (.getBinaryClassificationMetrics arg)))
+                (.getClusteringMetrics arg) (assoc :clusteringMetrics
+                                              (ClusteringMetrics/to-edn
+                                                (.getClusteringMetrics arg)))
+                (.getDimensionalityReductionMetrics arg)
+                  (assoc :dimensionalityReductionMetrics
+                    (DimensionalityReductionMetrics/to-edn
+                      (.getDimensionalityReductionMetrics arg)))
+                (.getMultiClassClassificationMetrics arg)
+                  (assoc :multiClassClassificationMetrics
+                    (MultiClassClassificationMetrics/to-edn
+                      (.getMultiClassClassificationMetrics arg)))
+                (.getRankingMetrics arg) (assoc :rankingMetrics
+                                           (RankingMetrics/to-edn
+                                             (.getRankingMetrics arg)))
+                (.getRegressionMetrics arg) (assoc :regressionMetrics
+                                              (RegressionMetrics/to-edn
+                                                (.getRegressionMetrics arg))))]
+      (global/strict! :gcp.api.services.bigquery.model/EvaluationMetrics
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

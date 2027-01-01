@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.OperationMetadata"
    :gcp.dev/certification
-     {:base-seed 1798407294327
+     {:base-seed 1798637260604
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407294327 :standard 1798407294328 :stress 1798407294329}
+        {:smoke 1798637260604 :standard 1798637260605 :stress 1798637260606}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:34:56.662214942Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:40.610902337Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.iam.v3 OperationMetadata OperationMetadata$Builder]
@@ -40,27 +42,29 @@
 
 (defn to-edn
   [^OperationMetadata arg]
-  {:post [(global/strict! :gcp.iam-policy.v3/OperationMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getApiVersion arg)
-               (not= ""))
-        (assoc :apiVersion (.getApiVersion arg))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (.hasEndTime arg) (assoc :endTime
-                          (protobuf/Timestamp-to-edn (.getEndTime arg)))
-      (.getRequestedCancellation arg) (assoc :requestedCancellation
-                                        (.getRequestedCancellation arg))
-      (some->> (.getStatusMessage arg)
-               (not= ""))
-        (assoc :statusMessage (.getStatusMessage arg))
-      (some->> (.getTarget arg)
-               (not= ""))
-        (assoc :target (.getTarget arg))
-      (some->> (.getVerb arg)
-               (not= ""))
-        (assoc :verb (.getVerb arg)))))
+    (let [res (cond-> {}
+                (some->> (.getApiVersion arg)
+                         (not= ""))
+                  (assoc :apiVersion (.getApiVersion arg))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (.hasEndTime arg)
+                  (assoc :endTime (protobuf/Timestamp-to-edn (.getEndTime arg)))
+                (.getRequestedCancellation arg)
+                  (assoc :requestedCancellation (.getRequestedCancellation arg))
+                (some->> (.getStatusMessage arg)
+                         (not= ""))
+                  (assoc :statusMessage (.getStatusMessage arg))
+                (some->> (.getTarget arg)
+                         (not= ""))
+                  (assoc :target (.getTarget arg))
+                (some->> (.getVerb arg)
+                         (not= ""))
+                  (assoc :verb (.getVerb arg)))]
+      (global/strict! :gcp.iam-policy.v3/OperationMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

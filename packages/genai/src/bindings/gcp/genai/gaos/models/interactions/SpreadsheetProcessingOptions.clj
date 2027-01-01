@@ -4,13 +4,15 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.SpreadsheetProcessingOptions"
    :gcp.dev/certification
-     {:base-seed 1798406209839
+     {:base-seed 1798637238830
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406209839 :standard 1798406209840 :stress 1798406209841}
+        {:smoke 1798637238830 :standard 1798637238831 :stress 1798637238832}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:16:52.313117922Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:18.834340981Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv seq some? when])
   (:require
     [gcp.genai.gaos.models.interactions.SpreadsheetProcessingOptionsContentLayer
      :as SpreadsheetProcessingOptionsContentLayer]
@@ -39,23 +41,26 @@
 
 (defn to-edn
   [^SpreadsheetProcessingOptions arg]
-  {:post [(global/strict!
-            :gcp.genai.gaos.models.interactions/SpreadsheetProcessingOptions
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.contentLayers arg))
-        (assoc :contentLayers
-          (when (.isPresent (.contentLayers arg))
-            (mapv SpreadsheetProcessingOptionsContentLayer/to-edn
-              (.get (.contentLayers arg)))))
-      (.isPresent (.sheetIndex arg)) (assoc :sheetIndex
-                                       (when (.isPresent (.sheetIndex arg))
-                                         (.get (.sheetIndex arg))))
-      (.isPresent (.visibleCells arg)) (assoc :visibleCells
-                                         (when (.isPresent (.visibleCells arg))
-                                           (.get (.visibleCells arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.contentLayers arg))
+                  (assoc :contentLayers
+                    (when (.isPresent (.contentLayers arg))
+                      (mapv SpreadsheetProcessingOptionsContentLayer/to-edn
+                        (.get (.contentLayers arg)))))
+                (.isPresent (.sheetIndex arg)) (assoc :sheetIndex
+                                                 (when (.isPresent (.sheetIndex
+                                                                     arg))
+                                                   (.get (.sheetIndex arg))))
+                (.isPresent (.visibleCells arg))
+                  (assoc :visibleCells
+                    (when (.isPresent (.visibleCells arg))
+                      (.get (.visibleCells arg)))))]
+      (global/strict!
+        :gcp.genai.gaos.models.interactions/SpreadsheetProcessingOptions
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:map

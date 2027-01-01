@@ -5,13 +5,16 @@
    :file-git-sha "3608a7545e1fa9b1094ae19c3397e292e4d43982"
    :fqcn "com.google.cloud.run.v2.Revision"
    :gcp.dev/certification
-     {:base-seed 1798408405238
+     {:base-seed 1798637209787
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408405238 :standard 1798408405239 :stress 1798408405240}
+        {:smoke 1798637209787 :standard 1798637209788 :stress 1798637209789}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:53:28.236081254Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:50.028450929Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let long mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.AmbientNetworking :as AmbientNetworking]
@@ -42,9 +45,8 @@
                              (AmbientNetworking/from-edn
                                (get arg :ambientNetworking))))
     (when (seq (get arg :annotations))
-      (.putAllAnnotations
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :annotations))))
+      (.putAllAnnotations builder
+                          (global/stringify-keys (get arg :annotations))))
     (when (some? (get arg :client)) (.setClient builder (get arg :client)))
     (when (some? (get arg :clientVersion))
       (.setClientVersion builder (get arg :clientVersion)))
@@ -90,9 +92,7 @@
       (.setGpuZonalRedundancyDisabled builder
                                       (get arg :gpuZonalRedundancyDisabled)))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :launchStage))
       (.setLaunchStage builder (LaunchStage/valueOf (get arg :launchStage))))
     (when (some? (get arg :logUri)) (.setLogUri builder (get arg :logUri)))
@@ -144,104 +144,119 @@
 
 (defn to-edn
   [^Revision arg]
-  {:post [(global/strict! :gcp.run.v2/Revision % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasAmbientNetworking arg) (assoc :ambientNetworking
-                                    (AmbientNetworking/to-edn
-                                      (.getAmbientNetworking arg)))
-      (seq (.getAnnotationsMap arg))
-        (assoc :annotations
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getAnnotationsMap arg)))
-      (some->> (.getClient arg)
-               (not= ""))
-        (assoc :client (.getClient arg))
-      (some->> (.getClientVersion arg)
-               (not= ""))
-        (assoc :clientVersion (.getClientVersion arg))
-      (seq (.getConditionsList arg))
-        (assoc :conditions (mapv Condition/to-edn (.getConditionsList arg)))
-      (seq (.getContainerStatusesList arg))
-        (assoc :containerStatuses
-          (mapv ContainerStatus/to-edn (.getContainerStatusesList arg)))
-      (seq (.getContainersList arg))
-        (assoc :containers (mapv Container/to-edn (.getContainersList arg)))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (some->> (.getCreator arg)
-               (not= ""))
-        (assoc :creator (.getCreator arg))
-      (.hasDeleteTime arg) (assoc :deleteTime
-                             (protobuf/Timestamp-to-edn (.getDeleteTime arg)))
-      (some->> (.getEncryptionKey arg)
-               (not= ""))
-        (assoc :encryptionKey (.getEncryptionKey arg))
-      (.getEncryptionKeyRevocationAction arg)
-        (assoc :encryptionKeyRevocationAction
-          (.name (.getEncryptionKeyRevocationAction arg)))
-      (.hasEncryptionKeyShutdownDuration arg)
-        (assoc :encryptionKeyShutdownDuration
-          (protobuf/Duration-to-edn (.getEncryptionKeyShutdownDuration arg)))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.getExecutionEnvironment arg) (assoc :executionEnvironment
-                                       (.name (.getExecutionEnvironment arg)))
-      (.hasExpireTime arg) (assoc :expireTime
-                             (protobuf/Timestamp-to-edn (.getExpireTime arg)))
-      (.getGeneration arg) (assoc :generation (.getGeneration arg))
-      (.hasGpuZonalRedundancyDisabled arg)
-        (assoc :gpuZonalRedundancyDisabled (.getGpuZonalRedundancyDisabled arg))
-      (seq (.getLabelsMap arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabelsMap arg)))
-      (.getLaunchStage arg) (assoc :launchStage (.name (.getLaunchStage arg)))
-      (some->> (.getLogUri arg)
-               (not= ""))
-        (assoc :logUri (.getLogUri arg))
-      (.getMaxInstanceRequestConcurrency arg)
-        (assoc :maxInstanceRequestConcurrency
-          (.getMaxInstanceRequestConcurrency arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.hasNodeSelector arg) (assoc :nodeSelector
-                               (NodeSelector/to-edn (.getNodeSelector arg)))
-      (.getObservedGeneration arg) (assoc :observedGeneration
-                                     (.getObservedGeneration arg))
-      (.getReconciling arg) (assoc :reconciling (.getReconciling arg))
-      (.hasSandboxes arg) (assoc :sandboxes
-                            (SandboxConfiguration/to-edn (.getSandboxes arg)))
-      (.getSatisfiesPzs arg) (assoc :satisfiesPzs (.getSatisfiesPzs arg))
-      (.hasScaling arg) (assoc :scaling
-                          (RevisionScaling/to-edn (.getScaling arg)))
-      (.hasScalingStatus arg) (assoc :scalingStatus
-                                (RevisionScalingStatus/to-edn (.getScalingStatus
-                                                                arg)))
-      (some->> (.getService arg)
-               (not= ""))
-        (assoc :service (.getService arg))
-      (some->> (.getServiceAccount arg)
-               (not= ""))
-        (assoc :serviceAccount (.getServiceAccount arg))
-      (.hasServiceMesh arg) (assoc :serviceMesh
-                              (ServiceMesh/to-edn (.getServiceMesh arg)))
-      (.getSessionAffinity arg) (assoc :sessionAffinity
-                                  (.getSessionAffinity arg))
-      (.hasTimeout arg) (assoc :timeout
-                          (protobuf/Duration-to-edn (.getTimeout arg)))
-      (some->> (.getUid arg)
-               (not= ""))
-        (assoc :uid (.getUid arg))
-      (.hasUpdateTime arg) (assoc :updateTime
-                             (protobuf/Timestamp-to-edn (.getUpdateTime arg)))
-      (seq (.getVolumesList arg)) (assoc :volumes
-                                    (mapv Volume/to-edn (.getVolumesList arg)))
-      (.hasVpcAccess arg) (assoc :vpcAccess
-                            (VpcAccess/to-edn (.getVpcAccess arg)))
-      (.hasWorkloadIdentityConfig arg) (assoc :workloadIdentityConfig
-                                         (WorkloadIdentityConfig/to-edn
-                                           (.getWorkloadIdentityConfig arg))))))
+    (let [res
+            (cond-> {}
+              (.hasAmbientNetworking arg) (assoc :ambientNetworking
+                                            (AmbientNetworking/to-edn
+                                              (.getAmbientNetworking arg)))
+              (seq (.getAnnotationsMap arg)) (assoc :annotations
+                                               (global/keywordize-keys
+                                                 (.getAnnotationsMap arg)))
+              (some->> (.getClient arg)
+                       (not= ""))
+                (assoc :client (.getClient arg))
+              (some->> (.getClientVersion arg)
+                       (not= ""))
+                (assoc :clientVersion (.getClientVersion arg))
+              (seq (.getConditionsList arg)) (assoc :conditions
+                                               (mapv Condition/to-edn
+                                                 (.getConditionsList arg)))
+              (seq (.getContainerStatusesList arg))
+                (assoc :containerStatuses
+                  (mapv ContainerStatus/to-edn (.getContainerStatusesList arg)))
+              (seq (.getContainersList arg)) (assoc :containers
+                                               (mapv Container/to-edn
+                                                 (.getContainersList arg)))
+              (.hasCreateTime arg) (assoc :createTime
+                                     (protobuf/Timestamp-to-edn (.getCreateTime
+                                                                  arg)))
+              (some->> (.getCreator arg)
+                       (not= ""))
+                (assoc :creator (.getCreator arg))
+              (.hasDeleteTime arg) (assoc :deleteTime
+                                     (protobuf/Timestamp-to-edn (.getDeleteTime
+                                                                  arg)))
+              (some->> (.getEncryptionKey arg)
+                       (not= ""))
+                (assoc :encryptionKey (.getEncryptionKey arg))
+              (.getEncryptionKeyRevocationAction arg)
+                (assoc :encryptionKeyRevocationAction
+                  (.name (.getEncryptionKeyRevocationAction arg)))
+              (.hasEncryptionKeyShutdownDuration arg)
+                (assoc :encryptionKeyShutdownDuration
+                  (protobuf/Duration-to-edn (.getEncryptionKeyShutdownDuration
+                                              arg)))
+              (some->> (.getEtag arg)
+                       (not= ""))
+                (assoc :etag (.getEtag arg))
+              (.getExecutionEnvironment arg) (assoc :executionEnvironment
+                                               (.name (.getExecutionEnvironment
+                                                        arg)))
+              (.hasExpireTime arg) (assoc :expireTime
+                                     (protobuf/Timestamp-to-edn (.getExpireTime
+                                                                  arg)))
+              (.getGeneration arg) (assoc :generation (.getGeneration arg))
+              (.hasGpuZonalRedundancyDisabled arg)
+                (assoc :gpuZonalRedundancyDisabled
+                  (.getGpuZonalRedundancyDisabled arg))
+              (seq (.getLabelsMap arg))
+                (assoc :labels (global/keywordize-keys (.getLabelsMap arg)))
+              (.getLaunchStage arg) (assoc :launchStage
+                                      (.name (.getLaunchStage arg)))
+              (some->> (.getLogUri arg)
+                       (not= ""))
+                (assoc :logUri (.getLogUri arg))
+              (.getMaxInstanceRequestConcurrency arg)
+                (assoc :maxInstanceRequestConcurrency
+                  (.getMaxInstanceRequestConcurrency arg))
+              (some->> (.getName arg)
+                       (not= ""))
+                (assoc :name (.getName arg))
+              (.hasNodeSelector arg) (assoc :nodeSelector
+                                       (NodeSelector/to-edn (.getNodeSelector
+                                                              arg)))
+              (.getObservedGeneration arg) (assoc :observedGeneration
+                                             (.getObservedGeneration arg))
+              (.getReconciling arg) (assoc :reconciling (.getReconciling arg))
+              (.hasSandboxes arg) (assoc :sandboxes
+                                    (SandboxConfiguration/to-edn (.getSandboxes
+                                                                   arg)))
+              (.getSatisfiesPzs arg) (assoc :satisfiesPzs
+                                       (.getSatisfiesPzs arg))
+              (.hasScaling arg) (assoc :scaling
+                                  (RevisionScaling/to-edn (.getScaling arg)))
+              (.hasScalingStatus arg) (assoc :scalingStatus
+                                        (RevisionScalingStatus/to-edn
+                                          (.getScalingStatus arg)))
+              (some->> (.getService arg)
+                       (not= ""))
+                (assoc :service (.getService arg))
+              (some->> (.getServiceAccount arg)
+                       (not= ""))
+                (assoc :serviceAccount (.getServiceAccount arg))
+              (.hasServiceMesh arg)
+                (assoc :serviceMesh (ServiceMesh/to-edn (.getServiceMesh arg)))
+              (.getSessionAffinity arg) (assoc :sessionAffinity
+                                          (.getSessionAffinity arg))
+              (.hasTimeout arg) (assoc :timeout
+                                  (protobuf/Duration-to-edn (.getTimeout arg)))
+              (some->> (.getUid arg)
+                       (not= ""))
+                (assoc :uid (.getUid arg))
+              (.hasUpdateTime arg) (assoc :updateTime
+                                     (protobuf/Timestamp-to-edn (.getUpdateTime
+                                                                  arg)))
+              (seq (.getVolumesList arg))
+                (assoc :volumes (mapv Volume/to-edn (.getVolumesList arg)))
+              (.hasVpcAccess arg) (assoc :vpcAccess
+                                    (VpcAccess/to-edn (.getVpcAccess arg)))
+              (.hasWorkloadIdentityConfig arg) (assoc :workloadIdentityConfig
+                                                 (WorkloadIdentityConfig/to-edn
+                                                   (.getWorkloadIdentityConfig
+                                                     arg))))]
+      (global/strict! :gcp.run.v2/Revision res :to-edn)
+      res)))
 
 (def schema
   [:map

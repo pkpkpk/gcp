@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.VertexRagStoreRagResource"
    :gcp.dev/certification
-     {:base-seed 1798405305331
+     {:base-seed 1798637220040
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405305331 :standard 1798405305332 :stress 1798405305333}
+        {:smoke 1798637220040 :standard 1798637220041 :stress 1798637220042}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:47.476008999Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.044847721Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types VertexRagStoreRagResource
             VertexRagStoreRagResource$Builder]))
@@ -30,16 +31,18 @@
 
 (defn to-edn
   [^VertexRagStoreRagResource arg]
-  {:post
-     [(global/strict! :gcp.genai.types/VertexRagStoreRagResource % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.ragCorpus arg)) (assoc :ragCorpus
-                                      (when (.isPresent (.ragCorpus arg))
-                                        (.get (.ragCorpus arg))))
-      (.isPresent (.ragFileIds arg)) (assoc :ragFileIds
-                                       (when (.isPresent (.ragFileIds arg))
-                                         (seq (.get (.ragFileIds arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.ragCorpus arg)) (assoc :ragCorpus
+                                                (when (.isPresent (.ragCorpus
+                                                                    arg))
+                                                  (.get (.ragCorpus arg))))
+                (.isPresent (.ragFileIds arg))
+                  (assoc :ragFileIds
+                    (when (.isPresent (.ragFileIds arg))
+                      (seq (.get (.ragFileIds arg))))))]
+      (global/strict! :gcp.genai.types/VertexRagStoreRagResource res :to-edn)
+      res)))
 
 (def schema
   [:map

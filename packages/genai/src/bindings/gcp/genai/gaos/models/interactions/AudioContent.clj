@@ -4,13 +4,16 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.AudioContent"
    :gcp.dev/certification
-     {:base-seed 1798406191271
+     {:base-seed 1798637238702
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406191271 :standard 1798406191272 :stress 1798406191273}
+        {:smoke 1798637238702 :standard 1798637238703 :stress 1798637238704}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:16:33.740328673Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:18.713621289Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.genai.gaos.models.interactions.AudioContentMimeType :as
              AudioContentMimeType]
             [gcp.genai.gaos.models.interactions.AudioProcessing :as
@@ -41,32 +44,35 @@
 
 (defn to-edn
   [^AudioContent arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/AudioContent
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.channels arg)) (assoc :channels
-                                     (when (.isPresent (.channels arg))
-                                       (.get (.channels arg))))
-      (.isPresent (.data arg))
-        (assoc :data (when (.isPresent (.data arg)) (.get (.data arg))))
-      (.isPresent (.mimeType arg)) (assoc :mimeType
-                                     (when (.isPresent (.mimeType arg))
-                                       (AudioContentMimeType/to-edn
-                                         (.get (.mimeType arg)))))
-      (.isPresent (.processing arg)) (assoc :processing
-                                       (when (.isPresent (.processing arg))
-                                         (AudioProcessing/to-edn
-                                           (.get (.processing arg)))))
-      (.isPresent (.sampleRate arg)) (assoc :sampleRate
-                                       (when (.isPresent (.sampleRate arg))
-                                         (.get (.sampleRate arg))))
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg))
-      (.isPresent (.uri arg))
-        (assoc :uri (when (.isPresent (.uri arg)) (.get (.uri arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.channels arg)) (assoc :channels
+                                             (when (.isPresent (.channels arg))
+                                               (.get (.channels arg))))
+              (.isPresent (.data arg))
+                (assoc :data (when (.isPresent (.data arg)) (.get (.data arg))))
+              (.isPresent (.mimeType arg)) (assoc :mimeType
+                                             (when (.isPresent (.mimeType arg))
+                                               (AudioContentMimeType/to-edn
+                                                 (.get (.mimeType arg)))))
+              (.isPresent (.processing arg))
+                (assoc :processing
+                  (when (.isPresent (.processing arg))
+                    (AudioProcessing/to-edn (.get (.processing arg)))))
+              (.isPresent (.sampleRate arg)) (assoc :sampleRate
+                                               (when (.isPresent (.sampleRate
+                                                                   arg))
+                                                 (.get (.sampleRate arg))))
+              (some->> (.type arg)
+                       (not= ""))
+                (assoc :type (.type arg))
+              (.isPresent (.uri arg))
+                (assoc :uri (when (.isPresent (.uri arg)) (.get (.uri arg)))))]
+      (global/strict! :gcp.genai.gaos.models.interactions/AudioContent
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

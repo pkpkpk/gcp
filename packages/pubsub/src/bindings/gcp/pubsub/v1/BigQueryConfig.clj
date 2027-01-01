@@ -5,13 +5,15 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.BigQueryConfig"
    :gcp.dev/certification
-     {:base-seed 1798407679135
+     {:base-seed 1798637203052
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407679135 :standard 1798407679136 :stress 1798407679137}
+        {:smoke 1798637203052 :standard 1798637203053 :stress 1798637203054}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:41:30.580488634Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:43.057684996Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 BigQueryConfig BigQueryConfig$Builder
             BigQueryConfig$State]))
@@ -49,21 +51,25 @@
 
 (defn to-edn
   [^BigQueryConfig arg]
-  {:post [(global/strict! :gcp.pubsub.v1/BigQueryConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getDropUnknownFields arg) (assoc :dropUnknownFields
-                                    (.getDropUnknownFields arg))
-      (some->> (.getServiceAccountEmail arg)
-               (not= ""))
-        (assoc :serviceAccountEmail (.getServiceAccountEmail arg))
-      (.getState arg) (assoc :state (.name (.getState arg)))
-      (some->> (.getTable arg)
-               (not= ""))
-        (assoc :table (.getTable arg))
-      (.getUseTableSchema arg) (assoc :useTableSchema (.getUseTableSchema arg))
-      (.getUseTopicSchema arg) (assoc :useTopicSchema (.getUseTopicSchema arg))
-      (.getWriteMetadata arg) (assoc :writeMetadata (.getWriteMetadata arg)))))
+    (let [res (cond-> {}
+                (.getDropUnknownFields arg) (assoc :dropUnknownFields
+                                              (.getDropUnknownFields arg))
+                (some->> (.getServiceAccountEmail arg)
+                         (not= ""))
+                  (assoc :serviceAccountEmail (.getServiceAccountEmail arg))
+                (.getState arg) (assoc :state (.name (.getState arg)))
+                (some->> (.getTable arg)
+                         (not= ""))
+                  (assoc :table (.getTable arg))
+                (.getUseTableSchema arg) (assoc :useTableSchema
+                                           (.getUseTableSchema arg))
+                (.getUseTopicSchema arg) (assoc :useTopicSchema
+                                           (.getUseTopicSchema arg))
+                (.getWriteMetadata arg) (assoc :writeMetadata
+                                          (.getWriteMetadata arg)))]
+      (global/strict! :gcp.pubsub.v1/BigQueryConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,15 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.VolumeMount"
    :gcp.dev/certification
-     {:base-seed 1798408297621
+     {:base-seed 1798637206863
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408297621 :standard 1798408297622 :stress 1798408297623}
+        {:smoke 1798637206863 :standard 1798637206864 :stress 1798637206865}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:51:40.225506491Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.867803359Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 VolumeMount VolumeMount$Builder]))
 
@@ -29,12 +31,13 @@
 
 (defn to-edn
   [^VolumeMount arg]
-  {:post [(global/strict! :gcp.run.v2/VolumeMount % :to-edn)]}
   (when arg
-    (cond-> {:mountPath (.getMountPath arg), :name (.getName arg)}
-      (some->> (.getSubPath arg)
-               (not= ""))
-        (assoc :subPath (.getSubPath arg)))))
+    (let [res (cond-> {:mountPath (.getMountPath arg), :name (.getName arg)}
+                (some->> (.getSubPath arg)
+                         (not= ""))
+                  (assoc :subPath (.getSubPath arg)))]
+      (global/strict! :gcp.run.v2/VolumeMount res :to-edn)
+      res)))
 
 (def schema
   [:map

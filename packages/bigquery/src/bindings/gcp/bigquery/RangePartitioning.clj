@@ -4,13 +4,16 @@
    :file-git-sha "038c3454011ecff892bd44471e16f184b9f05ce8"
    :fqcn "com.google.cloud.bigquery.RangePartitioning"
    :gcp.dev/certification
-     {:base-seed 1798404790244
+     {:base-seed 1798637183580
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404790244 :standard 1798404790245 :stress 1798404790246}
+        {:smoke 1798637183580 :standard 1798637183581 :stress 1798637183582}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:11.574490322Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:23.585304473Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery RangePartitioning
             RangePartitioning$Builder RangePartitioning$Range
@@ -70,13 +73,14 @@
 
 (defn to-edn
   [^RangePartitioning arg]
-  {:post [(global/strict! :gcp.bigquery/RangePartitioning % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getField arg)
-               (not= ""))
-        (assoc :field (.getField arg))
-      (.getRange arg) (assoc :range (Range-to-edn (.getRange arg))))))
+    (let [res (cond-> {}
+                (some->> (.getField arg)
+                         (not= ""))
+                  (assoc :field (.getField arg))
+                (.getRange arg) (assoc :range (Range-to-edn (.getRange arg))))]
+      (global/strict! :gcp.bigquery/RangePartitioning res :to-edn)
+      res)))
 
 (def schema
   [:map

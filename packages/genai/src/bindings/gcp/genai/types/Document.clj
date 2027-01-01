@@ -4,13 +4,16 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.Document"
    :gcp.dev/certification
-     {:base-seed 1798406549376
+     {:base-seed 1798637245754
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406549376 :standard 1798406549377 :stress 1798406549378}
+        {:smoke 1798637245754 :standard 1798637245755 :stress 1798637245756}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:22:31.877136340Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:25.781922895Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get instance? let long mapv seq
+                   some? when])
   (:require [gcp.genai.types.CustomMetadata :as CustomMetadata]
             [gcp.genai.types.DocumentState :as DocumentState]
             [gcp.global :as global])
@@ -48,33 +51,39 @@
 
 (defn to-edn
   [^Document arg]
-  {:post [(global/strict! :gcp.genai.types/Document % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.createTime arg)) (assoc :createTime
-                                       (when (.isPresent (.createTime arg))
-                                         (.get (.createTime arg))))
-      (.isPresent (.customMetadata arg))
-        (assoc :customMetadata
-          (when (.isPresent (.customMetadata arg))
-            (mapv CustomMetadata/to-edn (.get (.customMetadata arg)))))
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.mimeType arg)) (assoc :mimeType
-                                     (when (.isPresent (.mimeType arg))
-                                       (.get (.mimeType arg))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
-      (.isPresent (.sizeBytes arg)) (assoc :sizeBytes
-                                      (when (.isPresent (.sizeBytes arg))
-                                        (.get (.sizeBytes arg))))
-      (.isPresent (.state arg)) (assoc :state
-                                  (when (.isPresent (.state arg))
-                                    (DocumentState/to-edn (.get (.state arg)))))
-      (.isPresent (.updateTime arg)) (assoc :updateTime
-                                       (when (.isPresent (.updateTime arg))
-                                         (.get (.updateTime arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.createTime arg)) (assoc :createTime
+                                               (when (.isPresent (.createTime
+                                                                   arg))
+                                                 (.get (.createTime arg))))
+              (.isPresent (.customMetadata arg))
+                (assoc :customMetadata
+                  (when (.isPresent (.customMetadata arg))
+                    (mapv CustomMetadata/to-edn (.get (.customMetadata arg)))))
+              (.isPresent (.displayName arg)) (assoc :displayName
+                                                (when (.isPresent (.displayName
+                                                                    arg))
+                                                  (.get (.displayName arg))))
+              (.isPresent (.mimeType arg)) (assoc :mimeType
+                                             (when (.isPresent (.mimeType arg))
+                                               (.get (.mimeType arg))))
+              (.isPresent (.name arg))
+                (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
+              (.isPresent (.sizeBytes arg))
+                (assoc :sizeBytes
+                  (when (.isPresent (.sizeBytes arg)) (.get (.sizeBytes arg))))
+              (.isPresent (.state arg)) (assoc :state
+                                          (when (.isPresent (.state arg))
+                                            (DocumentState/to-edn
+                                              (.get (.state arg)))))
+              (.isPresent (.updateTime arg)) (assoc :updateTime
+                                               (when (.isPresent (.updateTime
+                                                                   arg))
+                                                 (.get (.updateTime arg)))))]
+      (global/strict! :gcp.genai.types/Document res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v2.ListPoliciesResponse"
    :gcp.dev/certification
-     {:base-seed 1798407347483
+     {:base-seed 1798637261619
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407347483 :standard 1798407347484 :stress 1798407347485}
+        {:smoke 1798637261619 :standard 1798637261620 :stress 1798637261621}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:50.089805755Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:41.656589766Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.iam-policy.v2.Policy :as Policy])
   (:import [com.google.iam.v2 ListPoliciesResponse
@@ -31,14 +34,16 @@
 
 (defn to-edn
   [^ListPoliciesResponse arg]
-  {:post [(global/strict! :gcp.iam-policy.v2/ListPoliciesResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg))
-      (seq (.getPoliciesList arg))
-        (assoc :policies (mapv Policy/to-edn (.getPoliciesList arg))))))
+    (let [res (cond-> {}
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg))
+                (seq (.getPoliciesList arg)) (assoc :policies
+                                               (mapv Policy/to-edn
+                                                 (.getPoliciesList arg))))]
+      (global/strict! :gcp.iam-policy.v2/ListPoliciesResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

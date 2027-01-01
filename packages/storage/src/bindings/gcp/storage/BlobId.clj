@@ -5,13 +5,16 @@
    :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.BlobId"
    :gcp.dev/certification
-     {:base-seed 1798410525653
+     {:base-seed 1798637118891
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798410525653 :standard 1798410525654 :stress 1798410525655}
+        {:smoke 1798637118891 :standard 1798637118892 :stress 1798637118893}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:28:49.458185567Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:25:18.900186538Z"}}
+  (:refer-clojure :only
+                  [and cond contains? declare defn ex-info get let long map?
+                   string? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage BlobId]))
 
@@ -33,17 +36,19 @@
 
 (defn to-edn
   [^BlobId arg]
-  {:post [(global/strict! :gcp.storage/BlobId % :to-edn)]}
   (when arg
-    (cond (and (.getBucket arg) (.getName arg) (.getGeneration arg))
-            {:bucket (.getBucket arg),
-             :name (.getName arg),
-             :generation (.getGeneration arg)}
-          (and (.getBucket arg) (.getName arg)) {:bucket (.getBucket arg),
-                                                 :name (.getName arg)}
-          :else (throw (clojure.core/ex-info
-                         "failed to match edn for static-factory cond body"
-                         {:key :gcp.storage/BlobId, :arg arg})))))
+    (let [res (cond (and (.getBucket arg) (.getName arg) (.getGeneration arg))
+                      {:bucket (.getBucket arg),
+                       :name (.getName arg),
+                       :generation (.getGeneration arg)}
+                    (and (.getBucket arg) (.getName arg))
+                      {:bucket (.getBucket arg), :name (.getName arg)}
+                    :else (throw
+                            (clojure.core/ex-info
+                              "failed to match edn for static-factory cond body"
+                              {:key :gcp.storage/BlobId, :arg arg})))]
+      (global/strict! :gcp.storage/BlobId res :to-edn)
+      res)))
 
 (def schema
   [:or

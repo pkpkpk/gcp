@@ -4,13 +4,14 @@
    :file-git-sha "19c39fc2f01ecca870e7ddc0940c6fc8ce2cbabd"
    :fqcn "com.google.genai.types.WordInfo"
    :gcp.dev/certification
-     {:base-seed 1798405459656
+     {:base-seed 1798637221783
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405459656 :standard 1798405459657 :stress 1798405459658}
+        {:smoke 1798637221783 :standard 1798637221784 :stress 1798637221785}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:04:21.832402180Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:01.787773234Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types WordInfo WordInfo$Builder]))
 
@@ -29,17 +30,21 @@
 
 (defn to-edn
   [^WordInfo arg]
-  {:post [(global/strict! :gcp.genai.types/WordInfo % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.endOffset arg)) (assoc :endOffset
-                                      (when (.isPresent (.endOffset arg))
-                                        (.get (.endOffset arg))))
-      (.isPresent (.startOffset arg)) (assoc :startOffset
-                                        (when (.isPresent (.startOffset arg))
-                                          (.get (.startOffset arg))))
-      (.isPresent (.word arg))
-        (assoc :word (when (.isPresent (.word arg)) (.get (.word arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.endOffset arg)) (assoc :endOffset
+                                                (when (.isPresent (.endOffset
+                                                                    arg))
+                                                  (.get (.endOffset arg))))
+                (.isPresent (.startOffset arg)) (assoc :startOffset
+                                                  (when (.isPresent
+                                                          (.startOffset arg))
+                                                    (.get (.startOffset arg))))
+                (.isPresent (.word arg)) (assoc :word
+                                           (when (.isPresent (.word arg))
+                                             (.get (.word arg)))))]
+      (global/strict! :gcp.genai.types/WordInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

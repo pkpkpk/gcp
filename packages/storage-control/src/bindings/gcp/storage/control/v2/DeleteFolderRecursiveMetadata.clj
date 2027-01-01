@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.DeleteFolderRecursiveMetadata"
    :gcp.dev/certification
-     {:base-seed 1798410651265
+     {:base-seed 1798637268838
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410651265 :standard 1798410651266 :stress 1798410651267}
+        {:smoke 1798637268838 :standard 1798637268839 :stress 1798637268840}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:30:55.152366868Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:48.844115493Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
             [gcp.storage.control.v2.CommonLongRunningOperationMetadata :as
              CommonLongRunningOperationMetadata])
@@ -36,17 +38,19 @@
 
 (defn to-edn
   [^DeleteFolderRecursiveMetadata arg]
-  {:post [(global/strict! :gcp.storage.control.v2/DeleteFolderRecursiveMetadata
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasCommonMetadata arg) (assoc :commonMetadata
-                                 (CommonLongRunningOperationMetadata/to-edn
-                                   (.getCommonMetadata arg)))
-      (some->> (.getFolderId arg)
-               (not= ""))
-        (assoc :folderId (.getFolderId arg)))))
+    (let [res (cond-> {}
+                (.hasCommonMetadata arg)
+                  (assoc :commonMetadata
+                    (CommonLongRunningOperationMetadata/to-edn
+                      (.getCommonMetadata arg)))
+                (some->> (.getFolderId arg)
+                         (not= ""))
+                  (assoc :folderId (.getFolderId arg)))]
+      (global/strict! :gcp.storage.control.v2/DeleteFolderRecursiveMetadata
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

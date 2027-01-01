@@ -4,13 +4,14 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.ImageResponseFormat"
    :gcp.dev/certification
-     {:base-seed 1798406140136
+     {:base-seed 1798637238188
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406140136 :standard 1798406140137 :stress 1798406140138}
+        {:smoke 1798637238188 :standard 1798637238189 :stress 1798637238190}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:15:42.537495151Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:18.194624138Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.AspectRatio :as AspectRatio]
             [gcp.genai.types.Delivery :as Delivery]
             [gcp.genai.types.ImageSize :as ImageSize]
@@ -35,24 +36,26 @@
 
 (defn to-edn
   [^ImageResponseFormat arg]
-  {:post [(global/strict! :gcp.genai.types/ImageResponseFormat % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.aspectRatio arg)) (assoc :aspectRatio
-                                        (when (.isPresent (.aspectRatio arg))
-                                          (AspectRatio/to-edn
-                                            (.get (.aspectRatio arg)))))
-      (.isPresent (.delivery arg)) (assoc :delivery
-                                     (when (.isPresent (.delivery arg))
-                                       (Delivery/to-edn (.get (.delivery
-                                                                arg)))))
-      (.isPresent (.imageSize arg)) (assoc :imageSize
-                                      (when (.isPresent (.imageSize arg))
-                                        (ImageSize/to-edn (.get (.imageSize
-                                                                  arg)))))
-      (.isPresent (.mimeType arg)) (assoc :mimeType
-                                     (when (.isPresent (.mimeType arg))
-                                       (.get (.mimeType arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.aspectRatio arg))
+                  (assoc :aspectRatio
+                    (when (.isPresent (.aspectRatio arg))
+                      (AspectRatio/to-edn (.get (.aspectRatio arg)))))
+                (.isPresent (.delivery arg))
+                  (assoc :delivery
+                    (when (.isPresent (.delivery arg))
+                      (Delivery/to-edn (.get (.delivery arg)))))
+                (.isPresent (.imageSize arg))
+                  (assoc :imageSize
+                    (when (.isPresent (.imageSize arg))
+                      (ImageSize/to-edn (.get (.imageSize arg)))))
+                (.isPresent (.mimeType arg)) (assoc :mimeType
+                                               (when (.isPresent (.mimeType
+                                                                   arg))
+                                                 (.get (.mimeType arg)))))]
+      (global/strict! :gcp.genai.types/ImageResponseFormat res :to-edn)
+      res)))
 
 (def schema
   [:map

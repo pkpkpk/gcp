@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.UpdateWorkerPoolRequest"
    :gcp.dev/certification
-     {:base-seed 1798408430089
+     {:base-seed 1798637210786
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408430089 :standard 1798408430090 :stress 1798408430091}
+        {:smoke 1798637210786 :standard 1798637210787 :stress 1798637210788}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:53:53.364851164Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:51.073402635Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.WorkerPool :as WorkerPool])
@@ -40,15 +41,19 @@
 
 (defn to-edn
   [^UpdateWorkerPoolRequest arg]
-  {:post [(global/strict! :gcp.run.v2/UpdateWorkerPoolRequest % :to-edn)]}
   (when arg
-    (cond-> {:workerPool (WorkerPool/to-edn (.getWorkerPool arg))}
-      (.getAllowMissing arg) (assoc :allowMissing (.getAllowMissing arg))
-      (.getForceNewRevision arg) (assoc :forceNewRevision
-                                   (.getForceNewRevision arg))
-      (.hasUpdateMask arg) (assoc :updateMask
-                             (protobuf/FieldMask-to-edn (.getUpdateMask arg)))
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:workerPool (WorkerPool/to-edn (.getWorkerPool arg))}
+                (.getAllowMissing arg) (assoc :allowMissing
+                                         (.getAllowMissing arg))
+                (.getForceNewRevision arg) (assoc :forceNewRevision
+                                             (.getForceNewRevision arg))
+                (.hasUpdateMask arg) (assoc :updateMask
+                                       (protobuf/FieldMask-to-edn
+                                         (.getUpdateMask arg)))
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict! :gcp.run.v2/UpdateWorkerPoolRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

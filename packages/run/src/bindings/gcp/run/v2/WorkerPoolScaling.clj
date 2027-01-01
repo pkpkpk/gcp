@@ -5,13 +5,14 @@
    :file-git-sha "3608a7545e1fa9b1094ae19c3397e292e4d43982"
    :fqcn "com.google.cloud.run.v2.WorkerPoolScaling"
    :gcp.dev/certification
-     {:base-seed 1798408422508
+     {:base-seed 1798637210374
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408422508 :standard 1798408422509 :stress 1798408422510}
+        {:smoke 1798637210374 :standard 1798637210375 :stress 1798637210376}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:53:45.367932230Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:50.392757818Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global]
             [gcp.run.v2.CpuScaling :as CpuScaling])
   (:import [com.google.cloud.run.v2 WorkerPoolScaling WorkerPoolScaling$Builder
@@ -48,19 +49,20 @@
 
 (defn to-edn
   [^WorkerPoolScaling arg]
-  {:post [(global/strict! :gcp.run.v2/WorkerPoolScaling % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasCpuScaling arg) (assoc :cpuScaling
-                             (CpuScaling/to-edn (.getCpuScaling arg)))
-      (.hasManualInstanceCount arg) (assoc :manualInstanceCount
-                                      (.getManualInstanceCount arg))
-      (.hasMaxInstanceCount arg) (assoc :maxInstanceCount
-                                   (.getMaxInstanceCount arg))
-      (.hasMinInstanceCount arg) (assoc :minInstanceCount
-                                   (.getMinInstanceCount arg))
-      (.getScalingMode arg) (assoc :scalingMode
-                              (.name (.getScalingMode arg))))))
+    (let [res (cond-> {}
+                (.hasCpuScaling arg) (assoc :cpuScaling
+                                       (CpuScaling/to-edn (.getCpuScaling arg)))
+                (.hasManualInstanceCount arg) (assoc :manualInstanceCount
+                                                (.getManualInstanceCount arg))
+                (.hasMaxInstanceCount arg) (assoc :maxInstanceCount
+                                             (.getMaxInstanceCount arg))
+                (.hasMinInstanceCount arg) (assoc :minInstanceCount
+                                             (.getMinInstanceCount arg))
+                (.getScalingMode arg) (assoc :scalingMode
+                                        (.name (.getScalingMode arg))))]
+      (global/strict! :gcp.run.v2/WorkerPoolScaling res :to-edn)
+      res)))
 
 (def schema
   [:map

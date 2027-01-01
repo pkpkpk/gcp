@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.CreateTagRequest"
    :gcp.dev/certification
-     {:base-seed 1798404297955
+     {:base-seed 1798637252273
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404297955 :standard 1798404297956 :stress 1798404297957}
+        {:smoke 1798637252273 :standard 1798637252274 :stress 1798637252275}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:44:59.332718744Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:32.278099453Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.artifact-registry.v1.Tag :as Tag]
             [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 CreateTagRequest
@@ -31,17 +33,17 @@
 
 (defn to-edn
   [^CreateTagRequest arg]
-  {:post
-     [(global/strict! :gcp.artifact-registry.v1/CreateTagRequest % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getParent arg)
-               (not= ""))
-        (assoc :parent (.getParent arg))
-      (.hasTag arg) (assoc :tag (Tag/to-edn (.getTag arg)))
-      (some->> (.getTagId arg)
-               (not= ""))
-        (assoc :tagId (.getTagId arg)))))
+    (let [res (cond-> {}
+                (some->> (.getParent arg)
+                         (not= ""))
+                  (assoc :parent (.getParent arg))
+                (.hasTag arg) (assoc :tag (Tag/to-edn (.getTag arg)))
+                (some->> (.getTagId arg)
+                         (not= ""))
+                  (assoc :tagId (.getTagId arg)))]
+      (global/strict! :gcp.artifact-registry.v1/CreateTagRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

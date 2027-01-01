@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.CreateEmbeddingsBatchJobConfig"
    :gcp.dev/certification
-     {:base-seed 1798406494828
+     {:base-seed 1798637243340
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406494828 :standard 1798406494829 :stress 1798406494830}
+        {:smoke 1798637243340 :standard 1798637243341 :stress 1798637243342}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:21:37.266980062Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:23.350771326Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types CreateEmbeddingsBatchJobConfig
@@ -30,18 +31,20 @@
 
 (defn to-edn
   [^CreateEmbeddingsBatchJobConfig arg]
-  {:post [(global/strict! :gcp.genai.types/CreateEmbeddingsBatchJobConfig
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.displayName arg)) (assoc :displayName
+                                                  (when (.isPresent
+                                                          (.displayName arg))
+                                                    (.get (.displayName arg))))
+                (.isPresent (.httpOptions arg))
+                  (assoc :httpOptions
+                    (when (.isPresent (.httpOptions arg))
+                      (HttpOptions/to-edn (.get (.httpOptions arg))))))]
+      (global/strict! :gcp.genai.types/CreateEmbeddingsBatchJobConfig
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

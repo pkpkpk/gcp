@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.CreatePrincipalAccessBoundaryPolicyRequest"
    :gcp.dev/certification
-     {:base-seed 1798407321443
+     {:base-seed 1798637261110
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407321443 :standard 1798407321444 :stress 1798407321445}
+        {:smoke 1798637261110 :standard 1798637261111 :stress 1798637261112}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:24.051508851Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:41.132853884Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global]
             [gcp.iam-policy.v3.PrincipalAccessBoundaryPolicy :as
              PrincipalAccessBoundaryPolicy])
@@ -42,18 +43,20 @@
 
 (defn to-edn
   [^CreatePrincipalAccessBoundaryPolicyRequest arg]
-  {:post [(global/strict!
-            :gcp.iam-policy.v3/CreatePrincipalAccessBoundaryPolicyRequest
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg),
-             :principalAccessBoundaryPolicy
-               (PrincipalAccessBoundaryPolicy/to-edn
-                 (.getPrincipalAccessBoundaryPolicy arg)),
-             :principalAccessBoundaryPolicyId
-               (.getPrincipalAccessBoundaryPolicyId arg)}
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:parent (.getParent arg),
+                       :principalAccessBoundaryPolicy
+                         (PrincipalAccessBoundaryPolicy/to-edn
+                           (.getPrincipalAccessBoundaryPolicy arg)),
+                       :principalAccessBoundaryPolicyId
+                         (.getPrincipalAccessBoundaryPolicyId arg)}
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict!
+        :gcp.iam-policy.v3/CreatePrincipalAccessBoundaryPolicyRequest
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:map

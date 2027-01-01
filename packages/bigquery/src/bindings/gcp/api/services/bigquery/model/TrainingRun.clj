@@ -5,13 +5,16 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.TrainingRun"
    :gcp.dev/certification
-     {:base-seed 1798404923833
+     {:base-seed 1798637195026
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404923833 :standard 1798404923834 :stress 1798404923835}
+        {:smoke 1798637195026 :standard 1798637195027 :stress 1798637195028}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:25.312934257Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:35.124537880Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long mapv not= seq some->>
+                   some? when])
   (:require
     [gcp.api.services.bigquery.model.DataSplitResult :as DataSplitResult]
     [gcp.api.services.bigquery.model.EvaluationMetrics :as EvaluationMetrics]
@@ -61,39 +64,41 @@
 
 (defn to-edn
   [^TrainingRun arg]
-  {:post
-     [(global/strict! :gcp.api.services.bigquery.model/TrainingRun % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getClassLevelGlobalExplanations arg))
-        (assoc :classLevelGlobalExplanations
-          (mapv GlobalExplanation/to-edn
-            (.getClassLevelGlobalExplanations arg)))
-      (.getDataSplitResult arg) (assoc :dataSplitResult
-                                  (DataSplitResult/to-edn (.getDataSplitResult
-                                                            arg)))
-      (.getEvaluationMetrics arg) (assoc :evaluationMetrics
-                                    (EvaluationMetrics/to-edn
-                                      (.getEvaluationMetrics arg)))
-      (.getModelLevelGlobalExplanation arg)
-        (assoc :modelLevelGlobalExplanation
-          (GlobalExplanation/to-edn (.getModelLevelGlobalExplanation arg)))
-      (seq (.getResults arg)) (assoc :results
-                                (mapv IterationResult/to-edn (.getResults arg)))
-      (some->> (.getStartTime arg)
-               (not= ""))
-        (assoc :startTime (.getStartTime arg))
-      (.getTrainingOptions arg) (assoc :trainingOptions
-                                  (TrainingOptions/to-edn (.getTrainingOptions
-                                                            arg)))
-      (.getTrainingStartTime arg) (assoc :trainingStartTime
-                                    (.getTrainingStartTime arg))
-      (some->> (.getVertexAiModelId arg)
-               (not= ""))
-        (assoc :vertexAiModelId (.getVertexAiModelId arg))
-      (some->> (.getVertexAiModelVersion arg)
-               (not= ""))
-        (assoc :vertexAiModelVersion (.getVertexAiModelVersion arg)))))
+    (let [res (cond-> {}
+                (seq (.getClassLevelGlobalExplanations arg))
+                  (assoc :classLevelGlobalExplanations
+                    (mapv GlobalExplanation/to-edn
+                      (.getClassLevelGlobalExplanations arg)))
+                (.getDataSplitResult arg) (assoc :dataSplitResult
+                                            (DataSplitResult/to-edn
+                                              (.getDataSplitResult arg)))
+                (.getEvaluationMetrics arg) (assoc :evaluationMetrics
+                                              (EvaluationMetrics/to-edn
+                                                (.getEvaluationMetrics arg)))
+                (.getModelLevelGlobalExplanation arg)
+                  (assoc :modelLevelGlobalExplanation
+                    (GlobalExplanation/to-edn (.getModelLevelGlobalExplanation
+                                                arg)))
+                (seq (.getResults arg)) (assoc :results
+                                          (mapv IterationResult/to-edn
+                                            (.getResults arg)))
+                (some->> (.getStartTime arg)
+                         (not= ""))
+                  (assoc :startTime (.getStartTime arg))
+                (.getTrainingOptions arg) (assoc :trainingOptions
+                                            (TrainingOptions/to-edn
+                                              (.getTrainingOptions arg)))
+                (.getTrainingStartTime arg) (assoc :trainingStartTime
+                                              (.getTrainingStartTime arg))
+                (some->> (.getVertexAiModelId arg)
+                         (not= ""))
+                  (assoc :vertexAiModelId (.getVertexAiModelId arg))
+                (some->> (.getVertexAiModelVersion arg)
+                         (not= ""))
+                  (assoc :vertexAiModelVersion (.getVertexAiModelVersion arg)))]
+      (global/strict! :gcp.api.services.bigquery.model/TrainingRun res :to-edn)
+      res)))
 
 (def schema
   [:map

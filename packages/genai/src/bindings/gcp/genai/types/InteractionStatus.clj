@@ -4,13 +4,14 @@
    :file-git-sha "8259f12284375218b940a9ac71c9aaef09f92da5"
    :fqcn "com.google.genai.types.InteractionStatus"
    :gcp.dev/certification
-     {:base-seed 1798405833459
+     {:base-seed 1798637228766
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405833459 :standard 1798405833460 :stress 1798405833461}
+        {:smoke 1798637228766 :standard 1798637228767 :stress 1798637228768}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:10:35.731598513Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.768539791Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types InteractionStatus InteractionStatus$Known]))
 
@@ -31,8 +32,10 @@
 
 (defn to-edn
   [^InteractionStatus arg]
-  {:post [(global/strict! :gcp.genai.types/InteractionStatus % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/InteractionStatus res :to-edn)
+      res)))
 
 (def schema
   [:enum

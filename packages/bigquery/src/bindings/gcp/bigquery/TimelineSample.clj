@@ -8,10 +8,11 @@
      {:base-seed 0
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :read-only
       :skipped true
-      :timestamp "2026-12-27T20:54:34.609994137Z"}}
+      :timestamp "2026-12-30T13:26:31.274896808Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery TimelineSample TimelineSample$Builder]))
 
@@ -24,14 +25,17 @@
 
 (defn to-edn
   [^TimelineSample arg]
-  {:post [(global/strict! :gcp.bigquery/TimelineSample % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getActiveUnits arg) (assoc :activeUnits (.getActiveUnits arg))
-      (.getCompletedUnits arg) (assoc :completedUnits (.getCompletedUnits arg))
-      (.getElapsedMs arg) (assoc :elapsedMs (.getElapsedMs arg))
-      (.getPendingUnits arg) (assoc :pendingUnits (.getPendingUnits arg))
-      (.getSlotMillis arg) (assoc :slotMillis (.getSlotMillis arg)))))
+    (let [res (cond-> {}
+                (.getActiveUnits arg) (assoc :activeUnits (.getActiveUnits arg))
+                (.getCompletedUnits arg) (assoc :completedUnits
+                                           (.getCompletedUnits arg))
+                (.getElapsedMs arg) (assoc :elapsedMs (.getElapsedMs arg))
+                (.getPendingUnits arg) (assoc :pendingUnits
+                                         (.getPendingUnits arg))
+                (.getSlotMillis arg) (assoc :slotMillis (.getSlotMillis arg)))]
+      (global/strict! :gcp.bigquery/TimelineSample res :to-edn)
+      res)))
 
 (def schema
   [:map

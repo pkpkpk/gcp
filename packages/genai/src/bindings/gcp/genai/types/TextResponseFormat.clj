@@ -4,13 +4,14 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.TextResponseFormat"
    :gcp.dev/certification
-     {:base-seed 1798406143727
+     {:base-seed 1798637238217
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406143727 :standard 1798406143728 :stress 1798406143729}
+        {:smoke 1798637238217 :standard 1798637238218 :stress 1798637238219}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:15:46.112732926Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:18.221050183Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types TextResponseFormat
             TextResponseFormat$Builder]))
@@ -27,15 +28,16 @@
 
 (defn to-edn
   [^TextResponseFormat arg]
-  {:post [(global/strict! :gcp.genai.types/TextResponseFormat % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.mimeType arg)) (assoc :mimeType
-                                     (when (.isPresent (.mimeType arg))
-                                       (.get (.mimeType arg))))
-      (.isPresent (.schema arg)) (assoc :schema
-                                   (when (.isPresent (.schema arg))
-                                     (.get (.schema arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.mimeType arg))
+                  (assoc :mimeType
+                    (when (.isPresent (.mimeType arg)) (.get (.mimeType arg))))
+                (.isPresent (.schema arg)) (assoc :schema
+                                             (when (.isPresent (.schema arg))
+                                               (.get (.schema arg)))))]
+      (global/strict! :gcp.genai.types/TextResponseFormat res :to-edn)
+      res)))
 
 (def schema
   [:map

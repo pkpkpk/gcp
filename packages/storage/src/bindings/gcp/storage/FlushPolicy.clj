@@ -5,13 +5,16 @@
    :file-git-sha "c7058c73624d25e6963fe5f08aa53aa6160085a1"
    :fqcn "com.google.cloud.storage.FlushPolicy"
    :gcp.dev/certification
-     {:base-seed 1798410553644
+     {:base-seed 1798637120432
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798410553644 :standard 1798410553645 :stress 1798410553646}
+        {:smoke 1798637120432 :standard 1798637120433 :stress 1798637120434}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:29:16.859842542Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:25:20.436809559Z"}}
+  (:refer-clojure :only
+                  [assoc cond cond-> contains? declare defn ex-info get
+                   instance? int let long some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage FlushPolicy
             FlushPolicy$MaxFlushSizeFlushPolicy
@@ -97,18 +100,21 @@
 
 (defn to-edn
   [^FlushPolicy arg]
-  {:post [(global/strict! :gcp.storage/FlushPolicy % :to-edn)]}
   (when arg
-    (cond
-      (instance? FlushPolicy$MaxFlushSizeFlushPolicy arg)
-        (MaxFlushSizeFlushPolicy-to-edn arg)
-      (instance? FlushPolicy$MinFlushSizeFlushPolicy arg)
-        (MinFlushSizeFlushPolicy-to-edn arg)
-      :else
-        (throw
-          (ex-info
-            "failed to match subclass for com.google.cloud.storage.FlushPolicy"
-            {:key :gcp.storage/FlushPolicy, :arg arg})))))
+    (let
+      [res
+         (cond
+           (instance? FlushPolicy$MaxFlushSizeFlushPolicy arg)
+             (MaxFlushSizeFlushPolicy-to-edn arg)
+           (instance? FlushPolicy$MinFlushSizeFlushPolicy arg)
+             (MinFlushSizeFlushPolicy-to-edn arg)
+           :else
+             (throw
+               (ex-info
+                 "failed to match subclass for com.google.cloud.storage.FlushPolicy"
+                 {:key :gcp.storage/FlushPolicy, :arg arg})))]
+      (global/strict! :gcp.storage/FlushPolicy res :to-edn)
+      res)))
 
 (def schema
   [:or

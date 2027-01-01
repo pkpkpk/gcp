@@ -4,13 +4,16 @@
    :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.NotificationInfo"
    :gcp.dev/certification
-     {:base-seed 1798410570064
+     {:base-seed 1798637120731
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798410570064 :standard 1798410570065 :stress 1798410570066}
+        {:smoke 1798637120731 :standard 1798637120732 :stress 1798637120733}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:29:33.283358064Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:25:20.759685538Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn fn get let mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage NotificationInfo NotificationInfo$Builder
             NotificationInfo$EventType NotificationInfo$PayloadFormat]))
@@ -42,9 +45,9 @@
   (global/strict! :gcp.storage/NotificationInfo arg :from-edn)
   (let [builder (NotificationInfo/newBuilder (get arg :topic))]
     (when (seq (get arg :customAttributes))
-      (.setCustomAttributes
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :customAttributes))))
+      (.setCustomAttributes builder
+                            (global/stringify-keys (get arg
+                                                        :customAttributes))))
     (when (some? (get arg :etag)) (.setEtag builder (get arg :etag)))
     (when (some? (get arg :objectNamePrefix))
       (.setObjectNamePrefix builder (get arg :objectNamePrefix)))
@@ -58,30 +61,31 @@
 
 (defn to-edn
   [^NotificationInfo arg]
-  {:post [(global/strict! :gcp.storage/NotificationInfo % :to-edn)]}
   (when arg
-    (cond-> {:topic (.getTopic arg)}
-      (seq (.getCustomAttributes arg)) (assoc :customAttributes
-                                         (into {}
-                                               (map (fn [[k v]] [(keyword k)
-                                                                 v]))
-                                               (.getCustomAttributes arg)))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (seq (.getEventTypes arg))
-        (assoc :eventTypes (mapv (fn [e] (.name e)) (.getEventTypes arg)))
-      (some->> (.getNotificationId arg)
-               (not= ""))
-        (assoc :notificationId (.getNotificationId arg))
-      (some->> (.getObjectNamePrefix arg)
-               (not= ""))
-        (assoc :objectNamePrefix (.getObjectNamePrefix arg))
-      (.getPayloadFormat arg) (assoc :payloadFormat
-                                (.name (.getPayloadFormat arg)))
-      (some->> (.getSelfLink arg)
-               (not= ""))
-        (assoc :selfLink (.getSelfLink arg)))))
+    (let [res (cond-> {:topic (.getTopic arg)}
+                (seq (.getCustomAttributes arg))
+                  (assoc :customAttributes
+                    (global/keywordize-keys (.getCustomAttributes arg)))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (seq (.getEventTypes arg)) (assoc :eventTypes
+                                             (mapv
+                                               NotificationInfo$EventType/.name
+                                               (.getEventTypes arg)))
+                (some->> (.getNotificationId arg)
+                         (not= ""))
+                  (assoc :notificationId (.getNotificationId arg))
+                (some->> (.getObjectNamePrefix arg)
+                         (not= ""))
+                  (assoc :objectNamePrefix (.getObjectNamePrefix arg))
+                (.getPayloadFormat arg) (assoc :payloadFormat
+                                          (.name (.getPayloadFormat arg)))
+                (some->> (.getSelfLink arg)
+                         (not= ""))
+                  (assoc :selfLink (.getSelfLink arg)))]
+      (global/strict! :gcp.storage/NotificationInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

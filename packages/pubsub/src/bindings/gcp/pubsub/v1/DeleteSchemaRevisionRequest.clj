@@ -5,13 +5,14 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.DeleteSchemaRevisionRequest"
    :gcp.dev/certification
-     {:base-seed 1798407665834
+     {:base-seed 1798637203022
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407665834 :standard 1798407665835 :stress 1798407665836}
+        {:smoke 1798637203022 :standard 1798637203023 :stress 1798637203024}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:41:17.666551759Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:43.025396836Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 DeleteSchemaRevisionRequest
             DeleteSchemaRevisionRequest$Builder]))
@@ -27,9 +28,10 @@
 
 (defn to-edn
   [^DeleteSchemaRevisionRequest arg]
-  {:post
-     [(global/strict! :gcp.pubsub.v1/DeleteSchemaRevisionRequest % :to-edn)]}
-  (when arg (cond-> {:name (.getName arg)})))
+  (when arg
+    (let [res (cond-> {:name (.getName arg)})]
+      (global/strict! :gcp.pubsub.v1/DeleteSchemaRevisionRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

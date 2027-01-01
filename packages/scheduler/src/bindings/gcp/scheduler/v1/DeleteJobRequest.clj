@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.scheduler.v1.DeleteJobRequest"
    :gcp.dev/certification
-     {:base-seed 1798408849428
+     {:base-seed 1798637264628
       :manifest "1437b3c6-d027-566e-be0c-8d9f3459a3d0"
       :passed-stages
-        {:smoke 1798408849428 :standard 1798408849429 :stress 1798408849430}
+        {:smoke 1798637264628 :standard 1798637264629 :stress 1798637264630}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:00:52.142564786Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:44.631409183Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.scheduler.v1 DeleteJobRequest
             DeleteJobRequest$Builder]))
@@ -27,8 +28,10 @@
 
 (defn to-edn
   [^DeleteJobRequest arg]
-  {:post [(global/strict! :gcp.scheduler.v1/DeleteJobRequest % :to-edn)]}
-  (when arg (cond-> {:name (.getName arg)})))
+  (when arg
+    (let [res (cond-> {:name (.getName arg)})]
+      (global/strict! :gcp.scheduler.v1/DeleteJobRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

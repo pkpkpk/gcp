@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.DeleteWorkerPoolRequest"
    :gcp.dev/certification
-     {:base-seed 1798408525453
+     {:base-seed 1798637213917
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408525453 :standard 1798408525454 :stress 1798408525455}
+        {:smoke 1798637213917 :standard 1798637213918 :stress 1798637213919}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:55:28.210651856Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:53.920680377Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 DeleteWorkerPoolRequest
             DeleteWorkerPoolRequest$Builder]))
@@ -30,13 +32,15 @@
 
 (defn to-edn
   [^DeleteWorkerPoolRequest arg]
-  {:post [(global/strict! :gcp.run.v2/DeleteWorkerPoolRequest % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:name (.getName arg)}
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict! :gcp.run.v2/DeleteWorkerPoolRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

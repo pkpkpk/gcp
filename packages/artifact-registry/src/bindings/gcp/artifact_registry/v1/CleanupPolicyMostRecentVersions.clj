@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.CleanupPolicyMostRecentVersions"
    :gcp.dev/certification
-     {:base-seed 1798404168109
+     {:base-seed 1798637249067
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404168109 :standard 1798404168110 :stress 1798404168111}
+        {:smoke 1798637249067 :standard 1798637249068 :stress 1798637249069}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:42:49.592109424Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:29.075837319Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1
@@ -35,17 +36,17 @@
 
 (defn to-edn
   [^CleanupPolicyMostRecentVersions arg]
-  {:post [(global/strict!
-            :gcp.artifact-registry.v1/CleanupPolicyMostRecentVersions
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasKeepCount arg) (assoc :keepCount (.getKeepCount arg))
-      (seq (.getPackageNamePrefixesList arg))
-        (assoc :packageNamePrefixes
-          (protobuf/ProtocolStringList-to-edn (.getPackageNamePrefixesList
-                                                arg))))))
+    (let [res (cond-> {}
+                (.hasKeepCount arg) (assoc :keepCount (.getKeepCount arg))
+                (seq (.getPackageNamePrefixesList arg))
+                  (assoc :packageNamePrefixes
+                    (protobuf/ProtocolStringList-to-edn
+                      (.getPackageNamePrefixesList arg))))]
+      (global/strict! :gcp.artifact-registry.v1/CleanupPolicyMostRecentVersions
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

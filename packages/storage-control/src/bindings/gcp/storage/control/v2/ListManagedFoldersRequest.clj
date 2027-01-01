@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.ListManagedFoldersRequest"
    :gcp.dev/certification
-     {:base-seed 1798410869102
+     {:base-seed 1798637271143
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410869102 :standard 1798410869103 :stress 1798410869104}
+        {:smoke 1798637271143 :standard 1798637271144 :stress 1798637271145}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:34:32.742258378Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:51.147994730Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 ListManagedFoldersRequest
             ListManagedFoldersRequest$Builder]))
@@ -36,21 +39,22 @@
 
 (defn to-edn
   [^ListManagedFoldersRequest arg]
-  {:post [(global/strict! :gcp.storage.control.v2/ListManagedFoldersRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg)}
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg))
-      (some->> (.getPrefix arg)
-               (not= ""))
-        (assoc :prefix (.getPrefix arg))
-      (some->> (.getRequestId arg)
-               (not= ""))
-        (assoc :requestId (.getRequestId arg)))))
+    (let [res (cond-> {:parent (.getParent arg)}
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg))
+                (some->> (.getPrefix arg)
+                         (not= ""))
+                  (assoc :prefix (.getPrefix arg))
+                (some->> (.getRequestId arg)
+                         (not= ""))
+                  (assoc :requestId (.getRequestId arg)))]
+      (global/strict! :gcp.storage.control.v2/ListManagedFoldersRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

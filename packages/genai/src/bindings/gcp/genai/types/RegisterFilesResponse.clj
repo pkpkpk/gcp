@@ -4,13 +4,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.RegisterFilesResponse"
    :gcp.dev/certification
-     {:base-seed 1798406303737
+     {:base-seed 1798637240690
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406303737 :standard 1798406303738 :stress 1798406303739}
+        {:smoke 1798637240690 :standard 1798637240691 :stress 1798637240692}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:18:26.082170447Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:20.708662614Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.File :as File]
             [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.global :as global])
@@ -32,16 +33,18 @@
 
 (defn to-edn
   [^RegisterFilesResponse arg]
-  {:post [(global/strict! :gcp.genai.types/RegisterFilesResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.files arg)) (assoc :files
-                                  (when (.isPresent (.files arg))
-                                    (mapv File/to-edn (.get (.files arg)))))
-      (.isPresent (.sdkHttpResponse arg))
-        (assoc :sdkHttpResponse
-          (when (.isPresent (.sdkHttpResponse arg))
-            (HttpResponse/to-edn (.get (.sdkHttpResponse arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.files arg)) (assoc :files
+                                            (when (.isPresent (.files arg))
+                                              (mapv File/to-edn
+                                                (.get (.files arg)))))
+                (.isPresent (.sdkHttpResponse arg))
+                  (assoc :sdkHttpResponse
+                    (when (.isPresent (.sdkHttpResponse arg))
+                      (HttpResponse/to-edn (.get (.sdkHttpResponse arg))))))]
+      (global/strict! :gcp.genai.types/RegisterFilesResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

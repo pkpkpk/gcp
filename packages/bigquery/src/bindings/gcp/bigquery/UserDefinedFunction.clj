@@ -5,13 +5,14 @@
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.UserDefinedFunction"
    :gcp.dev/certification
-     {:base-seed 1798404793503
+     {:base-seed 1798637183646
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404793503 :standard 1798404793504 :stress 1798404793505}
+        {:smoke 1798637183646 :standard 1798637183647 :stress 1798637183648}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:15.073481910Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:23.649360473Z"}}
+  (:refer-clojure :only [case declare defn get let when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery UserDefinedFunction
             UserDefinedFunction$InlineFunction UserDefinedFunction$Type
@@ -80,8 +81,10 @@
 
 (defn to-edn
   [^UserDefinedFunction arg]
-  {:post [(global/strict! :gcp.bigquery/UserDefinedFunction % :to-edn)]}
-  (when arg {:type (.name (.getType arg)), :content (.getContent arg)}))
+  (when arg
+    (let [res {:type (.name (.getType arg)), :content (.getContent arg)}]
+      (global/strict! :gcp.bigquery/UserDefinedFunction res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.BigqueryEntry"
    :gcp.dev/certification
-     {:base-seed 1798404841770
+     {:base-seed 1798637188450
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404841770 :standard 1798404841771 :stress 1798404841772}
+        {:smoke 1798637188450 :standard 1798637188451 :stress 1798637188452}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:03.226264194Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:28.453831511Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model BigqueryEntry]))
 
@@ -29,15 +32,16 @@
 
 (defn to-edn
   [^BigqueryEntry arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/BigqueryEntry
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getItemCount arg) (assoc :itemCount (.getItemCount arg))
-      (some->> (.getPredictedLabel arg)
-               (not= ""))
-        (assoc :predictedLabel (.getPredictedLabel arg)))))
+    (let [res (cond-> {}
+                (.getItemCount arg) (assoc :itemCount (.getItemCount arg))
+                (some->> (.getPredictedLabel arg)
+                         (not= ""))
+                  (assoc :predictedLabel (.getPredictedLabel arg)))]
+      (global/strict! :gcp.api.services.bigquery.model/BigqueryEntry
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

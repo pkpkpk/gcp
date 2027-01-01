@@ -4,13 +4,14 @@
    :file-git-sha "dbc4c33887d8d66cca0e474fde5faa8e98e13802"
    :fqcn "com.google.genai.types.TurnCoverage"
    :gcp.dev/certification
-     {:base-seed 1798406258075
+     {:base-seed 1798637239285
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406258075 :standard 1798406258076 :stress 1798406258077}
+        {:smoke 1798637239285 :standard 1798637239286 :stress 1798637239287}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:17:40.453123668Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:19.287630251Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types TurnCoverage TurnCoverage$Known]))
 
@@ -32,8 +33,10 @@
 
 (defn to-edn
   [^TurnCoverage arg]
-  {:post [(global/strict! :gcp.genai.types/TurnCoverage % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/TurnCoverage res :to-edn)
+      res)))
 
 (def schema
   [:enum

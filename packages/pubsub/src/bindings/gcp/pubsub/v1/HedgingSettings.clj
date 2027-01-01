@@ -4,13 +4,15 @@
    :file-git-sha "b30261580448957aac78023b18f28874411369c1"
    :fqcn "com.google.cloud.pubsub.v1.HedgingSettings"
    :gcp.dev/certification
-     {:base-seed 1798407935759
+     {:base-seed 1798637204312
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407935759 :standard 1798407935760 :stress 1798407935761}
+        {:smoke 1798637204312 :standard 1798637204313 :stress 1798637204314}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:45:45.270516899Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:44.381878618Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn float get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.pubsub.v1 HedgingSettings
             HedgingSettings$Builder]))
@@ -31,12 +33,14 @@
 
 (defn to-edn
   [^HedgingSettings arg]
-  {:post [(global/strict! :gcp.pubsub.v1/HedgingSettings % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getHedgeDelay arg) (assoc :hedgeDelay (.getHedgeDelay arg))
-      (.getMaxTokens arg) (assoc :maxTokens (.getMaxTokens arg))
-      (.getRefillRatio arg) (assoc :refillRatio (.getRefillRatio arg)))))
+    (let [res (cond-> {}
+                (.getHedgeDelay arg) (assoc :hedgeDelay (.getHedgeDelay arg))
+                (.getMaxTokens arg) (assoc :maxTokens (.getMaxTokens arg))
+                (.getRefillRatio arg) (assoc :refillRatio
+                                        (.getRefillRatio arg)))]
+      (global/strict! :gcp.pubsub.v1/HedgingSettings res :to-edn)
+      res)))
 
 (def schema
   [:map

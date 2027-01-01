@@ -4,13 +4,14 @@
    :file-git-sha "aaf0c40d15cc9c8a128d75c7fa71c6f9fb6ea480"
    :fqcn "com.google.genai.types.CreateFileSearchStoreConfig"
    :gcp.dev/certification
-     {:base-seed 1798406336166
+     {:base-seed 1798637241044
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406336166 :standard 1798406336167 :stress 1798406336168}
+        {:smoke 1798637241044 :standard 1798637241045 :stress 1798637241046}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:18:58.936558732Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:21.053121689Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types CreateFileSearchStoreConfig
@@ -32,21 +33,22 @@
 
 (defn to-edn
   [^CreateFileSearchStoreConfig arg]
-  {:post
-     [(global/strict! :gcp.genai.types/CreateFileSearchStoreConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.embeddingModel arg)) (assoc :embeddingModel
-                                           (when (.isPresent (.embeddingModel
-                                                               arg))
-                                             (.get (.embeddingModel arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.displayName arg)) (assoc :displayName
+                                                  (when (.isPresent
+                                                          (.displayName arg))
+                                                    (.get (.displayName arg))))
+                (.isPresent (.embeddingModel arg))
+                  (assoc :embeddingModel
+                    (when (.isPresent (.embeddingModel arg))
+                      (.get (.embeddingModel arg))))
+                (.isPresent (.httpOptions arg))
+                  (assoc :httpOptions
+                    (when (.isPresent (.httpOptions arg))
+                      (HttpOptions/to-edn (.get (.httpOptions arg))))))]
+      (global/strict! :gcp.genai.types/CreateFileSearchStoreConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

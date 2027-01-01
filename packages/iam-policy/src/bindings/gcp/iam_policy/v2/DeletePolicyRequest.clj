@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v2.DeletePolicyRequest"
    :gcp.dev/certification
-     {:base-seed 1798407398836
+     {:base-seed 1798637262413
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407398836 :standard 1798407398837 :stress 1798407398838}
+        {:smoke 1798637262413 :standard 1798637262414 :stress 1798637262415}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:36:41.328168681Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:42.417080807Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.v2 DeletePolicyRequest DeletePolicyRequest$Builder]))
 
@@ -27,12 +29,13 @@
 
 (defn to-edn
   [^DeletePolicyRequest arg]
-  {:post [(global/strict! :gcp.iam-policy.v2/DeletePolicyRequest % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg)))))
+    (let [res (cond-> {:name (.getName arg)}
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg)))]
+      (global/strict! :gcp.iam-policy.v2/DeletePolicyRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

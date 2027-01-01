@@ -4,13 +4,14 @@
    :file-git-sha "9dfa8076c8476dc0da54c0b330de4e2e64161d83"
    :fqcn "com.google.genai.gaos.models.interactions.AudioContentMimeType"
    :gcp.dev/certification
-     {:base-seed 1798406179750
+     {:base-seed 1798637238599
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406179750 :standard 1798406179751 :stress 1798406179752}
+        {:smoke 1798637238599 :standard 1798637238600 :stress 1798637238601}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:16:22.200823917Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:18.601055439Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions AudioContentMimeType
             AudioContentMimeType$AudioContentMimeTypeEnum]))
@@ -40,11 +41,12 @@
 
 (defn to-edn
   [^AudioContentMimeType arg]
-  {:post [(global/strict!
-            :gcp.genai.gaos.models.interactions/AudioContentMimeType
-            %
-            :to-edn)]}
-  (when arg (.value arg)))
+  (when arg
+    (let [res (.value arg)]
+      (global/strict! :gcp.genai.gaos.models.interactions/AudioContentMimeType
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:enum

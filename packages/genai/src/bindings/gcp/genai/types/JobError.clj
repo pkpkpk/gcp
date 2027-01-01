@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.JobError"
    :gcp.dev/certification
-     {:base-seed 1798405932299
+     {:base-seed 1798637230124
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405932299 :standard 1798405932300 :stress 1798405932301}
+        {:smoke 1798637230124 :standard 1798637230125 :stress 1798637230126}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:12:14.523586199Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:10.128947402Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types JobError JobError$Builder]))
 
@@ -27,17 +28,19 @@
 
 (defn to-edn
   [^JobError arg]
-  {:post [(global/strict! :gcp.genai.types/JobError % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.code arg))
-        (assoc :code (when (.isPresent (.code arg)) (.get (.code arg))))
-      (.isPresent (.details arg)) (assoc :details
-                                    (when (.isPresent (.details arg))
-                                      (seq (.get (.details arg)))))
-      (.isPresent (.message arg)) (assoc :message
-                                    (when (.isPresent (.message arg))
-                                      (.get (.message arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.code arg)) (assoc :code
+                                           (when (.isPresent (.code arg))
+                                             (.get (.code arg))))
+                (.isPresent (.details arg)) (assoc :details
+                                              (when (.isPresent (.details arg))
+                                                (seq (.get (.details arg)))))
+                (.isPresent (.message arg)) (assoc :message
+                                              (when (.isPresent (.message arg))
+                                                (.get (.message arg)))))]
+      (global/strict! :gcp.genai.types/JobError res :to-edn)
+      res)))
 
 (def schema
   [:map

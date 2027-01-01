@@ -4,13 +4,14 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.ModalityTokens"
    :gcp.dev/certification
-     {:base-seed 1798405877643
+     {:base-seed 1798637229556
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405877643 :standard 1798405877644 :stress 1798405877645}
+        {:smoke 1798637229556 :standard 1798637229557 :stress 1798637229558}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:11:20.252212615Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:09.559295714Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.gaos.models.interactions.ResponseModality :as
              ResponseModality]
             [gcp.global :as global])
@@ -32,18 +33,19 @@
 
 (defn to-edn
   [^ModalityTokens arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/ModalityTokens
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.modality arg)) (assoc :modality
-                                     (when (.isPresent (.modality arg))
-                                       (ResponseModality/to-edn (.get (.modality
-                                                                        arg)))))
-      (.isPresent (.tokens arg)) (assoc :tokens
-                                   (when (.isPresent (.tokens arg))
-                                     (.get (.tokens arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.modality arg))
+                  (assoc :modality
+                    (when (.isPresent (.modality arg))
+                      (ResponseModality/to-edn (.get (.modality arg)))))
+                (.isPresent (.tokens arg)) (assoc :tokens
+                                             (when (.isPresent (.tokens arg))
+                                               (.get (.tokens arg)))))]
+      (global/strict! :gcp.genai.gaos.models.interactions/ModalityTokens
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

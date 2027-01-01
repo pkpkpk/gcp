@@ -8,10 +8,12 @@
      {:base-seed 0
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :read-only
       :skipped true
-      :timestamp "2026-12-27T20:54:32.831869991Z"}}
+      :timestamp "2026-12-30T13:26:31.221306400Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn let mapv not= seq some->> when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery QueryStage QueryStage$Builder
             QueryStage$QueryStep]))
@@ -59,50 +61,63 @@
 
 (defn to-edn
   [^QueryStage arg]
-  {:post [(global/strict! :gcp.bigquery/QueryStage % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getCompletedParallelInputs arg) (assoc :completedParallelInputs
-                                          (.getCompletedParallelInputs arg))
-      (.getComputeMsAvg arg) (assoc :computeMsAvg (.getComputeMsAvg arg))
-      (.getComputeMsMax arg) (assoc :computeMsMax (.getComputeMsMax arg))
-      (.getComputeRatioAvg arg) (assoc :computeRatioAvg
-                                  (.getComputeRatioAvg arg))
-      (.getComputeRatioMax arg) (assoc :computeRatioMax
-                                  (.getComputeRatioMax arg))
-      (.getEndMs arg) (assoc :endMs (.getEndMs arg))
-      (.getGeneratedId arg) (assoc :generatedId (.getGeneratedId arg))
-      (seq (.getInputStages arg)) (assoc :inputStages
-                                    (seq (.getInputStages arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.getParallelInputs arg) (assoc :parallelInputs (.getParallelInputs arg))
-      (.getReadMsAvg arg) (assoc :readMsAvg (.getReadMsAvg arg))
-      (.getReadMsMax arg) (assoc :readMsMax (.getReadMsMax arg))
-      (.getReadRatioAvg arg) (assoc :readRatioAvg (.getReadRatioAvg arg))
-      (.getReadRatioMax arg) (assoc :readRatioMax (.getReadRatioMax arg))
-      (.getRecordsRead arg) (assoc :recordsRead (.getRecordsRead arg))
-      (.getRecordsWritten arg) (assoc :recordsWritten (.getRecordsWritten arg))
-      (.getShuffleOutputBytes arg) (assoc :shuffleOutputBytes
-                                     (.getShuffleOutputBytes arg))
-      (.getShuffleOutputBytesSpilled arg) (assoc :shuffleOutputBytesSpilled
-                                            (.getShuffleOutputBytesSpilled arg))
-      (.getSlotMs arg) (assoc :slotMs (.getSlotMs arg))
-      (.getStartMs arg) (assoc :startMs (.getStartMs arg))
-      (some->> (.getStatus arg)
-               (not= ""))
-        (assoc :status (.getStatus arg))
-      (seq (.getSteps arg)) (assoc :steps
-                              (mapv QueryStep-to-edn (.getSteps arg)))
-      (.getWaitMsAvg arg) (assoc :waitMsAvg (.getWaitMsAvg arg))
-      (.getWaitMsMax arg) (assoc :waitMsMax (.getWaitMsMax arg))
-      (.getWaitRatioAvg arg) (assoc :waitRatioAvg (.getWaitRatioAvg arg))
-      (.getWaitRatioMax arg) (assoc :waitRatioMax (.getWaitRatioMax arg))
-      (.getWriteMsAvg arg) (assoc :writeMsAvg (.getWriteMsAvg arg))
-      (.getWriteMsMax arg) (assoc :writeMsMax (.getWriteMsMax arg))
-      (.getWriteRatioAvg arg) (assoc :writeRatioAvg (.getWriteRatioAvg arg))
-      (.getWriteRatioMax arg) (assoc :writeRatioMax (.getWriteRatioMax arg)))))
+    (let [res (cond-> {}
+                (.getCompletedParallelInputs arg)
+                  (assoc :completedParallelInputs
+                    (.getCompletedParallelInputs arg))
+                (.getComputeMsAvg arg) (assoc :computeMsAvg
+                                         (.getComputeMsAvg arg))
+                (.getComputeMsMax arg) (assoc :computeMsMax
+                                         (.getComputeMsMax arg))
+                (.getComputeRatioAvg arg) (assoc :computeRatioAvg
+                                            (.getComputeRatioAvg arg))
+                (.getComputeRatioMax arg) (assoc :computeRatioMax
+                                            (.getComputeRatioMax arg))
+                (.getEndMs arg) (assoc :endMs (.getEndMs arg))
+                (.getGeneratedId arg) (assoc :generatedId (.getGeneratedId arg))
+                (seq (.getInputStages arg)) (assoc :inputStages
+                                              (seq (.getInputStages arg)))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.getParallelInputs arg) (assoc :parallelInputs
+                                           (.getParallelInputs arg))
+                (.getReadMsAvg arg) (assoc :readMsAvg (.getReadMsAvg arg))
+                (.getReadMsMax arg) (assoc :readMsMax (.getReadMsMax arg))
+                (.getReadRatioAvg arg) (assoc :readRatioAvg
+                                         (.getReadRatioAvg arg))
+                (.getReadRatioMax arg) (assoc :readRatioMax
+                                         (.getReadRatioMax arg))
+                (.getRecordsRead arg) (assoc :recordsRead (.getRecordsRead arg))
+                (.getRecordsWritten arg) (assoc :recordsWritten
+                                           (.getRecordsWritten arg))
+                (.getShuffleOutputBytes arg) (assoc :shuffleOutputBytes
+                                               (.getShuffleOutputBytes arg))
+                (.getShuffleOutputBytesSpilled arg)
+                  (assoc :shuffleOutputBytesSpilled
+                    (.getShuffleOutputBytesSpilled arg))
+                (.getSlotMs arg) (assoc :slotMs (.getSlotMs arg))
+                (.getStartMs arg) (assoc :startMs (.getStartMs arg))
+                (some->> (.getStatus arg)
+                         (not= ""))
+                  (assoc :status (.getStatus arg))
+                (seq (.getSteps arg)) (assoc :steps
+                                        (mapv QueryStep-to-edn (.getSteps arg)))
+                (.getWaitMsAvg arg) (assoc :waitMsAvg (.getWaitMsAvg arg))
+                (.getWaitMsMax arg) (assoc :waitMsMax (.getWaitMsMax arg))
+                (.getWaitRatioAvg arg) (assoc :waitRatioAvg
+                                         (.getWaitRatioAvg arg))
+                (.getWaitRatioMax arg) (assoc :waitRatioMax
+                                         (.getWaitRatioMax arg))
+                (.getWriteMsAvg arg) (assoc :writeMsAvg (.getWriteMsAvg arg))
+                (.getWriteMsMax arg) (assoc :writeMsMax (.getWriteMsMax arg))
+                (.getWriteRatioAvg arg) (assoc :writeRatioAvg
+                                          (.getWriteRatioAvg arg))
+                (.getWriteRatioMax arg) (assoc :writeRatioMax
+                                          (.getWriteRatioMax arg)))]
+      (global/strict! :gcp.bigquery/QueryStage res :to-edn)
+      res)))
 
 (def schema
   [:map

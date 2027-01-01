@@ -4,13 +4,16 @@
    :file-git-sha "f3f34812e99d678f9dfa3e54931fb7e760c195ba"
    :fqcn "com.google.genai.gaos.models.decisions.ChoiceAnswer"
    :gcp.dev/certification
-     {:base-seed 1798406067592
+     {:base-seed 1798637236629
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406067592 :standard 1798406067593 :stress 1798406067594}
+        {:smoke 1798637236629 :standard 1798637236630 :stress 1798637236631}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:14:29.968940159Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:16.640748178Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn double get let not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.decisions ChoiceAnswer
             ChoiceAnswer$Builder]))
@@ -25,27 +28,26 @@
     (when (some? (get arg :confidence))
       (.confidence builder (double (get arg :confidence))))
     (when (seq (get arg :probabilities))
-      (.probabilities
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :probabilities))))
+      (.probabilities builder (global/stringify-keys (get arg :probabilities))))
     (.build builder)))
 
 (defn to-edn
   [^ChoiceAnswer arg]
-  {:post
-     [(global/strict! :gcp.genai.gaos.models.decisions/ChoiceAnswer % :to-edn)]}
   (when arg
-    (cond-> {:choice (when (.isPresent (.choice arg)) (.get (.choice arg))),
-             :probabilities (when (.isPresent (.probabilities arg))
-                              (into {}
-                                    (map (fn [[k v]] [(keyword k) v]))
-                                    (.get (.probabilities arg))))}
-      (.isPresent (.confidence arg)) (assoc :confidence
-                                       (when (.isPresent (.confidence arg))
-                                         (.get (.confidence arg))))
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg)))))
+    (let [res (cond-> {:choice (when (.isPresent (.choice arg))
+                                 (.get (.choice arg))),
+                       :probabilities (when (.isPresent (.probabilities arg))
+                                        (global/keywordize-keys
+                                          (.get (.probabilities arg))))}
+                (.isPresent (.confidence arg)) (assoc :confidence
+                                                 (when (.isPresent (.confidence
+                                                                     arg))
+                                                   (.get (.confidence arg))))
+                (some->> (.type arg)
+                         (not= ""))
+                  (assoc :type (.type arg)))]
+      (global/strict! :gcp.genai.gaos.models.decisions/ChoiceAnswer res :to-edn)
+      res)))
 
 (def schema
   [:map

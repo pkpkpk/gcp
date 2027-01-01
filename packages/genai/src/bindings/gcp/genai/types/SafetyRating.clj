@@ -5,13 +5,14 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.SafetyRating"
    :gcp.dev/certification
-     {:base-seed 1798405980274
+     {:base-seed 1798637230716
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405980274 :standard 1798405980275 :stress 1798405980276}
+        {:smoke 1798637230716 :standard 1798637230717 :stress 1798637230718}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:13:02.552876581Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:10.747739834Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn float get let some? when])
   (:require [gcp.genai.types.HarmBlockThreshold :as HarmBlockThreshold]
             [gcp.genai.types.HarmCategory :as HarmCategory]
             [gcp.genai.types.HarmProbability :as HarmProbability]
@@ -44,36 +45,38 @@
 
 (defn to-edn
   [^SafetyRating arg]
-  {:post [(global/strict! :gcp.genai.types/SafetyRating % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.blocked arg)) (assoc :blocked
-                                    (when (.isPresent (.blocked arg))
-                                      (.get (.blocked arg))))
-      (.isPresent (.category arg)) (assoc :category
-                                     (when (.isPresent (.category arg))
-                                       (HarmCategory/to-edn (.get (.category
-                                                                    arg)))))
-      (.isPresent (.overwrittenThreshold arg))
-        (assoc :overwrittenThreshold
-          (when (.isPresent (.overwrittenThreshold arg))
-            (HarmBlockThreshold/to-edn (.get (.overwrittenThreshold arg)))))
-      (.isPresent (.probability arg)) (assoc :probability
-                                        (when (.isPresent (.probability arg))
-                                          (HarmProbability/to-edn
-                                            (.get (.probability arg)))))
-      (.isPresent (.probabilityScore arg)) (assoc :probabilityScore
-                                             (when (.isPresent
-                                                     (.probabilityScore arg))
-                                               (.get (.probabilityScore arg))))
-      (.isPresent (.severity arg)) (assoc :severity
-                                     (when (.isPresent (.severity arg))
-                                       (HarmSeverity/to-edn (.get (.severity
-                                                                    arg)))))
-      (.isPresent (.severityScore arg)) (assoc :severityScore
-                                          (when (.isPresent (.severityScore
-                                                              arg))
-                                            (.get (.severityScore arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.blocked arg)) (assoc :blocked
+                                              (when (.isPresent (.blocked arg))
+                                                (.get (.blocked arg))))
+                (.isPresent (.category arg))
+                  (assoc :category
+                    (when (.isPresent (.category arg))
+                      (HarmCategory/to-edn (.get (.category arg)))))
+                (.isPresent (.overwrittenThreshold arg))
+                  (assoc :overwrittenThreshold
+                    (when (.isPresent (.overwrittenThreshold arg))
+                      (HarmBlockThreshold/to-edn (.get (.overwrittenThreshold
+                                                         arg)))))
+                (.isPresent (.probability arg))
+                  (assoc :probability
+                    (when (.isPresent (.probability arg))
+                      (HarmProbability/to-edn (.get (.probability arg)))))
+                (.isPresent (.probabilityScore arg))
+                  (assoc :probabilityScore
+                    (when (.isPresent (.probabilityScore arg))
+                      (.get (.probabilityScore arg))))
+                (.isPresent (.severity arg))
+                  (assoc :severity
+                    (when (.isPresent (.severity arg))
+                      (HarmSeverity/to-edn (.get (.severity arg)))))
+                (.isPresent (.severityScore arg))
+                  (assoc :severityScore
+                    (when (.isPresent (.severityScore arg))
+                      (.get (.severityScore arg)))))]
+      (global/strict! :gcp.genai.types/SafetyRating res :to-edn)
+      res)))
 
 (def schema
   [:map

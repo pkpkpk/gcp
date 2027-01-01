@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ComputeTokensResult"
    :gcp.dev/certification
-     {:base-seed 1798406564069
+     {:base-seed 1798637245931
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406564069 :standard 1798406564070 :stress 1798406564071}
+        {:smoke 1798637245931 :standard 1798637245932 :stress 1798637245933}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:22:46.441323863Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:25.950890164Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.TokensInfo :as TokensInfo]
             [gcp.global :as global])
   (:import [com.google.genai.types ComputeTokensResult
@@ -28,13 +29,14 @@
 
 (defn to-edn
   [^ComputeTokensResult arg]
-  {:post [(global/strict! :gcp.genai.types/ComputeTokensResult % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.tokensInfo arg)) (assoc :tokensInfo
-                                       (when (.isPresent (.tokensInfo arg))
-                                         (mapv TokensInfo/to-edn
-                                           (.get (.tokensInfo arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.tokensInfo arg))
+                  (assoc :tokensInfo
+                    (when (.isPresent (.tokensInfo arg))
+                      (mapv TokensInfo/to-edn (.get (.tokensInfo arg))))))]
+      (global/strict! :gcp.genai.types/ComputeTokensResult res :to-edn)
+      res)))
 
 (def schema
   [:map

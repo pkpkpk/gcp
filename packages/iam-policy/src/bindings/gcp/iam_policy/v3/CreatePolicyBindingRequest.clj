@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.CreatePolicyBindingRequest"
    :gcp.dev/certification
-     {:base-seed 1798407318651
+     {:base-seed 1798637261044
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407318651 :standard 1798407318652 :stress 1798407318653}
+        {:smoke 1798637261044 :standard 1798637261045 :stress 1798637261046}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:21.230617947Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:41.083062014Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global]
             [gcp.iam-policy.v3.PolicyBinding :as PolicyBinding])
   (:import [com.google.iam.v3 CreatePolicyBindingRequest
@@ -35,13 +36,15 @@
 
 (defn to-edn
   [^CreatePolicyBindingRequest arg]
-  {:post
-     [(global/strict! :gcp.iam-policy.v3/CreatePolicyBindingRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg),
-             :policyBinding (PolicyBinding/to-edn (.getPolicyBinding arg)),
-             :policyBindingId (.getPolicyBindingId arg)}
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:parent (.getParent arg),
+                       :policyBinding (PolicyBinding/to-edn (.getPolicyBinding
+                                                              arg)),
+                       :policyBindingId (.getPolicyBindingId arg)}
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict! :gcp.iam-policy.v3/CreatePolicyBindingRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.Schema"
    :gcp.dev/certification
-     {:base-seed 1798405512737
+     {:base-seed 1798637222854
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405512737 :standard 1798405512738 :stress 1798405512739}
+        {:smoke 1798637222854 :standard 1798637222855 :stress 1798637222856}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:05:15.288861244Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.097806228Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn double get let long mapv seq
+                   simple-keyword? some? when])
   (:require [gcp.genai.types.Type :as Type]
             [gcp.global :as global])
   (:import [com.google.genai.types Schema Schema$Builder]))
@@ -51,9 +54,7 @@
     (when (some? (get arg :pattern)) (.pattern builder (get arg :pattern)))
     (when (seq (get arg :properties))
       (.properties builder
-                   (into {}
-                         (map (fn [[k v]] [(name k) (from-edn v)]))
-                         (get arg :properties))))
+                   (global/stringify-keys (get arg :properties) from-edn)))
     (when (seq (get arg :propertyOrdering))
       (.propertyOrdering builder (seq (get arg :propertyOrdering))))
     (when (seq (get arg :required))
@@ -65,76 +66,82 @@
 
 (defn to-edn
   [^Schema arg]
-  {:post [(global/strict! :gcp.genai.types/Schema % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.anyOf arg)) (assoc :anyOf
-                                  (when (.isPresent (.anyOf arg))
-                                    (mapv to-edn (.get (.anyOf arg)))))
-      (.isPresent (.default_ arg)) (assoc :default
-                                     (when (.isPresent (.default_ arg))
-                                       (.get (.default_ arg))))
-      (.isPresent (.description arg)) (assoc :description
-                                        (when (.isPresent (.description arg))
-                                          (.get (.description arg))))
-      (.isPresent (.enum_ arg))
-        (assoc :enum (when (.isPresent (.enum_ arg)) (seq (.get (.enum_ arg)))))
-      (.isPresent (.example arg)) (assoc :example
-                                    (when (.isPresent (.example arg))
-                                      (.get (.example arg))))
-      (.isPresent (.format arg))
-        (assoc :format (when (.isPresent (.format arg)) (.get (.format arg))))
-      (.isPresent (.items arg)) (assoc :items
-                                  (when (.isPresent (.items arg))
-                                    (to-edn (.get (.items arg)))))
-      (.isPresent (.maxItems arg)) (assoc :maxItems
-                                     (when (.isPresent (.maxItems arg))
-                                       (.get (.maxItems arg))))
-      (.isPresent (.maxLength arg)) (assoc :maxLength
-                                      (when (.isPresent (.maxLength arg))
-                                        (.get (.maxLength arg))))
-      (.isPresent (.maxProperties arg))
-        (assoc :maxProperties
-          (when (.isPresent (.maxProperties arg)) (.get (.maxProperties arg))))
-      (.isPresent (.maximum arg)) (assoc :maximum
-                                    (when (.isPresent (.maximum arg))
-                                      (.get (.maximum arg))))
-      (.isPresent (.minItems arg)) (assoc :minItems
-                                     (when (.isPresent (.minItems arg))
-                                       (.get (.minItems arg))))
-      (.isPresent (.minLength arg)) (assoc :minLength
-                                      (when (.isPresent (.minLength arg))
-                                        (.get (.minLength arg))))
-      (.isPresent (.minProperties arg))
-        (assoc :minProperties
-          (when (.isPresent (.minProperties arg)) (.get (.minProperties arg))))
-      (.isPresent (.minimum arg)) (assoc :minimum
-                                    (when (.isPresent (.minimum arg))
-                                      (.get (.minimum arg))))
-      (.isPresent (.nullable arg)) (assoc :nullable
-                                     (when (.isPresent (.nullable arg))
-                                       (.get (.nullable arg))))
-      (.isPresent (.pattern arg)) (assoc :pattern
-                                    (when (.isPresent (.pattern arg))
-                                      (.get (.pattern arg))))
-      (.isPresent (.properties arg)) (assoc :properties
-                                       (when (.isPresent (.properties arg))
-                                         (into {}
-                                               (map (fn [[k v]] [(keyword k)
-                                                                 (to-edn v)]))
-                                               (.get (.properties arg)))))
-      (.isPresent (.propertyOrdering arg))
-        (assoc :propertyOrdering
-          (when (.isPresent (.propertyOrdering arg))
-            (seq (.get (.propertyOrdering arg)))))
-      (.isPresent (.required arg)) (assoc :required
-                                     (when (.isPresent (.required arg))
-                                       (seq (.get (.required arg)))))
-      (.isPresent (.title arg))
-        (assoc :title (when (.isPresent (.title arg)) (.get (.title arg))))
-      (.isPresent (.type arg)) (assoc :type
-                                 (when (.isPresent (.type arg))
-                                   (Type/to-edn (.get (.type arg))))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.anyOf arg)) (assoc :anyOf
+                                          (when (.isPresent (.anyOf arg))
+                                            (mapv to-edn (.get (.anyOf arg)))))
+              (.isPresent (.default_ arg)) (assoc :default
+                                             (when (.isPresent (.default_ arg))
+                                               (.get (.default_ arg))))
+              (.isPresent (.description arg)) (assoc :description
+                                                (when (.isPresent (.description
+                                                                    arg))
+                                                  (.get (.description arg))))
+              (.isPresent (.enum_ arg)) (assoc :enum
+                                          (when (.isPresent (.enum_ arg))
+                                            (seq (.get (.enum_ arg)))))
+              (.isPresent (.example arg)) (assoc :example
+                                            (when (.isPresent (.example arg))
+                                              (.get (.example arg))))
+              (.isPresent (.format arg)) (assoc :format
+                                           (when (.isPresent (.format arg))
+                                             (.get (.format arg))))
+              (.isPresent (.items arg)) (assoc :items
+                                          (when (.isPresent (.items arg))
+                                            (to-edn (.get (.items arg)))))
+              (.isPresent (.maxItems arg)) (assoc :maxItems
+                                             (when (.isPresent (.maxItems arg))
+                                               (.get (.maxItems arg))))
+              (.isPresent (.maxLength arg))
+                (assoc :maxLength
+                  (when (.isPresent (.maxLength arg)) (.get (.maxLength arg))))
+              (.isPresent (.maxProperties arg))
+                (assoc :maxProperties
+                  (when (.isPresent (.maxProperties arg))
+                    (.get (.maxProperties arg))))
+              (.isPresent (.maximum arg)) (assoc :maximum
+                                            (when (.isPresent (.maximum arg))
+                                              (.get (.maximum arg))))
+              (.isPresent (.minItems arg)) (assoc :minItems
+                                             (when (.isPresent (.minItems arg))
+                                               (.get (.minItems arg))))
+              (.isPresent (.minLength arg))
+                (assoc :minLength
+                  (when (.isPresent (.minLength arg)) (.get (.minLength arg))))
+              (.isPresent (.minProperties arg))
+                (assoc :minProperties
+                  (when (.isPresent (.minProperties arg))
+                    (.get (.minProperties arg))))
+              (.isPresent (.minimum arg)) (assoc :minimum
+                                            (when (.isPresent (.minimum arg))
+                                              (.get (.minimum arg))))
+              (.isPresent (.nullable arg)) (assoc :nullable
+                                             (when (.isPresent (.nullable arg))
+                                               (.get (.nullable arg))))
+              (.isPresent (.pattern arg)) (assoc :pattern
+                                            (when (.isPresent (.pattern arg))
+                                              (.get (.pattern arg))))
+              (.isPresent (.properties arg))
+                (assoc :properties
+                  (when (.isPresent (.properties arg))
+                    (global/keywordize-keys (.get (.properties arg)) to-edn)))
+              (.isPresent (.propertyOrdering arg))
+                (assoc :propertyOrdering
+                  (when (.isPresent (.propertyOrdering arg))
+                    (seq (.get (.propertyOrdering arg)))))
+              (.isPresent (.required arg)) (assoc :required
+                                             (when (.isPresent (.required arg))
+                                               (seq (.get (.required arg)))))
+              (.isPresent (.title arg)) (assoc :title
+                                          (when (.isPresent (.title arg))
+                                            (.get (.title arg))))
+              (.isPresent (.type arg)) (assoc :type
+                                         (when (.isPresent (.type arg))
+                                           (Type/to-edn (.get (.type arg))))))]
+      (global/strict! :gcp.genai.types/Schema res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.SeekRequest"
    :gcp.dev/certification
-     {:base-seed 1798407544415
+     {:base-seed 1798637201663
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407544415 :standard 1798407544416 :stress 1798407544417}
+        {:smoke 1798637201663 :standard 1798637201664 :stress 1798637201665}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:07.246848723Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:41.685124002Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf Timestamp]
@@ -41,14 +44,16 @@
 
 (defn to-edn
   [^SeekRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/SeekRequest % :to-edn)]}
   (when arg
-    (let [res (cond-> {:subscription (.getSubscription arg)})
-          res (case (.name (.getTargetCase arg))
-                "SNAPSHOT" (assoc res :snapshot (.getSnapshot arg))
-                "TIME" (assoc res
-                         :time (protobuf/Timestamp-to-edn (.getTime arg)))
+    (let [res (let [res (cond-> {:subscription (.getSubscription arg)})
+                    res (case (.name (.getTargetCase arg))
+                          "SNAPSHOT" (assoc res :snapshot (.getSnapshot arg))
+                          "TIME" (assoc res
+                                   :time (protobuf/Timestamp-to-edn (.getTime
+                                                                      arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.pubsub.v1/SeekRequest res :to-edn)
       res)))
 
 (def schema

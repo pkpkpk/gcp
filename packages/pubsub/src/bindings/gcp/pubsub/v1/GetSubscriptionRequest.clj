@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.GetSubscriptionRequest"
    :gcp.dev/certification
-     {:base-seed 1798407560676
+     {:base-seed 1798637201967
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407560676 :standard 1798407560677 :stress 1798407560678}
+        {:smoke 1798637201967 :standard 1798637201968 :stress 1798637201969}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:23.336140549Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:41.970345859Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 GetSubscriptionRequest
             GetSubscriptionRequest$Builder]))
@@ -28,8 +29,10 @@
 
 (defn to-edn
   [^GetSubscriptionRequest arg]
-  {:post [(global/strict! :gcp.pubsub.v1/GetSubscriptionRequest % :to-edn)]}
-  (when arg (cond-> {:subscription (.getSubscription arg)})))
+  (when arg
+    (let [res (cond-> {:subscription (.getSubscription arg)})]
+      (global/strict! :gcp.pubsub.v1/GetSubscriptionRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

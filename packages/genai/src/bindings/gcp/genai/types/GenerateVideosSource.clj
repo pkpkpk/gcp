@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GenerateVideosSource"
    :gcp.dev/certification
-     {:base-seed 1798406515175
+     {:base-seed 1798637244851
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406515175 :standard 1798406515176 :stress 1798406515177}
+        {:smoke 1798637244851 :standard 1798637244852 :stress 1798637244853}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:21:57.618799713Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:24.880047856Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Image :as Image]
             [gcp.genai.types.Video :as Video]
             [gcp.global :as global])
@@ -32,17 +33,21 @@
 
 (defn to-edn
   [^GenerateVideosSource arg]
-  {:post [(global/strict! :gcp.genai.types/GenerateVideosSource % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.image arg)) (assoc :image
-                                  (when (.isPresent (.image arg))
-                                    (Image/to-edn (.get (.image arg)))))
-      (.isPresent (.prompt arg))
-        (assoc :prompt (when (.isPresent (.prompt arg)) (.get (.prompt arg))))
-      (.isPresent (.video arg)) (assoc :video
-                                  (when (.isPresent (.video arg))
-                                    (Video/to-edn (.get (.video arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.image arg)) (assoc :image
+                                            (when (.isPresent (.image arg))
+                                              (Image/to-edn (.get (.image
+                                                                    arg)))))
+                (.isPresent (.prompt arg)) (assoc :prompt
+                                             (when (.isPresent (.prompt arg))
+                                               (.get (.prompt arg))))
+                (.isPresent (.video arg)) (assoc :video
+                                            (when (.isPresent (.video arg))
+                                              (Video/to-edn (.get (.video
+                                                                    arg))))))]
+      (global/strict! :gcp.genai.types/GenerateVideosSource res :to-edn)
+      res)))
 
 (def schema
   [:map

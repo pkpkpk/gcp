@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ImportAptArtifactsResponse"
    :gcp.dev/certification
-     {:base-seed 1798404296139
+     {:base-seed 1798637252202
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404296139 :standard 1798404296140 :stress 1798404296141}
+        {:smoke 1798637252202 :standard 1798637252203 :stress 1798637252204}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:44:57.584965876Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:32.247111970Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.artifact-registry.v1.AptArtifact :as AptArtifact]
             [gcp.artifact-registry.v1.ImportAptArtifactsErrorInfo :as
              ImportAptArtifactsErrorInfo]
@@ -38,17 +39,19 @@
 
 (defn to-edn
   [^ImportAptArtifactsResponse arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/ImportAptArtifactsResponse
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getAptArtifactsList arg)) (assoc :aptArtifacts
-                                         (mapv AptArtifact/to-edn
-                                           (.getAptArtifactsList arg)))
-      (seq (.getErrorsList arg)) (assoc :errors
-                                   (mapv ImportAptArtifactsErrorInfo/to-edn
-                                     (.getErrorsList arg))))))
+    (let [res (cond-> {}
+                (seq (.getAptArtifactsList arg))
+                  (assoc :aptArtifacts
+                    (mapv AptArtifact/to-edn (.getAptArtifactsList arg)))
+                (seq (.getErrorsList arg))
+                  (assoc :errors
+                    (mapv ImportAptArtifactsErrorInfo/to-edn
+                      (.getErrorsList arg))))]
+      (global/strict! :gcp.artifact-registry.v1/ImportAptArtifactsResponse
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

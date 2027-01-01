@@ -4,13 +4,16 @@
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.RapidCacheName"
    :gcp.dev/certification
-     {:base-seed 1798410864637
+     {:base-seed 1798637271111
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410864637 :standard 1798410864638 :stress 1798410864639}
+        {:smoke 1798637271111 :standard 1798637271112 :stress 1798637271113}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:34:28.731463512Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:51.117178210Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 RapidCacheName
             RapidCacheName$Builder]))
@@ -29,15 +32,15 @@
 
 (defn to-edn
   [^RapidCacheName arg]
-  {:post [(global/strict! :gcp.storage.control.v2/RapidCacheName % :to-edn)]}
   (when arg
-    (cond-> {:bucket (.getBucket arg),
-             :project (.getProject arg),
-             :rapidCache (.getRapidCache arg)}
-      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getFieldValuesMap arg))))))
+    (let [res (cond-> {:bucket (.getBucket arg),
+                       :project (.getProject arg),
+                       :rapidCache (.getRapidCache arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg))))]
+      (global/strict! :gcp.storage.control.v2/RapidCacheName res :to-edn)
+      res)))
 
 (def schema
   [:map

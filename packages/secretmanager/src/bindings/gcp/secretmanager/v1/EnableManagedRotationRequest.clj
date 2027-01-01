@@ -5,13 +5,16 @@
    :file-git-sha "efb34974e8a6525d246ba6d83468498d57654404"
    :fqcn "com.google.cloud.secretmanager.v1.EnableManagedRotationRequest"
    :gcp.dev/certification
-     {:base-seed 1798408963509
+     {:base-seed 1798637266997
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408963509 :standard 1798408963510 :stress 1798408963511}
+        {:smoke 1798637266997 :standard 1798637266998 :stress 1798637266999}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:02:46.553485574Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:47.019251815Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.secretmanager.v1.CloudSqlSingleUserCredentials :as
              CloudSqlSingleUserCredentials])
@@ -45,18 +48,19 @@
 
 (defn to-edn
   [^EnableManagedRotationRequest arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/EnableManagedRotationRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (let [res (cond-> {:parent (.getParent arg)})
-          res (case (.name (.getCredentialCase arg))
-                "CLOUD_SQL_SINGLE_USER_CREDENTIALS"
-                  (assoc res
-                    :cloudSqlSingleUserCredentials
-                      (CloudSqlSingleUserCredentials/to-edn
-                        (.getCloudSqlSingleUserCredentials arg)))
+    (let [res (let [res (cond-> {:parent (.getParent arg)})
+                    res (case (.name (.getCredentialCase arg))
+                          "CLOUD_SQL_SINGLE_USER_CREDENTIALS"
+                            (assoc res
+                              :cloudSqlSingleUserCredentials
+                                (CloudSqlSingleUserCredentials/to-edn
+                                  (.getCloudSqlSingleUserCredentials arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.secretmanager.v1/EnableManagedRotationRequest
+                      res
+                      :to-edn)
       res)))
 
 (def schema

@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.PrincipalAccessBoundaryPolicyRule"
    :gcp.dev/certification
-     {:base-seed 1798407286524
+     {:base-seed 1798637260454
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407286524 :standard 1798407286525 :stress 1798407286526}
+        {:smoke 1798637260454 :standard 1798637260455 :stress 1798637260456}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:34:48.931432585Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:40.471890579Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.iam.v3 PrincipalAccessBoundaryPolicyRule
@@ -48,16 +51,17 @@
 
 (defn to-edn
   [^PrincipalAccessBoundaryPolicyRule arg]
-  {:post [(global/strict! :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicyRule
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:effect (.name (.getEffect arg)),
-             :resources (protobuf/ProtocolStringList-to-edn (.getResourcesList
-                                                              arg))}
-      (some->> (.getDescription arg)
-               (not= ""))
-        (assoc :description (.getDescription arg)))))
+    (let [res (cond-> {:effect (.name (.getEffect arg)),
+                       :resources (protobuf/ProtocolStringList-to-edn
+                                    (.getResourcesList arg))}
+                (some->> (.getDescription arg)
+                         (not= ""))
+                  (assoc :description (.getDescription arg)))]
+      (global/strict! :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicyRule
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

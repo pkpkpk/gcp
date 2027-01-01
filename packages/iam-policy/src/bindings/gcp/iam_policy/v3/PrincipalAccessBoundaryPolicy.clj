@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.PrincipalAccessBoundaryPolicy"
    :gcp.dev/certification
-     {:base-seed 1798407291733
+     {:base-seed 1798637260548
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407291733 :standard 1798407291734 :stress 1798407291735}
+        {:smoke 1798637260548 :standard 1798637260549 :stress 1798637260550}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:34:54.109894621Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:40.575954877Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq simple-keyword?
+                   some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.iam-policy.v3.PrincipalAccessBoundaryPolicyDetails :as
@@ -29,9 +32,8 @@
                   :from-edn)
   (let [builder (PrincipalAccessBoundaryPolicy/newBuilder)]
     (when (seq (get arg :annotations))
-      (.putAllAnnotations
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :annotations))))
+      (.putAllAnnotations builder
+                          (global/stringify-keys (get arg :annotations))))
     (when (some? (get arg :createTime))
       (.setCreateTime builder
                       (protobuf/Timestamp-from-edn (get arg :createTime))))
@@ -51,33 +53,36 @@
 
 (defn to-edn
   [^PrincipalAccessBoundaryPolicy arg]
-  {:post [(global/strict! :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getAnnotationsMap arg))
-        (assoc :annotations
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getAnnotationsMap arg)))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (.hasDetails arg) (assoc :details
-                          (PrincipalAccessBoundaryPolicyDetails/to-edn
-                            (.getDetails arg)))
-      (some->> (.getDisplayName arg)
-               (not= ""))
-        (assoc :displayName (.getDisplayName arg))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (some->> (.getUid arg)
-               (not= ""))
-        (assoc :uid (.getUid arg))
-      (.hasUpdateTime arg)
-        (assoc :updateTime (protobuf/Timestamp-to-edn (.getUpdateTime arg))))))
+    (let [res (cond-> {}
+                (seq (.getAnnotationsMap arg)) (assoc :annotations
+                                                 (global/keywordize-keys
+                                                   (.getAnnotationsMap arg)))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (.hasDetails arg) (assoc :details
+                                    (PrincipalAccessBoundaryPolicyDetails/to-edn
+                                      (.getDetails arg)))
+                (some->> (.getDisplayName arg)
+                         (not= ""))
+                  (assoc :displayName (.getDisplayName arg))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (some->> (.getUid arg)
+                         (not= ""))
+                  (assoc :uid (.getUid arg))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg))))]
+      (global/strict! :gcp.iam-policy.v3/PrincipalAccessBoundaryPolicy
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.ListFoldersResponse"
    :gcp.dev/certification
-     {:base-seed 1798410819813
+     {:base-seed 1798637270703
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410819813 :standard 1798410819814 :stress 1798410819815}
+        {:smoke 1798637270703 :standard 1798637270704 :stress 1798637270705}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:33:43.709877250Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:50.711165472Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.storage.control.v2.Folder :as Folder])
   (:import [com.google.storage.control.v2 ListFoldersResponse
@@ -31,15 +34,15 @@
 
 (defn to-edn
   [^ListFoldersResponse arg]
-  {:post
-     [(global/strict! :gcp.storage.control.v2/ListFoldersResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getFoldersList arg)) (assoc :folders
-                                    (mapv Folder/to-edn (.getFoldersList arg)))
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg)))))
+    (let [res (cond-> {}
+                (seq (.getFoldersList arg))
+                  (assoc :folders (mapv Folder/to-edn (.getFoldersList arg)))
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg)))]
+      (global/strict! :gcp.storage.control.v2/ListFoldersResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

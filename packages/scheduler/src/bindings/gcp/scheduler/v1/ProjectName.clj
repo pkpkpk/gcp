@@ -4,13 +4,16 @@
    :file-git-sha "c70c8739f2caffdc87535f2e729c1d967d550e8c"
    :fqcn "com.google.cloud.scheduler.v1.ProjectName"
    :gcp.dev/certification
-     {:base-seed 1798408834431
+     {:base-seed 1798637264506
       :manifest "1437b3c6-d027-566e-be0c-8d9f3459a3d0"
       :passed-stages
-        {:smoke 1798408834431 :standard 1798408834432 :stress 1798408834433}
+        {:smoke 1798637264506 :standard 1798637264507 :stress 1798637264508}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:00:37.126969073Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:44.512162518Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.scheduler.v1 ProjectName ProjectName$Builder]))
 
@@ -25,13 +28,13 @@
 
 (defn to-edn
   [^ProjectName arg]
-  {:post [(global/strict! :gcp.scheduler.v1/ProjectName % :to-edn)]}
   (when arg
-    (cond-> {:project (.getProject arg)}
-      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getFieldValuesMap arg))))))
+    (let [res (cond-> {:project (.getProject arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg))))]
+      (global/strict! :gcp.scheduler.v1/ProjectName res :to-edn)
+      res)))
 
 (def schema
   [:map

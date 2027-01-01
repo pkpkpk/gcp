@@ -4,13 +4,14 @@
    :file-git-sha "55a92c6e817e7b63911fca009580922a0888d4de"
    :fqcn "com.google.genai.types.UpscaleImageResponse"
    :gcp.dev/certification
-     {:base-seed 1798406601576
+     {:base-seed 1798637246524
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406601576 :standard 1798406601577 :stress 1798406601578}
+        {:smoke 1798637246524 :standard 1798637246525 :stress 1798637246526}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:23:24.087697252Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:26.560086034Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.GeneratedImage :as GeneratedImage]
             [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.global :as global])
@@ -34,17 +35,19 @@
 
 (defn to-edn
   [^UpscaleImageResponse arg]
-  {:post [(global/strict! :gcp.genai.types/UpscaleImageResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.generatedImages arg))
-        (assoc :generatedImages
-          (when (.isPresent (.generatedImages arg))
-            (mapv GeneratedImage/to-edn (.get (.generatedImages arg)))))
-      (.isPresent (.sdkHttpResponse arg))
-        (assoc :sdkHttpResponse
-          (when (.isPresent (.sdkHttpResponse arg))
-            (HttpResponse/to-edn (.get (.sdkHttpResponse arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.generatedImages arg))
+                  (assoc :generatedImages
+                    (when (.isPresent (.generatedImages arg))
+                      (mapv GeneratedImage/to-edn
+                        (.get (.generatedImages arg)))))
+                (.isPresent (.sdkHttpResponse arg))
+                  (assoc :sdkHttpResponse
+                    (when (.isPresent (.sdkHttpResponse arg))
+                      (HttpResponse/to-edn (.get (.sdkHttpResponse arg))))))]
+      (global/strict! :gcp.genai.types/UpscaleImageResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

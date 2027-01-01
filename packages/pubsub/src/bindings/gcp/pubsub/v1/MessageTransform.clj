@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.pubsub.v1.MessageTransform"
    :gcp.dev/certification
-     {:base-seed 1798407576875
+     {:base-seed 1798637202327
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407576875 :standard 1798407576876 :stress 1798407576877}
+        {:smoke 1798637202327 :standard 1798637202328 :stress 1798637202329}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:39.600752677Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:42.366569469Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.pubsub.v1.AIInference :as AIInference]
             [gcp.pubsub.v1.Compression :as Compression]
@@ -47,21 +50,24 @@
 
 (defn to-edn
   [^MessageTransform arg]
-  {:post [(global/strict! :gcp.pubsub.v1/MessageTransform % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (.getDisabled arg) (assoc :disabled (.getDisabled arg)))
-          res (case (.name (.getTransformCase arg))
-                "AI_INFERENCE" (assoc res
-                                 :aiInference (AIInference/to-edn
-                                                (.getAiInference arg)))
-                "COMPRESSION" (assoc res
-                                :compression (Compression/to-edn
-                                               (.getCompression arg)))
-                "JAVASCRIPT_UDF" (assoc res
-                                   :javascriptUdf (JavaScriptUDF/to-edn
-                                                    (.getJavascriptUdf arg)))
-                res)]
+    (let [res
+            (let [res (cond-> {}
+                        (.getDisabled arg) (assoc :disabled (.getDisabled arg)))
+                  res (case (.name (.getTransformCase arg))
+                        "AI_INFERENCE" (assoc res
+                                         :aiInference (AIInference/to-edn
+                                                        (.getAiInference arg)))
+                        "COMPRESSION" (assoc res
+                                        :compression (Compression/to-edn
+                                                       (.getCompression arg)))
+                        "JAVASCRIPT_UDF" (assoc res
+                                           :javascriptUdf (JavaScriptUDF/to-edn
+                                                            (.getJavascriptUdf
+                                                              arg)))
+                        res)]
+              res)]
+      (global/strict! :gcp.pubsub.v1/MessageTransform res :to-edn)
       res)))
 
 (def schema

@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RecontextImageResponse"
    :gcp.dev/certification
-     {:base-seed 1798406487036
+     {:base-seed 1798637243244
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406487036 :standard 1798406487037 :stress 1798406487038}
+        {:smoke 1798637243244 :standard 1798637243245 :stress 1798637243246}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:21:29.439464140Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:23.277215215Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.GeneratedImage :as GeneratedImage]
             [gcp.global :as global])
   (:import [com.google.genai.types RecontextImageResponse
@@ -30,13 +31,15 @@
 
 (defn to-edn
   [^RecontextImageResponse arg]
-  {:post [(global/strict! :gcp.genai.types/RecontextImageResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.generatedImages arg))
-        (assoc :generatedImages
-          (when (.isPresent (.generatedImages arg))
-            (mapv GeneratedImage/to-edn (.get (.generatedImages arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.generatedImages arg))
+                  (assoc :generatedImages
+                    (when (.isPresent (.generatedImages arg))
+                      (mapv GeneratedImage/to-edn
+                        (.get (.generatedImages arg))))))]
+      (global/strict! :gcp.genai.types/RecontextImageResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

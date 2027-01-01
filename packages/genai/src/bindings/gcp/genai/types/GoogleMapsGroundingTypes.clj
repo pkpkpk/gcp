@@ -5,13 +5,14 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.GoogleMapsGroundingTypes"
    :gcp.dev/certification
-     {:base-seed 1798405525876
+     {:base-seed 1798637223286
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405525876 :standard 1798405525877 :stress 1798405525878}
+        {:smoke 1798637223286 :standard 1798637223287 :stress 1798637223288}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:05:28.427635560Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.289735247Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.GoogleMapsPlaces :as GoogleMapsPlaces]
             [gcp.genai.types.GoogleMapsRouting :as GoogleMapsRouting]
             [gcp.global :as global])
@@ -32,17 +33,18 @@
 
 (defn to-edn
   [^GoogleMapsGroundingTypes arg]
-  {:post [(global/strict! :gcp.genai.types/GoogleMapsGroundingTypes % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.places arg)) (assoc :places
-                                   (when (.isPresent (.places arg))
-                                     (GoogleMapsPlaces/to-edn (.get (.places
-                                                                      arg)))))
-      (.isPresent (.routing arg)) (assoc :routing
-                                    (when (.isPresent (.routing arg))
-                                      (GoogleMapsRouting/to-edn
-                                        (.get (.routing arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.places arg)) (assoc :places
+                                             (when (.isPresent (.places arg))
+                                               (GoogleMapsPlaces/to-edn
+                                                 (.get (.places arg)))))
+                (.isPresent (.routing arg)) (assoc :routing
+                                              (when (.isPresent (.routing arg))
+                                                (GoogleMapsRouting/to-edn
+                                                  (.get (.routing arg))))))]
+      (global/strict! :gcp.genai.types/GoogleMapsGroundingTypes res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,14 @@
    :file-git-sha "c00afaf6b4b30e27ee82a8e04e548a0b8212d85c"
    :fqcn "com.google.genai.types.SafetyPolicy"
    :gcp.dev/certification
-     {:base-seed 1798405489889
+     {:base-seed 1798637222620
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405489889 :standard 1798405489890 :stress 1798405489891}
+        {:smoke 1798637222620 :standard 1798637222621 :stress 1798637222622}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:04:52.050876529Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:02.622605910Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types SafetyPolicy SafetyPolicy$Known]))
 
@@ -33,8 +34,10 @@
 
 (defn to-edn
   [^SafetyPolicy arg]
-  {:post [(global/strict! :gcp.genai.types/SafetyPolicy % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/SafetyPolicy res :to-edn)
+      res)))
 
 (def schema
   [:enum

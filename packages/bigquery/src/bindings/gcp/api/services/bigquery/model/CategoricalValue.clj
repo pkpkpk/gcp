@@ -5,13 +5,14 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.CategoricalValue"
    :gcp.dev/certification
-     {:base-seed 1798404886053
+     {:base-seed 1798637194183
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404886053 :standard 1798404886054 :stress 1798404886055}
+        {:smoke 1798637194183 :standard 1798637194184 :stress 1798637194185}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:47.543362918Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.187101072Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.api.services.bigquery.model.CategoryCount :as CategoryCount]
             [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model CategoricalValue]))
@@ -32,14 +33,15 @@
 
 (defn to-edn
   [^CategoricalValue arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/CategoricalValue
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getCategoryCounts arg)) (assoc :categoryCounts
-                                       (mapv CategoryCount/to-edn
-                                         (.getCategoryCounts arg))))))
+    (let [res (cond-> {}
+                (seq (.getCategoryCounts arg)) (assoc :categoryCounts
+                                                 (mapv CategoryCount/to-edn
+                                                   (.getCategoryCounts arg))))]
+      (global/strict! :gcp.api.services.bigquery.model/CategoricalValue
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

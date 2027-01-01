@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ListTagsResponse"
    :gcp.dev/certification
-     {:base-seed 1798404245889
+     {:base-seed 1798637251199
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404245889 :standard 1798404245890 :stress 1798404245891}
+        {:smoke 1798637251199 :standard 1798637251200 :stress 1798637251201}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:44:07.252078030Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:31.204957820Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.artifact-registry.v1.Tag :as Tag]
             [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 ListTagsResponse
@@ -31,15 +34,15 @@
 
 (defn to-edn
   [^ListTagsResponse arg]
-  {:post
-     [(global/strict! :gcp.artifact-registry.v1/ListTagsResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg))
-      (seq (.getTagsList arg)) (assoc :tags
-                                 (mapv Tag/to-edn (.getTagsList arg))))))
+    (let [res (cond-> {}
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg))
+                (seq (.getTagsList arg))
+                  (assoc :tags (mapv Tag/to-edn (.getTagsList arg))))]
+      (global/strict! :gcp.artifact-registry.v1/ListTagsResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

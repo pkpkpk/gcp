@@ -4,13 +4,16 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.FileCitation"
    :gcp.dev/certification
-     {:base-seed 1798405340195
+     {:base-seed 1798637220435
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405340195 :standard 1798405340196 :stress 1798405340197}
+        {:smoke 1798637220435 :standard 1798637220436 :stress 1798637220437}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:22.585945264Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.447986362Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions FileCitation
             FileCitation$Builder]))
@@ -24,9 +27,8 @@
                   :from-edn)
   (let [builder (FileCitation/builder)]
     (when (seq (get arg :customMetadata))
-      (.customMetadata
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :customMetadata))))
+      (.customMetadata builder
+                       (global/stringify-keys (get arg :customMetadata))))
     (when (some? (get arg :documentUri))
       (.documentUri builder (get arg :documentUri)))
     (when (some? (get arg :endIndex))
@@ -42,40 +44,43 @@
 
 (defn to-edn
   [^FileCitation arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/FileCitation
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.customMetadata arg))
-        (assoc :customMetadata
-          (when (.isPresent (.customMetadata arg))
-            (into {}
-                  (map (fn [[k v]] [(keyword k) v]))
-                  (.get (.customMetadata arg)))))
-      (.isPresent (.documentUri arg)) (assoc :documentUri
-                                        (when (.isPresent (.documentUri arg))
-                                          (.get (.documentUri arg))))
-      (.isPresent (.endIndex arg)) (assoc :endIndex
-                                     (when (.isPresent (.endIndex arg))
-                                       (.get (.endIndex arg))))
-      (.isPresent (.fileName arg)) (assoc :fileName
-                                     (when (.isPresent (.fileName arg))
-                                       (.get (.fileName arg))))
-      (.isPresent (.mediaId arg)) (assoc :mediaId
-                                    (when (.isPresent (.mediaId arg))
-                                      (.get (.mediaId arg))))
-      (.isPresent (.pageNumber arg)) (assoc :pageNumber
-                                       (when (.isPresent (.pageNumber arg))
-                                         (.get (.pageNumber arg))))
-      (.isPresent (.source arg))
-        (assoc :source (when (.isPresent (.source arg)) (.get (.source arg))))
-      (.isPresent (.startIndex arg)) (assoc :startIndex
-                                       (when (.isPresent (.startIndex arg))
-                                         (.get (.startIndex arg))))
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg)))))
+    (let [res (cond-> {}
+                (.isPresent (.customMetadata arg))
+                  (assoc :customMetadata
+                    (when (.isPresent (.customMetadata arg))
+                      (global/keywordize-keys (.get (.customMetadata arg)))))
+                (.isPresent (.documentUri arg)) (assoc :documentUri
+                                                  (when (.isPresent
+                                                          (.documentUri arg))
+                                                    (.get (.documentUri arg))))
+                (.isPresent (.endIndex arg))
+                  (assoc :endIndex
+                    (when (.isPresent (.endIndex arg)) (.get (.endIndex arg))))
+                (.isPresent (.fileName arg))
+                  (assoc :fileName
+                    (when (.isPresent (.fileName arg)) (.get (.fileName arg))))
+                (.isPresent (.mediaId arg)) (assoc :mediaId
+                                              (when (.isPresent (.mediaId arg))
+                                                (.get (.mediaId arg))))
+                (.isPresent (.pageNumber arg)) (assoc :pageNumber
+                                                 (when (.isPresent (.pageNumber
+                                                                     arg))
+                                                   (.get (.pageNumber arg))))
+                (.isPresent (.source arg)) (assoc :source
+                                             (when (.isPresent (.source arg))
+                                               (.get (.source arg))))
+                (.isPresent (.startIndex arg)) (assoc :startIndex
+                                                 (when (.isPresent (.startIndex
+                                                                     arg))
+                                                   (.get (.startIndex arg))))
+                (some->> (.type arg)
+                         (not= ""))
+                  (assoc :type (.type arg)))]
+      (global/strict! :gcp.genai.gaos.models.interactions/FileCitation
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

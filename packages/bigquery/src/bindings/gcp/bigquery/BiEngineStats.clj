@@ -5,13 +5,16 @@
    :file-git-sha "f4502aa716b19dd5836c19ac14e3167601e7f8a3"
    :fqcn "com.google.cloud.bigquery.BiEngineStats"
    :gcp.dev/certification
-     {:base-seed 1798404867615
+     {:base-seed 1798637191118
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404867615 :standard 1798404867616 :stress 1798404867617}
+        {:smoke 1798637191118 :standard 1798637191119 :stress 1798637191120}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:28.975059151Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:31.125040599Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.bigquery.BiEngineReason :as BiEngineReason]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery BiEngineStats BiEngineStats$Builder]))
@@ -32,15 +35,16 @@
 
 (defn to-edn
   [^BiEngineStats arg]
-  {:post [(global/strict! :gcp.bigquery/BiEngineStats % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getBiEngineMode arg)
-               (not= ""))
-        (assoc :biEngineMode (.getBiEngineMode arg))
-      (seq (.getBiEngineReasons arg)) (assoc :biEngineReasons
-                                        (mapv BiEngineReason/to-edn
-                                          (.getBiEngineReasons arg))))))
+    (let [res (cond-> {}
+                (some->> (.getBiEngineMode arg)
+                         (not= ""))
+                  (assoc :biEngineMode (.getBiEngineMode arg))
+                (seq (.getBiEngineReasons arg))
+                  (assoc :biEngineReasons
+                    (mapv BiEngineReason/to-edn (.getBiEngineReasons arg))))]
+      (global/strict! :gcp.bigquery/BiEngineStats res :to-edn)
+      res)))
 
 (def schema
   [:map

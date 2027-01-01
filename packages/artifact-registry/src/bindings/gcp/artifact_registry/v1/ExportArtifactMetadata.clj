@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ExportArtifactMetadata"
    :gcp.dev/certification
-     {:base-seed 1798404303319
+     {:base-seed 1798637252391
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404303319 :standard 1798404303320 :stress 1798404303321}
+        {:smoke 1798637252391 :standard 1798637252392 :stress 1798637252393}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:45:05.046273193Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:32.413548612Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let mapv
+                   not= seq some->> some? when])
   (:require [gcp.artifact-registry.v1.Hash :as Hash]
             [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 ExportArtifactMetadata
@@ -107,14 +110,15 @@
 
 (defn to-edn
   [^ExportArtifactMetadata arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/ExportArtifactMetadata
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getExportedFilesList arg)) (assoc :exportedFiles
-                                          (mapv ExportedFile-to-edn
-                                            (.getExportedFilesList arg))))))
+    (let [res (cond-> {}
+                (seq (.getExportedFilesList arg))
+                  (assoc :exportedFiles
+                    (mapv ExportedFile-to-edn (.getExportedFilesList arg))))]
+      (global/strict! :gcp.artifact-registry.v1/ExportArtifactMetadata
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

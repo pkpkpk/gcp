@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ResourceRequirements"
    :gcp.dev/certification
-     {:base-seed 1798408290595
+     {:base-seed 1798637206744
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408290595 :standard 1798408290596 :stress 1798408290597}
+        {:smoke 1798637206744 :standard 1798637206745 :stress 1798637206746}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:51:33.385914575Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.755238594Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 ResourceRequirements
             ResourceRequirements$Builder]))
@@ -24,24 +27,22 @@
   (let [builder (ResourceRequirements/newBuilder)]
     (when (some? (get arg :cpuIdle)) (.setCpuIdle builder (get arg :cpuIdle)))
     (when (seq (get arg :limits))
-      (.putAllLimits
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :limits))))
+      (.putAllLimits builder (global/stringify-keys (get arg :limits))))
     (when (some? (get arg :startupCpuBoost))
       (.setStartupCpuBoost builder (get arg :startupCpuBoost)))
     (.build builder)))
 
 (defn to-edn
   [^ResourceRequirements arg]
-  {:post [(global/strict! :gcp.run.v2/ResourceRequirements % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getCpuIdle arg) (assoc :cpuIdle (.getCpuIdle arg))
-      (seq (.getLimitsMap arg))
-        (assoc :limits
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLimitsMap arg)))
-      (.getStartupCpuBoost arg) (assoc :startupCpuBoost
-                                  (.getStartupCpuBoost arg)))))
+    (let [res (cond-> {}
+                (.getCpuIdle arg) (assoc :cpuIdle (.getCpuIdle arg))
+                (seq (.getLimitsMap arg))
+                  (assoc :limits (global/keywordize-keys (.getLimitsMap arg)))
+                (.getStartupCpuBoost arg) (assoc :startupCpuBoost
+                                            (.getStartupCpuBoost arg)))]
+      (global/strict! :gcp.run.v2/ResourceRequirements res :to-edn)
+      res)))
 
 (def schema
   [:map

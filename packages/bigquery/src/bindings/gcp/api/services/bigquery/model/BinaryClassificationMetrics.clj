@@ -5,13 +5,16 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.BinaryClassificationMetrics"
    :gcp.dev/certification
-     {:base-seed 1798404904154
+     {:base-seed 1798637194512
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404904154 :standard 1798404904155 :stress 1798404904156}
+        {:smoke 1798637194512 :standard 1798637194513 :stress 1798637194514}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:05.574399627Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.520437825Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.api.services.bigquery.model.AggregateClassificationMetrics :as
              AggregateClassificationMetrics]
             [gcp.api.services.bigquery.model.BinaryConfusionMatrix :as
@@ -45,26 +48,27 @@
 
 (defn to-edn
   [^BinaryClassificationMetrics arg]
-  {:post [(global/strict!
-            :gcp.api.services.bigquery.model/BinaryClassificationMetrics
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getAggregateClassificationMetrics arg)
-        (assoc :aggregateClassificationMetrics
-          (AggregateClassificationMetrics/to-edn
-            (.getAggregateClassificationMetrics arg)))
-      (seq (.getBinaryConfusionMatrixList arg))
-        (assoc :binaryConfusionMatrixList
-          (mapv BinaryConfusionMatrix/to-edn
-            (.getBinaryConfusionMatrixList arg)))
-      (some->> (.getNegativeLabel arg)
-               (not= ""))
-        (assoc :negativeLabel (.getNegativeLabel arg))
-      (some->> (.getPositiveLabel arg)
-               (not= ""))
-        (assoc :positiveLabel (.getPositiveLabel arg)))))
+    (let [res (cond-> {}
+                (.getAggregateClassificationMetrics arg)
+                  (assoc :aggregateClassificationMetrics
+                    (AggregateClassificationMetrics/to-edn
+                      (.getAggregateClassificationMetrics arg)))
+                (seq (.getBinaryConfusionMatrixList arg))
+                  (assoc :binaryConfusionMatrixList
+                    (mapv BinaryConfusionMatrix/to-edn
+                      (.getBinaryConfusionMatrixList arg)))
+                (some->> (.getNegativeLabel arg)
+                         (not= ""))
+                  (assoc :negativeLabel (.getNegativeLabel arg))
+                (some->> (.getPositiveLabel arg)
+                         (not= ""))
+                  (assoc :positiveLabel (.getPositiveLabel arg)))]
+      (global/strict!
+        :gcp.api.services.bigquery.model/BinaryClassificationMetrics
+        res
+        :to-edn)
+      res)))
 
 (def schema
   [:map

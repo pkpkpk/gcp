@@ -4,13 +4,16 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.Content"
    :gcp.dev/certification
-     {:base-seed 1798405469924
+     {:base-seed 1798637222143
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405469924 :standard 1798405469925 :stress 1798405469926}
+        {:smoke 1798637222143 :standard 1798637222144 :stress 1798637222145}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:04:32.646476363Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:02.369494764Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.genai.types.Part :as Part]
             [gcp.global :as global])
   (:import [com.google.genai.types Content Content$Builder]))
@@ -28,17 +31,20 @@
 
 (defn to-edn
   [^Content arg]
-  {:post [(global/strict! :gcp.genai.types/Content % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.parts arg)) (assoc :parts
-                                  (when (.isPresent (.parts arg))
-                                    (mapv Part/to-edn (.get (.parts arg)))))
-      (.isPresent (.role arg))
-        (assoc :role (when (.isPresent (.role arg)) (.get (.role arg))))
-      (some->> (.text arg)
-               (not= ""))
-        (assoc :text (.text arg)))))
+    (let [res (cond-> {}
+                (.isPresent (.parts arg)) (assoc :parts
+                                            (when (.isPresent (.parts arg))
+                                              (mapv Part/to-edn
+                                                (.get (.parts arg)))))
+                (.isPresent (.role arg)) (assoc :role
+                                           (when (.isPresent (.role arg))
+                                             (.get (.role arg))))
+                (some->> (.text arg)
+                         (not= ""))
+                  (assoc :text (.text arg)))]
+      (global/strict! :gcp.genai.types/Content res :to-edn)
+      res)))
 
 (def schema
   [:map

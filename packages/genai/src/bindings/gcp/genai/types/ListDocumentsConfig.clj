@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ListDocumentsConfig"
    :gcp.dev/certification
-     {:base-seed 1798406314627
+     {:base-seed 1798637240812
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406314627 :standard 1798406314628 :stress 1798406314629}
+        {:smoke 1798637240812 :standard 1798637240813 :stress 1798637240814}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:18:36.962907192Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:20.822988772Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types ListDocumentsConfig
@@ -32,19 +33,21 @@
 
 (defn to-edn
   [^ListDocumentsConfig arg]
-  {:post [(global/strict! :gcp.genai.types/ListDocumentsConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.pageSize arg)) (assoc :pageSize
-                                     (when (.isPresent (.pageSize arg))
-                                       (.get (.pageSize arg))))
-      (.isPresent (.pageToken arg)) (assoc :pageToken
-                                      (when (.isPresent (.pageToken arg))
-                                        (.get (.pageToken arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.httpOptions arg))
+                  (assoc :httpOptions
+                    (when (.isPresent (.httpOptions arg))
+                      (HttpOptions/to-edn (.get (.httpOptions arg)))))
+                (.isPresent (.pageSize arg))
+                  (assoc :pageSize
+                    (when (.isPresent (.pageSize arg)) (.get (.pageSize arg))))
+                (.isPresent (.pageToken arg)) (assoc :pageToken
+                                                (when (.isPresent (.pageToken
+                                                                    arg))
+                                                  (.get (.pageToken arg)))))]
+      (global/strict! :gcp.genai.types/ListDocumentsConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

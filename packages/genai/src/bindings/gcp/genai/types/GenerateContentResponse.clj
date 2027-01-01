@@ -4,13 +4,16 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GenerateContentResponse"
    :gcp.dev/certification
-     {:base-seed 1798406002212
+     {:base-seed 1798637231428
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406002212 :standard 1798406002213 :stress 1798406002214}
+        {:smoke 1798637231428 :standard 1798637231429 :stress 1798637231430}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:13:26.047734841Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:12.226068545Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get instance? let mapv not= seq
+                   some->> some? when])
   (:require [gcp.genai.types.Candidate :as Candidate]
             [gcp.genai.types.Content :as Content]
             [gcp.genai.types.FinishReason :as FinishReason]
@@ -64,63 +67,69 @@
 
 (defn to-edn
   [^GenerateContentResponse arg]
-  {:post [(global/strict! :gcp.genai.types/GenerateContentResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.automaticFunctionCallingHistory arg))
-        (assoc :automaticFunctionCallingHistory
-          (when (.isPresent (.automaticFunctionCallingHistory arg))
-            (mapv Content/to-edn
-              (.get (.automaticFunctionCallingHistory arg)))))
-      (.isPresent (.candidates arg)) (assoc :candidates
-                                       (when (.isPresent (.candidates arg))
-                                         (mapv Candidate/to-edn
-                                           (.get (.candidates arg)))))
-      (some->> (.codeExecutionResult arg)
-               (not= ""))
-        (assoc :codeExecutionResult (.codeExecutionResult arg))
-      (.isPresent (.createTime arg)) (assoc :createTime
-                                       (when (.isPresent (.createTime arg))
-                                         (.get (.createTime arg))))
-      (some->> (.executableCode arg)
-               (not= ""))
-        (assoc :executableCode (.executableCode arg))
-      (seq (.functionCalls arg))
-        (assoc :functionCalls (mapv FunctionCall/to-edn (.functionCalls arg)))
-      (.isPresent (.initialPromptTokenCount arg))
-        (assoc :initialPromptTokenCount
-          (when (.isPresent (.initialPromptTokenCount arg))
-            (.get (.initialPromptTokenCount arg))))
-      (.finishReason arg) (assoc :logger
-                            (FinishReason/to-edn (.finishReason arg)))
-      (.isPresent (.modelStatus arg)) (assoc :modelStatus
-                                        (when (.isPresent (.modelStatus arg))
-                                          (ModelStatus/to-edn
-                                            (.get (.modelStatus arg)))))
-      (.isPresent (.modelVersion arg)) (assoc :modelVersion
-                                         (when (.isPresent (.modelVersion arg))
-                                           (.get (.modelVersion arg))))
-      (seq (.parts arg)) (assoc :parts (mapv Part/to-edn (.parts arg)))
-      (.isPresent (.promptFeedback arg))
-        (assoc :promptFeedback
-          (when (.isPresent (.promptFeedback arg))
-            (GenerateContentResponsePromptFeedback/to-edn (.get (.promptFeedback
-                                                                  arg)))))
-      (.isPresent (.responseId arg)) (assoc :responseId
-                                       (when (.isPresent (.responseId arg))
-                                         (.get (.responseId arg))))
-      (.isPresent (.sdkHttpResponse arg))
-        (assoc :sdkHttpResponse
-          (when (.isPresent (.sdkHttpResponse arg))
-            (HttpResponse/to-edn (.get (.sdkHttpResponse arg)))))
-      (some->> (.text arg)
-               (not= ""))
-        (assoc :text (.text arg))
-      (.isPresent (.usageMetadata arg))
-        (assoc :usageMetadata
-          (when (.isPresent (.usageMetadata arg))
-            (GenerateContentResponseUsageMetadata/to-edn (.get (.usageMetadata
-                                                                 arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.automaticFunctionCallingHistory arg))
+                  (assoc :automaticFunctionCallingHistory
+                    (when (.isPresent (.automaticFunctionCallingHistory arg))
+                      (mapv Content/to-edn
+                        (.get (.automaticFunctionCallingHistory arg)))))
+                (.isPresent (.candidates arg))
+                  (assoc :candidates
+                    (when (.isPresent (.candidates arg))
+                      (mapv Candidate/to-edn (.get (.candidates arg)))))
+                (some->> (.codeExecutionResult arg)
+                         (not= ""))
+                  (assoc :codeExecutionResult (.codeExecutionResult arg))
+                (.isPresent (.createTime arg)) (assoc :createTime
+                                                 (when (.isPresent (.createTime
+                                                                     arg))
+                                                   (.get (.createTime arg))))
+                (some->> (.executableCode arg)
+                         (not= ""))
+                  (assoc :executableCode (.executableCode arg))
+                (seq (.functionCalls arg)) (assoc :functionCalls
+                                             (mapv FunctionCall/to-edn
+                                               (.functionCalls arg)))
+                (.isPresent (.initialPromptTokenCount arg))
+                  (assoc :initialPromptTokenCount
+                    (when (.isPresent (.initialPromptTokenCount arg))
+                      (.get (.initialPromptTokenCount arg))))
+                (.finishReason arg) (assoc :logger
+                                      (FinishReason/to-edn (.finishReason arg)))
+                (.isPresent (.modelStatus arg))
+                  (assoc :modelStatus
+                    (when (.isPresent (.modelStatus arg))
+                      (ModelStatus/to-edn (.get (.modelStatus arg)))))
+                (.isPresent (.modelVersion arg))
+                  (assoc :modelVersion
+                    (when (.isPresent (.modelVersion arg))
+                      (.get (.modelVersion arg))))
+                (seq (.parts arg)) (assoc :parts
+                                     (mapv Part/to-edn (.parts arg)))
+                (.isPresent (.promptFeedback arg))
+                  (assoc :promptFeedback
+                    (when (.isPresent (.promptFeedback arg))
+                      (GenerateContentResponsePromptFeedback/to-edn
+                        (.get (.promptFeedback arg)))))
+                (.isPresent (.responseId arg)) (assoc :responseId
+                                                 (when (.isPresent (.responseId
+                                                                     arg))
+                                                   (.get (.responseId arg))))
+                (.isPresent (.sdkHttpResponse arg))
+                  (assoc :sdkHttpResponse
+                    (when (.isPresent (.sdkHttpResponse arg))
+                      (HttpResponse/to-edn (.get (.sdkHttpResponse arg)))))
+                (some->> (.text arg)
+                         (not= ""))
+                  (assoc :text (.text arg))
+                (.isPresent (.usageMetadata arg))
+                  (assoc :usageMetadata
+                    (when (.isPresent (.usageMetadata arg))
+                      (GenerateContentResponseUsageMetadata/to-edn
+                        (.get (.usageMetadata arg))))))]
+      (global/strict! :gcp.genai.types/GenerateContentResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

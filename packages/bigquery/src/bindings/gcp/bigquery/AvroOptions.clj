@@ -5,13 +5,14 @@
    :file-git-sha "8041c3ff309ffbb7ee817d30e6bc9d905929f9d8"
    :fqcn "com.google.cloud.bigquery.AvroOptions"
    :gcp.dev/certification
-     {:base-seed 1798404762823
+     {:base-seed 1798637181923
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404762823 :standard 1798404762824 :stress 1798404762825}
+        {:smoke 1798637181923 :standard 1798637181924 :stress 1798637181925}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:52:44.374188889Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:21.926238108Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery AvroOptions AvroOptions$Builder]))
 
@@ -27,11 +28,12 @@
 
 (defn to-edn
   [^AvroOptions arg]
-  {:post [(global/strict! :gcp.bigquery/AvroOptions % :to-edn)]}
   (when arg
-    (cond-> {:type "AVRO"}
-      (.useAvroLogicalTypes arg) (assoc :useAvroLogicalTypes
-                                   (.useAvroLogicalTypes arg)))))
+    (let [res (cond-> {:type "AVRO"}
+                (.useAvroLogicalTypes arg) (assoc :useAvroLogicalTypes
+                                             (.useAvroLogicalTypes arg)))]
+      (global/strict! :gcp.bigquery/AvroOptions res :to-edn)
+      res)))
 
 (def schema
   [:map

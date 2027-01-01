@@ -5,13 +5,15 @@
    :file-git-sha "3ece96405896145d50509b549580389cd8a3503a"
    :fqcn "com.google.cloud.tasks.v2.QueryOverride"
    :gcp.dev/certification
-     {:base-seed 1798409736235
+     {:base-seed 1798637272658
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409736235 :standard 1798409736236 :stress 1798409736237}
+        {:smoke 1798637272658 :standard 1798637272659 :stress 1798637272660}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:15:39.962061881Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:52.660563862Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.tasks.v2 QueryOverride QueryOverride$Builder]))
 
@@ -27,12 +29,13 @@
 
 (defn to-edn
   [^QueryOverride arg]
-  {:post [(global/strict! :gcp.tasks.v2/QueryOverride % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getQueryParams arg)
-               (not= ""))
-        (assoc :queryParams (.getQueryParams arg)))))
+    (let [res (cond-> {}
+                (some->> (.getQueryParams arg)
+                         (not= ""))
+                  (assoc :queryParams (.getQueryParams arg)))]
+      (global/strict! :gcp.tasks.v2/QueryOverride res :to-edn)
+      res)))
 
 (def schema
   [:map

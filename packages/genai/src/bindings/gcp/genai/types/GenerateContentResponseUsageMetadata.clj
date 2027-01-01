@@ -4,13 +4,15 @@
    :file-git-sha "2144df9107b500e6dbd354f04c3bb28ab8ced8df"
    :fqcn "com.google.genai.types.GenerateContentResponseUsageMetadata"
    :gcp.dev/certification
-     {:base-seed 1798405327774
+     {:base-seed 1798637220312
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405327774 :standard 1798405327775 :stress 1798405327776}
+        {:smoke 1798637220312 :standard 1798637220313 :stress 1798637220314}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:10.085550751Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.326265891Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv seq some? when])
   (:require [gcp.genai.types.ModalityTokenCount :as ModalityTokenCount]
             [gcp.genai.types.ServiceTier :as ServiceTier]
             [gcp.genai.types.TrafficType :as TrafficType]
@@ -64,65 +66,68 @@
 
 (defn to-edn
   [^GenerateContentResponseUsageMetadata arg]
-  {:post [(global/strict! :gcp.genai.types/GenerateContentResponseUsageMetadata
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.cacheTokensDetails arg))
-        (assoc :cacheTokensDetails
-          (when (.isPresent (.cacheTokensDetails arg))
-            (mapv ModalityTokenCount/to-edn (.get (.cacheTokensDetails arg)))))
-      (.isPresent (.cachedContentTokenCount arg))
-        (assoc :cachedContentTokenCount
-          (when (.isPresent (.cachedContentTokenCount arg))
-            (.get (.cachedContentTokenCount arg))))
-      (.isPresent (.candidatesTokenCount arg))
-        (assoc :candidatesTokenCount
-          (when (.isPresent (.candidatesTokenCount arg))
-            (.get (.candidatesTokenCount arg))))
-      (.isPresent (.candidatesTokensDetails arg))
-        (assoc :candidatesTokensDetails
-          (when (.isPresent (.candidatesTokensDetails arg))
-            (mapv ModalityTokenCount/to-edn
-              (.get (.candidatesTokensDetails arg)))))
-      (.isPresent (.initialPromptTokenCount arg))
-        (assoc :initialPromptTokenCount
-          (when (.isPresent (.initialPromptTokenCount arg))
-            (.get (.initialPromptTokenCount arg))))
-      (.isPresent (.promptTokenCount arg)) (assoc :promptTokenCount
-                                             (when (.isPresent
-                                                     (.promptTokenCount arg))
-                                               (.get (.promptTokenCount arg))))
-      (.isPresent (.promptTokensDetails arg))
-        (assoc :promptTokensDetails
-          (when (.isPresent (.promptTokensDetails arg))
-            (mapv ModalityTokenCount/to-edn (.get (.promptTokensDetails arg)))))
-      (.isPresent (.serviceTier arg)) (assoc :serviceTier
-                                        (when (.isPresent (.serviceTier arg))
-                                          (ServiceTier/to-edn
-                                            (.get (.serviceTier arg)))))
-      (.isPresent (.thoughtsTokenCount arg))
-        (assoc :thoughtsTokenCount
-          (when (.isPresent (.thoughtsTokenCount arg))
-            (.get (.thoughtsTokenCount arg))))
-      (.isPresent (.toolUsePromptTokenCount arg))
-        (assoc :toolUsePromptTokenCount
-          (when (.isPresent (.toolUsePromptTokenCount arg))
-            (.get (.toolUsePromptTokenCount arg))))
-      (.isPresent (.toolUsePromptTokensDetails arg))
-        (assoc :toolUsePromptTokensDetails
-          (when (.isPresent (.toolUsePromptTokensDetails arg))
-            (mapv ModalityTokenCount/to-edn
-              (.get (.toolUsePromptTokensDetails arg)))))
-      (.isPresent (.totalTokenCount arg)) (assoc :totalTokenCount
-                                            (when (.isPresent (.totalTokenCount
-                                                                arg))
-                                              (.get (.totalTokenCount arg))))
-      (.isPresent (.trafficType arg)) (assoc :trafficType
-                                        (when (.isPresent (.trafficType arg))
-                                          (TrafficType/to-edn
-                                            (.get (.trafficType arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.cacheTokensDetails arg))
+                  (assoc :cacheTokensDetails
+                    (when (.isPresent (.cacheTokensDetails arg))
+                      (mapv ModalityTokenCount/to-edn
+                        (.get (.cacheTokensDetails arg)))))
+                (.isPresent (.cachedContentTokenCount arg))
+                  (assoc :cachedContentTokenCount
+                    (when (.isPresent (.cachedContentTokenCount arg))
+                      (.get (.cachedContentTokenCount arg))))
+                (.isPresent (.candidatesTokenCount arg))
+                  (assoc :candidatesTokenCount
+                    (when (.isPresent (.candidatesTokenCount arg))
+                      (.get (.candidatesTokenCount arg))))
+                (.isPresent (.candidatesTokensDetails arg))
+                  (assoc :candidatesTokensDetails
+                    (when (.isPresent (.candidatesTokensDetails arg))
+                      (mapv ModalityTokenCount/to-edn
+                        (.get (.candidatesTokensDetails arg)))))
+                (.isPresent (.initialPromptTokenCount arg))
+                  (assoc :initialPromptTokenCount
+                    (when (.isPresent (.initialPromptTokenCount arg))
+                      (.get (.initialPromptTokenCount arg))))
+                (.isPresent (.promptTokenCount arg))
+                  (assoc :promptTokenCount
+                    (when (.isPresent (.promptTokenCount arg))
+                      (.get (.promptTokenCount arg))))
+                (.isPresent (.promptTokensDetails arg))
+                  (assoc :promptTokensDetails
+                    (when (.isPresent (.promptTokensDetails arg))
+                      (mapv ModalityTokenCount/to-edn
+                        (.get (.promptTokensDetails arg)))))
+                (.isPresent (.serviceTier arg))
+                  (assoc :serviceTier
+                    (when (.isPresent (.serviceTier arg))
+                      (ServiceTier/to-edn (.get (.serviceTier arg)))))
+                (.isPresent (.thoughtsTokenCount arg))
+                  (assoc :thoughtsTokenCount
+                    (when (.isPresent (.thoughtsTokenCount arg))
+                      (.get (.thoughtsTokenCount arg))))
+                (.isPresent (.toolUsePromptTokenCount arg))
+                  (assoc :toolUsePromptTokenCount
+                    (when (.isPresent (.toolUsePromptTokenCount arg))
+                      (.get (.toolUsePromptTokenCount arg))))
+                (.isPresent (.toolUsePromptTokensDetails arg))
+                  (assoc :toolUsePromptTokensDetails
+                    (when (.isPresent (.toolUsePromptTokensDetails arg))
+                      (mapv ModalityTokenCount/to-edn
+                        (.get (.toolUsePromptTokensDetails arg)))))
+                (.isPresent (.totalTokenCount arg))
+                  (assoc :totalTokenCount
+                    (when (.isPresent (.totalTokenCount arg))
+                      (.get (.totalTokenCount arg))))
+                (.isPresent (.trafficType arg))
+                  (assoc :trafficType
+                    (when (.isPresent (.trafficType arg))
+                      (TrafficType/to-edn (.get (.trafficType arg))))))]
+      (global/strict! :gcp.genai.types/GenerateContentResponseUsageMetadata
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

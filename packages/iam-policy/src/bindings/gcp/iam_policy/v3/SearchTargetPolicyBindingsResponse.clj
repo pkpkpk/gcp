@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v3.SearchTargetPolicyBindingsResponse"
    :gcp.dev/certification
-     {:base-seed 1798407299576
+     {:base-seed 1798637260726
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407299576 :standard 1798407299577 :stress 1798407299578}
+        {:smoke 1798637260726 :standard 1798637260727 :stress 1798637260728}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:01.998550071Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:40.749967173Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.iam-policy.v3.PolicyBinding :as PolicyBinding])
   (:import [com.google.iam.v3 SearchTargetPolicyBindingsResponse
@@ -35,17 +38,18 @@
 
 (defn to-edn
   [^SearchTargetPolicyBindingsResponse arg]
-  {:post [(global/strict! :gcp.iam-policy.v3/SearchTargetPolicyBindingsResponse
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg))
-      (seq (.getPolicyBindingsList arg)) (assoc :policyBindings
-                                           (mapv PolicyBinding/to-edn
-                                             (.getPolicyBindingsList arg))))))
+    (let [res (cond-> {}
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg))
+                (seq (.getPolicyBindingsList arg))
+                  (assoc :policyBindings
+                    (mapv PolicyBinding/to-edn (.getPolicyBindingsList arg))))]
+      (global/strict! :gcp.iam-policy.v3/SearchTargetPolicyBindingsResponse
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

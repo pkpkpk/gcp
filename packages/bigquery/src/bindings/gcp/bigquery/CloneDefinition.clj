@@ -4,13 +4,15 @@
    :file-git-sha "48ef654bca49c82c24b8bddcda0422691c03d230"
    :fqcn "com.google.cloud.bigquery.CloneDefinition"
    :gcp.dev/certification
-     {:base-seed 1798404940060
+     {:base-seed 1798637196498
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404940060 :standard 1798404940061 :stress 1798404940062}
+        {:smoke 1798637196498 :standard 1798637196499 :stress 1798637196500}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:41.448748354Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:36.502952452Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery CloneDefinition CloneDefinition$Builder]))
@@ -29,14 +31,15 @@
 
 (defn to-edn
   [^CloneDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/CloneDefinition % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getBaseTableId arg) (assoc :baseTableId
-                              (TableId/to-edn (.getBaseTableId arg)))
-      (some->> (.getCloneTime arg)
-               (not= ""))
-        (assoc :cloneTime (.getCloneTime arg)))))
+    (let [res (cond-> {}
+                (.getBaseTableId arg) (assoc :baseTableId
+                                        (TableId/to-edn (.getBaseTableId arg)))
+                (some->> (.getCloneTime arg)
+                         (not= ""))
+                  (assoc :cloneTime (.getCloneTime arg)))]
+      (global/strict! :gcp.bigquery/CloneDefinition res :to-edn)
+      res)))
 
 (def schema
   [:map

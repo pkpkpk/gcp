@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.CompletionStats"
    :gcp.dev/certification
-     {:base-seed 1798406029313
+     {:base-seed 1798637234693
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406029313 :standard 1798406029314 :stress 1798406029315}
+        {:smoke 1798637234693 :standard 1798637234694 :stress 1798637234695}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:13:51.952648285Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:14.697343323Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types CompletionStats CompletionStats$Builder]))
 
@@ -35,24 +36,26 @@
 
 (defn to-edn
   [^CompletionStats arg]
-  {:post [(global/strict! :gcp.genai.types/CompletionStats % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.failedCount arg)) (assoc :failedCount
-                                        (when (.isPresent (.failedCount arg))
-                                          (.get (.failedCount arg))))
-      (.isPresent (.incompleteCount arg)) (assoc :incompleteCount
-                                            (when (.isPresent (.incompleteCount
-                                                                arg))
-                                              (.get (.incompleteCount arg))))
-      (.isPresent (.successfulCount arg)) (assoc :successfulCount
-                                            (when (.isPresent (.successfulCount
-                                                                arg))
-                                              (.get (.successfulCount arg))))
-      (.isPresent (.successfulForecastPointCount arg))
-        (assoc :successfulForecastPointCount
-          (when (.isPresent (.successfulForecastPointCount arg))
-            (.get (.successfulForecastPointCount arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.failedCount arg)) (assoc :failedCount
+                                                  (when (.isPresent
+                                                          (.failedCount arg))
+                                                    (.get (.failedCount arg))))
+                (.isPresent (.incompleteCount arg))
+                  (assoc :incompleteCount
+                    (when (.isPresent (.incompleteCount arg))
+                      (.get (.incompleteCount arg))))
+                (.isPresent (.successfulCount arg))
+                  (assoc :successfulCount
+                    (when (.isPresent (.successfulCount arg))
+                      (.get (.successfulCount arg))))
+                (.isPresent (.successfulForecastPointCount arg))
+                  (assoc :successfulForecastPointCount
+                    (when (.isPresent (.successfulForecastPointCount arg))
+                      (.get (.successfulForecastPointCount arg)))))]
+      (global/strict! :gcp.genai.types/CompletionStats res :to-edn)
+      res)))
 
 (def schema
   [:map

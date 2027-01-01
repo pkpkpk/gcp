@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.Execution"
    :gcp.dev/certification
-     {:base-seed 1798408437109
+     {:base-seed 1798637211163
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408437109 :standard 1798408437110 :stress 1798408437111}
+        {:smoke 1798637211163 :standard 1798637211164 :stress 1798637211165}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:54:00.027338295Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:51.366867197Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let long mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.Condition :as Condition]
@@ -27,9 +30,8 @@
   (global/strict! :gcp.run.v2/Execution arg :from-edn)
   (let [builder (Execution/newBuilder)]
     (when (seq (get arg :annotations))
-      (.putAllAnnotations
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :annotations))))
+      (.putAllAnnotations builder
+                          (global/stringify-keys (get arg :annotations))))
     (when (some? (get arg :cancelledCount))
       (.setCancelledCount builder (int (get arg :cancelledCount))))
     (when (some? (get arg :client)) (.setClient builder (get arg :client)))
@@ -59,9 +61,7 @@
       (.setGeneration builder (long (get arg :generation))))
     (when (some? (get arg :job)) (.setJob builder (get arg :job)))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :launchStage))
       (.setLaunchStage builder (LaunchStage/valueOf (get arg :launchStage))))
     (when (some? (get arg :logUri)) (.setLogUri builder (get arg :logUri)))
@@ -95,69 +95,81 @@
 
 (defn to-edn
   [^Execution arg]
-  {:post [(global/strict! :gcp.run.v2/Execution % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getAnnotationsMap arg))
-        (assoc :annotations
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getAnnotationsMap arg)))
-      (.getCancelledCount arg) (assoc :cancelledCount (.getCancelledCount arg))
-      (some->> (.getClient arg)
-               (not= ""))
-        (assoc :client (.getClient arg))
-      (some->> (.getClientVersion arg)
-               (not= ""))
-        (assoc :clientVersion (.getClientVersion arg))
-      (.hasCompletionTime arg) (assoc :completionTime
-                                 (protobuf/Timestamp-to-edn (.getCompletionTime
-                                                              arg)))
-      (seq (.getConditionsList arg))
-        (assoc :conditions (mapv Condition/to-edn (.getConditionsList arg)))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (some->> (.getCreator arg)
-               (not= ""))
-        (assoc :creator (.getCreator arg))
-      (.hasDeleteTime arg) (assoc :deleteTime
-                             (protobuf/Timestamp-to-edn (.getDeleteTime arg)))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.hasExpireTime arg) (assoc :expireTime
-                             (protobuf/Timestamp-to-edn (.getExpireTime arg)))
-      (.getFailedCount arg) (assoc :failedCount (.getFailedCount arg))
-      (.getGeneration arg) (assoc :generation (.getGeneration arg))
-      (some->> (.getJob arg)
-               (not= ""))
-        (assoc :job (.getJob arg))
-      (seq (.getLabelsMap arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabelsMap arg)))
-      (.getLaunchStage arg) (assoc :launchStage (.name (.getLaunchStage arg)))
-      (some->> (.getLogUri arg)
-               (not= ""))
-        (assoc :logUri (.getLogUri arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.getObservedGeneration arg) (assoc :observedGeneration
-                                     (.getObservedGeneration arg))
-      (.getParallelism arg) (assoc :parallelism (.getParallelism arg))
-      (.getReconciling arg) (assoc :reconciling (.getReconciling arg))
-      (.getRetriedCount arg) (assoc :retriedCount (.getRetriedCount arg))
-      (.getRunningCount arg) (assoc :runningCount (.getRunningCount arg))
-      (.getSatisfiesPzs arg) (assoc :satisfiesPzs (.getSatisfiesPzs arg))
-      (.hasStartTime arg) (assoc :startTime
-                            (protobuf/Timestamp-to-edn (.getStartTime arg)))
-      (.getSucceededCount arg) (assoc :succeededCount (.getSucceededCount arg))
-      (.getTaskCount arg) (assoc :taskCount (.getTaskCount arg))
-      (.hasTemplate arg) (assoc :template
-                           (TaskTemplate/to-edn (.getTemplate arg)))
-      (some->> (.getUid arg)
-               (not= ""))
-        (assoc :uid (.getUid arg))
-      (.hasUpdateTime arg)
-        (assoc :updateTime (protobuf/Timestamp-to-edn (.getUpdateTime arg))))))
+    (let [res (cond-> {}
+                (seq (.getAnnotationsMap arg)) (assoc :annotations
+                                                 (global/keywordize-keys
+                                                   (.getAnnotationsMap arg)))
+                (.getCancelledCount arg) (assoc :cancelledCount
+                                           (.getCancelledCount arg))
+                (some->> (.getClient arg)
+                         (not= ""))
+                  (assoc :client (.getClient arg))
+                (some->> (.getClientVersion arg)
+                         (not= ""))
+                  (assoc :clientVersion (.getClientVersion arg))
+                (.hasCompletionTime arg) (assoc :completionTime
+                                           (protobuf/Timestamp-to-edn
+                                             (.getCompletionTime arg)))
+                (seq (.getConditionsList arg)) (assoc :conditions
+                                                 (mapv Condition/to-edn
+                                                   (.getConditionsList arg)))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (some->> (.getCreator arg)
+                         (not= ""))
+                  (assoc :creator (.getCreator arg))
+                (.hasDeleteTime arg) (assoc :deleteTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getDeleteTime arg)))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (.hasExpireTime arg) (assoc :expireTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getExpireTime arg)))
+                (.getFailedCount arg) (assoc :failedCount (.getFailedCount arg))
+                (.getGeneration arg) (assoc :generation (.getGeneration arg))
+                (some->> (.getJob arg)
+                         (not= ""))
+                  (assoc :job (.getJob arg))
+                (seq (.getLabelsMap arg))
+                  (assoc :labels (global/keywordize-keys (.getLabelsMap arg)))
+                (.getLaunchStage arg) (assoc :launchStage
+                                        (.name (.getLaunchStage arg)))
+                (some->> (.getLogUri arg)
+                         (not= ""))
+                  (assoc :logUri (.getLogUri arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.getObservedGeneration arg) (assoc :observedGeneration
+                                               (.getObservedGeneration arg))
+                (.getParallelism arg) (assoc :parallelism (.getParallelism arg))
+                (.getReconciling arg) (assoc :reconciling (.getReconciling arg))
+                (.getRetriedCount arg) (assoc :retriedCount
+                                         (.getRetriedCount arg))
+                (.getRunningCount arg) (assoc :runningCount
+                                         (.getRunningCount arg))
+                (.getSatisfiesPzs arg) (assoc :satisfiesPzs
+                                         (.getSatisfiesPzs arg))
+                (.hasStartTime arg) (assoc :startTime
+                                      (protobuf/Timestamp-to-edn (.getStartTime
+                                                                   arg)))
+                (.getSucceededCount arg) (assoc :succeededCount
+                                           (.getSucceededCount arg))
+                (.getTaskCount arg) (assoc :taskCount (.getTaskCount arg))
+                (.hasTemplate arg) (assoc :template
+                                     (TaskTemplate/to-edn (.getTemplate arg)))
+                (some->> (.getUid arg)
+                         (not= ""))
+                  (assoc :uid (.getUid arg))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg))))]
+      (global/strict! :gcp.run.v2/Execution res :to-edn)
+      res)))
 
 (def schema
   [:map

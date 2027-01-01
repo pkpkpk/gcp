@@ -7,10 +7,11 @@
      {:base-seed 0
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :read-only
       :skipped true
-      :timestamp "2026-12-27T22:29:17.786143098Z"}}
+      :timestamp "2026-12-30T13:25:20.485766701Z"}}
+  (:refer-clojure :only [cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage.transfermanager
             BucketNameMismatchException]))
@@ -25,11 +26,12 @@
 
 (defn to-edn
   [^BucketNameMismatchException arg]
-  {:post [(global/strict!
-            :gcp.storage.transfermanager/BucketNameMismatchException
-            %
-            :to-edn)]}
-  (when arg (cond-> {})))
+  (when arg
+    (let [res (cond-> {})]
+      (global/strict! :gcp.storage.transfermanager/BucketNameMismatchException
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

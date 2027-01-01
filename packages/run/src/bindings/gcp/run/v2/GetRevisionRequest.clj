@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.GetRevisionRequest"
    :gcp.dev/certification
-     {:base-seed 1798408444492
+     {:base-seed 1798637211625
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408444492 :standard 1798408444493 :stress 1798408444494}
+        {:smoke 1798637211625 :standard 1798637211626 :stress 1798637211627}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:54:07.195007028Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:51.628705048Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 GetRevisionRequest
             GetRevisionRequest$Builder]))
@@ -27,8 +28,10 @@
 
 (defn to-edn
   [^GetRevisionRequest arg]
-  {:post [(global/strict! :gcp.run.v2/GetRevisionRequest % :to-edn)]}
-  (when arg (cond-> {:name (.getName arg)})))
+  (when arg
+    (let [res (cond-> {:name (.getName arg)})]
+      (global/strict! :gcp.run.v2/GetRevisionRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

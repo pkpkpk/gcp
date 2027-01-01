@@ -4,13 +4,15 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.Image"
    :gcp.dev/certification
-     {:base-seed 1798405479817
+     {:base-seed 1798637222490
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405479817 :standard 1798405479818 :stress 1798405479819}
+        {:smoke 1798637222490 :standard 1798637222491 :stress 1798637222492}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:04:42.589200399Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:02.508962314Z"}}
+  (:refer-clojure :only
+                  [assoc byte-array cond-> declare defn get let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Image Image$Builder]))
 
@@ -28,17 +30,21 @@
 
 (defn to-edn
   [^Image arg]
-  {:post [(global/strict! :gcp.genai.types/Image % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.gcsUri arg))
-        (assoc :gcsUri (when (.isPresent (.gcsUri arg)) (.get (.gcsUri arg))))
-      (.isPresent (.imageBytes arg)) (assoc :imageBytes
-                                       (when (.isPresent (.imageBytes arg))
-                                         (seq (.get (.imageBytes arg)))))
-      (.isPresent (.mimeType arg)) (assoc :mimeType
-                                     (when (.isPresent (.mimeType arg))
-                                       (.get (.mimeType arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.gcsUri arg)) (assoc :gcsUri
+                                             (when (.isPresent (.gcsUri arg))
+                                               (.get (.gcsUri arg))))
+                (.isPresent (.imageBytes arg))
+                  (assoc :imageBytes
+                    (when (.isPresent (.imageBytes arg))
+                      (seq (.get (.imageBytes arg)))))
+                (.isPresent (.mimeType arg)) (assoc :mimeType
+                                               (when (.isPresent (.mimeType
+                                                                   arg))
+                                                 (.get (.mimeType arg)))))]
+      (global/strict! :gcp.genai.types/Image res :to-edn)
+      res)))
 
 (def schema
   [:map

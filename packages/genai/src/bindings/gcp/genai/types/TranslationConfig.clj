@@ -4,13 +4,14 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.TranslationConfig"
    :gcp.dev/certification
-     {:base-seed 1798405473574
+     {:base-seed 1798637222406
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405473574 :standard 1798405473575 :stress 1798405473576}
+        {:smoke 1798637222406 :standard 1798637222407 :stress 1798637222408}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:04:35.741792807Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:02.410903141Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types TranslationConfig
             TranslationConfig$Builder]))
@@ -29,17 +30,18 @@
 
 (defn to-edn
   [^TranslationConfig arg]
-  {:post [(global/strict! :gcp.genai.types/TranslationConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.echoTargetLanguage arg))
-        (assoc :echoTargetLanguage
-          (when (.isPresent (.echoTargetLanguage arg))
-            (.get (.echoTargetLanguage arg))))
-      (.isPresent (.targetLanguageCode arg))
-        (assoc :targetLanguageCode
-          (when (.isPresent (.targetLanguageCode arg))
-            (.get (.targetLanguageCode arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.echoTargetLanguage arg))
+                  (assoc :echoTargetLanguage
+                    (when (.isPresent (.echoTargetLanguage arg))
+                      (.get (.echoTargetLanguage arg))))
+                (.isPresent (.targetLanguageCode arg))
+                  (assoc :targetLanguageCode
+                    (when (.isPresent (.targetLanguageCode arg))
+                      (.get (.targetLanguageCode arg)))))]
+      (global/strict! :gcp.genai.types/TranslationConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

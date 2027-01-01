@@ -4,13 +4,15 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.BatchJob"
    :gcp.dev/certification
-     {:base-seed 1798406036766
+     {:base-seed 1798637234892
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406036766 :standard 1798406036767 :stress 1798406036768}
+        {:smoke 1798637234892 :standard 1798637234893 :stress 1798637234894}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:14:01.436089010Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:16.185594761Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get instance? let some? when])
   (:require [gcp.genai.types.BatchJobDestination :as BatchJobDestination]
             [gcp.genai.types.BatchJobOutputInfo :as BatchJobOutputInfo]
             [gcp.genai.types.BatchJobSource :as BatchJobSource]
@@ -67,49 +69,58 @@
 
 (defn to-edn
   [^BatchJob arg]
-  {:post [(global/strict! :gcp.genai.types/BatchJob % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.completionStats arg))
-        (assoc :completionStats
-          (when (.isPresent (.completionStats arg))
-            (CompletionStats/to-edn (.get (.completionStats arg)))))
-      (.isPresent (.createTime arg)) (assoc :createTime
-                                       (when (.isPresent (.createTime arg))
-                                         (.get (.createTime arg))))
-      (.isPresent (.dest arg)) (assoc :dest
-                                 (when (.isPresent (.dest arg))
-                                   (BatchJobDestination/to-edn (.get (.dest
-                                                                       arg)))))
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.endTime arg)) (assoc :endTime
-                                    (when (.isPresent (.endTime arg))
-                                      (.get (.endTime arg))))
-      (.isPresent (.error arg)) (assoc :error
-                                  (when (.isPresent (.error arg))
-                                    (JobError/to-edn (.get (.error arg)))))
-      (.isPresent (.model arg))
-        (assoc :model (when (.isPresent (.model arg)) (.get (.model arg))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
-      (.isPresent (.outputInfo arg)) (assoc :outputInfo
-                                       (when (.isPresent (.outputInfo arg))
-                                         (BatchJobOutputInfo/to-edn
-                                           (.get (.outputInfo arg)))))
-      (.isPresent (.src arg)) (assoc :src
-                                (when (.isPresent (.src arg))
-                                  (BatchJobSource/to-edn (.get (.src arg)))))
-      (.isPresent (.startTime arg)) (assoc :startTime
-                                      (when (.isPresent (.startTime arg))
-                                        (.get (.startTime arg))))
-      (.isPresent (.state arg)) (assoc :state
-                                  (when (.isPresent (.state arg))
-                                    (JobState/to-edn (.get (.state arg)))))
-      (.isPresent (.updateTime arg)) (assoc :updateTime
-                                       (when (.isPresent (.updateTime arg))
-                                         (.get (.updateTime arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.completionStats arg))
+                (assoc :completionStats
+                  (when (.isPresent (.completionStats arg))
+                    (CompletionStats/to-edn (.get (.completionStats arg)))))
+              (.isPresent (.createTime arg)) (assoc :createTime
+                                               (when (.isPresent (.createTime
+                                                                   arg))
+                                                 (.get (.createTime arg))))
+              (.isPresent (.dest arg)) (assoc :dest
+                                         (when (.isPresent (.dest arg))
+                                           (BatchJobDestination/to-edn
+                                             (.get (.dest arg)))))
+              (.isPresent (.displayName arg)) (assoc :displayName
+                                                (when (.isPresent (.displayName
+                                                                    arg))
+                                                  (.get (.displayName arg))))
+              (.isPresent (.endTime arg)) (assoc :endTime
+                                            (when (.isPresent (.endTime arg))
+                                              (.get (.endTime arg))))
+              (.isPresent (.error arg)) (assoc :error
+                                          (when (.isPresent (.error arg))
+                                            (JobError/to-edn (.get (.error
+                                                                     arg)))))
+              (.isPresent (.model arg)) (assoc :model
+                                          (when (.isPresent (.model arg))
+                                            (.get (.model arg))))
+              (.isPresent (.name arg))
+                (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
+              (.isPresent (.outputInfo arg))
+                (assoc :outputInfo
+                  (when (.isPresent (.outputInfo arg))
+                    (BatchJobOutputInfo/to-edn (.get (.outputInfo arg)))))
+              (.isPresent (.src arg)) (assoc :src
+                                        (when (.isPresent (.src arg))
+                                          (BatchJobSource/to-edn
+                                            (.get (.src arg)))))
+              (.isPresent (.startTime arg))
+                (assoc :startTime
+                  (when (.isPresent (.startTime arg)) (.get (.startTime arg))))
+              (.isPresent (.state arg)) (assoc :state
+                                          (when (.isPresent (.state arg))
+                                            (JobState/to-edn (.get (.state
+                                                                     arg)))))
+              (.isPresent (.updateTime arg)) (assoc :updateTime
+                                               (when (.isPresent (.updateTime
+                                                                   arg))
+                                                 (.get (.updateTime arg)))))]
+      (global/strict! :gcp.genai.types/BatchJob res :to-edn)
+      res)))
 
 (def schema
   [:map

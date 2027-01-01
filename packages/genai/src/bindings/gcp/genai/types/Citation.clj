@@ -5,13 +5,14 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.Citation"
    :gcp.dev/certification
-     {:base-seed 1798405952790
+     {:base-seed 1798637230421
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405952790 :standard 1798405952791 :stress 1798405952792}
+        {:smoke 1798637230421 :standard 1798637230422 :stress 1798637230423}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:12:35.317595404Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:10.427606480Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.GoogleTypeDate :as GoogleTypeDate]
             [gcp.global :as global])
   (:import [com.google.genai.types Citation Citation$Builder]))
@@ -36,26 +37,30 @@
 
 (defn to-edn
   [^Citation arg]
-  {:post [(global/strict! :gcp.genai.types/Citation % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.endIndex arg)) (assoc :endIndex
-                                     (when (.isPresent (.endIndex arg))
-                                       (.get (.endIndex arg))))
-      (.isPresent (.license arg)) (assoc :license
-                                    (when (.isPresent (.license arg))
-                                      (.get (.license arg))))
-      (.isPresent (.publicationDate arg))
-        (assoc :publicationDate
-          (when (.isPresent (.publicationDate arg))
-            (GoogleTypeDate/to-edn (.get (.publicationDate arg)))))
-      (.isPresent (.startIndex arg)) (assoc :startIndex
-                                       (when (.isPresent (.startIndex arg))
-                                         (.get (.startIndex arg))))
-      (.isPresent (.title arg))
-        (assoc :title (when (.isPresent (.title arg)) (.get (.title arg))))
-      (.isPresent (.uri arg))
-        (assoc :uri (when (.isPresent (.uri arg)) (.get (.uri arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.endIndex arg))
+                  (assoc :endIndex
+                    (when (.isPresent (.endIndex arg)) (.get (.endIndex arg))))
+                (.isPresent (.license arg)) (assoc :license
+                                              (when (.isPresent (.license arg))
+                                                (.get (.license arg))))
+                (.isPresent (.publicationDate arg))
+                  (assoc :publicationDate
+                    (when (.isPresent (.publicationDate arg))
+                      (GoogleTypeDate/to-edn (.get (.publicationDate arg)))))
+                (.isPresent (.startIndex arg)) (assoc :startIndex
+                                                 (when (.isPresent (.startIndex
+                                                                     arg))
+                                                   (.get (.startIndex arg))))
+                (.isPresent (.title arg)) (assoc :title
+                                            (when (.isPresent (.title arg))
+                                              (.get (.title arg))))
+                (.isPresent (.uri arg)) (assoc :uri
+                                          (when (.isPresent (.uri arg))
+                                            (.get (.uri arg)))))]
+      (global/strict! :gcp.genai.types/Citation res :to-edn)
+      res)))
 
 (def schema
   [:map

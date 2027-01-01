@@ -5,13 +5,16 @@
    :file-git-sha "6bf696fa2b83da2d7e006876286632b9079920d7"
    :fqcn "com.google.storage.control.v2.StorageLayout"
    :gcp.dev/certification
-     {:base-seed 1798410734366
+     {:base-seed 1798637270036
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410734366 :standard 1798410734367 :stress 1798410734368}
+        {:smoke 1798637270036 :standard 1798637270037 :stress 1798637270038}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:32:18.027148069Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:50.049884895Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf ProtocolStringList]
@@ -139,27 +142,30 @@
 
 (defn to-edn
   [^StorageLayout arg]
-  {:post [(global/strict! :gcp.storage.control.v2/StorageLayout % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasCustomPlacementConfig arg) (assoc :customPlacementConfig
-                                        (CustomPlacementConfig-to-edn
-                                          (.getCustomPlacementConfig arg)))
-      (.hasHierarchicalNamespace arg) (assoc :hierarchicalNamespace
-                                        (HierarchicalNamespace-to-edn
-                                          (.getHierarchicalNamespace arg)))
-      (some->> (.getLocation arg)
-               (not= ""))
-        (assoc :location (.getLocation arg))
-      (some->> (.getLocationType arg)
-               (not= ""))
-        (assoc :locationType (.getLocationType arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.hasRapidCacheInfo arg) (assoc :rapidCacheInfo
-                                 (RapidCacheInfo-to-edn (.getRapidCacheInfo
-                                                          arg))))))
+    (let [res (cond-> {}
+                (.hasCustomPlacementConfig arg) (assoc :customPlacementConfig
+                                                  (CustomPlacementConfig-to-edn
+                                                    (.getCustomPlacementConfig
+                                                      arg)))
+                (.hasHierarchicalNamespace arg) (assoc :hierarchicalNamespace
+                                                  (HierarchicalNamespace-to-edn
+                                                    (.getHierarchicalNamespace
+                                                      arg)))
+                (some->> (.getLocation arg)
+                         (not= ""))
+                  (assoc :location (.getLocation arg))
+                (some->> (.getLocationType arg)
+                         (not= ""))
+                  (assoc :locationType (.getLocationType arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.hasRapidCacheInfo arg) (assoc :rapidCacheInfo
+                                           (RapidCacheInfo-to-edn
+                                             (.getRapidCacheInfo arg))))]
+      (global/strict! :gcp.storage.control.v2/StorageLayout res :to-edn)
+      res)))
 
 (def schema
   [:map

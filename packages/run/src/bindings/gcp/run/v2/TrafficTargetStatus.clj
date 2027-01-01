@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.TrafficTargetStatus"
    :gcp.dev/certification
-     {:base-seed 1798408362863
+     {:base-seed 1798637207974
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408362863 :standard 1798408362864 :stress 1798408362865}
+        {:smoke 1798637207974 :standard 1798637207975 :stress 1798637207976}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:52:46.312083418Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:47.979647860Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 TrafficTargetAllocationType
             TrafficTargetStatus TrafficTargetStatus$Builder]))
@@ -34,20 +37,21 @@
 
 (defn to-edn
   [^TrafficTargetStatus arg]
-  {:post [(global/strict! :gcp.run.v2/TrafficTargetStatus % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getPercent arg) (assoc :percent (.getPercent arg))
-      (some->> (.getRevision arg)
-               (not= ""))
-        (assoc :revision (.getRevision arg))
-      (some->> (.getTag arg)
-               (not= ""))
-        (assoc :tag (.getTag arg))
-      (.getType arg) (assoc :type (.name (.getType arg)))
-      (some->> (.getUri arg)
-               (not= ""))
-        (assoc :uri (.getUri arg)))))
+    (let [res (cond-> {}
+                (.getPercent arg) (assoc :percent (.getPercent arg))
+                (some->> (.getRevision arg)
+                         (not= ""))
+                  (assoc :revision (.getRevision arg))
+                (some->> (.getTag arg)
+                         (not= ""))
+                  (assoc :tag (.getTag arg))
+                (.getType arg) (assoc :type (.name (.getType arg)))
+                (some->> (.getUri arg)
+                         (not= ""))
+                  (assoc :uri (.getUri arg)))]
+      (global/strict! :gcp.run.v2/TrafficTargetStatus res :to-edn)
+      res)))
 
 (def schema
   [:map

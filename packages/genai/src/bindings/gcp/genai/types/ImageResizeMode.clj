@@ -4,13 +4,14 @@
    :file-git-sha "e089fcb3d99a03cc1ecb7786b8ef58966c25ac4d"
    :fqcn "com.google.genai.types.ImageResizeMode"
    :gcp.dev/certification
-     {:base-seed 1798406620922
+     {:base-seed 1798637247175
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406620922 :standard 1798406620923 :stress 1798406620924}
+        {:smoke 1798637247175 :standard 1798637247176 :stress 1798637247177}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:23:43.280601635Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:27.178267049Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ImageResizeMode ImageResizeMode$Known]))
 
@@ -31,8 +32,10 @@
 
 (defn to-edn
   [^ImageResizeMode arg]
-  {:post [(global/strict! :gcp.genai.types/ImageResizeMode % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/ImageResizeMode res :to-edn)
+      res)))
 
 (def schema
   [:enum

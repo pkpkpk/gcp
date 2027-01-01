@@ -5,13 +5,15 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.Cluster"
    :gcp.dev/certification
-     {:base-seed 1798404889630
+     {:base-seed 1798637194245
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404889630 :standard 1798404889631 :stress 1798404889632}
+        {:smoke 1798637194245 :standard 1798637194246 :stress 1798637194247}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:51.016447201Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.251770969Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long mapv seq some? when])
   (:require [gcp.api.services.bigquery.model.FeatureValue :as FeatureValue]
             [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model Cluster]))
@@ -32,14 +34,15 @@
 
 (defn to-edn
   [^Cluster arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/Cluster % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getCentroidId arg) (assoc :centroidId (.getCentroidId arg))
-      (.getCount arg) (assoc :count (.getCount arg))
-      (seq (.getFeatureValues arg)) (assoc :featureValues
-                                      (mapv FeatureValue/to-edn
-                                        (.getFeatureValues arg))))))
+    (let [res (cond-> {}
+                (.getCentroidId arg) (assoc :centroidId (.getCentroidId arg))
+                (.getCount arg) (assoc :count (.getCount arg))
+                (seq (.getFeatureValues arg)) (assoc :featureValues
+                                                (mapv FeatureValue/to-edn
+                                                  (.getFeatureValues arg))))]
+      (global/strict! :gcp.api.services.bigquery.model/Cluster res :to-edn)
+      res)))
 
 (def schema
   [:map

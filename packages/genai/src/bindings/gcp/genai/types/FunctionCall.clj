@@ -5,13 +5,16 @@
    :file-git-sha "bf99a9215fe6035a702091263ab89bdea204f77e"
    :fqcn "com.google.genai.types.FunctionCall"
    :gcp.dev/certification
-     {:base-seed 1798405398042
+     {:base-seed 1798637221021
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405398042 :standard 1798405398043 :stress 1798405398044}
+        {:smoke 1798637221021 :standard 1798637221022 :stress 1798637221023}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:03:20.210750334Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:01.035555900Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv seq simple-keyword?
+                   some? when])
   (:require [gcp.genai.types.PartialArg :as PartialArg]
             [gcp.global :as global])
   (:import [com.google.genai.types FunctionCall FunctionCall$Builder]))
@@ -23,7 +26,7 @@
   (global/strict! :gcp.genai.types/FunctionCall arg :from-edn)
   (let [builder (FunctionCall/builder)]
     (when (seq (get arg :args))
-      (.args builder (into {} (map (fn [[k v]] [(name k) v])) (get arg :args))))
+      (.args builder (global/stringify-keys (get arg :args))))
     (when (some? (get arg :id)) (.id builder (get arg :id)))
     (when (some? (get arg :name)) (.name builder (get arg :name)))
     (when (seq (get arg :partialArgs))
@@ -34,24 +37,27 @@
 
 (defn to-edn
   [^FunctionCall arg]
-  {:post [(global/strict! :gcp.genai.types/FunctionCall % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.args arg))
-        (assoc :args
-          (when (.isPresent (.args arg))
-            (into {} (map (fn [[k v]] [(keyword k) v])) (.get (.args arg)))))
-      (.isPresent (.id arg)) (assoc :id
-                               (when (.isPresent (.id arg)) (.get (.id arg))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
-      (.isPresent (.partialArgs arg)) (assoc :partialArgs
-                                        (when (.isPresent (.partialArgs arg))
-                                          (mapv PartialArg/to-edn
-                                            (.get (.partialArgs arg)))))
-      (.isPresent (.willContinue arg)) (assoc :willContinue
-                                         (when (.isPresent (.willContinue arg))
-                                           (.get (.willContinue arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.args arg)) (assoc :args
+                                           (when (.isPresent (.args arg))
+                                             (global/keywordize-keys
+                                               (.get (.args arg)))))
+                (.isPresent (.id arg))
+                  (assoc :id (when (.isPresent (.id arg)) (.get (.id arg))))
+                (.isPresent (.name arg)) (assoc :name
+                                           (when (.isPresent (.name arg))
+                                             (.get (.name arg))))
+                (.isPresent (.partialArgs arg))
+                  (assoc :partialArgs
+                    (when (.isPresent (.partialArgs arg))
+                      (mapv PartialArg/to-edn (.get (.partialArgs arg)))))
+                (.isPresent (.willContinue arg))
+                  (assoc :willContinue
+                    (when (.isPresent (.willContinue arg))
+                      (.get (.willContinue arg)))))]
+      (global/strict! :gcp.genai.types/FunctionCall res :to-edn)
+      res)))
 
 (def schema
   [:map

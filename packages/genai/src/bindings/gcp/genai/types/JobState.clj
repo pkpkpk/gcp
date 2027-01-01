@@ -4,13 +4,14 @@
    :file-git-sha "db8f5b5002559246cbf87223dbc327aa1bee341c"
    :fqcn "com.google.genai.types.JobState"
    :gcp.dev/certification
-     {:base-seed 1798406033096
+     {:base-seed 1798637234715
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406033096 :standard 1798406033097 :stress 1798406033098}
+        {:smoke 1798637234715 :standard 1798637234716 :stress 1798637234717}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:13:55.455500902Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:14.717372060Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types JobState JobState$Known]))
 
@@ -34,8 +35,10 @@
 
 (defn to-edn
   [^JobState arg]
-  {:post [(global/strict! :gcp.genai.types/JobState % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/JobState res :to-edn)
+      res)))
 
 (def schema
   [:enum

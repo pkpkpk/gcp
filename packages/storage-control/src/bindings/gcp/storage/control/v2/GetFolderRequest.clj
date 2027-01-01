@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.GetFolderRequest"
    :gcp.dev/certification
-     {:base-seed 1798410680010
+     {:base-seed 1798637269222
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410680010 :standard 1798410680011 :stress 1798410680012}
+        {:smoke 1798637269222 :standard 1798637269223 :stress 1798637269224}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:31:24.034329879Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:49.226635575Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 GetFolderRequest
             GetFolderRequest$Builder]))
@@ -35,16 +38,18 @@
 
 (defn to-edn
   [^GetFolderRequest arg]
-  {:post [(global/strict! :gcp.storage.control.v2/GetFolderRequest % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (.hasIfMetagenerationMatch arg) (assoc :ifMetagenerationMatch
-                                        (.getIfMetagenerationMatch arg))
-      (.hasIfMetagenerationNotMatch arg) (assoc :ifMetagenerationNotMatch
-                                           (.getIfMetagenerationNotMatch arg))
-      (some->> (.getRequestId arg)
-               (not= ""))
-        (assoc :requestId (.getRequestId arg)))))
+    (let [res (cond-> {:name (.getName arg)}
+                (.hasIfMetagenerationMatch arg)
+                  (assoc :ifMetagenerationMatch (.getIfMetagenerationMatch arg))
+                (.hasIfMetagenerationNotMatch arg)
+                  (assoc :ifMetagenerationNotMatch
+                    (.getIfMetagenerationNotMatch arg))
+                (some->> (.getRequestId arg)
+                         (not= ""))
+                  (assoc :requestId (.getRequestId arg)))]
+      (global/strict! :gcp.storage.control.v2/GetFolderRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

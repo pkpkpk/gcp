@@ -5,13 +5,14 @@
    :file-git-sha "237e9a307db588cbf40d4051fdc717970b6165be"
    :fqcn "com.google.genai.gaos.models.decisions.BlockReason"
    :gcp.dev/certification
-     {:base-seed 1798406450790
+     {:base-seed 1798637242858
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406450790 :standard 1798406450791 :stress 1798406450792}
+        {:smoke 1798637242858 :standard 1798637242859 :stress 1798637242860}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:20:53.208708409Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:22.860923872Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.decisions BlockReason
             BlockReason$BlockReasonEnum]))
@@ -33,9 +34,10 @@
 
 (defn to-edn
   [^BlockReason arg]
-  {:post
-     [(global/strict! :gcp.genai.gaos.models.decisions/BlockReason % :to-edn)]}
-  (when arg (.value arg)))
+  (when arg
+    (let [res (.value arg)]
+      (global/strict! :gcp.genai.gaos.models.decisions/BlockReason res :to-edn)
+      res)))
 
 (def schema
   [:enum

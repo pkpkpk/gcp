@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfigHybridSearch"
    :gcp.dev/certification
-     {:base-seed 1798405289551
+     {:base-seed 1798637219860
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405289551 :standard 1798405289552 :stress 1798405289553}
+        {:smoke 1798637219860 :standard 1798637219861 :stress 1798637219862}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:31.720139932Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.874595099Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn float get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types RagRetrievalConfigHybridSearch
             RagRetrievalConfigHybridSearch$Builder]))
@@ -26,13 +27,15 @@
 
 (defn to-edn
   [^RagRetrievalConfigHybridSearch arg]
-  {:post [(global/strict! :gcp.genai.types/RagRetrievalConfigHybridSearch
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.alpha arg))
-        (assoc :alpha (when (.isPresent (.alpha arg)) (.get (.alpha arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.alpha arg)) (assoc :alpha
+                                            (when (.isPresent (.alpha arg))
+                                              (.get (.alpha arg)))))]
+      (global/strict! :gcp.genai.types/RagRetrievalConfigHybridSearch
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

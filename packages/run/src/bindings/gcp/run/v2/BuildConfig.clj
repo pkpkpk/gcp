@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.BuildConfig"
    :gcp.dev/certification
-     {:base-seed 1798408247505
+     {:base-seed 1798637206224
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408247505 :standard 1798408247506 :stress 1798408247507}
+        {:smoke 1798637206224 :standard 1798637206225 :stress 1798637206226}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:50:49.973675735Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.239128919Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq simple-keyword?
+                   some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 BuildConfig BuildConfig$Builder]))
 
@@ -27,9 +30,8 @@
       (.setEnableAutomaticUpdates builder (get arg :enableAutomaticUpdates)))
     (when (seq (get arg :environmentVariables))
       (.putAllEnvironmentVariables builder
-                                   (into {}
-                                         (map (fn [[k v]] [(name k) v]))
-                                         (get arg :environmentVariables))))
+                                   (global/stringify-keys
+                                     (get arg :environmentVariables))))
     (when (some? (get arg :functionTarget))
       (.setFunctionTarget builder (get arg :functionTarget)))
     (when (some? (get arg :imageUri))
@@ -45,37 +47,37 @@
 
 (defn to-edn
   [^BuildConfig arg]
-  {:post [(global/strict! :gcp.run.v2/BuildConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getBaseImage arg)
-               (not= ""))
-        (assoc :baseImage (.getBaseImage arg))
-      (.getEnableAutomaticUpdates arg) (assoc :enableAutomaticUpdates
-                                         (.getEnableAutomaticUpdates arg))
-      (seq (.getEnvironmentVariablesMap arg))
-        (assoc :environmentVariables
-          (into {}
-                (map (fn [[k v]] [(keyword k) v]))
-                (.getEnvironmentVariablesMap arg)))
-      (some->> (.getFunctionTarget arg)
-               (not= ""))
-        (assoc :functionTarget (.getFunctionTarget arg))
-      (some->> (.getImageUri arg)
-               (not= ""))
-        (assoc :imageUri (.getImageUri arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (some->> (.getServiceAccount arg)
-               (not= ""))
-        (assoc :serviceAccount (.getServiceAccount arg))
-      (some->> (.getSourceLocation arg)
-               (not= ""))
-        (assoc :sourceLocation (.getSourceLocation arg))
-      (some->> (.getWorkerPool arg)
-               (not= ""))
-        (assoc :workerPool (.getWorkerPool arg)))))
+    (let [res (cond-> {}
+                (some->> (.getBaseImage arg)
+                         (not= ""))
+                  (assoc :baseImage (.getBaseImage arg))
+                (.getEnableAutomaticUpdates arg) (assoc :enableAutomaticUpdates
+                                                   (.getEnableAutomaticUpdates
+                                                     arg))
+                (seq (.getEnvironmentVariablesMap arg))
+                  (assoc :environmentVariables
+                    (global/keywordize-keys (.getEnvironmentVariablesMap arg)))
+                (some->> (.getFunctionTarget arg)
+                         (not= ""))
+                  (assoc :functionTarget (.getFunctionTarget arg))
+                (some->> (.getImageUri arg)
+                         (not= ""))
+                  (assoc :imageUri (.getImageUri arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (some->> (.getServiceAccount arg)
+                         (not= ""))
+                  (assoc :serviceAccount (.getServiceAccount arg))
+                (some->> (.getSourceLocation arg)
+                         (not= ""))
+                  (assoc :sourceLocation (.getSourceLocation arg))
+                (some->> (.getWorkerPool arg)
+                         (not= ""))
+                  (assoc :workerPool (.getWorkerPool arg)))]
+      (global/strict! :gcp.run.v2/BuildConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

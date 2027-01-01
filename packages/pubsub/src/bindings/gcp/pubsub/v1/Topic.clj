@@ -5,13 +5,16 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.Topic"
    :gcp.dev/certification
-     {:base-seed 1798407580117
+     {:base-seed 1798637202405
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407580117 :standard 1798407580118 :stress 1798407580119}
+        {:smoke 1798637202405 :standard 1798637202406 :stress 1798637202407}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:42.920224934Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:42.492395716Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.pubsub.v1.IngestionDataSourceSettings :as
@@ -45,9 +48,7 @@
     (when (some? (get arg :kmsKeyName))
       (.setKmsKeyName builder (get arg :kmsKeyName)))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :messageRetentionDuration))
       (.setMessageRetentionDuration builder
                                     (protobuf/Duration-from-edn
@@ -69,41 +70,43 @@
     (when (some? (get arg :state))
       (.setState builder (Topic$State/valueOf (get arg :state))))
     (when (seq (get arg :tags))
-      (.putAllTags builder
-                   (into {} (map (fn [[k v]] [(name k) v])) (get arg :tags))))
+      (.putAllTags builder (global/stringify-keys (get arg :tags))))
     (.build builder)))
 
 (defn to-edn
   [^Topic arg]
-  {:post [(global/strict! :gcp.pubsub.v1/Topic % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (.hasIngestionDataSourceSettings arg)
-        (assoc :ingestionDataSourceSettings
-          (IngestionDataSourceSettings/to-edn (.getIngestionDataSourceSettings
-                                                arg)))
-      (some->> (.getKmsKeyName arg)
-               (not= ""))
-        (assoc :kmsKeyName (.getKmsKeyName arg))
-      (seq (.getLabelsMap arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabelsMap arg)))
-      (.hasMessageRetentionDuration arg)
-        (assoc :messageRetentionDuration
-          (protobuf/Duration-to-edn (.getMessageRetentionDuration arg)))
-      (.hasMessageStoragePolicy arg) (assoc :messageStoragePolicy
-                                       (MessageStoragePolicy/to-edn
-                                         (.getMessageStoragePolicy arg)))
-      (seq (.getMessageTransformsList arg))
-        (assoc :messageTransforms
-          (mapv MessageTransform/to-edn (.getMessageTransformsList arg)))
-      (.getSatisfiesPzs arg) (assoc :satisfiesPzs (.getSatisfiesPzs arg))
-      (.hasSchemaSettings arg)
-        (assoc :schemaSettings (SchemaSettings/to-edn (.getSchemaSettings arg)))
-      (.getState arg) (assoc :state (.name (.getState arg)))
-      (seq (.getTagsMap arg))
-        (assoc :tags
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getTagsMap arg))))))
+    (let [res
+            (cond-> {:name (.getName arg)}
+              (.hasIngestionDataSourceSettings arg)
+                (assoc :ingestionDataSourceSettings
+                  (IngestionDataSourceSettings/to-edn
+                    (.getIngestionDataSourceSettings arg)))
+              (some->> (.getKmsKeyName arg)
+                       (not= ""))
+                (assoc :kmsKeyName (.getKmsKeyName arg))
+              (seq (.getLabelsMap arg))
+                (assoc :labels (global/keywordize-keys (.getLabelsMap arg)))
+              (.hasMessageRetentionDuration arg)
+                (assoc :messageRetentionDuration
+                  (protobuf/Duration-to-edn (.getMessageRetentionDuration arg)))
+              (.hasMessageStoragePolicy arg)
+                (assoc :messageStoragePolicy
+                  (MessageStoragePolicy/to-edn (.getMessageStoragePolicy arg)))
+              (seq (.getMessageTransformsList arg))
+                (assoc :messageTransforms
+                  (mapv MessageTransform/to-edn
+                    (.getMessageTransformsList arg)))
+              (.getSatisfiesPzs arg) (assoc :satisfiesPzs
+                                       (.getSatisfiesPzs arg))
+              (.hasSchemaSettings arg) (assoc :schemaSettings
+                                         (SchemaSettings/to-edn
+                                           (.getSchemaSettings arg)))
+              (.getState arg) (assoc :state (.name (.getState arg)))
+              (seq (.getTagsMap arg))
+                (assoc :tags (global/keywordize-keys (.getTagsMap arg))))]
+      (global/strict! :gcp.pubsub.v1/Topic res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,14 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.GroundingChunkMapsPlaceAnswerSources"
    :gcp.dev/certification
-     {:base-seed 1798405778695
+     {:base-seed 1798637227960
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405778695 :standard 1798405778696 :stress 1798405778697}
+        {:smoke 1798637227960 :standard 1798637227961 :stress 1798637227962}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:09:40.917957699Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:07.974840344Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.GroundingChunkMapsPlaceAnswerSourcesReviewSnippet
              :as GroundingChunkMapsPlaceAnswerSourcesReviewSnippet]
             [gcp.global :as global])
@@ -42,25 +43,28 @@
 
 (defn to-edn
   [^GroundingChunkMapsPlaceAnswerSources arg]
-  {:post [(global/strict! :gcp.genai.types/GroundingChunkMapsPlaceAnswerSources
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.flagContentUri arg)) (assoc :flagContentUri
-                                           (when (.isPresent (.flagContentUri
-                                                               arg))
-                                             (.get (.flagContentUri arg))))
-      (.isPresent (.reviewSnippet arg))
-        (assoc :reviewSnippet
-          (when (.isPresent (.reviewSnippet arg))
-            (mapv GroundingChunkMapsPlaceAnswerSourcesReviewSnippet/to-edn
-              (.get (.reviewSnippet arg)))))
-      (.isPresent (.reviewSnippets arg))
-        (assoc :reviewSnippets
-          (when (.isPresent (.reviewSnippets arg))
-            (mapv GroundingChunkMapsPlaceAnswerSourcesReviewSnippet/to-edn
-              (.get (.reviewSnippets arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.flagContentUri arg))
+                  (assoc :flagContentUri
+                    (when (.isPresent (.flagContentUri arg))
+                      (.get (.flagContentUri arg))))
+                (.isPresent (.reviewSnippet arg))
+                  (assoc :reviewSnippet
+                    (when (.isPresent (.reviewSnippet arg))
+                      (mapv
+                        GroundingChunkMapsPlaceAnswerSourcesReviewSnippet/to-edn
+                        (.get (.reviewSnippet arg)))))
+                (.isPresent (.reviewSnippets arg))
+                  (assoc :reviewSnippets
+                    (when (.isPresent (.reviewSnippets arg))
+                      (mapv
+                        GroundingChunkMapsPlaceAnswerSourcesReviewSnippet/to-edn
+                        (.get (.reviewSnippets arg))))))]
+      (global/strict! :gcp.genai.types/GroundingChunkMapsPlaceAnswerSources
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

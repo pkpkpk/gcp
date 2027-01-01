@@ -5,13 +5,14 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.ResponseFormat"
    :gcp.dev/certification
-     {:base-seed 1798406150746
+     {:base-seed 1798637238299
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406150746 :standard 1798406150747 :stress 1798406150748}
+        {:smoke 1798637238299 :standard 1798637238300 :stress 1798637238301}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:15:53.160870428Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:18.324074268Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.AudioResponseFormat :as AudioResponseFormat]
             [gcp.genai.types.ImageResponseFormat :as ImageResponseFormat]
             [gcp.genai.types.TextResponseFormat :as TextResponseFormat]
@@ -37,25 +38,26 @@
 
 (defn to-edn
   [^ResponseFormat arg]
-  {:post [(global/strict! :gcp.genai.types/ResponseFormat % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.audio arg)) (assoc :audio
-                                  (when (.isPresent (.audio arg))
-                                    (AudioResponseFormat/to-edn (.get (.audio
-                                                                        arg)))))
-      (.isPresent (.image arg)) (assoc :image
-                                  (when (.isPresent (.image arg))
-                                    (ImageResponseFormat/to-edn (.get (.image
-                                                                        arg)))))
-      (.isPresent (.text arg)) (assoc :text
-                                 (when (.isPresent (.text arg))
-                                   (TextResponseFormat/to-edn (.get (.text
-                                                                      arg)))))
-      (.isPresent (.video arg)) (assoc :video
-                                  (when (.isPresent (.video arg))
-                                    (VideoResponseFormat/to-edn
-                                      (.get (.video arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.audio arg)) (assoc :audio
+                                            (when (.isPresent (.audio arg))
+                                              (AudioResponseFormat/to-edn
+                                                (.get (.audio arg)))))
+                (.isPresent (.image arg)) (assoc :image
+                                            (when (.isPresent (.image arg))
+                                              (ImageResponseFormat/to-edn
+                                                (.get (.image arg)))))
+                (.isPresent (.text arg)) (assoc :text
+                                           (when (.isPresent (.text arg))
+                                             (TextResponseFormat/to-edn
+                                               (.get (.text arg)))))
+                (.isPresent (.video arg)) (assoc :video
+                                            (when (.isPresent (.video arg))
+                                              (VideoResponseFormat/to-edn
+                                                (.get (.video arg))))))]
+      (global/strict! :gcp.genai.types/ResponseFormat res :to-edn)
+      res)))
 
 (def schema
   [:map

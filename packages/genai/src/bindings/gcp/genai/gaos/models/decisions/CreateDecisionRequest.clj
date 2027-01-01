@@ -5,13 +5,15 @@
    :file-git-sha "ea7d3df23d37f384241091f145ce6d845e2c3229"
    :fqcn "com.google.genai.gaos.models.decisions.CreateDecisionRequest"
    :gcp.dev/certification
-     {:base-seed 1798406507545
+     {:base-seed 1798637244406
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406507545 :standard 1798406507546 :stress 1798406507547}
+        {:smoke 1798637244406 :standard 1798637244407 :stress 1798637244408}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:21:50.395555417Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:24.737519416Z"}}
+  (:refer-clojure :only
+                  [cond-> declare defn get let seq simple-keyword? some? when])
   (:require [gcp.genai.gaos.models.decisions.Input :as Input]
             [gcp.genai.gaos.models.decisions.Question :as Question]
             [gcp.global :as global])
@@ -31,25 +33,24 @@
     (when (some? (get arg :model)) (.model builder (get arg :model)))
     (when (seq (get arg :questions))
       (.questions builder
-                  (into {}
-                        (map (fn [[k v]] [(name k) (Question/from-edn v)]))
-                        (get arg :questions))))
+                  (global/stringify-keys (get arg :questions)
+                                         Question/from-edn)))
     (.build builder)))
 
 (defn to-edn
   [^CreateDecisionRequest arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.decisions/CreateDecisionRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:input (when (.isPresent (.input arg))
-                      (Input/to-edn (.get (.input arg)))),
-             :model (when (.isPresent (.model arg)) (.get (.model arg))),
-             :questions (when (.isPresent (.questions arg))
-                          (into {}
-                                (map (fn [[k v]] [(keyword k)
-                                                  (Question/to-edn v)]))
-                                (.get (.questions arg))))})))
+    (let [res (cond->
+                {:input (when (.isPresent (.input arg))
+                          (Input/to-edn (.get (.input arg)))),
+                 :model (when (.isPresent (.model arg)) (.get (.model arg))),
+                 :questions (when (.isPresent (.questions arg))
+                              (global/keywordize-keys (.get (.questions arg))
+                                                      Question/to-edn))})]
+      (global/strict! :gcp.genai.gaos.models.decisions/CreateDecisionRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

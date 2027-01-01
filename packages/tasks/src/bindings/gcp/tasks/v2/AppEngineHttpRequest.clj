@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.tasks.v2.AppEngineHttpRequest"
    :gcp.dev/certification
-     {:base-seed 1798409751033
+     {:base-seed 1798637272774
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409751033 :standard 1798409751034 :stress 1798409751035}
+        {:smoke 1798637272774 :standard 1798637272775 :stress 1798637272776}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:15:54.571647484Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:52.802469720Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq simple-keyword?
+                   some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.tasks.v2.AppEngineRouting :as AppEngineRouting])
@@ -32,9 +35,7 @@
     (when (some? (get arg :body))
       (.setBody builder (protobuf/ByteString-from-edn (get arg :body))))
     (when (seq (get arg :headers))
-      (.putAllHeaders
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :headers))))
+      (.putAllHeaders builder (global/stringify-keys (get arg :headers))))
     (when (some? (get arg :httpMethod))
       (.setHttpMethod builder (HttpMethod/valueOf (get arg :httpMethod))))
     (when (some? (get arg :relativeUri))
@@ -43,20 +44,22 @@
 
 (defn to-edn
   [^AppEngineHttpRequest arg]
-  {:post [(global/strict! :gcp.tasks.v2/AppEngineHttpRequest % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasAppEngineRouting arg) (assoc :appEngineRouting
-                                   (AppEngineRouting/to-edn
-                                     (.getAppEngineRouting arg)))
-      (.getBody arg) (assoc :body (protobuf/ByteString-to-edn (.getBody arg)))
-      (seq (.getHeadersMap arg))
-        (assoc :headers
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getHeadersMap arg)))
-      (.getHttpMethod arg) (assoc :httpMethod (.name (.getHttpMethod arg)))
-      (some->> (.getRelativeUri arg)
-               (not= ""))
-        (assoc :relativeUri (.getRelativeUri arg)))))
+    (let [res (cond-> {}
+                (.hasAppEngineRouting arg) (assoc :appEngineRouting
+                                             (AppEngineRouting/to-edn
+                                               (.getAppEngineRouting arg)))
+                (.getBody arg) (assoc :body
+                                 (protobuf/ByteString-to-edn (.getBody arg)))
+                (seq (.getHeadersMap arg))
+                  (assoc :headers (global/keywordize-keys (.getHeadersMap arg)))
+                (.getHttpMethod arg) (assoc :httpMethod
+                                       (.name (.getHttpMethod arg)))
+                (some->> (.getRelativeUri arg)
+                         (not= ""))
+                  (assoc :relativeUri (.getRelativeUri arg)))]
+      (global/strict! :gcp.tasks.v2/AppEngineHttpRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

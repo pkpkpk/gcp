@@ -5,13 +5,16 @@
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.pubsub.v1.Subscription"
    :gcp.dev/certification
-     {:base-seed 1798407749011
+     {:base-seed 1798637203394
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407749011 :standard 1798407749012 :stress 1798407749013}
+        {:smoke 1798637203394 :standard 1798637203395 :stress 1798637203396}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:42:40.819800459Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:43.539902210Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.pubsub.v1.BigQueryConfig :as BigQueryConfig]
@@ -125,9 +128,7 @@
                               (get arg :expirationPolicy))))
     (when (some? (get arg :filter)) (.setFilter builder (get arg :filter)))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :messageRetentionDuration))
       (.setMessageRetentionDuration builder
                                     (protobuf/Duration-from-edn
@@ -146,8 +147,7 @@
     (when (some? (get arg :state))
       (.setState builder (Subscription$State/valueOf (get arg :state))))
     (when (seq (get arg :tags))
-      (.putAllTags builder
-                   (into {} (map (fn [[k v]] [(name k) v])) (get arg :tags))))
+      (.putAllTags builder (global/stringify-keys (get arg :tags))))
     (when (some? (get arg :topic)) (.setTopic builder (get arg :topic)))
     (when (some? (get arg :topicMessageRetentionDuration))
       (.setTopicMessageRetentionDuration
@@ -157,58 +157,63 @@
 
 (defn to-edn
   [^Subscription arg]
-  {:post [(global/strict! :gcp.pubsub.v1/Subscription % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg), :topic (.getTopic arg)}
-      (.getAckDeadlineSeconds arg) (assoc :ackDeadlineSeconds
-                                     (.getAckDeadlineSeconds arg))
-      (.hasAnalyticsHubSubscriptionInfo arg)
-        (assoc :analyticsHubSubscriptionInfo
-          (AnalyticsHubSubscriptionInfo-to-edn (.getAnalyticsHubSubscriptionInfo
-                                                 arg)))
-      (.hasBigqueryConfig arg)
-        (assoc :bigqueryConfig (BigQueryConfig/to-edn (.getBigqueryConfig arg)))
-      (.hasBigtableConfig arg)
-        (assoc :bigtableConfig (BigtableConfig/to-edn (.getBigtableConfig arg)))
-      (.hasCloudStorageConfig arg) (assoc :cloudStorageConfig
-                                     (CloudStorageConfig/to-edn
-                                       (.getCloudStorageConfig arg)))
-      (.hasDeadLetterPolicy arg) (assoc :deadLetterPolicy
-                                   (DeadLetterPolicy/to-edn
-                                     (.getDeadLetterPolicy arg)))
-      (.getDetached arg) (assoc :detached (.getDetached arg))
-      (.getEnableExactlyOnceDelivery arg) (assoc :enableExactlyOnceDelivery
-                                            (.getEnableExactlyOnceDelivery arg))
-      (.getEnableMessageOrdering arg) (assoc :enableMessageOrdering
-                                        (.getEnableMessageOrdering arg))
-      (.hasExpirationPolicy arg) (assoc :expirationPolicy
-                                   (ExpirationPolicy/to-edn
-                                     (.getExpirationPolicy arg)))
-      (some->> (.getFilter arg)
-               (not= ""))
-        (assoc :filter (.getFilter arg))
-      (seq (.getLabelsMap arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabelsMap arg)))
-      (.hasMessageRetentionDuration arg)
-        (assoc :messageRetentionDuration
-          (protobuf/Duration-to-edn (.getMessageRetentionDuration arg)))
-      (seq (.getMessageTransformsList arg))
-        (assoc :messageTransforms
-          (mapv MessageTransform/to-edn (.getMessageTransformsList arg)))
-      (.hasPushConfig arg) (assoc :pushConfig
-                             (PushConfig/to-edn (.getPushConfig arg)))
-      (.getRetainAckedMessages arg) (assoc :retainAckedMessages
-                                      (.getRetainAckedMessages arg))
-      (.hasRetryPolicy arg) (assoc :retryPolicy
-                              (RetryPolicy/to-edn (.getRetryPolicy arg)))
-      (.getState arg) (assoc :state (.name (.getState arg)))
-      (seq (.getTagsMap arg))
-        (assoc :tags
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getTagsMap arg)))
-      (.hasTopicMessageRetentionDuration arg)
-        (assoc :topicMessageRetentionDuration
-          (protobuf/Duration-to-edn (.getTopicMessageRetentionDuration arg))))))
+    (let [res
+            (cond-> {:name (.getName arg), :topic (.getTopic arg)}
+              (.getAckDeadlineSeconds arg) (assoc :ackDeadlineSeconds
+                                             (.getAckDeadlineSeconds arg))
+              (.hasAnalyticsHubSubscriptionInfo arg)
+                (assoc :analyticsHubSubscriptionInfo
+                  (AnalyticsHubSubscriptionInfo-to-edn
+                    (.getAnalyticsHubSubscriptionInfo arg)))
+              (.hasBigqueryConfig arg) (assoc :bigqueryConfig
+                                         (BigQueryConfig/to-edn
+                                           (.getBigqueryConfig arg)))
+              (.hasBigtableConfig arg) (assoc :bigtableConfig
+                                         (BigtableConfig/to-edn
+                                           (.getBigtableConfig arg)))
+              (.hasCloudStorageConfig arg) (assoc :cloudStorageConfig
+                                             (CloudStorageConfig/to-edn
+                                               (.getCloudStorageConfig arg)))
+              (.hasDeadLetterPolicy arg) (assoc :deadLetterPolicy
+                                           (DeadLetterPolicy/to-edn
+                                             (.getDeadLetterPolicy arg)))
+              (.getDetached arg) (assoc :detached (.getDetached arg))
+              (.getEnableExactlyOnceDelivery arg)
+                (assoc :enableExactlyOnceDelivery
+                  (.getEnableExactlyOnceDelivery arg))
+              (.getEnableMessageOrdering arg) (assoc :enableMessageOrdering
+                                                (.getEnableMessageOrdering arg))
+              (.hasExpirationPolicy arg) (assoc :expirationPolicy
+                                           (ExpirationPolicy/to-edn
+                                             (.getExpirationPolicy arg)))
+              (some->> (.getFilter arg)
+                       (not= ""))
+                (assoc :filter (.getFilter arg))
+              (seq (.getLabelsMap arg))
+                (assoc :labels (global/keywordize-keys (.getLabelsMap arg)))
+              (.hasMessageRetentionDuration arg)
+                (assoc :messageRetentionDuration
+                  (protobuf/Duration-to-edn (.getMessageRetentionDuration arg)))
+              (seq (.getMessageTransformsList arg))
+                (assoc :messageTransforms
+                  (mapv MessageTransform/to-edn
+                    (.getMessageTransformsList arg)))
+              (.hasPushConfig arg) (assoc :pushConfig
+                                     (PushConfig/to-edn (.getPushConfig arg)))
+              (.getRetainAckedMessages arg) (assoc :retainAckedMessages
+                                              (.getRetainAckedMessages arg))
+              (.hasRetryPolicy arg)
+                (assoc :retryPolicy (RetryPolicy/to-edn (.getRetryPolicy arg)))
+              (.getState arg) (assoc :state (.name (.getState arg)))
+              (seq (.getTagsMap arg))
+                (assoc :tags (global/keywordize-keys (.getTagsMap arg)))
+              (.hasTopicMessageRetentionDuration arg)
+                (assoc :topicMessageRetentionDuration
+                  (protobuf/Duration-to-edn (.getTopicMessageRetentionDuration
+                                              arg))))]
+      (global/strict! :gcp.pubsub.v1/Subscription res :to-edn)
+      res)))
 
 (def schema
   [:map

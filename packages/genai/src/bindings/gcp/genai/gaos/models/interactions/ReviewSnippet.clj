@@ -5,13 +5,14 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.ReviewSnippet"
    :gcp.dev/certification
-     {:base-seed 1798405343676
+     {:base-seed 1798637220472
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405343676 :standard 1798405343677 :stress 1798405343678}
+        {:smoke 1798637220472 :standard 1798637220473 :stress 1798637220474}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:25.889744937Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.475894189Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions ReviewSnippet
             ReviewSnippet$Builder]))
@@ -31,18 +32,21 @@
 
 (defn to-edn
   [^ReviewSnippet arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/ReviewSnippet
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.reviewId arg)) (assoc :reviewId
-                                     (when (.isPresent (.reviewId arg))
-                                       (.get (.reviewId arg))))
-      (.isPresent (.title arg))
-        (assoc :title (when (.isPresent (.title arg)) (.get (.title arg))))
-      (.isPresent (.url arg))
-        (assoc :url (when (.isPresent (.url arg)) (.get (.url arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.reviewId arg))
+                  (assoc :reviewId
+                    (when (.isPresent (.reviewId arg)) (.get (.reviewId arg))))
+                (.isPresent (.title arg)) (assoc :title
+                                            (when (.isPresent (.title arg))
+                                              (.get (.title arg))))
+                (.isPresent (.url arg)) (assoc :url
+                                          (when (.isPresent (.url arg))
+                                            (.get (.url arg)))))]
+      (global/strict! :gcp.genai.gaos.models.interactions/ReviewSnippet
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

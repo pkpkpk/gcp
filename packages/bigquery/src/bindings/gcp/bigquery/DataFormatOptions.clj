@@ -5,13 +5,14 @@
    :file-git-sha "b54cd633d7898dd3cf5e11f2ba3892f7b9a86553"
    :fqcn "com.google.cloud.bigquery.DataFormatOptions"
    :gcp.dev/certification
-     {:base-seed 1798404896501
+     {:base-seed 1798637194380
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404896501 :standard 1798404896502 :stress 1798404896503}
+        {:smoke 1798637194380 :standard 1798637194381 :stress 1798637194382}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:57.926096483Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.385060750Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery DataFormatOptions
             DataFormatOptions$Builder
@@ -44,10 +45,12 @@
 
 (defn to-edn
   [^DataFormatOptions arg]
-  {:post [(global/strict! :gcp.bigquery/DataFormatOptions % :to-edn)]}
   (when arg
-    (cond-> {:timestampFormatOptions (.name (.timestampFormatOptions arg)),
-             :useInt64Timestamp (.useInt64Timestamp arg)})))
+    (let [res (cond-> {:timestampFormatOptions (.name (.timestampFormatOptions
+                                                        arg)),
+                       :useInt64Timestamp (.useInt64Timestamp arg)})]
+      (global/strict! :gcp.bigquery/DataFormatOptions res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.SegmentImageResponse"
    :gcp.dev/certification
-     {:base-seed 1798406635662
+     {:base-seed 1798637247392
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406635662 :standard 1798406635663 :stress 1798406635664}
+        {:smoke 1798637247392 :standard 1798637247393 :stress 1798637247394}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:23:58.128567201Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:27.423267854Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.GeneratedImageMask :as GeneratedImageMask]
             [gcp.global :as global])
   (:import [com.google.genai.types SegmentImageResponse
@@ -30,13 +31,15 @@
 
 (defn to-edn
   [^SegmentImageResponse arg]
-  {:post [(global/strict! :gcp.genai.types/SegmentImageResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.generatedMasks arg))
-        (assoc :generatedMasks
-          (when (.isPresent (.generatedMasks arg))
-            (mapv GeneratedImageMask/to-edn (.get (.generatedMasks arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.generatedMasks arg))
+                  (assoc :generatedMasks
+                    (when (.isPresent (.generatedMasks arg))
+                      (mapv GeneratedImageMask/to-edn
+                        (.get (.generatedMasks arg))))))]
+      (global/strict! :gcp.genai.types/SegmentImageResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

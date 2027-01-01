@@ -4,13 +4,15 @@
    :file-git-sha "d4b0867de323902cad5e8c7e4085a937f6c4aa25"
    :fqcn "com.google.genai.types.FileSearchStore"
    :gcp.dev/certification
-     {:base-seed 1798406567766
+     {:base-seed 1798637245986
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406567766 :standard 1798406567767 :stress 1798406567768}
+        {:smoke 1798637245986 :standard 1798637245987 :stress 1798637245988}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:22:50.311984141Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:25.993123915Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get instance? let long some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types FileSearchStore FileSearchStore$Builder]))
 
@@ -47,39 +49,44 @@
 
 (defn to-edn
   [^FileSearchStore arg]
-  {:post [(global/strict! :gcp.genai.types/FileSearchStore % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.activeDocumentsCount arg))
-        (assoc :activeDocumentsCount
-          (when (.isPresent (.activeDocumentsCount arg))
-            (.get (.activeDocumentsCount arg))))
-      (.isPresent (.createTime arg)) (assoc :createTime
-                                       (when (.isPresent (.createTime arg))
-                                         (.get (.createTime arg))))
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.embeddingModel arg)) (assoc :embeddingModel
-                                           (when (.isPresent (.embeddingModel
-                                                               arg))
-                                             (.get (.embeddingModel arg))))
-      (.isPresent (.failedDocumentsCount arg))
-        (assoc :failedDocumentsCount
-          (when (.isPresent (.failedDocumentsCount arg))
-            (.get (.failedDocumentsCount arg))))
-      (.isPresent (.name arg))
-        (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
-      (.isPresent (.pendingDocumentsCount arg))
-        (assoc :pendingDocumentsCount
-          (when (.isPresent (.pendingDocumentsCount arg))
-            (.get (.pendingDocumentsCount arg))))
-      (.isPresent (.sizeBytes arg)) (assoc :sizeBytes
-                                      (when (.isPresent (.sizeBytes arg))
-                                        (.get (.sizeBytes arg))))
-      (.isPresent (.updateTime arg)) (assoc :updateTime
-                                       (when (.isPresent (.updateTime arg))
-                                         (.get (.updateTime arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.activeDocumentsCount arg))
+                (assoc :activeDocumentsCount
+                  (when (.isPresent (.activeDocumentsCount arg))
+                    (.get (.activeDocumentsCount arg))))
+              (.isPresent (.createTime arg)) (assoc :createTime
+                                               (when (.isPresent (.createTime
+                                                                   arg))
+                                                 (.get (.createTime arg))))
+              (.isPresent (.displayName arg)) (assoc :displayName
+                                                (when (.isPresent (.displayName
+                                                                    arg))
+                                                  (.get (.displayName arg))))
+              (.isPresent (.embeddingModel arg))
+                (assoc :embeddingModel
+                  (when (.isPresent (.embeddingModel arg))
+                    (.get (.embeddingModel arg))))
+              (.isPresent (.failedDocumentsCount arg))
+                (assoc :failedDocumentsCount
+                  (when (.isPresent (.failedDocumentsCount arg))
+                    (.get (.failedDocumentsCount arg))))
+              (.isPresent (.name arg))
+                (assoc :name (when (.isPresent (.name arg)) (.get (.name arg))))
+              (.isPresent (.pendingDocumentsCount arg))
+                (assoc :pendingDocumentsCount
+                  (when (.isPresent (.pendingDocumentsCount arg))
+                    (.get (.pendingDocumentsCount arg))))
+              (.isPresent (.sizeBytes arg))
+                (assoc :sizeBytes
+                  (when (.isPresent (.sizeBytes arg)) (.get (.sizeBytes arg))))
+              (.isPresent (.updateTime arg)) (assoc :updateTime
+                                               (when (.isPresent (.updateTime
+                                                                   arg))
+                                                 (.get (.updateTime arg)))))]
+      (global/strict! :gcp.genai.types/FileSearchStore res :to-edn)
+      res)))
 
 (def schema
   [:map

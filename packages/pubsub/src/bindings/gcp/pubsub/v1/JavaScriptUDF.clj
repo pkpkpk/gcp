@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.JavaScriptUDF"
    :gcp.dev/certification
-     {:base-seed 1798407573230
+     {:base-seed 1798637202282
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407573230 :standard 1798407573231 :stress 1798407573232}
+        {:smoke 1798637202282 :standard 1798637202283 :stress 1798637202284}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:36.348311016Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:42.284914025Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 JavaScriptUDF JavaScriptUDF$Builder]))
 
@@ -28,9 +29,11 @@
 
 (defn to-edn
   [^JavaScriptUDF arg]
-  {:post [(global/strict! :gcp.pubsub.v1/JavaScriptUDF % :to-edn)]}
   (when arg
-    (cond-> {:code (.getCode arg), :functionName (.getFunctionName arg)})))
+    (let [res (cond-> {:code (.getCode arg),
+                       :functionName (.getFunctionName arg)})]
+      (global/strict! :gcp.pubsub.v1/JavaScriptUDF res :to-edn)
+      res)))
 
 (def schema
   [:map

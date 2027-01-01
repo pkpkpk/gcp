@@ -4,13 +4,16 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.CreateCachedContentConfig"
    :gcp.dev/certification
-     {:base-seed 1798405591929
+     {:base-seed 1798637224137
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405591929 :standard 1798405591930 :stress 1798405591931}
+        {:smoke 1798637224137 :standard 1798637224138 :stress 1798637224139}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:06:35.123659073Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:04.629121559Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get instance? let mapv seq some?
+                   when])
   (:require [gcp.genai.types.Content :as Content]
             [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.genai.types.Tool :as Tool]
@@ -50,40 +53,45 @@
 
 (defn to-edn
   [^CreateCachedContentConfig arg]
-  {:post
-     [(global/strict! :gcp.genai.types/CreateCachedContentConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.contents arg)) (assoc :contents
-                                     (when (.isPresent (.contents arg))
-                                       (mapv Content/to-edn
-                                         (.get (.contents arg)))))
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.expireTime arg)) (assoc :expireTime
-                                       (when (.isPresent (.expireTime arg))
-                                         (.get (.expireTime arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.kmsKeyName arg)) (assoc :kmsKeyName
-                                       (when (.isPresent (.kmsKeyName arg))
-                                         (.get (.kmsKeyName arg))))
-      (.isPresent (.systemInstruction arg))
-        (assoc :systemInstruction
-          (when (.isPresent (.systemInstruction arg))
-            (Content/to-edn (.get (.systemInstruction arg)))))
-      (.isPresent (.toolConfig arg)) (assoc :toolConfig
-                                       (when (.isPresent (.toolConfig arg))
-                                         (ToolConfig/to-edn (.get (.toolConfig
-                                                                    arg)))))
-      (.isPresent (.tools arg)) (assoc :tools
-                                  (when (.isPresent (.tools arg))
-                                    (mapv Tool/to-edn (.get (.tools arg)))))
-      (.isPresent (.ttl arg))
-        (assoc :ttl (when (.isPresent (.ttl arg)) (.get (.ttl arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.contents arg))
+                  (assoc :contents
+                    (when (.isPresent (.contents arg))
+                      (mapv Content/to-edn (.get (.contents arg)))))
+                (.isPresent (.displayName arg)) (assoc :displayName
+                                                  (when (.isPresent
+                                                          (.displayName arg))
+                                                    (.get (.displayName arg))))
+                (.isPresent (.expireTime arg)) (assoc :expireTime
+                                                 (when (.isPresent (.expireTime
+                                                                     arg))
+                                                   (.get (.expireTime arg))))
+                (.isPresent (.httpOptions arg))
+                  (assoc :httpOptions
+                    (when (.isPresent (.httpOptions arg))
+                      (HttpOptions/to-edn (.get (.httpOptions arg)))))
+                (.isPresent (.kmsKeyName arg)) (assoc :kmsKeyName
+                                                 (when (.isPresent (.kmsKeyName
+                                                                     arg))
+                                                   (.get (.kmsKeyName arg))))
+                (.isPresent (.systemInstruction arg))
+                  (assoc :systemInstruction
+                    (when (.isPresent (.systemInstruction arg))
+                      (Content/to-edn (.get (.systemInstruction arg)))))
+                (.isPresent (.toolConfig arg))
+                  (assoc :toolConfig
+                    (when (.isPresent (.toolConfig arg))
+                      (ToolConfig/to-edn (.get (.toolConfig arg)))))
+                (.isPresent (.tools arg)) (assoc :tools
+                                            (when (.isPresent (.tools arg))
+                                              (mapv Tool/to-edn
+                                                (.get (.tools arg)))))
+                (.isPresent (.ttl arg)) (assoc :ttl
+                                          (when (.isPresent (.ttl arg))
+                                            (.get (.ttl arg)))))]
+      (global/strict! :gcp.genai.types/CreateCachedContentConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

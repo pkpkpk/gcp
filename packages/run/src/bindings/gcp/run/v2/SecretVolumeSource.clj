@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.SecretVolumeSource"
    :gcp.dev/certification
-     {:base-seed 1798408336966
+     {:base-seed 1798637207453
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408336966 :standard 1798408336967 :stress 1798408336968}
+        {:smoke 1798637207453 :standard 1798637207454 :stress 1798637207455}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:52:19.770552491Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:47.458713383Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let mapv seq some? when])
   (:require [gcp.global :as global]
             [gcp.run.v2.VersionToPath :as VersionToPath])
   (:import [com.google.cloud.run.v2 SecretVolumeSource
@@ -32,12 +34,14 @@
 
 (defn to-edn
   [^SecretVolumeSource arg]
-  {:post [(global/strict! :gcp.run.v2/SecretVolumeSource % :to-edn)]}
   (when arg
-    (cond-> {:secret (.getSecret arg)}
-      (.getDefaultMode arg) (assoc :defaultMode (.getDefaultMode arg))
-      (seq (.getItemsList arg))
-        (assoc :items (mapv VersionToPath/to-edn (.getItemsList arg))))))
+    (let [res (cond-> {:secret (.getSecret arg)}
+                (.getDefaultMode arg) (assoc :defaultMode (.getDefaultMode arg))
+                (seq (.getItemsList arg)) (assoc :items
+                                            (mapv VersionToPath/to-edn
+                                              (.getItemsList arg))))]
+      (global/strict! :gcp.run.v2/SecretVolumeSource res :to-edn)
+      res)))
 
 (def schema
   [:map

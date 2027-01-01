@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.SafetyAttributes"
    :gcp.dev/certification
-     {:base-seed 1798405639112
+     {:base-seed 1798637225196
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405639112 :standard 1798405639113 :stress 1798405639114}
+        {:smoke 1798637225196 :standard 1798637225197 :stress 1798637225198}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:07:21.390647875Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.215572851Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types SafetyAttributes SafetyAttributes$Builder]))
 
@@ -29,18 +30,21 @@
 
 (defn to-edn
   [^SafetyAttributes arg]
-  {:post [(global/strict! :gcp.genai.types/SafetyAttributes % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.categories arg)) (assoc :categories
-                                       (when (.isPresent (.categories arg))
-                                         (seq (.get (.categories arg)))))
-      (.isPresent (.contentType arg)) (assoc :contentType
-                                        (when (.isPresent (.contentType arg))
-                                          (.get (.contentType arg))))
-      (.isPresent (.scores arg)) (assoc :scores
-                                   (when (.isPresent (.scores arg))
-                                     (seq (.get (.scores arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.categories arg))
+                  (assoc :categories
+                    (when (.isPresent (.categories arg))
+                      (seq (.get (.categories arg)))))
+                (.isPresent (.contentType arg)) (assoc :contentType
+                                                  (when (.isPresent
+                                                          (.contentType arg))
+                                                    (.get (.contentType arg))))
+                (.isPresent (.scores arg)) (assoc :scores
+                                             (when (.isPresent (.scores arg))
+                                               (seq (.get (.scores arg))))))]
+      (global/strict! :gcp.genai.types/SafetyAttributes res :to-edn)
+      res)))
 
 (def schema
   [:map

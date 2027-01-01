@@ -4,13 +4,14 @@
    :file-git-sha "d4641e422c4dff90fc6a62cdbbe3e0d634b64740"
    :fqcn "com.google.genai.types.ServiceTier"
    :gcp.dev/certification
-     {:base-seed 1798405321333
+     {:base-seed 1798637220247
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405321333 :standard 1798405321334 :stress 1798405321335}
+        {:smoke 1798637220247 :standard 1798637220248 :stress 1798637220249}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:03.455828143Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.250081245Z"}}
+  (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ServiceTier ServiceTier$Known]))
 
@@ -31,8 +32,10 @@
 
 (defn to-edn
   [^ServiceTier arg]
-  {:post [(global/strict! :gcp.genai.types/ServiceTier % :to-edn)]}
-  (when arg (.toString arg)))
+  (when arg
+    (let [res (.toString arg)]
+      (global/strict! :gcp.genai.types/ServiceTier res :to-edn)
+      res)))
 
 (def schema
   [:enum

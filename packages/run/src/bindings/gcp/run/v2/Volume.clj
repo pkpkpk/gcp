@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.Volume"
    :gcp.dev/certification
-     {:base-seed 1798408340266
+     {:base-seed 1798637207503
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408340266 :standard 1798408340267 :stress 1798408340268}
+        {:smoke 1798637207503 :standard 1798637207504 :stress 1798637207505}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:52:22.971812959Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:47.534831252Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let some?
+                   when])
   (:require [gcp.global :as global]
             [gcp.run.v2.CloudSqlInstance :as CloudSqlInstance]
             [gcp.run.v2.EmptyDirVolumeSource :as EmptyDirVolumeSource]
@@ -54,22 +57,26 @@
 
 (defn to-edn
   [^Volume arg]
-  {:post [(global/strict! :gcp.run.v2/Volume % :to-edn)]}
   (when arg
-    (let [res (cond-> {:name (.getName arg)})
-          res (case (.name (.getVolumeTypeCase arg))
-                "CLOUD_SQL_INSTANCE" (assoc res
-                                       :cloudSqlInstance
-                                         (CloudSqlInstance/to-edn
-                                           (.getCloudSqlInstance arg)))
-                "EMPTY_DIR" (assoc res
-                              :emptyDir (EmptyDirVolumeSource/to-edn
-                                          (.getEmptyDir arg)))
-                "GCS" (assoc res :gcs (GCSVolumeSource/to-edn (.getGcs arg)))
-                "NFS" (assoc res :nfs (NFSVolumeSource/to-edn (.getNfs arg)))
-                "SECRET" (assoc res
-                           :secret (SecretVolumeSource/to-edn (.getSecret arg)))
+    (let [res (let [res (cond-> {:name (.getName arg)})
+                    res (case (.name (.getVolumeTypeCase arg))
+                          "CLOUD_SQL_INSTANCE"
+                            (assoc res
+                              :cloudSqlInstance (CloudSqlInstance/to-edn
+                                                  (.getCloudSqlInstance arg)))
+                          "EMPTY_DIR" (assoc res
+                                        :emptyDir (EmptyDirVolumeSource/to-edn
+                                                    (.getEmptyDir arg)))
+                          "GCS" (assoc res
+                                  :gcs (GCSVolumeSource/to-edn (.getGcs arg)))
+                          "NFS" (assoc res
+                                  :nfs (NFSVolumeSource/to-edn (.getNfs arg)))
+                          "SECRET" (assoc res
+                                     :secret (SecretVolumeSource/to-edn
+                                               (.getSecret arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.run.v2/Volume res :to-edn)
       res)))
 
 (def schema

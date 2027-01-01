@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.TaskTemplate"
    :gcp.dev/certification
-     {:base-seed 1798408378164
+     {:base-seed 1798637209117
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408378164 :standard 1798408378165 :stress 1798408378166}
+        {:smoke 1798637209117 :standard 1798637209118 :stress 1798637209119}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:53:01.623832901Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:49.303680849Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get int let
+                   mapv not= seq some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.Container :as Container]
@@ -74,43 +77,48 @@
 
 (defn to-edn
   [^TaskTemplate arg]
-  {:post [(global/strict! :gcp.run.v2/TaskTemplate % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (seq (.getContainersList arg)) (assoc :containers
-                                                 (mapv Container/to-edn
-                                                   (.getContainersList arg)))
-                (some->> (.getEncryptionKey arg)
-                         (not= ""))
-                  (assoc :encryptionKey (.getEncryptionKey arg))
-                (.getExecutionEnvironment arg)
-                  (assoc :executionEnvironment
-                    (.name (.getExecutionEnvironment arg)))
-                (.hasGpuZonalRedundancyDisabled arg)
-                  (assoc :gpuZonalRedundancyDisabled
-                    (.getGpuZonalRedundancyDisabled arg))
-                (.hasNodeSelector arg) (assoc :nodeSelector
-                                         (NodeSelector/to-edn (.getNodeSelector
-                                                                arg)))
-                (.hasSandboxes arg) (assoc :sandboxes
-                                      (SandboxConfiguration/to-edn
-                                        (.getSandboxes arg)))
-                (some->> (.getServiceAccount arg)
-                         (not= ""))
-                  (assoc :serviceAccount (.getServiceAccount arg))
-                (.hasTimeout arg)
-                  (assoc :timeout (protobuf/Duration-to-edn (.getTimeout arg)))
-                (seq (.getVolumesList arg))
-                  (assoc :volumes (mapv Volume/to-edn (.getVolumesList arg)))
-                (.hasVpcAccess arg) (assoc :vpcAccess
-                                      (VpcAccess/to-edn (.getVpcAccess arg)))
-                (.hasWorkloadIdentityConfig arg)
-                  (assoc :workloadIdentityConfig
-                    (WorkloadIdentityConfig/to-edn (.getWorkloadIdentityConfig
-                                                     arg))))
-          res (case (.name (.getRetriesCase arg))
-                "MAX_RETRIES" (assoc res :maxRetries (.getMaxRetries arg))
+    (let [res (let [res (cond-> {}
+                          (seq (.getContainersList arg))
+                            (assoc :containers
+                              (mapv Container/to-edn (.getContainersList arg)))
+                          (some->> (.getEncryptionKey arg)
+                                   (not= ""))
+                            (assoc :encryptionKey (.getEncryptionKey arg))
+                          (.getExecutionEnvironment arg)
+                            (assoc :executionEnvironment
+                              (.name (.getExecutionEnvironment arg)))
+                          (.hasGpuZonalRedundancyDisabled arg)
+                            (assoc :gpuZonalRedundancyDisabled
+                              (.getGpuZonalRedundancyDisabled arg))
+                          (.hasNodeSelector arg) (assoc :nodeSelector
+                                                   (NodeSelector/to-edn
+                                                     (.getNodeSelector arg)))
+                          (.hasSandboxes arg) (assoc :sandboxes
+                                                (SandboxConfiguration/to-edn
+                                                  (.getSandboxes arg)))
+                          (some->> (.getServiceAccount arg)
+                                   (not= ""))
+                            (assoc :serviceAccount (.getServiceAccount arg))
+                          (.hasTimeout arg) (assoc :timeout
+                                              (protobuf/Duration-to-edn
+                                                (.getTimeout arg)))
+                          (seq (.getVolumesList arg))
+                            (assoc :volumes
+                              (mapv Volume/to-edn (.getVolumesList arg)))
+                          (.hasVpcAccess arg) (assoc :vpcAccess
+                                                (VpcAccess/to-edn (.getVpcAccess
+                                                                    arg)))
+                          (.hasWorkloadIdentityConfig arg)
+                            (assoc :workloadIdentityConfig
+                              (WorkloadIdentityConfig/to-edn
+                                (.getWorkloadIdentityConfig arg))))
+                    res (case (.name (.getRetriesCase arg))
+                          "MAX_RETRIES" (assoc res
+                                          :maxRetries (.getMaxRetries arg))
+                          res)]
                 res)]
+      (global/strict! :gcp.run.v2/TaskTemplate res :to-edn)
       res)))
 
 (def schema

@@ -5,13 +5,15 @@
    :file-git-sha "5ef03d05e3e6b46a41e21fc24677de6d547df2bf"
    :fqcn "com.google.developers.knowledge.v1.AnswerQueryRequest"
    :gcp.dev/certification
-     {:base-seed 1798405064966
+     {:base-seed 1798637255412
       :manifest "048ee4b0-fd83-5119-bc12-9fa0ae8c6ef5"
       :passed-stages
-        {:smoke 1798405064966 :standard 1798405064967 :stress 1798405064968}
+        {:smoke 1798637255412 :standard 1798637255413 :stress 1798637255414}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:57:47.150897171Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:35.415976413Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.developers.knowledge.v1 AnswerQueryRequest
             AnswerQueryRequest$Builder]))
@@ -28,14 +30,15 @@
 
 (defn to-edn
   [^AnswerQueryRequest arg]
-  {:post [(global/strict! :gcp.developer-knowledge.v1/AnswerQueryRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:query (.getQuery arg)}
-      (some->> (.getFilter arg)
-               (not= ""))
-        (assoc :filter (.getFilter arg)))))
+    (let [res (cond-> {:query (.getQuery arg)}
+                (some->> (.getFilter arg)
+                         (not= ""))
+                  (assoc :filter (.getFilter arg)))]
+      (global/strict! :gcp.developer-knowledge.v1/AnswerQueryRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

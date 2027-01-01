@@ -5,13 +5,16 @@
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ExternalTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1798404787580
+     {:base-seed 1798637183061
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404787580 :standard 1798404787581 :stress 1798404787582}
+        {:smoke 1798637183061 :standard 1798637183062 :stress 1798637183063}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:09.999515081Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:23.549541733Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= seq some->> some?
+                   when])
   (:require [gcp.bigquery.FormatOptions :as FormatOptions]
             [gcp.bigquery.HivePartitioningOptions :as HivePartitioningOptions]
             [gcp.bigquery.Schema :as Schema]
@@ -83,63 +86,68 @@
 
 (defn to-edn
   [^ExternalTableDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/ExternalTableDefinition % :to-edn)]}
   (when arg
-    (cond-> {:formatOptions (FormatOptions/to-edn (.getFormatOptions arg)),
-             :schema (Schema/to-edn (.getSchema arg)),
-             :sourceUris (seq (.getSourceUris arg)),
-             :type "EXTERNAL"}
-      (.getAutodetect arg) (assoc :autodetect (.getAutodetect arg))
-      (some->> (.getCompression arg)
-               (not= ""))
-        (assoc :compression (.getCompression arg))
-      (some->> (.getConnectionId arg)
-               (not= ""))
-        (assoc :connectionId (.getConnectionId arg))
-      (some->> (.getDateFormat arg)
-               (not= ""))
-        (assoc :dateFormat (.getDateFormat arg))
-      (some->> (.getDatetimeFormat arg)
-               (not= ""))
-        (assoc :datetimeFormat (.getDatetimeFormat arg))
-      (seq (.getDecimalTargetTypes arg)) (assoc :decimalTargetTypes
-                                           (seq (.getDecimalTargetTypes arg)))
-      (some->> (.getFileSetSpecType arg)
-               (not= ""))
-        (assoc :fileSetSpecType (.getFileSetSpecType arg))
-      (.getHivePartitioningOptions arg) (assoc :hivePartitioningOptions
-                                          (HivePartitioningOptions/to-edn
-                                            (.getHivePartitioningOptions arg)))
-      (.ignoreUnknownValues arg) (assoc :ignoreUnknownValues
-                                   (.ignoreUnknownValues arg))
-      (.getMaxBadRecords arg) (assoc :maxBadRecords (.getMaxBadRecords arg))
-      (some->> (.getMaxStaleness arg)
-               (not= ""))
-        (assoc :maxStaleness (.getMaxStaleness arg))
-      (some->> (.getMetadataCacheMode arg)
-               (not= ""))
-        (assoc :metadataCacheMode (.getMetadataCacheMode arg))
-      (seq (.getNullMarkers arg)) (assoc :nullMarkers
-                                    (seq (.getNullMarkers arg)))
-      (some->> (.getObjectMetadata arg)
-               (not= ""))
-        (assoc :objectMetadata (.getObjectMetadata arg))
-      (some->> (.getReferenceFileSchemaUri arg)
-               (not= ""))
-        (assoc :referenceFileSchemaUri (.getReferenceFileSchemaUri arg))
-      (.getSourceColumnMatch arg) (assoc :sourceColumnMatch
-                                    (.name (.getSourceColumnMatch arg)))
-      (seq (.getSourceUrisImmut arg)) (assoc :sourceUrisImmut
-                                        (seq (.getSourceUrisImmut arg)))
-      (some->> (.getTimeFormat arg)
-               (not= ""))
-        (assoc :timeFormat (.getTimeFormat arg))
-      (some->> (.getTimeZone arg)
-               (not= ""))
-        (assoc :timeZone (.getTimeZone arg))
-      (some->> (.getTimestampFormat arg)
-               (not= ""))
-        (assoc :timestampFormat (.getTimestampFormat arg)))))
+    (let [res (cond-> {:formatOptions (FormatOptions/to-edn (.getFormatOptions
+                                                              arg)),
+                       :schema (Schema/to-edn (.getSchema arg)),
+                       :sourceUris (seq (.getSourceUris arg)),
+                       :type "EXTERNAL"}
+                (.getAutodetect arg) (assoc :autodetect (.getAutodetect arg))
+                (some->> (.getCompression arg)
+                         (not= ""))
+                  (assoc :compression (.getCompression arg))
+                (some->> (.getConnectionId arg)
+                         (not= ""))
+                  (assoc :connectionId (.getConnectionId arg))
+                (some->> (.getDateFormat arg)
+                         (not= ""))
+                  (assoc :dateFormat (.getDateFormat arg))
+                (some->> (.getDatetimeFormat arg)
+                         (not= ""))
+                  (assoc :datetimeFormat (.getDatetimeFormat arg))
+                (seq (.getDecimalTargetTypes arg))
+                  (assoc :decimalTargetTypes (seq (.getDecimalTargetTypes arg)))
+                (some->> (.getFileSetSpecType arg)
+                         (not= ""))
+                  (assoc :fileSetSpecType (.getFileSetSpecType arg))
+                (.getHivePartitioningOptions arg)
+                  (assoc :hivePartitioningOptions
+                    (HivePartitioningOptions/to-edn (.getHivePartitioningOptions
+                                                      arg)))
+                (.ignoreUnknownValues arg) (assoc :ignoreUnknownValues
+                                             (.ignoreUnknownValues arg))
+                (.getMaxBadRecords arg) (assoc :maxBadRecords
+                                          (.getMaxBadRecords arg))
+                (some->> (.getMaxStaleness arg)
+                         (not= ""))
+                  (assoc :maxStaleness (.getMaxStaleness arg))
+                (some->> (.getMetadataCacheMode arg)
+                         (not= ""))
+                  (assoc :metadataCacheMode (.getMetadataCacheMode arg))
+                (seq (.getNullMarkers arg)) (assoc :nullMarkers
+                                              (seq (.getNullMarkers arg)))
+                (some->> (.getObjectMetadata arg)
+                         (not= ""))
+                  (assoc :objectMetadata (.getObjectMetadata arg))
+                (some->> (.getReferenceFileSchemaUri arg)
+                         (not= ""))
+                  (assoc :referenceFileSchemaUri
+                    (.getReferenceFileSchemaUri arg))
+                (.getSourceColumnMatch arg)
+                  (assoc :sourceColumnMatch (.name (.getSourceColumnMatch arg)))
+                (seq (.getSourceUrisImmut arg))
+                  (assoc :sourceUrisImmut (seq (.getSourceUrisImmut arg)))
+                (some->> (.getTimeFormat arg)
+                         (not= ""))
+                  (assoc :timeFormat (.getTimeFormat arg))
+                (some->> (.getTimeZone arg)
+                         (not= ""))
+                  (assoc :timeZone (.getTimeZone arg))
+                (some->> (.getTimestampFormat arg)
+                         (not= ""))
+                  (assoc :timestampFormat (.getTimestampFormat arg)))]
+      (global/strict! :gcp.bigquery/ExternalTableDefinition res :to-edn)
+      res)))
 
 (def schema
   [:map

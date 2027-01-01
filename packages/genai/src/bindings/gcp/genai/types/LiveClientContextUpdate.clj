@@ -5,13 +5,14 @@
    :file-git-sha "89ef7e58d273fb42c02593e57ed60f98d2fe35c5"
    :fqcn "com.google.genai.types.LiveClientContextUpdate"
    :gcp.dev/certification
-     {:base-seed 1798406074641
+     {:base-seed 1798637236827
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406074641 :standard 1798406074642 :stress 1798406074643}
+        {:smoke 1798637236827 :standard 1798637236828 :stress 1798637236829}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:14:37.877435763Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:17.086374708Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Content :as Content]
             [gcp.genai.types.LiveClientContextUpdateTools :as
              LiveClientContextUpdateTools]
@@ -34,17 +35,19 @@
 
 (defn to-edn
   [^LiveClientContextUpdate arg]
-  {:post [(global/strict! :gcp.genai.types/LiveClientContextUpdate % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.systemInstruction arg))
-        (assoc :systemInstruction
-          (when (.isPresent (.systemInstruction arg))
-            (Content/to-edn (.get (.systemInstruction arg)))))
-      (.isPresent (.tools arg)) (assoc :tools
-                                  (when (.isPresent (.tools arg))
-                                    (LiveClientContextUpdateTools/to-edn
-                                      (.get (.tools arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.systemInstruction arg))
+                  (assoc :systemInstruction
+                    (when (.isPresent (.systemInstruction arg))
+                      (Content/to-edn (.get (.systemInstruction arg)))))
+                (.isPresent (.tools arg))
+                  (assoc :tools
+                    (when (.isPresent (.tools arg))
+                      (LiveClientContextUpdateTools/to-edn (.get (.tools
+                                                                   arg))))))]
+      (global/strict! :gcp.genai.types/LiveClientContextUpdate res :to-edn)
+      res)))
 
 (def schema
   [:map

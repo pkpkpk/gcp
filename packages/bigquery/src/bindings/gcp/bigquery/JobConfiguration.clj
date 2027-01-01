@@ -4,13 +4,14 @@
    :file-git-sha "36af39e222ccf992d15ddbf82148b98e377b40f3"
    :fqcn "com.google.cloud.bigquery.JobConfiguration"
    :gcp.dev/certification
-     {:base-seed 1798404852784
+     {:base-seed 1798637189244
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404852784 :standard 1798404852785 :stress 1798404852786}
+        {:smoke 1798637189244 :standard 1798637189245 :stress 1798637189246}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:20.390966911Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:30.870148838Z"}}
+  (:refer-clojure :only [case declare defn get let when])
   (:require [gcp.bigquery.CopyJobConfiguration :as CopyJobConfiguration]
             [gcp.bigquery.ExtractJobConfiguration :as ExtractJobConfiguration]
             [gcp.bigquery.LoadJobConfiguration :as LoadJobConfiguration]
@@ -32,13 +33,14 @@
 
 (defn to-edn
   [^JobConfiguration arg]
-  {:post [(global/strict! :gcp.bigquery/JobConfiguration % :to-edn)]}
   (when arg
-    (case (.name (.getType arg))
-      "QUERY" (QueryJobConfiguration/to-edn arg)
-      "LOAD" (LoadJobConfiguration/to-edn arg)
-      "COPY" (CopyJobConfiguration/to-edn arg)
-      "EXTRACT" (ExtractJobConfiguration/to-edn arg))))
+    (let [res (case (.name (.getType arg))
+                "QUERY" (QueryJobConfiguration/to-edn arg)
+                "LOAD" (LoadJobConfiguration/to-edn arg)
+                "COPY" (CopyJobConfiguration/to-edn arg)
+                "EXTRACT" (ExtractJobConfiguration/to-edn arg))]
+      (global/strict! :gcp.bigquery/JobConfiguration res :to-edn)
+      res)))
 
 (def schema
   [:or

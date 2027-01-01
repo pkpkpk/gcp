@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.PubsubMessage"
    :gcp.dev/certification
-     {:base-seed 1798407506616
+     {:base-seed 1798637201286
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407506616 :standard 1798407506617 :stress 1798407506618}
+        {:smoke 1798637201286 :standard 1798637201287 :stress 1798637201288}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:38:29.211416488Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:41.336722271Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq simple-keyword?
+                   some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf ByteString Timestamp]
@@ -24,9 +27,7 @@
   (global/strict! :gcp.pubsub.v1/PubsubMessage arg :from-edn)
   (let [builder (PubsubMessage/newBuilder)]
     (when (seq (get arg :attributes))
-      (.putAllAttributes
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :attributes))))
+      (.putAllAttributes builder (global/stringify-keys (get arg :attributes))))
     (when (some? (get arg :data))
       (.setData builder (protobuf/ByteString-from-edn (get arg :data))))
     (when (some? (get arg :messageId))
@@ -40,22 +41,24 @@
 
 (defn to-edn
   [^PubsubMessage arg]
-  {:post [(global/strict! :gcp.pubsub.v1/PubsubMessage % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getAttributesMap arg))
-        (assoc :attributes
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getAttributesMap arg)))
-      (.getData arg) (assoc :data (protobuf/ByteString-to-edn (.getData arg)))
-      (some->> (.getMessageId arg)
-               (not= ""))
-        (assoc :messageId (.getMessageId arg))
-      (some->> (.getOrderingKey arg)
-               (not= ""))
-        (assoc :orderingKey (.getOrderingKey arg))
-      (.hasPublishTime arg) (assoc :publishTime
-                              (protobuf/Timestamp-to-edn (.getPublishTime
-                                                           arg))))))
+    (let [res (cond-> {}
+                (seq (.getAttributesMap arg)) (assoc :attributes
+                                                (global/keywordize-keys
+                                                  (.getAttributesMap arg)))
+                (.getData arg) (assoc :data
+                                 (protobuf/ByteString-to-edn (.getData arg)))
+                (some->> (.getMessageId arg)
+                         (not= ""))
+                  (assoc :messageId (.getMessageId arg))
+                (some->> (.getOrderingKey arg)
+                         (not= ""))
+                  (assoc :orderingKey (.getOrderingKey arg))
+                (.hasPublishTime arg) (assoc :publishTime
+                                        (protobuf/Timestamp-to-edn
+                                          (.getPublishTime arg))))]
+      (global/strict! :gcp.pubsub.v1/PubsubMessage res :to-edn)
+      res)))
 
 (def schema
   [:map

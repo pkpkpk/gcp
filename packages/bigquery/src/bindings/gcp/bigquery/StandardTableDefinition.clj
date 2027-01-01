@@ -5,13 +5,16 @@
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.StandardTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1798404829173
+     {:base-seed 1798637185880
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404829173 :standard 1798404829174 :stress 1798404829175}
+        {:smoke 1798637185880 :standard 1798637185881 :stress 1798637185882}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:51.315255853Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:26.262989643Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= some->> some?
+                   when])
   (:require [gcp.bigquery.BigLakeConfiguration :as BigLakeConfiguration]
             [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.RangePartitioning :as RangePartitioning]
@@ -127,48 +130,53 @@
 
 (defn to-edn
   [^StandardTableDefinition arg]
-  {:post [(global/strict! :gcp.bigquery/StandardTableDefinition % :to-edn)]}
   (when arg
-    (cond-> {:type "TABLE"}
-      (.getBigLakeConfiguration arg) (assoc :bigLakeConfiguration
-                                       (BigLakeConfiguration/to-edn
-                                         (.getBigLakeConfiguration arg)))
-      (.getClustering arg) (assoc :clustering
-                             (Clustering/to-edn (.getClustering arg)))
-      (some->> (.getLocation arg)
-               (not= ""))
-        (assoc :location (.getLocation arg))
-      (.getNumActiveLogicalBytes arg) (assoc :numActiveLogicalBytes
-                                        (.getNumActiveLogicalBytes arg))
-      (.getNumActivePhysicalBytes arg) (assoc :numActivePhysicalBytes
-                                         (.getNumActivePhysicalBytes arg))
-      (.getNumBytes arg) (assoc :numBytes (.getNumBytes arg))
-      (.getNumLongTermBytes arg) (assoc :numLongTermBytes
-                                   (.getNumLongTermBytes arg))
-      (.getNumLongTermLogicalBytes arg) (assoc :numLongTermLogicalBytes
-                                          (.getNumLongTermLogicalBytes arg))
-      (.getNumLongTermPhysicalBytes arg) (assoc :numLongTermPhysicalBytes
-                                           (.getNumLongTermPhysicalBytes arg))
-      (.getNumRows arg) (assoc :numRows (.getNumRows arg))
-      (.getNumTimeTravelPhysicalBytes arg)
-        (assoc :numTimeTravelPhysicalBytes (.getNumTimeTravelPhysicalBytes arg))
-      (.getNumTotalLogicalBytes arg) (assoc :numTotalLogicalBytes
-                                       (.getNumTotalLogicalBytes arg))
-      (.getNumTotalPhysicalBytes arg) (assoc :numTotalPhysicalBytes
-                                        (.getNumTotalPhysicalBytes arg))
-      (.getRangePartitioning arg) (assoc :rangePartitioning
-                                    (RangePartitioning/to-edn
-                                      (.getRangePartitioning arg)))
-      (.getSchema arg) (assoc :schema (Schema/to-edn (.getSchema arg)))
-      (.getStreamingBuffer arg) (assoc :streamingBuffer
-                                  (StreamingBuffer-to-edn (.getStreamingBuffer
-                                                            arg)))
-      (.getTableConstraints arg) (assoc :tableConstraints
-                                   (TableConstraints/to-edn
-                                     (.getTableConstraints arg)))
-      (.getTimePartitioning arg) (assoc :timePartitioning
-                                   (TimePartitioning/to-edn
-                                     (.getTimePartitioning arg))))))
+    (let [res
+            (cond-> {:type "TABLE"}
+              (.getBigLakeConfiguration arg)
+                (assoc :bigLakeConfiguration
+                  (BigLakeConfiguration/to-edn (.getBigLakeConfiguration arg)))
+              (.getClustering arg) (assoc :clustering
+                                     (Clustering/to-edn (.getClustering arg)))
+              (some->> (.getLocation arg)
+                       (not= ""))
+                (assoc :location (.getLocation arg))
+              (.getNumActiveLogicalBytes arg) (assoc :numActiveLogicalBytes
+                                                (.getNumActiveLogicalBytes arg))
+              (.getNumActivePhysicalBytes arg)
+                (assoc :numActivePhysicalBytes (.getNumActivePhysicalBytes arg))
+              (.getNumBytes arg) (assoc :numBytes (.getNumBytes arg))
+              (.getNumLongTermBytes arg) (assoc :numLongTermBytes
+                                           (.getNumLongTermBytes arg))
+              (.getNumLongTermLogicalBytes arg) (assoc :numLongTermLogicalBytes
+                                                  (.getNumLongTermLogicalBytes
+                                                    arg))
+              (.getNumLongTermPhysicalBytes arg)
+                (assoc :numLongTermPhysicalBytes
+                  (.getNumLongTermPhysicalBytes arg))
+              (.getNumRows arg) (assoc :numRows (.getNumRows arg))
+              (.getNumTimeTravelPhysicalBytes arg)
+                (assoc :numTimeTravelPhysicalBytes
+                  (.getNumTimeTravelPhysicalBytes arg))
+              (.getNumTotalLogicalBytes arg) (assoc :numTotalLogicalBytes
+                                               (.getNumTotalLogicalBytes arg))
+              (.getNumTotalPhysicalBytes arg) (assoc :numTotalPhysicalBytes
+                                                (.getNumTotalPhysicalBytes arg))
+              (.getRangePartitioning arg) (assoc :rangePartitioning
+                                            (RangePartitioning/to-edn
+                                              (.getRangePartitioning arg)))
+              (.getSchema arg) (assoc :schema (Schema/to-edn (.getSchema arg)))
+              (.getStreamingBuffer arg) (assoc :streamingBuffer
+                                          (StreamingBuffer-to-edn
+                                            (.getStreamingBuffer arg)))
+              (.getTableConstraints arg) (assoc :tableConstraints
+                                           (TableConstraints/to-edn
+                                             (.getTableConstraints arg)))
+              (.getTimePartitioning arg) (assoc :timePartitioning
+                                           (TimePartitioning/to-edn
+                                             (.getTimePartitioning arg))))]
+      (global/strict! :gcp.bigquery/StandardTableDefinition res :to-edn)
+      res)))
 
 (def schema
   [:map

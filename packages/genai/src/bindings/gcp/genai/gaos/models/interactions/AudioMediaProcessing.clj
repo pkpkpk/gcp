@@ -4,13 +4,14 @@
    :file-git-sha "80058fb2628f9767221b35433aff585e2a98685e"
    :fqcn "com.google.genai.gaos.models.interactions.AudioMediaProcessing"
    :gcp.dev/certification
-     {:base-seed 1798405599257
+     {:base-seed 1798637224693
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405599257 :standard 1798405599258 :stress 1798405599259}
+        {:smoke 1798637224693 :standard 1798637224694 :stress 1798637224695}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:06:41.438490706Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:04.699686146Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let when])
   (:require [gcp.genai.gaos.models.interactions.AudioStaticMediaProcessing :as
              AudioStaticMediaProcessing]
             [gcp.global :as global])
@@ -32,17 +33,17 @@
 
 (defn to-edn
   [^AudioMediaProcessing arg]
-  {:post [(global/strict!
-            :gcp.genai.gaos.models.interactions/AudioMediaProcessing
-            %
-            :to-edn)]}
   (when arg
-    (cond-> {}
-      (.audioStaticMediaProcessing arg)
-        (assoc :audioStaticMediaProcessing
-          (when (.isPresent (.audioStaticMediaProcessing arg))
-            (AudioStaticMediaProcessing/to-edn
-              (.get (.audioStaticMediaProcessing arg))))))))
+    (let [res (cond-> {}
+                (.audioStaticMediaProcessing arg)
+                  (assoc :audioStaticMediaProcessing
+                    (when (.isPresent (.audioStaticMediaProcessing arg))
+                      (AudioStaticMediaProcessing/to-edn
+                        (.get (.audioStaticMediaProcessing arg))))))]
+      (global/strict! :gcp.genai.gaos.models.interactions/AudioMediaProcessing
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:or

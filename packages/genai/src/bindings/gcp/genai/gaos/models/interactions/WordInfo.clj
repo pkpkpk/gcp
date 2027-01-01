@@ -5,13 +5,16 @@
    :file-git-sha "0f83cc5ec8a296eca7ceca63a58f5d875369329e"
    :fqcn "com.google.genai.gaos.models.interactions.WordInfo"
    :gcp.dev/certification
-     {:base-seed 1798405356023
+     {:base-seed 1798637220610
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405356023 :standard 1798405356024 :stress 1798405356025}
+        {:smoke 1798637220610 :standard 1798637220611 :stress 1798637220612}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:38.652221887Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.616311414Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions WordInfo
             WordInfo$Builder]))
@@ -38,33 +41,37 @@
 
 (defn to-edn
   [^WordInfo arg]
-  {:post
-     [(global/strict! :gcp.genai.gaos.models.interactions/WordInfo % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.endIndex arg)) (assoc :endIndex
-                                     (when (.isPresent (.endIndex arg))
-                                       (.get (.endIndex arg))))
-      (.isPresent (.endOffset arg)) (assoc :endOffset
-                                      (when (.isPresent (.endOffset arg))
-                                        (.get (.endOffset arg))))
-      (.isPresent (.languageCode arg)) (assoc :languageCode
-                                         (when (.isPresent (.languageCode arg))
-                                           (.get (.languageCode arg))))
-      (.isPresent (.speaker arg)) (assoc :speaker
-                                    (when (.isPresent (.speaker arg))
-                                      (.get (.speaker arg))))
-      (.isPresent (.startIndex arg)) (assoc :startIndex
-                                       (when (.isPresent (.startIndex arg))
-                                         (.get (.startIndex arg))))
-      (.isPresent (.startOffset arg)) (assoc :startOffset
-                                        (when (.isPresent (.startOffset arg))
-                                          (.get (.startOffset arg))))
-      (.isPresent (.text arg))
-        (assoc :text (when (.isPresent (.text arg)) (.get (.text arg))))
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg)))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.endIndex arg)) (assoc :endIndex
+                                             (when (.isPresent (.endIndex arg))
+                                               (.get (.endIndex arg))))
+              (.isPresent (.endOffset arg))
+                (assoc :endOffset
+                  (when (.isPresent (.endOffset arg)) (.get (.endOffset arg))))
+              (.isPresent (.languageCode arg)) (assoc :languageCode
+                                                 (when (.isPresent
+                                                         (.languageCode arg))
+                                                   (.get (.languageCode arg))))
+              (.isPresent (.speaker arg)) (assoc :speaker
+                                            (when (.isPresent (.speaker arg))
+                                              (.get (.speaker arg))))
+              (.isPresent (.startIndex arg)) (assoc :startIndex
+                                               (when (.isPresent (.startIndex
+                                                                   arg))
+                                                 (.get (.startIndex arg))))
+              (.isPresent (.startOffset arg)) (assoc :startOffset
+                                                (when (.isPresent (.startOffset
+                                                                    arg))
+                                                  (.get (.startOffset arg))))
+              (.isPresent (.text arg))
+                (assoc :text (when (.isPresent (.text arg)) (.get (.text arg))))
+              (some->> (.type arg)
+                       (not= ""))
+                (assoc :type (.type arg)))]
+      (global/strict! :gcp.genai.gaos.models.interactions/WordInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

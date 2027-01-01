@@ -5,13 +5,16 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.ToolCall"
    :gcp.dev/certification
-     {:base-seed 1798405453388
+     {:base-seed 1798637221704
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405453388 :standard 1798405453389 :stress 1798405453390}
+        {:smoke 1798637221704 :standard 1798637221705 :stress 1798637221706}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:04:15.630764332Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:01.713604158Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.genai.types.ToolType :as ToolType]
             [gcp.global :as global])
   (:import [com.google.genai.types ToolCall ToolCall$Builder]))
@@ -23,7 +26,7 @@
   (global/strict! :gcp.genai.types/ToolCall arg :from-edn)
   (let [builder (ToolCall/builder)]
     (when (seq (get arg :args))
-      (.args builder (into {} (map (fn [[k v]] [(name k) v])) (get arg :args))))
+      (.args builder (global/stringify-keys (get arg :args))))
     (when (some? (get arg :id)) (.id builder (get arg :id)))
     (when (some? (get arg :toolName)) (.toolName builder (get arg :toolName)))
     (when (some? (get arg :toolType))
@@ -32,22 +35,23 @@
 
 (defn to-edn
   [^ToolCall arg]
-  {:post [(global/strict! :gcp.genai.types/ToolCall % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.args arg))
-        (assoc :args
-          (when (.isPresent (.args arg))
-            (into {} (map (fn [[k v]] [(keyword k) v])) (.get (.args arg)))))
-      (.isPresent (.id arg)) (assoc :id
-                               (when (.isPresent (.id arg)) (.get (.id arg))))
-      (.isPresent (.toolName arg)) (assoc :toolName
-                                     (when (.isPresent (.toolName arg))
-                                       (.get (.toolName arg))))
-      (.isPresent (.toolType arg)) (assoc :toolType
-                                     (when (.isPresent (.toolType arg))
-                                       (ToolType/to-edn (.get (.toolType
-                                                                arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.args arg)) (assoc :args
+                                           (when (.isPresent (.args arg))
+                                             (global/keywordize-keys
+                                               (.get (.args arg)))))
+                (.isPresent (.id arg))
+                  (assoc :id (when (.isPresent (.id arg)) (.get (.id arg))))
+                (.isPresent (.toolName arg))
+                  (assoc :toolName
+                    (when (.isPresent (.toolName arg)) (.get (.toolName arg))))
+                (.isPresent (.toolType arg))
+                  (assoc :toolType
+                    (when (.isPresent (.toolType arg))
+                      (ToolType/to-edn (.get (.toolType arg))))))]
+      (global/strict! :gcp.genai.types/ToolCall res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.SignBlobRequest"
    :gcp.dev/certification
-     {:base-seed 1798407100098
+     {:base-seed 1798637256740
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798407100098 :standard 1798407100099 :stress 1798407100100}
+        {:smoke 1798637256740 :standard 1798637256741 :stress 1798637256742}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:31:42.620239072Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:36.742382267Z"}}
+  (:refer-clojure :only [cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 SignBlobRequest SignBlobRequest$Builder]))
 
@@ -24,8 +25,10 @@
 
 (defn to-edn
   [^SignBlobRequest arg]
-  {:post [(global/strict! :gcp.iam-admin.v1/SignBlobRequest % :to-edn)]}
-  (when arg (cond-> {})))
+  (when arg
+    (let [res (cond-> {})]
+      (global/strict! :gcp.iam-admin.v1/SignBlobRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

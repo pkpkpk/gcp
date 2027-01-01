@@ -5,13 +5,16 @@
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.iam.v3.ListPolicyBindingsRequest"
    :gcp.dev/certification
-     {:base-seed 1798407415722
+     {:base-seed 1798637262612
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407415722 :standard 1798407415723 :stress 1798407415724}
+        {:smoke 1798637262612 :standard 1798637262613 :stress 1798637262614}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:36:58.183556308Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:42.616212598Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.v3 ListPolicyBindingsRequest
             ListPolicyBindingsRequest$Builder]))
@@ -32,17 +35,17 @@
 
 (defn to-edn
   [^ListPolicyBindingsRequest arg]
-  {:post
-     [(global/strict! :gcp.iam-policy.v3/ListPolicyBindingsRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg)}
-      (some->> (.getFilter arg)
-               (not= ""))
-        (assoc :filter (.getFilter arg))
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg)))))
+    (let [res (cond-> {:parent (.getParent arg)}
+                (some->> (.getFilter arg)
+                         (not= ""))
+                  (assoc :filter (.getFilter arg))
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg)))]
+      (global/strict! :gcp.iam-policy.v3/ListPolicyBindingsRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

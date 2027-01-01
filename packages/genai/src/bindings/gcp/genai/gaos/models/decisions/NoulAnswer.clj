@@ -4,13 +4,16 @@
    :file-git-sha "f3f34812e99d678f9dfa3e54931fb7e760c195ba"
    :fqcn "com.google.genai.gaos.models.decisions.NoulAnswer"
    :gcp.dev/certification
-     {:base-seed 1798406373022
+     {:base-seed 1798637241564
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406373022 :standard 1798406373023 :stress 1798406373024}
+        {:smoke 1798637241564 :standard 1798637241565 :stress 1798637241566}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:19:35.419959936Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:21.568466454Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn double get let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.decisions NoulAnswer
             NoulAnswer$Builder]))
@@ -28,18 +31,20 @@
 
 (defn to-edn
   [^NoulAnswer arg]
-  {:post
-     [(global/strict! :gcp.genai.gaos.models.decisions/NoulAnswer % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.confidence arg)) (assoc :confidence
-                                       (when (.isPresent (.confidence arg))
-                                         (.get (.confidence arg))))
-      (.isPresent (.noul arg))
-        (assoc :noul (when (.isPresent (.noul arg)) (.get (.noul arg))))
-      (some->> (.type arg)
-               (not= ""))
-        (assoc :type (.type arg)))))
+    (let [res (cond-> {}
+                (.isPresent (.confidence arg)) (assoc :confidence
+                                                 (when (.isPresent (.confidence
+                                                                     arg))
+                                                   (.get (.confidence arg))))
+                (.isPresent (.noul arg)) (assoc :noul
+                                           (when (.isPresent (.noul arg))
+                                             (.get (.noul arg))))
+                (some->> (.type arg)
+                         (not= ""))
+                  (assoc :type (.type arg)))]
+      (global/strict! :gcp.genai.gaos.models.decisions/NoulAnswer res :to-edn)
+      res)))
 
 (def schema
   [:map

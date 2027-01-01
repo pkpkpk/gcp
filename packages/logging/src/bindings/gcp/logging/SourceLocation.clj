@@ -5,13 +5,16 @@
    :file-git-sha "5b3f3a813d3f20bf6cc0ba922a11a1a151d08270"
    :fqcn "com.google.cloud.logging.SourceLocation"
    :gcp.dev/certification
-     {:base-seed 1798407470254
+     {:base-seed 1798636930958
       :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :passed-stages
-        {:smoke 1798407470254 :standard 1798407470255 :stress 1798407470256}
+        {:smoke 1798636930958 :standard 1798636930959 :stress 1798636930960}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:37:52.744335890Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:22:10.965269820Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.logging SourceLocation SourceLocation$Builder]))
 
@@ -29,16 +32,17 @@
 
 (defn to-edn
   [^SourceLocation arg]
-  {:post [(global/strict! :gcp.logging/SourceLocation % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getFile arg)
-               (not= ""))
-        (assoc :file (.getFile arg))
-      (some->> (.getFunction arg)
-               (not= ""))
-        (assoc :function (.getFunction arg))
-      (.getLine arg) (assoc :line (.getLine arg)))))
+    (let [res (cond-> {}
+                (some->> (.getFile arg)
+                         (not= ""))
+                  (assoc :file (.getFile arg))
+                (some->> (.getFunction arg)
+                         (not= ""))
+                  (assoc :function (.getFunction arg))
+                (.getLine arg) (assoc :line (.getLine arg)))]
+      (global/strict! :gcp.logging/SourceLocation res :to-edn)
+      res)))
 
 (def schema
   [:map

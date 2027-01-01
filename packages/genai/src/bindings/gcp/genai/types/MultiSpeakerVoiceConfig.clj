@@ -4,13 +4,14 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.MultiSpeakerVoiceConfig"
    :gcp.dev/certification
-     {:base-seed 1798405742558
+     {:base-seed 1798637226165
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405742558 :standard 1798405742559 :stress 1798405742560}
+        {:smoke 1798637226165 :standard 1798637226166 :stress 1798637226167}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:09:04.937123998Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:06.196181999Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.SpeakerVoiceConfig :as SpeakerVoiceConfig]
             [gcp.global :as global])
   (:import [com.google.genai.types MultiSpeakerVoiceConfig
@@ -30,14 +31,15 @@
 
 (defn to-edn
   [^MultiSpeakerVoiceConfig arg]
-  {:post [(global/strict! :gcp.genai.types/MultiSpeakerVoiceConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.speakerVoiceConfigs arg))
-        (assoc :speakerVoiceConfigs
-          (when (.isPresent (.speakerVoiceConfigs arg))
-            (mapv SpeakerVoiceConfig/to-edn
-              (.get (.speakerVoiceConfigs arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.speakerVoiceConfigs arg))
+                  (assoc :speakerVoiceConfigs
+                    (when (.isPresent (.speakerVoiceConfigs arg))
+                      (mapv SpeakerVoiceConfig/to-edn
+                        (.get (.speakerVoiceConfigs arg))))))]
+      (global/strict! :gcp.genai.types/MultiSpeakerVoiceConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

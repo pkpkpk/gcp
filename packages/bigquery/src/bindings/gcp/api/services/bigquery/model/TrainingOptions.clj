@@ -5,13 +5,16 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.TrainingOptions"
    :gcp.dev/certification
-     {:base-seed 1798404921990
+     {:base-seed 1798637194941
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404921990 :standard 1798404921991 :stress 1798404921992}
+        {:smoke 1798637194941 :standard 1798637194942 :stress 1798637194943}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:23.454745988Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.983976543Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn double get let long not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.api.services.bigquery.model.ArimaOrder :as ArimaOrder]
             [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model TrainingOptions]))
@@ -128,9 +131,9 @@
     (when (some? (get arg :l2Regularization))
       (.setL2Regularization o (double (get arg :l2Regularization))))
     (when (some? (get arg :labelClassWeights))
-      (.setLabelClassWeights
-        o
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labelClassWeights))))
+      (.setLabelClassWeights o
+                             (global/stringify-keys (get arg
+                                                         :labelClassWeights))))
     (when (some? (get arg :learnRate))
       (.setLearnRate o (double (get arg :learnRate))))
     (when (some? (get arg :learnRateStrategy))
@@ -237,237 +240,255 @@
 
 (defn to-edn
   [^TrainingOptions arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/TrainingOptions
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getActivationFn arg)
-               (not= ""))
-        (assoc :activationFn (.getActivationFn arg))
-      (.getAdjustStepChanges arg) (assoc :adjustStepChanges
-                                    (.getAdjustStepChanges arg))
-      (.getApproxGlobalFeatureContrib arg)
-        (assoc :approxGlobalFeatureContrib (.getApproxGlobalFeatureContrib arg))
-      (.getAutoArima arg) (assoc :autoArima (.getAutoArima arg))
-      (.getAutoArimaMaxOrder arg) (assoc :autoArimaMaxOrder
-                                    (.getAutoArimaMaxOrder arg))
-      (.getAutoArimaMinOrder arg) (assoc :autoArimaMinOrder
-                                    (.getAutoArimaMinOrder arg))
-      (.getAutoClassWeights arg) (assoc :autoClassWeights
-                                   (.getAutoClassWeights arg))
-      (.getBatchSize arg) (assoc :batchSize (.getBatchSize arg))
-      (some->> (.getBoosterType arg)
-               (not= ""))
-        (assoc :boosterType (.getBoosterType arg))
-      (.getBudgetHours arg) (assoc :budgetHours (.getBudgetHours arg))
-      (.getCalculatePValues arg) (assoc :calculatePValues
-                                   (.getCalculatePValues arg))
-      (some->> (.getCategoryEncodingMethod arg)
-               (not= ""))
-        (assoc :categoryEncodingMethod (.getCategoryEncodingMethod arg))
-      (.getCleanSpikesAndDips arg) (assoc :cleanSpikesAndDips
-                                     (.getCleanSpikesAndDips arg))
-      (some->> (.getColorSpace arg)
-               (not= ""))
-        (assoc :colorSpace (.getColorSpace arg))
-      (.getColsampleBylevel arg) (assoc :colsampleBylevel
-                                   (.getColsampleBylevel arg))
-      (.getColsampleBynode arg) (assoc :colsampleBynode
-                                  (.getColsampleBynode arg))
-      (.getColsampleBytree arg) (assoc :colsampleBytree
-                                  (.getColsampleBytree arg))
-      (some->> (.getContributionMetric arg)
-               (not= ""))
-        (assoc :contributionMetric (.getContributionMetric arg))
-      (some->> (.getDartNormalizeType arg)
-               (not= ""))
-        (assoc :dartNormalizeType (.getDartNormalizeType arg))
-      (some->> (.getDataFrequency arg)
-               (not= ""))
-        (assoc :dataFrequency (.getDataFrequency arg))
-      (some->> (.getDataSplitColumn arg)
-               (not= ""))
-        (assoc :dataSplitColumn (.getDataSplitColumn arg))
-      (.getDataSplitEvalFraction arg) (assoc :dataSplitEvalFraction
-                                        (.getDataSplitEvalFraction arg))
-      (some->> (.getDataSplitMethod arg)
-               (not= ""))
-        (assoc :dataSplitMethod (.getDataSplitMethod arg))
-      (.getDecomposeTimeSeries arg) (assoc :decomposeTimeSeries
-                                      (.getDecomposeTimeSeries arg))
-      (seq (.getDimensionIdColumns arg)) (assoc :dimensionIdColumns
-                                           (seq (.getDimensionIdColumns arg)))
-      (some->> (.getDistanceType arg)
-               (not= ""))
-        (assoc :distanceType (.getDistanceType arg))
-      (.getDropout arg) (assoc :dropout (.getDropout arg))
-      (.getEarlyStop arg) (assoc :earlyStop (.getEarlyStop arg))
-      (.getEnableGlobalExplain arg) (assoc :enableGlobalExplain
-                                      (.getEnableGlobalExplain arg))
-      (some->> (.getEndpointIdleTtl arg)
-               (not= ""))
-        (assoc :endpointIdleTtl (.getEndpointIdleTtl arg))
-      (some->> (.getFeedbackType arg)
-               (not= ""))
-        (assoc :feedbackType (.getFeedbackType arg))
-      (.getFitIntercept arg) (assoc :fitIntercept (.getFitIntercept arg))
-      (.getForecastLimitLowerBound arg) (assoc :forecastLimitLowerBound
-                                          (.getForecastLimitLowerBound arg))
-      (.getForecastLimitUpperBound arg) (assoc :forecastLimitUpperBound
-                                          (.getForecastLimitUpperBound arg))
-      (seq (.getHiddenUnits arg)) (assoc :hiddenUnits
-                                    (seq (.getHiddenUnits arg)))
-      (some->> (.getHolidayRegion arg)
-               (not= ""))
-        (assoc :holidayRegion (.getHolidayRegion arg))
-      (seq (.getHolidayRegions arg)) (assoc :holidayRegions
-                                       (seq (.getHolidayRegions arg)))
-      (.getHorizon arg) (assoc :horizon (.getHorizon arg))
-      (seq (.getHparamTuningObjectives arg))
-        (assoc :hparamTuningObjectives (seq (.getHparamTuningObjectives arg)))
-      (some->> (.getHuggingFaceModelId arg)
-               (not= ""))
-        (assoc :huggingFaceModelId (.getHuggingFaceModelId arg))
-      (.getIncludeDrift arg) (assoc :includeDrift (.getIncludeDrift arg))
-      (.getInitialLearnRate arg) (assoc :initialLearnRate
-                                   (.getInitialLearnRate arg))
-      (seq (.getInputLabelColumns arg)) (assoc :inputLabelColumns
-                                          (seq (.getInputLabelColumns arg)))
-      (some->> (.getInstanceWeightColumn arg)
-               (not= ""))
-        (assoc :instanceWeightColumn (.getInstanceWeightColumn arg))
-      (.getIntegratedGradientsNumSteps arg) (assoc :integratedGradientsNumSteps
-                                              (.getIntegratedGradientsNumSteps
-                                                arg))
-      (some->> (.getItemColumn arg)
-               (not= ""))
-        (assoc :itemColumn (.getItemColumn arg))
-      (some->> (.getKmeansInitializationColumn arg)
-               (not= ""))
-        (assoc :kmeansInitializationColumn (.getKmeansInitializationColumn arg))
-      (some->> (.getKmeansInitializationMethod arg)
-               (not= ""))
-        (assoc :kmeansInitializationMethod (.getKmeansInitializationMethod arg))
-      (.getL1RegActivation arg) (assoc :l1RegActivation
-                                  (.getL1RegActivation arg))
-      (.getL1Regularization arg) (assoc :l1Regularization
-                                   (.getL1Regularization arg))
-      (.getL2Regularization arg) (assoc :l2Regularization
-                                   (.getL2Regularization arg))
-      (seq (.getLabelClassWeights arg)) (assoc :labelClassWeights
-                                          (into {}
-                                                (map (fn [[k v]] [(keyword k)
-                                                                  v]))
-                                                (.getLabelClassWeights arg)))
-      (.getLearnRate arg) (assoc :learnRate (.getLearnRate arg))
-      (some->> (.getLearnRateStrategy arg)
-               (not= ""))
-        (assoc :learnRateStrategy (.getLearnRateStrategy arg))
-      (some->> (.getLossType arg)
-               (not= ""))
-        (assoc :lossType (.getLossType arg))
-      (some->> (.getMachineType arg)
-               (not= ""))
-        (assoc :machineType (.getMachineType arg))
-      (.getMaxIterations arg) (assoc :maxIterations (.getMaxIterations arg))
-      (.getMaxParallelTrials arg) (assoc :maxParallelTrials
-                                    (.getMaxParallelTrials arg))
-      (.getMaxReplicaCount arg) (assoc :maxReplicaCount
-                                  (.getMaxReplicaCount arg))
-      (.getMaxTimeSeriesLength arg) (assoc :maxTimeSeriesLength
-                                      (.getMaxTimeSeriesLength arg))
-      (.getMaxTreeDepth arg) (assoc :maxTreeDepth (.getMaxTreeDepth arg))
-      (.getMinAprioriSupport arg) (assoc :minAprioriSupport
-                                    (.getMinAprioriSupport arg))
-      (.getMinRelativeProgress arg) (assoc :minRelativeProgress
-                                      (.getMinRelativeProgress arg))
-      (.getMinReplicaCount arg) (assoc :minReplicaCount
-                                  (.getMinReplicaCount arg))
-      (.getMinSplitLoss arg) (assoc :minSplitLoss (.getMinSplitLoss arg))
-      (.getMinTimeSeriesLength arg) (assoc :minTimeSeriesLength
-                                      (.getMinTimeSeriesLength arg))
-      (.getMinTreeChildWeight arg) (assoc :minTreeChildWeight
-                                     (.getMinTreeChildWeight arg))
-      (some->> (.getModelGardenModelName arg)
-               (not= ""))
-        (assoc :modelGardenModelName (.getModelGardenModelName arg))
-      (some->> (.getModelRegistry arg)
-               (not= ""))
-        (assoc :modelRegistry (.getModelRegistry arg))
-      (some->> (.getModelUri arg)
-               (not= ""))
-        (assoc :modelUri (.getModelUri arg))
-      (.getNonSeasonalOrder arg)
-        (assoc :nonSeasonalOrder (ArimaOrder/to-edn (.getNonSeasonalOrder arg)))
-      (.getNumClusters arg) (assoc :numClusters (.getNumClusters arg))
-      (.getNumFactors arg) (assoc :numFactors (.getNumFactors arg))
-      (.getNumParallelTree arg) (assoc :numParallelTree
-                                  (.getNumParallelTree arg))
-      (.getNumPrincipalComponents arg) (assoc :numPrincipalComponents
-                                         (.getNumPrincipalComponents arg))
-      (.getNumTrials arg) (assoc :numTrials (.getNumTrials arg))
-      (some->> (.getOptimizationStrategy arg)
-               (not= ""))
-        (assoc :optimizationStrategy (.getOptimizationStrategy arg))
-      (some->> (.getOptimizer arg)
-               (not= ""))
-        (assoc :optimizer (.getOptimizer arg))
-      (.getPcaExplainedVarianceRatio arg) (assoc :pcaExplainedVarianceRatio
-                                            (.getPcaExplainedVarianceRatio arg))
-      (some->> (.getPcaSolver arg)
-               (not= ""))
-        (assoc :pcaSolver (.getPcaSolver arg))
-      (some->> (.getReservationAffinityKey arg)
-               (not= ""))
-        (assoc :reservationAffinityKey (.getReservationAffinityKey arg))
-      (some->> (.getReservationAffinityType arg)
-               (not= ""))
-        (assoc :reservationAffinityType (.getReservationAffinityType arg))
-      (seq (.getReservationAffinityValues arg))
-        (assoc :reservationAffinityValues
-          (seq (.getReservationAffinityValues arg)))
-      (.getSampledShapleyNumPaths arg) (assoc :sampledShapleyNumPaths
-                                         (.getSampledShapleyNumPaths arg))
-      (.getScaleFeatures arg) (assoc :scaleFeatures (.getScaleFeatures arg))
-      (.getStandardizeFeatures arg) (assoc :standardizeFeatures
-                                      (.getStandardizeFeatures arg))
-      (.getSubsample arg) (assoc :subsample (.getSubsample arg))
-      (some->> (.getIsTestColumn arg)
-               (not= ""))
-        (assoc :testColumn (.getIsTestColumn arg))
-      (some->> (.getTfVersion arg)
-               (not= ""))
-        (assoc :tfVersion (.getTfVersion arg))
-      (some->> (.getTimeSeriesDataColumn arg)
-               (not= ""))
-        (assoc :timeSeriesDataColumn (.getTimeSeriesDataColumn arg))
-      (some->> (.getTimeSeriesIdColumn arg)
-               (not= ""))
-        (assoc :timeSeriesIdColumn (.getTimeSeriesIdColumn arg))
-      (seq (.getTimeSeriesIdColumns arg)) (assoc :timeSeriesIdColumns
-                                            (seq (.getTimeSeriesIdColumns arg)))
-      (.getTimeSeriesLengthFraction arg) (assoc :timeSeriesLengthFraction
-                                           (.getTimeSeriesLengthFraction arg))
-      (some->> (.getTimeSeriesTimestampColumn arg)
-               (not= ""))
-        (assoc :timeSeriesTimestampColumn (.getTimeSeriesTimestampColumn arg))
-      (some->> (.getTreeMethod arg)
-               (not= ""))
-        (assoc :treeMethod (.getTreeMethod arg))
-      (.getTrendSmoothingWindowSize arg) (assoc :trendSmoothingWindowSize
-                                           (.getTrendSmoothingWindowSize arg))
-      (some->> (.getUserColumn arg)
-               (not= ""))
-        (assoc :userColumn (.getUserColumn arg))
-      (seq (.getVertexAiModelVersionAliases arg))
-        (assoc :vertexAiModelVersionAliases
-          (seq (.getVertexAiModelVersionAliases arg)))
-      (.getWalsAlpha arg) (assoc :walsAlpha (.getWalsAlpha arg))
-      (.getWarmStart arg) (assoc :warmStart (.getWarmStart arg))
-      (some->> (.getXgboostVersion arg)
-               (not= ""))
-        (assoc :xgboostVersion (.getXgboostVersion arg)))))
+    (let [res
+            (cond-> {}
+              (some->> (.getActivationFn arg)
+                       (not= ""))
+                (assoc :activationFn (.getActivationFn arg))
+              (.getAdjustStepChanges arg) (assoc :adjustStepChanges
+                                            (.getAdjustStepChanges arg))
+              (.getApproxGlobalFeatureContrib arg)
+                (assoc :approxGlobalFeatureContrib
+                  (.getApproxGlobalFeatureContrib arg))
+              (.getAutoArima arg) (assoc :autoArima (.getAutoArima arg))
+              (.getAutoArimaMaxOrder arg) (assoc :autoArimaMaxOrder
+                                            (.getAutoArimaMaxOrder arg))
+              (.getAutoArimaMinOrder arg) (assoc :autoArimaMinOrder
+                                            (.getAutoArimaMinOrder arg))
+              (.getAutoClassWeights arg) (assoc :autoClassWeights
+                                           (.getAutoClassWeights arg))
+              (.getBatchSize arg) (assoc :batchSize (.getBatchSize arg))
+              (some->> (.getBoosterType arg)
+                       (not= ""))
+                (assoc :boosterType (.getBoosterType arg))
+              (.getBudgetHours arg) (assoc :budgetHours (.getBudgetHours arg))
+              (.getCalculatePValues arg) (assoc :calculatePValues
+                                           (.getCalculatePValues arg))
+              (some->> (.getCategoryEncodingMethod arg)
+                       (not= ""))
+                (assoc :categoryEncodingMethod (.getCategoryEncodingMethod arg))
+              (.getCleanSpikesAndDips arg) (assoc :cleanSpikesAndDips
+                                             (.getCleanSpikesAndDips arg))
+              (some->> (.getColorSpace arg)
+                       (not= ""))
+                (assoc :colorSpace (.getColorSpace arg))
+              (.getColsampleBylevel arg) (assoc :colsampleBylevel
+                                           (.getColsampleBylevel arg))
+              (.getColsampleBynode arg) (assoc :colsampleBynode
+                                          (.getColsampleBynode arg))
+              (.getColsampleBytree arg) (assoc :colsampleBytree
+                                          (.getColsampleBytree arg))
+              (some->> (.getContributionMetric arg)
+                       (not= ""))
+                (assoc :contributionMetric (.getContributionMetric arg))
+              (some->> (.getDartNormalizeType arg)
+                       (not= ""))
+                (assoc :dartNormalizeType (.getDartNormalizeType arg))
+              (some->> (.getDataFrequency arg)
+                       (not= ""))
+                (assoc :dataFrequency (.getDataFrequency arg))
+              (some->> (.getDataSplitColumn arg)
+                       (not= ""))
+                (assoc :dataSplitColumn (.getDataSplitColumn arg))
+              (.getDataSplitEvalFraction arg) (assoc :dataSplitEvalFraction
+                                                (.getDataSplitEvalFraction arg))
+              (some->> (.getDataSplitMethod arg)
+                       (not= ""))
+                (assoc :dataSplitMethod (.getDataSplitMethod arg))
+              (.getDecomposeTimeSeries arg) (assoc :decomposeTimeSeries
+                                              (.getDecomposeTimeSeries arg))
+              (seq (.getDimensionIdColumns arg))
+                (assoc :dimensionIdColumns (seq (.getDimensionIdColumns arg)))
+              (some->> (.getDistanceType arg)
+                       (not= ""))
+                (assoc :distanceType (.getDistanceType arg))
+              (.getDropout arg) (assoc :dropout (.getDropout arg))
+              (.getEarlyStop arg) (assoc :earlyStop (.getEarlyStop arg))
+              (.getEnableGlobalExplain arg) (assoc :enableGlobalExplain
+                                              (.getEnableGlobalExplain arg))
+              (some->> (.getEndpointIdleTtl arg)
+                       (not= ""))
+                (assoc :endpointIdleTtl (.getEndpointIdleTtl arg))
+              (some->> (.getFeedbackType arg)
+                       (not= ""))
+                (assoc :feedbackType (.getFeedbackType arg))
+              (.getFitIntercept arg) (assoc :fitIntercept
+                                       (.getFitIntercept arg))
+              (.getForecastLimitLowerBound arg) (assoc :forecastLimitLowerBound
+                                                  (.getForecastLimitLowerBound
+                                                    arg))
+              (.getForecastLimitUpperBound arg) (assoc :forecastLimitUpperBound
+                                                  (.getForecastLimitUpperBound
+                                                    arg))
+              (seq (.getHiddenUnits arg)) (assoc :hiddenUnits
+                                            (seq (.getHiddenUnits arg)))
+              (some->> (.getHolidayRegion arg)
+                       (not= ""))
+                (assoc :holidayRegion (.getHolidayRegion arg))
+              (seq (.getHolidayRegions arg)) (assoc :holidayRegions
+                                               (seq (.getHolidayRegions arg)))
+              (.getHorizon arg) (assoc :horizon (.getHorizon arg))
+              (seq (.getHparamTuningObjectives arg))
+                (assoc :hparamTuningObjectives
+                  (seq (.getHparamTuningObjectives arg)))
+              (some->> (.getHuggingFaceModelId arg)
+                       (not= ""))
+                (assoc :huggingFaceModelId (.getHuggingFaceModelId arg))
+              (.getIncludeDrift arg) (assoc :includeDrift
+                                       (.getIncludeDrift arg))
+              (.getInitialLearnRate arg) (assoc :initialLearnRate
+                                           (.getInitialLearnRate arg))
+              (seq (.getInputLabelColumns arg))
+                (assoc :inputLabelColumns (seq (.getInputLabelColumns arg)))
+              (some->> (.getInstanceWeightColumn arg)
+                       (not= ""))
+                (assoc :instanceWeightColumn (.getInstanceWeightColumn arg))
+              (.getIntegratedGradientsNumSteps arg)
+                (assoc :integratedGradientsNumSteps
+                  (.getIntegratedGradientsNumSteps arg))
+              (some->> (.getItemColumn arg)
+                       (not= ""))
+                (assoc :itemColumn (.getItemColumn arg))
+              (some->> (.getKmeansInitializationColumn arg)
+                       (not= ""))
+                (assoc :kmeansInitializationColumn
+                  (.getKmeansInitializationColumn arg))
+              (some->> (.getKmeansInitializationMethod arg)
+                       (not= ""))
+                (assoc :kmeansInitializationMethod
+                  (.getKmeansInitializationMethod arg))
+              (.getL1RegActivation arg) (assoc :l1RegActivation
+                                          (.getL1RegActivation arg))
+              (.getL1Regularization arg) (assoc :l1Regularization
+                                           (.getL1Regularization arg))
+              (.getL2Regularization arg) (assoc :l2Regularization
+                                           (.getL2Regularization arg))
+              (seq (.getLabelClassWeights arg))
+                (assoc :labelClassWeights
+                  (global/keywordize-keys (.getLabelClassWeights arg)))
+              (.getLearnRate arg) (assoc :learnRate (.getLearnRate arg))
+              (some->> (.getLearnRateStrategy arg)
+                       (not= ""))
+                (assoc :learnRateStrategy (.getLearnRateStrategy arg))
+              (some->> (.getLossType arg)
+                       (not= ""))
+                (assoc :lossType (.getLossType arg))
+              (some->> (.getMachineType arg)
+                       (not= ""))
+                (assoc :machineType (.getMachineType arg))
+              (.getMaxIterations arg) (assoc :maxIterations
+                                        (.getMaxIterations arg))
+              (.getMaxParallelTrials arg) (assoc :maxParallelTrials
+                                            (.getMaxParallelTrials arg))
+              (.getMaxReplicaCount arg) (assoc :maxReplicaCount
+                                          (.getMaxReplicaCount arg))
+              (.getMaxTimeSeriesLength arg) (assoc :maxTimeSeriesLength
+                                              (.getMaxTimeSeriesLength arg))
+              (.getMaxTreeDepth arg) (assoc :maxTreeDepth
+                                       (.getMaxTreeDepth arg))
+              (.getMinAprioriSupport arg) (assoc :minAprioriSupport
+                                            (.getMinAprioriSupport arg))
+              (.getMinRelativeProgress arg) (assoc :minRelativeProgress
+                                              (.getMinRelativeProgress arg))
+              (.getMinReplicaCount arg) (assoc :minReplicaCount
+                                          (.getMinReplicaCount arg))
+              (.getMinSplitLoss arg) (assoc :minSplitLoss
+                                       (.getMinSplitLoss arg))
+              (.getMinTimeSeriesLength arg) (assoc :minTimeSeriesLength
+                                              (.getMinTimeSeriesLength arg))
+              (.getMinTreeChildWeight arg) (assoc :minTreeChildWeight
+                                             (.getMinTreeChildWeight arg))
+              (some->> (.getModelGardenModelName arg)
+                       (not= ""))
+                (assoc :modelGardenModelName (.getModelGardenModelName arg))
+              (some->> (.getModelRegistry arg)
+                       (not= ""))
+                (assoc :modelRegistry (.getModelRegistry arg))
+              (some->> (.getModelUri arg)
+                       (not= ""))
+                (assoc :modelUri (.getModelUri arg))
+              (.getNonSeasonalOrder arg) (assoc :nonSeasonalOrder
+                                           (ArimaOrder/to-edn
+                                             (.getNonSeasonalOrder arg)))
+              (.getNumClusters arg) (assoc :numClusters (.getNumClusters arg))
+              (.getNumFactors arg) (assoc :numFactors (.getNumFactors arg))
+              (.getNumParallelTree arg) (assoc :numParallelTree
+                                          (.getNumParallelTree arg))
+              (.getNumPrincipalComponents arg)
+                (assoc :numPrincipalComponents (.getNumPrincipalComponents arg))
+              (.getNumTrials arg) (assoc :numTrials (.getNumTrials arg))
+              (some->> (.getOptimizationStrategy arg)
+                       (not= ""))
+                (assoc :optimizationStrategy (.getOptimizationStrategy arg))
+              (some->> (.getOptimizer arg)
+                       (not= ""))
+                (assoc :optimizer (.getOptimizer arg))
+              (.getPcaExplainedVarianceRatio arg)
+                (assoc :pcaExplainedVarianceRatio
+                  (.getPcaExplainedVarianceRatio arg))
+              (some->> (.getPcaSolver arg)
+                       (not= ""))
+                (assoc :pcaSolver (.getPcaSolver arg))
+              (some->> (.getReservationAffinityKey arg)
+                       (not= ""))
+                (assoc :reservationAffinityKey (.getReservationAffinityKey arg))
+              (some->> (.getReservationAffinityType arg)
+                       (not= ""))
+                (assoc :reservationAffinityType
+                  (.getReservationAffinityType arg))
+              (seq (.getReservationAffinityValues arg))
+                (assoc :reservationAffinityValues
+                  (seq (.getReservationAffinityValues arg)))
+              (.getSampledShapleyNumPaths arg)
+                (assoc :sampledShapleyNumPaths (.getSampledShapleyNumPaths arg))
+              (.getScaleFeatures arg) (assoc :scaleFeatures
+                                        (.getScaleFeatures arg))
+              (.getStandardizeFeatures arg) (assoc :standardizeFeatures
+                                              (.getStandardizeFeatures arg))
+              (.getSubsample arg) (assoc :subsample (.getSubsample arg))
+              (some->> (.getIsTestColumn arg)
+                       (not= ""))
+                (assoc :testColumn (.getIsTestColumn arg))
+              (some->> (.getTfVersion arg)
+                       (not= ""))
+                (assoc :tfVersion (.getTfVersion arg))
+              (some->> (.getTimeSeriesDataColumn arg)
+                       (not= ""))
+                (assoc :timeSeriesDataColumn (.getTimeSeriesDataColumn arg))
+              (some->> (.getTimeSeriesIdColumn arg)
+                       (not= ""))
+                (assoc :timeSeriesIdColumn (.getTimeSeriesIdColumn arg))
+              (seq (.getTimeSeriesIdColumns arg))
+                (assoc :timeSeriesIdColumns (seq (.getTimeSeriesIdColumns arg)))
+              (.getTimeSeriesLengthFraction arg)
+                (assoc :timeSeriesLengthFraction
+                  (.getTimeSeriesLengthFraction arg))
+              (some->> (.getTimeSeriesTimestampColumn arg)
+                       (not= ""))
+                (assoc :timeSeriesTimestampColumn
+                  (.getTimeSeriesTimestampColumn arg))
+              (some->> (.getTreeMethod arg)
+                       (not= ""))
+                (assoc :treeMethod (.getTreeMethod arg))
+              (.getTrendSmoothingWindowSize arg)
+                (assoc :trendSmoothingWindowSize
+                  (.getTrendSmoothingWindowSize arg))
+              (some->> (.getUserColumn arg)
+                       (not= ""))
+                (assoc :userColumn (.getUserColumn arg))
+              (seq (.getVertexAiModelVersionAliases arg))
+                (assoc :vertexAiModelVersionAliases
+                  (seq (.getVertexAiModelVersionAliases arg)))
+              (.getWalsAlpha arg) (assoc :walsAlpha (.getWalsAlpha arg))
+              (.getWarmStart arg) (assoc :warmStart (.getWarmStart arg))
+              (some->> (.getXgboostVersion arg)
+                       (not= ""))
+                (assoc :xgboostVersion (.getXgboostVersion arg)))]
+      (global/strict! :gcp.api.services.bigquery.model/TrainingOptions
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.QueryParameterType"
    :gcp.dev/certification
-     {:base-seed 1798404862442
+     {:base-seed 1798637190933
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404862442 :standard 1798404862443 :stress 1798404862444}
+        {:smoke 1798637190933 :standard 1798637190934 :stress 1798637190935}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:23.870498450Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:30.964701892Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long mapv not= seq some->>
+                   some? when])
   (:require [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model QueryParameterType
             QueryParameterType$StructTypes]))
@@ -84,21 +87,24 @@
 
 (defn to-edn
   [^QueryParameterType arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/QueryParameterType
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getArrayType arg) (assoc :arrayType (to-edn (.getArrayType arg)))
-      (.getRangeElementType arg) (assoc :rangeElementType
-                                   (to-edn (.getRangeElementType arg)))
-      (seq (.getStructTypes arg))
-        (assoc :structTypes (mapv StructTypes-to-edn (.getStructTypes arg)))
-      (.getTimestampPrecision arg) (assoc :timestampPrecision
-                                     (.getTimestampPrecision arg))
-      (some->> (.getType arg)
-               (not= ""))
-        (assoc :type (.getType arg)))))
+    (let [res (cond-> {}
+                (.getArrayType arg) (assoc :arrayType
+                                      (to-edn (.getArrayType arg)))
+                (.getRangeElementType arg)
+                  (assoc :rangeElementType (to-edn (.getRangeElementType arg)))
+                (seq (.getStructTypes arg)) (assoc :structTypes
+                                              (mapv StructTypes-to-edn
+                                                (.getStructTypes arg)))
+                (.getTimestampPrecision arg) (assoc :timestampPrecision
+                                               (.getTimestampPrecision arg))
+                (some->> (.getType arg)
+                         (not= ""))
+                  (assoc :type (.getType arg)))]
+      (global/strict! :gcp.api.services.bigquery.model/QueryParameterType
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

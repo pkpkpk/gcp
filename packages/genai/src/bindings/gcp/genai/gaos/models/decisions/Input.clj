@@ -5,13 +5,16 @@
    :file-git-sha "237e9a307db588cbf40d4051fdc717970b6165be"
    :fqcn "com.google.genai.gaos.models.decisions.Input"
    :gcp.dev/certification
-     {:base-seed 1798406365324
+     {:base-seed 1798637241360
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406365324 :standard 1798406365325 :stress 1798406365326}
+        {:smoke 1798637241360 :standard 1798637241361 :stress 1798637241362}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:19:27.954802397Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:21.503080041Z"}}
+  (:refer-clojure :only
+                  [and cond contains? declare defn ex-info get let map? mapv
+                   string? when])
   (:require [gcp.genai.gaos.models.decisions.DecisionInputContent :as
              DecisionInputContent]
             [gcp.global :as global])
@@ -50,22 +53,25 @@
 
 (defn to-edn
   [^Input arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.decisions/Input % :to-edn)]}
   (when arg
-    (cond (.isPresent (.decisionInputContent arg))
-            {:value (when (.isPresent (.decisionInputContent arg))
-                      (DecisionInputContent/to-edn (.get (.decisionInputContent
-                                                           arg))))}
-          (.isPresent (.arrayOfDecisionInputContent arg))
-            {:value (when (.isPresent (.arrayOfDecisionInputContent arg))
-                      (mapv DecisionInputContent/to-edn
-                        (.get (.arrayOfDecisionInputContent arg))))}
-          (.isPresent (.string arg)) {:value (when (.isPresent (.string arg))
-                                               (.get (.string arg)))}
-          :else (throw (clojure.core/ex-info
-                         "failed to match edn for static-factory cond body"
-                         {:key :gcp.genai.gaos.models.decisions/Input,
-                          :arg arg})))))
+    (let [res
+            (cond
+              (.isPresent (.decisionInputContent arg))
+                {:value (when (.isPresent (.decisionInputContent arg))
+                          (DecisionInputContent/to-edn
+                            (.get (.decisionInputContent arg))))}
+              (.isPresent (.arrayOfDecisionInputContent arg))
+                {:value (when (.isPresent (.arrayOfDecisionInputContent arg))
+                          (mapv DecisionInputContent/to-edn
+                            (.get (.arrayOfDecisionInputContent arg))))}
+              (.isPresent (.string arg))
+                {:value (when (.isPresent (.string arg)) (.get (.string arg)))}
+              :else (throw (clojure.core/ex-info
+                             "failed to match edn for static-factory cond body"
+                             {:key :gcp.genai.gaos.models.decisions/Input,
+                              :arg arg})))]
+      (global/strict! :gcp.genai.gaos.models.decisions/Input res :to-edn)
+      res)))
 
 (def schema
   [:or

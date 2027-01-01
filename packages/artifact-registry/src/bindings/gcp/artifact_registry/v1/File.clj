@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.File"
    :gcp.dev/certification
-     {:base-seed 1798404202969
+     {:base-seed 1798637250248
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798404202969 :standard 1798404202970 :stress 1798404202971}
+        {:smoke 1798637250248 :standard 1798637250249 :stress 1798637250250}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:43:24.497715480Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:30.279251576Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let long mapv not= seq
+                   simple-keyword? some->> some? when])
   (:require [gcp.artifact-registry.v1.Hash :as Hash]
             [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
@@ -25,9 +28,8 @@
   (global/strict! :gcp.artifact-registry.v1/File arg :from-edn)
   (let [builder (File/newBuilder)]
     (when (seq (get arg :annotations))
-      (.putAllAnnotations
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :annotations))))
+      (.putAllAnnotations builder
+                          (global/stringify-keys (get arg :annotations))))
     (when (some? (get arg :createTime))
       (.setCreateTime builder
                       (protobuf/Timestamp-from-edn (get arg :createTime))))
@@ -47,27 +49,31 @@
 
 (defn to-edn
   [^File arg]
-  {:post [(global/strict! :gcp.artifact-registry.v1/File % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getAnnotationsMap arg))
-        (assoc :annotations
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getAnnotationsMap arg)))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (.hasFetchTime arg) (assoc :fetchTime
-                            (protobuf/Timestamp-to-edn (.getFetchTime arg)))
-      (seq (.getHashesList arg)) (assoc :hashes
-                                   (mapv Hash/to-edn (.getHashesList arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (some->> (.getOwner arg)
-               (not= ""))
-        (assoc :owner (.getOwner arg))
-      (.getSizeBytes arg) (assoc :sizeBytes (.getSizeBytes arg))
-      (.hasUpdateTime arg)
-        (assoc :updateTime (protobuf/Timestamp-to-edn (.getUpdateTime arg))))))
+    (let [res (cond-> {}
+                (seq (.getAnnotationsMap arg)) (assoc :annotations
+                                                 (global/keywordize-keys
+                                                   (.getAnnotationsMap arg)))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (.hasFetchTime arg) (assoc :fetchTime
+                                      (protobuf/Timestamp-to-edn (.getFetchTime
+                                                                   arg)))
+                (seq (.getHashesList arg))
+                  (assoc :hashes (mapv Hash/to-edn (.getHashesList arg)))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (some->> (.getOwner arg)
+                         (not= ""))
+                  (assoc :owner (.getOwner arg))
+                (.getSizeBytes arg) (assoc :sizeBytes (.getSizeBytes arg))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg))))]
+      (global/strict! :gcp.artifact-registry.v1/File res :to-edn)
+      res)))
 
 (def schema
   [:map

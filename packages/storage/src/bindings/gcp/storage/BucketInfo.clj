@@ -5,13 +5,17 @@
    :file-git-sha "940aa9c72b3856739dbe472fa297382640c158be"
    :fqcn "com.google.cloud.storage.BucketInfo"
    :gcp.dev/certification
-     {:base-seed 1798410545575
+     {:base-seed 1798637120058
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798410545575 :standard 1798410545576 :stress 1798410545577}
+        {:smoke 1798637120058 :standard 1798637120059 :stress 1798637120060}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:29:09.364180273Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:25:20.263891632Z"}}
+  (:refer-clojure :only
+                  [and assoc cond cond-> contains? declare defn ex-info fn get
+                   int let mapv not= seq simple-keyword? some->> some? string?
+                   when])
   (:require [gcp.global :as global]
             [gcp.storage.Acl :as Acl]
             [gcp.storage.custom.Cors :as Cors])
@@ -387,7 +391,7 @@
       (seq (.getMatchesPrefix arg)) (assoc :matchesPrefix
                                       (seq (.getMatchesPrefix arg)))
       (seq (.getMatchesStorageClass arg)) (assoc :matchesStorageClass
-                                            (mapv (fn [e] (.name e))
+                                            (mapv StorageClass/.name
                                               (.getMatchesStorageClass arg)))
       (seq (.getMatchesSuffix arg)) (assoc :matchesSuffix
                                       (seq (.getMatchesSuffix arg)))
@@ -951,8 +955,7 @@
     (when (some? (get arg :isUnreachable))
       (.setIsUnreachable builder (get arg :isUnreachable)))
     (when (seq (get arg :labels))
-      (.setLabels builder
-                  (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.setLabels builder (global/stringify-keys (get arg :labels))))
     (when (seq (get arg :lifecycleRules))
       (.setLifecycleRules builder
                           (mapv LifecycleRule-from-edn
@@ -980,97 +983,104 @@
 
 (defn to-edn
   [^BucketInfo arg]
-  {:post [(global/strict! :gcp.storage/BucketInfo % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (seq (.getAcl arg)) (assoc :acl (mapv Acl/to-edn (.getAcl arg)))
-      (.getAutoclass arg) (assoc :autoclass
-                            (Autoclass-to-edn (.getAutoclass arg)))
-      (seq (.getCors arg)) (assoc :cors (mapv Cors/to-edn (.getCors arg)))
-      (.getCreateTimeOffsetDateTime arg) (assoc :createTime
-                                           (.getCreateTimeOffsetDateTime arg))
-      (.getCustomPlacementConfig arg) (assoc :customPlacementConfig
-                                        (CustomPlacementConfig-to-edn
-                                          (.getCustomPlacementConfig arg)))
-      (.getCustomerManagedEncryptionEnforcementConfig arg)
-        (assoc :customerManagedEncryptionEnforcementConfig
-          (CustomerManagedEncryptionEnforcementConfig-to-edn
-            (.getCustomerManagedEncryptionEnforcementConfig arg)))
-      (.getCustomerSuppliedEncryptionEnforcementConfig arg)
-        (assoc :customerSuppliedEncryptionEnforcementConfig
-          (CustomerSuppliedEncryptionEnforcementConfig-to-edn
-            (.getCustomerSuppliedEncryptionEnforcementConfig arg)))
-      (seq (.getDefaultAcl arg)) (assoc :defaultAcl
-                                   (mapv Acl/to-edn (.getDefaultAcl arg)))
-      (.getDefaultEventBasedHold arg) (assoc :defaultEventBasedHold
-                                        (.getDefaultEventBasedHold arg))
-      (some->> (.getDefaultKmsKeyName arg)
-               (not= ""))
-        (assoc :defaultKmsKeyName (.getDefaultKmsKeyName arg))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (some->> (.getGeneratedId arg)
-               (not= ""))
-        (assoc :generatedId (.getGeneratedId arg))
-      (.getGoogleManagedEncryptionEnforcementConfig arg)
-        (assoc :googleManagedEncryptionEnforcementConfig
-          (GoogleManagedEncryptionEnforcementConfig-to-edn
-            (.getGoogleManagedEncryptionEnforcementConfig arg)))
-      (.getHierarchicalNamespace arg) (assoc :hierarchicalNamespace
-                                        (HierarchicalNamespace-to-edn
-                                          (.getHierarchicalNamespace arg)))
-      (.getIamConfiguration arg) (assoc :iamConfiguration
-                                   (IamConfiguration-to-edn
-                                     (.getIamConfiguration arg)))
-      (some->> (.getIndexPage arg)
-               (not= ""))
-        (assoc :indexPage (.getIndexPage arg))
-      (.getIpFilter arg) (assoc :ipFilter (IpFilter-to-edn (.getIpFilter arg)))
-      (seq (.getLabels arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabels arg)))
-      (seq (.getLifecycleRules arg)) (assoc :lifecycleRules
-                                       (mapv LifecycleRule-to-edn
-                                         (.getLifecycleRules arg)))
-      (some->> (.getLocation arg)
-               (not= ""))
-        (assoc :location (.getLocation arg))
-      (some->> (.getLocationType arg)
-               (not= ""))
-        (assoc :locationType (.getLocationType arg))
-      (.getLogging arg) (assoc :logging (Logging-to-edn (.getLogging arg)))
-      (.getMetageneration arg) (assoc :metageneration (.getMetageneration arg))
-      (some->> (.getNotFoundPage arg)
-               (not= ""))
-        (assoc :notFoundPage (.getNotFoundPage arg))
-      (.getObjectRetention arg) (assoc :objectRetention
-                                  (ObjectRetention-to-edn (.getObjectRetention
-                                                            arg)))
-      (.getOwner arg) (assoc :owner (Acl/Entity-to-edn (.getOwner arg)))
-      (.getProject arg) (assoc :project (.getProject arg))
-      (.requesterPays arg) (assoc :requesterPays (.requesterPays arg))
-      (.getRetentionEffectiveTimeOffsetDateTime arg)
-        (assoc :retentionEffectiveTime
-          (.getRetentionEffectiveTimeOffsetDateTime arg))
-      (.getRetentionPeriodDuration arg) (assoc :retentionPeriod
-                                          (.getRetentionPeriodDuration arg))
-      (.retentionPolicyIsLocked arg) (assoc :retentionPolicyIsLocked
-                                       (.retentionPolicyIsLocked arg))
-      (.getRpo arg) (assoc :rpo (.name (.getRpo arg)))
-      (some->> (.getSelfLink arg)
-               (not= ""))
-        (assoc :selfLink (.getSelfLink arg))
-      (.getSoftDeletePolicy arg) (assoc :softDeletePolicy
-                                   (SoftDeletePolicy-to-edn
-                                     (.getSoftDeletePolicy arg)))
-      (.getStorageClass arg) (assoc :storageClass
-                               (.name (.getStorageClass arg)))
-      (.isUnreachable arg) (assoc :unreachable (.isUnreachable arg))
-      (.getUpdateTimeOffsetDateTime arg) (assoc :updateTime
-                                           (.getUpdateTimeOffsetDateTime arg))
-      (.versioningEnabled arg) (assoc :versioningEnabled
-                                 (.versioningEnabled arg)))))
+    (let [res (cond-> {:name (.getName arg)}
+                (seq (.getAcl arg)) (assoc :acl (mapv Acl/to-edn (.getAcl arg)))
+                (.getAutoclass arg) (assoc :autoclass
+                                      (Autoclass-to-edn (.getAutoclass arg)))
+                (seq (.getCors arg)) (assoc :cors
+                                       (mapv Cors/to-edn (.getCors arg)))
+                (.getCreateTimeOffsetDateTime arg)
+                  (assoc :createTime (.getCreateTimeOffsetDateTime arg))
+                (.getCustomPlacementConfig arg) (assoc :customPlacementConfig
+                                                  (CustomPlacementConfig-to-edn
+                                                    (.getCustomPlacementConfig
+                                                      arg)))
+                (.getCustomerManagedEncryptionEnforcementConfig arg)
+                  (assoc :customerManagedEncryptionEnforcementConfig
+                    (CustomerManagedEncryptionEnforcementConfig-to-edn
+                      (.getCustomerManagedEncryptionEnforcementConfig arg)))
+                (.getCustomerSuppliedEncryptionEnforcementConfig arg)
+                  (assoc :customerSuppliedEncryptionEnforcementConfig
+                    (CustomerSuppliedEncryptionEnforcementConfig-to-edn
+                      (.getCustomerSuppliedEncryptionEnforcementConfig arg)))
+                (seq (.getDefaultAcl arg))
+                  (assoc :defaultAcl (mapv Acl/to-edn (.getDefaultAcl arg)))
+                (.getDefaultEventBasedHold arg)
+                  (assoc :defaultEventBasedHold (.getDefaultEventBasedHold arg))
+                (some->> (.getDefaultKmsKeyName arg)
+                         (not= ""))
+                  (assoc :defaultKmsKeyName (.getDefaultKmsKeyName arg))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (some->> (.getGeneratedId arg)
+                         (not= ""))
+                  (assoc :generatedId (.getGeneratedId arg))
+                (.getGoogleManagedEncryptionEnforcementConfig arg)
+                  (assoc :googleManagedEncryptionEnforcementConfig
+                    (GoogleManagedEncryptionEnforcementConfig-to-edn
+                      (.getGoogleManagedEncryptionEnforcementConfig arg)))
+                (.getHierarchicalNamespace arg) (assoc :hierarchicalNamespace
+                                                  (HierarchicalNamespace-to-edn
+                                                    (.getHierarchicalNamespace
+                                                      arg)))
+                (.getIamConfiguration arg) (assoc :iamConfiguration
+                                             (IamConfiguration-to-edn
+                                               (.getIamConfiguration arg)))
+                (some->> (.getIndexPage arg)
+                         (not= ""))
+                  (assoc :indexPage (.getIndexPage arg))
+                (.getIpFilter arg) (assoc :ipFilter
+                                     (IpFilter-to-edn (.getIpFilter arg)))
+                (seq (.getLabels arg))
+                  (assoc :labels (global/keywordize-keys (.getLabels arg)))
+                (seq (.getLifecycleRules arg)) (assoc :lifecycleRules
+                                                 (mapv LifecycleRule-to-edn
+                                                   (.getLifecycleRules arg)))
+                (some->> (.getLocation arg)
+                         (not= ""))
+                  (assoc :location (.getLocation arg))
+                (some->> (.getLocationType arg)
+                         (not= ""))
+                  (assoc :locationType (.getLocationType arg))
+                (.getLogging arg) (assoc :logging
+                                    (Logging-to-edn (.getLogging arg)))
+                (.getMetageneration arg) (assoc :metageneration
+                                           (.getMetageneration arg))
+                (some->> (.getNotFoundPage arg)
+                         (not= ""))
+                  (assoc :notFoundPage (.getNotFoundPage arg))
+                (.getObjectRetention arg) (assoc :objectRetention
+                                            (ObjectRetention-to-edn
+                                              (.getObjectRetention arg)))
+                (.getOwner arg) (assoc :owner
+                                  (Acl/Entity-to-edn (.getOwner arg)))
+                (.getProject arg) (assoc :project (.getProject arg))
+                (.requesterPays arg) (assoc :requesterPays (.requesterPays arg))
+                (.getRetentionEffectiveTimeOffsetDateTime arg)
+                  (assoc :retentionEffectiveTime
+                    (.getRetentionEffectiveTimeOffsetDateTime arg))
+                (.getRetentionPeriodDuration arg)
+                  (assoc :retentionPeriod (.getRetentionPeriodDuration arg))
+                (.retentionPolicyIsLocked arg) (assoc :retentionPolicyIsLocked
+                                                 (.retentionPolicyIsLocked arg))
+                (.getRpo arg) (assoc :rpo (.name (.getRpo arg)))
+                (some->> (.getSelfLink arg)
+                         (not= ""))
+                  (assoc :selfLink (.getSelfLink arg))
+                (.getSoftDeletePolicy arg) (assoc :softDeletePolicy
+                                             (SoftDeletePolicy-to-edn
+                                               (.getSoftDeletePolicy arg)))
+                (.getStorageClass arg) (assoc :storageClass
+                                         (.name (.getStorageClass arg)))
+                (.isUnreachable arg) (assoc :unreachable (.isUnreachable arg))
+                (.getUpdateTimeOffsetDateTime arg)
+                  (assoc :updateTime (.getUpdateTimeOffsetDateTime arg))
+                (.versioningEnabled arg) (assoc :versioningEnabled
+                                           (.versioningEnabled arg)))]
+      (global/strict! :gcp.storage/BucketInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

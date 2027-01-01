@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.ListServiceAccountKeysRequest"
    :gcp.dev/certification
-     {:base-seed 1798407095006
+     {:base-seed 1798637256682
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798407095006 :standard 1798407095007 :stress 1798407095008}
+        {:smoke 1798637256682 :standard 1798637256683 :stress 1798637256684}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:31:37.224319273Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:36.689757845Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn fn get let mapv seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 ListServiceAccountKeysRequest
             ListServiceAccountKeysRequest$Builder
@@ -41,13 +43,16 @@
 
 (defn to-edn
   [^ListServiceAccountKeysRequest arg]
-  {:post [(global/strict! :gcp.iam-admin.v1/ListServiceAccountKeysRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (seq (.getKeyTypesList arg))
-        (assoc :keyTypes (mapv (fn [e] (.name e)) (.getKeyTypesList arg))))))
+    (let [res (cond-> {:name (.getName arg)}
+                (seq (.getKeyTypesList arg))
+                  (assoc :keyTypes
+                    (mapv ListServiceAccountKeysRequest$KeyType/.name
+                      (.getKeyTypesList arg))))]
+      (global/strict! :gcp.iam-admin.v1/ListServiceAccountKeysRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

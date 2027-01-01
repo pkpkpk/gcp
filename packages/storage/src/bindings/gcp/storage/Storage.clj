@@ -8,10 +8,14 @@
      {:base-seed 0
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :client
       :skipped true
-      :timestamp "2026-12-27T22:29:04.360398933Z"}}
+      :timestamp "2026-12-30T13:25:19.790062811Z"}}
+  (:refer-clojure :only
+                  [case cond conj defn doseq fn get into-array let long mapv
+                   reduce-kv reduced seq simple-keyword? some? string? vec
+                   when])
   (:require [gcp.foreign.com.google.auth :as auth]
             [gcp.global :as global]
             [gcp.storage.BlobId :as BlobId]
@@ -112,7 +116,7 @@
             :projection (conj acc (Storage$BucketTargetOption/projection v))
             :extraHeaders (conj acc
                                 (Storage$BucketTargetOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -140,7 +144,7 @@
           :userProject (reduced (Storage$BucketTargetOption/userProject v))
           :projection (reduced (Storage$BucketTargetOption/projection v))
           :extraHeaders (reduced (Storage$BucketTargetOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -221,7 +225,7 @@
                                                                          v)))
             :extraHeaders (conj acc
                                 (Storage$BucketSourceOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -241,7 +245,7 @@
             (reduced (Storage$BucketSourceOption/requestedPolicyVersion (long
                                                                           v)))
           :extraHeaders (reduced (Storage$BucketSourceOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -297,7 +301,7 @@
             :projectId (conj acc (Storage$ListHmacKeysOption/projectId v))
             :extraHeaders (conj acc
                                 (Storage$ListHmacKeysOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -316,7 +320,7 @@
           :userProject (reduced (Storage$ListHmacKeysOption/userProject v))
           :projectId (reduced (Storage$ListHmacKeysOption/projectId v))
           :extraHeaders (reduced (Storage$ListHmacKeysOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -365,36 +369,36 @@
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
-(do
-  (defn ^Storage$CreateHmacKeyOption/1 CreateHmacKeyOption-Array-from-edn
-    [arg]
-    (global/strict! :gcp.storage/Storage.CreateHmacKeyOption arg :from-edn)
-    (into-array
-      Storage$CreateHmacKeyOption
+(do (defn ^Storage$CreateHmacKeyOption/1 CreateHmacKeyOption-Array-from-edn
+      [arg]
+      (global/strict! :gcp.storage/Storage.CreateHmacKeyOption arg :from-edn)
+      (into-array
+        Storage$CreateHmacKeyOption
+        (reduce-kv
+          (fn [acc k v]
+            (case k
+              :userProject (conj acc
+                                 (Storage$CreateHmacKeyOption/userProject v))
+              :projectId (conj acc (Storage$CreateHmacKeyOption/projectId v))
+              :extraHeaders (conj acc
+                                  (Storage$CreateHmacKeyOption/extraHeaders
+                                    (global/stringify-keys v)))
+              acc))
+          []
+          arg)))
+    (defn ^Storage$CreateHmacKeyOption CreateHmacKeyOption-from-edn
+      [arg]
+      (global/strict! :gcp.storage/Storage.CreateHmacKeyOption arg :from-edn)
       (reduce-kv
         (fn [acc k v]
           (case k
-            :userProject (conj acc (Storage$CreateHmacKeyOption/userProject v))
-            :projectId (conj acc (Storage$CreateHmacKeyOption/projectId v))
-            :extraHeaders (conj acc
-                                (Storage$CreateHmacKeyOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+            :userProject (reduced (Storage$CreateHmacKeyOption/userProject v))
+            :projectId (reduced (Storage$CreateHmacKeyOption/projectId v))
+            :extraHeaders (reduced (Storage$CreateHmacKeyOption/extraHeaders
+                                     (global/stringify-keys v)))
             acc))
-        []
+        nil
         arg)))
-  (defn ^Storage$CreateHmacKeyOption CreateHmacKeyOption-from-edn
-    [arg]
-    (global/strict! :gcp.storage/Storage.CreateHmacKeyOption arg :from-edn)
-    (reduce-kv
-      (fn [acc k v]
-        (case k
-          :userProject (reduced (Storage$CreateHmacKeyOption/userProject v))
-          :projectId (reduced (Storage$CreateHmacKeyOption/projectId v))
-          :extraHeaders (reduced (Storage$CreateHmacKeyOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
-          acc))
-      nil
-      arg)))
 
 (def CreateHmacKeyOption-schema
   [:maybe
@@ -420,36 +424,35 @@
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
-(do
-  (defn ^Storage$GetHmacKeyOption/1 GetHmacKeyOption-Array-from-edn
-    [arg]
-    (global/strict! :gcp.storage/Storage.GetHmacKeyOption arg :from-edn)
-    (into-array
-      Storage$GetHmacKeyOption
+(do (defn ^Storage$GetHmacKeyOption/1 GetHmacKeyOption-Array-from-edn
+      [arg]
+      (global/strict! :gcp.storage/Storage.GetHmacKeyOption arg :from-edn)
+      (into-array
+        Storage$GetHmacKeyOption
+        (reduce-kv
+          (fn [acc k v]
+            (case k
+              :userProject (conj acc (Storage$GetHmacKeyOption/userProject v))
+              :projectId (conj acc (Storage$GetHmacKeyOption/projectId v))
+              :extraHeaders (conj acc
+                                  (Storage$GetHmacKeyOption/extraHeaders
+                                    (global/stringify-keys v)))
+              acc))
+          []
+          arg)))
+    (defn ^Storage$GetHmacKeyOption GetHmacKeyOption-from-edn
+      [arg]
+      (global/strict! :gcp.storage/Storage.GetHmacKeyOption arg :from-edn)
       (reduce-kv
         (fn [acc k v]
           (case k
-            :userProject (conj acc (Storage$GetHmacKeyOption/userProject v))
-            :projectId (conj acc (Storage$GetHmacKeyOption/projectId v))
-            :extraHeaders (conj acc
-                                (Storage$GetHmacKeyOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+            :userProject (reduced (Storage$GetHmacKeyOption/userProject v))
+            :projectId (reduced (Storage$GetHmacKeyOption/projectId v))
+            :extraHeaders (reduced (Storage$GetHmacKeyOption/extraHeaders
+                                     (global/stringify-keys v)))
             acc))
-        []
+        nil
         arg)))
-  (defn ^Storage$GetHmacKeyOption GetHmacKeyOption-from-edn
-    [arg]
-    (global/strict! :gcp.storage/Storage.GetHmacKeyOption arg :from-edn)
-    (reduce-kv
-      (fn [acc k v]
-        (case k
-          :userProject (reduced (Storage$GetHmacKeyOption/userProject v))
-          :projectId (reduced (Storage$GetHmacKeyOption/projectId v))
-          :extraHeaders (reduced (Storage$GetHmacKeyOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
-          acc))
-      nil
-      arg)))
 
 (def GetHmacKeyOption-schema
   [:maybe
@@ -475,34 +478,34 @@
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
-(do
-  (defn ^Storage$DeleteHmacKeyOption/1 DeleteHmacKeyOption-Array-from-edn
-    [arg]
-    (global/strict! :gcp.storage/Storage.DeleteHmacKeyOption arg :from-edn)
-    (into-array
-      Storage$DeleteHmacKeyOption
+(do (defn ^Storage$DeleteHmacKeyOption/1 DeleteHmacKeyOption-Array-from-edn
+      [arg]
+      (global/strict! :gcp.storage/Storage.DeleteHmacKeyOption arg :from-edn)
+      (into-array Storage$DeleteHmacKeyOption
+                  (reduce-kv
+                    (fn [acc k v]
+                      (case k
+                        :userProject
+                          (conj acc (Storage$DeleteHmacKeyOption/userProject v))
+                        :extraHeaders
+                          (conj acc
+                                (Storage$DeleteHmacKeyOption/extraHeaders
+                                  (global/stringify-keys v)))
+                        acc))
+                    []
+                    arg)))
+    (defn ^Storage$DeleteHmacKeyOption DeleteHmacKeyOption-from-edn
+      [arg]
+      (global/strict! :gcp.storage/Storage.DeleteHmacKeyOption arg :from-edn)
       (reduce-kv
         (fn [acc k v]
           (case k
-            :userProject (conj acc (Storage$DeleteHmacKeyOption/userProject v))
-            :extraHeaders (conj acc
-                                (Storage$DeleteHmacKeyOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+            :userProject (reduced (Storage$DeleteHmacKeyOption/userProject v))
+            :extraHeaders (reduced (Storage$DeleteHmacKeyOption/extraHeaders
+                                     (global/stringify-keys v)))
             acc))
-        []
+        nil
         arg)))
-  (defn ^Storage$DeleteHmacKeyOption DeleteHmacKeyOption-from-edn
-    [arg]
-    (global/strict! :gcp.storage/Storage.DeleteHmacKeyOption arg :from-edn)
-    (reduce-kv
-      (fn [acc k v]
-        (case k
-          :userProject (reduced (Storage$DeleteHmacKeyOption/userProject v))
-          :extraHeaders (reduced (Storage$DeleteHmacKeyOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
-          acc))
-      nil
-      arg)))
 
 (def DeleteHmacKeyOption-schema
   [:maybe
@@ -523,34 +526,34 @@
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
-(do
-  (defn ^Storage$UpdateHmacKeyOption/1 UpdateHmacKeyOption-Array-from-edn
-    [arg]
-    (global/strict! :gcp.storage/Storage.UpdateHmacKeyOption arg :from-edn)
-    (into-array
-      Storage$UpdateHmacKeyOption
+(do (defn ^Storage$UpdateHmacKeyOption/1 UpdateHmacKeyOption-Array-from-edn
+      [arg]
+      (global/strict! :gcp.storage/Storage.UpdateHmacKeyOption arg :from-edn)
+      (into-array Storage$UpdateHmacKeyOption
+                  (reduce-kv
+                    (fn [acc k v]
+                      (case k
+                        :userProject
+                          (conj acc (Storage$UpdateHmacKeyOption/userProject v))
+                        :extraHeaders
+                          (conj acc
+                                (Storage$UpdateHmacKeyOption/extraHeaders
+                                  (global/stringify-keys v)))
+                        acc))
+                    []
+                    arg)))
+    (defn ^Storage$UpdateHmacKeyOption UpdateHmacKeyOption-from-edn
+      [arg]
+      (global/strict! :gcp.storage/Storage.UpdateHmacKeyOption arg :from-edn)
       (reduce-kv
         (fn [acc k v]
           (case k
-            :userProject (conj acc (Storage$UpdateHmacKeyOption/userProject v))
-            :extraHeaders (conj acc
-                                (Storage$UpdateHmacKeyOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+            :userProject (reduced (Storage$UpdateHmacKeyOption/userProject v))
+            :extraHeaders (reduced (Storage$UpdateHmacKeyOption/extraHeaders
+                                     (global/stringify-keys v)))
             acc))
-        []
+        nil
         arg)))
-  (defn ^Storage$UpdateHmacKeyOption UpdateHmacKeyOption-from-edn
-    [arg]
-    (global/strict! :gcp.storage/Storage.UpdateHmacKeyOption arg :from-edn)
-    (reduce-kv
-      (fn [acc k v]
-        (case k
-          :userProject (reduced (Storage$UpdateHmacKeyOption/userProject v))
-          :extraHeaders (reduced (Storage$UpdateHmacKeyOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
-          acc))
-      nil
-      arg)))
 
 (def UpdateHmacKeyOption-schema
   [:maybe
@@ -592,7 +595,7 @@
                                         (mapv Storage$BucketField/valueOf v))))
             :extraHeaders (conj acc
                                 (Storage$BucketGetOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -611,7 +614,7 @@
                              (into-array Storage$BucketField
                                          (mapv Storage$BucketField/valueOf v))))
           :extraHeaders (reduced (Storage$BucketGetOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -714,7 +717,7 @@
               (conj acc (Storage$BlobTargetOption/overrideUnlockedRetention v))
             :extraHeaders (conj acc
                                 (Storage$BlobTargetOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -748,7 +751,7 @@
           :overrideUnlockedRetention
             (reduced (Storage$BlobTargetOption/overrideUnlockedRetention v))
           :extraHeaders (reduced (Storage$BlobTargetOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -888,7 +891,7 @@
               (conj acc (Storage$BlobWriteOption/expectedObjectSize (long v)))
             :extraHeaders (conj acc
                                 (Storage$BlobWriteOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -924,7 +927,7 @@
           :expectedObjectSize
             (reduced (Storage$BlobWriteOption/expectedObjectSize (long v)))
           :extraHeaders (reduced (Storage$BlobWriteOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -1037,7 +1040,7 @@
               (conj acc (Storage$BlobSourceOption/shouldReturnRawInputStream v))
             :extraHeaders (conj acc
                                 (Storage$BlobSourceOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -1060,7 +1063,7 @@
           :shouldReturnRawInputStream
             (reduced (Storage$BlobSourceOption/shouldReturnRawInputStream v))
           :extraHeaders (reduced (Storage$BlobSourceOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -1144,7 +1147,7 @@
             :softDeleted (conj acc (Storage$BlobGetOption/softDeleted v))
             :extraHeaders (conj acc
                                 (Storage$BlobGetOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -1171,7 +1174,7 @@
             (reduced (Storage$BlobGetOption/shouldReturnRawInputStream v))
           :softDeleted (reduced (Storage$BlobGetOption/softDeleted v))
           :extraHeaders (reduced (Storage$BlobGetOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -1266,7 +1269,7 @@
                                  (Storage$BlobRestoreOption/copySourceAcl v))
             :extraHeaders (conj acc
                                 (Storage$BlobRestoreOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -1287,7 +1290,7 @@
                                                                          v)))
           :copySourceAcl (reduced (Storage$BlobRestoreOption/copySourceAcl v))
           :extraHeaders (reduced (Storage$BlobRestoreOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -1352,7 +1355,7 @@
                                         (mapv Storage$BucketField/valueOf v))))
             :extraHeaders (conj acc
                                 (Storage$BucketListOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -1372,7 +1375,7 @@
                              (into-array Storage$BucketField
                                          (mapv Storage$BucketField/valueOf v))))
           :extraHeaders (reduced (Storage$BucketListOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -1461,7 +1464,7 @@
             :filter (conj acc (Storage$BlobListOption/filter v))
             :extraHeaders (conj acc
                                 (Storage$BlobListOption/extraHeaders
-                                  (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                  (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -1493,7 +1496,7 @@
           :softDeleted (reduced (Storage$BlobListOption/softDeleted v))
           :filter (reduced (Storage$BlobListOption/filter v))
           :extraHeaders (reduced (Storage$BlobListOption/extraHeaders
-                                   (into {} (map (fn [[k v]] [(name k) v])) v)))
+                                   (global/stringify-keys v)))
           acc))
       nil
       arg)))
@@ -1714,10 +1717,9 @@
                 acc)
             :withMd5
               (if v (clojure.core/conj acc (Storage$SignUrlOption/withMd5)) acc)
-            :withExtHeaders (conj
-                              acc
-                              (Storage$SignUrlOption/withExtHeaders
-                                (into {} (map (fn [[k v]] [(name k) v])) v)))
+            :withExtHeaders (conj acc
+                                  (Storage$SignUrlOption/withExtHeaders
+                                    (global/stringify-keys v)))
             :withV2Signature
               (if v
                 (clojure.core/conj acc (Storage$SignUrlOption/withV2Signature))
@@ -1742,10 +1744,9 @@
                 acc)
             :withBucketBoundHostname
               (conj acc (Storage$SignUrlOption/withBucketBoundHostname v))
-            :withQueryParams (conj
-                               acc
-                               (Storage$SignUrlOption/withQueryParams
-                                 (into {} (map (fn [[k v]] [(name k) v])) v)))
+            :withQueryParams (conj acc
+                                   (Storage$SignUrlOption/withQueryParams
+                                     (global/stringify-keys v)))
             acc))
         []
         arg)))
@@ -1760,9 +1761,8 @@
           :withContentType
             (if v (reduced (Storage$SignUrlOption/withContentType)) acc)
           :withMd5 (if v (reduced (Storage$SignUrlOption/withMd5)) acc)
-          :withExtHeaders (reduced
-                            (Storage$SignUrlOption/withExtHeaders
-                              (into {} (map (fn [[k v]] [(name k) v])) v)))
+          :withExtHeaders (reduced (Storage$SignUrlOption/withExtHeaders
+                                     (global/stringify-keys v)))
           :withV2Signature
             (if v (reduced (Storage$SignUrlOption/withV2Signature)) acc)
           :withV4Signature
@@ -1776,9 +1776,8 @@
             (if v (reduced (Storage$SignUrlOption/withPathStyle)) acc)
           :withBucketBoundHostname
             (reduced (Storage$SignUrlOption/withBucketBoundHostname v))
-          :withQueryParams (reduced
-                             (Storage$SignUrlOption/withQueryParams
-                               (into {} (map (fn [[k v]] [(name k) v])) v)))
+          :withQueryParams (reduced (Storage$SignUrlOption/withQueryParams
+                                      (global/stringify-keys v)))
           acc))
       nil
       arg)))

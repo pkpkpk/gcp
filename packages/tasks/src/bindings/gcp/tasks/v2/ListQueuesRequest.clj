@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.tasks.v2.ListQueuesRequest"
    :gcp.dev/certification
-     {:base-seed 1798409816585
+     {:base-seed 1798637273773
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409816585 :standard 1798409816586 :stress 1798409816587}
+        {:smoke 1798637273773 :standard 1798637273774 :stress 1798637273775}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:17:00.236794345Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:53.777440256Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.tasks.v2 ListQueuesRequest
             ListQueuesRequest$Builder]))
@@ -32,16 +35,17 @@
 
 (defn to-edn
   [^ListQueuesRequest arg]
-  {:post [(global/strict! :gcp.tasks.v2/ListQueuesRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg)}
-      (some->> (.getFilter arg)
-               (not= ""))
-        (assoc :filter (.getFilter arg))
-      (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
-      (some->> (.getPageToken arg)
-               (not= ""))
-        (assoc :pageToken (.getPageToken arg)))))
+    (let [res (cond-> {:parent (.getParent arg)}
+                (some->> (.getFilter arg)
+                         (not= ""))
+                  (assoc :filter (.getFilter arg))
+                (.getPageSize arg) (assoc :pageSize (.getPageSize arg))
+                (some->> (.getPageToken arg)
+                         (not= ""))
+                  (assoc :pageToken (.getPageToken arg)))]
+      (global/strict! :gcp.tasks.v2/ListQueuesRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,15 @@
    :file-git-sha "ac0e49e187ecbda2b58d10e60161b3ab6fd24667"
    :fqcn "com.google.genai.types.WebhookConfig"
    :gcp.dev/certification
-     {:base-seed 1798405635834
+     {:base-seed 1798637225160
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405635834 :standard 1798405635835 :stress 1798405635836}
+        {:smoke 1798637225160 :standard 1798637225161 :stress 1798637225162}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:07:18.086199530Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:05.168093597Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types WebhookConfig WebhookConfig$Builder]))
 
@@ -23,24 +25,22 @@
   (let [builder (WebhookConfig/builder)]
     (when (seq (get arg :uris)) (.uris builder (seq (get arg :uris))))
     (when (seq (get arg :userMetadata))
-      (.userMetadata
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :userMetadata))))
+      (.userMetadata builder (global/stringify-keys (get arg :userMetadata))))
     (.build builder)))
 
 (defn to-edn
   [^WebhookConfig arg]
-  {:post [(global/strict! :gcp.genai.types/WebhookConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.uris arg))
-        (assoc :uris (when (.isPresent (.uris arg)) (seq (.get (.uris arg)))))
-      (.isPresent (.userMetadata arg)) (assoc :userMetadata
-                                         (when (.isPresent (.userMetadata arg))
-                                           (into
-                                             {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.get (.userMetadata arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.uris arg)) (assoc :uris
+                                           (when (.isPresent (.uris arg))
+                                             (seq (.get (.uris arg)))))
+                (.isPresent (.userMetadata arg))
+                  (assoc :userMetadata
+                    (when (.isPresent (.userMetadata arg))
+                      (global/keywordize-keys (.get (.userMetadata arg))))))]
+      (global/strict! :gcp.genai.types/WebhookConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,14 @@
    :file-git-sha "8ef4330789702c93ec5ef8843f2202ccea1e9e36"
    :fqcn "com.google.cloud.bigquery.BigtableColumnFamily"
    :gcp.dev/certification
-     {:base-seed 1798404766363
+     {:base-seed 1798637181978
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404766363 :standard 1798404766364 :stress 1798404766365}
+        {:smoke 1798637181978 :standard 1798637181979 :stress 1798637181980}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:52:47.711949517Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:21.988671733Z"}}
+  (:refer-clojure :only [cond-> declare defn get let mapv seq some? when])
   (:require [gcp.bigquery.BigtableColumn :as BigtableColumn]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery BigtableColumnFamily
@@ -36,13 +37,14 @@
 
 (defn to-edn
   [^BigtableColumnFamily arg]
-  {:post [(global/strict! :gcp.bigquery/BigtableColumnFamily % :to-edn)]}
   (when arg
-    (cond-> {:columns (mapv BigtableColumn/to-edn (.getColumns arg)),
-             :encoding (.getEncoding arg),
-             :familyID (.getFamilyID arg),
-             :onlyReadLatest (.getOnlyReadLatest arg),
-             :type (.getType arg)})))
+    (let [res (cond-> {:columns (mapv BigtableColumn/to-edn (.getColumns arg)),
+                       :encoding (.getEncoding arg),
+                       :familyID (.getFamilyID arg),
+                       :onlyReadLatest (.getOnlyReadLatest arg),
+                       :type (.getType arg)})]
+      (global/strict! :gcp.bigquery/BigtableColumnFamily res :to-edn)
+      res)))
 
 (def schema
   [:map

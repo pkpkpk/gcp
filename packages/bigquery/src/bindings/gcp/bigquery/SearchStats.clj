@@ -4,13 +4,16 @@
    :file-git-sha "486338fc73e62e318d13d1f2f476a3cc6a1b407a"
    :fqcn "com.google.cloud.bigquery.SearchStats"
    :gcp.dev/certification
-     {:base-seed 1798404873030
+     {:base-seed 1798637191247
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404873030 :standard 1798404873031 :stress 1798404873032}
+        {:smoke 1798637191247 :standard 1798637191248 :stress 1798637191249}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:34.415158064Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:31.254510641Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.bigquery.IndexUnusedReason :as IndexUnusedReason]
             [gcp.global :as global])
   (:import [com.google.cloud.bigquery SearchStats SearchStats$Builder]))
@@ -31,15 +34,17 @@
 
 (defn to-edn
   [^SearchStats arg]
-  {:post [(global/strict! :gcp.bigquery/SearchStats % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getIndexUnusedReasons arg)) (assoc :indexUnusedReasons
-                                           (mapv IndexUnusedReason/to-edn
-                                             (.getIndexUnusedReasons arg)))
-      (some->> (.getIndexUsageMode arg)
-               (not= ""))
-        (assoc :indexUsageMode (.getIndexUsageMode arg)))))
+    (let [res (cond-> {}
+                (seq (.getIndexUnusedReasons arg))
+                  (assoc :indexUnusedReasons
+                    (mapv IndexUnusedReason/to-edn
+                      (.getIndexUnusedReasons arg)))
+                (some->> (.getIndexUsageMode arg)
+                         (not= ""))
+                  (assoc :indexUsageMode (.getIndexUsageMode arg)))]
+      (global/strict! :gcp.bigquery/SearchStats res :to-edn)
+      res)))
 
 (def schema
   [:map

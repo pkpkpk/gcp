@@ -5,13 +5,14 @@
    :file-git-sha "d4b0867de323902cad5e8c7e4085a937f6c4aa25"
    :fqcn "com.google.genai.types.RagChunk"
    :gcp.dev/certification
-     {:base-seed 1798405798830
+     {:base-seed 1798637228212
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405798830 :standard 1798405798831 :stress 1798405798832}
+        {:smoke 1798637228212 :standard 1798637228213 :stress 1798637228214}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:10:01.143665440Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.217314307Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.RagChunkPageSpan :as RagChunkPageSpan]
             [gcp.global :as global])
   (:import [com.google.genai.types RagChunk RagChunk$Builder]))
@@ -31,20 +32,23 @@
 
 (defn to-edn
   [^RagChunk arg]
-  {:post [(global/strict! :gcp.genai.types/RagChunk % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.chunkId arg)) (assoc :chunkId
-                                    (when (.isPresent (.chunkId arg))
-                                      (.get (.chunkId arg))))
-      (.isPresent (.fileId arg))
-        (assoc :fileId (when (.isPresent (.fileId arg)) (.get (.fileId arg))))
-      (.isPresent (.pageSpan arg)) (assoc :pageSpan
-                                     (when (.isPresent (.pageSpan arg))
-                                       (RagChunkPageSpan/to-edn (.get (.pageSpan
-                                                                        arg)))))
-      (.isPresent (.text arg))
-        (assoc :text (when (.isPresent (.text arg)) (.get (.text arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.chunkId arg)) (assoc :chunkId
+                                              (when (.isPresent (.chunkId arg))
+                                                (.get (.chunkId arg))))
+                (.isPresent (.fileId arg)) (assoc :fileId
+                                             (when (.isPresent (.fileId arg))
+                                               (.get (.fileId arg))))
+                (.isPresent (.pageSpan arg))
+                  (assoc :pageSpan
+                    (when (.isPresent (.pageSpan arg))
+                      (RagChunkPageSpan/to-edn (.get (.pageSpan arg)))))
+                (.isPresent (.text arg)) (assoc :text
+                                           (when (.isPresent (.text arg))
+                                             (.get (.text arg)))))]
+      (global/strict! :gcp.genai.types/RagChunk res :to-edn)
+      res)))
 
 (def schema
   [:map

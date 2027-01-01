@@ -5,13 +5,14 @@
    :file-git-sha "a0d873f9ec51e8614c61c1f5caf20eadd67aa294"
    :fqcn "com.google.cloud.bigquery.Schema"
    :gcp.dev/certification
-     {:base-seed 1798404784905
+     {:base-seed 1798637182522
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404784905 :standard 1798404784906 :stress 1798404784907}
+        {:smoke 1798637182522 :standard 1798637182523 :stress 1798637182524}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:07.247172149Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:22.987006203Z"}}
+  (:refer-clojure :only [declare defn get let mapv when])
   (:require [gcp.bigquery.FieldList :as FieldList]
             [gcp.bigquery.custom :as custom]
             [gcp.global :as global])
@@ -28,8 +29,10 @@
 
 (defn to-edn
   [^Schema arg]
-  {:post [(global/strict! :gcp.bigquery/Schema % :to-edn)]}
-  (when arg {:fields (FieldList/to-edn (.getFields arg))}))
+  (when arg
+    (let [res {:fields (FieldList/to-edn (.getFields arg))}]
+      (global/strict! :gcp.bigquery/Schema res :to-edn)
+      res)))
 
 (def schema
   [:or

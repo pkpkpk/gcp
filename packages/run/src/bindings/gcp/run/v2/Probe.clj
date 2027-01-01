@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.Probe"
    :gcp.dev/certification
-     {:base-seed 1798408287027
+     {:base-seed 1798637206671
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408287027 :standard 1798408287028 :stress 1798408287029}
+        {:smoke 1798637206671 :standard 1798637206672 :stress 1798637206673}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:51:30.094964998Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:46.718467711Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get int let
+                   some? when])
   (:require [gcp.global :as global]
             [gcp.run.v2.GRPCAction :as GRPCAction]
             [gcp.run.v2.HTTPGetAction :as HTTPGetAction]
@@ -51,25 +54,29 @@
 
 (defn to-edn
   [^Probe arg]
-  {:post [(global/strict! :gcp.run.v2/Probe % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (.getFailureThreshold arg) (assoc :failureThreshold
-                                             (.getFailureThreshold arg))
-                (.getInitialDelaySeconds arg) (assoc :initialDelaySeconds
-                                                (.getInitialDelaySeconds arg))
-                (.getPeriodSeconds arg) (assoc :periodSeconds
-                                          (.getPeriodSeconds arg))
-                (.getTimeoutSeconds arg) (assoc :timeoutSeconds
-                                           (.getTimeoutSeconds arg)))
-          res (case (.name (.getProbeTypeCase arg))
-                "GRPC" (assoc res :grpc (GRPCAction/to-edn (.getGrpc arg)))
-                "HTTP_GET" (assoc res
-                             :httpGet (HTTPGetAction/to-edn (.getHttpGet arg)))
-                "TCP_SOCKET" (assoc res
-                               :tcpSocket (TCPSocketAction/to-edn (.getTcpSocket
-                                                                    arg)))
+    (let [res (let [res (cond-> {}
+                          (.getFailureThreshold arg)
+                            (assoc :failureThreshold (.getFailureThreshold arg))
+                          (.getInitialDelaySeconds arg)
+                            (assoc :initialDelaySeconds
+                              (.getInitialDelaySeconds arg))
+                          (.getPeriodSeconds arg) (assoc :periodSeconds
+                                                    (.getPeriodSeconds arg))
+                          (.getTimeoutSeconds arg) (assoc :timeoutSeconds
+                                                     (.getTimeoutSeconds arg)))
+                    res (case (.name (.getProbeTypeCase arg))
+                          "GRPC" (assoc res
+                                   :grpc (GRPCAction/to-edn (.getGrpc arg)))
+                          "HTTP_GET" (assoc res
+                                       :httpGet (HTTPGetAction/to-edn
+                                                  (.getHttpGet arg)))
+                          "TCP_SOCKET" (assoc res
+                                         :tcpSocket (TCPSocketAction/to-edn
+                                                      (.getTcpSocket arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.run.v2/Probe res :to-edn)
       res)))
 
 (def schema

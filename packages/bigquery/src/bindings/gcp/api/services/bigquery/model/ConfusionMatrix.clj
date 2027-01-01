@@ -5,13 +5,16 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.ConfusionMatrix"
    :gcp.dev/certification
-     {:base-seed 1798404907678
+     {:base-seed 1798637194569
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404907678 :standard 1798404907679 :stress 1798404907680}
+        {:smoke 1798637194569 :standard 1798637194570 :stress 1798637194571}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:09.014836002Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.574577733Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn double get let mapv seq some?
+                   when])
   (:require [gcp.api.services.bigquery.model.Row :as Row]
             [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model ConfusionMatrix]))
@@ -32,14 +35,16 @@
 
 (defn to-edn
   [^ConfusionMatrix arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/ConfusionMatrix
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getConfidenceThreshold arg) (assoc :confidenceThreshold
-                                      (.getConfidenceThreshold arg))
-      (seq (.getRows arg)) (assoc :rows (mapv Row/to-edn (.getRows arg))))))
+    (let [res (cond-> {}
+                (.getConfidenceThreshold arg) (assoc :confidenceThreshold
+                                                (.getConfidenceThreshold arg))
+                (seq (.getRows arg)) (assoc :rows
+                                       (mapv Row/to-edn (.getRows arg))))]
+      (global/strict! :gcp.api.services.bigquery.model/ConfusionMatrix
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

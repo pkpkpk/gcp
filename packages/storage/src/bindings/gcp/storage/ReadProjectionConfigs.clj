@@ -8,10 +8,11 @@
      {:base-seed 0
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :write-only
       :skipped true
-      :timestamp "2026-12-27T22:29:22.221245434Z"}}
+      :timestamp "2026-12-30T13:25:20.591447486Z"}}
+  (:refer-clojure :only [case cond-> declare defn first keys let some? when])
   (:require [gcp.global :as global]
             [gcp.storage.RangeSpec :as RangeSpec]
             [gcp.storage.custom.RangeSpecFunction :as RangeSpecFunction])
@@ -41,26 +42,26 @@
   [arg]
   (global/strict! :gcp.storage/ReadProjectionConfigs arg :from-edn)
   (case (first (keys arg))
-    :asChannel (let [cfg2679009 (:asChannel arg)]
+    :asChannel (let [cfg329157 (:asChannel arg)]
                  (cond-> (ReadProjectionConfigs/asChannel)
-                   (some? (:range cfg2679009))
-                     (.withRangeSpec (RangeSpec/from-edn (:range cfg2679009)))))
-    :asFutureBytes (let [cfg2679010 (:asFutureBytes arg)]
+                   (some? (:range cfg329157))
+                     (.withRangeSpec (RangeSpec/from-edn (:range cfg329157)))))
+    :asFutureBytes (let [cfg329158 (:asFutureBytes arg)]
                      (cond-> (ReadProjectionConfigs/asFutureBytes)
-                       (some? (:range cfg2679010)) (.withRangeSpec
-                                                     (RangeSpec/from-edn
-                                                       (:range cfg2679010)))))
-    :asFutureByteString (let [cfg2679011 (:asFutureByteString arg)]
+                       (some? (:range cfg329158)) (.withRangeSpec
+                                                    (RangeSpec/from-edn
+                                                      (:range cfg329158)))))
+    :asFutureByteString (let [cfg329159 (:asFutureByteString arg)]
                           (cond-> (ReadProjectionConfigs/asFutureByteString)
-                            (some? (:range cfg2679011))
+                            (some? (:range cfg329159))
                               (.withRangeSpec (RangeSpec/from-edn
-                                                (:range cfg2679011)))))
-    :asSeekableChannel (let [cfg2679012 (:asSeekableChannel arg)]
+                                                (:range cfg329159)))))
+    :asSeekableChannel (let [cfg329160 (:asSeekableChannel arg)]
                          (cond-> (ReadProjectionConfigs/asSeekableChannel)
-                           (some? (:rangeSpecFunction cfg2679012))
+                           (some? (:rangeSpecFunction cfg329160))
                              (.withRangeSpecFunction (RangeSpecFunction/from-edn
                                                        (:rangeSpecFunction
-                                                         cfg2679012)))))))
+                                                         cfg329160)))))))
 
 (def schema
   [:or

@@ -4,13 +4,14 @@
    :file-git-sha "19b3f01f6e68bb1a5f53ccb18989e9db8c28a475"
    :fqcn "com.google.cloud.bigquery.DmlStats"
    :gcp.dev/certification
-     {:base-seed 1798404869201
+     {:base-seed 1798637191147
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404869201 :standard 1798404869202 :stress 1798404869203}
+        {:smoke 1798637191147 :standard 1798637191148 :stress 1798637191149}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:30.834028960Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:31.150668086Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery DmlStats DmlStats$Builder]))
 
@@ -30,15 +31,16 @@
 
 (defn to-edn
   [^DmlStats arg]
-  {:post [(global/strict! :gcp.bigquery/DmlStats % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getDeletedRowCount arg) (assoc :deletedRowCount
-                                  (.getDeletedRowCount arg))
-      (.getInsertedRowCount arg) (assoc :insertedRowCount
-                                   (.getInsertedRowCount arg))
-      (.getUpdatedRowCount arg) (assoc :updatedRowCount
-                                  (.getUpdatedRowCount arg)))))
+    (let [res (cond-> {}
+                (.getDeletedRowCount arg) (assoc :deletedRowCount
+                                            (.getDeletedRowCount arg))
+                (.getInsertedRowCount arg) (assoc :insertedRowCount
+                                             (.getInsertedRowCount arg))
+                (.getUpdatedRowCount arg) (assoc :updatedRowCount
+                                            (.getUpdatedRowCount arg)))]
+      (global/strict! :gcp.bigquery/DmlStats res :to-edn)
+      res)))
 
 (def schema
   [:map

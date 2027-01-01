@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.tasks.v2.CreateQueueRequest"
    :gcp.dev/certification
-     {:base-seed 1798409897774
+     {:base-seed 1798637279897
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409897774 :standard 1798409897775 :stress 1798409897776}
+        {:smoke 1798637279897 :standard 1798637279898 :stress 1798637279899}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:18:21.300152034Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:59.937488873Z"}}
+  (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global]
             [gcp.tasks.v2.Queue :as Queue])
   (:import [com.google.cloud.tasks.v2 CreateQueueRequest
@@ -30,9 +31,11 @@
 
 (defn to-edn
   [^CreateQueueRequest arg]
-  {:post [(global/strict! :gcp.tasks.v2/CreateQueueRequest % :to-edn)]}
   (when arg
-    (cond-> {:parent (.getParent arg), :queue (Queue/to-edn (.getQueue arg))})))
+    (let [res (cond-> {:parent (.getParent arg),
+                       :queue (Queue/to-edn (.getQueue arg))})]
+      (global/strict! :gcp.tasks.v2/CreateQueueRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

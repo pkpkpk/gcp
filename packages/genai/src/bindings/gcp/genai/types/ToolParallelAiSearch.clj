@@ -5,13 +5,16 @@
    :file-git-sha "5716305543f07985b191b54882156a8385f35ea0"
    :fqcn "com.google.genai.types.ToolParallelAiSearch"
    :gcp.dev/certification
-     {:base-seed 1798405571748
+     {:base-seed 1798637223809
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405571748 :standard 1798405571749 :stress 1798405571750}
+        {:smoke 1798637223809 :standard 1798637223810 :stress 1798637223811}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:06:14.338026628Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.817218179Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ToolParallelAiSearch
             ToolParallelAiSearch$Builder]))
@@ -24,9 +27,7 @@
   (let [builder (ToolParallelAiSearch/builder)]
     (when (some? (get arg :apiKey)) (.apiKey builder (get arg :apiKey)))
     (when (seq (get arg :customConfigs))
-      (.customConfigs
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :customConfigs))))
+      (.customConfigs builder (global/stringify-keys (get arg :customConfigs))))
     (when (some? (get arg :enableDataRetention))
       (.enableDataRetention builder (get arg :enableDataRetention)))
     (when (some? (get arg :enableZeroDataRetention))
@@ -35,25 +36,25 @@
 
 (defn to-edn
   [^ToolParallelAiSearch arg]
-  {:post [(global/strict! :gcp.genai.types/ToolParallelAiSearch % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.apiKey arg))
-        (assoc :apiKey (when (.isPresent (.apiKey arg)) (.get (.apiKey arg))))
-      (.isPresent (.customConfigs arg))
-        (assoc :customConfigs
-          (when (.isPresent (.customConfigs arg))
-            (into {}
-                  (map (fn [[k v]] [(keyword k) v]))
-                  (.get (.customConfigs arg)))))
-      (.isPresent (.enableDataRetention arg))
-        (assoc :enableDataRetention
-          (when (.isPresent (.enableDataRetention arg))
-            (.get (.enableDataRetention arg))))
-      (.isPresent (.enableZeroDataRetention arg))
-        (assoc :enableZeroDataRetention
-          (when (.isPresent (.enableZeroDataRetention arg))
-            (.get (.enableZeroDataRetention arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.apiKey arg)) (assoc :apiKey
+                                             (when (.isPresent (.apiKey arg))
+                                               (.get (.apiKey arg))))
+                (.isPresent (.customConfigs arg))
+                  (assoc :customConfigs
+                    (when (.isPresent (.customConfigs arg))
+                      (global/keywordize-keys (.get (.customConfigs arg)))))
+                (.isPresent (.enableDataRetention arg))
+                  (assoc :enableDataRetention
+                    (when (.isPresent (.enableDataRetention arg))
+                      (.get (.enableDataRetention arg))))
+                (.isPresent (.enableZeroDataRetention arg))
+                  (assoc :enableZeroDataRetention
+                    (when (.isPresent (.enableZeroDataRetention arg))
+                      (.get (.enableZeroDataRetention arg)))))]
+      (global/strict! :gcp.genai.types/ToolParallelAiSearch res :to-edn)
+      res)))
 
 (def schema
   [:map

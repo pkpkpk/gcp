@@ -4,13 +4,14 @@
    :file-git-sha "612601da1c5b26f7650bc148124cb568ee52af67"
    :fqcn "com.google.genai.types.BatchJobSource"
    :gcp.dev/certification
-     {:base-seed 1798406024679
+     {:base-seed 1798637234014
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406024679 :standard 1798406024680 :stress 1798406024681}
+        {:smoke 1798637234014 :standard 1798637234015 :stress 1798637234016}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:13:48.207541009Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:14.662306826Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.InlinedRequest :as InlinedRequest]
             [gcp.global :as global])
   (:import [com.google.genai.types BatchJobSource BatchJobSource$Builder]))
@@ -36,28 +37,32 @@
 
 (defn to-edn
   [^BatchJobSource arg]
-  {:post [(global/strict! :gcp.genai.types/BatchJobSource % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.bigqueryUri arg)) (assoc :bigqueryUri
-                                        (when (.isPresent (.bigqueryUri arg))
-                                          (.get (.bigqueryUri arg))))
-      (.isPresent (.fileName arg)) (assoc :fileName
-                                     (when (.isPresent (.fileName arg))
-                                       (.get (.fileName arg))))
-      (.isPresent (.format arg))
-        (assoc :format (when (.isPresent (.format arg)) (.get (.format arg))))
-      (.isPresent (.gcsUri arg)) (assoc :gcsUri
-                                   (when (.isPresent (.gcsUri arg))
-                                     (seq (.get (.gcsUri arg)))))
-      (.isPresent (.inlinedRequests arg))
-        (assoc :inlinedRequests
-          (when (.isPresent (.inlinedRequests arg))
-            (mapv InlinedRequest/to-edn (.get (.inlinedRequests arg)))))
-      (.isPresent (.vertexDatasetName arg))
-        (assoc :vertexDatasetName
-          (when (.isPresent (.vertexDatasetName arg))
-            (.get (.vertexDatasetName arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.bigqueryUri arg)) (assoc :bigqueryUri
+                                                  (when (.isPresent
+                                                          (.bigqueryUri arg))
+                                                    (.get (.bigqueryUri arg))))
+                (.isPresent (.fileName arg))
+                  (assoc :fileName
+                    (when (.isPresent (.fileName arg)) (.get (.fileName arg))))
+                (.isPresent (.format arg)) (assoc :format
+                                             (when (.isPresent (.format arg))
+                                               (.get (.format arg))))
+                (.isPresent (.gcsUri arg)) (assoc :gcsUri
+                                             (when (.isPresent (.gcsUri arg))
+                                               (seq (.get (.gcsUri arg)))))
+                (.isPresent (.inlinedRequests arg))
+                  (assoc :inlinedRequests
+                    (when (.isPresent (.inlinedRequests arg))
+                      (mapv InlinedRequest/to-edn
+                        (.get (.inlinedRequests arg)))))
+                (.isPresent (.vertexDatasetName arg))
+                  (assoc :vertexDatasetName
+                    (when (.isPresent (.vertexDatasetName arg))
+                      (.get (.vertexDatasetName arg)))))]
+      (global/strict! :gcp.genai.types/BatchJobSource res :to-edn)
+      res)))
 
 (def schema
   [:map

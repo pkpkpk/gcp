@@ -5,13 +5,16 @@
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.RoutineInfo"
    :gcp.dev/certification
-     {:base-seed 1798404934873
+     {:base-seed 1798637196294
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404934873 :standard 1798404934874 :stress 1798404934875}
+        {:smoke 1798637196294 :standard 1798637196295 :stress 1798637196296}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:55:36.359154815Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:36.340409530Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.bigquery.RemoteFunctionOptions :as RemoteFunctionOptions]
             [gcp.bigquery.RoutineArgument :as RoutineArgument]
             [gcp.bigquery.RoutineId :as RoutineId]
@@ -56,46 +59,52 @@
 
 (defn to-edn
   [^RoutineInfo arg]
-  {:post [(global/strict! :gcp.bigquery/RoutineInfo % :to-edn)]}
   (when arg
-    (cond-> {:routineId (RoutineId/to-edn (.getRoutineId arg))}
-      (seq (.getArguments arg))
-        (assoc :argumentList (mapv RoutineArgument/to-edn (.getArguments arg)))
-      (some->> (.getBody arg)
-               (not= ""))
-        (assoc :body (.getBody arg))
-      (.getCreationTime arg) (assoc :creationTime (.getCreationTime arg))
-      (some->> (.getDataGovernanceType arg)
-               (not= ""))
-        (assoc :dataGovernanceType (.getDataGovernanceType arg))
-      (some->> (.getDescription arg)
-               (not= ""))
-        (assoc :description (.getDescription arg))
-      (some->> (.getDeterminismLevel arg)
-               (not= ""))
-        (assoc :determinismLevel (.getDeterminismLevel arg))
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (seq (.getImportedLibraries arg)) (assoc :importedLibrariesList
-                                          (seq (.getImportedLibraries arg)))
-      (some->> (.getLanguage arg)
-               (not= ""))
-        (assoc :language (.getLanguage arg))
-      (.getLastModifiedTime arg) (assoc :lastModifiedTime
-                                   (.getLastModifiedTime arg))
-      (.getRemoteFunctionOptions arg) (assoc :remoteFunctionOptions
-                                        (RemoteFunctionOptions/to-edn
-                                          (.getRemoteFunctionOptions arg)))
-      (.getReturnTableType arg) (assoc :returnTableType
-                                  (StandardSQL/StandardSQLTableType-to-edn
-                                    (.getReturnTableType arg)))
-      (.getReturnType arg) (assoc :returnType
-                             (StandardSQL/StandardSQLDataType-to-edn
-                               (.getReturnType arg)))
-      (some->> (.getRoutineType arg)
-               (not= ""))
-        (assoc :routineType (.getRoutineType arg)))))
+    (let [res (cond-> {:routineId (RoutineId/to-edn (.getRoutineId arg))}
+                (seq (.getArguments arg)) (assoc :argumentList
+                                            (mapv RoutineArgument/to-edn
+                                              (.getArguments arg)))
+                (some->> (.getBody arg)
+                         (not= ""))
+                  (assoc :body (.getBody arg))
+                (.getCreationTime arg) (assoc :creationTime
+                                         (.getCreationTime arg))
+                (some->> (.getDataGovernanceType arg)
+                         (not= ""))
+                  (assoc :dataGovernanceType (.getDataGovernanceType arg))
+                (some->> (.getDescription arg)
+                         (not= ""))
+                  (assoc :description (.getDescription arg))
+                (some->> (.getDeterminismLevel arg)
+                         (not= ""))
+                  (assoc :determinismLevel (.getDeterminismLevel arg))
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (seq (.getImportedLibraries arg)) (assoc :importedLibrariesList
+                                                    (seq (.getImportedLibraries
+                                                           arg)))
+                (some->> (.getLanguage arg)
+                         (not= ""))
+                  (assoc :language (.getLanguage arg))
+                (.getLastModifiedTime arg) (assoc :lastModifiedTime
+                                             (.getLastModifiedTime arg))
+                (.getRemoteFunctionOptions arg) (assoc :remoteFunctionOptions
+                                                  (RemoteFunctionOptions/to-edn
+                                                    (.getRemoteFunctionOptions
+                                                      arg)))
+                (.getReturnTableType arg)
+                  (assoc :returnTableType
+                    (StandardSQL/StandardSQLTableType-to-edn
+                      (.getReturnTableType arg)))
+                (.getReturnType arg) (assoc :returnType
+                                       (StandardSQL/StandardSQLDataType-to-edn
+                                         (.getReturnType arg)))
+                (some->> (.getRoutineType arg)
+                         (not= ""))
+                  (assoc :routineType (.getRoutineType arg)))]
+      (global/strict! :gcp.bigquery/RoutineInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

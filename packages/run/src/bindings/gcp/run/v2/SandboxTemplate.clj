@@ -5,13 +5,16 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.SandboxTemplate"
    :gcp.dev/certification
-     {:base-seed 1798408311075
+     {:base-seed 1798637207151
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408311075 :standard 1798408311076 :stress 1798408311077}
+        {:smoke 1798637207151 :standard 1798637207152 :stress 1798637207153}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:51:53.880416855Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:47.188167177Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.run.v2.EnvVar :as EnvVar]
@@ -41,22 +44,24 @@
 
 (defn to-edn
   [^SandboxTemplate arg]
-  {:post [(global/strict! :gcp.run.v2/SandboxTemplate % :to-edn)]}
   (when arg
-    (cond-> {:image (.getImage arg), :name (.getName arg)}
-      (seq (.getArgsList arg))
-        (assoc :args (protobuf/ProtocolStringList-to-edn (.getArgsList arg)))
-      (seq (.getCommandList arg)) (assoc :command
-                                    (protobuf/ProtocolStringList-to-edn
-                                      (.getCommandList arg)))
-      (seq (.getEnvList arg)) (assoc :env
-                                (mapv EnvVar/to-edn (.getEnvList arg)))
-      (seq (.getVolumeMountsList arg)) (assoc :volumeMounts
-                                         (mapv VolumeMount/to-edn
-                                           (.getVolumeMountsList arg)))
-      (some->> (.getWorkingDir arg)
-               (not= ""))
-        (assoc :workingDir (.getWorkingDir arg)))))
+    (let [res (cond-> {:image (.getImage arg), :name (.getName arg)}
+                (seq (.getArgsList arg)) (assoc :args
+                                           (protobuf/ProtocolStringList-to-edn
+                                             (.getArgsList arg)))
+                (seq (.getCommandList arg))
+                  (assoc :command
+                    (protobuf/ProtocolStringList-to-edn (.getCommandList arg)))
+                (seq (.getEnvList arg))
+                  (assoc :env (mapv EnvVar/to-edn (.getEnvList arg)))
+                (seq (.getVolumeMountsList arg))
+                  (assoc :volumeMounts
+                    (mapv VolumeMount/to-edn (.getVolumeMountsList arg)))
+                (some->> (.getWorkingDir arg)
+                         (not= ""))
+                  (assoc :workingDir (.getWorkingDir arg)))]
+      (global/strict! :gcp.run.v2/SandboxTemplate res :to-edn)
+      res)))
 
 (def schema
   [:map

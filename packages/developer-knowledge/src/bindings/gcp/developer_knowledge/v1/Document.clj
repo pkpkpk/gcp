@@ -5,13 +5,16 @@
    :file-git-sha "75cb0a83529ce06f472f7e12eef70865422069a8"
    :fqcn "com.google.developers.knowledge.v1.Document"
    :gcp.dev/certification
-     {:base-seed 1798405044170
+     {:base-seed 1798637255097
       :manifest "048ee4b0-fd83-5119-bc12-9fa0ae8c6ef5"
       :passed-stages
-        {:smoke 1798405044170 :standard 1798405044171 :stress 1798405044172}
+        {:smoke 1798637255097 :standard 1798637255098 :stress 1798637255099}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:57:27.069907419Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:35.104193772Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get int let not= some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.developers.knowledge.v1 Document Document$Builder
@@ -43,32 +46,34 @@
 
 (defn to-edn
   [^Document arg]
-  {:post [(global/strict! :gcp.developer-knowledge.v1/Document % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getContent arg)
-               (not= ""))
-        (assoc :content (.getContent arg))
-      (.getContentLengthBytes arg) (assoc :contentLengthBytes
-                                     (.getContentLengthBytes arg))
-      (some->> (.getDataSource arg)
-               (not= ""))
-        (assoc :dataSource (.getDataSource arg))
-      (some->> (.getDescription arg)
-               (not= ""))
-        (assoc :description (.getDescription arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (some->> (.getTitle arg)
-               (not= ""))
-        (assoc :title (.getTitle arg))
-      (.hasUpdateTime arg) (assoc :updateTime
-                             (protobuf/Timestamp-to-edn (.getUpdateTime arg)))
-      (some->> (.getUri arg)
-               (not= ""))
-        (assoc :uri (.getUri arg))
-      (.getView arg) (assoc :view (.name (.getView arg))))))
+    (let [res (cond-> {}
+                (some->> (.getContent arg)
+                         (not= ""))
+                  (assoc :content (.getContent arg))
+                (.getContentLengthBytes arg) (assoc :contentLengthBytes
+                                               (.getContentLengthBytes arg))
+                (some->> (.getDataSource arg)
+                         (not= ""))
+                  (assoc :dataSource (.getDataSource arg))
+                (some->> (.getDescription arg)
+                         (not= ""))
+                  (assoc :description (.getDescription arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (some->> (.getTitle arg)
+                         (not= ""))
+                  (assoc :title (.getTitle arg))
+                (.hasUpdateTime arg) (assoc :updateTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getUpdateTime arg)))
+                (some->> (.getUri arg)
+                         (not= ""))
+                  (assoc :uri (.getUri arg))
+                (.getView arg) (assoc :view (.name (.getView arg))))]
+      (global/strict! :gcp.developer-knowledge.v1/Document res :to-edn)
+      res)))
 
 (def schema
   [:map

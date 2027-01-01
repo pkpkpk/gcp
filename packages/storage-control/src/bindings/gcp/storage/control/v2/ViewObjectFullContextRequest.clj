@@ -5,13 +5,14 @@
    :file-git-sha "6bf696fa2b83da2d7e006876286632b9079920d7"
    :fqcn "com.google.storage.control.v2.ViewObjectFullContextRequest"
    :gcp.dev/certification
-     {:base-seed 1798410701151
+     {:base-seed 1798637269451
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798410701151 :standard 1798410701152 :stress 1798410701153}
+        {:smoke 1798637269451 :standard 1798637269452 :stress 1798637269453}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:31:44.789437554Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:49.455542172Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.global :as global])
   (:import [com.google.storage.control.v2 ViewObjectFullContextRequest
             ViewObjectFullContextRequest$Builder]))
@@ -33,12 +34,13 @@
 
 (defn to-edn
   [^ViewObjectFullContextRequest arg]
-  {:post [(global/strict! :gcp.storage.control.v2/ViewObjectFullContextRequest
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {:contextKey (.getContextKey arg), :name (.getName arg)}
-      (.getGeneration arg) (assoc :generation (.getGeneration arg)))))
+    (let [res (cond-> {:contextKey (.getContextKey arg), :name (.getName arg)}
+                (.getGeneration arg) (assoc :generation (.getGeneration arg)))]
+      (global/strict! :gcp.storage.control.v2/ViewObjectFullContextRequest
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

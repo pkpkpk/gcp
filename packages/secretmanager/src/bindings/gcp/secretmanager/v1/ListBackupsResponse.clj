@@ -5,13 +5,16 @@
    :file-git-sha "57129235c894855b12d94a2ea15539e924ce7ad5"
    :fqcn "com.google.cloud.secretmanager.v1.ListBackupsResponse"
    :gcp.dev/certification
-     {:base-seed 1798408994707
+     {:base-seed 1798637267510
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798408994707 :standard 1798408994708 :stress 1798408994709}
+        {:smoke 1798637267510 :standard 1798637267511 :stress 1798637267512}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:03:17.724921764Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:47.533791107Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.secretmanager.v1.Backup :as Backup])
@@ -35,17 +38,19 @@
 
 (defn to-edn
   [^ListBackupsResponse arg]
-  {:post [(global/strict! :gcp.secretmanager.v1/ListBackupsResponse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getBackupsList arg)) (assoc :backups
-                                    (mapv Backup/to-edn (.getBackupsList arg)))
-      (some->> (.getNextPageToken arg)
-               (not= ""))
-        (assoc :nextPageToken (.getNextPageToken arg))
-      (seq (.getUnreachableList arg)) (assoc :unreachable
-                                        (protobuf/ProtocolStringList-to-edn
-                                          (.getUnreachableList arg))))))
+    (let [res (cond-> {}
+                (seq (.getBackupsList arg))
+                  (assoc :backups (mapv Backup/to-edn (.getBackupsList arg)))
+                (some->> (.getNextPageToken arg)
+                         (not= ""))
+                  (assoc :nextPageToken (.getNextPageToken arg))
+                (seq (.getUnreachableList arg))
+                  (assoc :unreachable
+                    (protobuf/ProtocolStringList-to-edn (.getUnreachableList
+                                                          arg))))]
+      (global/strict! :gcp.secretmanager.v1/ListBackupsResponse res :to-edn)
+      res)))
 
 (def schema
   [:map

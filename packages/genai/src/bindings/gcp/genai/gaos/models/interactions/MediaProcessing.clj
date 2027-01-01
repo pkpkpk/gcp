@@ -4,13 +4,14 @@
    :file-git-sha "9d1baebb0960b2f6d914298b6035291bf89b6649"
    :fqcn "com.google.genai.gaos.models.interactions.MediaProcessing"
    :gcp.dev/certification
-     {:base-seed 1798405915337
+     {:base-seed 1798637229949
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405915337 :standard 1798405915338 :stress 1798405915339}
+        {:smoke 1798637229949 :standard 1798637229950 :stress 1798637229951}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:11:57.569527763Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:09.958784575Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let when])
   (:require [gcp.genai.gaos.models.interactions.StaticMediaProcessing :as
              StaticMediaProcessing]
             [gcp.global :as global])
@@ -31,16 +32,17 @@
 
 (defn to-edn
   [^MediaProcessing arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/MediaProcessing
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.staticMediaProcessing arg)
-        (assoc :staticMediaProcessing
-          (when (.isPresent (.staticMediaProcessing arg))
-            (StaticMediaProcessing/to-edn (.get (.staticMediaProcessing
-                                                  arg))))))))
+    (let [res (cond-> {}
+                (.staticMediaProcessing arg)
+                  (assoc :staticMediaProcessing
+                    (when (.isPresent (.staticMediaProcessing arg))
+                      (StaticMediaProcessing/to-edn
+                        (.get (.staticMediaProcessing arg))))))]
+      (global/strict! :gcp.genai.gaos.models.interactions/MediaProcessing
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:or

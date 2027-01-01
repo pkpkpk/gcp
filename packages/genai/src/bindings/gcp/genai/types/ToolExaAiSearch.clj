@@ -5,13 +5,16 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.ToolExaAiSearch"
    :gcp.dev/certification
-     {:base-seed 1798405568597
+     {:base-seed 1798637223770
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405568597 :standard 1798405568598 :stress 1798405568599}
+        {:smoke 1798637223770 :standard 1798637223771 :stress 1798637223772}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:06:10.767719535Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:03.777696029Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ToolExaAiSearch ToolExaAiSearch$Builder]))
 
@@ -23,24 +26,22 @@
   (let [builder (ToolExaAiSearch/builder)]
     (when (some? (get arg :apiKey)) (.apiKey builder (get arg :apiKey)))
     (when (seq (get arg :customConfigs))
-      (.customConfigs
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :customConfigs))))
+      (.customConfigs builder (global/stringify-keys (get arg :customConfigs))))
     (.build builder)))
 
 (defn to-edn
   [^ToolExaAiSearch arg]
-  {:post [(global/strict! :gcp.genai.types/ToolExaAiSearch % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.apiKey arg))
-        (assoc :apiKey (when (.isPresent (.apiKey arg)) (.get (.apiKey arg))))
-      (.isPresent (.customConfigs arg))
-        (assoc :customConfigs
-          (when (.isPresent (.customConfigs arg))
-            (into {}
-                  (map (fn [[k v]] [(keyword k) v]))
-                  (.get (.customConfigs arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.apiKey arg)) (assoc :apiKey
+                                             (when (.isPresent (.apiKey arg))
+                                               (.get (.apiKey arg))))
+                (.isPresent (.customConfigs arg))
+                  (assoc :customConfigs
+                    (when (.isPresent (.customConfigs arg))
+                      (global/keywordize-keys (.get (.customConfigs arg))))))]
+      (global/strict! :gcp.genai.types/ToolExaAiSearch res :to-edn)
+      res)))
 
 (def schema
   [:map

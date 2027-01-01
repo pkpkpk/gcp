@@ -5,13 +5,15 @@
    :file-git-sha "3ece96405896145d50509b549580389cd8a3503a"
    :fqcn "com.google.cloud.tasks.v2.CmekConfig"
    :gcp.dev/certification
-     {:base-seed 1798409793055
+     {:base-seed 1798637273402
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409793055 :standard 1798409793056 :stress 1798409793057}
+        {:smoke 1798637273402 :standard 1798637273403 :stress 1798637273404}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:16:37.133879720Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:53.405057937Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.tasks.v2 CmekConfig CmekConfig$Builder]))
 
@@ -27,15 +29,16 @@
 
 (defn to-edn
   [^CmekConfig arg]
-  {:post [(global/strict! :gcp.tasks.v2/CmekConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getKmsKey arg)
-               (not= ""))
-        (assoc :kmsKey (.getKmsKey arg))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg)))))
+    (let [res (cond-> {}
+                (some->> (.getKmsKey arg)
+                         (not= ""))
+                  (assoc :kmsKey (.getKmsKey arg))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg)))]
+      (global/strict! :gcp.tasks.v2/CmekConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

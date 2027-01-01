@@ -5,13 +5,14 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.GroundingChunkMaps"
    :gcp.dev/certification
-     {:base-seed 1798405785195
+     {:base-seed 1798637228054
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405785195 :standard 1798405785196 :stress 1798405785197}
+        {:smoke 1798637228054 :standard 1798637228055 :stress 1798637228056}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:09:47.929187452Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.079292638Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.GroundingChunkMapsPlaceAnswerSources :as
              GroundingChunkMapsPlaceAnswerSources]
             [gcp.genai.types.GroundingChunkMapsRoute :as
@@ -40,27 +41,30 @@
 
 (defn to-edn
   [^GroundingChunkMaps arg]
-  {:post [(global/strict! :gcp.genai.types/GroundingChunkMaps % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.placeAnswerSources arg))
-        (assoc :placeAnswerSources
-          (when (.isPresent (.placeAnswerSources arg))
-            (GroundingChunkMapsPlaceAnswerSources/to-edn
-              (.get (.placeAnswerSources arg)))))
-      (.isPresent (.placeId arg)) (assoc :placeId
-                                    (when (.isPresent (.placeId arg))
-                                      (.get (.placeId arg))))
-      (.isPresent (.route arg)) (assoc :route
-                                  (when (.isPresent (.route arg))
-                                    (GroundingChunkMapsRoute/to-edn
-                                      (.get (.route arg)))))
-      (.isPresent (.text arg))
-        (assoc :text (when (.isPresent (.text arg)) (.get (.text arg))))
-      (.isPresent (.title arg))
-        (assoc :title (when (.isPresent (.title arg)) (.get (.title arg))))
-      (.isPresent (.uri arg))
-        (assoc :uri (when (.isPresent (.uri arg)) (.get (.uri arg)))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.placeAnswerSources arg))
+                (assoc :placeAnswerSources
+                  (when (.isPresent (.placeAnswerSources arg))
+                    (GroundingChunkMapsPlaceAnswerSources/to-edn
+                      (.get (.placeAnswerSources arg)))))
+              (.isPresent (.placeId arg)) (assoc :placeId
+                                            (when (.isPresent (.placeId arg))
+                                              (.get (.placeId arg))))
+              (.isPresent (.route arg)) (assoc :route
+                                          (when (.isPresent (.route arg))
+                                            (GroundingChunkMapsRoute/to-edn
+                                              (.get (.route arg)))))
+              (.isPresent (.text arg))
+                (assoc :text (when (.isPresent (.text arg)) (.get (.text arg))))
+              (.isPresent (.title arg)) (assoc :title
+                                          (when (.isPresent (.title arg))
+                                            (.get (.title arg))))
+              (.isPresent (.uri arg))
+                (assoc :uri (when (.isPresent (.uri arg)) (.get (.uri arg)))))]
+      (global/strict! :gcp.genai.types/GroundingChunkMaps res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,14 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.EmbedContentConfig"
    :gcp.dev/certification
-     {:base-seed 1798406059804
+     {:base-seed 1798637236360
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406059804 :standard 1798406059805 :stress 1798406059806}
+        {:smoke 1798637236360 :standard 1798637236361 :stress 1798637236362}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:14:22.415203666Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:16.374558626Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types EmbedContentConfig
@@ -39,35 +40,39 @@
 
 (defn to-edn
   [^EmbedContentConfig arg]
-  {:post [(global/strict! :gcp.genai.types/EmbedContentConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.audioTrackExtraction arg))
-        (assoc :audioTrackExtraction
-          (when (.isPresent (.audioTrackExtraction arg))
-            (.get (.audioTrackExtraction arg))))
-      (.isPresent (.autoTruncate arg)) (assoc :autoTruncate
-                                         (when (.isPresent (.autoTruncate arg))
-                                           (.get (.autoTruncate arg))))
-      (.isPresent (.documentOcr arg)) (assoc :documentOcr
-                                        (when (.isPresent (.documentOcr arg))
-                                          (.get (.documentOcr arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.mimeType arg)) (assoc :mimeType
-                                     (when (.isPresent (.mimeType arg))
-                                       (.get (.mimeType arg))))
-      (.isPresent (.outputDimensionality arg))
-        (assoc :outputDimensionality
-          (when (.isPresent (.outputDimensionality arg))
-            (.get (.outputDimensionality arg))))
-      (.isPresent (.taskType arg)) (assoc :taskType
-                                     (when (.isPresent (.taskType arg))
-                                       (.get (.taskType arg))))
-      (.isPresent (.title arg))
-        (assoc :title (when (.isPresent (.title arg)) (.get (.title arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.audioTrackExtraction arg))
+                  (assoc :audioTrackExtraction
+                    (when (.isPresent (.audioTrackExtraction arg))
+                      (.get (.audioTrackExtraction arg))))
+                (.isPresent (.autoTruncate arg))
+                  (assoc :autoTruncate
+                    (when (.isPresent (.autoTruncate arg))
+                      (.get (.autoTruncate arg))))
+                (.isPresent (.documentOcr arg)) (assoc :documentOcr
+                                                  (when (.isPresent
+                                                          (.documentOcr arg))
+                                                    (.get (.documentOcr arg))))
+                (.isPresent (.httpOptions arg))
+                  (assoc :httpOptions
+                    (when (.isPresent (.httpOptions arg))
+                      (HttpOptions/to-edn (.get (.httpOptions arg)))))
+                (.isPresent (.mimeType arg))
+                  (assoc :mimeType
+                    (when (.isPresent (.mimeType arg)) (.get (.mimeType arg))))
+                (.isPresent (.outputDimensionality arg))
+                  (assoc :outputDimensionality
+                    (when (.isPresent (.outputDimensionality arg))
+                      (.get (.outputDimensionality arg))))
+                (.isPresent (.taskType arg))
+                  (assoc :taskType
+                    (when (.isPresent (.taskType arg)) (.get (.taskType arg))))
+                (.isPresent (.title arg)) (assoc :title
+                                            (when (.isPresent (.title arg))
+                                              (.get (.title arg)))))]
+      (global/strict! :gcp.genai.types/EmbedContentConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

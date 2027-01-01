@@ -4,13 +4,14 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.AuthConfig"
    :gcp.dev/certification
-     {:base-seed 1798405267583
+     {:base-seed 1798637219625
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405267583 :standard 1798405267584 :stress 1798405267585}
+        {:smoke 1798637219625 :standard 1798637219626 :stress 1798637219627}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:09.799477100Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.635636812Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ApiKeyConfig :as ApiKeyConfig]
             [gcp.genai.types.AuthConfigGoogleServiceAccountConfig :as
              AuthConfigGoogleServiceAccountConfig]
@@ -52,37 +53,39 @@
 
 (defn to-edn
   [^AuthConfig arg]
-  {:post [(global/strict! :gcp.genai.types/AuthConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.apiKey arg))
-        (assoc :apiKey (when (.isPresent (.apiKey arg)) (.get (.apiKey arg))))
-      (.isPresent (.apiKeyConfig arg)) (assoc :apiKeyConfig
-                                         (when (.isPresent (.apiKeyConfig arg))
-                                           (ApiKeyConfig/to-edn
-                                             (.get (.apiKeyConfig arg)))))
-      (.isPresent (.authType arg)) (assoc :authType
-                                     (when (.isPresent (.authType arg))
-                                       (AuthType/to-edn (.get (.authType
-                                                                arg)))))
-      (.isPresent (.googleServiceAccountConfig arg))
-        (assoc :googleServiceAccountConfig
-          (when (.isPresent (.googleServiceAccountConfig arg))
-            (AuthConfigGoogleServiceAccountConfig/to-edn
-              (.get (.googleServiceAccountConfig arg)))))
-      (.isPresent (.httpBasicAuthConfig arg))
-        (assoc :httpBasicAuthConfig
-          (when (.isPresent (.httpBasicAuthConfig arg))
-            (AuthConfigHttpBasicAuthConfig/to-edn (.get (.httpBasicAuthConfig
-                                                          arg)))))
-      (.isPresent (.oauthConfig arg)) (assoc :oauthConfig
-                                        (when (.isPresent (.oauthConfig arg))
-                                          (AuthConfigOauthConfig/to-edn
-                                            (.get (.oauthConfig arg)))))
-      (.isPresent (.oidcConfig arg)) (assoc :oidcConfig
-                                       (when (.isPresent (.oidcConfig arg))
-                                         (AuthConfigOidcConfig/to-edn
-                                           (.get (.oidcConfig arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.apiKey arg)) (assoc :apiKey
+                                             (when (.isPresent (.apiKey arg))
+                                               (.get (.apiKey arg))))
+                (.isPresent (.apiKeyConfig arg))
+                  (assoc :apiKeyConfig
+                    (when (.isPresent (.apiKeyConfig arg))
+                      (ApiKeyConfig/to-edn (.get (.apiKeyConfig arg)))))
+                (.isPresent (.authType arg))
+                  (assoc :authType
+                    (when (.isPresent (.authType arg))
+                      (AuthType/to-edn (.get (.authType arg)))))
+                (.isPresent (.googleServiceAccountConfig arg))
+                  (assoc :googleServiceAccountConfig
+                    (when (.isPresent (.googleServiceAccountConfig arg))
+                      (AuthConfigGoogleServiceAccountConfig/to-edn
+                        (.get (.googleServiceAccountConfig arg)))))
+                (.isPresent (.httpBasicAuthConfig arg))
+                  (assoc :httpBasicAuthConfig
+                    (when (.isPresent (.httpBasicAuthConfig arg))
+                      (AuthConfigHttpBasicAuthConfig/to-edn
+                        (.get (.httpBasicAuthConfig arg)))))
+                (.isPresent (.oauthConfig arg))
+                  (assoc :oauthConfig
+                    (when (.isPresent (.oauthConfig arg))
+                      (AuthConfigOauthConfig/to-edn (.get (.oauthConfig arg)))))
+                (.isPresent (.oidcConfig arg))
+                  (assoc :oidcConfig
+                    (when (.isPresent (.oidcConfig arg))
+                      (AuthConfigOidcConfig/to-edn (.get (.oidcConfig arg))))))]
+      (global/strict! :gcp.genai.types/AuthConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

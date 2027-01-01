@@ -5,13 +5,14 @@
    :file-git-sha "b0712f63d8d91427e5c92c50162265757bff4b33"
    :fqcn "com.google.genai.types.LanguageAuto"
    :gcp.dev/certification
-     {:base-seed 1798405337135
+     {:base-seed 1798637220402
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405337135 :standard 1798405337136 :stress 1798405337137}
+        {:smoke 1798637220402 :standard 1798637220403 :stress 1798637220404}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:02:19.279363036Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:00.404927817Z"}}
+  (:refer-clojure :only [cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types LanguageAuto LanguageAuto$Builder]))
 
@@ -24,8 +25,10 @@
 
 (defn to-edn
   [^LanguageAuto arg]
-  {:post [(global/strict! :gcp.genai.types/LanguageAuto % :to-edn)]}
-  (when arg (cond-> {})))
+  (when arg
+    (let [res (cond-> {})]
+      (global/strict! :gcp.genai.types/LanguageAuto res :to-edn)
+      res)))
 
 (def schema
   [:map

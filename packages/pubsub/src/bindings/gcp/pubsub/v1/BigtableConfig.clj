@@ -5,13 +5,16 @@
    :file-git-sha "75cb0a83529ce06f472f7e12eef70865422069a8"
    :fqcn "com.google.pubsub.v1.BigtableConfig"
    :gcp.dev/certification
-     {:base-seed 1798407692004
+     {:base-seed 1798637203126
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407692004 :standard 1798407692005 :stress 1798407692006}
+        {:smoke 1798637203126 :standard 1798637203127 :stress 1798637203128}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:41:41.673978930Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:43.165128212Z"}}
+  (:refer-clojure :only
+                  [assoc case cond cond-> contains? declare defn get let not=
+                   seq some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf ByteString ProtocolStringList]
@@ -206,27 +209,30 @@
 
 (defn to-edn
   [^BigtableConfig arg]
-  {:post [(global/strict! :gcp.pubsub.v1/BigtableConfig % :to-edn)]}
   (when arg
-    (let [res (cond-> {}
-                (some->> (.getAppProfileId arg)
-                         (not= ""))
-                  (assoc :appProfileId (.getAppProfileId arg))
-                (some->> (.getServiceAccountEmail arg)
-                         (not= ""))
-                  (assoc :serviceAccountEmail (.getServiceAccountEmail arg))
-                (.getState arg) (assoc :state (.name (.getState arg)))
-                (some->> (.getTable arg)
-                         (not= ""))
-                  (assoc :table (.getTable arg))
-                (.getWriteMetadata arg) (assoc :writeMetadata
-                                          (.getWriteMetadata arg)))
-          res (case (.name (.getMessageMappingCase arg))
-                "COLUMN_FAMILY_MAPPING" (assoc res
-                                          :columnFamilyMapping
-                                            (ColumnFamilyMapping-to-edn
-                                              (.getColumnFamilyMapping arg)))
+    (let [res (let [res (cond-> {}
+                          (some->> (.getAppProfileId arg)
+                                   (not= ""))
+                            (assoc :appProfileId (.getAppProfileId arg))
+                          (some->> (.getServiceAccountEmail arg)
+                                   (not= ""))
+                            (assoc :serviceAccountEmail
+                              (.getServiceAccountEmail arg))
+                          (.getState arg) (assoc :state (.name (.getState arg)))
+                          (some->> (.getTable arg)
+                                   (not= ""))
+                            (assoc :table (.getTable arg))
+                          (.getWriteMetadata arg) (assoc :writeMetadata
+                                                    (.getWriteMetadata arg)))
+                    res (case (.name (.getMessageMappingCase arg))
+                          "COLUMN_FAMILY_MAPPING"
+                            (assoc res
+                              :columnFamilyMapping (ColumnFamilyMapping-to-edn
+                                                     (.getColumnFamilyMapping
+                                                       arg)))
+                          res)]
                 res)]
+      (global/strict! :gcp.pubsub.v1/BigtableConfig res :to-edn)
       res)))
 
 (def schema

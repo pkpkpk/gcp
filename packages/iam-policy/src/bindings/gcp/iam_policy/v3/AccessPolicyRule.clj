@@ -5,13 +5,16 @@
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.iam.v3.AccessPolicyRule"
    :gcp.dev/certification
-     {:base-seed 1798407304796
+     {:base-seed 1798637260820
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407304796 :standard 1798407304797 :stress 1798407304798}
+        {:smoke 1798637260820 :standard 1798637260821 :stress 1798637260822}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:35:07.306971449Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:40.860304045Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.foreign.com.google.type :as type]
             [gcp.global :as global])
@@ -86,10 +89,8 @@
   (let [builder (AccessPolicyRule/newBuilder)]
     (when (seq (get arg :conditions))
       (.putAllConditions builder
-                         (into {}
-                               (map (fn [[k v]] [(name k)
-                                                 (type/Expr-from-edn v)]))
-                               (get arg :conditions))))
+                         (global/stringify-keys (get arg :conditions)
+                                                type/Expr-from-edn)))
     (when (some? (get arg :description))
       (.setDescription builder (get arg :description)))
     (when (some? (get arg :effect))
@@ -104,22 +105,22 @@
 
 (defn to-edn
   [^AccessPolicyRule arg]
-  {:post [(global/strict! :gcp.iam-policy.v3/AccessPolicyRule % :to-edn)]}
   (when arg
-    (cond-> {:effect (.name (.getEffect arg)),
-             :operation (Operation-to-edn (.getOperation arg)),
-             :principals (protobuf/ProtocolStringList-to-edn (.getPrincipalsList
-                                                               arg))}
-      (seq (.getConditionsMap arg))
-        (assoc :conditions
-          (into {}
-                (map (fn [[k v]] [(keyword k) (type/Expr-to-edn v)]))
-                (.getConditionsMap arg)))
-      (.hasDescription arg) (assoc :description (.getDescription arg))
-      (seq (.getExcludedPrincipalsList arg))
-        (assoc :excludedPrincipals
-          (protobuf/ProtocolStringList-to-edn (.getExcludedPrincipalsList
-                                                arg))))))
+    (let [res (cond-> {:effect (.name (.getEffect arg)),
+                       :operation (Operation-to-edn (.getOperation arg)),
+                       :principals (protobuf/ProtocolStringList-to-edn
+                                     (.getPrincipalsList arg))}
+                (seq (.getConditionsMap arg)) (assoc :conditions
+                                                (global/keywordize-keys
+                                                  (.getConditionsMap arg)
+                                                  type/Expr-to-edn))
+                (.hasDescription arg) (assoc :description (.getDescription arg))
+                (seq (.getExcludedPrincipalsList arg))
+                  (assoc :excludedPrincipals
+                    (protobuf/ProtocolStringList-to-edn
+                      (.getExcludedPrincipalsList arg))))]
+      (global/strict! :gcp.iam-policy.v3/AccessPolicyRule res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.LiveSendRealtimeInputParameters"
    :gcp.dev/certification
-     {:base-seed 1798406292853
+     {:base-seed 1798637240549
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406292853 :standard 1798406292854 :stress 1798406292855}
+        {:smoke 1798637240549 :standard 1798637240550 :stress 1798637240551}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:18:15.354863173Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:20.590888963Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ActivityEnd :as ActivityEnd]
             [gcp.genai.types.ActivityStart :as ActivityStart]
             [gcp.genai.types.Blob :as Blob]
@@ -44,34 +45,37 @@
 
 (defn to-edn
   [^LiveSendRealtimeInputParameters arg]
-  {:post [(global/strict! :gcp.genai.types/LiveSendRealtimeInputParameters
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.activityEnd arg)) (assoc :activityEnd
-                                        (when (.isPresent (.activityEnd arg))
-                                          (ActivityEnd/to-edn
-                                            (.get (.activityEnd arg)))))
-      (.isPresent (.activityStart arg))
-        (assoc :activityStart
-          (when (.isPresent (.activityStart arg))
-            (ActivityStart/to-edn (.get (.activityStart arg)))))
-      (.isPresent (.audio arg)) (assoc :audio
-                                  (when (.isPresent (.audio arg))
-                                    (Blob/to-edn (.get (.audio arg)))))
-      (.isPresent (.audioStreamEnd arg)) (assoc :audioStreamEnd
-                                           (when (.isPresent (.audioStreamEnd
-                                                               arg))
-                                             (.get (.audioStreamEnd arg))))
-      (.isPresent (.media arg)) (assoc :media
-                                  (when (.isPresent (.media arg))
-                                    (Blob/to-edn (.get (.media arg)))))
-      (.isPresent (.text arg))
-        (assoc :text (when (.isPresent (.text arg)) (.get (.text arg))))
-      (.isPresent (.video arg)) (assoc :video
-                                  (when (.isPresent (.video arg))
-                                    (Blob/to-edn (.get (.video arg))))))))
+    (let [res
+            (cond-> {}
+              (.isPresent (.activityEnd arg))
+                (assoc :activityEnd
+                  (when (.isPresent (.activityEnd arg))
+                    (ActivityEnd/to-edn (.get (.activityEnd arg)))))
+              (.isPresent (.activityStart arg))
+                (assoc :activityStart
+                  (when (.isPresent (.activityStart arg))
+                    (ActivityStart/to-edn (.get (.activityStart arg)))))
+              (.isPresent (.audio arg)) (assoc :audio
+                                          (when (.isPresent (.audio arg))
+                                            (Blob/to-edn (.get (.audio arg)))))
+              (.isPresent (.audioStreamEnd arg))
+                (assoc :audioStreamEnd
+                  (when (.isPresent (.audioStreamEnd arg))
+                    (.get (.audioStreamEnd arg))))
+              (.isPresent (.media arg)) (assoc :media
+                                          (when (.isPresent (.media arg))
+                                            (Blob/to-edn (.get (.media arg)))))
+              (.isPresent (.text arg))
+                (assoc :text (when (.isPresent (.text arg)) (.get (.text arg))))
+              (.isPresent (.video arg)) (assoc :video
+                                          (when (.isPresent (.video arg))
+                                            (Blob/to-edn (.get (.video
+                                                                 arg))))))]
+      (global/strict! :gcp.genai.types/LiveSendRealtimeInputParameters
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

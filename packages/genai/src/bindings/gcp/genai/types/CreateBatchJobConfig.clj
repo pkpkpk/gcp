@@ -4,13 +4,14 @@
    :file-git-sha "ac0e49e187ecbda2b58d10e60161b3ab6fd24667"
    :fqcn "com.google.genai.types.CreateBatchJobConfig"
    :gcp.dev/certification
-     {:base-seed 1798406502463
+     {:base-seed 1798637243670
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406502463 :standard 1798406502464 :stress 1798406502465}
+        {:smoke 1798637243670 :standard 1798637243671 :stress 1798637243672}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:21:46.190216646Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:24.362949265Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.BatchJobDestination :as BatchJobDestination]
             [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.genai.types.WebhookConfig :as WebhookConfig]
@@ -37,24 +38,26 @@
 
 (defn to-edn
   [^CreateBatchJobConfig arg]
-  {:post [(global/strict! :gcp.genai.types/CreateBatchJobConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.dest arg)) (assoc :dest
-                                 (when (.isPresent (.dest arg))
-                                   (BatchJobDestination/to-edn (.get (.dest
-                                                                       arg)))))
-      (.isPresent (.displayName arg)) (assoc :displayName
-                                        (when (.isPresent (.displayName arg))
-                                          (.get (.displayName arg))))
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg)))))
-      (.isPresent (.webhookConfig arg))
-        (assoc :webhookConfig
-          (when (.isPresent (.webhookConfig arg))
-            (WebhookConfig/to-edn (.get (.webhookConfig arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.dest arg)) (assoc :dest
+                                           (when (.isPresent (.dest arg))
+                                             (BatchJobDestination/to-edn
+                                               (.get (.dest arg)))))
+                (.isPresent (.displayName arg)) (assoc :displayName
+                                                  (when (.isPresent
+                                                          (.displayName arg))
+                                                    (.get (.displayName arg))))
+                (.isPresent (.httpOptions arg))
+                  (assoc :httpOptions
+                    (when (.isPresent (.httpOptions arg))
+                      (HttpOptions/to-edn (.get (.httpOptions arg)))))
+                (.isPresent (.webhookConfig arg))
+                  (assoc :webhookConfig
+                    (when (.isPresent (.webhookConfig arg))
+                      (WebhookConfig/to-edn (.get (.webhookConfig arg))))))]
+      (global/strict! :gcp.genai.types/CreateBatchJobConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

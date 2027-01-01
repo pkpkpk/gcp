@@ -4,13 +4,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.DeleteBatchJobConfig"
    :gcp.dev/certification
-     {:base-seed 1798406560547
+     {:base-seed 1798637245894
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406560547 :standard 1798406560548 :stress 1798406560549}
+        {:smoke 1798637245894 :standard 1798637245895 :stress 1798637245896}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:22:42.954167952Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:25.904526868Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
   (:import [com.google.genai.types DeleteBatchJobConfig
@@ -28,13 +29,14 @@
 
 (defn to-edn
   [^DeleteBatchJobConfig arg]
-  {:post [(global/strict! :gcp.genai.types/DeleteBatchJobConfig % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.httpOptions arg)) (assoc :httpOptions
-                                        (when (.isPresent (.httpOptions arg))
-                                          (HttpOptions/to-edn
-                                            (.get (.httpOptions arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.httpOptions arg))
+                  (assoc :httpOptions
+                    (when (.isPresent (.httpOptions arg))
+                      (HttpOptions/to-edn (.get (.httpOptions arg))))))]
+      (global/strict! :gcp.genai.types/DeleteBatchJobConfig res :to-edn)
+      res)))
 
 (def schema
   [:map

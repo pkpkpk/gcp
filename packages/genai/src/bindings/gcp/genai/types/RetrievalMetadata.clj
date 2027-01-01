@@ -5,13 +5,14 @@
    :file-git-sha "cffb8e2fbe4e20be85bf0e65f049a60293133c25"
    :fqcn "com.google.genai.types.RetrievalMetadata"
    :gcp.dev/certification
-     {:base-seed 1798405823028
+     {:base-seed 1798637228525
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405823028 :standard 1798405823029 :stress 1798405823030}
+        {:smoke 1798637228525 :standard 1798637228526 :stress 1798637228527}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:10:25.316063909Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:08.540195424Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn float get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types RetrievalMetadata
             RetrievalMetadata$Builder]))
@@ -30,13 +31,14 @@
 
 (defn to-edn
   [^RetrievalMetadata arg]
-  {:post [(global/strict! :gcp.genai.types/RetrievalMetadata % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.googleSearchDynamicRetrievalScore arg))
-        (assoc :googleSearchDynamicRetrievalScore
-          (when (.isPresent (.googleSearchDynamicRetrievalScore arg))
-            (.get (.googleSearchDynamicRetrievalScore arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.googleSearchDynamicRetrievalScore arg))
+                  (assoc :googleSearchDynamicRetrievalScore
+                    (when (.isPresent (.googleSearchDynamicRetrievalScore arg))
+                      (.get (.googleSearchDynamicRetrievalScore arg)))))]
+      (global/strict! :gcp.genai.types/RetrievalMetadata res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -5,13 +5,16 @@
    :file-git-sha "3ece96405896145d50509b549580389cd8a3503a"
    :fqcn "com.google.cloud.tasks.v2.BatchDeleteTasksRequest"
    :gcp.dev/certification
-     {:base-seed 1798409828429
+     {:base-seed 1798637273850
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798409828429 :standard 1798409828430 :stress 1798409828431}
+        {:smoke 1798637273850 :standard 1798637273851 :stress 1798637273852}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:17:12.000619657Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:53.865306525Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq some->> some?
+                   when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.tasks.v2 BatchDeleteTasksRequest
@@ -32,13 +35,15 @@
 
 (defn to-edn
   [^BatchDeleteTasksRequest arg]
-  {:post [(global/strict! :gcp.tasks.v2/BatchDeleteTasksRequest % :to-edn)]}
   (when arg
-    (cond-> {:names (protobuf/ProtocolStringList-to-edn (.getNamesList arg)),
-             :parent (.getParent arg)}
-      (some->> (.getRequestId arg)
-               (not= ""))
-        (assoc :requestId (.getRequestId arg)))))
+    (let [res (cond-> {:names (protobuf/ProtocolStringList-to-edn (.getNamesList
+                                                                    arg)),
+                       :parent (.getParent arg)}
+                (some->> (.getRequestId arg)
+                         (not= ""))
+                  (assoc :requestId (.getRequestId arg)))]
+      (global/strict! :gcp.tasks.v2/BatchDeleteTasksRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

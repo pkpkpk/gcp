@@ -5,13 +5,15 @@
    :file-git-sha "c00afaf6b4b30e27ee82a8e04e548a0b8212d85c"
    :fqcn "com.google.genai.types.ComputerUse"
    :gcp.dev/certification
-     {:base-seed 1798405492994
+     {:base-seed 1798637222663
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405492994 :standard 1798405492995 :stress 1798405492996}
+        {:smoke 1798637222663 :standard 1798637222664 :stress 1798637222665}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:04:55.275411450Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:02.670761139Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn fn get let mapv seq some? when])
   (:require [gcp.genai.types.Environment :as Environment]
             [gcp.genai.types.SafetyPolicy :as SafetyPolicy]
             [gcp.global :as global])
@@ -51,25 +53,27 @@
 
 (defn to-edn
   [^ComputerUse arg]
-  {:post [(global/strict! :gcp.genai.types/ComputerUse % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.disabledSafetyPolicies arg))
-        (assoc :disabledSafetyPolicies
-          (when (.isPresent (.disabledSafetyPolicies arg))
-            (mapv SafetyPolicy/to-edn (.get (.disabledSafetyPolicies arg)))))
-      (.isPresent (.enablePromptInjectionDetection arg))
-        (assoc :enablePromptInjectionDetection
-          (when (.isPresent (.enablePromptInjectionDetection arg))
-            (.get (.enablePromptInjectionDetection arg))))
-      (.isPresent (.environment arg)) (assoc :environment
-                                        (when (.isPresent (.environment arg))
-                                          (Environment/to-edn
-                                            (.get (.environment arg)))))
-      (.isPresent (.excludedPredefinedFunctions arg))
-        (assoc :excludedPredefinedFunctions
-          (when (.isPresent (.excludedPredefinedFunctions arg))
-            (seq (.get (.excludedPredefinedFunctions arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.disabledSafetyPolicies arg))
+                  (assoc :disabledSafetyPolicies
+                    (when (.isPresent (.disabledSafetyPolicies arg))
+                      (mapv SafetyPolicy/to-edn
+                        (.get (.disabledSafetyPolicies arg)))))
+                (.isPresent (.enablePromptInjectionDetection arg))
+                  (assoc :enablePromptInjectionDetection
+                    (when (.isPresent (.enablePromptInjectionDetection arg))
+                      (.get (.enablePromptInjectionDetection arg))))
+                (.isPresent (.environment arg))
+                  (assoc :environment
+                    (when (.isPresent (.environment arg))
+                      (Environment/to-edn (.get (.environment arg)))))
+                (.isPresent (.excludedPredefinedFunctions arg))
+                  (assoc :excludedPredefinedFunctions
+                    (when (.isPresent (.excludedPredefinedFunctions arg))
+                      (seq (.get (.excludedPredefinedFunctions arg))))))]
+      (global/strict! :gcp.genai.types/ComputerUse res :to-edn)
+      res)))
 
 (def schema
   [:map

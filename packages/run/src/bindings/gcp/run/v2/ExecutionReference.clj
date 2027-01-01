@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ExecutionReference"
    :gcp.dev/certification
-     {:base-seed 1798408562515
+     {:base-seed 1798637214982
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408562515 :standard 1798408562516 :stress 1798408562517}
+        {:smoke 1798637214982 :standard 1798637214983 :stress 1798637214984}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:56:05.688169514Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:54.988258960Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.cloud.run.v2 ExecutionReference
@@ -53,21 +55,24 @@
 
 (defn to-edn
   [^ExecutionReference arg]
-  {:post [(global/strict! :gcp.run.v2/ExecutionReference % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.getCompletionStatus arg) (assoc :completionStatus
-                                   (.name (.getCompletionStatus arg)))
-      (.hasCompletionTime arg) (assoc :completionTime
-                                 (protobuf/Timestamp-to-edn (.getCompletionTime
-                                                              arg)))
-      (.hasCreateTime arg) (assoc :createTime
-                             (protobuf/Timestamp-to-edn (.getCreateTime arg)))
-      (.hasDeleteTime arg) (assoc :deleteTime
-                             (protobuf/Timestamp-to-edn (.getDeleteTime arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg)))))
+    (let [res (cond-> {}
+                (.getCompletionStatus arg) (assoc :completionStatus
+                                             (.name (.getCompletionStatus arg)))
+                (.hasCompletionTime arg) (assoc :completionTime
+                                           (protobuf/Timestamp-to-edn
+                                             (.getCompletionTime arg)))
+                (.hasCreateTime arg) (assoc :createTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getCreateTime arg)))
+                (.hasDeleteTime arg) (assoc :deleteTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getDeleteTime arg)))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg)))]
+      (global/strict! :gcp.run.v2/ExecutionReference res :to-edn)
+      res)))
 
 (def schema
   [:map

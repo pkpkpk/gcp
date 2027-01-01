@@ -4,13 +4,15 @@
    :file-git-sha "9b6aa80452ca4b123ad92df10545db8bfca2e622"
    :fqcn "com.google.cloud.bigquery.JobId"
    :gcp.dev/certification
-     {:base-seed 1798404860639
+     {:base-seed 1798637190895
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404860639 :standard 1798404860640 :stress 1798404860641}
+        {:smoke 1798637190895 :standard 1798637190896 :stress 1798637190897}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:22.040799770Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:30.899397925Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery JobId JobId$Builder]))
 
@@ -28,18 +30,19 @@
 
 (defn to-edn
   [^JobId arg]
-  {:post [(global/strict! :gcp.bigquery/JobId % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getJob arg)
-               (not= ""))
-        (assoc :job (.getJob arg))
-      (some->> (.getLocation arg)
-               (not= ""))
-        (assoc :location (.getLocation arg))
-      (some->> (.getProject arg)
-               (not= ""))
-        (assoc :project (.getProject arg)))))
+    (let [res (cond-> {}
+                (some->> (.getJob arg)
+                         (not= ""))
+                  (assoc :job (.getJob arg))
+                (some->> (.getLocation arg)
+                         (not= ""))
+                  (assoc :location (.getLocation arg))
+                (some->> (.getProject arg)
+                         (not= ""))
+                  (assoc :project (.getProject arg)))]
+      (global/strict! :gcp.bigquery/JobId res :to-edn)
+      res)))
 
 (def schema
   [:map

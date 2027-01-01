@@ -4,13 +4,16 @@
    :file-git-sha "90b1e1a8b33e2f0ceedc9cdba1410c0f0053f7e8"
    :fqcn "com.google.cloud.bigquery.ForeignKey"
    :gcp.dev/certification
-     {:base-seed 1798404825907
+     {:base-seed 1798637185782
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798404825907 :standard 1798404825908 :stress 1798404825909}
+        {:smoke 1798637185782 :standard 1798637185783 :stress 1798637185784}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:53:47.297782673Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:25.789566017Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let mapv not= seq some->> some?
+                   when])
   (:require [gcp.bigquery.ColumnReference :as ColumnReference]
             [gcp.bigquery.TableId :as TableId]
             [gcp.global :as global])
@@ -34,17 +37,19 @@
 
 (defn to-edn
   [^ForeignKey arg]
-  {:post [(global/strict! :gcp.bigquery/ForeignKey % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getColumnReferences arg)) (assoc :columnReferences
-                                         (mapv ColumnReference/to-edn
-                                           (.getColumnReferences arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.getReferencedTable arg) (assoc :referencedTable
-                                  (TableId/to-edn (.getReferencedTable arg))))))
+    (let [res (cond-> {}
+                (seq (.getColumnReferences arg))
+                  (assoc :columnReferences
+                    (mapv ColumnReference/to-edn (.getColumnReferences arg)))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.getReferencedTable arg) (assoc :referencedTable
+                                            (TableId/to-edn (.getReferencedTable
+                                                              arg))))]
+      (global/strict! :gcp.bigquery/ForeignKey res :to-edn)
+      res)))
 
 (def schema
   [:map

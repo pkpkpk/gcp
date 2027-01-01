@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.UpdateRoleRequest"
    :gcp.dev/certification
-     {:base-seed 1798407092423
+     {:base-seed 1798637256629
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798407092423 :standard 1798407092424 :stress 1798407092425}
+        {:smoke 1798637256629 :standard 1798637256630 :stress 1798637256631}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:31:34.783436077Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:36.653900376Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
             [gcp.iam-admin.v1.Role :as Role])
@@ -34,15 +36,17 @@
 
 (defn to-edn
   [^UpdateRoleRequest arg]
-  {:post [(global/strict! :gcp.iam-admin.v1/UpdateRoleRequest % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (.hasRole arg) (assoc :role (Role/to-edn (.getRole arg)))
-      (.hasUpdateMask arg)
-        (assoc :updateMask (protobuf/FieldMask-to-edn (.getUpdateMask arg))))))
+    (let [res (cond-> {}
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (.hasRole arg) (assoc :role (Role/to-edn (.getRole arg)))
+                (.hasUpdateMask arg) (assoc :updateMask
+                                       (protobuf/FieldMask-to-edn
+                                         (.getUpdateMask arg))))]
+      (global/strict! :gcp.iam-admin.v1/UpdateRoleRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,14 @@
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.GroundingToolCount"
    :gcp.dev/certification
-     {:base-seed 1798405871131
+     {:base-seed 1798637229506
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405871131 :standard 1798405871132 :stress 1798405871133}
+        {:smoke 1798637229506 :standard 1798637229507 :stress 1798637229508}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:11:13.335485414Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:09.509838183Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.gaos.models.interactions.GroundingToolCountType :as
              GroundingToolCountType]
             [gcp.global :as global])
@@ -32,17 +33,19 @@
 
 (defn to-edn
   [^GroundingToolCount arg]
-  {:post [(global/strict! :gcp.genai.gaos.models.interactions/GroundingToolCount
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.count arg))
-        (assoc :count (when (.isPresent (.count arg)) (.get (.count arg))))
-      (.isPresent (.type arg)) (assoc :type
-                                 (when (.isPresent (.type arg))
-                                   (GroundingToolCountType/to-edn
-                                     (.get (.type arg))))))))
+    (let [res (cond-> {}
+                (.isPresent (.count arg)) (assoc :count
+                                            (when (.isPresent (.count arg))
+                                              (.get (.count arg))))
+                (.isPresent (.type arg)) (assoc :type
+                                           (when (.isPresent (.type arg))
+                                             (GroundingToolCountType/to-edn
+                                               (.get (.type arg))))))]
+      (global/strict! :gcp.genai.gaos.models.interactions/GroundingToolCount
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

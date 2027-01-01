@@ -5,13 +5,15 @@
    :file-git-sha "3b352c7a088e27d6f0df1976f663bce0185c40f8"
    :fqcn "com.google.cloud.logging.MetricInfo"
    :gcp.dev/certification
-     {:base-seed 1798407464318
+     {:base-seed 1798636930849
       :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :passed-stages
-        {:smoke 1798407464318 :standard 1798407464319 :stress 1798407464320}
+        {:smoke 1798636930849 :standard 1798636930850 :stress 1798636930851}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:37:46.736132358Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:22:10.855237160Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.logging MetricInfo MetricInfo$Builder]))
 
@@ -27,12 +29,13 @@
 
 (defn to-edn
   [^MetricInfo arg]
-  {:post [(global/strict! :gcp.logging/MetricInfo % :to-edn)]}
   (when arg
-    (cond-> {:filter (.getFilter arg), :name (.getName arg)}
-      (some->> (.getDescription arg)
-               (not= ""))
-        (assoc :description (.getDescription arg)))))
+    (let [res (cond-> {:filter (.getFilter arg), :name (.getName arg)}
+                (some->> (.getDescription arg)
+                         (not= ""))
+                  (assoc :description (.getDescription arg)))]
+      (global/strict! :gcp.logging/MetricInfo res :to-edn)
+      res)))
 
 (def schema
   [:map

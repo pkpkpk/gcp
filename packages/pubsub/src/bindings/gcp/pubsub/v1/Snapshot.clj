@@ -5,13 +5,16 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.Snapshot"
    :gcp.dev/certification
-     {:base-seed 1798407795571
+     {:base-seed 1798637203906
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407795571 :standard 1798407795572 :stress 1798407795573}
+        {:smoke 1798637203906 :standard 1798637203907 :stress 1798637203908}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:43:25.501538737Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:43.915076389Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= seq simple-keyword?
+                   some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf Timestamp]
@@ -27,29 +30,28 @@
       (.setExpireTime builder
                       (protobuf/Timestamp-from-edn (get arg :expireTime))))
     (when (seq (get arg :labels))
-      (.putAllLabels
-        builder
-        (into {} (map (fn [[k v]] [(name k) v])) (get arg :labels))))
+      (.putAllLabels builder (global/stringify-keys (get arg :labels))))
     (when (some? (get arg :name)) (.setName builder (get arg :name)))
     (when (some? (get arg :topic)) (.setTopic builder (get arg :topic)))
     (.build builder)))
 
 (defn to-edn
   [^Snapshot arg]
-  {:post [(global/strict! :gcp.pubsub.v1/Snapshot % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.hasExpireTime arg) (assoc :expireTime
-                             (protobuf/Timestamp-to-edn (.getExpireTime arg)))
-      (seq (.getLabelsMap arg))
-        (assoc :labels
-          (into {} (map (fn [[k v]] [(keyword k) v])) (.getLabelsMap arg)))
-      (some->> (.getName arg)
-               (not= ""))
-        (assoc :name (.getName arg))
-      (some->> (.getTopic arg)
-               (not= ""))
-        (assoc :topic (.getTopic arg)))))
+    (let [res (cond-> {}
+                (.hasExpireTime arg) (assoc :expireTime
+                                       (protobuf/Timestamp-to-edn
+                                         (.getExpireTime arg)))
+                (seq (.getLabelsMap arg))
+                  (assoc :labels (global/keywordize-keys (.getLabelsMap arg)))
+                (some->> (.getName arg)
+                         (not= ""))
+                  (assoc :name (.getName arg))
+                (some->> (.getTopic arg)
+                         (not= ""))
+                  (assoc :topic (.getTopic arg)))]
+      (global/strict! :gcp.pubsub.v1/Snapshot res :to-edn)
+      res)))
 
 (def schema
   [:map

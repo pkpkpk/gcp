@@ -4,13 +4,16 @@
    :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.pubsub.v1.SnapshotName"
    :gcp.dev/certification
-     {:base-seed 1798407522327
+     {:base-seed 1798637201460
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407522327 :standard 1798407522328 :stress 1798407522329}
+        {:smoke 1798637201460 :standard 1798637201461 :stress 1798637201462}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:38:44.898176555Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:41.467596730Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let seq simple-keyword? some?
+                   when])
   (:require [gcp.global :as global])
   (:import [com.google.pubsub.v1 SnapshotName SnapshotName$Builder]))
 
@@ -27,13 +30,13 @@
 
 (defn to-edn
   [^SnapshotName arg]
-  {:post [(global/strict! :gcp.pubsub.v1/SnapshotName % :to-edn)]}
   (when arg
-    (cond-> {:project (.getProject arg), :snapshot (.getSnapshot arg)}
-      (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
-                                       (into {}
-                                             (map (fn [[k v]] [(keyword k) v]))
-                                             (.getFieldValuesMap arg))))))
+    (let [res (cond-> {:project (.getProject arg), :snapshot (.getSnapshot arg)}
+                (seq (.getFieldValuesMap arg)) (assoc :fieldValuesMap
+                                                 (global/keywordize-keys
+                                                   (.getFieldValuesMap arg))))]
+      (global/strict! :gcp.pubsub.v1/SnapshotName res :to-edn)
+      res)))
 
 (def schema
   [:map

@@ -4,13 +4,15 @@
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.CreateInstanceRequest"
    :gcp.dev/certification
-     {:base-seed 1798408555799
+     {:base-seed 1798637214656
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798408555799 :standard 1798408555800 :stress 1798408555801}
+        {:smoke 1798637214656 :standard 1798637214657 :stress 1798637214658}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:55:58.897032410Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:54.920130384Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
             [gcp.run.v2.Instance :as Instance])
   (:import [com.google.cloud.run.v2 CreateInstanceRequest
@@ -33,14 +35,16 @@
 
 (defn to-edn
   [^CreateInstanceRequest arg]
-  {:post [(global/strict! :gcp.run.v2/CreateInstanceRequest % :to-edn)]}
   (when arg
-    (cond-> {:instance (Instance/to-edn (.getInstance arg)),
-             :parent (.getParent arg)}
-      (some->> (.getInstanceId arg)
-               (not= ""))
-        (assoc :instanceId (.getInstanceId arg))
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:instance (Instance/to-edn (.getInstance arg)),
+                       :parent (.getParent arg)}
+                (some->> (.getInstanceId arg)
+                         (not= ""))
+                  (assoc :instanceId (.getInstanceId arg))
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict! :gcp.run.v2/CreateInstanceRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

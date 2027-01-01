@@ -5,13 +5,15 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.scheduler.v1.OidcToken"
    :gcp.dev/certification
-     {:base-seed 1798408805742
+     {:base-seed 1798637263819
       :manifest "1437b3c6-d027-566e-be0c-8d9f3459a3d0"
       :passed-stages
-        {:smoke 1798408805742 :standard 1798408805743 :stress 1798408805744}
+        {:smoke 1798637263819 :standard 1798637263820 :stress 1798637263821}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:00:08.709655945Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:43.822034101Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.scheduler.v1 OidcToken OidcToken$Builder]))
 
@@ -29,15 +31,16 @@
 
 (defn to-edn
   [^OidcToken arg]
-  {:post [(global/strict! :gcp.scheduler.v1/OidcToken % :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getAudience arg)
-               (not= ""))
-        (assoc :audience (.getAudience arg))
-      (some->> (.getServiceAccountEmail arg)
-               (not= ""))
-        (assoc :serviceAccountEmail (.getServiceAccountEmail arg)))))
+    (let [res (cond-> {}
+                (some->> (.getAudience arg)
+                         (not= ""))
+                  (assoc :audience (.getAudience arg))
+                (some->> (.getServiceAccountEmail arg)
+                         (not= ""))
+                  (assoc :serviceAccountEmail (.getServiceAccountEmail arg)))]
+      (global/strict! :gcp.scheduler.v1/OidcToken res :to-edn)
+      res)))
 
 (def schema
   [:map

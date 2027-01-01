@@ -5,13 +5,15 @@
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.iam.v3.DeleteAccessPolicyRequest"
    :gcp.dev/certification
-     {:base-seed 1798407370190
+     {:base-seed 1798637261990
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798407370190 :standard 1798407370191 :stress 1798407370192}
+        {:smoke 1798637261990 :standard 1798637261991 :stress 1798637261992}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:36:12.625770931Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:41.994977893Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.v3 DeleteAccessPolicyRequest
             DeleteAccessPolicyRequest$Builder]))
@@ -31,15 +33,16 @@
 
 (defn to-edn
   [^DeleteAccessPolicyRequest arg]
-  {:post
-     [(global/strict! :gcp.iam-policy.v3/DeleteAccessPolicyRequest % :to-edn)]}
   (when arg
-    (cond-> {:name (.getName arg)}
-      (some->> (.getEtag arg)
-               (not= ""))
-        (assoc :etag (.getEtag arg))
-      (.getForce arg) (assoc :force (.getForce arg))
-      (.getValidateOnly arg) (assoc :validateOnly (.getValidateOnly arg)))))
+    (let [res (cond-> {:name (.getName arg)}
+                (some->> (.getEtag arg)
+                         (not= ""))
+                  (assoc :etag (.getEtag arg))
+                (.getForce arg) (assoc :force (.getForce arg))
+                (.getValidateOnly arg) (assoc :validateOnly
+                                         (.getValidateOnly arg)))]
+      (global/strict! :gcp.iam-policy.v3/DeleteAccessPolicyRequest res :to-edn)
+      res)))
 
 (def schema
   [:map

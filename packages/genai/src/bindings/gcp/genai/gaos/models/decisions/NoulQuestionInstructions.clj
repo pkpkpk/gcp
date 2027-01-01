@@ -5,13 +5,16 @@
    :file-git-sha "237e9a307db588cbf40d4051fdc717970b6165be"
    :fqcn "com.google.genai.gaos.models.decisions.NoulQuestionInstructions"
    :gcp.dev/certification
-     {:base-seed 1798406107351
+     {:base-seed 1798637237628
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798406107351 :standard 1798406107352 :stress 1798406107353}
+        {:smoke 1798637237628 :standard 1798637237629 :stress 1798637237630}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:15:10.235051445Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:27:17.670947040Z"}}
+  (:refer-clojure :only
+                  [and cond contains? declare defn ex-info get let map? mapv
+                   string? when])
   (:require [gcp.genai.gaos.models.decisions.DecisionInstructionContent :as
              DecisionInstructionContent]
             [gcp.global :as global])
@@ -59,27 +62,31 @@
 
 (defn to-edn
   [^NoulQuestionInstructions arg]
-  {:post [(global/strict!
-            :gcp.genai.gaos.models.decisions/NoulQuestionInstructions
-            %
-            :to-edn)]}
   (when arg
-    (cond (.isPresent (.decisionInstructionContent arg))
-            {:value (when (.isPresent (.decisionInstructionContent arg))
-                      (DecisionInstructionContent/to-edn
-                        (.get (.decisionInstructionContent arg))))}
-          (.isPresent (.arrayOfDecisionInstructionContent arg))
-            {:value (when (.isPresent (.arrayOfDecisionInstructionContent arg))
-                      (mapv DecisionInstructionContent/to-edn
-                        (.get (.arrayOfDecisionInstructionContent arg))))}
-          (.isPresent (.string arg)) {:value (when (.isPresent (.string arg))
-                                               (.get (.string arg)))}
-          :else
-            (throw
-              (clojure.core/ex-info
-                "failed to match edn for static-factory cond body"
-                {:key :gcp.genai.gaos.models.decisions/NoulQuestionInstructions,
-                 :arg arg})))))
+    (let
+      [res (cond
+             (.isPresent (.decisionInstructionContent arg))
+               {:value (when (.isPresent (.decisionInstructionContent arg))
+                         (DecisionInstructionContent/to-edn
+                           (.get (.decisionInstructionContent arg))))}
+             (.isPresent (.arrayOfDecisionInstructionContent arg))
+               {:value (when (.isPresent (.arrayOfDecisionInstructionContent
+                                           arg))
+                         (mapv DecisionInstructionContent/to-edn
+                           (.get (.arrayOfDecisionInstructionContent arg))))}
+             (.isPresent (.string arg)) {:value (when (.isPresent (.string arg))
+                                                  (.get (.string arg)))}
+             :else
+               (throw
+                 (clojure.core/ex-info
+                   "failed to match edn for static-factory cond body"
+                   {:key
+                      :gcp.genai.gaos.models.decisions/NoulQuestionInstructions,
+                    :arg arg})))]
+      (global/strict! :gcp.genai.gaos.models.decisions/NoulQuestionInstructions
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:or

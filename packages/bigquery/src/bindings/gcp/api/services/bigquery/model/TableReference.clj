@@ -5,13 +5,15 @@
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.TableReference"
    :gcp.dev/certification
-     {:base-seed 1798404894846
+     {:base-seed 1798637194351
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798404894846 :standard 1798404894847 :stress 1798404894848}
+        {:smoke 1798637194351 :standard 1798637194352 :stress 1798637194353}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T20:54:56.282285049Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:34.355195398Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model TableReference]))
 
@@ -28,20 +30,21 @@
 
 (defn to-edn
   [^TableReference arg]
-  {:post [(global/strict! :gcp.api.services.bigquery.model/TableReference
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (some->> (.getDatasetId arg)
-               (not= ""))
-        (assoc :datasetId (.getDatasetId arg))
-      (some->> (.getProjectId arg)
-               (not= ""))
-        (assoc :projectId (.getProjectId arg))
-      (some->> (.getTableId arg)
-               (not= ""))
-        (assoc :tableId (.getTableId arg)))))
+    (let [res (cond-> {}
+                (some->> (.getDatasetId arg)
+                         (not= ""))
+                  (assoc :datasetId (.getDatasetId arg))
+                (some->> (.getProjectId arg)
+                         (not= ""))
+                  (assoc :projectId (.getProjectId arg))
+                (some->> (.getTableId arg)
+                         (not= ""))
+                  (assoc :tableId (.getTableId arg)))]
+      (global/strict! :gcp.api.services.bigquery.model/TableReference
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

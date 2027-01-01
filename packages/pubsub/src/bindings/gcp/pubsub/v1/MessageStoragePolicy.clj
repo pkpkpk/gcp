@@ -5,13 +5,14 @@
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.MessageStoragePolicy"
    :gcp.dev/certification
-     {:base-seed 1798407567126
+     {:base-seed 1798637202174
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798407567126 :standard 1798407567127 :stress 1798407567128}
+        {:smoke 1798637202174 :standard 1798637202175 :stress 1798637202176}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:39:29.708798471Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:42.183972733Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
   (:import [com.google.protobuf ProtocolStringList]
@@ -36,15 +37,16 @@
 
 (defn to-edn
   [^MessageStoragePolicy arg]
-  {:post [(global/strict! :gcp.pubsub.v1/MessageStoragePolicy % :to-edn)]}
   (when arg
-    (cond-> {}
-      (seq (.getAllowedPersistenceRegionsList arg))
-        (assoc :allowedPersistenceRegions
-          (protobuf/ProtocolStringList-to-edn (.getAllowedPersistenceRegionsList
-                                                arg)))
-      (.getEnforceInTransit arg) (assoc :enforceInTransit
-                                   (.getEnforceInTransit arg)))))
+    (let [res (cond-> {}
+                (seq (.getAllowedPersistenceRegionsList arg))
+                  (assoc :allowedPersistenceRegions
+                    (protobuf/ProtocolStringList-to-edn
+                      (.getAllowedPersistenceRegionsList arg)))
+                (.getEnforceInTransit arg) (assoc :enforceInTransit
+                                             (.getEnforceInTransit arg)))]
+      (global/strict! :gcp.pubsub.v1/MessageStoragePolicy res :to-edn)
+      res)))
 
 (def schema
   [:map

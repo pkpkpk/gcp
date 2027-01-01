@@ -4,13 +4,15 @@
    :file-git-sha "b30df9103075fc9fef1b9d0247288d924541af1d"
    :fqcn "com.google.cloud.storage.multipartupload.model.MultipartUpload"
    :gcp.dev/certification
-     {:base-seed 1798410549718
+     {:base-seed 1798637120303
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798410549718 :standard 1798410549719 :stress 1798410549720}
+        {:smoke 1798637120303 :standard 1798637120304 :stress 1798637120305}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T22:29:12.956480232Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:25:20.320347999Z"}}
+  (:refer-clojure :only
+                  [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage StorageClass]
            [com.google.cloud.storage.multipartupload.model MultipartUpload
@@ -34,19 +36,21 @@
 
 (defn to-edn
   [^MultipartUpload arg]
-  {:post [(global/strict! :gcp.storage.multipartupload.model/MultipartUpload
-                          %
-                          :to-edn)]}
   (when arg
-    (cond-> {}
-      (.initiated arg) (assoc :initiated (.initiated arg))
-      (some->> (.key arg)
-               (not= ""))
-        (assoc :key (.key arg))
-      (.storageClass arg) (assoc :storageClass (.name (.storageClass arg)))
-      (some->> (.uploadId arg)
-               (not= ""))
-        (assoc :uploadId (.uploadId arg)))))
+    (let [res (cond-> {}
+                (.initiated arg) (assoc :initiated (.initiated arg))
+                (some->> (.key arg)
+                         (not= ""))
+                  (assoc :key (.key arg))
+                (.storageClass arg) (assoc :storageClass
+                                      (.name (.storageClass arg)))
+                (some->> (.uploadId arg)
+                         (not= ""))
+                  (assoc :uploadId (.uploadId arg)))]
+      (global/strict! :gcp.storage.multipartupload.model/MultipartUpload
+                      res
+                      :to-edn)
+      res)))
 
 (def schema
   [:map

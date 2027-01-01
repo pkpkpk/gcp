@@ -5,13 +5,14 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.VertexAISearchDataStoreSpec"
    :gcp.dev/certification
-     {:base-seed 1798405279825
+     {:base-seed 1798637219765
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798405279825 :standard 1798405279826 :stress 1798405279827}
+        {:smoke 1798637219765 :standard 1798637219766 :stress 1798637219767}
       :protocol-hash
-        "d7f465afe14d283333d0b500bc76bec60270d776c51cc012968b75af9ed60136"
-      :timestamp "2026-12-27T21:01:22.295523883Z"}}
+        "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
+      :timestamp "2026-12-30T13:26:59.769221141Z"}}
+  (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types VertexAISearchDataStoreSpec
             VertexAISearchDataStoreSpec$Builder]))
@@ -29,16 +30,17 @@
 
 (defn to-edn
   [^VertexAISearchDataStoreSpec arg]
-  {:post
-     [(global/strict! :gcp.genai.types/VertexAISearchDataStoreSpec % :to-edn)]}
   (when arg
-    (cond-> {}
-      (.isPresent (.dataStore arg)) (assoc :dataStore
-                                      (when (.isPresent (.dataStore arg))
-                                        (.get (.dataStore arg))))
-      (.isPresent (.filter arg)) (assoc :filter
-                                   (when (.isPresent (.filter arg))
-                                     (.get (.filter arg)))))))
+    (let [res (cond-> {}
+                (.isPresent (.dataStore arg)) (assoc :dataStore
+                                                (when (.isPresent (.dataStore
+                                                                    arg))
+                                                  (.get (.dataStore arg))))
+                (.isPresent (.filter arg)) (assoc :filter
+                                             (when (.isPresent (.filter arg))
+                                               (.get (.filter arg)))))]
+      (global/strict! :gcp.genai.types/VertexAISearchDataStoreSpec res :to-edn)
+      res)))
 
 (def schema
   [:map
