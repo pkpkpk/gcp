@@ -403,32 +403,29 @@
       [:map :scalar
        (:or :scalar :generic)] (let [K (second parameter-type)]
                                  (if (= K 'java.lang.String)
-                                   `(~'into {} (~'map (~'fn [[~'k ~'v]] [(~'name ~'k) ~'v])) ~arg)
+                                   (list 'global/stringify-keys arg)
                                    arg))
       [:map :native :scalar] arg
       [:list [:map :scalar :scalar]]
       (if (= 'java.lang.String (get-in parameter-type [1 1]))
-        `(~'mapv (~'fn [~'m] (~'into {} (~'map (~'fn [[~'k ~'v]] [(~'name ~'k) ~'v])) ~'m)) ~arg)
+        (list 'mapv 'global/stringify-keys arg)
         (list 'seq arg))
 
       [:map :scalar (:or :peer :foreign :custom :support :self :nested :sibling)] (let [[_ key-type element-type] parameter-type
                                                                                         [_ _ element-category] type-category
-                                                                                        from-edn (resolve-from-edn-var deps element-category element-type)
-                                                                                        k  (if (= key-type 'java.lang.String)
-                                                                                             (list 'name 'k)
-                                                                                             'k)]
-                                                                                    `(~'into {} (~'map (~'fn [[~'k ~'v]] [~k ~(list from-edn 'v)])) ~arg))
+                                                                                        from-edn (resolve-from-edn-var deps element-category element-type)]
+                                                                                    (if (= key-type 'java.lang.String)
+                                                                                      (list 'global/stringify-keys arg from-edn)
+                                                                                      (list 'update-vals arg from-edn)))
 
       [:map :scalar
        [(:or :array :list :set)
         (:or :peer :foreign :nested :sibling :custom :support :self)]] (let [[_ key-type [_ element-type]] parameter-type
                                                                              [_ _ [_ element-category]] type-category
-                                                                             from-edn (resolve-from-edn-var deps element-category element-type)
-                                                                             ls (list 'mapv from-edn 'v)
-                                                                             k  (if (= key-type 'java.lang.String)
-                                                                                  (list 'name 'k)
-                                                                                  'k)]
-                                                                         `(~'into {} (~'map (~'fn [[~'k ~'v]] [~k ~ls])) ~arg))
+                                                                             from-edn (resolve-from-edn-var deps element-category element-type)]
+                                                                         (if (= key-type 'java.lang.String)
+                                                                           (list 'global/stringify-keys arg (list 'partial 'mapv from-edn))
+                                                                           (list 'update-vals arg (list 'partial 'mapv from-edn))))
 
       [:optional (:or :peer :foreign :nested :sibling :custom :support)] (let [[_ element-type] parameter-type
                                                                                [_ element-category] type-category
@@ -493,7 +490,7 @@
    (assert (symbol? parameter-type))
    (case type-category
      :self (self-to-edn-sym parameter-type)
-     :enum '.name
+     :enum (symbol (str (short-java-name parameter-type) "/.name"))
      :peer (peer-to-edn (get-in deps [:peer-mappings parameter-type]))
      :foreign (foreign-to-edn (get (:foreign-mappings deps) parameter-type) parameter-type)
      (:nested :sibling) (symbol (nested-to-edn parameter-type))
@@ -539,7 +536,8 @@
       [:foreign :generic] (let [binding-ns (get (:foreign-mappings deps) (first returnType))]
                             (invoke-foreign-to-edn binding-ns (first returnType) extraction))
 
-      [(:or :array :list :set :iterable) :enum] (let [to-edn '(fn [e] (.name e))
+      [(:or :array :list :set :iterable) :enum] (let [[_ element-type] returnType
+                                                      to-edn (symbol (str (short-java-name element-type) "/.name"))
                                                       ls     (list 'mapv to-edn extraction)]
                                                   (if (= :set (first type-category))
                                                     (list 'into #{} ls)
@@ -555,35 +553,36 @@
                                                                          ls))
 
       [:map :scalar (:or :scalar :generic)] (if (= (second returnType) 'java.lang.String)
-                                              `(~'into {} (~'map (~'fn [[~'k ~'v]] [(~'keyword ~'k) ~'v])) ~extraction)
-                                              ~extraction)
+                                              (list 'global/keywordize-keys extraction)
+                                              extraction)
       [:map :native :scalar] extraction
       [:list [:map :scalar :scalar]]
       (if (= 'java.lang.String (get-in returnType [1 1]))
-        `(~'mapv (~'fn [~'m] (~'into {} (~'map (~'fn [[~'k ~'v]] [(~'keyword ~'k) ~'v])) ~'m)) ~extraction)
+        (list 'mapv 'global/keywordize-keys extraction)
         (list 'seq extraction))
 
       [:map :scalar
        (:or :custom :support :peer :foreign :nested :sibling :self)] (let [[_ key-type element-type] returnType
                                                                            [_ _ element-category] type-category
-                                                                           to-edn (resolve-to-edn-var deps element-category element-type)
-                                                                           k      (if (= key-type 'java.lang.String)
-                                                                                    (list 'keyword 'k)
-                                                                                    'k)]
-                                                                       `(~'into {} (~'map (~'fn [[~'k ~'v]] [~k (~to-edn ~'v)])) ~extraction))
+                                                                           to-edn (resolve-to-edn-var deps element-category element-type)]
+                                                                       (if (= key-type 'java.lang.String)
+                                                                         (list 'global/keywordize-keys extraction to-edn)
+                                                                         `(~'into {} (~'map (~'fn [[~'k ~'v]] [~'k (~to-edn ~'v)])) ~extraction)))
 
       [:map :scalar
        [(:or :array :list :set)
         (:or :custom :support :peer :foreign :nested :sibling :self)]] (let [[_ key-type [_ element-type]] returnType
                                                                              [_ _ [_ element-category]] type-category
-                                                                             to-edn (resolve-to-edn-var deps element-category element-type)
-                                                                             ls     (if (= :set (get-in type-category [2 0]))
+                                                                             to-edn (resolve-to-edn-var deps element-category element-type)]
+                                                                         (if (= key-type 'java.lang.String)
+                                                                           (let [vf (if (= :set (get-in type-category [2 0]))
+                                                                                      (list 'partial 'into #{} (list 'map to-edn))
+                                                                                      (list 'partial 'mapv to-edn))]
+                                                                             (list 'global/keywordize-keys extraction vf))
+                                                                           (let [ls (if (= :set (get-in type-category [2 0]))
                                                                                       (list 'into #{} (list 'mapv to-edn 'v))
-                                                                                      (list 'mapv to-edn 'v))
-                                                                             k      (if (= key-type 'java.lang.String)
-                                                                                      (list 'keyword 'k)
-                                                                                      'k)]
-                                                                         `(~'into {} (~'map (~'fn [[~'k ~'v]] [~k ~ls])) ~extraction))
+                                                                                      (list 'mapv to-edn 'v))]
+                                                                             `(~'into {} (~'map (~'fn [[~'k ~'v]] [~'k ~ls])) ~extraction))))
 
       [:optional _]
       (let [inner-expr (resolve-expr (second returnType) (list '.get extraction))]
@@ -1841,10 +1840,79 @@
      acc
      (:nested node))))
 
+(def ^:private clojure-core-publics
+  (set (keys (ns-publics 'clojure.core))))
+
+(defn- defined-var-syms
+  "Collects top-level var names defined/declared in forms so they are never referred from clojure.core."
+  [forms]
+  (let [strip-tag (fn [sym]
+                    (let [s (name sym)]
+                      (symbol (first (string/split s #"__(?:ARG)?TAG__")))))]
+    (reduce
+      (fn [acc form]
+        (if (seq? form)
+          (case (first form)
+            (def defn) (if (symbol? (second form))
+                         (conj acc (strip-tag (second form)))
+                         acc)
+            declare    (into acc (filter symbol? (rest form)))
+            do         (into acc (defined-var-syms (rest form)))
+            acc)
+          acc))
+      #{}
+      forms)))
+
+(defn- collect-core-refers
+  "Walks unquoted body forms and returns a sorted vector of `clojure.core` public
+   symbols actually referenced, excluding locally defined top-level vars.
+   Includes `fn` when a Java qualified method value (e.g. `Enum/.name`, `Foo/valueOf`)
+   appears in value position, since Clojure's compiler synthesizes `(fn ...)` in `*ns*`."
+  [forms]
+  (let [excluded (defined-var-syms forms)
+        found    (transient #{})
+        walk!    (fn walk! [x value-pos?]
+                   (cond
+                     (and (seq? x) (= 'quote (first x))) nil
+
+                     (symbol? x)
+                     (cond
+                       (and (simple-symbol? x)
+                            (contains? clojure-core-publics x)
+                            (not (contains? excluded x)))
+                       (conj! found x)
+
+                       (and value-pos?
+                            (qualified-symbol? x)
+                            (or (string/starts-with? (name x) ".")
+                                (= "valueOf" (name x))
+                                (= "new" (name x)))
+                            (not (contains? excluded 'fn)))
+                       (conj! found 'fn))
+
+                     (seq? x)
+                     (when (seq x)
+                       (walk! (first x) false)
+                       (doseq [elem (rest x)]
+                         (walk! elem true)))
+
+                     (map? x)
+                     (doseq [[k v] x]
+                       (walk! k true)
+                       (walk! v true))
+
+                     (coll? x)
+                     (doseq [elem x]
+                       (walk! elem true))))]
+    (doseq [form forms]
+      (walk! form false))
+    (vec (sort (persistent! found)))))
+
 (defn emit-ns-form
-  ([node] (emit-ns-form node nil))
+  ([node] (emit-ns-form node nil nil))
+  ([node metadata] (emit-ns-form node metadata nil))
   ([{:keys [nested] :as node
-     {:keys [custom-mappings peer-mappings foreign-mappings]} :deps} metadata]
+     {:keys [custom-mappings peer-mappings foreign-mappings]} :deps} metadata core-refers]
    (when-not (contains? node :require-types)
      (throw (ex-info "Missing :require-types in node during emission"
                      {:fqcn (:fqcn node) :category (:category node)})))
@@ -1877,6 +1945,8 @@
                           (:require-types node))]
      `(~'ns ~(:gcp/ns node)
         ~metadata
+        ~@(when (some? core-refers)
+            [`(:refer-clojure :only ~(vec core-refers))])
         (:require ~@requires)
         ~@(when (seq imports) [`(:import ~@imports)])))))
 
@@ -1888,7 +1958,6 @@
    (assert (contains? shared/categories category))
    (assert (symbol? (:gcp/ns node)))
    (let [metadata          (merge (select-keys node [:fqcn :file-git-sha]) metadata)
-         ns-form           (emit-ns-form node metadata)
          ;; TODO can remove this if nested is emitted in dependency order
          declare-form      (when-not (= :client category)
                              (when-some [declarations (not-empty (collect-declarations node))]
@@ -1899,9 +1968,12 @@
          schema            (emit-schema node)
          registry-entries  (collect-registry-entries node)
          registry-map      (into (sorted-map) registry-entries)
-         registry-form     `(~'global/include-registry! ~(name (:gcp/ns node)) ~registry-map )
-         forms             (into [ns-form declare-form] nested-forms)]
-     (remove nil? (conj forms from-edn to-edn schema registry-form)))))
+         registry-form     `(~'global/include-registry! ~(name (:gcp/ns node)) ~registry-map)
+         body-forms        (remove nil? (conj (into [declare-form] nested-forms)
+                                              from-edn to-edn schema registry-form))
+         core-refers       (collect-core-refers body-forms)
+         ns-form           (emit-ns-form node metadata core-refers)]
+     (cons ns-form body-forms))))
 
 (defn emit-to-string
   "Compiles a class node into a formatted string.
