@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.auth
+(ns ^:no-doc gcp.foreign.com.google.auth
   (:require [gcp.global :as g])
   (:import (com.google.auth Credentials ServiceAccountSigner)
            (com.google.auth.oauth2 GoogleCredentials)))

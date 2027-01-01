@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.api.gax.httpjson.longrunning
+(ns ^:no-doc gcp.foreign.com.google.api.gax.httpjson.longrunning
   {:doc "Foreign bindings for com.google.api.gax.httpjson.longrunning"
    :gcp.dev/certification
    {:OperationsClient

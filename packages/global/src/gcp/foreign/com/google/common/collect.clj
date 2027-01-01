@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.common.collect
+(ns ^:no-doc gcp.foreign.com.google.common.collect
   {:gcp.dev/certification
    {:ImmutableList
       {:protocol-hash

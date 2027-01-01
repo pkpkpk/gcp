@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.type
+(ns ^:no-doc gcp.foreign.com.google.type
   (:require
    [gcp.foreign.com.google.protobuf :as protobuf]
    [gcp.global :as g])

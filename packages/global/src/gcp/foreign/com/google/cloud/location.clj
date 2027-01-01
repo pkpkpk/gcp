@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.cloud.location
+(ns ^:no-doc gcp.foreign.com.google.cloud.location
   {:gcp.dev/certification
    {:GetLocationRequest
       {:protocol-hash

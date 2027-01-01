@@ -100,7 +100,8 @@
   (let [package-root (:package-root pkg)
         project-deps (-> (:deps deps-map)
                          (dissoc 'gcp/global)
-                         (assoc (:lib reg/global) {:mvn/version global-version}))
+                         (assoc (:lib reg/global) {:mvn/version global-version}
+                                'org.clojure/clojure {:mvn/version "1.12.0"}))
         project (assoc deps-map :deps project-deps)
         basis (b/create-basis {:project project :dir (.getPath package-root)})
         src-dirs (mapv #(.getPath (io/file package-root %)) (:paths project))

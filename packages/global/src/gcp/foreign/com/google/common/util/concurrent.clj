@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.common.util.concurrent
+(ns ^:no-doc gcp.foreign.com.google.common.util.concurrent
   {:gcp.dev/certification
    {:ListenableFuture
     {:protocol-hash "1ec16a37154e80b37dbcfd68e59d7713ceface2ff37cdc88c258cded7134034c"

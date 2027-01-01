@@ -1,5 +1,5 @@
 ```clojure
-(ns gcp.foreign.com.google.cloud
+(ns ^:no-doc gcp.foreign.com.google.cloud
   (:require [gcp.global :as g]
             [gcp.foreign.com.google.api :as api]
             [gcp.foreign.com.google.protobuf :as protobuf])

@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.api.gax.longrunning
+(ns ^:no-doc gcp.foreign.com.google.api.gax.longrunning
   {:gcp.dev/certification
    {:OperationFuture
     {:protocol-hash "1ec16a37154e80b37dbcfd68e59d7713ceface2ff37cdc88c258cded7134034c"

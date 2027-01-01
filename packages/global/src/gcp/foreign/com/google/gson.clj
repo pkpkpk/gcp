@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.gson
+(ns ^:no-doc gcp.foreign.com.google.gson
   (:require [gcp.global :as global]
             [malli.core :as m])
   (:import (com.google.gson JsonObject JsonParser)))

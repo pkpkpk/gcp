@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.api.gax.retrying
+(ns ^:no-doc gcp.foreign.com.google.api.gax.retrying
   (:require [gcp.global :as g])
   (:import (java.time Duration)
            (com.google.api.gax.retrying RetrySettings RetrySettings$Builder ResultRetryAlgorithm)

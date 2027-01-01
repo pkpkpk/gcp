@@ -1,4 +1,4 @@
-(ns gcp.foreign.io.opentelemetry.api.common
+(ns ^:no-doc gcp.foreign.io.opentelemetry.api.common
  {:gcp.dev/certification
    {:Attributes
       {:base-seed 1767754205947

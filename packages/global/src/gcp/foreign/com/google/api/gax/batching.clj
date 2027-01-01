@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.api.gax.batching
+(ns ^:no-doc gcp.foreign.com.google.api.gax.batching
   (:require [gcp.global :as g])
   (:import (com.google.api.gax.batching BatchingSettings BatchingSettings$Builder FlowControlSettings FlowControlSettings$Builder FlowController$LimitExceededBehavior)
            (java.time Duration)))

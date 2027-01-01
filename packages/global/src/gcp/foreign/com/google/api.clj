@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.api
+(ns ^:no-doc gcp.foreign.com.google.api
   (:require [gcp.global :as global]
             [gcp.foreign.com.google.protobuf :as protobuf])
   (:import (com.google.api HttpBody MetricDescriptor MonitoredResource MonitoredResourceDescriptor LabelDescriptor LabelDescriptor$ValueType)))

@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.protobuf
+(ns ^:no-doc gcp.foreign.com.google.protobuf
   (:require [gcp.global :as g])
   (:import
     (com.google.protobuf Any ByteString Duration FieldMask ListValue NullValue ProtocolStringList Struct Timestamp Value LazyStringArrayList)

@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.api.resourcenames
+(ns ^:no-doc gcp.foreign.com.google.api.resourcenames
   {:gcp.dev/certification
    {:ResourceName
       {:protocol-hash

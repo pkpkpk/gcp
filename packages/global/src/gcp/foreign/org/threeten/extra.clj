@@ -1,4 +1,4 @@
-(ns gcp.foreign.org.threeten.extra
+(ns ^:no-doc gcp.foreign.org.threeten.extra
   {:gcp.dev/certification
    {:PeriodDuration
       {:protocol-hash

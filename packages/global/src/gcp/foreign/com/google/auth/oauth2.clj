@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.auth.oauth2
+(ns ^:no-doc gcp.foreign.com.google.auth.oauth2
   {:doc "Foreign bindings for com.google.auth.oauth2"}
   (:require
     [gcp.global :as g])

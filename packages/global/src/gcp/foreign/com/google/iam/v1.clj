@@ -1,4 +1,4 @@
-(ns gcp.foreign.com.google.iam.v1
+(ns ^:no-doc gcp.foreign.com.google.iam.v1
   {:gcp.dev/certification
    {:GetIamPolicyRequest
       {:protocol-hash
