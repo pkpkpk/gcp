@@ -8,11 +8,13 @@
     [malli.registry :as mr]
     [malli.util :as mu])
   (:import
-    (clojure.lang ExceptionInfo IBlockingDeref IDeref IPending)
+    (clojure.lang ExceptionInfo IBlockingDeref IDeref IKVReduce IPending)
+    (java.lang AutoCloseable)
     (java.lang.ref SoftReference)
     (java.lang.reflect Field InvocationTargetException Method Modifier)
     (java.net URLEncoder)
     (java.time LocalTime LocalDate LocalDateTime OffsetDateTime Duration)
+    (java.util Map Map$Entry)
     (java.util.concurrent Future TimeUnit TimeoutException)
     (org.threeten.extra PeriodDuration)))
 
@@ -206,6 +208,42 @@
                      (-> key :gcp/key)
                      (throw (Exception. (str "invalid schema key: " (pr-str key)))))]
      (get reg-map key))))
+
+(defn assoc-map-schema
+  "Pure-EDN equivalent of `(m/form (gu/assoc schema k v ...))` for `:map` schemas.
+   Resolves keyword registry references via `get-schema` without compiling Malli
+   schemas or loading `sci.core`. Preserves map-level properties, entry ordering,
+   and existing entry properties (e.g. `:getter-doc`, `:setter-doc`)."
+  [schema-or-key & kvs]
+  (assert (and (seq kvs) (even? (count kvs)))
+          "assoc-map-schema requires one or more key/schema pairs")
+  (let [base (if (keyword? schema-or-key)
+               (or (get-schema schema-or-key)
+                   (throw (ex-info (str "Schema not found in registry: " schema-or-key)
+                                   {:schema schema-or-key})))
+               schema-or-key)]
+    (when-not (and (vector? base) (= :map (first base)))
+      (throw (ex-info (str "assoc-map-schema requires a :map schema vector, got: " (pr-str (first base)))
+                      {:schema-or-key schema-or-key :base base})))
+    (let [has-props? (map? (second base))
+          header     (if has-props? [(first base) (second base)] [(first base)])
+          entries    (vec (subvec base (if has-props? 2 1)))
+          updated    (reduce
+                       (fn [es [k new-schema]]
+                         (let [idx (loop [i 0]
+                                     (cond
+                                       (>= i (count es)) nil
+                                       (= k (first (nth es i))) i
+                                       :else (recur (inc i))))]
+                           (if (some? idx)
+                             (let [entry (nth es idx)]
+                               (assoc es idx (if (= 3 (count entry))
+                                               [k (second entry) new-schema]
+                                               [k new-schema])))
+                             (conj es [k new-schema]))))
+                       entries
+                       (partition 2 kvs))]
+      (into header updated))))
 
 (defn- schema-key?
   "Returns true if k is a keyword shaped like :gcp.vertexai.v1.api/Schema.
@@ -813,6 +851,110 @@
     (sequential? v) (vec v)
     :else [v]))
 
+(defn stringify-keys
+  "Returns a persistent map with string keys (via `name` for non-string keys).
+   Optional `vf` transforms each value. Handles Clojure persistent maps (`IKVReduce`),
+   Java `java.util.Map` instances, `nil` (returns `{}`), and seqs of `[k v]` pairs
+   without allocating intermediate lazy seqs or pair vectors."
+  ([m]
+   (cond
+     (nil? m) {}
+     (and (map? m) (instance? IKVReduce m))
+     (persistent!
+       (reduce-kv (fn [acc k v]
+                    (assoc! acc (if (string? k) k (name k)) v))
+                  (transient {})
+                  m))
+     (instance? Map m)
+     (let [it (.iterator (.entrySet ^Map m))]
+       (loop [acc (transient {})]
+         (if (.hasNext it)
+           (let [^Map$Entry e (.next it)
+                 k (.getKey e)]
+             (recur (assoc! acc (if (string? k) k (name k)) (.getValue e))))
+           (persistent! acc))))
+     :else
+     (persistent!
+       (reduce (fn [acc [k v]]
+                 (assoc! acc (if (string? k) k (name k)) v))
+               (transient {})
+               m))))
+  ([m vf]
+   (cond
+     (nil? m) {}
+     (and (map? m) (instance? IKVReduce m))
+     (persistent!
+       (reduce-kv (fn [acc k v]
+                    (assoc! acc (if (string? k) k (name k)) (vf v)))
+                  (transient {})
+                  m))
+     (instance? Map m)
+     (let [it (.iterator (.entrySet ^Map m))]
+       (loop [acc (transient {})]
+         (if (.hasNext it)
+           (let [^Map$Entry e (.next it)
+                 k (.getKey e)]
+             (recur (assoc! acc (if (string? k) k (name k)) (vf (.getValue e)))))
+           (persistent! acc))))
+     :else
+     (persistent!
+       (reduce (fn [acc [k v]]
+                 (assoc! acc (if (string? k) k (name k)) (vf v)))
+               (transient {})
+               m)))))
+
+(defn keywordize-keys
+  "Returns a persistent map with keyword keys (via `keyword` for non-keyword keys).
+   Optional `vf` transforms each value. Handles Clojure persistent maps (`IKVReduce`),
+   Java `java.util.Map` instances, `nil` (returns `{}`), and seqs of `[k v]` pairs
+   without allocating intermediate lazy seqs or pair vectors."
+  ([m]
+   (cond
+     (nil? m) {}
+     (and (map? m) (instance? IKVReduce m))
+     (persistent!
+       (reduce-kv (fn [acc k v]
+                    (assoc! acc (if (keyword? k) k (keyword k)) v))
+                  (transient {})
+                  m))
+     (instance? Map m)
+     (let [it (.iterator (.entrySet ^Map m))]
+       (loop [acc (transient {})]
+         (if (.hasNext it)
+           (let [^Map$Entry e (.next it)
+                 k (.getKey e)]
+             (recur (assoc! acc (if (keyword? k) k (keyword k)) (.getValue e))))
+           (persistent! acc))))
+     :else
+     (persistent!
+       (reduce (fn [acc [k v]]
+                 (assoc! acc (if (keyword? k) k (keyword k)) v))
+               (transient {})
+               m))))
+  ([m vf]
+   (cond
+     (nil? m) {}
+     (and (map? m) (instance? IKVReduce m))
+     (persistent!
+       (reduce-kv (fn [acc k v]
+                    (assoc! acc (if (keyword? k) k (keyword k)) (vf v)))
+                  (transient {})
+                  m))
+     (instance? Map m)
+     (let [it (.iterator (.entrySet ^Map m))]
+       (loop [acc (transient {})]
+         (if (.hasNext it)
+           (let [^Map$Entry e (.next it)
+                 k (.getKey e)]
+             (recur (assoc! acc (if (keyword? k) k (keyword k)) (vf (.getValue e)))))
+           (persistent! acc))))
+     :else
+     (persistent!
+       (reduce (fn [acc [k v]]
+                 (assoc! acc (if (keyword? k) k (keyword k)) (vf v)))
+               (transient {})
+               m)))))
+
 (defn get-private-field
   [obj field-name]
   (loop [clazz (class obj)]
@@ -857,23 +999,11 @@
       :schema-count (count (get-all-schemas))
       :class-count (count @*classes)}))
 
-#!----------------------------------------------------------------------------------------------------------------------
-#! Wrapped GAX OperationFuture (zero compile-time GAX dependency)
-
-(defprotocol IOperationFuture
-  "Protocol for accessing long-running operation handles and EDN-converted metadata
-   from wrapped GAX OperationFuture instances without a compile-time GAX dependency."
-  (operation-future [this] "Returns the underlying Java OperationFuture (or Future).")
-  (operation-name [this] "Returns the long-running operation name string (blocks until initial RPC completes).")
-  (operation-metadata [this] "Fetches the latest operation metadata and converts it to EDN.")
-  (peek-operation-metadata [this] "Returns the latest already-fetched operation metadata converted to EDN without polling."))
-
-(defn- find-public-noarg-method
-  ^Method [^Class clazz ^String method-name]
-  (let [empty-params (into-array Class [])
-        public-method (fn [^Class c]
+(defn- find-public-method
+  ^Method [^Class clazz ^String method-name ^"[Ljava.lang.Class;" param-types]
+  (let [public-method (fn [^Class c]
                         (when (and c (Modifier/isPublic (.getModifiers c)))
-                          (try (.getMethod c method-name empty-params)
+                          (try (.getMethod c method-name param-types)
                                (catch NoSuchMethodException _ nil))))]
     (or (public-method clazz)
         (loop [q (conj clojure.lang.PersistentQueue/EMPTY clazz)
@@ -885,16 +1015,122 @@
                   (let [next-cs (cond-> (vec (.getInterfaces c))
                                   (.getSuperclass c) (conj (.getSuperclass c)))]
                     (recur (into (pop q) next-cs) (conj seen c)))))))
-        (try (.getMethod clazz method-name empty-params)
+        (try (.getMethod clazz method-name param-types)
              (catch NoSuchMethodException _ nil)))))
+
+(defn- find-public-noarg-method
+  ^Method [^Class clazz ^String method-name]
+  (find-public-method clazz method-name (into-array Class [])))
+
+(defn- invoke-public-method
+  [obj ^Method m ^"[Ljava.lang.Object;" args]
+  (try
+    (.invoke m obj args)
+    (catch InvocationTargetException ite
+      (throw (or (.getCause ite) ite)))))
+
+(defn close!
+  "Nil-safe, idempotent close helper for GAPIC clients and `AutoCloseable` resources.
+   Supports optional `{:timeout-ms ms :force? true}` for GAX `BackgroundResource` clients
+   (calls `shutdown` + `awaitTermination`, falling back to `shutdownNow` on timeout or
+   interruption when `:force?` is truthy). Always returns `nil`."
+  ([x]
+   (close! x nil))
+  ([x opts]
+   (when (some? x)
+     (let [^Class cls   (class x)
+           no-args      (object-array 0)
+           m-terminated (find-public-noarg-method cls "isTerminated")]
+       (when-not (and m-terminated (true? (invoke-public-method x m-terminated no-args)))
+         (let [timeout-ms (:timeout-ms opts)
+               force?     (if (contains? opts :force?) (boolean (:force? opts)) true)]
+           (if (some? timeout-ms)
+             (let [m-shutdown (find-public-noarg-method cls "shutdown")
+                   m-await    (find-public-method cls "awaitTermination"
+                                                  (into-array Class [Long/TYPE TimeUnit]))]
+               (if (and m-shutdown m-await)
+                 (let [m-is-shutdown  (find-public-noarg-method cls "isShutdown")
+                       m-shutdown-now (find-public-noarg-method cls "shutdownNow")]
+                   (when-not (and m-is-shutdown (true? (invoke-public-method x m-is-shutdown no-args)))
+                     (invoke-public-method x m-shutdown no-args))
+                   (try
+                     (let [done? (boolean (invoke-public-method
+                                            x m-await
+                                            (object-array [(long timeout-ms) TimeUnit/MILLISECONDS])))]
+                       (when (and (not done?) force? m-shutdown-now)
+                         (invoke-public-method x m-shutdown-now no-args)))
+                     (catch InterruptedException _
+                       (.interrupt (Thread/currentThread))
+                       (when (and force? m-shutdown-now)
+                         (invoke-public-method x m-shutdown-now no-args)))))
+                 (if (instance? AutoCloseable x)
+                   (.close ^AutoCloseable x)
+                   (throw (ex-info (str "Object does not implement AutoCloseable or shutdown()/awaitTermination(): "
+                                        (.getName cls))
+                                   {:class (.getName cls)})))))
+             (cond
+               (instance? AutoCloseable x)
+               (.close ^AutoCloseable x)
+
+               :else
+               (if-let [m-shutdown (find-public-noarg-method cls "shutdown")]
+                 (invoke-public-method x m-shutdown no-args)
+                 (throw (ex-info (str "Object does not implement AutoCloseable or shutdown(): "
+                                      (.getName cls))
+                                 {:class (.getName cls)})))))))))
+   nil))
+
+(defmacro with-client
+  "Acquires one or more disposable clients, evaluates `body`, and closes them in reverse
+   order via `gcp.global/close!` in a `finally` block. Do NOT pass a cached singleton
+   returned by `(pkg/client)` — use `(pkg/new-client)` instead.
+
+   Accepts an optional leading options map forwarded to `gcp.global/close!`:
+     (with-client [c (pkg/new-client)] ...)
+     (with-client {:timeout-ms 5000} [c1 (a/new-client) c2 (b/new-client)] ...)"
+  [& args]
+  (let [[opts bindings body] (if (map? (first args))
+                               [(first args) (second args) (nnext args)]
+                               [nil (first args) (rest args)])]
+    (assert (and (vector? bindings) (seq bindings) (even? (count bindings)))
+            "with-client requires a non-empty binding vector with an even number of forms")
+    (let [close-form (fn [sym]
+                       (if (some? opts)
+                         `(close! ~sym ~opts)
+                         `(close! ~sym)))]
+      (cond
+        (= 2 (count bindings))
+        `(let [~(bindings 0) ~(bindings 1)]
+           (try
+             ~@body
+             (finally
+               ~(close-form (bindings 0)))))
+
+        :else
+        (let [inner (if (some? opts)
+                      `(with-client ~opts ~(subvec bindings 2) ~@body)
+                      `(with-client ~(subvec bindings 2) ~@body))]
+          `(let [~(bindings 0) ~(bindings 1)]
+             (try
+               ~inner
+               (finally
+                 ~(close-form (bindings 0))))))))))
+
+#!----------------------------------------------------------------------------------------------------------------------
+#! Wrapped GAX OperationFuture (zero compile-time GAX dependency)
+
+(defprotocol IOperationFuture
+  "Protocol for accessing long-running operation handles and EDN-converted metadata
+   from wrapped GAX OperationFuture instances without a compile-time GAX dependency."
+  (operation-future [this] "Returns the underlying Java OperationFuture (or Future).")
+  (operation-name [this] "Returns the long-running operation name string (blocks until initial RPC completes).")
+  (operation-metadata [this] "Fetches the latest operation metadata and converts it to EDN.")
+  (peek-operation-metadata [this] "Returns the latest already-fetched operation metadata converted to EDN without polling."))
 
 (defn- invoke-op-method
   [obj ^String method-name]
   (if-let [^Method m (find-public-noarg-method (class obj) method-name)]
-    (try
-      (.invoke m obj (object-array 0))
-      (catch InvocationTargetException ite
-        (throw (or (.getCause ite) ite))))
+    (invoke-public-method obj m (object-array 0))
     (throw (UnsupportedOperationException.
              (str "Underlying future " (.getName (class obj)) " does not implement " method-name "()")))))
 

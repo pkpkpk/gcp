@@ -51,6 +51,7 @@
     (is (= #{'gcp.global/instance-schema
              'gcp.global/strict!
              'gcp.global/check-return!
+             'gcp.global/with-client
              'gcp.dwim/defdwim}
            found-macros)
         "New public macro added to packages/global — add it to macroexpansion-print-dup-and-pure-data-test!")))
@@ -74,7 +75,9 @@
                 '(gcp.global/instance-schema {:doc "custom"} java.lang.String/2)
                 '(gcp.global/strict! :string x)
                 '(gcp.global/strict! :string x :to-edn)
-                '(gcp.global/check-return! {:schema :string} res)]]
+                '(gcp.global/check-return! {:schema :string} res)
+                '(gcp.global/with-client [c (Object.)] c)
+                '(gcp.global/with-client {:timeout-ms 1000} [c (Object.)] c)]]
     (testing (pr-str form)
       (assert-aot-safe-expansion! form))))
 
