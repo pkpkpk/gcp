@@ -276,6 +276,8 @@
          "   [gcp." ns-seg ".core :as core]\n"
          "   [gcp.global.discovery :as discovery]))\n\n"
          "(def client core/client)\n\n"
+         "(def new-client core/new-client)\n\n"
+         "(def close-clients! core/close-clients!)\n\n"
          "(defn discover\n"
          "  \"Unified discovery & validation entry point for gcp." ns-seg ".\"\n"
          "  ([] (discovery/discover 'gcp." ns-seg "))\n"
@@ -768,8 +770,18 @@
           "   (" (:package (u/split-fqcn client-fqcn)) " " client-simple ")))\n\n"
           "(defonce ^:dynamic *client* nil)\n\n"
           "(defonce *clients (atom {}))\n\n"
+          "(defn new-client\n"
+          "  \"Creates a fresh, uncached, AutoCloseable " client-simple " instance.\n"
+          "   Close with `gcp.global/close!` or manage via `gcp.global/with-client`.\"\n"
+          "  ([]\n"
+          "   (new-client nil))\n"
+          "  ([arg]\n"
+          "   " factory-expr "))\n\n"
           "(defn client\n"
-          "  \"Returns a " client-simple " instance (cached per settings arg).\"\n"
+          "  \"Returns a cached shared " client-simple " singleton for `arg` (or `*client*` if bound,\n"
+          "   or `arg` directly if already a " client-simple " instance).\n"
+          "   Do NOT close the returned singleton with `with-open` or `g/close!`; use `new-client`\n"
+          "   with `gcp.global/with-client` for scoped disposable clients, or `close-clients!` on shutdown.\"\n"
           "  ([]\n"
           "   (client nil))\n"
           "  ([arg]\n"
@@ -777,9 +789,18 @@
           "       (if (instance? " client-simple " arg)\n"
           "         arg\n"
           "         (or (get @*clients arg)\n"
-          "             (let [c " factory-expr "]\n"
+          "             (let [c (new-client arg)]\n"
           "               (swap! *clients assoc arg c)\n"
           "               c))))))\n\n"
+          "(defn close-clients!\n"
+          "  \"Closes and evicts all cached clients in `*clients`. Optional `opts` forwarded to `g/close!`.\"\n"
+          "  ([]\n"
+          "   (close-clients! nil))\n"
+          "  ([opts]\n"
+          "   (let [[old _] (reset-vals! *clients {})]\n"
+          "     (doseq [c (vals old)]\n"
+          "       (g/close! c opts)))\n"
+          "   nil))\n\n"
           "(def registry\n"
           "  {:" core-ns "/client\n"
           "   [:or\n"
@@ -893,13 +914,13 @@
                           ")\n"
                           "      " (:to-edn-expr resp-conv)
                           (when meta-conv (str "\n      " (:to-edn-expr meta-conv)))
-                          "))\n")
+                          ")))\n")
                      (str "    (let [response (." method-name " cli"
                           (when (seq java-args) (str " " java-args))
                           ")]\n"
                           (cond
                             paged?
-                            "      ;; TODO: replace identity with the element binding's to-edn fn\n      (map identity (seq (.iterateAll response)))))\n"
+                            "      ;; TODO: replace identity with the element binding's to-edn fn\n      (map identity (seq (.iterateAll response))))))\n"
 
                             (= "void" ret-fqcn)
                             "      nil)))\n"
@@ -932,6 +953,8 @@
           "   [gcp.global :as g]\n"
           "   [gcp.global.discovery :as discovery]))\n\n"
           "(def client core/client)\n\n"
+          "(def new-client core/new-client)\n\n"
+          "(def close-clients! core/close-clients!)\n\n"
           "(defn discover\n"
           "  \"Unified discovery & validation entry point for " facade-ns ".\"\n"
           "  ([] (discovery/discover '" facade-ns "))\n"

@@ -644,11 +644,18 @@
                                 core-namespaces))
                      [(str "   [" core-ns " :as core]")])
         client-defs (if (seq core-namespaces)
-                      (keep (fn [{:keys [alias client-def ns]}]
-                              (when client-def
-                                (str "(def " client-def " " (or alias ns) "/client)")))
-                            core-namespaces)
-                      ["(def client core/client)"])
+                      (mapcat (fn [{:keys [alias client-def new-client-def close-clients-def ns]}]
+                                (let [a (or alias ns)]
+                                  (cond-> []
+                                    client-def        (conj (str "(def " client-def " " a "/client)"))
+                                    new-client-def    (conj (str "(def " new-client-def " " a "/new-client)"))
+                                    close-clients-def (conj (str "(def " close-clients-def " " a "/close-clients!)")))))
+                              core-namespaces)
+                      (let [pubs (when-let [ns-obj (when core-ns (find-ns core-ns))]
+                                   (ns-publics ns-obj))]
+                        (cond-> ["(def client core/client)"]
+                          (contains? pubs 'new-client)     (conj "(def new-client core/new-client)")
+                          (contains? pubs 'close-clients!) (conj "(def close-clients! core/close-clients!)"))))
         code
         (str ";; THIS FILE IS GENERATED; DO NOT EDIT\n"
              "(ns " facade-ns "\n"
