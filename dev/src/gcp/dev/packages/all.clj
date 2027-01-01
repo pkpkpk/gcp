@@ -3,6 +3,7 @@
   (:require
    [gcp.dev.packages.artifact-registry]
    [gcp.dev.packages.bigquery]
+   [gcp.dev.packages.compute]
    [gcp.dev.packages.developer-knowledge]
    [gcp.dev.packages.genai]
    [gcp.dev.packages.iam-admin]

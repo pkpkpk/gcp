@@ -177,7 +177,8 @@
                                      "com.google.api.services.storage"]))))
 
 (def ^:private prefix-rewrites
-  [["com.google.developers.knowledge" "gcp.developer-knowledge"]
+  [["com.google.cloud.compute" "gcp.compute"]
+   ["com.google.developers.knowledge" "gcp.developer-knowledge"]
    ["com.google.cloud.iam.credentials" "gcp.iam-credentials"]
    ["com.google.cloud.iam.admin" "gcp.iam-admin"]
    ["com.google.iam.admin" "gcp.iam-admin"]
