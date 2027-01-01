@@ -299,7 +299,7 @@
     :self    (self-from-edn-sym parameter-type)
     :enum    (symbol (str (short-java-name parameter-type) "/valueOf"))
     (:generic/peer :peer)    (peer-from-edn (get-in deps [:peer-mappings parameter-type]))
-    :foreign (foreign-from-edn (get (:foreign-mappings deps) parameter-type) parameter-type)
+    (:generic/foreign :foreign) (foreign-from-edn (get (:foreign-mappings deps) parameter-type) parameter-type)
     (:nested :sibling)  (symbol (nested-from-edn parameter-type))
     :custom  (custom-from-edn (get (:custom-mappings deps) parameter-type) parameter-type)
     (throw (ex-info (str "resolve-from-edn-var could not match " type-category)
@@ -350,12 +350,12 @@
         (list 'seq arg))
       [(:or :array :set :iterator :optional) (:or :generic :scalar :native)] arg
 
-      [:iterable :generic/peer] (let [[_ [generic extends-key element-type]] parameter-type
-                                      _ (assert (= '? generic))
-                                      _ (assert (= :extends extends-key))
-                                      [_  element-category] type-category
-                                      from-edn (resolve-from-edn-var deps element-category element-type)]
-                                  (list 'mapv from-edn arg))
+      [:iterable (:or :generic/peer :generic/foreign)] (let [[_ [generic extends-key element-type]] parameter-type
+                                                             _ (assert (= '? generic))
+                                                             _ (assert (= :extends extends-key))
+                                                             [_  element-category] type-category
+                                                             from-edn (resolve-from-edn-var deps element-category element-type)]
+                                                         (list 'mapv from-edn arg))
 
       [:iterable :generic/enum] (let [[_ [generic extends-key element-type]] parameter-type
                                       _ (assert (= '? generic))

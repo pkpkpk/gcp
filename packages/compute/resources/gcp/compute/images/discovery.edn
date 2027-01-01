@@ -1,0 +1,90 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.compute.images,
+ :service "images",
+ :sdk-version "1.116.0",
+ :ops
+ {gcp.compute.images/delete-async
+  {:cmd :gcp.compute.images.core/DeleteAsync,
+   :group :images,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "deleteAsync"},
+  gcp.compute.images/deprecate-async
+  {:cmd :gcp.compute.images.core/DeprecateAsync,
+   :group :images,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "deprecateAsync"},
+  gcp.compute.images/get
+  {:cmd :gcp.compute.images.core/Get,
+   :group :images,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Image},
+   :java/method "get"},
+  gcp.compute.images/get-from-family
+  {:cmd :gcp.compute.images.core/GetFromFamily,
+   :group :images,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Image},
+   :java/method "getFromFamily"},
+  gcp.compute.images/get-iam-policy
+  {:cmd :gcp.compute.images.core/GetIamPolicy,
+   :group :images,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Policy},
+   :java/method "getIamPolicy"},
+  gcp.compute.images/insert-async
+  {:cmd :gcp.compute.images.core/InsertAsync,
+   :group :images,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "insertAsync"},
+  gcp.compute.images/list
+  {:cmd :gcp.compute.images.core/List,
+   :group :images,
+   :semantics #{:sync :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Image},
+   :java/method "list"},
+  gcp.compute.images/patch-async
+  {:cmd :gcp.compute.images.core/PatchAsync,
+   :group :images,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "patchAsync"},
+  gcp.compute.images/set-iam-policy
+  {:cmd :gcp.compute.images.core/SetIamPolicy,
+   :group :images,
+   :semantics #{:sync :write},
+   :returns {:schema :gcp.compute.v1/Policy},
+   :java/method "setIamPolicy"},
+  gcp.compute.images/set-labels-async
+  {:cmd :gcp.compute.images.core/SetLabelsAsync,
+   :group :images,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setLabelsAsync"},
+  gcp.compute.images/test-iam-permissions
+  {:cmd :gcp.compute.images.core/TestIamPermissions,
+   :group :images,
+   :semantics #{:sync :write},
+   :returns {:schema :gcp.compute.v1/TestPermissionsResponse},
+   :java/method "testIamPermissions"}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "35da570f-37e2-5e92-863c-ceeca8f728a3"}}

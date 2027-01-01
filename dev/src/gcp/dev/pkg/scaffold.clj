@@ -667,35 +667,97 @@
           {:to-edn-expr "identity"
            :requires []})))))
 
+(defn- resolve-paged-response-spec
+  "Uses JVM reflection on a *PagedResponse class to inspect the 3rd type argument `Elem`
+   of `AbstractPagedListResponse<Req, Resp, Elem, Page, Coll>`.
+   Returns:
+   - {:kind :aggregated-map :val-conv ... :schema \"[:map-of :string ...]\" :requires [...]}
+     when Elem is `java.util.Map$Entry<String, *ScopedList>`
+   - {:kind :seq :elem-conv ... :schema ... :requires [...]}
+     when Elem is a concrete proto/binding class
+   - {:kind :raw :requires []} if reflection fails or Elem is unresolved."
+  [pkg-key ret-fqcn]
+  (try
+    (let [jname (u/fqcn->java-name ret-fqcn)
+          cls   (Class/forName jname)
+          sup   (.getGenericSuperclass cls)]
+      (if (instance? java.lang.reflect.ParameterizedType sup)
+        (let [t (nth (.getActualTypeArguments ^java.lang.reflect.ParameterizedType sup) 2)]
+          (if (instance? java.lang.reflect.ParameterizedType t)
+            (let [raw-name (.getTypeName (.getRawType ^java.lang.reflect.ParameterizedType t))
+                  args     (.getActualTypeArguments ^java.lang.reflect.ParameterizedType t)]
+              (if (and (= raw-name "java.util.Map$Entry") (= 2 (count args)))
+                (let [val-fqcn (.replace (.getTypeName ^java.lang.reflect.Type (second args)) "$" ".")
+                      val-conv (resolve-return-converter pkg-key val-fqcn)]
+                  {:kind     :aggregated-map
+                   :val-conv val-conv
+                   :requires (:requires val-conv)
+                   :schema   (if-let [sk (:schema-kw val-conv)]
+                               (str "[:map-of :string " (pr-str sk) "]")
+                               ":map")})
+                {:kind :raw :requires []}))
+            (let [elem-fqcn (.replace (.getTypeName ^java.lang.reflect.Type t) "$" ".")
+                  elem-conv (resolve-return-converter pkg-key elem-fqcn)]
+              {:kind      :seq
+               :elem-conv elem-conv
+               :requires  (:requires elem-conv)
+               :schema-kw (:schema-kw elem-conv)})))
+        {:kind :raw :requires []}))
+    (catch Throwable _
+      {:kind :raw :requires []})))
+
+(defn- infer-semantics
+  [meth-name op-future? paged?]
+  (cond
+    op-future?
+    (if (re-find #"(?i)^(delete|remove|detach|terminate|stop|reset)" meth-name)
+      "#{:async :destructive}"
+      "#{:async :write}")
+
+    (or paged? (re-find #"(?i)^(get|list|aggregatedList|search|find|fetch|describe|read)" meth-name))
+    "#{:sync :read-only}"
+
+    (re-find #"(?i)^(delete|remove)" meth-name)
+    "#{:sync :destructive}"
+
+    :else
+    "#{:sync :write}"))
+
 (defn render-core-ops-clj
   "Renders an initial core.clj from a parsed client's RPC methods: client constructor,
    Malli command registry, execute! multimethod, and per-operation dwim/defdwim + defmethod skeletons.
 
    Options:
-   - :sub-ns          optional sub-namespace segment for secondary clients (e.g. \"multipart-upload\"
-                      emits gcp.<pkg>.multipart-upload.core instead of gcp.<pkg>.core)
-   - :settings-fqcn   override the Settings/Config FQCN (defaults to replacing Client$ with Settings)
-   - :client-factory  override the Java client creation expression string"
+   - :sub-ns            optional sub-namespace segment for secondary clients (e.g. \"multipart-upload\"
+                        emits gcp.<pkg>.multipart-upload.core instead of gcp.<pkg>.core)
+   - :settings-fqcn     override the Settings/Config FQCN (defaults to replacing Client$ with Settings)
+   - :settings-require  optional [ns-sym alias-sym] for a shared settings factory (e.g. ['gcp.compute.settings 'settings])
+   - :settings-schema   optional schema keyword for the shared settings factory (e.g. :gcp.compute/Settings)
+   - :extra-imports     optional vector of extra FQCN strings to import (e.g. [\"com.google.cloud.compute.v1.InstancesSettings\"])
+   - :client-factory    override the Java client creation expression string
+   - :group             optional keyword group for all defdwim ops (defaults to (keyword sub-ns) when set)"
   ([pkg-key client-fqcn]
    (render-core-ops-clj pkg-key client-fqcn {}))
-  ([pkg-key client-fqcn {:keys [sub-ns settings-fqcn client-factory]}]
+  ([pkg-key client-fqcn {:keys [sub-ns settings-fqcn settings-require settings-schema extra-imports client-factory group]}]
    (let [pkg (p/as-pkg pkg-key)
          ns-seg (pkg-key->ns-segment pkg-key)
          base-ns (if sub-ns (str "gcp." ns-seg "." (name sub-ns)) (str "gcp." ns-seg))
          core-ns (str base-ns ".core")
          facade-ns base-ns
+         default-group (or group (when sub-ns (keyword (name sub-ns))))
          client-simple (fqcn->simple-class client-fqcn)
          settings-fqcn (or settings-fqcn
-                           (when (string/ends-with? client-fqcn "Client")
+                           (when (and (not settings-require) (string/ends-with? client-fqcn "Client"))
                              (string/replace client-fqcn #"Client$" "Settings")))
-         settings-ns (when settings-fqcn
+         settings-ns (when (and settings-fqcn (not settings-require))
                        (get (:custom-namespace-mappings pkg) (symbol settings-fqcn)
                             (u/fqcn->gcp-ns settings-fqcn)))
          settings-simple (when settings-fqcn (fqcn->simple-class settings-fqcn))
-         settings-key (when settings-fqcn
-                        (if (contains? (:custom-namespace-mappings pkg) (symbol settings-fqcn))
-                          (keyword (str "gcp." ns-seg) settings-simple)
-                          (u/fqcn->gcp-key settings-fqcn)))
+         settings-key (or settings-schema
+                          (when settings-fqcn
+                            (if (contains? (:custom-namespace-mappings pkg) (symbol settings-fqcn))
+                              (keyword (str "gcp." ns-seg) settings-simple)
+                              (u/fqcn->gcp-key settings-fqcn))))
          factory-expr (or client-factory
                           (if settings-simple
                             (str "(" client-simple "/create (" settings-simple "/from-edn arg))")
@@ -717,6 +779,7 @@
                                      (resolve-return-converter pkg-key (nth ret-type 2)))
                          ret-fqcn (str ret-type)
                          paged? (and (not op-future?) (paged-response-type? ret-fqcn))
+                         paged-spec (when paged? (resolve-paged-response-spec pkg-key ret-fqcn))
                          ret-node (when-not (or op-future? paged? (= "void" ret-fqcn))
                                     (some #(p/lookup-class % ret-fqcn)
                                           (cons pkg-key (:support-packages pkg))))
@@ -729,6 +792,8 @@
                                              (symbol (last (string/split (name ret-foreign-ns) #"\."))))
                          ret-ns (when ret-binding? (u/fqcn->gcp-ns ret-fqcn))
                          ret-simple (fqcn->simple-class ret-fqcn)
+                         ret-conv (when (and (not op-future?) (not paged?) (or ret-binding? ret-foreign-alias))
+                                    (resolve-return-converter pkg-key ret-fqcn))
                          op-name (camel->pascal meth-name)
                          kebab-name (camel->kebab meth-name)]]
                {:method-name meth-name
@@ -743,20 +808,41 @@
                 :ret-simple ret-simple
                 :ret-binding? ret-binding?
                 :paged? paged?
+                :paged-spec paged-spec
                 :op-future? op-future?
                 :resp-conv resp-conv
                 :meta-conv meta-conv
+                :ret-conv ret-conv
+                :semantics (infer-semantics meth-name op-future? paged?)
                 :overloads overloads})
-         binding-requires (->> (concat (when settings-ns [[settings-ns settings-simple]])
+         needs-map-entry? (some #(= :aggregated-map (:kind (:paged-spec %))) ops)
+         needs-paged-import? (some :paged? ops)
+         binding-requires (->> (concat (when settings-require [settings-require])
+                                       (when settings-ns [[settings-ns settings-simple]])
                                        (mapcat (fn [{:keys [params]}] (mapcat :requires params)) ops)
-                                       (mapcat (fn [{:keys [op-future? resp-conv meta-conv ret-ns ret-simple ret-foreign-ns ret-foreign-alias]}]
+                                       (mapcat (fn [{:keys [op-future? paged? paged-spec resp-conv meta-conv ret-ns ret-simple ret-foreign-ns ret-foreign-alias]}]
                                                  (cond
                                                    op-future? (concat (:requires resp-conv) (:requires meta-conv))
+                                                   paged? (:requires paged-spec)
                                                    ret-ns [[ret-ns ret-simple]]
                                                    ret-foreign-ns [[ret-foreign-ns ret-foreign-alias]]))
                                                ops))
                                distinct
-                               (sort-by (comp str first)))]
+                               (sort-by (comp str first)))
+         imports-by-pkg (->> (concat [client-fqcn] extra-imports)
+                             (map (fn [fq]
+                                    (let [{:keys [package class]} (u/split-fqcn fq)]
+                                      [package class])))
+                             (group-by first)
+                             (into (sorted-map)
+                                   (map (fn [[pkg-name entries]]
+                                          [pkg-name (vec (sort (distinct (map second entries))))]))))
+         imports-by-pkg (if needs-map-entry?
+                          (update imports-by-pkg "java.util" (fnil #(vec (sort (distinct (conj % "Map$Entry")))) []))
+                          imports-by-pkg)
+         imports-by-pkg (if needs-paged-import?
+                          (update imports-by-pkg "com.google.api.gax.paging" (fnil #(vec (sort (distinct (conj % "AbstractPagedListResponse")))) []))
+                          imports-by-pkg)]
      (str "(ns " core-ns "\n"
           "  (:require\n"
           "   [gcp.dwim :as dwim]\n"
@@ -767,7 +853,11 @@
                             binding-requires))
           ")\n"
           "  (:import\n"
-          "   (" (:package (u/split-fqcn client-fqcn)) " " client-simple ")))\n\n"
+          (string/join "\n"
+                       (map (fn [[pkg-name classes]]
+                              (str "   (" pkg-name " " (string/join " " classes) ")"))
+                            imports-by-pkg))
+          "))\n\n"
           "(defonce ^:dynamic *client* nil)\n\n"
           "(defonce *clients (atom {}))\n\n"
           "(defn new-client\n"
@@ -830,7 +920,7 @@
           "(def execute! g/execute!)\n\n"
           (string/join
             "\n"
-            (for [{:keys [op-name kebab-name cmd-key method-name params ret-simple ret-binding? ret-foreign-alias ret-fqcn paged? op-future? resp-conv meta-conv]} ops
+            (for [{:keys [op-name kebab-name cmd-key method-name params ret-simple ret-binding? ret-foreign-alias ret-fqcn paged? paged-spec op-future? resp-conv meta-conv ret-conv semantics]} ops
                   :let [n (count params)
                         param-syms (map :name params)
                         catn-entries (string/join " " (for [{:keys [kw schema]} params]
@@ -870,7 +960,16 @@
                                          (str "   :returns   {:future :operation-future :schema " resp-kw meta-kw "}\n"))
 
                                        paged?
-                                       "   :returns   {:collection :lazy-seq :schema :any} ;; TODO: set item schema\n"
+                                       (case (:kind paged-spec)
+                                         :aggregated-map
+                                         (str "   :returns   {:schema " (:schema paged-spec) "}\n")
+
+                                         :seq
+                                         (str "   :returns   {:collection :lazy-seq :schema "
+                                              (if-let [sk (:schema-kw paged-spec)] (pr-str sk) ":any")
+                                              "}\n")
+
+                                         "   :returns   {:collection :lazy-seq :schema :any}\n")
 
                                        (= "void" ret-fqcn)
                                        "   :returns   {:schema :nil}\n"
@@ -879,7 +978,7 @@
                                        "   :returns   {:schema :nil}\n"
 
                                        (or ret-binding? ret-foreign-alias)
-                                       (if-let [sk (:schema-kw resp-conv)]
+                                       (if-let [sk (:schema-kw ret-conv)]
                                          (str "   :returns   {:schema " (pr-str sk) "}\n")
                                          (str "   :returns   {:schema :any}\n"))
 
@@ -892,6 +991,10 @@
                    "(dwim/defdwim ->" op-name "\n"
                    "  {:facade    " facade-ns "/" kebab-name "\n"
                    "   :cmd       " cmd-key "\n"
+                   (when default-group
+                     (str "   :group     " (pr-str default-group) "\n"))
+                   "   :semantics " semantics "\n"
+                   "   :java/method " (pr-str method-name) "\n"
                    returns-line
                    "   :arities   " op-name "-arities\n"
                    "   :normalize (fn [{:keys [cmd client"
@@ -906,7 +1009,7 @@
                    "(defmethod g/-execute! " cmd-key " [{c :client"
                    (when (seq param-syms) (str " :keys [" (string/join " " param-syms) "]"))
                    "}]\n"
-                   "  (let [cli (client c)]\n"
+                   "  (let [^" client-simple " cli (client c)]\n"
                    (if op-future?
                      (str "    (g/wrap-operation-future\n"
                           "      (." method-name " cli"
@@ -915,12 +1018,22 @@
                           "      " (:to-edn-expr resp-conv)
                           (when meta-conv (str "\n      " (:to-edn-expr meta-conv)))
                           ")))\n")
-                     (str "    (let [response (." method-name " cli"
+                     (str "    (let [" (when paged? "^AbstractPagedListResponse ") "response (." method-name " cli"
                           (when (seq java-args) (str " " java-args))
                           ")]\n"
                           (cond
                             paged?
-                            "      ;; TODO: replace identity with the element binding's to-edn fn\n      (map identity (seq (.iterateAll response))))))\n"
+                            (case (:kind paged-spec)
+                              :aggregated-map
+                              (str "      (into {}\n"
+                                   "            (map (fn [^Map$Entry e]\n"
+                                   "                   [(.getKey e) (" (get-in paged-spec [:val-conv :to-edn-expr]) " (.getValue e))]))\n"
+                                   "            (.iterateAll response)))))\n")
+
+                              :seq
+                              (str "      (map " (get-in paged-spec [:elem-conv :to-edn-expr]) " (seq (.iterateAll response))))))\n")
+
+                              "      (map identity (seq (.iterateAll response))))))\n")
 
                             (= "void" ret-fqcn)
                             "      nil)))\n"
@@ -987,7 +1100,7 @@
    - :overwrite?      overwrite existing core.clj / facade files (default false)"
   ([pkg-key]
    (scaffold-ops! pkg-key {}))
-  ([pkg-key {:keys [client-fqcn sub-ns settings-fqcn client-factory dry-run? overwrite?]
+  ([pkg-key {:keys [client-fqcn sub-ns settings-fqcn settings-require settings-schema extra-imports client-factory group dry-run? overwrite?]
              :or {dry-run? false overwrite? false}}]
    (let [pkg (p/as-pkg pkg-key)
          target-client (or client-fqcn (first (:client-fqcns pkg)))
@@ -1010,7 +1123,11 @@
          render-opts (cond-> {}
                        sub-ns (assoc :sub-ns sub-ns)
                        settings-fqcn (assoc :settings-fqcn settings-fqcn)
-                       client-factory (assoc :client-factory client-factory))
+                       settings-require (assoc :settings-require settings-require)
+                       settings-schema (assoc :settings-schema settings-schema)
+                       extra-imports (assoc :extra-imports extra-imports)
+                       client-factory (assoc :client-factory client-factory)
+                       group (assoc :group group))
          plan-map {:spec {:name (if sub-ns
                                   (symbol (str (:name pkg) "." (name sub-ns)))
                                   (:name pkg))}

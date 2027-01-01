@@ -1,0 +1,124 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.compute.projects,
+ :service "projects",
+ :sdk-version "1.116.0",
+ :ops
+ {gcp.compute.projects/disable-xpn-host-async
+  {:cmd :gcp.compute.projects.core/DisableXpnHostAsync,
+   :group :projects,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "disableXpnHostAsync"},
+  gcp.compute.projects/disable-xpn-resource-async
+  {:cmd :gcp.compute.projects.core/DisableXpnResourceAsync,
+   :group :projects,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "disableXpnResourceAsync"},
+  gcp.compute.projects/enable-xpn-host-async
+  {:cmd :gcp.compute.projects.core/EnableXpnHostAsync,
+   :group :projects,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "enableXpnHostAsync"},
+  gcp.compute.projects/enable-xpn-resource-async
+  {:cmd :gcp.compute.projects.core/EnableXpnResourceAsync,
+   :group :projects,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "enableXpnResourceAsync"},
+  gcp.compute.projects/get
+  {:cmd :gcp.compute.projects.core/Get,
+   :group :projects,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Project},
+   :java/method "get"},
+  gcp.compute.projects/get-xpn-host
+  {:cmd :gcp.compute.projects.core/GetXpnHost,
+   :group :projects,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Project},
+   :java/method "getXpnHost"},
+  gcp.compute.projects/get-xpn-resources
+  {:cmd :gcp.compute.projects.core/GetXpnResources,
+   :group :projects,
+   :semantics #{:sync :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.compute.v1/XpnResourceId},
+   :java/method "getXpnResources"},
+  gcp.compute.projects/list-xpn-hosts
+  {:cmd :gcp.compute.projects.core/ListXpnHosts,
+   :group :projects,
+   :semantics #{:sync :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Project},
+   :java/method "listXpnHosts"},
+  gcp.compute.projects/move-disk-async
+  {:cmd :gcp.compute.projects.core/MoveDiskAsync,
+   :group :projects,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "moveDiskAsync"},
+  gcp.compute.projects/move-instance-async
+  {:cmd :gcp.compute.projects.core/MoveInstanceAsync,
+   :group :projects,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "moveInstanceAsync"},
+  gcp.compute.projects/set-cloud-armor-tier-async
+  {:cmd :gcp.compute.projects.core/SetCloudArmorTierAsync,
+   :group :projects,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setCloudArmorTierAsync"},
+  gcp.compute.projects/set-common-instance-metadata-async
+  {:cmd :gcp.compute.projects.core/SetCommonInstanceMetadataAsync,
+   :group :projects,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setCommonInstanceMetadataAsync"},
+  gcp.compute.projects/set-default-network-tier-async
+  {:cmd :gcp.compute.projects.core/SetDefaultNetworkTierAsync,
+   :group :projects,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setDefaultNetworkTierAsync"},
+  gcp.compute.projects/set-usage-export-bucket-async
+  {:cmd :gcp.compute.projects.core/SetUsageExportBucketAsync,
+   :group :projects,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setUsageExportBucketAsync"}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "280c80ae-168d-52f6-8ba4-4a702e8e6848"}}

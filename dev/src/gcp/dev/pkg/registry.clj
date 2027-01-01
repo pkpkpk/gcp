@@ -104,6 +104,7 @@
                    com.google.protobuf.Timestamp                                       gcp.foreign.com.google.protobuf
                    com.google.protobuf.ByteString                                      gcp.foreign.com.google.protobuf
                    com.google.protobuf.Any                                             gcp.foreign.com.google.protobuf
+                   com.google.protobuf.Any.Builder                                     gcp.foreign.com.google.protobuf
                    com.google.protobuf.NullValue                                       gcp.foreign.com.google.protobuf
                    com.google.protobuf.Struct                                          gcp.foreign.com.google.protobuf
                    com.google.protobuf.Value                                           gcp.foreign.com.google.protobuf

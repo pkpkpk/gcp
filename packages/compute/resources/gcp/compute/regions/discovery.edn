@@ -1,0 +1,21 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.compute.regions,
+ :service "regions",
+ :sdk-version "1.116.0",
+ :ops
+ {gcp.compute.regions/get
+  {:cmd :gcp.compute.regions.core/Get,
+   :group :regions,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Region},
+   :java/method "get"},
+  gcp.compute.regions/list
+  {:cmd :gcp.compute.regions.core/List,
+   :group :regions,
+   :semantics #{:sync :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Region},
+   :java/method "list"}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "0b81a9ec-cb6e-58e1-bc94-487d1e7921dd"}}

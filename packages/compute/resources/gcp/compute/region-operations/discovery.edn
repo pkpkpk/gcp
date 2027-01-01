@@ -1,0 +1,27 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.compute.region-operations,
+ :service "region-operations",
+ :sdk-version "1.116.0",
+ :ops
+ {gcp.compute.region-operations/delete
+  {:cmd :gcp.compute.region-operations.core/Delete,
+   :group :region-operations,
+   :semantics #{:sync :destructive},
+   :returns {:schema :gcp.compute.v1/DeleteRegionOperationResponse},
+   :java/method "delete"},
+  gcp.compute.region-operations/get
+  {:cmd :gcp.compute.region-operations.core/Get,
+   :group :region-operations,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Operation},
+   :java/method "get"},
+  gcp.compute.region-operations/list
+  {:cmd :gcp.compute.region-operations.core/List,
+   :group :region-operations,
+   :semantics #{:sync :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Operation},
+   :java/method "list"}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "321c454f-ca8b-5ee7-bd35-05cd02b03be1"}}

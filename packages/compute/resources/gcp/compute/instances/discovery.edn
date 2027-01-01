@@ -1,0 +1,470 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.compute.instances,
+ :service "instances",
+ :sdk-version "1.116.0",
+ :groups
+ [{:id :aux,
+   :title "Aux Helpers (LROs, VM Configs, Ephemeral Instances)",
+   :doc
+   "Operation error checking/waiting, Spot/boot-disk/network/metadata builders, serial-port log reads, and kill-switch-guarded ephemeral VMs.",
+   :url "https://cloud.google.com/compute/docs"}],
+ :ops
+ {gcp.compute.aux/boot-disk-from-family
+  {:group :aux,
+   :summary
+   "Builds a boot AttachedDisk EDN map from an image family with autoDelete true.",
+   :semantics #{:pure-local}},
+  gcp.compute.aux/default-network-interface
+  {:group :aux,
+   :summary
+   "Builds a NetworkInterface EDN map on the default VPC (or explicit network/subnetwork) with optional NAT external IP.",
+   :semantics #{:pure-local}},
+  gcp.compute.aux/ensure-operation-ok!
+  {:group :aux,
+   :summary
+   "Validates a Compute Operation EDN map, throwing structured ex-info on :error or :httpErrorStatusCode >= 400.",
+   :semantics #{:pure-local}},
+  gcp.compute.aux/metadata-items
+  {:group :aux,
+   :summary
+   "Converts a Clojure map {k v} into a Compute Metadata {:items [...]} EDN map.",
+   :semantics #{:pure-local}},
+  gcp.compute.aux/read-serial-port-log
+  {:group :aux,
+   :summary
+   "Reads serial port output for a Compute instance via instances/get-serial-port-output.",
+   :semantics #{:sync :read-only}},
+  gcp.compute.aux/spot-scheduling
+  {:group :aux,
+   :summary
+   "Builds a Spot Scheduling EDN map with instanceTerminationAction DELETE and optional maxRunDuration.",
+   :semantics #{:pure-local}},
+  gcp.compute.aux/wait-operation!
+  {:group :aux,
+   :summary
+   "Derefs a wrapped OperationFuture with timeout and validates via ensure-operation-ok!.",
+   :semantics #{:sync :blocking}},
+  gcp.compute.aux/with-ephemeral-instance
+  {:group :aux,
+   :summary
+   "Creates a VM with mandatory API-level maxRunDuration + DELETE kill-switch, optional serial boot marker wait, and guaranteed finally delete.",
+   :semantics #{:sync :write :destructive}},
+  gcp.compute.instances/add-access-config-async
+  {:cmd :gcp.compute.instances.core/AddAccessConfigAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "addAccessConfigAsync"},
+  gcp.compute.instances/add-network-interface-async
+  {:cmd :gcp.compute.instances.core/AddNetworkInterfaceAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "addNetworkInterfaceAsync"},
+  gcp.compute.instances/add-resource-policies-async
+  {:cmd :gcp.compute.instances.core/AddResourcePoliciesAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "addResourcePoliciesAsync"},
+  gcp.compute.instances/aggregated-list
+  {:cmd :gcp.compute.instances.core/AggregatedList,
+   :group :instances,
+   :semantics #{:sync :read-only},
+   :returns
+   {:schema [:map-of :string :gcp.compute.v1/InstancesScopedList]},
+   :java/method "aggregatedList"},
+  gcp.compute.instances/attach-disk-async
+  {:cmd :gcp.compute.instances.core/AttachDiskAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "attachDiskAsync"},
+  gcp.compute.instances/bulk-insert-async
+  {:cmd :gcp.compute.instances.core/BulkInsertAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "bulkInsertAsync"},
+  gcp.compute.instances/delete-access-config-async
+  {:cmd :gcp.compute.instances.core/DeleteAccessConfigAsync,
+   :group :instances,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "deleteAccessConfigAsync"},
+  gcp.compute.instances/delete-async
+  {:cmd :gcp.compute.instances.core/DeleteAsync,
+   :group :instances,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "deleteAsync"},
+  gcp.compute.instances/delete-network-interface-async
+  {:cmd :gcp.compute.instances.core/DeleteNetworkInterfaceAsync,
+   :group :instances,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "deleteNetworkInterfaceAsync"},
+  gcp.compute.instances/detach-disk-async
+  {:cmd :gcp.compute.instances.core/DetachDiskAsync,
+   :group :instances,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "detachDiskAsync"},
+  gcp.compute.instances/get
+  {:cmd :gcp.compute.instances.core/Get,
+   :group :instances,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Instance},
+   :java/method "get"},
+  gcp.compute.instances/get-effective-firewalls
+  {:cmd :gcp.compute.instances.core/GetEffectiveFirewalls,
+   :group :instances,
+   :semantics #{:sync :read-only},
+   :returns
+   {:schema :gcp.compute.v1/InstancesGetEffectiveFirewallsResponse},
+   :java/method "getEffectiveFirewalls"},
+  gcp.compute.instances/get-guest-attributes
+  {:cmd :gcp.compute.instances.core/GetGuestAttributes,
+   :group :instances,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/GuestAttributes},
+   :java/method "getGuestAttributes"},
+  gcp.compute.instances/get-iam-policy
+  {:cmd :gcp.compute.instances.core/GetIamPolicy,
+   :group :instances,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Policy},
+   :java/method "getIamPolicy"},
+  gcp.compute.instances/get-screenshot
+  {:cmd :gcp.compute.instances.core/GetScreenshot,
+   :group :instances,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Screenshot},
+   :java/method "getScreenshot"},
+  gcp.compute.instances/get-serial-port-output
+  {:cmd :gcp.compute.instances.core/GetSerialPortOutput,
+   :group :instances,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/SerialPortOutput},
+   :java/method "getSerialPortOutput"},
+  gcp.compute.instances/get-shielded-instance-identity
+  {:cmd :gcp.compute.instances.core/GetShieldedInstanceIdentity,
+   :group :instances,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/ShieldedInstanceIdentity},
+   :java/method "getShieldedInstanceIdentity"},
+  gcp.compute.instances/insert-async
+  {:cmd :gcp.compute.instances.core/InsertAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "insertAsync"},
+  gcp.compute.instances/list
+  {:cmd :gcp.compute.instances.core/List,
+   :group :instances,
+   :semantics #{:sync :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Instance},
+   :java/method "list"},
+  gcp.compute.instances/list-referrers
+  {:cmd :gcp.compute.instances.core/ListReferrers,
+   :group :instances,
+   :semantics #{:sync :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Reference},
+   :java/method "listReferrers"},
+  gcp.compute.instances/perform-maintenance-async
+  {:cmd :gcp.compute.instances.core/PerformMaintenanceAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "performMaintenanceAsync"},
+  gcp.compute.instances/report-host-as-faulty-async
+  {:cmd :gcp.compute.instances.core/ReportHostAsFaultyAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "reportHostAsFaultyAsync"},
+  gcp.compute.instances/reset-async
+  {:cmd :gcp.compute.instances.core/ResetAsync,
+   :group :instances,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "resetAsync"},
+  gcp.compute.instances/resume-async
+  {:cmd :gcp.compute.instances.core/ResumeAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "resumeAsync"},
+  gcp.compute.instances/send-diagnostic-interrupt
+  {:cmd :gcp.compute.instances.core/SendDiagnosticInterrupt,
+   :group :instances,
+   :semantics #{:sync :write},
+   :returns
+   {:schema :gcp.compute.v1/SendDiagnosticInterruptInstanceResponse},
+   :java/method "sendDiagnosticInterrupt"},
+  gcp.compute.instances/set-deletion-protection-async
+  {:cmd :gcp.compute.instances.core/SetDeletionProtectionAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setDeletionProtectionAsync"},
+  gcp.compute.instances/set-disk-auto-delete-async
+  {:cmd :gcp.compute.instances.core/SetDiskAutoDeleteAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setDiskAutoDeleteAsync"},
+  gcp.compute.instances/set-iam-policy
+  {:cmd :gcp.compute.instances.core/SetIamPolicy,
+   :group :instances,
+   :semantics #{:sync :write},
+   :returns {:schema :gcp.compute.v1/Policy},
+   :java/method "setIamPolicy"},
+  gcp.compute.instances/set-labels-async
+  {:cmd :gcp.compute.instances.core/SetLabelsAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setLabelsAsync"},
+  gcp.compute.instances/set-machine-resources-async
+  {:cmd :gcp.compute.instances.core/SetMachineResourcesAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setMachineResourcesAsync"},
+  gcp.compute.instances/set-machine-type-async
+  {:cmd :gcp.compute.instances.core/SetMachineTypeAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setMachineTypeAsync"},
+  gcp.compute.instances/set-metadata-async
+  {:cmd :gcp.compute.instances.core/SetMetadataAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setMetadataAsync"},
+  gcp.compute.instances/set-min-cpu-platform-async
+  {:cmd :gcp.compute.instances.core/SetMinCpuPlatformAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setMinCpuPlatformAsync"},
+  gcp.compute.instances/set-name-async
+  {:cmd :gcp.compute.instances.core/SetNameAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setNameAsync"},
+  gcp.compute.instances/set-scheduling-async
+  {:cmd :gcp.compute.instances.core/SetSchedulingAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setSchedulingAsync"},
+  gcp.compute.instances/set-security-policy-async
+  {:cmd :gcp.compute.instances.core/SetSecurityPolicyAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setSecurityPolicyAsync"},
+  gcp.compute.instances/set-service-account-async
+  {:cmd :gcp.compute.instances.core/SetServiceAccountAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setServiceAccountAsync"},
+  gcp.compute.instances/set-shielded-instance-integrity-policy-async
+  {:cmd
+   :gcp.compute.instances.core/SetShieldedInstanceIntegrityPolicyAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setShieldedInstanceIntegrityPolicyAsync"},
+  gcp.compute.instances/set-tags-async
+  {:cmd :gcp.compute.instances.core/SetTagsAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setTagsAsync"},
+  gcp.compute.instances/simulate-maintenance-event-async
+  {:cmd :gcp.compute.instances.core/SimulateMaintenanceEventAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "simulateMaintenanceEventAsync"},
+  gcp.compute.instances/start-async
+  {:cmd :gcp.compute.instances.core/StartAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "startAsync"},
+  gcp.compute.instances/start-with-encryption-key-async
+  {:cmd :gcp.compute.instances.core/StartWithEncryptionKeyAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "startWithEncryptionKeyAsync"},
+  gcp.compute.instances/stop-async
+  {:cmd :gcp.compute.instances.core/StopAsync,
+   :group :instances,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "stopAsync"},
+  gcp.compute.instances/suspend-async
+  {:cmd :gcp.compute.instances.core/SuspendAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "suspendAsync"},
+  gcp.compute.instances/test-iam-permissions
+  {:cmd :gcp.compute.instances.core/TestIamPermissions,
+   :group :instances,
+   :semantics #{:sync :write},
+   :returns {:schema :gcp.compute.v1/TestPermissionsResponse},
+   :java/method "testIamPermissions"},
+  gcp.compute.instances/update-access-config-async
+  {:cmd :gcp.compute.instances.core/UpdateAccessConfigAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "updateAccessConfigAsync"},
+  gcp.compute.instances/update-async
+  {:cmd :gcp.compute.instances.core/UpdateAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "updateAsync"},
+  gcp.compute.instances/update-display-device-async
+  {:cmd :gcp.compute.instances.core/UpdateDisplayDeviceAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "updateDisplayDeviceAsync"},
+  gcp.compute.instances/update-network-interface-async
+  {:cmd :gcp.compute.instances.core/UpdateNetworkInterfaceAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "updateNetworkInterfaceAsync"},
+  gcp.compute.instances/update-shielded-instance-config-async
+  {:cmd :gcp.compute.instances.core/UpdateShieldedInstanceConfigAsync,
+   :group :instances,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "updateShieldedInstanceConfigAsync"}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "14caa0f9-89df-5af9-83f5-ecdbbce7d0f3"}}

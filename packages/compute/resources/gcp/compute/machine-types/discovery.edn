@@ -1,0 +1,29 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.compute.machine-types,
+ :service "machine-types",
+ :sdk-version "1.116.0",
+ :ops
+ {gcp.compute.machine-types/aggregated-list
+  {:cmd :gcp.compute.machine-types.core/AggregatedList,
+   :group :machine-types,
+   :semantics #{:sync :read-only},
+   :returns
+   {:schema [:map-of :string :gcp.compute.v1/MachineTypesScopedList]},
+   :java/method "aggregatedList"},
+  gcp.compute.machine-types/get
+  {:cmd :gcp.compute.machine-types.core/Get,
+   :group :machine-types,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/MachineType},
+   :java/method "get"},
+  gcp.compute.machine-types/list
+  {:cmd :gcp.compute.machine-types.core/List,
+   :group :machine-types,
+   :semantics #{:sync :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.compute.v1/MachineType},
+   :java/method "list"}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "16ec42ee-acf9-50df-a1a8-5bdb18b762e8"}}

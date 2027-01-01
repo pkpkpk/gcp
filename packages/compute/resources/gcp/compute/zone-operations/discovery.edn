@@ -1,0 +1,27 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.compute.zone-operations,
+ :service "zone-operations",
+ :sdk-version "1.116.0",
+ :ops
+ {gcp.compute.zone-operations/delete
+  {:cmd :gcp.compute.zone-operations.core/Delete,
+   :group :zone-operations,
+   :semantics #{:sync :destructive},
+   :returns {:schema :gcp.compute.v1/DeleteZoneOperationResponse},
+   :java/method "delete"},
+  gcp.compute.zone-operations/get
+  {:cmd :gcp.compute.zone-operations.core/Get,
+   :group :zone-operations,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Operation},
+   :java/method "get"},
+  gcp.compute.zone-operations/list
+  {:cmd :gcp.compute.zone-operations.core/List,
+   :group :zone-operations,
+   :semantics #{:sync :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Operation},
+   :java/method "list"}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "28eb3299-e4ff-5205-b76a-54078e4f144e"}}

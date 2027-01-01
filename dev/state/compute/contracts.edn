@@ -1,0 +1,2019 @@
+{gcp.compute.aux/boot-disk-from-family
+ {:arities {0 [:catn], 1 [:catn [:opts :map]]},
+  :returns
+  {:schema :gcp.compute.v1/AttachedDisk,
+   :doc "Boot AttachedDisk configuration map."}},
+ gcp.compute.aux/default-network-interface
+ {:arities {0 [:catn], 1 [:catn [:opts :map]]},
+  :returns
+  {:schema :gcp.compute.v1/NetworkInterface,
+   :doc "NetworkInterface configuration map."}},
+ gcp.compute.aux/ensure-operation-ok!
+ {:arities {1 [:catn [:op :gcp.compute.v1/Operation]]},
+  :returns
+  {:schema :gcp.compute.v1/Operation,
+   :doc "The validated Operation EDN map when no error is present."}},
+ gcp.compute.aux/metadata-items
+ {:arities {1 [:catn [:m :map]]},
+  :returns
+  {:schema :gcp.compute.v1/Metadata,
+   :doc "Compute Metadata map with :items vector."}},
+ gcp.compute.aux/read-serial-port-log
+ {:arities {1 [:catn [:opts :map]]},
+  :returns
+  {:schema :map,
+   :doc "Serial port output map with :contents and optional :next."}},
+ gcp.compute.aux/spot-scheduling
+ {:arities {0 [:catn], 1 [:catn [:opts :map]]},
+  :returns
+  {:schema :gcp.compute.v1/Scheduling,
+   :doc "Spot Scheduling configuration map."}},
+ gcp.compute.aux/wait-operation!
+ {:arities
+  {1 [:catn [:fut :any]], 2 [:catn [:fut :any] [:timeout-ms :int]]},
+  :returns
+  {:schema :gcp.compute.v1/Operation,
+   :doc "Completed, error-checked Operation EDN map."}},
+ gcp.compute.aux/with-ephemeral-instance
+ {:arities {2 [:catn [:opts :map] [:f ifn?]]},
+  :returns {:schema :any, :doc "Return value of (f instance-info)."}},
+ gcp.compute.disks/add-resource-policies-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.disks.core/AddResourcePoliciesAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/AddResourcePoliciesDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/AddResourcePoliciesDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/aggregated-list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/AggregatedList]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/AggregatedListDisksRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/AggregatedListDisksRequest]]]]},
+  :returns
+  {:schema [:map-of :string :gcp.compute.v1/DisksScopedList]}},
+ gcp.compute.disks/bulk-insert-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/BulkInsertAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/BulkInsertDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/BulkInsertDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/bulk-set-labels-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/BulkSetLabelsAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/BulkSetLabelsDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/BulkSetLabelsDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/create-snapshot-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/CreateSnapshotAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/CreateSnapshotDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/CreateSnapshotDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/delete-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/DeleteAsync]]]
+    [:request [:catn [:request :gcp.compute.v1/DeleteDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/DeleteDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/get
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/Get]]]
+    [:request [:catn [:request :gcp.compute.v1/GetDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/GetDiskRequest]]]],
+   3
+   [:altn
+    [:project-zone-disk
+     [:catn [:project :string] [:zone :string] [:disk :string]]]],
+   4
+   [:altn
+    [:client-project-zone-disk
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:project :string]
+      [:zone :string]
+      [:disk :string]]]]},
+  :returns {:schema :gcp.compute.v1/Disk}},
+ gcp.compute.disks/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/GetIamPolicy]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/GetIamPolicyDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/GetIamPolicyDiskRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Policy}},
+ gcp.compute.disks/insert-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/InsertAsync]]]
+    [:request [:catn [:request :gcp.compute.v1/InsertDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/InsertDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/List]]]
+    [:request [:catn [:request :gcp.compute.v1/ListDisksRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/ListDisksRequest]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Disk}},
+ gcp.compute.disks/resize-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/ResizeAsync]]]
+    [:request [:catn [:request :gcp.compute.v1/ResizeDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/ResizeDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/SetIamPolicy]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SetIamPolicyDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/SetIamPolicyDiskRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Policy}},
+ gcp.compute.disks/set-labels-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/SetLabelsAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SetLabelsDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/SetLabelsDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/start-async-replication-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.disks.core/StartAsyncReplicationAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/StartAsyncReplicationDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/StartAsyncReplicationDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/stop-async-replication-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.disks.core/StopAsyncReplicationAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/StopAsyncReplicationDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/StopAsyncReplicationDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/stop-group-async-replication-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.disks.core/StopGroupAsyncReplicationAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/StopGroupAsyncReplicationDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request
+       :gcp.compute.v1/StopGroupAsyncReplicationDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/TestIamPermissionsDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/TestIamPermissionsDiskRequest]]]]},
+  :returns {:schema :gcp.compute.v1/TestPermissionsResponse}},
+ gcp.compute.disks/update-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/UpdateAsync]]]
+    [:request [:catn [:request :gcp.compute.v1/UpdateDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/UpdateDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.disks/update-kms-key-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.disks.core/UpdateKmsKeyAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/UpdateKmsKeyDiskRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.disks.core/client]
+      [:request :gcp.compute.v1/UpdateKmsKeyDiskRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.global-operations/aggregated-list
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.global-operations.core/AggregatedList]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/AggregatedListGlobalOperationsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.global-operations.core/client]
+      [:request
+       :gcp.compute.v1/AggregatedListGlobalOperationsRequest]]]]},
+  :returns
+  {:schema [:map-of :string :gcp.compute.v1/OperationsScopedList]}},
+ gcp.compute.global-operations/delete
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.global-operations.core/Delete]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/DeleteGlobalOperationRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.global-operations.core/client]
+      [:request :gcp.compute.v1/DeleteGlobalOperationRequest]]]]},
+  :returns {:schema :gcp.compute.v1/DeleteGlobalOperationResponse}},
+ gcp.compute.global-operations/get
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.global-operations.core/Get]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/GetGlobalOperationRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.global-operations.core/client]
+      [:request :gcp.compute.v1/GetGlobalOperationRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Operation}},
+ gcp.compute.global-operations/list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.global-operations.core/List]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/ListGlobalOperationsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.global-operations.core/client]
+      [:request :gcp.compute.v1/ListGlobalOperationsRequest]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Operation}},
+ gcp.compute.images/delete-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/DeleteAsync]]]
+    [:request [:catn [:request :gcp.compute.v1/DeleteImageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/DeleteImageRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.images/deprecate-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/DeprecateAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/DeprecateImageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/DeprecateImageRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.images/get
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/Get]]]
+    [:request [:catn [:request :gcp.compute.v1/GetImageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/GetImageRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Image}},
+ gcp.compute.images/get-from-family
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/GetFromFamily]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/GetFromFamilyImageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/GetFromFamilyImageRequest]]]
+    [:project-family [:catn [:project :string] [:family :string]]]],
+   3
+   [:altn
+    [:client-project-family
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:project :string]
+      [:family :string]]]]},
+  :returns {:schema :gcp.compute.v1/Image}},
+ gcp.compute.images/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/GetIamPolicy]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/GetIamPolicyImageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/GetIamPolicyImageRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Policy}},
+ gcp.compute.images/insert-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/InsertAsync]]]
+    [:request [:catn [:request :gcp.compute.v1/InsertImageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/InsertImageRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.images/list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/List]]]
+    [:request [:catn [:request :gcp.compute.v1/ListImagesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/ListImagesRequest]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Image}},
+ gcp.compute.images/patch-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/PatchAsync]]]
+    [:request [:catn [:request :gcp.compute.v1/PatchImageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/PatchImageRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.images/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/SetIamPolicy]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SetIamPolicyImageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/SetIamPolicyImageRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Policy}},
+ gcp.compute.images/set-labels-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/SetLabelsAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SetLabelsImageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/SetLabelsImageRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.images/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.images.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/TestIamPermissionsImageRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.images.core/client]
+      [:request :gcp.compute.v1/TestIamPermissionsImageRequest]]]]},
+  :returns {:schema :gcp.compute.v1/TestPermissionsResponse}},
+ gcp.compute.instances/add-access-config-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/AddAccessConfigAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/AddAccessConfigInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/AddAccessConfigInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/add-network-interface-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/AddNetworkInterfaceAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/AddNetworkInterfaceInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/AddNetworkInterfaceInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/add-resource-policies-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/AddResourcePoliciesAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/AddResourcePoliciesInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/AddResourcePoliciesInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/aggregated-list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/AggregatedList]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/AggregatedListInstancesRequest]]]
+    [:project [:catn [:project :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/AggregatedListInstancesRequest]]]
+    [:client-project
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:project :string]]]]},
+  :returns
+  {:schema [:map-of :string :gcp.compute.v1/InstancesScopedList]}},
+ gcp.compute.instances/attach-disk-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/AttachDiskAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/AttachDiskInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/AttachDiskInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/bulk-insert-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/BulkInsertAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/BulkInsertInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/BulkInsertInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/delete-access-config-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/DeleteAccessConfigAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/DeleteAccessConfigInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/DeleteAccessConfigInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/delete-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/DeleteAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/DeleteInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/DeleteInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/delete-network-interface-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/DeleteNetworkInterfaceAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/DeleteNetworkInterfaceInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/DeleteNetworkInterfaceInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/detach-disk-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/DetachDiskAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/DetachDiskInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/DetachDiskInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/get
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/Get]]]
+    [:request [:catn [:request :gcp.compute.v1/GetInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/GetInstanceRequest]]]],
+   3
+   [:altn
+    [:project-zone-instance
+     [:catn [:project :string] [:zone :string] [:instance :string]]]],
+   4
+   [:altn
+    [:client-project-zone-instance
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:project :string]
+      [:zone :string]
+      [:instance :string]]]]},
+  :returns {:schema :gcp.compute.v1/Instance}},
+ gcp.compute.instances/get-effective-firewalls
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/GetEffectiveFirewalls]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/GetEffectiveFirewallsInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/GetEffectiveFirewallsInstanceRequest]]]]},
+  :returns
+  {:schema :gcp.compute.v1/InstancesGetEffectiveFirewallsResponse}},
+ gcp.compute.instances/get-guest-attributes
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/GetGuestAttributes]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/GetGuestAttributesInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/GetGuestAttributesInstanceRequest]]]]},
+  :returns {:schema :gcp.compute.v1/GuestAttributes}},
+ gcp.compute.instances/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/GetIamPolicy]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/GetIamPolicyInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/GetIamPolicyInstanceRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Policy}},
+ gcp.compute.instances/get-screenshot
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/GetScreenshot]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/GetScreenshotInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/GetScreenshotInstanceRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Screenshot}},
+ gcp.compute.instances/get-serial-port-output
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/GetSerialPortOutput]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/GetSerialPortOutputInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/GetSerialPortOutputInstanceRequest]]]],
+   3
+   [:altn
+    [:project-zone-instance
+     [:catn [:project :string] [:zone :string] [:instance :string]]]],
+   4
+   [:altn
+    [:client-project-zone-instance
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:project :string]
+      [:zone :string]
+      [:instance :string]]]]},
+  :returns {:schema :gcp.compute.v1/SerialPortOutput}},
+ gcp.compute.instances/get-shielded-instance-identity
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/GetShieldedInstanceIdentity]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/GetShieldedInstanceIdentityInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/GetShieldedInstanceIdentityInstanceRequest]]]]},
+  :returns {:schema :gcp.compute.v1/ShieldedInstanceIdentity}},
+ gcp.compute.instances/insert-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/InsertAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/InsertInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/InsertInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/List]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/ListInstancesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/ListInstancesRequest]]]
+    [:project-zone [:catn [:project :string] [:zone :string]]]],
+   3
+   [:altn
+    [:client-project-zone
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:project :string]
+      [:zone :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Instance}},
+ gcp.compute.instances/list-referrers
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/ListReferrers]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/ListReferrersInstancesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/ListReferrersInstancesRequest]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Reference}},
+ gcp.compute.instances/perform-maintenance-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/PerformMaintenanceAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/PerformMaintenanceInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/PerformMaintenanceInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/report-host-as-faulty-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/ReportHostAsFaultyAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/ReportHostAsFaultyInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/ReportHostAsFaultyInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/reset-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/ResetAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/ResetInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/ResetInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/resume-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/ResumeAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/ResumeInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/ResumeInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/send-diagnostic-interrupt
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/SendDiagnosticInterrupt]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/SendDiagnosticInterruptInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/SendDiagnosticInterruptInstanceRequest]]]]},
+  :returns
+  {:schema :gcp.compute.v1/SendDiagnosticInterruptInstanceResponse}},
+ gcp.compute.instances/set-deletion-protection-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/SetDeletionProtectionAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/SetDeletionProtectionInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/SetDeletionProtectionInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-disk-auto-delete-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/SetDiskAutoDeleteAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/SetDiskAutoDeleteInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetDiskAutoDeleteInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/SetIamPolicy]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SetIamPolicyInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetIamPolicyInstanceRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Policy}},
+ gcp.compute.instances/set-labels-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/SetLabelsAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SetLabelsInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetLabelsInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-machine-resources-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/SetMachineResourcesAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/SetMachineResourcesInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/SetMachineResourcesInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-machine-type-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/SetMachineTypeAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/SetMachineTypeInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetMachineTypeInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-metadata-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/SetMetadataAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SetMetadataInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetMetadataInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-min-cpu-platform-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/SetMinCpuPlatformAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/SetMinCpuPlatformInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetMinCpuPlatformInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-name-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/SetNameAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SetNameInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetNameInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-scheduling-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/SetSchedulingAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SetSchedulingInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetSchedulingInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-security-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/SetSecurityPolicyAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/SetSecurityPolicyInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetSecurityPolicyInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-service-account-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/SetServiceAccountAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/SetServiceAccountInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetServiceAccountInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-shielded-instance-integrity-policy-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.compute.instances.core/SetShieldedInstanceIntegrityPolicyAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/SetShieldedInstanceIntegrityPolicyInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/SetShieldedInstanceIntegrityPolicyInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/set-tags-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/SetTagsAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SetTagsInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SetTagsInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/simulate-maintenance-event-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.compute.instances.core/SimulateMaintenanceEventAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/SimulateMaintenanceEventInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/SimulateMaintenanceEventInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/start-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/StartAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/StartInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/StartInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/start-with-encryption-key-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/StartWithEncryptionKeyAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/StartWithEncryptionKeyInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/StartWithEncryptionKeyInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/stop-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/StopAsync]]]
+    [:request [:catn [:request :gcp.compute.v1/StopInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/StopInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/suspend-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/SuspendAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/SuspendInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/SuspendInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.instances.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/TestIamPermissionsInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/TestIamPermissionsInstanceRequest]]]]},
+  :returns {:schema :gcp.compute.v1/TestPermissionsResponse}},
+ gcp.compute.instances/update-access-config-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/UpdateAccessConfigAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/UpdateAccessConfigInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/UpdateAccessConfigInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/update-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.instances.core/UpdateAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/UpdateInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request :gcp.compute.v1/UpdateInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/update-display-device-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/UpdateDisplayDeviceAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/UpdateDisplayDeviceInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/UpdateDisplayDeviceInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/update-network-interface-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.instances.core/UpdateNetworkInterfaceAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/UpdateNetworkInterfaceInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/UpdateNetworkInterfaceInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.instances/update-shielded-instance-config-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.compute.instances.core/UpdateShieldedInstanceConfigAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/UpdateShieldedInstanceConfigInstanceRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.instances.core/client]
+      [:request
+       :gcp.compute.v1/UpdateShieldedInstanceConfigInstanceRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.machine-types/aggregated-list
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.machine-types.core/AggregatedList]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/AggregatedListMachineTypesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.machine-types.core/client]
+      [:request :gcp.compute.v1/AggregatedListMachineTypesRequest]]]]},
+  :returns
+  {:schema [:map-of :string :gcp.compute.v1/MachineTypesScopedList]}},
+ gcp.compute.machine-types/get
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.machine-types.core/Get]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/GetMachineTypeRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.machine-types.core/client]
+      [:request :gcp.compute.v1/GetMachineTypeRequest]]]],
+   3
+   [:altn
+    [:project-zone-machine-type
+     [:catn
+      [:project :string]
+      [:zone :string]
+      [:machineType :string]]]],
+   4
+   [:altn
+    [:client-project-zone-machine-type
+     [:catn
+      [:client :gcp.compute.machine-types.core/client]
+      [:project :string]
+      [:zone :string]
+      [:machineType :string]]]]},
+  :returns {:schema :gcp.compute.v1/MachineType}},
+ gcp.compute.machine-types/list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.machine-types.core/List]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/ListMachineTypesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.machine-types.core/client]
+      [:request :gcp.compute.v1/ListMachineTypesRequest]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.compute.v1/MachineType}},
+ gcp.compute.projects/disable-xpn-host-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.projects.core/DisableXpnHostAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/DisableXpnHostProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/DisableXpnHostProjectRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.projects/disable-xpn-resource-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.projects.core/DisableXpnResourceAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/DisableXpnResourceProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/DisableXpnResourceProjectRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.projects/enable-xpn-host-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.projects.core/EnableXpnHostAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/EnableXpnHostProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/EnableXpnHostProjectRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.projects/enable-xpn-resource-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.projects.core/EnableXpnResourceAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/EnableXpnResourceProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/EnableXpnResourceProjectRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.projects/get
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.projects.core/Get]]]
+    [:request [:catn [:request :gcp.compute.v1/GetProjectRequest]]]
+    [:project [:catn [:project :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/GetProjectRequest]]]
+    [:client-project
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:project :string]]]]},
+  :returns {:schema :gcp.compute.v1/Project}},
+ gcp.compute.projects/get-xpn-host
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.projects.core/GetXpnHost]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/GetXpnHostProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/GetXpnHostProjectRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Project}},
+ gcp.compute.projects/get-xpn-resources
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.projects.core/GetXpnResources]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/GetXpnResourcesProjectsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/GetXpnResourcesProjectsRequest]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.compute.v1/XpnResourceId}},
+ gcp.compute.projects/list-xpn-hosts
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.projects.core/ListXpnHosts]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/ListXpnHostsProjectsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/ListXpnHostsProjectsRequest]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Project}},
+ gcp.compute.projects/move-disk-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.projects.core/MoveDiskAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/MoveDiskProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/MoveDiskProjectRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.projects/move-instance-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.projects.core/MoveInstanceAsync]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/MoveInstanceProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/MoveInstanceProjectRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.projects/set-cloud-armor-tier-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.compute.projects.core/SetCloudArmorTierAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/SetCloudArmorTierProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request :gcp.compute.v1/SetCloudArmorTierProjectRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.projects/set-common-instance-metadata-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.compute.projects.core/SetCommonInstanceMetadataAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/SetCommonInstanceMetadataProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request
+       :gcp.compute.v1/SetCommonInstanceMetadataProjectRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.projects/set-default-network-tier-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.projects.core/SetDefaultNetworkTierAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.compute.v1/SetDefaultNetworkTierProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request
+       :gcp.compute.v1/SetDefaultNetworkTierProjectRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.projects/set-usage-export-bucket-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.compute.projects.core/SetUsageExportBucketAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.compute.v1/SetUsageExportBucketProjectRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.projects.core/client]
+      [:request
+       :gcp.compute.v1/SetUsageExportBucketProjectRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.compute.v1/Operation,
+   :metadata :gcp.compute.v1/Operation}},
+ gcp.compute.region-operations/delete
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.region-operations.core/Delete]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/DeleteRegionOperationRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.region-operations.core/client]
+      [:request :gcp.compute.v1/DeleteRegionOperationRequest]]]]},
+  :returns {:schema :gcp.compute.v1/DeleteRegionOperationResponse}},
+ gcp.compute.region-operations/get
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.region-operations.core/Get]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/GetRegionOperationRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.region-operations.core/client]
+      [:request :gcp.compute.v1/GetRegionOperationRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Operation}},
+ gcp.compute.region-operations/list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.region-operations.core/List]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/ListRegionOperationsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.region-operations.core/client]
+      [:request :gcp.compute.v1/ListRegionOperationsRequest]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Operation}},
+ gcp.compute.regions/get
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.regions.core/Get]]]
+    [:request [:catn [:request :gcp.compute.v1/GetRegionRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.regions.core/client]
+      [:request :gcp.compute.v1/GetRegionRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Region}},
+ gcp.compute.regions/list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.regions.core/List]]]
+    [:request [:catn [:request :gcp.compute.v1/ListRegionsRequest]]]
+    [:project [:catn [:project :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.regions.core/client]
+      [:request :gcp.compute.v1/ListRegionsRequest]]]
+    [:client-project
+     [:catn
+      [:client :gcp.compute.regions.core/client]
+      [:project :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Region}},
+ gcp.compute.zone-operations/delete
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.zone-operations.core/Delete]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/DeleteZoneOperationRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.zone-operations.core/client]
+      [:request :gcp.compute.v1/DeleteZoneOperationRequest]]]]},
+  :returns {:schema :gcp.compute.v1/DeleteZoneOperationResponse}},
+ gcp.compute.zone-operations/get
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.zone-operations.core/Get]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/GetZoneOperationRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.zone-operations.core/client]
+      [:request :gcp.compute.v1/GetZoneOperationRequest]]]],
+   3
+   [:altn
+    [:project-zone-operation
+     [:catn [:project :string] [:zone :string] [:operation :string]]]],
+   4
+   [:altn
+    [:client-project-zone-operation
+     [:catn
+      [:client :gcp.compute.zone-operations.core/client]
+      [:project :string]
+      [:zone :string]
+      [:operation :string]]]]},
+  :returns {:schema :gcp.compute.v1/Operation}},
+ gcp.compute.zone-operations/list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.zone-operations.core/List]]]
+    [:request
+     [:catn [:request :gcp.compute.v1/ListZoneOperationsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.zone-operations.core/client]
+      [:request :gcp.compute.v1/ListZoneOperationsRequest]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Operation}},
+ gcp.compute.zones/get
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.zones.core/Get]]]
+    [:request [:catn [:request :gcp.compute.v1/GetZoneRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.zones.core/client]
+      [:request :gcp.compute.v1/GetZoneRequest]]]]},
+  :returns {:schema :gcp.compute.v1/Zone}},
+ gcp.compute.zones/list
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.compute.zones.core/List]]]
+    [:request [:catn [:request :gcp.compute.v1/ListZonesRequest]]]
+    [:project [:catn [:project :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.compute.zones.core/client]
+      [:request :gcp.compute.v1/ListZonesRequest]]]
+    [:client-project
+     [:catn
+      [:client :gcp.compute.zones.core/client]
+      [:project :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Zone}}}

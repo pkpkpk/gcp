@@ -178,7 +178,7 @@
 #! repo interop
 
 (defn- resolve-package-files
-  [{:keys [include exclude] :as pkg}]
+  [{:keys [include exclude exclude-suffixes] :as pkg}]
   (let [root      (layout/package-source-root pkg)
         excludes  (map #(io/file root (subs % 1)) exclude)
         includes  (map #(io/file root (subs % 1)) include)
@@ -190,11 +190,13 @@
                                   [f]
                                   []))))
                           includes)]
-    (filter (fn [f]
-              (let [abs-path (.getAbsolutePath f)]
-                (not-any? (fn [ex]
-                            (string/starts-with? abs-path (.getAbsolutePath ex)))
-                          excludes)))
+    (filter (fn [^File f]
+              (let [abs-path (.getAbsolutePath f)
+                    fname    (.getName f)]
+                (and (not-any? (fn [ex]
+                                 (string/starts-with? abs-path (.getAbsolutePath ex)))
+                               excludes)
+                     (not-any? #(string/ends-with? fname %) exclude-suffixes))))
             all-files)))
 
 (defn parse

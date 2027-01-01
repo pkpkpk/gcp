@@ -693,8 +693,18 @@
 
 #!----------------------------------------------------------------------------------------------------------------------
 
+(defn- proto-field-schema
+  "Uses `[:string {:gen/max 1}]` (allowing \"\") for explicit-presence protobuf
+   strings backed by a `.hasX()` method so empty strings roundtrip losslessly
+   under strict validation."
+  [deps has-methods-by-key k return-type]
+  (if (and (= return-type 'java.lang.String)
+           (contains? has-methods-by-key k))
+    [:string {:gen/max 1}]
+    (type-schema deps return-type)))
+
 (defn protobuf-message-schema
-  [{:keys [deps] :as node}]
+  [{:keys [deps has-methods-by-key] :as node}]
   (let [opts             (common-opts node)
         required-fields  (reduce
                            (fn [acc k]
@@ -704,7 +714,7 @@
                                    _ (assert (map? setter) (str "missing required :setters-by-key " k))
                                    opts (cond-> {:getter-doc doc}
                                                 (some? setter) (assoc :setter-doc (:doc setter)))]
-                               (assoc acc k {:opts opts :schema (type-schema deps returnType)})))
+                               (assoc acc k {:opts opts :schema (proto-field-schema deps has-methods-by-key k returnType)})))
                            (sorted-map)
                            (:keys/required node))
         optional-fields  (reduce
@@ -716,7 +726,7 @@
                                    opts (cond-> {:optional true}
                                           (get getter :doc) (assoc :getter-doc (get getter :doc))
                                           (get setter :doc) (assoc :setter-doc (get setter :doc)))]
-                               (assoc acc k {:opts opts :schema (type-schema deps (:returnType getter))})))
+                               (assoc acc k {:opts opts :schema (proto-field-schema deps has-methods-by-key k (:returnType getter))})))
                            (sorted-map)
                            (:keys/optional node))
         read-only-fields (reduce
@@ -725,7 +735,7 @@
                                    _ (assert (map? getter) (str "missing required :getters-by-key " k))
                                    opts (cond-> {:optional true :read-only true}
                                                 doc (assoc :getter-doc doc))]
-                               (assoc acc k {:opts opts :schema (type-schema deps returnType)})))
+                               (assoc acc k {:opts opts :schema (proto-field-schema deps has-methods-by-key k returnType)})))
                            (sorted-map)
                            (:keys/read-only node))
         fields           (merge required-fields optional-fields read-only-fields)

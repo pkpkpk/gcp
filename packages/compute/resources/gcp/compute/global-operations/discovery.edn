@@ -1,0 +1,34 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.compute.global-operations,
+ :service "global-operations",
+ :sdk-version "1.116.0",
+ :ops
+ {gcp.compute.global-operations/aggregated-list
+  {:cmd :gcp.compute.global-operations.core/AggregatedList,
+   :group :global-operations,
+   :semantics #{:sync :read-only},
+   :returns
+   {:schema [:map-of :string :gcp.compute.v1/OperationsScopedList]},
+   :java/method "aggregatedList"},
+  gcp.compute.global-operations/delete
+  {:cmd :gcp.compute.global-operations.core/Delete,
+   :group :global-operations,
+   :semantics #{:sync :destructive},
+   :returns {:schema :gcp.compute.v1/DeleteGlobalOperationResponse},
+   :java/method "delete"},
+  gcp.compute.global-operations/get
+  {:cmd :gcp.compute.global-operations.core/Get,
+   :group :global-operations,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Operation},
+   :java/method "get"},
+  gcp.compute.global-operations/list
+  {:cmd :gcp.compute.global-operations.core/List,
+   :group :global-operations,
+   :semantics #{:sync :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Operation},
+   :java/method "list"}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "14ac6598-e3b8-5f38-919e-0e7b8d2a3cfc"}}

@@ -1,0 +1,163 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.compute.disks,
+ :service "disks",
+ :sdk-version "1.116.0",
+ :ops
+ {gcp.compute.disks/add-resource-policies-async
+  {:cmd :gcp.compute.disks.core/AddResourcePoliciesAsync,
+   :group :disks,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "addResourcePoliciesAsync"},
+  gcp.compute.disks/aggregated-list
+  {:cmd :gcp.compute.disks.core/AggregatedList,
+   :group :disks,
+   :semantics #{:sync :read-only},
+   :returns
+   {:schema [:map-of :string :gcp.compute.v1/DisksScopedList]},
+   :java/method "aggregatedList"},
+  gcp.compute.disks/bulk-insert-async
+  {:cmd :gcp.compute.disks.core/BulkInsertAsync,
+   :group :disks,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "bulkInsertAsync"},
+  gcp.compute.disks/bulk-set-labels-async
+  {:cmd :gcp.compute.disks.core/BulkSetLabelsAsync,
+   :group :disks,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "bulkSetLabelsAsync"},
+  gcp.compute.disks/create-snapshot-async
+  {:cmd :gcp.compute.disks.core/CreateSnapshotAsync,
+   :group :disks,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "createSnapshotAsync"},
+  gcp.compute.disks/delete-async
+  {:cmd :gcp.compute.disks.core/DeleteAsync,
+   :group :disks,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "deleteAsync"},
+  gcp.compute.disks/get
+  {:cmd :gcp.compute.disks.core/Get,
+   :group :disks,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Disk},
+   :java/method "get"},
+  gcp.compute.disks/get-iam-policy
+  {:cmd :gcp.compute.disks.core/GetIamPolicy,
+   :group :disks,
+   :semantics #{:sync :read-only},
+   :returns {:schema :gcp.compute.v1/Policy},
+   :java/method "getIamPolicy"},
+  gcp.compute.disks/insert-async
+  {:cmd :gcp.compute.disks.core/InsertAsync,
+   :group :disks,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "insertAsync"},
+  gcp.compute.disks/list
+  {:cmd :gcp.compute.disks.core/List,
+   :group :disks,
+   :semantics #{:sync :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.compute.v1/Disk},
+   :java/method "list"},
+  gcp.compute.disks/resize-async
+  {:cmd :gcp.compute.disks.core/ResizeAsync,
+   :group :disks,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "resizeAsync"},
+  gcp.compute.disks/set-iam-policy
+  {:cmd :gcp.compute.disks.core/SetIamPolicy,
+   :group :disks,
+   :semantics #{:sync :write},
+   :returns {:schema :gcp.compute.v1/Policy},
+   :java/method "setIamPolicy"},
+  gcp.compute.disks/set-labels-async
+  {:cmd :gcp.compute.disks.core/SetLabelsAsync,
+   :group :disks,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "setLabelsAsync"},
+  gcp.compute.disks/start-async-replication-async
+  {:cmd :gcp.compute.disks.core/StartAsyncReplicationAsync,
+   :group :disks,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "startAsyncReplicationAsync"},
+  gcp.compute.disks/stop-async-replication-async
+  {:cmd :gcp.compute.disks.core/StopAsyncReplicationAsync,
+   :group :disks,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "stopAsyncReplicationAsync"},
+  gcp.compute.disks/stop-group-async-replication-async
+  {:cmd :gcp.compute.disks.core/StopGroupAsyncReplicationAsync,
+   :group :disks,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "stopGroupAsyncReplicationAsync"},
+  gcp.compute.disks/test-iam-permissions
+  {:cmd :gcp.compute.disks.core/TestIamPermissions,
+   :group :disks,
+   :semantics #{:sync :write},
+   :returns {:schema :gcp.compute.v1/TestPermissionsResponse},
+   :java/method "testIamPermissions"},
+  gcp.compute.disks/update-async
+  {:cmd :gcp.compute.disks.core/UpdateAsync,
+   :group :disks,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "updateAsync"},
+  gcp.compute.disks/update-kms-key-async
+  {:cmd :gcp.compute.disks.core/UpdateKmsKeyAsync,
+   :group :disks,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.compute.v1/Operation,
+    :metadata :gcp.compute.v1/Operation},
+   :java/method "updateKmsKeyAsync"}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "04087a2a-d1bd-576a-8178-c28ba6879f70"}}

@@ -1,0 +1,25 @@
+{:unit
+ {:hash "03fb4912-7fe8-54e2-ac81-a76d8831d5a9",
+  :pkg-hash
+  "90df5bfea7a079a6309fe367531e22254db77de9b22c0dab0cb8fdcb8fd19dd0",
+  :global-hash
+  "39adb68bb5727719b6ffc8aff82e46dd0947a5dfa1a5da8453afd7f3f14baa85",
+  :sdk-version "1.116.0",
+  :test-ns gcp.compute.tests,
+  :passed? true,
+  :exit 0,
+  :timestamp "2027-01-01T13:28:52.521551991Z",
+  :summary {:test 7, :pass 103, :fail 0, :error 0, :type :summary}},
+ :cloud
+ {:hash "03fb4912-7fe8-54e2-ac81-a76d8831d5a9",
+  :pkg-hash
+  "90df5bfea7a079a6309fe367531e22254db77de9b22c0dab0cb8fdcb8fd19dd0",
+  :global-hash
+  "39adb68bb5727719b6ffc8aff82e46dd0947a5dfa1a5da8453afd7f3f14baa85",
+  :sdk-version "1.116.0",
+  :test-ns gcp.compute.tests.cloud-tests,
+  :passed? true,
+  :timestamp "2027-01-01T13:28:52.551811873Z",
+  :elapsed-s 55.467190937,
+  :strict-mode :throw-verified-raw-disk,
+  :summary {:test 1, :pass 6, :fail 0, :error 0, :type :summary}}}
