@@ -4,7 +4,6 @@
    [gcp.dwim :as dwim]
    [gcp.foreign.com.google.iam.v1 :as iam]
    [gcp.global :as g]
-   [gcp.global.util :as gu]
    [gcp.pubsub.SchemaServiceSettings :as SchemaServiceSettings]
    [gcp.pubsub.v1.CommitSchemaRequest :as CommitSchemaRequest]
    [gcp.pubsub.v1.CreateSchemaRequest :as CreateSchemaRequest]
@@ -20,8 +19,7 @@
    [gcp.pubsub.v1.ValidateMessageRequest :as ValidateMessageRequest]
    [gcp.pubsub.v1.ValidateMessageResponse :as ValidateMessageResponse]
    [gcp.pubsub.v1.ValidateSchemaRequest :as ValidateSchemaRequest]
-   [gcp.pubsub.v1.ValidateSchemaResponse :as ValidateSchemaResponse]
-   [malli.core :as m])
+   [gcp.pubsub.v1.ValidateSchemaResponse :as ValidateSchemaResponse])
   (:import
    (com.google.api.gax.rpc NotFoundException)
    (com.google.cloud.pubsub.v1 SchemaServiceClient)))
@@ -105,7 +103,7 @@
     [:request :gcp.pubsub.v1/ListSchemasRequest]]
 
    :gcp.pubsub.SchemaService/GetSchemaRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/GetSchemaRequest :name [:ref :gcp.pubsub.SchemaService/schema-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/GetSchemaRequest :name [:ref :gcp.pubsub.SchemaService/schema-path])
 
    :gcp.pubsub.SchemaService/SchemaGet
    [:map {:closed true :doc "cmd definition for SchemaServiceClient.getSchema"}
@@ -120,7 +118,7 @@
     [:request :gcp.pubsub.v1/CreateSchemaRequest]]
 
    :gcp.pubsub.SchemaService/DeleteSchemaRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/DeleteSchemaRequest :name [:ref :gcp.pubsub.SchemaService/schema-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/DeleteSchemaRequest :name [:ref :gcp.pubsub.SchemaService/schema-path])
 
    :gcp.pubsub.SchemaService/SchemaDelete
    [:map {:closed true :doc "cmd definition for SchemaServiceClient.deleteSchema"}
@@ -129,7 +127,7 @@
     [:request [:ref :gcp.pubsub.SchemaService/DeleteSchemaRequest]]]
 
    :gcp.pubsub.SchemaService/ListSchemaRevisionsRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/ListSchemaRevisionsRequest :name [:ref :gcp.pubsub.SchemaService/schema-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/ListSchemaRevisionsRequest :name [:ref :gcp.pubsub.SchemaService/schema-path])
 
    :gcp.pubsub.SchemaService/SchemaListRevisions
    [:map {:closed true :doc "cmd definition for SchemaServiceClient.listSchemaRevisions"}
@@ -144,7 +142,7 @@
     [:request :gcp.pubsub.v1/CommitSchemaRequest]]
 
    :gcp.pubsub.SchemaService/RollbackSchemaRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/RollbackSchemaRequest :name [:ref :gcp.pubsub.SchemaService/schema-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/RollbackSchemaRequest :name [:ref :gcp.pubsub.SchemaService/schema-path])
 
    :gcp.pubsub.SchemaService/SchemaRollback
    [:map {:closed true :doc "cmd definition for SchemaServiceClient.rollbackSchema"}
@@ -153,7 +151,7 @@
     [:request [:ref :gcp.pubsub.SchemaService/RollbackSchemaRequest]]]
 
    :gcp.pubsub.SchemaService/DeleteSchemaRevisionRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/DeleteSchemaRevisionRequest :name [:ref :gcp.pubsub.SchemaService/schema-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/DeleteSchemaRevisionRequest :name [:ref :gcp.pubsub.SchemaService/schema-path])
 
    :gcp.pubsub.SchemaService/SchemaDeleteRevision
    [:map {:closed true :doc "cmd definition for SchemaServiceClient.deleteSchemaRevision"}

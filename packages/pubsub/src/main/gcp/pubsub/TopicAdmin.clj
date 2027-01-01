@@ -4,7 +4,6 @@
    [gcp.dwim :as dwim]
    [gcp.foreign.com.google.iam.v1 :as iam]
    [gcp.global :as g]
-   [gcp.global.util :as gu]
    [gcp.pubsub.TopicAdminSettings :as TopicAdminSettings]
    [gcp.pubsub.v1.DeleteTopicRequest :as DeleteTopicRequest]
    [gcp.pubsub.v1.DetachSubscriptionRequest :as DetachSubscriptionRequest]
@@ -21,8 +20,7 @@
    [gcp.pubsub.v1.SubscriptionName :as SubscriptionName]
    [gcp.pubsub.v1.Topic :as Topic]
    [gcp.pubsub.v1.TopicName :as TopicName]
-   [gcp.pubsub.v1.UpdateTopicRequest :as UpdateTopicRequest]
-   [malli.core :as m])
+   [gcp.pubsub.v1.UpdateTopicRequest :as UpdateTopicRequest])
   (:import
    (com.google.api.gax.rpc NotFoundException)
    (com.google.cloud.pubsub.v1 TopicAdminClient)
@@ -107,7 +105,7 @@
     [:request :gcp.pubsub.v1/ListTopicsRequest]]
 
    :gcp.pubsub.TopicAdmin/GetTopicRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/GetTopicRequest :topic [:ref :gcp.pubsub.TopicAdmin/topic-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/GetTopicRequest :topic [:ref :gcp.pubsub.TopicAdmin/topic-path])
 
    :gcp.pubsub.TopicAdmin/TopicGet
    [:map {:closed true :doc "cmd definition for TopicAdminClient.getTopic"}
@@ -116,7 +114,7 @@
     [:request [:ref :gcp.pubsub.TopicAdmin/GetTopicRequest]]]
 
    :gcp.pubsub.TopicAdmin/ListTopicSubscriptionsRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/ListTopicSubscriptionsRequest :topic [:ref :gcp.pubsub.TopicAdmin/topic-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/ListTopicSubscriptionsRequest :topic [:ref :gcp.pubsub.TopicAdmin/topic-path])
 
    :gcp.pubsub.TopicAdmin/TopicListSubscriptions
    [:map {:closed true :doc "cmd definition for TopicAdminClient.listTopicSubscriptions"}
@@ -131,7 +129,7 @@
     [:request :gcp.pubsub.v1/Topic]]
 
    :gcp.pubsub.TopicAdmin/DeleteTopicRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/DeleteTopicRequest :topic [:ref :gcp.pubsub.TopicAdmin/topic-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/DeleteTopicRequest :topic [:ref :gcp.pubsub.TopicAdmin/topic-path])
 
    :gcp.pubsub.TopicAdmin/TopicDelete
    [:map {:closed true :doc "cmd definition for TopicAdminClient.deleteTopic"}
@@ -150,7 +148,7 @@
       [:sequential {:min 1} :non-empty-string]]]]
 
    :gcp.pubsub.TopicAdmin/PublishRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/PublishRequest :topic [:ref :gcp.pubsub.TopicAdmin/topic-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/PublishRequest :topic [:ref :gcp.pubsub.TopicAdmin/topic-path])
 
    :gcp.pubsub.TopicAdmin/TopicPublish
    [:map {:closed true :doc "cmd definition for TopicAdminClient.publish"}
@@ -159,7 +157,7 @@
     [:request [:ref :gcp.pubsub.TopicAdmin/PublishRequest]]]
 
    :gcp.pubsub.TopicAdmin/ListTopicSnapshotsRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/ListTopicSnapshotsRequest :topic [:ref :gcp.pubsub.TopicAdmin/topic-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/ListTopicSnapshotsRequest :topic [:ref :gcp.pubsub.TopicAdmin/topic-path])
 
    :gcp.pubsub.TopicAdmin/TopicListSnapshots
    [:map {:closed true :doc "cmd definition for TopicAdminClient.listTopicSnapshots"}
@@ -189,7 +187,7 @@
     [:ref :gcp.pubsub.TopicAdmin/subscription-shorthand]]
 
    :gcp.pubsub.TopicAdmin/DetachSubscriptionRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/DetachSubscriptionRequest :subscription [:ref :gcp.pubsub.TopicAdmin/subscription-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/DetachSubscriptionRequest :subscription [:ref :gcp.pubsub.TopicAdmin/subscription-path])
 
    :gcp.pubsub.TopicAdmin/SubscriptionDetach
    [:map {:closed true :doc "cmd definition for TopicAdminClient.detachSubscription"}

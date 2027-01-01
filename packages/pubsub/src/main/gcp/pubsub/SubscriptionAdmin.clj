@@ -4,7 +4,6 @@
    [gcp.dwim :as dwim]
    [gcp.foreign.com.google.iam.v1 :as iam]
    [gcp.global :as g]
-   [gcp.global.util :as gu]
    [gcp.pubsub.SubscriptionAdminSettings :as SubscriptionAdminSettings]
    [gcp.pubsub.v1.AcknowledgeRequest :as AcknowledgeRequest]
    [gcp.pubsub.v1.CreateSnapshotRequest :as CreateSnapshotRequest]
@@ -28,8 +27,7 @@
    [gcp.pubsub.v1.SubscriptionName :as SubscriptionName]
    [gcp.pubsub.v1.TopicName :as TopicName]
    [gcp.pubsub.v1.UpdateSnapshotRequest :as UpdateSnapshotRequest]
-   [gcp.pubsub.v1.UpdateSubscriptionRequest :as UpdateSubscriptionRequest]
-   [malli.core :as m])
+   [gcp.pubsub.v1.UpdateSubscriptionRequest :as UpdateSubscriptionRequest])
   (:import
    (com.google.api.gax.rpc NotFoundException)
    (com.google.cloud.pubsub.v1 SubscriptionAdminClient)
@@ -135,8 +133,8 @@
     [:request :gcp.pubsub.v1/ListSubscriptionsRequest]]
 
    :gcp.pubsub.SubscriptionAdmin/GetSubscriptionRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/GetSubscriptionRequest
-                     :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/GetSubscriptionRequest
+                       :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path])
 
    :gcp.pubsub.SubscriptionAdmin/SubscriptionGet
    [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.getSubscription"}
@@ -145,9 +143,9 @@
     [:request [:ref :gcp.pubsub.SubscriptionAdmin/GetSubscriptionRequest]]]
 
    :gcp.pubsub.SubscriptionAdmin/CreateSubscriptionRequest
-   (m/form (-> :gcp.pubsub.v1/Subscription
-               (gu/assoc :name [:or :non-empty-string [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path] :gcp.pubsub.v1/SubscriptionName])
-               (gu/assoc :topic [:or :non-empty-string [:ref :gcp.pubsub.SubscriptionAdmin/topic-path] :gcp.pubsub.v1/TopicName])))
+   (g/assoc-map-schema :gcp.pubsub.v1/Subscription
+                       :name  [:or :non-empty-string [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path] :gcp.pubsub.v1/SubscriptionName]
+                       :topic [:or :non-empty-string [:ref :gcp.pubsub.SubscriptionAdmin/topic-path] :gcp.pubsub.v1/TopicName])
 
    :gcp.pubsub.SubscriptionAdmin/SubscriptionCreate
    [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.createSubscription"}
@@ -156,8 +154,8 @@
     [:request [:ref :gcp.pubsub.SubscriptionAdmin/CreateSubscriptionRequest]]]
 
    :gcp.pubsub.SubscriptionAdmin/DeleteSubscriptionRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/DeleteSubscriptionRequest
-                     :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/DeleteSubscriptionRequest
+                       :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path])
 
    :gcp.pubsub.SubscriptionAdmin/SubscriptionDelete
    [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.deleteSubscription"}
@@ -176,8 +174,8 @@
       [:sequential {:min 1} :non-empty-string]]]]
 
    :gcp.pubsub.SubscriptionAdmin/PullRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/PullRequest
-                     :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/PullRequest
+                       :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path])
 
    :gcp.pubsub.SubscriptionAdmin/SubscriptionPull
    [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.pull"}
@@ -187,8 +185,8 @@
     [:returnImmediately {:optional true} :boolean]]
 
    :gcp.pubsub.SubscriptionAdmin/AcknowledgeRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/AcknowledgeRequest
-                     :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/AcknowledgeRequest
+                       :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path])
 
    :gcp.pubsub.SubscriptionAdmin/SubscriptionAcknowledge
    [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.acknowledge"}
@@ -197,8 +195,8 @@
     [:request [:ref :gcp.pubsub.SubscriptionAdmin/AcknowledgeRequest]]]
 
    :gcp.pubsub.SubscriptionAdmin/ModifyAckDeadlineRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/ModifyAckDeadlineRequest
-                     :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/ModifyAckDeadlineRequest
+                       :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path])
 
    :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyAckDeadline
    [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.modifyAckDeadline"}
@@ -207,8 +205,8 @@
     [:request [:ref :gcp.pubsub.SubscriptionAdmin/ModifyAckDeadlineRequest]]]
 
    :gcp.pubsub.SubscriptionAdmin/ModifyPushConfigRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/ModifyPushConfigRequest
-                     :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/ModifyPushConfigRequest
+                       :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path])
 
    :gcp.pubsub.SubscriptionAdmin/SubscriptionModifyPushConfig
    [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.modifyPushConfig"}
@@ -244,8 +242,8 @@
     [:request :gcp.pubsub.v1/ListSnapshotsRequest]]
 
    :gcp.pubsub.SubscriptionAdmin/GetSnapshotRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/GetSnapshotRequest
-                     :snapshot [:ref :gcp.pubsub.SubscriptionAdmin/snapshot-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/GetSnapshotRequest
+                       :snapshot [:ref :gcp.pubsub.SubscriptionAdmin/snapshot-path])
 
    :gcp.pubsub.SubscriptionAdmin/SnapshotGet
    [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.getSnapshot"}
@@ -254,9 +252,9 @@
     [:request [:ref :gcp.pubsub.SubscriptionAdmin/GetSnapshotRequest]]]
 
    :gcp.pubsub.SubscriptionAdmin/CreateSnapshotRequest
-   (m/form (-> :gcp.pubsub.v1/CreateSnapshotRequest
-               (gu/assoc :name [:ref :gcp.pubsub.SubscriptionAdmin/snapshot-path])
-               (gu/assoc :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path])))
+   (g/assoc-map-schema :gcp.pubsub.v1/CreateSnapshotRequest
+                       :name         [:ref :gcp.pubsub.SubscriptionAdmin/snapshot-path]
+                       :subscription [:ref :gcp.pubsub.SubscriptionAdmin/subscription-path])
 
    :gcp.pubsub.SubscriptionAdmin/SnapshotCreate
    [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.createSnapshot"}
@@ -275,8 +273,8 @@
       [:sequential {:min 1} :non-empty-string]]]]
 
    :gcp.pubsub.SubscriptionAdmin/DeleteSnapshotRequest
-   (m/form (gu/assoc :gcp.pubsub.v1/DeleteSnapshotRequest
-                     :snapshot [:ref :gcp.pubsub.SubscriptionAdmin/snapshot-path]))
+   (g/assoc-map-schema :gcp.pubsub.v1/DeleteSnapshotRequest
+                       :snapshot [:ref :gcp.pubsub.SubscriptionAdmin/snapshot-path])
 
    :gcp.pubsub.SubscriptionAdmin/SnapshotDelete
    [:map {:closed true :doc "cmd definition for SubscriptionAdminClient.deleteSnapshot"}
