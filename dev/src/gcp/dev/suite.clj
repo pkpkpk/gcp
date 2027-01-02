@@ -5,6 +5,7 @@
    [clojure.java.io :as io]
    [clojure.string :as string]
    [gcp.build.gate :as gate]
+   [gcp.build.readme :as readme]
    [gcp.dev.doc.pipeline :as doc-pipeline]
    [gcp.dev.packages.all]
    [gcp.dev.pkg :as p]
@@ -271,22 +272,26 @@
       (run!))))
 
 (defn verify-all!
-  "Runs upd/verify! and facade/verify-package-facades (no deletion, no LLM calls)
-   across (active-packages opts)."
+  "Runs upd/verify!, facade/verify-package-facades, and package-readme-stale?
+   (no deletion, no LLM calls) across (active-packages opts)."
   [& [opts]]
   (let [pkg-keys (active-packages opts)]
     (run-sequential-suite!
       :verify
       pkg-keys
       (fn [pk]
-        (let [ver (upd/verify! pk)
-              fac (facade/verify-package-facades pk {:delete-regen? false})
-              ok? (and (= :ok (:status ver)) (true? (:ok fac)))]
-          {:pkg-key pk
-           :ok?     ok?
-           :verify  (compact-map (select-keys ver [:status :total :verified-schemas :missing :stale :stale-facades]))
-           :facades (compact-map (assoc (select-keys fac [:ok :resources-in-deps? :failures])
-                                        :count (count (:facades fac))))})))))
+        (let [ver           (upd/verify! pk)
+              fac           (facade/verify-package-facades pk {:delete-regen? false})
+              readme-stale? (readme/package-readme-stale? pk)
+              ok?           (and (= :ok (:status ver))
+                                 (true? (:ok fac))
+                                 (not readme-stale?))]
+          {:pkg-key       pk
+           :ok?           ok?
+           :readme-stale? readme-stale?
+           :verify        (compact-map (select-keys ver [:status :total :verified-schemas :missing :stale :stale-facades]))
+           :facades       (compact-map (assoc (select-keys fac [:ok :resources-in-deps? :failures])
+                                              :count (count (:facades fac))))})))))
 
 (defn test-all!
   "Runs gate/run-unit-tests! across (active-packages opts).

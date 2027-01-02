@@ -109,9 +109,15 @@
                          (:dk-filter existing-disc))
         groups       (or (:groups facade-entry)
                          (:groups existing-disc))
+        pkg-dir      (some-> (:package-root pkg) .getName)
+        default-primer (when pkg-dir
+                         (let [pf (io/file (:package-root pkg) "resources" "gcp" pkg-dir "primer.md")]
+                           (when (.exists pf)
+                             {:resource (str "gcp/" pkg-dir "/primer.md")})))
         primer       (or (:primer facade-entry)
                          (:primer pkg)
-                         (:primer existing-disc))
+                         (:primer existing-disc)
+                         default-primer)
         guides       (or (:guides facade-entry)
                          (:guides pkg)
                          (:guides existing-disc))

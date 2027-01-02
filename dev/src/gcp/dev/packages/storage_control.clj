@@ -25,8 +25,9 @@
    :monorepo?               true
    :googleapis/mvn-org      "com.google.cloud"
    :googleapis/mvn-artifact "google-cloud-storage-control"
-   :googleapis/git-repo     "google-cloud-java"
-   :googleapis/git-repo-root "java-storage"
+   :googleapis/git-repo        "google-cloud-java"
+   :googleapis/git-repo-root   "java-storage"
+   :googleapis/git-upstream-subdir "java-storage/google-cloud-storage-control"
    :main-namespaces         main-namespaces
    :client-fqcns            client-fqcns
    :facades                 [{:facade-ns   'gcp.storage-control
