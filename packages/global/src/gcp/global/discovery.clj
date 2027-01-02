@@ -17,8 +17,8 @@
     (java.nio.charset StandardCharsets)
     (java.util.zip GZIPInputStream)))
 
-(defonce *packages* (atom {}))
-(defonce *discovery-cache* (atom {}))
+(defonce ^:dynamic *packages* (atom {}))
+(defonce ^:dynamic *discovery-cache* (atom {}))
 
 (defonce ^:dynamic *cache-dir*
   (or (System/getenv "GCP_CACHE_DIR")

@@ -27,7 +27,7 @@
 (def doc-store-name "gcp-doc-cache")
 (def batch-store-name "gcp-doc-batches")
 
-(defonce *seed-cache* (atom {}))
+(defonce ^:dynamic *seed-cache* (atom {}))
 (def ^:dynamic *touched-keys* nil)
 
 (defn track-key!
