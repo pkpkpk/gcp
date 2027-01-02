@@ -1,0 +1,12 @@
+{:unit
+ {:hash "2732b777-db0f-5e8c-bb4f-3f6b29ffedb4",
+  :pkg-hash
+  "78ac723baff279382b60e26d2b714fb2a46dd3171989c5ba4ad8bed1bd909de0",
+  :global-hash
+  "5d5b6465962da76b08b56c94801cb1cc381600f83b562dba4cdd6573eecd7528",
+  :sdk-version "0.10.0",
+  :test-ns gcp.agentplatform.tests,
+  :passed? true,
+  :exit 0,
+  :timestamp "2027-01-02T11:20:06.147479107Z",
+  :summary {:test 3, :pass 49, :fail 0, :error 0, :type :summary}}}

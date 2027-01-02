@@ -1,0 +1,138 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.agentplatform,
+ :service "agentplatform",
+ :sdk-version "0.10.0",
+ :groups
+ [{:id :sandboxes,
+   :title "Sandboxes & Environments",
+   :doc
+   "Create, inspect, list, delete, and execute code inside managed Agent Platform sandboxes.",
+   :url
+   "https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview"}
+  {:id :templates,
+   :title "Sandbox Templates",
+   :doc
+   "Reusable sandbox environment template lifecycle and operation polling.",
+   :url
+   "https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview"}
+  {:id :snapshots,
+   :title "Sandbox Snapshots",
+   :doc
+   "Point-in-time sandbox snapshot lifecycle and operation polling.",
+   :url
+   "https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/overview"}
+  {:id :detections,
+   :title "Content Provenance & Detections",
+   :doc "Detect AI-generated content likelihood and C2PA provenance.",
+   :url "https://cloud.google.com/vertex-ai/generative-ai/docs"}
+  {:id :async,
+   :title "Async Sub-Clients",
+   :doc "Public CompletableFuture-returning operations (v0.10.0).",
+   :url "https://cloud.google.com/vertex-ai/generative-ai/docs"}
+  {:id :aux,
+   :title "Aux Helpers",
+   :doc "Polling helper for custom AutoValue *Operation DTOs.",
+   :url "https://cloud.google.com/vertex-ai/generative-ai/docs"}],
+ :readme {:resource "gcp/agentplatform/README.md"},
+ :ops
+ {gcp.agentplatform.async/detect-content
+  {:group :async,
+   :summary
+   "Asynchronously analyzes content, returning a CompletableFuture of DetectContentResponse EDN.",
+   :semantics #{:async :read-only}},
+  gcp.agentplatform.async/get-snapshot-operation
+  {:group :async,
+   :summary
+   "Asynchronously polls an AgentEngineSandboxSnapshotOperation.",
+   :semantics #{:async :read-only}},
+  gcp.agentplatform.async/get-template-operation
+  {:group :async,
+   :summary
+   "Asynchronously polls a SandboxEnvironmentTemplateOperation.",
+   :semantics #{:async :read-only}},
+  gcp.agentplatform.aux/wait-operation!
+  {:group :aux,
+   :summary
+   "Polls a custom Agent Platform *Operation DTO via poll-fn until :done true, throwing ex-info on :error or timeout.",
+   :semantics #{:sync :blocking}},
+  gcp.agentplatform.detections/detect-content
+  {:group :detections,
+   :summary
+   "Analyzes content for AI-generated likelihood and C2PA provenance.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.agentplatform.sandbox-snapshots/create
+  {:group :snapshots,
+   :summary "Creates a snapshot from a sandbox environment.",
+   :semantics #{:sync :write :blocking}},
+  gcp.agentplatform.sandbox-snapshots/delete
+  {:group :snapshots,
+   :summary "Deletes a sandbox environment snapshot by resource name.",
+   :semantics #{:sync :destructive :blocking}},
+  gcp.agentplatform.sandbox-snapshots/get
+  {:group :snapshots,
+   :summary
+   "Retrieves a sandbox environment snapshot by resource name.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.agentplatform.sandbox-snapshots/get-operation
+  {:group :snapshots,
+   :summary
+   "Polls an AgentEngineSandboxSnapshotOperation by operation name.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.agentplatform.sandbox-snapshots/list
+  {:group :snapshots,
+   :summary
+   "Lists sandbox environment snapshots under a parent resource name.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.agentplatform.sandbox-templates/create
+  {:group :templates,
+   :summary "Creates a reusable sandbox environment template.",
+   :semantics #{:sync :write :blocking}},
+  gcp.agentplatform.sandbox-templates/delete
+  {:group :templates,
+   :summary "Deletes a sandbox environment template by resource name.",
+   :semantics #{:sync :destructive :blocking}},
+  gcp.agentplatform.sandbox-templates/get
+  {:group :templates,
+   :summary
+   "Retrieves a sandbox environment template by resource name.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.agentplatform.sandbox-templates/get-operation
+  {:group :templates,
+   :summary
+   "Polls a SandboxEnvironmentTemplateOperation by operation name.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.agentplatform.sandbox-templates/list
+  {:group :templates,
+   :summary
+   "Lists sandbox environment templates under a parent resource name.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.agentplatform.sandboxes/create
+  {:group :sandboxes,
+   :summary
+   "Creates a managed Agent Platform sandbox environment, returning an AgentEngineSandboxOperation.",
+   :semantics #{:sync :write :blocking}},
+  gcp.agentplatform.sandboxes/delete
+  {:group :sandboxes,
+   :summary
+   "Deletes a sandbox environment by resource name, returning a DeleteAgentEngineSandboxOperation.",
+   :semantics #{:sync :destructive :blocking}},
+  gcp.agentplatform.sandboxes/execute-code
+  {:group :sandboxes,
+   :summary "Executes code inside a sandbox environment.",
+   :semantics #{:sync :write :blocking}},
+  gcp.agentplatform.sandboxes/get
+  {:group :sandboxes,
+   :summary "Retrieves a sandbox environment by resource name.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.agentplatform.sandboxes/get-operation
+  {:group :sandboxes,
+   :summary "Polls an AgentEngineSandboxOperation by operation name.",
+   :semantics #{:sync :read-only :blocking}},
+  gcp.agentplatform.sandboxes/list
+  {:group :sandboxes,
+   :summary "Lists sandbox environments under a parent resource name.",
+   :semantics #{:sync :read-only :blocking}}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "1a1e3917-355e-5317-9751-5070b9258cd3"}}

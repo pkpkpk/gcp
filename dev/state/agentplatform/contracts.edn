@@ -1,0 +1,160 @@
+{gcp.agentplatform.async/detect-content
+ {:returns
+  [:fn
+   {:error/message
+    "not an instance of java.util.concurrent.CompletableFuture",
+    :gcp/outer-type :scalar}
+   (fn [v] (instance? java.util.concurrent.CompletableFuture v))],
+  :arities
+  {2 [:catn [:model :any] [:content :any]],
+   3 [:catn [:a :any] [:b :any] [:c :any]],
+   4
+   [:catn [:cli :any] [:model :any] [:content :any] [:config :any]]}},
+ gcp.agentplatform.async/get-snapshot-operation
+ {:returns
+  [:fn
+   {:error/message
+    "not an instance of java.util.concurrent.CompletableFuture",
+    :gcp/outer-type :scalar}
+   (fn [v] (instance? java.util.concurrent.CompletableFuture v))],
+  :arities
+  {1 [:catn [:operation-name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:operation-name :any] [:config :any]]}},
+ gcp.agentplatform.async/get-template-operation
+ {:returns
+  [:fn
+   {:error/message
+    "not an instance of java.util.concurrent.CompletableFuture",
+    :gcp/outer-type :scalar}
+   (fn [v] (instance? java.util.concurrent.CompletableFuture v))],
+  :arities
+  {1 [:catn [:operation-name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:operation-name :any] [:config :any]]}},
+ gcp.agentplatform.aux/wait-operation!
+ {:returns :map,
+  :arities
+  {2 [:catn [:op :any] [:poll-fn :any]],
+   3 [:catn [:op :any] [:poll-fn :any] [:arg2 :any]]}},
+ gcp.agentplatform.detections/detect-content
+ {:returns :gcp.agentplatform.types/DetectContentResponse,
+  :arities
+  {2 [:catn [:model :any] [:content :any]],
+   3 [:catn [:a :any] [:b :any] [:c :any]],
+   4
+   [:catn [:cli :any] [:model :any] [:content :any] [:config :any]]}},
+ gcp.agentplatform.sandbox-snapshots/create
+ {:returns
+  :gcp.agentplatform.types/AgentEngineSandboxSnapshotOperation,
+  :arities
+  {1 [:catn [:source-name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:source-name :any] [:config :any]]}},
+ gcp.agentplatform.sandbox-snapshots/delete
+ {:returns
+  :gcp.agentplatform.types/DeleteSandboxEnvironmentSnapshotOperation,
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.agentplatform.sandbox-snapshots/get
+ {:returns :gcp.agentplatform.types/SandboxEnvironmentSnapshot,
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.agentplatform.sandbox-snapshots/get-operation
+ {:returns
+  :gcp.agentplatform.types/AgentEngineSandboxSnapshotOperation,
+  :arities
+  {1 [:catn [:operation-name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:operation-name :any] [:config :any]]}},
+ gcp.agentplatform.sandbox-snapshots/list
+ {:returns
+  :gcp.agentplatform.types/ListSandboxEnvironmentSnapshotsResponse,
+  :arities
+  {0 [:catn],
+   1 [:catn [:a :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:parent :any] [:config :any]]}},
+ gcp.agentplatform.sandbox-templates/create
+ {:returns
+  :gcp.agentplatform.types/SandboxEnvironmentTemplateOperation,
+  :arities
+  {1 [:catn [:display-name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:a :any] [:b :any] [:c :any]],
+   4
+   [:catn
+    [:cli :any]
+    [:parent :any]
+    [:display-name :any]
+    [:config :any]]}},
+ gcp.agentplatform.sandbox-templates/delete
+ {:returns
+  :gcp.agentplatform.types/DeleteSandboxEnvironmentTemplateOperation,
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.agentplatform.sandbox-templates/get
+ {:returns :gcp.agentplatform.types/SandboxEnvironmentTemplate,
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.agentplatform.sandbox-templates/get-operation
+ {:returns
+  :gcp.agentplatform.types/SandboxEnvironmentTemplateOperation,
+  :arities
+  {1 [:catn [:operation-name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:operation-name :any] [:config :any]]}},
+ gcp.agentplatform.sandbox-templates/list
+ {:returns
+  :gcp.agentplatform.types/ListSandboxEnvironmentTemplatesResponse,
+  :arities
+  {0 [:catn],
+   1 [:catn [:a :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:parent :any] [:config :any]]}},
+ gcp.agentplatform.sandboxes/create
+ {:returns :gcp.agentplatform.types/AgentEngineSandboxOperation,
+  :arities
+  {1 [:catn [:spec :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:a :any] [:b :any] [:c :any]],
+   4 [:catn [:cli :any] [:parent :any] [:spec :any] [:config :any]]}},
+ gcp.agentplatform.sandboxes/delete
+ {:returns :gcp.agentplatform.types/DeleteAgentEngineSandboxOperation,
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.agentplatform.sandboxes/execute-code
+ {:returns :gcp.agentplatform.types/ExecuteSandboxEnvironmentResponse,
+  :arities
+  {2 [:catn [:name :any] [:inputs :any]],
+   3 [:catn [:a :any] [:b :any] [:c :any]],
+   4 [:catn [:cli :any] [:name :any] [:inputs :any] [:config :any]]}},
+ gcp.agentplatform.sandboxes/get
+ {:returns :gcp.agentplatform.types/SandboxEnvironment,
+  :arities
+  {1 [:catn [:name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:name :any] [:config :any]]}},
+ gcp.agentplatform.sandboxes/get-operation
+ {:returns :gcp.agentplatform.types/AgentEngineSandboxOperation,
+  :arities
+  {1 [:catn [:operation-name :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:operation-name :any] [:config :any]]}},
+ gcp.agentplatform.sandboxes/list
+ {:returns :gcp.agentplatform.types/ListAgentEngineSandboxesResponse,
+  :arities
+  {0 [:catn],
+   1 [:catn [:a :any]],
+   2 [:catn [:a :any] [:b :any]],
+   3 [:catn [:cli :any] [:parent :any] [:config :any]]}}}

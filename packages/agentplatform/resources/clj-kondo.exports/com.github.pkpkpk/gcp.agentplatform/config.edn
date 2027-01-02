@@ -1,0 +1,28 @@
+{:linters
+ {:type-mismatch
+  {:namespaces
+   {gcp.agentplatform.async
+    {detect-content {:arities {}},
+     get-snapshot-operation {:arities {}},
+     get-template-operation {:arities {}}},
+    gcp.agentplatform.aux {wait-operation! {:arities {}}},
+    gcp.agentplatform.detections {detect-content {:arities {}}},
+    gcp.agentplatform.sandbox-snapshots
+    {create {:arities {}},
+     delete {:arities {}},
+     get {:arities {}},
+     get-operation {:arities {}},
+     list {:arities {}}},
+    gcp.agentplatform.sandbox-templates
+    {create {:arities {}},
+     delete {:arities {}},
+     get {:arities {}},
+     get-operation {:arities {}},
+     list {:arities {}}},
+    gcp.agentplatform.sandboxes
+    {create {:arities {}},
+     delete {:arities {}},
+     execute-code {:arities {}},
+     get {:arities {}},
+     get-operation {:arities {}},
+     list {:arities {}}}}}}}

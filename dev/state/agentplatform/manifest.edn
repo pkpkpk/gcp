@@ -1,0 +1,8 @@
+{:googleapis/mvn-org      "com.google.cloud"
+ :googleapis/mvn-artifact "google-cloud-agentplatform"
+ :googleapis/mvn-release  "0.10.0"
+ :googleapis/repo         "java-vertexai"
+ :googleapis/git-repo     "java-vertexai"
+ :googleapis/git-tag      "v0.10.0"
+ :googleapis/git-sha      "48c09a6aebaf2286b199a08819fbf4ae85e5f47f"
+ :gcp/release             "0.10.0-0"}

@@ -1,0 +1,4 @@
+{:paths ["src/bindings" "src/custom" "src/main" "resources"]
+ :deps  {com.google.cloud/google-cloud-agentplatform {:mvn/version "0.10.0"}
+         gcp/global                                  {:local/root "../global"}
+         gcp/genai                                   {:local/root "../genai"}}}
