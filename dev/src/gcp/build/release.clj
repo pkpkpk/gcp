@@ -8,6 +8,7 @@
    [gcp.build.gate :as gate]
    [gcp.build.global :as global]
    [gcp.build.publishability :as pub]
+   [gcp.build.readme :as readme]
    [gcp.build.util :as util]
    [gcp.dev.pkg.changelog :as changelog]
    [gcp.dev.pkg.git :as git]
@@ -52,10 +53,14 @@
 
 (defn assert-release-ready!
   "Asserts manifest.edn exists, aligns with deps.edn SDK version, has no stale bindings,
-   passes Layer 1 publishability lint, has an updated CHANGELOG.md entry, and passes
-   composite-hash test gates."
-  [pkg & [{:keys [require-cloud? require-judge? require-arity-fuzz? skip-changelog? allow-breaking-contracts? sibling-version-overrides]
-           :or   {require-cloud? false require-judge? false require-arity-fuzz? false skip-changelog? false allow-breaking-contracts? false}}]]
+   passes Layer 1 publishability lint, has an updated CHANGELOG.md entry, has a fresh
+   package README.md, and passes composite-hash test gates."
+  [pkg & [{:keys [require-cloud? require-judge? require-arity-fuzz? skip-changelog? skip-readme? allow-breaking-contracts? allow-unreleasable? sibling-version-overrides]
+           :or   {require-cloud? false require-judge? false require-arity-fuzz? false skip-changelog? false skip-readme? false allow-breaking-contracts? false allow-unreleasable? false}}]]
+  (when (and (false? (:releasable? pkg)) (not allow-unreleasable?))
+    (throw (ex-info (str "Refusing to release non-releasable WIP package " (:name pkg)
+                         ". Pass :allow-unreleasable? true to override.")
+                    {:package (:name pkg) :reason :not-releasable})))
   (let [manifest (sync/load-manifest pkg)
         manifest-ver (or (:googleapis/mvn-release manifest) (:version manifest))
         deps-ver (sync/deps-sdk-version pkg)]
@@ -83,6 +88,8 @@
             next-ver (:version (core/inspect-package pkg gver (when sibling-version-overrides
                                                                 {:sibling-version-overrides sibling-version-overrides})))]
         (changelog/assert-changelog-ready! pkg next-ver)))
+    (when-not skip-readme?
+      (readme/assert-package-readme-fresh! pkg))
     (gate/assert-tests-passed! pkg {:require-cloud?      require-cloud?
                                     :require-judge?      require-judge?
                                     :require-arity-fuzz? require-arity-fuzz?})))
@@ -119,7 +126,7 @@
        :deployed? needs-deploy?})))
 
 (defn deploy-wrapper [pkg global-version snapshot?
-                      & {:keys [skip-verify? require-cloud? require-judge? require-arity-fuzz? skip-changelog? allow-breaking-contracts? sibling-version-overrides]}]
+                      & {:keys [skip-verify? require-cloud? require-judge? require-arity-fuzz? skip-changelog? skip-readme? allow-breaking-contracts? allow-unreleasable? sibling-version-overrides]}]
   (let [repo-root (dev-util/get-gcp-repo-root)
         package-root (:package-root pkg)
         rel-path (dev-util/relative-path repo-root package-root)
@@ -145,7 +152,9 @@
                                   :require-judge?            require-judge?
                                   :require-arity-fuzz?       require-arity-fuzz?
                                   :skip-changelog?           skip-changelog?
+                                  :skip-readme?              skip-readme?
                                   :allow-breaking-contracts? allow-breaking-contracts?
+                                  :allow-unreleasable?       allow-unreleasable?
                                   :sibling-version-overrides sibling-version-overrides}))
     (let [{:keys [package version published-version needs-deploy? dirty? pom next-state]}
           (core/build-package-result pkg global-version snapshot?
@@ -171,7 +180,7 @@
        :deployed? needs-deploy?})))
 
 (defn release-many
-  [packages & {:keys [snapshot? skip-verify? require-cloud? require-judge? require-arity-fuzz? skip-changelog? allow-breaking-contracts?]}]
+  [packages & {:keys [snapshot? skip-verify? require-cloud? require-judge? require-arity-fuzz? skip-changelog? skip-readme? allow-breaking-contracts? allow-unreleasable?]}]
   (let [repo-root (dev-util/get-gcp-repo-root)
         ordered-packages (topo-sort-packages packages)]
     (println "Starting release orchestration for:" (map :name ordered-packages))
@@ -183,6 +192,25 @@
       (when (seq dirty-lines)
         (throw (ex-info "Working tree is dirty. Commit your changes before releasing."
                         {:status dirty-lines}))))
+
+    ;; 1b. Read-only pre-flight gates across global, root README, and all target packages
+    ;;     before deploying any artifact to Clojars.
+    (when-not skip-verify?
+      (when-not skip-readme?
+        (readme/assert-root-readme-fresh!))
+      (when-not skip-changelog?
+        (let [gst (global/status)]
+          (when (or (:needs-deploy? gst) snapshot?)
+            (let [gver (string/replace (or (:next-version gst) (:current-version gst)) #"-SNAPSHOT$" "")]
+              (changelog/assert-changelog-ready! reg/global gver)))))
+      (doseq [pkg ordered-packages]
+        (assert-release-ready! pkg {:require-cloud?            require-cloud?
+                                    :require-judge?            require-judge?
+                                    :require-arity-fuzz?       require-arity-fuzz?
+                                    :skip-changelog?           skip-changelog?
+                                    :skip-readme?              skip-readme?
+                                    :allow-breaking-contracts? allow-breaking-contracts?
+                                    :allow-unreleasable?       allow-unreleasable?})))
 
     ;; 2. Deploy global first
     (let [global-info (deploy-global snapshot? :skip-changelog? skip-changelog?)
@@ -198,7 +226,9 @@
                                    :require-judge?            require-judge?
                                    :require-arity-fuzz?       require-arity-fuzz?
                                    :skip-changelog?           skip-changelog?
+                                   :skip-readme?              skip-readme?
                                    :allow-breaking-contracts? allow-breaking-contracts?
+                                   :allow-unreleasable?       allow-unreleasable?
                                    :sibling-version-overrides @published-versions)]
           (swap! published-versions assoc
                  (:name pkg) (:published-version info)

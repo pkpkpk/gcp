@@ -24,6 +24,8 @@
   {:name                       'gcp.agentplatform
    :lib                        'com.github.pkpkpk/gcp.agentplatform
    :description                "edn bindings for the google-cloud-agentplatform sdk"
+   :releasable?                false
+   :readme-hidden?             true
    :package-root               (io/file layout/packages-root "agentplatform")
    :bindings-target-root       (io/file layout/packages-root "agentplatform/src/bindings")
    :state-root                 (io/file layout/state-root "agentplatform")

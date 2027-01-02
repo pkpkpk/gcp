@@ -52,6 +52,7 @@
    [gcp.build.contracts :as contracts]
    [gcp.build.global :as global]
    [gcp.build.publishability :as pub]
+   [gcp.build.readme :as readme]
    [gcp.build.util :as util]
    [gcp.dev.pkg.changelog :as changelog]
    [gcp.dev.pkg.git :as git]
@@ -255,6 +256,7 @@
         manifest-ver (or (:googleapis/mvn-release manifest) (:version manifest))
         stale (stale-bindings pkg)
         cl-st (changelog/changelog-status pkg (:version pkg-info))
+        readme-fresh? (not (readme/package-readme-stale? pkg))
         lint-res (pub/lint-package pkg)
         cd-st (contracts/contract-diff-status pkg)
         repo-root (dev-util/get-gcp-repo-root)
@@ -276,16 +278,20 @@
              :on-main? on-main?
              :bindings-fresh? (empty? stale)
              :changelog-ready? (:ready? cl-st)
+             :readme-fresh? readme-fresh?
+             :releasable? (not (false? (:releasable? pkg)))
              :lint-ok? (:ok? lint-res)
              :contracts-compatible? (:compatible? cd-st)
              :global (dissoc global-st :hash)
              :ready? (boolean
                        (and on-main?
+                            (not (false? (:releasable? pkg)))
                             (not (:dirty? pkg-info))
                             (not (:dirty? global-st))
                             manifest-aligned?
                             (empty? stale)
                             (:ready? cl-st)
+                            readme-fresh?
                             (:ok? lint-res)
                             (:compatible? cd-st)))}
       manifest-ver (assoc :manifest-version manifest-ver)

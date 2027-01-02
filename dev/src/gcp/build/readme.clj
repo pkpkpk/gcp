@@ -50,6 +50,11 @@
          sort
          vec)))
 
+(defn readme-table-package-keys []
+  (->> (active-package-keys)
+       (remove #(:readme-hidden? (p/as-pkg %)))
+       vec))
+
 (defn- resolve-subdir
   [pkg repo]
   (or (:googleapis/git-upstream-subdir pkg)
@@ -166,17 +171,20 @@
 
 (defn- render-package-row
   [pkg-key]
-  (let [pkg      (p/as-pkg pkg-key)
-        dir      (pkg-dir-name pkg)
-        lib-sym  (:lib pkg)
-        lib-cell (str "[`" lib-sym "`](" repo-blob-base "packages/" dir "/README.md)")
-        fac-cell (format-facades-cell pkg)
-        up-cell  (format-upstream-cell (upstream-info pkg-key))
-        rel-cell (clojars-badge lib-sym)
-        cl-file  (io/file (:package-root pkg) "CHANGELOG.md")
-        cl-cell  (if (.exists cl-file)
-                   (str "[CHANGELOG](" repo-blob-base "packages/" dir "/CHANGELOG.md)")
-                   "—")]
+  (let [pkg       (p/as-pkg pkg-key)
+        dir       (pkg-dir-name pkg)
+        lib-sym   (:lib pkg)
+        lib-cell  (str "[`" lib-sym "`](" repo-blob-base "packages/" dir "/README.md)")
+        fac-cell  (format-facades-cell pkg)
+        up-cell   (format-upstream-cell (upstream-info pkg-key))
+        deployed? (.exists (io/file (:state-root pkg) "deployment.edn"))
+        rel-cell  (if (and (false? (:releasable? pkg)) (not deployed?))
+                    "—"
+                    (clojars-badge lib-sym))
+        cl-file   (io/file (:package-root pkg) "CHANGELOG.md")
+        cl-cell   (if (.exists cl-file)
+                    (str "[CHANGELOG](" repo-blob-base "packages/" dir "/CHANGELOG.md)")
+                    "—")]
     (str lib-cell " | " fac-cell " | " up-cell " | " rel-cell " | " cl-cell)))
 
 (defn- render-global-row []
@@ -201,11 +209,11 @@
 
 (defn render-packages-table
   "Deterministically renders the root README.md packages table including
-   gcp.global, all active packages sorted alphabetically, and deprecated gcp.vertexai."
+   gcp.global, all visible active packages sorted alphabetically, and deprecated gcp.vertexai."
   []
   (let [header " lib | facades | upstream | release | changelog\n-----|---------|----------|---------|----------"
         rows   (concat [(render-global-row)]
-                       (map render-package-row (active-package-keys))
+                       (map render-package-row (readme-table-package-keys))
                        [(render-vertexai-row)])]
     (string/join "\n" (cons header rows))))
 
@@ -343,3 +351,26 @@
                               [pk true])))
                     (active-package-keys))]
     (if (seq stale) stale false)))
+
+(defn assert-package-readme-fresh!
+  "Read-only release gate: throws ex-info when resources/gcp/<pkg>/README.md or
+   packages/<pkg>/README.md is missing or out of sync."
+  [pkg-or-key]
+  (let [pkg (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))]
+    (when (package-readme-stale? pkg)
+      (throw (ex-info (str "Stale or missing README.md for " (:name pkg)
+                           ". Run (gcp.build.readme/emit-readme! " (pr-str (:name pkg)) ") and commit before releasing.")
+                      {:package (:name pkg)
+                       :reason  :stale-package-readme
+                       :file    (.getPath (package-readme-file pkg))})))
+    {:ok? true :package (:name pkg)}))
+
+(defn assert-root-readme-fresh!
+  "Read-only release gate: throws ex-info when root README.md's packages table
+   (including upstream hotlinks) is out of sync."
+  []
+  (when (root-readme-stale?)
+    (throw (ex-info "Root README.md packages table is stale. Run (gcp.build.readme/sync-root-readme!) and commit before releasing."
+                    {:reason :stale-root-readme
+                     :file   (.getPath (root-readme-file))})))
+  {:ok? true :file (.getPath (root-readme-file))})

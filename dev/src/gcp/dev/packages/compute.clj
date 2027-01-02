@@ -49,6 +49,7 @@
   {:name                      'gcp.compute
    :lib                       'com.github.pkpkpk/gcp.compute
    :description               "edn bindings for the google-cloud-compute sdk"
+   :releasable?               false
    :package-root              (io/file layout/packages-root "compute")
    :bindings-target-root      (io/file layout/packages-root "compute/src/bindings")
    :state-root                (io/file layout/state-root "compute")

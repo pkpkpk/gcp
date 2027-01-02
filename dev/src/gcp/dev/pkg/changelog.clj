@@ -65,6 +65,7 @@
     (->> (reg/packages)
          (keep (fn [[k pkg]]
                  (when (and (not (contains? excluded k))
+                            (not (false? (:releasable? pkg)))
                             (:lib pkg)
                             (:googleapis/mvn-org pkg)
                             (:googleapis/mvn-artifact pkg)
