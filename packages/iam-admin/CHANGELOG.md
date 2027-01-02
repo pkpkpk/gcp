@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.101.0.3 (2027-01-02)
+
+- Upstream SDK status: unchanged `com.google.cloud/google-iam-admin` `3.101.0`.
+- Runtime: bumped `gcp.global` to `2027.01.02.113212` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Standardized client lifecycle (`with-client`, `close!`) and schema key helpers via `gcp.global`.
+
 ## 3.101.0.2 (2026-12-29)
 
 - Upstream SDK: unchanged `com.google.cloud/google-iam-admin` `3.101.0`.

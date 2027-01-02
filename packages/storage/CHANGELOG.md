@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.82.0.3 (2027-01-02)
+
+- Upstream SDK: unchanged `com.google.cloud/google-cloud-storage` `2.82.0`.
+- Runtime: bumped `gcp.global` to `2027.01.02.113212` ([global changelog](../global/CHANGELOG.md)).
+
+### Changed
+- **Optional dependency (`org.clojure/data.fressian`):** Removed `org.clojure/data.fressian` from base transitive dependencies; primary `gcp.storage` facades no longer pull it in. Callers using `gcp.storage.aux.fressian` must declare `org.clojure/data.fressian` (e.g. `1.0.0`) in their own `deps.edn`.
+- Regenerated facades and bindings (`gcp.storage`, `gcp.storage.multipart-upload`, `gcp.storage.transfer-manager`) with cleaned docstrings, minimal `:refer-clojure :only`, and bundled offline `README.md` (`(discover :readme)`).
+
 ## 2.82.0.2 (2026-12-29)
 
 - Upstream SDK status: unchanged `com.google.cloud/google-cloud-storage` `2.82.0`.

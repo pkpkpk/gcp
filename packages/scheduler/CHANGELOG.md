@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.106.0.2 (2027-01-02)
+
+- Upstream SDK status: `com.google.cloud/google-cloud-scheduler` unchanged `2.106.0`.
+- Runtime: bumped `gcp.global` to `2027.01.02.113212` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Generated `gcp.scheduler` namespace facade with 20 updated bindings.
+
 ## 2.106.0.1 (2026-12-29)
 
 - Upstream SDK: unchanged `com.google.cloud/google-cloud-scheduler` `2.106.0`.

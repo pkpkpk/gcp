@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.82.0.4 (2027-01-02)
+
+- Upstream SDK: unchanged `com.google.cloud/google-cloud-storage-control` `2.82.0`
+- Runtime: bumped `gcp.global` to `2027.01.02.113212` ([global changelog](../global/CHANGELOG.md))
+
+### Changed
+- Regenerated API facades across 73 storage-control bindings to incorporate latest upstream discovery metadata and runtime helpers.
+
 ## 2.82.0.3 (2026-12-29)
 
 - Upstream SDK: unchanged `com.google.cloud/google-cloud-storage-control` `2.82.0`.

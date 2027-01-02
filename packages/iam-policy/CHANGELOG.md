@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.103.0.4 (2027-01-02)
+
+- Upstream SDK status: `com.google.cloud/google-iam-policy` `1.103.0` (unchanged)
+- Runtime: bumped `gcp.global` to `2027.01.02.113212` ([global changelog](../global/CHANGELOG.md))
+
+### Changed
+- Regenerated generated facades and API bindings for `access-policies`, `policies`, `policy-bindings`, and `principal-access-boundary-policies`.
+
 ## 1.103.0.3 (2026-12-29)
 
 - Upstream SDK: unchanged `com.google.cloud/google-iam-policy` `1.103.0`.

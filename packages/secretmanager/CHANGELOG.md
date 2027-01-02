@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.106.0.2 (2027-01-02)
+
+- Upstream SDK status: unchanged `com.google.cloud/google-cloud-secretmanager` `2.106.0`.
+- Runtime: bumped `gcp.global` to `2027.01.02.113212` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Generated updated client facades and discovery metadata.
+
 ## 2.106.0.1 (2026-12-29)
 
 - Upstream SDK status: unchanged `com.google.cloud/google-cloud-secretmanager` `2.106.0`.

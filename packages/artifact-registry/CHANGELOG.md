@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.105.0.3 (2027-01-02)
+
+- Upstream SDK status: unchanged `com.google.cloud/google-cloud-artifact-registry` `1.105.0`.
+- Runtime: bumped `gcp.global` to `2027.01.02.113212` ([global changelog](../global/CHANGELOG.md)).
+
+### Added
+- Standardized client lifecycle support (`with-client` and `close!`) and schema key helpers via the `gcp.global` runtime update.
+
 ## 1.105.0.2 (2026-12-29)
 
 - Upstream SDK: unchanged `com.google.cloud/google-cloud-artifact-registry` `1.105.0`.

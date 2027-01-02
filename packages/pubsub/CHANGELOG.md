@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.164.0.3 (2027-01-02)
+
+- Upstream SDK status: unchanged `com.google.cloud/google-cloud-pubsub` `1.164.0`.
+- Runtime: bumped `gcp.global` to `2027.01.02.113212` ([global changelog](../global/CHANGELOG.md)).
+
+### Changed
+- **Optional dependency (`org.clojure/core.async`):** Removed `org.clojure/core.async` from base transitive dependencies; primary `gcp.pubsub` facades no longer pull it in. Callers using `gcp.pubsub.aux.subscriber` must declare `org.clojure/core.async` (e.g. `1.8.741`) in their own `deps.edn`.
+- Replaced load-time `malli.util/assoc` schema construction in `SchemaService`, `SubscriptionAdmin`, and `TopicAdmin` with pure-EDN `gcp.global/assoc-map-schema`, eliminating eager `sci.core` loading at namespace require time.
+- Regenerated bindings with cleaned docstrings, minimal `:refer-clojure :only`, bundled offline `README.md` (`(discover :readme)`), and explicit-presence empty-string support.
+
 ## 1.164.0.2 (2026-12-29)
 
 - Upstream SDK status: unchanged `com.google.cloud/google-cloud-pubsub` `1.164.0`.

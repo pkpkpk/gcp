@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.0.3 (2027-01-02)
+
+- Upstream SDK status: unchanged `com.google.cloud/google-cloud-developer-knowledge` `0.14.0`.
+- Runtime: bumped `gcp.global` to `2027.01.02.113212` ([global changelog](../global/CHANGELOG.md)).
+
+### Changed
+- Regenerated generated facade (`gcp.developer-knowledge`) and package README alignment to reflect updated global discovery and documentation layouts.
+
 ## 0.14.0.2 (2026-12-29)
 
 - Upstream SDK status: unchanged `com.google.cloud/google-cloud-developer-knowledge` `0.14.0`.

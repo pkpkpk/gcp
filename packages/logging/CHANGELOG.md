@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.47.0.3 (2027-01-02)
+
+- Upstream SDK status: `com.google.cloud/google-cloud-logging` `3.47.0` (unchanged).
+- Runtime: bumped `gcp.global` to `2027.01.02.113212` ([global changelog](../global/CHANGELOG.md)).
+
+### Changed
+- Regenerated generated facade (`src/main/gcp/logging.clj`) and package documentation/discovery metadata reflecting updated global tooling and unified README standards.
+
 ## 3.47.0.2 (2026-12-29)
 
 - Upstream SDK: unchanged `com.google.cloud/google-cloud-logging` `3.47.0`.

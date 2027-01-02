@@ -2,7 +2,7 @@
 
 [![Clojars Project](https://img.shields.io/clojars/v/com.github.pkpkpk/gcp.cloudbuild.svg?include_prereleases)](https://clojars.org/com.github.pkpkpk/gcp.cloudbuild) [![cljdoc badge](https://cljdoc.org/badge/com.github.pkpkpk/gcp.cloudbuild)](https://cljdoc.org/d/com.github.pkpkpk/gcp.cloudbuild)
 
-Upstream: [`google-cloud-build@3.108.0`](https://github.com/googleapis/google-cloud-java/tree/2b1994f3295aecf1d380edf9dd2e0d365291e05e/java-cloudbuild) · [All GCP Packages](../../README.md)
+Upstream: [`google-cloud-build@3.108.0`](https://github.com/googleapis/google-cloud-java/tree/2b1994f3295aecf1d380edf9dd2e0d365291e05e/java-cloudbuild) · [CHANGELOG.md](./CHANGELOG.md) · [All GCP Packages](../../README.md)
 
 edn bindings for the google-cloud-build sdk (upstream `google-cloud-build@3.108.0`).
 
