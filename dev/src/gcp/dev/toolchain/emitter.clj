@@ -407,6 +407,14 @@
                                    (list 'global/stringify-keys arg)
                                    arg))
       [:map :native :scalar] arg
+      [:map :scalar [:array :scalar]]
+      (let [[_ K [_ E]] parameter-type
+            val-fn (if (= 'byte E) 'byte-array 'identity)]
+        (list 'into {}
+              (list 'map (list 'fn ['[k v]]
+                               [(if (= K 'java.lang.String) '(clojure.core/name k) 'k)
+                                (list val-fn 'v)]))
+              arg))
       [:list [:map :scalar :scalar]]
       (if (= 'java.lang.String (get-in parameter-type [1 1]))
         (list 'mapv 'global/stringify-keys arg)
@@ -557,6 +565,13 @@
                                               (list 'global/keywordize-keys extraction)
                                               extraction)
       [:map :native :scalar] extraction
+      [:map :scalar [:array :scalar]]
+      (let [[_ K _] returnType]
+        (list 'into {}
+              (list 'map (list 'fn ['[k v]]
+                               [(if (= K 'java.lang.String) '(clojure.core/keyword k) 'k)
+                                '(clojure.core/vec v)]))
+              extraction))
       [:list [:map :scalar :scalar]]
       (if (= 'java.lang.String (get-in returnType [1 1]))
         (list 'mapv 'global/keywordize-keys extraction)

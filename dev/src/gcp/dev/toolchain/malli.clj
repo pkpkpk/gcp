@@ -137,6 +137,7 @@
       [:map :scalar
        (:or :nested :peer :sibling)] (let [[_ K V] t] [:map-of (map-key-schema K) (u/fqcn->gcp-key V)])
       [:map :scalar :scalar]         (let [[_ K V] t] [:map-of (map-key-schema K) (scalar-type V)])
+      [:map :scalar [:array :scalar]] (let [[_ K [_ E]] t] [:map-of (map-key-schema K) [:sequential {:min 1 :gen/max 2} (scalar-type E)]])
       [:map :scalar :enum]           (let [[_ K V] t] [:map-of (map-key-schema K) (into [:enum {:closed true}] (u/enum-values V))])
       [:map :scalar [:list :peer]]   (let [[_ K [_ E]] t] [:map-of (map-key-schema K) [:sequential {:min 1 :gen/max 2} (u/fqcn->gcp-key E)]])
       [:map :native :scalar]         (let [[_ K V] t] [:map-of (list 'gcp.global/instance-schema (symbol (name K))) (scalar-type V)])

@@ -82,6 +82,7 @@
 
           [:map :scalar :nested] acc
           [:map :scalar :scalar] acc
+          [:map :scalar [:array :scalar]] acc
           [:map :native :scalar] acc
           [:map :scalar (:or :peer :custom :support)] (update acc :requires assoc (nth t 2) (nth cat 2))
           [:map :scalar [:list (:or :custom :peer :support)]] (update acc :requires assoc (get-in t [2 1]) (get-in cat [2 1]))
