@@ -1,0 +1,340 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.cloudbuild,
+ :service "cloudbuild",
+ :sdk-version "3.108.0",
+ :readme {:resource "gcp/cloudbuild/README.md"},
+ :ops
+ {gcp.cloudbuild/approve-build-async
+  {:cmd :gcp.cloudbuild.core/ApproveBuildAsync,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v1/Build,
+    :metadata :gcp.cloudbuild.v1/BuildOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "approveBuildAsync"},
+   :group :builds},
+  gcp.cloudbuild/batch-create-bitbucket-server-connected-repositories-async
+  {:cmd
+   :gcp.cloudbuild.core/BatchCreateBitbucketServerConnectedRepositoriesAsync,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema
+    :gcp.cloudbuild.v1/BatchCreateBitbucketServerConnectedRepositoriesResponse,
+    :metadata
+    :gcp.cloudbuild.v1/BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "batchCreateBitbucketServerConnectedRepositoriesAsync"},
+   :group :legacy-scm},
+  gcp.cloudbuild/cancel-build
+  {:cmd :gcp.cloudbuild.core/CancelBuild,
+   :semantics #{:sync :write :blocking},
+   :returns {:schema :gcp.cloudbuild.v1/Build},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "cancelBuild"},
+   :group :builds},
+  gcp.cloudbuild/create-bitbucket-server-config-async
+  {:cmd :gcp.cloudbuild.core/CreateBitbucketServerConfigAsync,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v1/BitbucketServerConfig,
+    :metadata
+    :gcp.cloudbuild.v1/CreateBitbucketServerConfigOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "createBitbucketServerConfigAsync"},
+   :group :legacy-scm},
+  gcp.cloudbuild/create-build-async
+  {:cmd :gcp.cloudbuild.core/CreateBuildAsync,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v1/Build,
+    :metadata :gcp.cloudbuild.v1/BuildOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "createBuildAsync"},
+   :group :builds},
+  gcp.cloudbuild/create-build-trigger
+  {:cmd :gcp.cloudbuild.core/CreateBuildTrigger,
+   :semantics #{:sync :write :blocking},
+   :returns {:schema :gcp.cloudbuild.v1/BuildTrigger},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "createBuildTrigger"},
+   :group :triggers},
+  gcp.cloudbuild/create-git-hub-enterprise-config-async
+  {:cmd :gcp.cloudbuild.core/CreateGitHubEnterpriseConfigAsync,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v1/GitHubEnterpriseConfig,
+    :metadata
+    :gcp.cloudbuild.v1/CreateGitHubEnterpriseConfigOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "createGitHubEnterpriseConfigAsync"},
+   :group :legacy-scm},
+  gcp.cloudbuild/create-worker-pool-async
+  {:cmd :gcp.cloudbuild.core/CreateWorkerPoolAsync,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v1/WorkerPool,
+    :metadata :gcp.cloudbuild.v1/CreateWorkerPoolOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "createWorkerPoolAsync"},
+   :group :worker-pools},
+  gcp.cloudbuild/delete-bitbucket-server-config-async
+  {:cmd :gcp.cloudbuild.core/DeleteBitbucketServerConfigAsync,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :nil,
+    :metadata
+    :gcp.cloudbuild.v1/DeleteBitbucketServerConfigOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "deleteBitbucketServerConfigAsync"},
+   :group :legacy-scm},
+  gcp.cloudbuild/delete-build-trigger
+  {:cmd :gcp.cloudbuild.core/DeleteBuildTrigger,
+   :semantics #{:sync :destructive :blocking},
+   :returns {:schema :nil},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "deleteBuildTrigger"},
+   :group :triggers},
+  gcp.cloudbuild/delete-git-hub-enterprise-config-async
+  {:cmd :gcp.cloudbuild.core/DeleteGitHubEnterpriseConfigAsync,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :nil,
+    :metadata
+    :gcp.cloudbuild.v1/DeleteGitHubEnterpriseConfigOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "deleteGitHubEnterpriseConfigAsync"},
+   :group :legacy-scm},
+  gcp.cloudbuild/delete-worker-pool-async
+  {:cmd :gcp.cloudbuild.core/DeleteWorkerPoolAsync,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.cloudbuild.v1/DeleteWorkerPoolOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "deleteWorkerPoolAsync"},
+   :group :worker-pools},
+  gcp.cloudbuild/get-bitbucket-server-config
+  {:cmd :gcp.cloudbuild.core/GetBitbucketServerConfig,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v1/BitbucketServerConfig},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "getBitbucketServerConfig"},
+   :group :legacy-scm},
+  gcp.cloudbuild/get-build
+  {:cmd :gcp.cloudbuild.core/GetBuild,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v1/Build},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "getBuild"},
+   :group :builds},
+  gcp.cloudbuild/get-build-trigger
+  {:cmd :gcp.cloudbuild.core/GetBuildTrigger,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v1/BuildTrigger},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "getBuildTrigger"},
+   :group :triggers},
+  gcp.cloudbuild/get-default-service-account
+  {:cmd :gcp.cloudbuild.core/GetDefaultServiceAccount,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v1/DefaultServiceAccount},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "getDefaultServiceAccount"},
+   :group :builds},
+  gcp.cloudbuild/get-git-hub-enterprise-config
+  {:cmd :gcp.cloudbuild.core/GetGitHubEnterpriseConfig,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v1/GitHubEnterpriseConfig},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "getGitHubEnterpriseConfig"},
+   :group :legacy-scm},
+  gcp.cloudbuild/get-worker-pool
+  {:cmd :gcp.cloudbuild.core/GetWorkerPool,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v1/WorkerPool},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "getWorkerPool"},
+   :group :worker-pools},
+  gcp.cloudbuild/list-bitbucket-server-configs
+  {:cmd :gcp.cloudbuild.core/ListBitbucketServerConfigs,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.cloudbuild.v1/BitbucketServerConfig},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "listBitbucketServerConfigs"},
+   :group :legacy-scm},
+  gcp.cloudbuild/list-bitbucket-server-repositories
+  {:cmd :gcp.cloudbuild.core/ListBitbucketServerRepositories,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq,
+    :schema :gcp.cloudbuild.v1/BitbucketServerRepository},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "listBitbucketServerRepositories"},
+   :group :legacy-scm},
+  gcp.cloudbuild/list-build-triggers
+  {:cmd :gcp.cloudbuild.core/ListBuildTriggers,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.cloudbuild.v1/BuildTrigger},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "listBuildTriggers"},
+   :group :triggers},
+  gcp.cloudbuild/list-builds
+  {:cmd :gcp.cloudbuild.core/ListBuilds,
+   :semantics #{:lazy :read-only},
+   :returns {:collection :lazy-seq, :schema :gcp.cloudbuild.v1/Build},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "listBuilds"},
+   :group :builds},
+  gcp.cloudbuild/list-git-hub-enterprise-configs
+  {:cmd :gcp.cloudbuild.core/ListGitHubEnterpriseConfigs,
+   :semantics #{:sync :read-only :blocking},
+   :returns
+   {:schema :gcp.cloudbuild.v1/ListGithubEnterpriseConfigsResponse},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "listGitHubEnterpriseConfigs"},
+   :group :legacy-scm},
+  gcp.cloudbuild/list-worker-pools
+  {:cmd :gcp.cloudbuild.core/ListWorkerPools,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.cloudbuild.v1/WorkerPool},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "listWorkerPools"},
+   :group :worker-pools},
+  gcp.cloudbuild/receive-git-hub-dot-com-webhook
+  {:cmd :gcp.cloudbuild.core/ReceiveGitHubDotComWebhook,
+   :semantics #{:sync :write :blocking},
+   :returns {:schema :nil},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "receiveGitHubDotComWebhook"},
+   :group :webhooks},
+  gcp.cloudbuild/receive-regional-webhook
+  {:cmd :gcp.cloudbuild.core/ReceiveRegionalWebhook,
+   :semantics #{:sync :write :blocking},
+   :returns {:schema :nil},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "receiveRegionalWebhook"},
+   :group :webhooks},
+  gcp.cloudbuild/receive-trigger-webhook
+  {:cmd :gcp.cloudbuild.core/ReceiveTriggerWebhook,
+   :semantics #{:sync :write :blocking},
+   :returns {:schema :gcp.cloudbuild.v1/ReceiveTriggerWebhookResponse},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "receiveTriggerWebhook"},
+   :group :webhooks},
+  gcp.cloudbuild/receive-webhook
+  {:cmd :gcp.cloudbuild.core/ReceiveWebhook,
+   :semantics #{:sync :write :blocking},
+   :returns {:schema :nil},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "receiveWebhook"},
+   :group :webhooks},
+  gcp.cloudbuild/retry-build-async
+  {:cmd :gcp.cloudbuild.core/RetryBuildAsync,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v1/Build,
+    :metadata :gcp.cloudbuild.v1/BuildOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "retryBuildAsync"},
+   :group :builds},
+  gcp.cloudbuild/run-build-trigger-async
+  {:cmd :gcp.cloudbuild.core/RunBuildTriggerAsync,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v1/Build,
+    :metadata :gcp.cloudbuild.v1/BuildOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "runBuildTriggerAsync"},
+   :group :triggers},
+  gcp.cloudbuild/update-bitbucket-server-config-async
+  {:cmd :gcp.cloudbuild.core/UpdateBitbucketServerConfigAsync,
+   :semantics #{:async :update},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v1/BitbucketServerConfig,
+    :metadata
+    :gcp.cloudbuild.v1/UpdateBitbucketServerConfigOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "updateBitbucketServerConfigAsync"},
+   :group :legacy-scm},
+  gcp.cloudbuild/update-build-trigger
+  {:cmd :gcp.cloudbuild.core/UpdateBuildTrigger,
+   :semantics #{:update :sync :blocking},
+   :returns {:schema :gcp.cloudbuild.v1/BuildTrigger},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "updateBuildTrigger"},
+   :group :triggers},
+  gcp.cloudbuild/update-git-hub-enterprise-config-async
+  {:cmd :gcp.cloudbuild.core/UpdateGitHubEnterpriseConfigAsync,
+   :semantics #{:async :update},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v1/GitHubEnterpriseConfig,
+    :metadata
+    :gcp.cloudbuild.v1/UpdateGitHubEnterpriseConfigOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "updateGitHubEnterpriseConfigAsync"},
+   :group :legacy-scm},
+  gcp.cloudbuild/update-worker-pool-async
+  {:cmd :gcp.cloudbuild.core/UpdateWorkerPoolAsync,
+   :semantics #{:async :update},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v1/WorkerPool,
+    :metadata :gcp.cloudbuild.v1/UpdateWorkerPoolOperationMetadata},
+   :java/method
+   {:class "com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient",
+    :method "updateWorkerPoolAsync"},
+   :group :worker-pools}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "2d89f389-1478-57f6-9fab-544292975645"}}

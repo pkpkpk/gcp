@@ -1,0 +1,976 @@
+{gcp.cloudbuild/approve-build-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/ApproveBuildAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/ApproveBuildRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/ApproveBuildRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v1/Build,
+   :metadata :gcp.cloudbuild.v1/BuildOperationMetadata}},
+ gcp.cloudbuild/batch-create-bitbucket-server-connected-repositories-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.cloudbuild.core/BatchCreateBitbucketServerConnectedRepositoriesAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/BatchCreateBitbucketServerConnectedRepositoriesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/BatchCreateBitbucketServerConnectedRepositoriesRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema
+   :gcp.cloudbuild.v1/BatchCreateBitbucketServerConnectedRepositoriesResponse,
+   :metadata
+   :gcp.cloudbuild.v1/BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata}},
+ gcp.cloudbuild/cancel-build
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/CancelBuild]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/CancelBuildRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/CancelBuildRequest]]]]},
+  :returns {:schema :gcp.cloudbuild.v1/Build}},
+ gcp.cloudbuild/create-bitbucket-server-config-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.core/CreateBitbucketServerConfigAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/CreateBitbucketServerConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/CreateBitbucketServerConfigRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v1/BitbucketServerConfig,
+   :metadata
+   :gcp.cloudbuild.v1/CreateBitbucketServerConfigOperationMetadata}},
+ gcp.cloudbuild/create-build-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/CreateBuildAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/CreateBuildRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/CreateBuildRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v1/Build,
+   :metadata :gcp.cloudbuild.v1/BuildOperationMetadata}},
+ gcp.cloudbuild/create-build-trigger
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/CreateBuildTrigger]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/CreateBuildTriggerRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/CreateBuildTriggerRequest]]]]},
+  :returns {:schema :gcp.cloudbuild.v1/BuildTrigger}},
+ gcp.cloudbuild/create-git-hub-enterprise-config-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.core/CreateGitHubEnterpriseConfigAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/CreateGitHubEnterpriseConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/CreateGitHubEnterpriseConfigRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v1/GitHubEnterpriseConfig,
+   :metadata
+   :gcp.cloudbuild.v1/CreateGitHubEnterpriseConfigOperationMetadata}},
+ gcp.cloudbuild/create-worker-pool-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/CreateWorkerPoolAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/CreateWorkerPoolRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/CreateWorkerPoolRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v1/WorkerPool,
+   :metadata :gcp.cloudbuild.v1/CreateWorkerPoolOperationMetadata}},
+ gcp.cloudbuild/delete-bitbucket-server-config-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.core/DeleteBitbucketServerConfigAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/DeleteBitbucketServerConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/DeleteBitbucketServerConfigRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata
+   :gcp.cloudbuild.v1/DeleteBitbucketServerConfigOperationMetadata}},
+ gcp.cloudbuild/delete-build-trigger
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/DeleteBuildTrigger]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/DeleteBuildTriggerRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:project-trigger
+     [:catn [:project-id :string] [:trigger-id :string]]]
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/DeleteBuildTriggerRequest]]]
+    [:client-name
+     [:catn [:client :gcp.cloudbuild.core/client] [:name :string]]]],
+   3
+   [:altn
+    [:client-project-trigger
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:project-id :string]
+      [:trigger-id :string]]]]},
+  :returns {:schema :nil}},
+ gcp.cloudbuild/delete-git-hub-enterprise-config-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.core/DeleteGitHubEnterpriseConfigAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/DeleteGitHubEnterpriseConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/DeleteGitHubEnterpriseConfigRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata
+   :gcp.cloudbuild.v1/DeleteGitHubEnterpriseConfigOperationMetadata}},
+ gcp.cloudbuild/delete-worker-pool-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/DeleteWorkerPoolAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/DeleteWorkerPoolRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/DeleteWorkerPoolRequest]]]
+    [:client-name
+     [:catn [:client :gcp.cloudbuild.core/client] [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.cloudbuild.v1/DeleteWorkerPoolOperationMetadata}},
+ gcp.cloudbuild/get-bitbucket-server-config
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/GetBitbucketServerConfig]]]
+    [:request
+     [:catn
+      [:request :gcp.cloudbuild.v1/GetBitbucketServerConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/GetBitbucketServerConfigRequest]]]]},
+  :returns {:schema :gcp.cloudbuild.v1/BitbucketServerConfig}},
+ gcp.cloudbuild/get-build
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/GetBuild]]]
+    [:request [:catn [:request :gcp.cloudbuild.v1/GetBuildRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:project-id [:catn [:project-id :string] [:id :string]]]
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/GetBuildRequest]]]
+    [:client-name
+     [:catn [:client :gcp.cloudbuild.core/client] [:name :string]]]],
+   3
+   [:altn
+    [:client-project-id
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:project-id :string]
+      [:id :string]]]]},
+  :returns {:schema :gcp.cloudbuild.v1/Build}},
+ gcp.cloudbuild/get-build-trigger
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/GetBuildTrigger]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/GetBuildTriggerRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:project-trigger
+     [:catn [:project-id :string] [:trigger-id :string]]]
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/GetBuildTriggerRequest]]]
+    [:client-name
+     [:catn [:client :gcp.cloudbuild.core/client] [:name :string]]]],
+   3
+   [:altn
+    [:client-project-trigger
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:project-id :string]
+      [:trigger-id :string]]]]},
+  :returns {:schema :gcp.cloudbuild.v1/BuildTrigger}},
+ gcp.cloudbuild/get-default-service-account
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/GetDefaultServiceAccount]]]
+    [:request
+     [:catn
+      [:request :gcp.cloudbuild.v1/GetDefaultServiceAccountRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/GetDefaultServiceAccountRequest]]]
+    [:client-name
+     [:catn [:client :gcp.cloudbuild.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.cloudbuild.v1/DefaultServiceAccount}},
+ gcp.cloudbuild/get-git-hub-enterprise-config
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.core/GetGitHubEnterpriseConfig]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/GetGitHubEnterpriseConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/GetGitHubEnterpriseConfigRequest]]]]},
+  :returns {:schema :gcp.cloudbuild.v1/GitHubEnterpriseConfig}},
+ gcp.cloudbuild/get-worker-pool
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/GetWorkerPool]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/GetWorkerPoolRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/GetWorkerPoolRequest]]]
+    [:client-name
+     [:catn [:client :gcp.cloudbuild.core/client] [:name :string]]]]},
+  :returns {:schema :gcp.cloudbuild.v1/WorkerPool}},
+ gcp.cloudbuild/list-bitbucket-server-configs
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.core/ListBitbucketServerConfigs]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/ListBitbucketServerConfigsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/ListBitbucketServerConfigsRequest]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.cloudbuild.v1/BitbucketServerConfig}},
+ gcp.cloudbuild/list-bitbucket-server-repositories
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.core/ListBitbucketServerRepositories]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/ListBitbucketServerRepositoriesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/ListBitbucketServerRepositoriesRequest]]]]},
+  :returns
+  {:collection :lazy-seq,
+   :schema :gcp.cloudbuild.v1/BitbucketServerRepository}},
+ gcp.cloudbuild/list-build-triggers
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/ListBuildTriggers]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/ListBuildTriggersRequest]]]
+    [:project-or-parent [:catn [:project-or-parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/ListBuildTriggersRequest]]]
+    [:client-project-or-parent
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:project-or-parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.cloudbuild.v1/BuildTrigger}},
+ gcp.cloudbuild/list-builds
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/ListBuilds]]]
+    [:request [:catn [:request :gcp.cloudbuild.v1/ListBuildsRequest]]]
+    [:project-or-parent [:catn [:project-or-parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/ListBuildsRequest]]]
+    [:client-project-or-parent
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:project-or-parent :string]]]]},
+  :returns {:collection :lazy-seq, :schema :gcp.cloudbuild.v1/Build}},
+ gcp.cloudbuild/list-git-hub-enterprise-configs
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.core/ListGitHubEnterpriseConfigs]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/ListGithubEnterpriseConfigsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/ListGithubEnterpriseConfigsRequest]]]]},
+  :returns
+  {:schema :gcp.cloudbuild.v1/ListGithubEnterpriseConfigsResponse}},
+ gcp.cloudbuild/list-worker-pools
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/ListWorkerPools]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/ListWorkerPoolsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/ListWorkerPoolsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.cloudbuild.v1/WorkerPool}},
+ gcp.cloudbuild/receive-git-hub-dot-com-webhook
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.core/ReceiveGitHubDotComWebhook]]]
+    [:request [:catn [:request :gcp.cloudbuild.v1/WebhookRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/WebhookRequest]]]]},
+  :returns {:schema :nil}},
+ gcp.cloudbuild/receive-regional-webhook
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/ReceiveRegionalWebhook]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/RegionalWebhookRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/RegionalWebhookRequest]]]]},
+  :returns {:schema :nil}},
+ gcp.cloudbuild/receive-trigger-webhook
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/ReceiveTriggerWebhook]]]
+    [:request
+     [:catn
+      [:request :gcp.cloudbuild.v1/ReceiveTriggerWebhookRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/ReceiveTriggerWebhookRequest]]]]},
+  :returns {:schema :gcp.cloudbuild.v1/ReceiveTriggerWebhookResponse}},
+ gcp.cloudbuild/receive-webhook
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/ReceiveWebhook]]]
+    [:request [:catn [:request :gcp.cloudbuild.v1/WebhookRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/WebhookRequest]]]]},
+  :returns {:schema :nil}},
+ gcp.cloudbuild/retry-build-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/RetryBuildAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/RetryBuildRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/RetryBuildRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v1/Build,
+   :metadata :gcp.cloudbuild.v1/BuildOperationMetadata}},
+ gcp.cloudbuild/run-build-trigger-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/RunBuildTriggerAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/RunBuildTriggerRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/RunBuildTriggerRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v1/Build,
+   :metadata :gcp.cloudbuild.v1/BuildOperationMetadata}},
+ gcp.cloudbuild/update-bitbucket-server-config-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.core/UpdateBitbucketServerConfigAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/UpdateBitbucketServerConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/UpdateBitbucketServerConfigRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v1/BitbucketServerConfig,
+   :metadata
+   :gcp.cloudbuild.v1/UpdateBitbucketServerConfigOperationMetadata}},
+ gcp.cloudbuild/update-build-trigger
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/UpdateBuildTrigger]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/UpdateBuildTriggerRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/UpdateBuildTriggerRequest]]]]},
+  :returns {:schema :gcp.cloudbuild.v1/BuildTrigger}},
+ gcp.cloudbuild/update-git-hub-enterprise-config-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.core/UpdateGitHubEnterpriseConfigAsync]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v1/UpdateGitHubEnterpriseConfigRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request
+       :gcp.cloudbuild.v1/UpdateGitHubEnterpriseConfigRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v1/GitHubEnterpriseConfig,
+   :metadata
+   :gcp.cloudbuild.v1/UpdateGitHubEnterpriseConfigOperationMetadata}},
+ gcp.cloudbuild/update-worker-pool-async
+ {:arities
+  {1
+   [:altn
+    [:cmd [:catn [:cmd :gcp.cloudbuild.core/UpdateWorkerPoolAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v1/UpdateWorkerPoolRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.core/client]
+      [:request :gcp.cloudbuild.v1/UpdateWorkerPoolRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v1/WorkerPool,
+   :metadata :gcp.cloudbuild.v1/UpdateWorkerPoolOperationMetadata}},
+ gcp.cloudbuild.repositories/batch-create-repositories-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.cloudbuild.repositories.core/BatchCreateRepositoriesAsync]]]
+    [:request
+     [:catn
+      [:request :gcp.cloudbuild.v2/BatchCreateRepositoriesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/BatchCreateRepositoriesRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v2/BatchCreateRepositoriesResponse,
+   :metadata :gcp.cloudbuild.v2/OperationMetadata}},
+ gcp.cloudbuild.repositories/create-connection-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.repositories.core/CreateConnectionAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/CreateConnectionRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/CreateConnectionRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v2/Connection,
+   :metadata :gcp.cloudbuild.v2/OperationMetadata}},
+ gcp.cloudbuild.repositories/create-repository-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.repositories.core/CreateRepositoryAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/CreateRepositoryRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/CreateRepositoryRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v2/Repository,
+   :metadata :gcp.cloudbuild.v2/OperationMetadata}},
+ gcp.cloudbuild.repositories/delete-connection-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.repositories.core/DeleteConnectionAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/DeleteConnectionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/DeleteConnectionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.cloudbuild.v2/OperationMetadata}},
+ gcp.cloudbuild.repositories/delete-repository-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.repositories.core/DeleteRepositoryAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/DeleteRepositoryRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/DeleteRepositoryRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:name :string]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :nil,
+   :metadata :gcp.cloudbuild.v2/OperationMetadata}},
+ gcp.cloudbuild.repositories/fetch-git-refs
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.repositories.core/FetchGitRefs]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/FetchGitRefsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/FetchGitRefsRequest]]]]},
+  :returns {:schema :gcp.cloudbuild.v2/FetchGitRefsResponse}},
+ gcp.cloudbuild.repositories/fetch-linkable-repositories
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd
+       :gcp.cloudbuild.repositories.core/FetchLinkableRepositories]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.cloudbuild.v2/FetchLinkableRepositoriesRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request
+       :gcp.cloudbuild.v2/FetchLinkableRepositoriesRequest]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.cloudbuild.v2/Repository}},
+ gcp.cloudbuild.repositories/fetch-read-token
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.repositories.core/FetchReadToken]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/FetchReadTokenRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/FetchReadTokenRequest]]]]},
+  :returns {:schema :gcp.cloudbuild.v2/FetchReadTokenResponse}},
+ gcp.cloudbuild.repositories/fetch-read-write-token
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.repositories.core/FetchReadWriteToken]]]
+    [:request
+     [:catn
+      [:request :gcp.cloudbuild.v2/FetchReadWriteTokenRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/FetchReadWriteTokenRequest]]]]},
+  :returns {:schema :gcp.cloudbuild.v2/FetchReadWriteTokenResponse}},
+ gcp.cloudbuild.repositories/get-connection
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.repositories.core/GetConnection]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/GetConnectionRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/GetConnectionRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.cloudbuild.v2/Connection}},
+ gcp.cloudbuild.repositories/get-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.repositories.core/GetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/GetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.cloudbuild.repositories/get-repository
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.repositories.core/GetRepository]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/GetRepositoryRequest]]]
+    [:name [:catn [:name :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/GetRepositoryRequest]]]
+    [:client-name
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:name :string]]]]},
+  :returns {:schema :gcp.cloudbuild.v2/Repository}},
+ gcp.cloudbuild.repositories/list-connections
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.repositories.core/ListConnections]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/ListConnectionsRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/ListConnectionsRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.cloudbuild.v2/Connection}},
+ gcp.cloudbuild.repositories/list-repositories
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.repositories.core/ListRepositories]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/ListRepositoriesRequest]]]
+    [:parent [:catn [:parent :string]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/ListRepositoriesRequest]]]
+    [:client-parent
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:parent :string]]]]},
+  :returns
+  {:collection :lazy-seq, :schema :gcp.cloudbuild.v2/Repository}},
+ gcp.cloudbuild.repositories/set-iam-policy
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn [:cmd :gcp.cloudbuild.repositories.core/SetIamPolicy]]]
+    [:request
+     [:catn
+      [:request :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/SetIamPolicyRequest]]]]},
+  :returns {:schema :gcp.foreign.com.google.iam.v1/Policy}},
+ gcp.cloudbuild.repositories/test-iam-permissions
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.repositories.core/TestIamPermissions]]]
+    [:request
+     [:catn
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request
+       :gcp.foreign.com.google.iam.v1/TestIamPermissionsRequest]]]]},
+  :returns
+  {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse}},
+ gcp.cloudbuild.repositories/update-connection-async
+ {:arities
+  {1
+   [:altn
+    [:cmd
+     [:catn
+      [:cmd :gcp.cloudbuild.repositories.core/UpdateConnectionAsync]]]
+    [:request
+     [:catn [:request :gcp.cloudbuild.v2/UpdateConnectionRequest]]]],
+   2
+   [:altn
+    [:client-request
+     [:catn
+      [:client :gcp.cloudbuild.repositories.core/client]
+      [:request :gcp.cloudbuild.v2/UpdateConnectionRequest]]]]},
+  :returns
+  {:future :operation-future,
+   :schema :gcp.cloudbuild.v2/Connection,
+   :metadata :gcp.cloudbuild.v2/OperationMetadata}}}

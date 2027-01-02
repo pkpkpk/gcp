@@ -1,0 +1,185 @@
+;; THIS FILE IS GENERATED; DO NOT EDIT
+{:package gcp.cloudbuild.repositories,
+ :service "repositories",
+ :sdk-version "3.108.0",
+ :readme {:resource "gcp/cloudbuild/README.md"},
+ :ops
+ {gcp.cloudbuild.repositories/batch-create-repositories-async
+  {:cmd :gcp.cloudbuild.repositories.core/BatchCreateRepositoriesAsync,
+   :group :repositories,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v2/BatchCreateRepositoriesResponse,
+    :metadata :gcp.cloudbuild.v2/OperationMetadata},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "batchCreateRepositoriesAsync"}},
+  gcp.cloudbuild.repositories/create-connection-async
+  {:cmd :gcp.cloudbuild.repositories.core/CreateConnectionAsync,
+   :group :connections,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v2/Connection,
+    :metadata :gcp.cloudbuild.v2/OperationMetadata},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "createConnectionAsync"}},
+  gcp.cloudbuild.repositories/create-repository-async
+  {:cmd :gcp.cloudbuild.repositories.core/CreateRepositoryAsync,
+   :group :repositories,
+   :semantics #{:async :write},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v2/Repository,
+    :metadata :gcp.cloudbuild.v2/OperationMetadata},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "createRepositoryAsync"}},
+  gcp.cloudbuild.repositories/delete-connection-async
+  {:cmd :gcp.cloudbuild.repositories.core/DeleteConnectionAsync,
+   :group :connections,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.cloudbuild.v2/OperationMetadata},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "deleteConnectionAsync"}},
+  gcp.cloudbuild.repositories/delete-repository-async
+  {:cmd :gcp.cloudbuild.repositories.core/DeleteRepositoryAsync,
+   :group :repositories,
+   :semantics #{:async :destructive},
+   :returns
+   {:future :operation-future,
+    :schema :nil,
+    :metadata :gcp.cloudbuild.v2/OperationMetadata},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "deleteRepositoryAsync"}},
+  gcp.cloudbuild.repositories/fetch-git-refs
+  {:cmd :gcp.cloudbuild.repositories.core/FetchGitRefs,
+   :group :repositories,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v2/FetchGitRefsResponse},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "fetchGitRefs"}},
+  gcp.cloudbuild.repositories/fetch-linkable-repositories
+  {:cmd :gcp.cloudbuild.repositories.core/FetchLinkableRepositories,
+   :group :repositories,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.cloudbuild.v2/Repository},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "fetchLinkableRepositories"}},
+  gcp.cloudbuild.repositories/fetch-read-token
+  {:cmd :gcp.cloudbuild.repositories.core/FetchReadToken,
+   :group :repositories,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v2/FetchReadTokenResponse},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "fetchReadToken"}},
+  gcp.cloudbuild.repositories/fetch-read-write-token
+  {:cmd :gcp.cloudbuild.repositories.core/FetchReadWriteToken,
+   :group :repositories,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v2/FetchReadWriteTokenResponse},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "fetchReadWriteToken"}},
+  gcp.cloudbuild.repositories/get-connection
+  {:cmd :gcp.cloudbuild.repositories.core/GetConnection,
+   :group :connections,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v2/Connection},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "getConnection"}},
+  gcp.cloudbuild.repositories/get-iam-policy
+  {:cmd :gcp.cloudbuild.repositories.core/GetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "getIamPolicy"}},
+  gcp.cloudbuild.repositories/get-repository
+  {:cmd :gcp.cloudbuild.repositories.core/GetRepository,
+   :group :repositories,
+   :semantics #{:sync :read-only :blocking},
+   :returns {:schema :gcp.cloudbuild.v2/Repository},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "getRepository"}},
+  gcp.cloudbuild.repositories/list-connections
+  {:cmd :gcp.cloudbuild.repositories.core/ListConnections,
+   :group :connections,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.cloudbuild.v2/Connection},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "listConnections"}},
+  gcp.cloudbuild.repositories/list-repositories
+  {:cmd :gcp.cloudbuild.repositories.core/ListRepositories,
+   :group :repositories,
+   :semantics #{:lazy :read-only},
+   :returns
+   {:collection :lazy-seq, :schema :gcp.cloudbuild.v2/Repository},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "listRepositories"}},
+  gcp.cloudbuild.repositories/set-iam-policy
+  {:cmd :gcp.cloudbuild.repositories.core/SetIamPolicy,
+   :group :iam-policy,
+   :semantics #{:update :sync :blocking :admin-iam},
+   :returns {:schema :gcp.foreign.com.google.iam.v1/Policy},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "setIamPolicy"}},
+  gcp.cloudbuild.repositories/test-iam-permissions
+  {:cmd :gcp.cloudbuild.repositories.core/TestIamPermissions,
+   :group :iam-policy,
+   :semantics #{:sync :read-only :blocking :admin-iam},
+   :returns
+   {:schema :gcp.foreign.com.google.iam.v1/TestIamPermissionsResponse},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "testIamPermissions"}},
+  gcp.cloudbuild.repositories/update-connection-async
+  {:cmd :gcp.cloudbuild.repositories.core/UpdateConnectionAsync,
+   :group :connections,
+   :semantics #{:async :update},
+   :returns
+   {:future :operation-future,
+    :schema :gcp.cloudbuild.v2/Connection,
+    :metadata :gcp.cloudbuild.v2/OperationMetadata},
+   :java/method
+   {:class
+    "com.google.cloud.devtools.cloudbuild.v2.RepositoryManagerClient",
+    :method "updateConnectionAsync"}}},
+ :gcp.dev/generated
+ {:emitter gcp.dev.toolchain.emit.discovery,
+  :version "v1",
+  :hash "3a828769-d800-588b-9d8e-ce667a7e5c27"}}
