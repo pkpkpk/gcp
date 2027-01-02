@@ -4,6 +4,7 @@
  :sdk-version "1.105.0",
  :discovery-url
  "https://artifactregistry.googleapis.com/$discovery/rest?version=v1",
+ :primer {:resource "gcp/artifact-registry/primer.md"},
  :ops
  {gcp.artifact-registry/batch-delete-versions-async
   {:cmd :gcp.artifact-registry.core/BatchDeleteVersionsAsync,
@@ -1106,4 +1107,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1aa69bc6-c0cd-5b36-9b9b-bc84bb1ec8a8"}}
+  :hash "3f7609ab-bcb4-555f-9a72-52d38a51862c"}}

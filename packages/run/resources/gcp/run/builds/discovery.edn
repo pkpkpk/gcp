@@ -2,6 +2,7 @@
 {:package gcp.run.builds,
  :service "builds",
  :sdk-version "0.106.0",
+ :primer {:resource "gcp/run/primer.md"},
  :ops
  {gcp.run.builds/submit-build
   {:cmd :gcp.run.builds.core/SubmitBuild,
@@ -23,4 +24,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1d6ad67a-18d2-54ed-8d57-cde25b47edd0"}}
+  :hash "36e11749-be9b-59cc-b4e4-aeb7a02fe8a8"}}

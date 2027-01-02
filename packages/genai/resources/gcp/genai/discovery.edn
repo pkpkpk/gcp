@@ -48,6 +48,7 @@
    :doc
    "Supervised fine-tuning, LRO polling, and offline tokenization.",
    :url "https://ai.google.dev/api/tuning"}],
+ :primer {:resource "gcp/genai/primer.md"},
  :ops
  {gcp.genai/compute-tokens
   {:group :models,
@@ -314,4 +315,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0dd7e31a-481d-50de-a9ae-2a4ce0fb57ed"}}
+  :hash "0116c847-b16d-5b6a-9fa8-83d792bd80dc"}}

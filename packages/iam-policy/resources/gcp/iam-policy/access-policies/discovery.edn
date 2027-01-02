@@ -2,6 +2,7 @@
 {:package gcp.iam-policy.access-policies,
  :service "access-policies",
  :sdk-version "1.103.0",
+ :primer {:resource "gcp/iam-policy/primer.md"},
  :ops
  {gcp.iam-policy.access-policies/create-access-policy-async
   {:cmd :gcp.iam-policy.access-policies.core/CreateAccessPolicyAsync,
@@ -148,4 +149,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "39f5b89c-9a95-5050-95d1-12e7167baf23"}}
+  :hash "1e5d8698-5652-542a-9f41-2d21863939d1"}}

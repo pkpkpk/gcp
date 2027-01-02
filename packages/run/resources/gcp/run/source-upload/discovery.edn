@@ -2,6 +2,7 @@
 {:package gcp.run.source-upload,
  :service "source-upload",
  :sdk-version "0.106.0",
+ :primer {:resource "gcp/run/primer.md"},
  :ops
  {gcp.run.source-upload/upload-source
   {:cmd :gcp.run.source-upload.core/UploadSource,
@@ -27,4 +28,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1267423e-de11-5498-a06a-13f738932316"}}
+  :hash "1d8d025c-77b6-51b1-ae11-5e6471053f8c"}}

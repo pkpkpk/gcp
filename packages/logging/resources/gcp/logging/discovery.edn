@@ -6,6 +6,7 @@
  :discovery-url
  "https://logging.googleapis.com/$discovery/rest?version=v2",
  :dk-filter "uri = \"https://docs.cloud.google.com/logging/*\"",
+ :primer {:resource "gcp/logging/primer.md"},
  :ops
  {gcp.logging/create-exclusion
   {:cmd :gcp.logging/ExclusionCreate,
@@ -401,4 +402,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2a570fb7-e7c3-568e-abc6-98e995a530ec"}}
+  :hash "1c09a3c1-1514-599d-bbd1-0e0390c81cac"}}

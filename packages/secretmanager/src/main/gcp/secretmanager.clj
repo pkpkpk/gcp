@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager
-  {:gcp.dev/facade-hash "18722aa3-7b66-558d-b2ca-565c085a8582"}
+  {:gcp.dev/facade-hash "2f1ddd8f-ac9f-555c-ac40-bb9f1ef36659"}
   (:require
    [gcp.secretmanager.core :as core]
    [gcp.global :as g]

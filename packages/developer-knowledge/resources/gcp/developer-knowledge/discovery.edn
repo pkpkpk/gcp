@@ -21,6 +21,7 @@
    :doc "Fetch full markdown documents by resource name.",
    :url
    "https://developers.google.com/knowledge/reference/rest/v1/documents/get"}],
+ :primer {:resource "gcp/developer-knowledge/primer.md"},
  :ops
  {gcp.developer-knowledge/answer-query
   {:summary
@@ -133,4 +134,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2d3a4c0b-7062-5980-a35d-bc4c7f4b1b7d"}}
+  :hash "3694fe35-da3e-50f8-91f9-807279c817e7"}}

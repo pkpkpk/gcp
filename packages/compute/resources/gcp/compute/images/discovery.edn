@@ -2,6 +2,7 @@
 {:package gcp.compute.images,
  :service "images",
  :sdk-version "1.116.0",
+ :primer {:resource "gcp/compute/primer.md"},
  :ops
  {gcp.compute.images/delete-async
   {:cmd :gcp.compute.images.core/DeleteAsync,
@@ -87,4 +88,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "35da570f-37e2-5e92-863c-ceeca8f728a3"}}
+  :hash "142670d4-1f2c-5df0-b26a-bad4255c85a3"}}

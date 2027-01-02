@@ -2,6 +2,7 @@
 {:package gcp.secretmanager,
  :service "secretmanager",
  :sdk-version "2.106.0",
+ :primer {:resource "gcp/secretmanager/primer.md"},
  :ops
  {gcp.secretmanager/access-secret-version
   {:cmd :gcp.secretmanager.core/AccessSecretVersion,
@@ -338,4 +339,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1d9939fa-d884-5057-9ccf-9ba88b01984a"}}
+  :hash "26b5cba2-2d62-5852-a009-5a86e1023c90"}}

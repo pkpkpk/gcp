@@ -43,6 +43,7 @@
    :doc
    "Convenience export, extract, clone, schema, CSV writer, and local file load helpers in gcp.bigquery.aux.",
    :url "https://docs.cloud.google.com/bigquery/docs/exporting-data"}],
+ :primer {:resource "gcp/bigquery/primer.md"},
  :ops
  {gcp.bigquery/cancel-job
   {:summary
@@ -850,4 +851,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "3a5df9c0-7d1a-51bb-82e9-634152b6267e"}}
+  :hash "28bb330b-b0b9-5fc3-a12a-114b34992630"}}

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.multipart-upload
-  {:gcp.dev/facade-hash "080246f7-c364-5724-9ce2-efdf73ed1330"}
+  {:gcp.dev/facade-hash "11a4a3e4-5bad-5709-af1e-068eb9063d22"}
   (:require
    [gcp.storage.multipart-upload.core :as core]
    [gcp.global :as g]

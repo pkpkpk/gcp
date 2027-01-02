@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry
-  {:gcp.dev/facade-hash "20be9ce5-5ecb-5ece-af1f-0aab017bc410"}
+  {:gcp.dev/facade-hash "151d1efd-7cc2-53b7-ab72-70b33e56b30e"}
   (:require
    [gcp.artifact-registry.core :as core]
    [gcp.global :as g]

@@ -2,6 +2,7 @@
 {:package gcp.iam-credentials,
  :service "iam-credentials",
  :sdk-version "2.106.0",
+ :primer {:resource "gcp/iam-credentials/primer.md"},
  :ops
  {gcp.iam-credentials/generate-access-token
   {:cmd :gcp.iam-credentials.core/GenerateAccessToken,
@@ -91,4 +92,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "10709abf-bd87-58c1-b2a5-3317879e8ab9"}}
+  :hash "249b09c3-9b51-5cb2-b45b-d0beb898be28"}}

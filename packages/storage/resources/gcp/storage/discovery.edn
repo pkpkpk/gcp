@@ -11,6 +11,7 @@
    :doc
    "Streaming/gzipped JSONL, CRC32C-verified Fressian blobs/streams, and Hive-partitioned GCS telemetry writer.",
    :url "https://docs.cloud.google.com/storage/docs"}],
+ :primer {:resource "gcp/storage/primer.md"},
  :ops
  {gcp.storage/batch
   {:cmd :gcp.storage/Batch,
@@ -897,4 +898,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "3d84f7b3-c861-5d4a-aaa6-a349972851c1"}}
+  :hash "179d8cf4-2ceb-5955-80e4-e6cd28f1ecf7"}}

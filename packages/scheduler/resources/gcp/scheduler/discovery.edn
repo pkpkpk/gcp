@@ -2,6 +2,7 @@
 {:package gcp.scheduler,
  :service "scheduler",
  :sdk-version "2.106.0",
+ :primer {:resource "gcp/scheduler/primer.md"},
  :ops
  {gcp.scheduler/create-job
   {:cmd :gcp.scheduler.core/CreateJob,
@@ -186,4 +187,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1a7781e4-5860-5aa7-9416-e657cb606f97"}}
+  :hash "2aed63c2-45c1-5492-b9aa-c563e13aff48"}}

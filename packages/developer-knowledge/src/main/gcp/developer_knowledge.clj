@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.developer-knowledge
-  {:gcp.dev/facade-hash "0a06b7f9-2c21-54a9-9f2b-48ae3142be1e"}
+  {:gcp.dev/facade-hash "2f2eff44-de5e-544a-a13d-46d925ca3e09"}
   (:require
    [gcp.developer-knowledge.core :as core]
    [gcp.global :as g]

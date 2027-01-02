@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.transfer-manager
-  {:gcp.dev/facade-hash "344c0a8a-a9c7-5030-b637-a1bb1998f1ec"}
+  {:gcp.dev/facade-hash "3f2500c3-65c2-5226-9574-285c6dbbd148"}
   (:require
    [gcp.storage.transfer-manager.core :as core]
    [gcp.global :as g]

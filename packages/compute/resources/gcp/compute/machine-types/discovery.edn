@@ -2,6 +2,7 @@
 {:package gcp.compute.machine-types,
  :service "machine-types",
  :sdk-version "1.116.0",
+ :primer {:resource "gcp/compute/primer.md"},
  :ops
  {gcp.compute.machine-types/aggregated-list
   {:cmd :gcp.compute.machine-types.core/AggregatedList,
@@ -26,4 +27,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "16ec42ee-acf9-50df-a1a8-5bdb18b762e8"}}
+  :hash "348a23cf-34fc-55b4-9338-a71230060603"}}

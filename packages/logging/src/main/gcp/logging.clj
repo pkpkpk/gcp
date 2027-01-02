@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.logging
-  {:gcp.dev/facade-hash "04eb49c6-e374-54ad-8f9e-64bf03efd6dd"}
+  {:gcp.dev/facade-hash "115fe376-1af0-55af-95a2-5dddb43b286f"}
   (:refer-clojure :exclude [flush])
   (:require
    [gcp.logging.core :as core]

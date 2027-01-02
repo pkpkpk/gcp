@@ -2,6 +2,7 @@
 {:package gcp.iam-admin,
  :service "iam-admin",
  :sdk-version "3.101.0",
+ :primer {:resource "gcp/iam-admin/primer.md"},
  :ops
  {gcp.iam-admin/create-role
   {:cmd :gcp.iam-admin.core/CreateRole,
@@ -555,4 +556,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "27adeaaf-5190-503f-b9eb-14dec1cf040d"}}
+  :hash "0d346526-c49e-5cdf-9af4-06e105d5cbbe"}}

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.policy-bindings
-  {:gcp.dev/facade-hash "0fbe0e85-8fb7-56a4-a230-899b76777380"}
+  {:gcp.dev/facade-hash "09c10c1d-fc63-55e5-ba60-f1c6c9b0dfa7"}
   (:require
    [gcp.iam-policy.policy-bindings.core :as core]
    [gcp.global :as g]

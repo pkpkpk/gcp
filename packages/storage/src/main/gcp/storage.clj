@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage
-  {:gcp.dev/facade-hash "258ad309-d737-5899-b70d-679c79329ac0"}
+  {:gcp.dev/facade-hash "29f4c48f-496c-55fe-9756-1c3f1f2b466a"}
   (:require
    [gcp.storage.core :as core]
    [gcp.global :as g]
@@ -607,7 +607,7 @@ Arities:
     (gcp.storage/create-bucket <client> <bucketInfo> <opts>)
 
 Parameters:
-  <bucketInfo> :gcp.storage/BucketInfo — Google Storage bucket metadata; Terminology
+  <bucketInfo> :gcp.storage/BucketInfo — Google Storage bucket metadata;
   <client>     :gcp.storage/client — A Storage client instance, StorageOptions map/instance, or nil for the default client.
   <cmd>        :gcp.storage/BucketCreate — {:bucketInfo :gcp.storage/BucketInfo (req), :op {:= :gcp.storage/BucketCreate} (opt), :opts :gcp.storage/Storage.BucketTargetOption (opt), :storage :gcp.storage/client (opt)}
   <opts>       :gcp.storage/Storage.BucketTargetOption — Class for specifying bucket target options.
@@ -2120,7 +2120,7 @@ Arities:
     (gcp.storage/lock-retention-policy <client> <bucketInfo> <opts>)
 
 Parameters:
-  <bucketInfo> :gcp.storage/BucketInfo — Google Storage bucket metadata; Terminology
+  <bucketInfo> :gcp.storage/BucketInfo — Google Storage bucket metadata;
   <client>     :gcp.storage/client — A Storage client instance, StorageOptions map/instance, or nil for the default client.
   <cmd>        :gcp.storage/BucketLockRetentionPolicy — {:bucketInfo :gcp.storage/BucketInfo (req), :op {:= :gcp.storage/BucketLockRetentionPolicy} (opt), :opts :gcp.storage/Storage.BucketTargetOption (opt), :storage :gcp.storage/client (opt)}
   <opts>       :gcp.storage/Storage.BucketTargetOption — Class for specifying bucket target options.
@@ -2829,7 +2829,7 @@ Arities:
     (gcp.storage/update-bucket <client> <bucketInfo> <opts>)
 
 Parameters:
-  <bucketInfo> :gcp.storage/BucketInfo — Google Storage bucket metadata; Terminology
+  <bucketInfo> :gcp.storage/BucketInfo — Google Storage bucket metadata;
   <client>     :gcp.storage/client — A Storage client instance, StorageOptions map/instance, or nil for the default client.
   <cmd>        :gcp.storage/BucketUpdate — {:bucketInfo :gcp.storage/BucketInfo (req), :op {:= :gcp.storage/BucketUpdate} (opt), :opts :gcp.storage/Storage.BucketTargetOption (opt), :storage :gcp.storage/client (opt)}
   <opts>       :gcp.storage/Storage.BucketTargetOption — Class for specifying bucket target options.
