@@ -1,5 +1,7 @@
 (ns gcp.build.release
   (:require
+   [clojure.edn :as edn]
+   [clojure.java.io :as io]
    [clojure.string :as string]
    [gcp.build.contracts :as contracts]
    [gcp.build.core :as core]
@@ -13,11 +15,46 @@
    [gcp.dev.pkg.sync :as sync]
    [gcp.dev.util :as dev-util]))
 
+(defn topo-sort-packages
+  "Orders `packages` so any sibling :local/root dependency present in `packages`
+   is deployed before packages that depend on it. Preserves relative order of
+   unrelated packages and throws on cycles."
+  [packages]
+  (let [by-name  (into {} (map (juxt :name identity)) packages)
+        deps-for (fn [pkg]
+                   (let [deps-map (edn/read-string (slurp (io/file (:package-root pkg) "deps.edn")))]
+                     (keep (fn [[_ spkg]] (get by-name (:name spkg)))
+                           (core/sibling-packages pkg deps-map))))
+        visited  (volatile! #{})
+        visiting (volatile! #{})
+        ordered  (volatile! [])]
+    (letfn [(visit [pkg path]
+              (let [pname (:name pkg)]
+                (cond
+                  (contains? @visiting pname)
+                  (throw (ex-info (str "Cyclic sibling :local/root dependency detected involving " pname)
+                                  {:package pname :cycle (conj path pname)}))
+
+                  (contains? @visited pname)
+                  nil
+
+                  :else
+                  (do
+                    (vswap! visiting conj pname)
+                    (doseq [dep (deps-for pkg)]
+                      (visit dep (conj path pname)))
+                    (vswap! visiting disj pname)
+                    (vswap! visited conj pname)
+                    (vswap! ordered conj pkg)))))]
+      (doseq [pkg packages]
+        (visit pkg [])))
+    @ordered))
+
 (defn assert-release-ready!
   "Asserts manifest.edn exists, aligns with deps.edn SDK version, has no stale bindings,
    passes Layer 1 publishability lint, has an updated CHANGELOG.md entry, and passes
    composite-hash test gates."
-  [pkg & [{:keys [require-cloud? require-judge? require-arity-fuzz? skip-changelog? allow-breaking-contracts?]
+  [pkg & [{:keys [require-cloud? require-judge? require-arity-fuzz? skip-changelog? allow-breaking-contracts? sibling-version-overrides]
            :or   {require-cloud? false require-judge? false require-arity-fuzz? false skip-changelog? false allow-breaking-contracts? false}}]]
   (let [manifest (sync/load-manifest pkg)
         manifest-ver (or (:googleapis/mvn-release manifest) (:version manifest))
@@ -43,7 +80,8 @@
     (when-not skip-changelog?
       (let [gst      (global/status)
             gver     (or (:next-version gst) (:current-version gst))
-            next-ver (:version (core/inspect-package pkg gver))]
+            next-ver (:version (core/inspect-package pkg gver (when sibling-version-overrides
+                                                                {:sibling-version-overrides sibling-version-overrides})))]
         (changelog/assert-changelog-ready! pkg next-ver)))
     (gate/assert-tests-passed! pkg {:require-cloud?      require-cloud?
                                     :require-judge?      require-judge?
@@ -81,21 +119,38 @@
        :deployed? needs-deploy?})))
 
 (defn deploy-wrapper [pkg global-version snapshot?
-                      & {:keys [skip-verify? require-cloud? require-judge? require-arity-fuzz? skip-changelog? allow-breaking-contracts?]}]
+                      & {:keys [skip-verify? require-cloud? require-judge? require-arity-fuzz? skip-changelog? allow-breaking-contracts? sibling-version-overrides]}]
   (let [repo-root (dev-util/get-gcp-repo-root)
         package-root (:package-root pkg)
-        rel-path (dev-util/relative-path repo-root package-root)]
+        rel-path (dev-util/relative-path repo-root package-root)
+        deps-map (edn/read-string (slurp (io/file package-root "deps.edn")))
+        sibs     (core/sibling-packages pkg deps-map)]
     (when (git/dirty? repo-root rel-path)
       (throw (ex-info (str "Cannot deploy " (:name pkg) ": directory is dirty.")
                       {:package (:name pkg)})))
+    (doseq [[_ spkg] sibs]
+      (let [over (or (get sibling-version-overrides (:name spkg))
+                     (get sibling-version-overrides (:lib spkg)))]
+        (when-not over
+          (let [sinfo (core/inspect-package spkg global-version)]
+            (when (:needs-deploy? sinfo)
+              (throw (ex-info (str "Cannot deploy " (:name pkg) ": sibling dependency " (:name spkg)
+                                   " has undeployed changes (" (:version sinfo) "). "
+                                   "Deploy " (:name spkg) " first or include it in release-many.")
+                              {:package         (:name pkg)
+                               :sibling         (:name spkg)
+                               :sibling-version (:version sinfo)})))))))
     (when-not skip-verify?
       (assert-release-ready! pkg {:require-cloud?            require-cloud?
                                   :require-judge?            require-judge?
                                   :require-arity-fuzz?       require-arity-fuzz?
                                   :skip-changelog?           skip-changelog?
-                                  :allow-breaking-contracts? allow-breaking-contracts?}))
+                                  :allow-breaking-contracts? allow-breaking-contracts?
+                                  :sibling-version-overrides sibling-version-overrides}))
     (let [{:keys [package version published-version needs-deploy? dirty? pom next-state]}
-          (core/build-package-result pkg global-version snapshot?)]
+          (core/build-package-result pkg global-version snapshot?
+                                     (when sibling-version-overrides
+                                       {:sibling-version-overrides sibling-version-overrides}))]
       (cond
         (or dirty? (string/ends-with? version "-DIRTY"))
         (throw (ex-info (str "Refusing to deploy DIRTY version of " (:name pkg))
@@ -117,8 +172,9 @@
 
 (defn release-many
   [packages & {:keys [snapshot? skip-verify? require-cloud? require-judge? require-arity-fuzz? skip-changelog? allow-breaking-contracts?]}]
-  (let [repo-root (dev-util/get-gcp-repo-root)]
-    (println "Starting release orchestration for:" (map :name packages))
+  (let [repo-root (dev-util/get-gcp-repo-root)
+        ordered-packages (topo-sort-packages packages)]
+    (println "Starting release orchestration for:" (map :name ordered-packages))
     ;; 1. Check if the repo root is on main and completely clean
     (when (not= "main" (git/current-branch repo-root))
       (throw (ex-info "Must be on main branch to release." {})))
@@ -132,16 +188,21 @@
     (let [global-info (deploy-global snapshot? :skip-changelog? skip-changelog?)
           published-global-version (:published-version global-info)
           initial-info (if (:deployed? global-info) [global-info] [])
-          deployed-info (atom initial-info)]
-      ;; 3. Deploy requested wrapper packages
-      (doseq [pkg packages]
+          deployed-info (atom initial-info)
+          published-versions (atom {})]
+      ;; 3. Deploy requested wrapper packages in topological sibling-dependency order
+      (doseq [pkg ordered-packages]
         (let [info (deploy-wrapper pkg published-global-version snapshot?
                                    :skip-verify?              skip-verify?
                                    :require-cloud?            require-cloud?
                                    :require-judge?            require-judge?
                                    :require-arity-fuzz?       require-arity-fuzz?
                                    :skip-changelog?           skip-changelog?
-                                   :allow-breaking-contracts? allow-breaking-contracts?)]
+                                   :allow-breaking-contracts? allow-breaking-contracts?
+                                   :sibling-version-overrides @published-versions)]
+          (swap! published-versions assoc
+                 (:name pkg) (:published-version info)
+                 (:lib pkg)  (:published-version info))
           (when (:deployed? info)
             (swap! deployed-info conj info))))
       (if (empty? @deployed-info)

@@ -77,72 +77,155 @@
         deps-file (io/file root "deps.edn")]
     (util/hash-dir (conj paths deps-file))))
 
-(defn determine-version [state current-sdk-version current-hash current-global-version is-dirty?]
-  (let [revision (or (:revision state) 0)]
-    (if is-dirty?
-      {:needs-deploy? true
-       :dirty? true
-       :version (str current-sdk-version "." revision "-DIRTY")}
-      (if (and (= (:hash state) current-hash)
-               (= (:global-version state) current-global-version))
-        {:needs-deploy? false
-         :dirty? false
-         :version (str current-sdk-version "." revision)}
-        (let [new-revision (if (= (:sdk-version state) current-sdk-version)
-                             (inc revision)
-                             0)]
-          {:needs-deploy? true
-           :dirty? false
-           :revision new-revision
-           :version (str current-sdk-version "." new-revision)})))))
+(defn sibling-packages
+  "Returns a sorted vector of [dep-sym sibling-pkg] pairs for any non-gcp/global
+   :local/root dependencies in deps-map. Throws if a local-root dep cannot be
+   resolved to a registered sibling package."
+  [pkg deps-map]
+  (let [pkg-root  (:package-root pkg)
+        all-pkgs  (reg/packages)
+        by-root   (into {}
+                        (map (fn [[_ p]]
+                               [(.getCanonicalPath (io/file (:package-root p))) p]))
+                        all-pkgs)]
+    (->> (:deps deps-map)
+         (keep (fn [[dep-sym coord]]
+                 (when (and (:local/root coord)
+                            (not= dep-sym 'gcp/global))
+                   (let [canon   (.getCanonicalPath (io/file pkg-root (:local/root coord)))
+                         sibling (or (get by-root canon)
+                                     (when (= "gcp" (namespace dep-sym))
+                                       (get all-pkgs (keyword (name dep-sym)))))]
+                     (when-not sibling
+                       (throw (ex-info (str "Unresolvable :local/root dependency " dep-sym
+                                            " in " (:name pkg))
+                                       {:package    (:name pkg)
+                                        :dep        dep-sym
+                                        :local/root (:local/root coord)
+                                        :canonical  canon})))
+                     [dep-sym sibling]))))
+         (sort-by (fn [[_ spkg]] (str (:lib spkg))))
+         vec)))
 
-(defn pom [pkg version global-version deps-map]
-  (let [package-root (:package-root pkg)
-        project-deps (-> (:deps deps-map)
-                         (dissoc 'gcp/global)
-                         (assoc (:lib reg/global) {:mvn/version global-version}
-                                'org.clojure/clojure {:mvn/version "1.12.0"}))
-        project (assoc deps-map :deps project-deps)
-        basis (b/create-basis {:project project :dir (.getPath package-root)})
-        src-dirs (mapv #(.getPath (io/file package-root %)) (:paths project))
-        target-root (.getPath (io/file package-root "target"))
-        clean-version (string/replace version #"-SNAPSHOT$" "")]
-    {:src-dirs    src-dirs
-     :lib         (:lib pkg)
-     :version     version
-     :basis       basis
-     :target-root target-root
-     :pom-data    (util/pom-template {:version     version
-                                      :description (:description pkg)
-                                      :url         "https://github.com/pkpkpk/gcp"
-                                      :tag         (str (name (:name pkg)) "-" clean-version)})}))
+(defn determine-version
+  ([state current-sdk-version current-hash current-global-version is-dirty?]
+   (determine-version state current-sdk-version current-hash current-global-version is-dirty? nil))
+  ([state current-sdk-version current-hash current-global-version is-dirty? sibling-versions]
+   (let [revision      (or (:revision state) 0)
+         state-sibs    (not-empty (:sibling-versions state))
+         current-sibs  (not-empty sibling-versions)]
+     (if is-dirty?
+       {:needs-deploy? true
+        :dirty? true
+        :version (str current-sdk-version "." revision "-DIRTY")}
+       (if (and (= (:hash state) current-hash)
+                (= (:global-version state) current-global-version)
+                (= state-sibs current-sibs))
+         {:needs-deploy? false
+          :dirty? false
+          :version (str current-sdk-version "." revision)}
+         (let [new-revision (if (= (:sdk-version state) current-sdk-version)
+                              (inc revision)
+                              0)]
+           {:needs-deploy? true
+            :dirty? false
+            :revision new-revision
+            :version (str current-sdk-version "." new-revision)}))))))
+
+(declare inspect-package)
+
+(defn sibling-versions
+  "Computes a sorted map of {sibling-lib version-str} for all sibling :local/root
+   wrapper dependencies of pkg. Optional opts:
+     :sibling-version-overrides - map of {pkg-name-or-lib published-version}
+     :snapshot?                 - append -SNAPSHOT when resolving un-overridden siblings needing deploy"
+  [pkg deps-map global-version & [{:keys [sibling-version-overrides snapshot?] :as opts}]]
+  (let [sibs (sibling-packages pkg deps-map)]
+    (when (seq sibs)
+      (into (sorted-map)
+            (map (fn [[_ spkg]]
+                   (let [slib (:lib spkg)
+                         over (or (get sibling-version-overrides (:name spkg))
+                                  (get sibling-version-overrides slib))
+                         ver  (or over
+                                  (let [sinfo (inspect-package spkg global-version opts)]
+                                    (cond-> (:version sinfo)
+                                      (and snapshot?
+                                           (:needs-deploy? sinfo)
+                                           (not (string/ends-with? (:version sinfo) "-SNAPSHOT")))
+                                      (str "-SNAPSHOT"))))]
+                     [slib ver])))
+            sibs))))
+
+(defn pom
+  ([pkg version global-version deps-map]
+   (pom pkg version global-version deps-map nil))
+  ([pkg version global-version deps-map {:keys [sibling-version-overrides snapshot?] :as opts}]
+   (let [package-root (:package-root pkg)
+         sibs         (sibling-packages pkg deps-map)
+         sib-vers     (when (seq sibs)
+                        (sibling-versions pkg deps-map global-version opts))
+         project-deps (reduce (fn [acc [dep-sym spkg]]
+                                (let [slib (:lib spkg)
+                                      sver (get sib-vers slib)]
+                                  (-> acc
+                                      (dissoc dep-sym)
+                                      (assoc slib {:mvn/version sver}))))
+                              (-> (:deps deps-map)
+                                  (dissoc 'gcp/global)
+                                  (assoc (:lib reg/global) {:mvn/version global-version}
+                                         'org.clojure/clojure {:mvn/version "1.12.0"}))
+                              sibs)
+         leftover-local (filter (fn [[_ coord]] (:local/root coord)) project-deps)]
+     (when (seq leftover-local)
+       (throw (ex-info (str "Refusing to build POM with unresolved :local/root deps for " (:name pkg))
+                       {:package (:name pkg)
+                        :local-deps (into {} leftover-local)})))
+     (let [project (assoc deps-map :deps project-deps)
+           basis (b/create-basis {:project project :dir (.getPath package-root)})
+           src-dirs (mapv #(.getPath (io/file package-root %)) (:paths project))
+           target-root (.getPath (io/file package-root "target"))
+           clean-version (string/replace version #"-SNAPSHOT$" "")]
+       {:src-dirs    src-dirs
+        :lib         (:lib pkg)
+        :version     version
+        :basis       basis
+        :target-root target-root
+        :pom-data    (util/pom-template {:version     version
+                                         :description (:description pkg)
+                                         :url         "https://github.com/pkpkpk/gcp"
+                                         :tag         (str (name (:name pkg)) "-" clean-version)})}))))
 
 (defn inspect-package
   "Reads deps.edn, hashes source files, checks git dirty status, and computes
    the next version info for pkg without building or modifying state files."
-  [pkg global-version]
-  (let [package-root (:package-root pkg)
-        deps-file (io/file package-root "deps.edn")
-        deps-map (read-string (slurp deps-file))
-        sdk-dep (symbol (str (:googleapis/mvn-org pkg) "/" (:googleapis/mvn-artifact pkg)))
-        sdk-version (get-in deps-map [:deps sdk-dep :mvn/version])
-        repo-root (dev-util/get-gcp-repo-root)
-        rel-path (dev-util/relative-path repo-root package-root)
-        is-dirty? (git/dirty? repo-root rel-path)
-        pkg-hash (current-hash pkg deps-map)
-        state (current-state pkg)
-        version-info (determine-version state sdk-version pkg-hash global-version is-dirty?)]
-    (cond-> {:package (:name pkg)
-             :lib (:lib pkg)
-             :sdk-version sdk-version
-             :version (:version version-info)
-             :needs-deploy? (:needs-deploy? version-info)
-             :dirty? (:dirty? version-info)
-             :hash pkg-hash
-             :global-version global-version
-             :deps-map deps-map
-             :state state}
-      (:revision version-info) (assoc :revision (:revision version-info)))))
+  ([pkg global-version]
+   (inspect-package pkg global-version nil))
+  ([pkg global-version opts]
+   (let [package-root (:package-root pkg)
+         deps-file (io/file package-root "deps.edn")
+         deps-map (read-string (slurp deps-file))
+         sdk-dep (symbol (str (:googleapis/mvn-org pkg) "/" (:googleapis/mvn-artifact pkg)))
+         sdk-version (get-in deps-map [:deps sdk-dep :mvn/version])
+         repo-root (dev-util/get-gcp-repo-root)
+         rel-path (dev-util/relative-path repo-root package-root)
+         is-dirty? (git/dirty? repo-root rel-path)
+         pkg-hash (current-hash pkg deps-map)
+         state (current-state pkg)
+         sib-vers (sibling-versions pkg deps-map global-version opts)
+         version-info (determine-version state sdk-version pkg-hash global-version is-dirty? sib-vers)]
+     (cond-> {:package (:name pkg)
+              :lib (:lib pkg)
+              :sdk-version sdk-version
+              :version (:version version-info)
+              :needs-deploy? (:needs-deploy? version-info)
+              :dirty? (:dirty? version-info)
+              :hash pkg-hash
+              :global-version global-version
+              :deps-map deps-map
+              :state state}
+       (:revision version-info) (assoc :revision (:revision version-info))
+       (seq sib-vers) (assoc :sibling-versions sib-vers)))))
 
 (defn stale-bindings
   "Returns a sorted vector of package-relative binding file paths whose
@@ -207,6 +290,7 @@
                             (:compatible? cd-st)))}
       manifest-ver (assoc :manifest-version manifest-ver)
       current-version (assoc :current-version current-version)
+      (seq (:sibling-versions pkg-info)) (assoc :sibling-versions (:sibling-versions pkg-info))
       (seq stale) (assoc :stale-bindings stale)
       (not (:ready? cl-st)) (assoc :changelog cl-st)
       (not (:ok? lint-res)) (assoc :lint-violations (:violations lint-res))
@@ -223,37 +307,44 @@
   "Evaluates, jars, and locally installs pkg when needed without mutating
    deployment.edn. Returns full build metadata (including :pom and :next-state
    when built) so callers can persist state after remote deploy succeeds."
-  [pkg global-version snapshot?]
-  (let [{:keys [sdk-version version revision needs-deploy? dirty? hash deps-map]}
-        (inspect-package pkg global-version)
-        published-version (cond-> version
-                            snapshot? (str "-SNAPSHOT"))
-        next-state (when (and needs-deploy? (not dirty?))
-                     {:hash hash
-                      :sdk-version sdk-version
-                      :global-version global-version
-                      :revision revision})]
-    (if (or needs-deploy? snapshot?)
-      (let [p (pom pkg published-version global-version deps-map)]
-        (if dirty?
-          (println "Building DIRTY package version:" published-version "(state will not be updated)")
-          (println "Building" (:name pkg) "package version:" published-version))
-        (util/jar p)
-        (util/install-local p)
-        (cond-> {:package (name (:name pkg))
-                 :version version
-                 :published-version published-version
-                 :needs-deploy? needs-deploy?
-                 :dirty? dirty?
-                 :pom p}
-          next-state (assoc :next-state next-state)))
-      (do
-        (println "Package" (:name pkg) "up to date:" published-version)
-        {:package (name (:name pkg))
-         :version version
-         :published-version published-version
-         :needs-deploy? needs-deploy?
-         :dirty? dirty?}))))
+  ([pkg global-version snapshot?]
+   (build-package-result pkg global-version snapshot? nil))
+  ([pkg global-version snapshot? opts]
+   (let [inspect-opts (assoc (or opts {}) :snapshot? snapshot?)
+         {:keys [sdk-version version revision needs-deploy? dirty? hash deps-map sibling-versions]}
+         (inspect-package pkg global-version inspect-opts)
+         published-version (cond-> version
+                             snapshot? (str "-SNAPSHOT"))
+         next-state (when (and needs-deploy? (not dirty?))
+                      (cond-> {:hash hash
+                               :sdk-version sdk-version
+                               :global-version global-version
+                               :revision revision}
+                        (seq sibling-versions) (assoc :sibling-versions sibling-versions)))]
+     (if (or needs-deploy? snapshot?)
+       (let [p (pom pkg published-version global-version deps-map inspect-opts)]
+         (if dirty?
+           (println "Building DIRTY package version:" published-version "(state will not be updated)")
+           (println "Building" (:name pkg) "package version:" published-version))
+         (util/jar p)
+         (util/install-local p)
+         (cond-> {:package (name (:name pkg))
+                  :version version
+                  :published-version published-version
+                  :needs-deploy? needs-deploy?
+                  :dirty? dirty?
+                  :pom p}
+           next-state (assoc :next-state next-state)))
+       (do
+         (println "Package" (:name pkg) "up to date:" published-version)
+         {:package (name (:name pkg))
+          :version version
+          :published-version published-version
+          :needs-deploy? needs-deploy?
+          :dirty? dirty?})))))
 
-(defn build-package [pkg global-version snapshot?]
-  (:published-version (build-package-result pkg global-version snapshot?)))
+(defn build-package
+  ([pkg global-version snapshot?]
+   (build-package pkg global-version snapshot? nil))
+  ([pkg global-version snapshot? opts]
+   (:published-version (build-package-result pkg global-version snapshot? opts))))

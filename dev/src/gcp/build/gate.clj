@@ -33,19 +33,29 @@
 
 (defn composite-hash
   "Computes the composite hash across package sources (facade + core + custom + bindings +
-   resources + deps.edn), gcp.global/dwim, and SDK version."
+   resources + deps.edn), gcp.global/dwim, any sibling :local/root packages, and SDK version."
   [pkg]
-  (let [deps-file (io/file (:package-root pkg) "deps.edn")
-        deps-map  (edn/read-string (slurp deps-file))
-        pkg-hash  (core/current-hash pkg deps-map)
-        glob-hash (build-global/current-hash)
-        sdk-ver   (sync/deps-sdk-version pkg)]
-    {:hash        (u/hasch {:pkg-hash    pkg-hash
-                            :global-hash glob-hash
-                            :sdk-version sdk-ver})
-     :pkg-hash    pkg-hash
-     :global-hash glob-hash
-     :sdk-version sdk-ver}))
+  (let [deps-file      (io/file (:package-root pkg) "deps.edn")
+        deps-map       (edn/read-string (slurp deps-file))
+        pkg-hash       (core/current-hash pkg deps-map)
+        glob-hash      (build-global/current-hash)
+        sdk-ver        (sync/deps-sdk-version pkg)
+        sibling-pairs  (core/sibling-packages pkg deps-map)
+        sibling-hashes (when (seq sibling-pairs)
+                         (into (sorted-map)
+                               (map (fn [[_ spkg]]
+                                      (let [sdeps (edn/read-string (slurp (io/file (:package-root spkg) "deps.edn")))]
+                                        [(:name spkg) (core/current-hash spkg sdeps)])))
+                               sibling-pairs))
+        hash-input     (cond-> {:pkg-hash    pkg-hash
+                                :global-hash glob-hash
+                                :sdk-version sdk-ver}
+                         sibling-hashes (assoc :sibling-hashes sibling-hashes))]
+    (cond-> {:hash        (u/hasch hash-input)
+             :pkg-hash    pkg-hash
+             :global-hash glob-hash
+             :sdk-version sdk-ver}
+      sibling-hashes (assoc :sibling-hashes sibling-hashes))))
 
 (defn ^File stamp-file
   "Returns dev/state/<pkg>/test-stamp.edn."
