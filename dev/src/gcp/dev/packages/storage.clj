@@ -36,6 +36,10 @@
    :googleapis/git-repo       "google-cloud-java"
    :googleapis/git-repo-root  "java-storage"
    :main-namespaces           main-namespaces
+   :optional-deps             [{:lib     'org.clojure/data.fressian
+                                :version "1.0.0"
+                                :for     ['gcp.storage.aux.fressian]
+                                :reason  "Required only for Fressian-encoded GCS blobs and streams via gcp.storage.aux.fressian."}]
    :facades                   [{:facade-ns   'gcp.storage
                                 :core-ns     'gcp.storage.core
                                 :client-fqcn "com.google.cloud.storage.Storage"

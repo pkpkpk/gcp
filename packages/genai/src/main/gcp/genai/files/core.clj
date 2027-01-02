@@ -5,13 +5,11 @@
    [gcp.genai.types.DeleteFileResponse :as DeleteFileResponse]
    [gcp.genai.types.DownloadFileConfig :as DownloadFileConfig]
    [gcp.genai.types.File :as File]
-   [gcp.genai.types.GeneratedVideo :as GeneratedVideo]
    [gcp.genai.types.GetFileConfig :as GetFileConfig]
    [gcp.genai.types.ListFilesConfig :as ListFilesConfig]
    [gcp.genai.types.RegisterFilesConfig :as RegisterFilesConfig]
    [gcp.genai.types.RegisterFilesResponse :as RegisterFilesResponse]
-   [gcp.genai.types.UploadFileConfig :as UploadFileConfig]
-   [gcp.genai.types.Video :as Video])
+   [gcp.genai.types.UploadFileConfig :as UploadFileConfig])
   (:import
    [com.google.auth.oauth2 GoogleCredentials]
    [com.google.genai Client Pager]

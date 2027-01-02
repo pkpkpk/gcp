@@ -41,6 +41,10 @@
    :googleapis/git-repo-root "java-pubsub"
    :main-namespaces         main-namespaces
    :client-fqcns            client-fqcns
+   :optional-deps           [{:lib     'org.clojure/core.async
+                              :version "1.8.741"
+                              :for     ['gcp.pubsub.aux.subscriber]
+                              :reason  "Required only for streaming Pub/Sub subscriptions via gcp.pubsub.aux.subscriber."}]
    :facades                 [{:facade-ns       'gcp.pubsub
                               :service         "pubsub"
                               :version         "v1"

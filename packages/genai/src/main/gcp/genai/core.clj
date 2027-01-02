@@ -31,8 +31,7 @@
    [gcp.genai.types.SegmentImageSource :as SegmentImageSource]
    [gcp.genai.types.UpdateModelConfig :as UpdateModelConfig]
    [gcp.genai.types.UpscaleImageConfig :as UpscaleImageConfig]
-   [gcp.genai.types.UpscaleImageResponse :as UpscaleImageResponse]
-   [gcp.global :as global])
+   [gcp.genai.types.UpscaleImageResponse :as UpscaleImageResponse])
   (:import
    [com.google.genai Client Client$Builder Pager ResponseStream]
    [com.google.genai.types Content]

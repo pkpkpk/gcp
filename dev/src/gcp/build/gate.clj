@@ -72,17 +72,28 @@
         (pprint/pprint updated w)))
     updated))
 
+(defn optional-dep-namespaces
+  "Returns the set of namespace symbols declared as requiring optional deps on `pkg`."
+  [pkg]
+  (into #{} (mapcat :for) (:optional-deps pkg)))
+
 (defn- build-test-basis
   [pkg]
-  (let [pkg-root  (:package-root pkg)
-        deps-file (io/file pkg-root "deps.edn")
-        deps-map  (edn/read-string (slurp deps-file))
-        abs-paths (mapv #(.getPath (io/file pkg-root %))
-                        (distinct (conj (vec (:paths deps-map)) "test")))
-        test-proj (-> deps-map
-                      (assoc :paths abs-paths)
-                      (update :deps assoc 'org.clojure/clojure {:mvn/version "1.12.0"}))]
-    (b/create-basis {:project test-proj :dir (.getPath pkg-root)})))
+  (let [pkg-root     (:package-root pkg)
+        deps-file    (io/file pkg-root "deps.edn")
+        deps-map     (edn/read-string (slurp deps-file))
+        test-alias   (get-in deps-map [:aliases :test])
+        extra-paths  (:extra-paths test-alias)
+        extra-deps   (:extra-deps test-alias)
+        abs-paths    (mapv #(.getPath (io/file pkg-root %))
+                           (distinct (concat (vec (:paths deps-map))
+                                             (or (seq extra-paths) ["test"])
+                                             ["test"])))
+        test-proj    (-> deps-map
+                         (assoc :paths abs-paths)
+                         (update :deps merge extra-deps)
+                         (update :deps assoc 'org.clojure/clojure {:mvn/version "1.12.0"}))]
+    (b/create-basis {:project test-proj :dir (.getPath pkg-root) :user nil})))
 
 (defn- parse-result-line
   [out]
@@ -136,48 +147,151 @@
       (not passed?) (assoc :out (:out proc)
                            :err (:err proc)))))
 
+(defn verify-clean-classpath!
+  "Verifies primary facades/namespaces require cleanly using ONLY base packages/<pkg>/deps.edn
+   (zero :aliases :test :extra-deps, zero test/ path, :user nil) and asserts none of the
+   package's optional-dep namespaces are loaded."
+  [pkg-or-key & [{:keys [namespaces]}]]
+  (let [t0        (System/nanoTime)
+        pkg       (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))
+        pkg-root  (:package-root pkg)
+        deps-map  (edn/read-string (slurp (io/file pkg-root "deps.edn")))
+        abs-paths (mapv #(.getPath (io/file pkg-root %)) (:paths deps-map))
+        proj      (-> (dissoc deps-map :aliases)
+                      (assoc :paths abs-paths)
+                      (update :deps assoc 'org.clojure/clojure {:mvn/version "1.12.0"}))
+        opt-nss   (optional-dep-namespaces pkg)
+        req-nss   (vec (or (seq namespaces)
+                           (remove opt-nss
+                                   (distinct (concat (map :facade-ns (:facades pkg))
+                                                     (:main-namespaces pkg))))))
+        basis     (b/create-basis {:project proj :dir (.getPath pkg-root) :user nil})
+        expr      (str "(do "
+                       "(doseq [n '" (pr-str req-nss) "] (require n)) "
+                       "(let [loaded (loaded-libs) "
+                       "      leaked (vec (sort (filter loaded '" (pr-str (vec (sort opt-nss))) ")))] "
+                       "  (println \"" result-marker "\" (pr-str {:loaded-ok? (empty? leaked) :leaked leaked})) "
+                       "  (shutdown-agents) "
+                       "  (System/exit (if (empty? leaked) 0 1))))")
+        cmd       (b/java-command {:basis     basis
+                                   :main      'clojure.main
+                                   :main-args ["-e" expr]})
+        proc      (b/process (assoc cmd :out :capture :err :capture))
+        exit      (:exit proc)
+        res       (parse-result-line (:out proc))
+        passed?   (and (zero? exit) (true? (:loaded-ok? res)))]
+    (cond-> {:package              (:name pkg)
+             :passed?              passed?
+             :required-ns          req-nss
+             :excluded-optional-ns (vec (sort opt-nss))
+             :duration-ms          (long (/ (- (System/nanoTime) t0) 1000000))}
+      (seq (:leaked res)) (assoc :leaked (:leaked res))
+      (not passed?)       (assoc :exit exit :out (:out proc) :err (:err proc)))))
+
+(defn run-global-unit-tests!
+  "Runs all unit test namespaces in packages/global/test/ in a clean isolated
+   Clojure 1.12.0 child JVM (:user nil) with g/*strict-mode* bound to :throw."
+  []
+  (let [t0        (System/nanoTime)
+        root      build-global/package-root
+        deps-map  (edn/read-string (slurp (io/file root "deps.edn")))
+        abs-paths (mapv #(.getPath (io/file root %))
+                        (distinct (conj (vec (:paths deps-map)) "test")))
+        test-proj (-> deps-map
+                      (assoc :paths abs-paths)
+                      (update :deps assoc 'org.clojure/clojure {:mvn/version "1.12.0"}))
+        basis     (b/create-basis {:project test-proj :dir (.getPath root) :user nil})
+        test-nss  ['gcp.aot-test
+                   'gcp.global-strict-test
+                   'gcp.dwim-test
+                   'gcp.global.operation-future-test
+                   'gcp.global.anonymize-test
+                   'gcp.global.helpers-and-lifecycle-test]
+        expr      (str "(do "
+                       "(require 'clojure.test 'gcp.global 'gcp.dwim) "
+                       "(doseq [n '" (pr-str test-nss) "] (require n)) "
+                       "(binding [gcp.global/*strict-mode* :throw] "
+                       "  (let [r (apply clojure.test/run-tests '" (pr-str test-nss) ")] "
+                       "    (println \"" result-marker "\" (pr-str r)) "
+                       "    (shutdown-agents) "
+                       "    (System/exit (if (and (zero? (:fail r 1)) (zero? (:error r 1))) 0 1)))))")
+        cmd       (b/java-command {:basis     basis
+                                   :main      'clojure.main
+                                   :main-args ["-e" expr]})
+        proc      (b/process (assoc cmd :out :capture :err :capture))
+        exit      (:exit proc)
+        res       (parse-result-line (:out proc))
+        passed?   (and (zero? exit)
+                       (map? res)
+                       (zero? (:fail res 1))
+                       (zero? (:error res 1)))]
+    (cond-> {:package     :global
+             :passed?     passed?
+             :exit        exit
+             :test-ns     test-nss
+             :duration-ms (long (/ (- (System/nanoTime) t0) 1000000))}
+      (map? res)    (assoc :summary res)
+      (not passed?) (assoc :out (:out proc) :err (:err proc)))))
+
 (defn verify-aot!
   "Smoke-tests downstream consumer AOT compilation (`tools.build/compile-clj`) for a package
    (or `:global`) in a clean isolated basis (`:user nil`) into a temporary class-dir that is
-   deleted on completion. Returns {:package ... :passed? bool :compiled-ns [...] ...}."
-  [pkg-or-key & [{:keys [ns-compile]}]]
-  (let [t0         (System/nanoTime)
-        global?    (= :global pkg-or-key)
-        pkg        (when-not global?
-                     (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key)))
-        pkg-name   (if global? :global (:name pkg))
-        ^File root (if global? build-global/package-root (:package-root pkg))
-        deps-map   (edn/read-string (slurp (io/file root "deps.edn")))
-        abs-paths  (mapv #(.getPath (io/file root %)) (:paths deps-map))
-        proj       (cond-> (assoc deps-map :paths abs-paths)
-                     (not global?)
-                     (update :deps assoc 'org.clojure/clojure {:mvn/version "1.12.0"}))
-        target-ns  (vec (or (seq ns-compile)
-                            (if global?
-                              ['gcp.global 'gcp.dwim 'gcp.global.discovery
-                               'gcp.global.anonymize 'gcp.global.util 'gcp.global.manifest]
-                              (distinct (concat (:main-namespaces pkg)
-                                                (map :facade-ns (:facades pkg)))))))
-        tmp-dir    (str (Files/createTempDirectory
-                          "gcp-verify-aot"
-                          (into-array FileAttribute [])))]
+   deleted on completion. By default excludes namespaces requiring optional deps so base
+   deps.edn stays self-contained; pass {:include-optional-deps? true} to merge :aliases :test
+   :extra-deps and compile optional aux namespaces too."
+  [pkg-or-key & [{:keys [ns-compile include-optional-deps?]
+                  :or   {include-optional-deps? false}}]]
+  (let [t0          (System/nanoTime)
+        global?     (= :global pkg-or-key)
+        pkg         (when-not global?
+                      (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key)))
+        pkg-name    (if global? :global (:name pkg))
+        ^File root  (if global? build-global/package-root (:package-root pkg))
+        deps-map    (edn/read-string (slurp (io/file root "deps.edn")))
+        extra-deps  (when (and (not global?) include-optional-deps?)
+                      (get-in deps-map [:aliases :test :extra-deps]))
+        abs-paths   (mapv #(.getPath (io/file root %)) (:paths deps-map))
+        proj        (cond-> (assoc deps-map :paths abs-paths)
+                      (not global?)
+                      (-> (update :deps merge extra-deps)
+                          (update :deps assoc 'org.clojure/clojure {:mvn/version "1.12.0"})))
+        opt-nss     (if global? #{} (optional-dep-namespaces pkg))
+        default-nss (if global?
+                      ['gcp.global 'gcp.dwim 'gcp.global.discovery
+                       'gcp.global.anonymize 'gcp.global.util 'gcp.global.manifest]
+                      (distinct (concat (:main-namespaces pkg)
+                                        (map :facade-ns (:facades pkg)))))
+        skipped-opt (if (or (seq ns-compile) include-optional-deps?)
+                      []
+                      (vec (sort (filter opt-nss default-nss))))
+        target-ns   (vec (or (seq ns-compile)
+                             (if include-optional-deps?
+                               default-nss
+                               (remove opt-nss default-nss))))
+        tmp-dir     (str (Files/createTempDirectory
+                           "gcp-verify-aot"
+                           (into-array FileAttribute [])))]
     (try
       (let [basis (b/create-basis {:project proj :dir (.getPath root) :user nil})]
         (b/compile-clj {:basis      basis
                         :src-dirs   abs-paths
                         :class-dir  tmp-dir
                         :ns-compile target-ns})
-        {:package     pkg-name
-         :passed?     true
-         :compiled-ns target-ns
-         :class-files (count (filter #(.isFile ^File %) (file-seq (io/file tmp-dir))))
-         :duration-ms (long (/ (- (System/nanoTime) t0) 1000000))})
+        (cond-> {:package                pkg-name
+                 :passed?                true
+                 :include-optional-deps? (boolean include-optional-deps?)
+                 :compiled-ns            target-ns
+                 :class-files            (count (filter #(.isFile ^File %) (file-seq (io/file tmp-dir))))
+                 :duration-ms            (long (/ (- (System/nanoTime) t0) 1000000))}
+          (seq skipped-opt) (assoc :skipped-optional-ns skipped-opt)))
       (catch Throwable t
-        {:package     pkg-name
-         :passed?     false
-         :compiled-ns target-ns
-         :error       (or (ex-message t) (str t))
-         :duration-ms (long (/ (- (System/nanoTime) t0) 1000000))})
+        (cond-> {:package                pkg-name
+                 :passed?                false
+                 :include-optional-deps? (boolean include-optional-deps?)
+                 :compiled-ns            target-ns
+                 :error                  (or (ex-message t) (str t))
+                 :duration-ms            (long (/ (- (System/nanoTime) t0) 1000000))}
+          (seq skipped-opt) (assoc :skipped-optional-ns skipped-opt)))
       (finally
         (b/delete {:path tmp-dir})))))
 
