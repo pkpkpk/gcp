@@ -2,7 +2,7 @@
 {:package gcp.run.instances,
  :service "instances",
  :sdk-version "0.106.0",
- :primer {:resource "gcp/run/primer.md"},
+ :readme {:resource "gcp/run/README.md"},
  :ops
  {gcp.run.instances/create-instance-async
   {:cmd :gcp.run.instances.core/CreateInstanceAsync,
@@ -222,4 +222,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "204a4743-e570-5f18-ad19-8547d183e899"}}
+  :hash "3e98f22d-a377-5e9c-8bc8-308f7b64b1a0"}}

@@ -2,7 +2,7 @@
 {:package gcp.run.revisions,
  :service "revisions",
  :sdk-version "0.106.0",
- :primer {:resource "gcp/run/primer.md"},
+ :readme {:resource "gcp/run/README.md"},
  :ops
  {gcp.run.revisions/delete-revision-async
   {:cmd :gcp.run.revisions.core/DeleteRevisionAsync,
@@ -66,4 +66,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1714ecfc-acfa-5ec6-ad36-e4eb150a9b88"}}
+  :hash "3763c0e1-0b40-542f-8629-9191fffac94d"}}

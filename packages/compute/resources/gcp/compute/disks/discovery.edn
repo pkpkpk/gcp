@@ -2,7 +2,7 @@
 {:package gcp.compute.disks,
  :service "disks",
  :sdk-version "1.116.0",
- :primer {:resource "gcp/compute/primer.md"},
+ :readme {:resource "gcp/compute/README.md"},
  :ops
  {gcp.compute.disks/add-resource-policies-async
   {:cmd :gcp.compute.disks.core/AddResourcePoliciesAsync,
@@ -161,4 +161,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "176dbbd2-d6a2-5268-9491-ab629e235005"}}
+  :hash "02555750-65c0-5266-9c83-ae878daab1d1"}}

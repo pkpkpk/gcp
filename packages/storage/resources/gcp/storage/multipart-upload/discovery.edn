@@ -5,7 +5,7 @@
  :discovery-url
  "https://storage.googleapis.com/$discovery/rest?version=v1",
  :dk-filter "uri = \"https://docs.cloud.google.com/storage/*\"",
- :primer {:resource "gcp/storage/primer.md"},
+ :readme {:resource "gcp/storage/README.md"},
  :ops
  {gcp.storage.multipart-upload/abort-multipart-upload
   {:cmd :gcp.storage.multipart-upload.core/AbortMultipartUpload,
@@ -103,4 +103,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "18a65fdb-b32c-5a0a-8072-f32215542bac"}}
+  :hash "16d407e4-2124-5411-bc9b-e5b2192777eb"}}

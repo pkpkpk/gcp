@@ -48,7 +48,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.secretmanager :as sm])
 
 (sm/discover)                         ;; summary, groups, op/schema counts
-(sm/discover :primer)                 ;; this canonical primer
+(sm/discover :readme)                 ;; this package README (offline from JAR)
 (sm/discover :search "access") ;; offline search
 (sm/discover :schema :gcp.secretmanager/SecretManagerServiceSettings {:depth 2})
 (sm/discover :contract 'access-secret-version)
@@ -60,4 +60,4 @@ Requires **Clojure 1.12+**.
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/secretmanager/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/secretmanager/README.md`.

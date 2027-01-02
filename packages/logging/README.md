@@ -45,7 +45,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.logging :as log])
 
 (log/discover)                         ;; summary, groups, op/schema counts
-(log/discover :primer)                 ;; this canonical primer
+(log/discover :readme)                 ;; this package README (offline from JAR)
 (log/discover :search "create") ;; offline search
 (log/discover :schema :gcp.logging/Exclusion {:depth 2})
 (log/discover :contract 'create-exclusion)
@@ -57,4 +57,4 @@ Requires **Clojure 1.12+**.
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/logging/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/logging/README.md`.

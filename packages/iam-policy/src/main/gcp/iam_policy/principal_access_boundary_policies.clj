@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.principal-access-boundary-policies
-  {:gcp.dev/facade-hash "38d17abb-892e-53ac-a452-bcaa336e7168"}
+  {:gcp.dev/facade-hash "1ceafd70-1c8a-597e-a60e-7b6d343671ac"}
   (:require
    [gcp.iam-policy.principal-access-boundary-policies.core :as core]
    [gcp.global :as g]

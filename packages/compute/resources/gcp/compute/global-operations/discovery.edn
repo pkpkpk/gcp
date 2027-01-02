@@ -2,7 +2,7 @@
 {:package gcp.compute.global-operations,
  :service "global-operations",
  :sdk-version "1.116.0",
- :primer {:resource "gcp/compute/primer.md"},
+ :readme {:resource "gcp/compute/README.md"},
  :ops
  {gcp.compute.global-operations/aggregated-list
   {:cmd :gcp.compute.global-operations.core/AggregatedList,
@@ -32,4 +32,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "027bb51e-5d49-5bd0-92bd-0d67d6acda05"}}
+  :hash "27a227f7-1b1d-5974-a085-460c42cfadfe"}}

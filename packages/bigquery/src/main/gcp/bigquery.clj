@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery
-  {:gcp.dev/facade-hash "08215b7a-673f-5b38-8442-29b3e0aed54e"}
+  {:gcp.dev/facade-hash "34496731-98de-59b5-94ab-6b200b0d601b"}
   (:require
    [gcp.bigquery.core :as core]
    [gcp.global :as g]

@@ -2,7 +2,7 @@
 {:package gcp.compute.zones,
  :service "zones",
  :sdk-version "1.116.0",
- :primer {:resource "gcp/compute/primer.md"},
+ :readme {:resource "gcp/compute/README.md"},
  :ops
  {gcp.compute.zones/get
   {:cmd :gcp.compute.zones.core/Get,
@@ -19,4 +19,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "01312528-e6e0-5dd4-a860-d3396715cd21"}}
+  :hash "2ce51451-cc78-5591-b876-4b3e0f4c0a10"}}

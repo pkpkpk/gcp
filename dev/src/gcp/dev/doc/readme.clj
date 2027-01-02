@@ -1,8 +1,8 @@
-(ns gcp.dev.doc.primer
+(ns gcp.dev.doc.readme
   "Deterministic 0-LLM generator and offline verifier for canonical dual-role
-   packages/<pkg>/resources/gcp/<pkg>/primer.md files (~1.5-2.5 KB).
+   packages/<pkg>/resources/gcp/<pkg>/README.md files (~1.5-2.5 KB).
 
-   Every fenced Clojure code block in each emitted primer.md is verified offline via:
+   Every fenced Clojure code block in each emitted README.md is verified offline via:
      1. edamame parse
      2. alias-aware symbol resolution against loaded namespaces
      3. disc/check dry-run arity validation for literal defdwim calls
@@ -222,14 +222,14 @@
                         (swap! errors conj {:stage :contract :symbol full-op :args lit-args :message (:message res)})))))))))
         {:ok (empty? @errors) :checked @checked :errors @errors}))))
 
-(defn verify-primer!
-  "Verifies all fenced Clojure code blocks in packages/<pkg>/resources/gcp/<pkg>/primer.md."
+(defn verify-classpath-readme!
+  "Verifies all fenced Clojure code blocks in packages/<pkg>/resources/gcp/<pkg>/README.md."
   [pkg-or-key]
   (let [pkg      (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))
-        ^File pf (readme/primer-file pkg)]
-    (if-not (.exists pf)
-      {:pkg (:name pkg) :ok? false :errors [{:stage :file :message (str "Missing " (.getPath pf))}]}
-      (let [txt    (slurp pf)
+        ^File rf (readme/classpath-readme-file pkg)]
+    (if-not (.exists rf)
+      {:pkg (:name pkg) :ok? false :errors [{:stage :file :message (str "Missing " (.getPath rf))}]}
+      (let [txt    (slurp rf)
             blocks (extract-clojure-blocks txt)
             res    (mapv verify-code-block blocks)
             errs   (vec (mapcat :errors res))]
@@ -241,7 +241,7 @@
          :errors  errs}))))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! Deterministic Primer Renderer
+#! Deterministic Classpath README Renderer
 
 (defn- package-has-lro?
   [pkg]
@@ -409,7 +409,7 @@
     (str "```clojure\n"
          "(require '[" facade-ns " :as " alias-sym "])\n\n"
          "(" alias-sym "/discover)                         ;; summary, groups, op/schema counts\n"
-         "(" alias-sym "/discover :primer)                 ;; this canonical primer\n"
+         "(" alias-sym "/discover :readme)                 ;; this package README (offline from JAR)\n"
          "(" alias-sym "/discover :search \"" (first (string/split op-label #"-")) "\") ;; offline search\n"
          (when sch-kw
            (str "(" alias-sym "/discover :schema " (pr-str sch-kw) " {:depth 2})\n"))
@@ -434,8 +434,8 @@
                            opt-deps))
          "\n\n")))
 
-(defn render-primer
-  "Deterministically renders canonical packages/<pkg>/resources/gcp/<pkg>/primer.md
+(defn render-classpath-readme
+  "Deterministically renders canonical packages/<pkg>/resources/gcp/<pkg>/README.md
    for `pkg-key` with zero LLM calls."
   [pkg-key]
   (let [pkg           (p/as-pkg pkg-key)
@@ -474,19 +474,19 @@
          "## Offline Discovery\n\n"
          (discovery-block pkg primary-entry primary-disc) "\n")))
 
-(defn emit-primer!
-  "Renders and writes packages/<pkg>/resources/gcp/<pkg>/primer.md."
+(defn emit-classpath-readme!
+  "Renders and writes packages/<pkg>/resources/gcp/<pkg>/README.md."
   [pkg-key]
   (let [pkg      (p/as-pkg pkg-key)
-        ^File pf (readme/primer-file pkg)
-        content  (render-primer pkg-key)]
-    (io/make-parents pf)
-    (spit pf content)
+        ^File rf (readme/classpath-readme-file pkg)
+        content  (render-classpath-readme pkg-key)]
+    (io/make-parents rf)
+    (spit rf content)
     {:pkg   pkg-key
-     :file  (.getPath pf)
+     :file  (.getPath rf)
      :bytes (alength (.getBytes content "UTF-8"))}))
 
-(defn emit-all-primers!
-  "Emits primer.md for all active packages."
+(defn emit-all-classpath-readmes!
+  "Emits resources/gcp/<pkg>/README.md for all active packages."
   []
-  (mapv emit-primer! (readme/active-package-keys)))
+  (mapv emit-classpath-readme! (readme/active-package-keys)))

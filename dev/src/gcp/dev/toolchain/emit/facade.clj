@@ -891,7 +891,7 @@
           (doseq [[label f] [[:summary    #(disc-fn)]
                              [:ops        #(disc-fn :ops)]
                              [:links      #(disc-fn :links)]
-                             [:primer     #(disc-fn :primer)]
+                             [:readme     #(disc-fn :readme)]
                              [:guides     #(disc-fn :guides)]
                              [:examples   #(disc-fn :examples)]
                              [:search     #(disc-fn :search "a" {:limit 3})]]]

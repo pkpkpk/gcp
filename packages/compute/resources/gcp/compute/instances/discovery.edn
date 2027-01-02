@@ -8,7 +8,7 @@
    :doc
    "Operation error checking/waiting, Spot/boot-disk/network/metadata builders, serial-port log reads, and kill-switch-guarded ephemeral VMs.",
    :url "https://cloud.google.com/compute/docs"}],
- :primer {:resource "gcp/compute/primer.md"},
+ :readme {:resource "gcp/compute/README.md"},
  :ops
  {gcp.compute.aux/boot-disk-from-family
   {:group :aux,
@@ -468,4 +468,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "04e2b802-5e7e-586f-98b6-4350eea6a3d8"}}
+  :hash "1fa9366b-8f80-51fc-ad51-b282fffc4b0d"}}

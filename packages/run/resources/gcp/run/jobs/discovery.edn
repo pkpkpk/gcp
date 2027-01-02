@@ -2,7 +2,7 @@
 {:package gcp.run.jobs,
  :service "jobs",
  :sdk-version "0.106.0",
- :primer {:resource "gcp/run/primer.md"},
+ :readme {:resource "gcp/run/README.md"},
  :ops
  {gcp.run.jobs/create-job-async
   {:cmd :gcp.run.jobs.core/CreateJobAsync,
@@ -194,4 +194,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "3f6bb82c-5f48-5141-a915-caab1b6006aa"}}
+  :hash "03eaa936-b01d-529b-8b9c-d27212166780"}}

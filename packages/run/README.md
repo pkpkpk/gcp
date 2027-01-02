@@ -54,7 +54,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.run.services :as services])
 
 (services/discover)                         ;; summary, groups, op/schema counts
-(services/discover :primer)                 ;; this canonical primer
+(services/discover :readme)                 ;; this package README (offline from JAR)
 (services/discover :search "create") ;; offline search
 (services/discover :schema :gcp.run.services.core/CreateServiceAsync {:depth 2})
 (services/discover :contract 'create-service-async)
@@ -66,4 +66,4 @@ Requires **Clojure 1.12+**.
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/run/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/run/README.md`.

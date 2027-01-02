@@ -49,7 +49,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.iam-policy.policies :as policies])
 
 (policies/discover)                         ;; summary, groups, op/schema counts
-(policies/discover :primer)                 ;; this canonical primer
+(policies/discover :readme)                 ;; this package README (offline from JAR)
 (policies/discover :search "create") ;; offline search
 (policies/discover :schema :gcp.iam-policy.policies.core/CreatePolicyAsync {:depth 2})
 (policies/discover :contract 'create-policy-async)
@@ -61,4 +61,4 @@ Requires **Clojure 1.12+**.
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/iam-policy/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/iam-policy/README.md`.

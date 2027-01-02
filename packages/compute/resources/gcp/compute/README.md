@@ -53,7 +53,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.compute.instances :as instances])
 
 (instances/discover)                         ;; summary, groups, op/schema counts
-(instances/discover :primer)                 ;; this canonical primer
+(instances/discover :readme)                 ;; this package README (offline from JAR)
 (instances/discover :search "add") ;; offline search
 (instances/discover :schema :gcp.compute.instances.core/AddAccessConfigAsync {:depth 2})
 (instances/discover :contract 'add-access-config-async)

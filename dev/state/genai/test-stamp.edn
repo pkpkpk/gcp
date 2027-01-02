@@ -1,12 +1,12 @@
 {:unit
- {:hash "08b83ebf-d0f8-57e9-93ba-af67638d6eb7",
+ {:hash "35170e6f-25bf-5a8f-ab97-3d3a310f3760",
   :pkg-hash
-  "40487b9e7da07361dd60469197f680cf369825ac3e6bfadaa8f2358912317df2",
+  "88dcf234036def901627f42bdf33ebfb12330039692ae2f34ac2569801349578",
   :global-hash
-  "962766899df5a8ad516d5cb90004ff5c06f26e5f6e15610cc9db30f4d38eb7a0",
+  "5d5b6465962da76b08b56c94801cb1cc381600f83b562dba4cdd6573eecd7528",
   :sdk-version "2.12.0",
   :test-ns gcp.genai.tests,
   :passed? true,
   :exit 0,
-  :timestamp "2027-01-01T22:47:10.441015376Z",
+  :timestamp "2027-01-02T01:43:37.019943438Z",
   :summary {:test 6, :pass 232, :fail 0, :error 0, :type :summary}}}

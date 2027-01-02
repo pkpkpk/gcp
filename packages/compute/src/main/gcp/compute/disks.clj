@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.disks
-  {:gcp.dev/facade-hash "1705577f-0ac5-5b35-87d1-31b6e347a2f5"}
+  {:gcp.dev/facade-hash "19480f8a-789b-51a8-b6d9-038764bf56c5"}
   (:refer-clojure :exclude [get list])
   (:require
    [gcp.compute.disks.core :as core]

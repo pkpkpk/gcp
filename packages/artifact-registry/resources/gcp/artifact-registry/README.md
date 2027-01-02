@@ -59,7 +59,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.artifact-registry :as ar])
 
 (ar/discover)                         ;; summary, groups, op/schema counts
-(ar/discover :primer)                 ;; this canonical primer
+(ar/discover :readme)                 ;; this package README (offline from JAR)
 (ar/discover :search "batch") ;; offline search
 (ar/discover :schema :gcp.artifact-registry/ArtifactRegistrySettings {:depth 2})
 (ar/discover :contract 'batch-delete-versions-async)

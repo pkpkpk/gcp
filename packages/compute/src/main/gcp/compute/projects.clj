@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.projects
-  {:gcp.dev/facade-hash "3e58ed41-1092-5b7c-bb87-be2a1d971d43"}
+  {:gcp.dev/facade-hash "19dfc059-61c3-5023-8794-9cae257e6aec"}
   (:refer-clojure :exclude [get])
   (:require
    [gcp.compute.projects.core :as core]

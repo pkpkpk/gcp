@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.tasks
-  {:gcp.dev/facade-hash "1b86fbda-7f8f-5036-9ef5-2a11c1ac7bef"}
+  {:gcp.dev/facade-hash "3d3217b3-61a5-54dc-b036-44b4a69396aa"}
   (:require
    [gcp.tasks.core :as core]
    [gcp.global :as g]

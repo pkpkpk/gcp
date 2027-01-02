@@ -53,7 +53,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.bigquery :as bq])
 
 (bq/discover)                         ;; summary, groups, op/schema counts
-(bq/discover :primer)                 ;; this canonical primer
+(bq/discover :readme)                 ;; this package README (offline from JAR)
 (bq/discover :search "cancel") ;; offline search
 (bq/discover :schema :gcp.bigquery/Acl {:depth 2})
 (bq/discover :contract 'cancel-job)
@@ -65,4 +65,4 @@ Requires **Clojure 1.12+**.
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/bigquery/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/bigquery/README.md`.

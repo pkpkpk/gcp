@@ -2,7 +2,7 @@
 {:package gcp.run.executions,
  :service "executions",
  :sdk-version "0.106.0",
- :primer {:resource "gcp/run/primer.md"},
+ :readme {:resource "gcp/run/README.md"},
  :ops
  {gcp.run.executions/cancel-execution-async
   {:cmd :gcp.run.executions.core/CancelExecutionAsync,
@@ -91,4 +91,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "10e2e272-0d1f-5d03-82a9-e090dff2e707"}}
+  :hash "15b5fa2d-2ddd-543b-9773-fdfa89390905"}}

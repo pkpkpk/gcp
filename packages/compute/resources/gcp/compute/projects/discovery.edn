@@ -2,7 +2,7 @@
 {:package gcp.compute.projects,
  :service "projects",
  :sdk-version "1.116.0",
- :primer {:resource "gcp/compute/primer.md"},
+ :readme {:resource "gcp/compute/README.md"},
  :ops
  {gcp.compute.projects/disable-xpn-host-async
   {:cmd :gcp.compute.projects.core/DisableXpnHostAsync,
@@ -122,4 +122,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2575dbf9-cf62-5791-b467-476ee600bc78"}}
+  :hash "39d47b4e-e866-5e2e-9398-a9c1c2742026"}}

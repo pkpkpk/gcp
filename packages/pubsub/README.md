@@ -57,9 +57,9 @@ Primary facades load cleanly without these libraries. Add only the coordinates f
 (require '[gcp.pubsub :as ps])
 
 (ps/discover)                         ;; summary, groups, op/schema counts
-(ps/discover :primer)                 ;; this canonical primer
+(ps/discover :readme)                 ;; this package README (offline from JAR)
 (ps/discover :search "acknowledge") ;; offline search
-(ps/discover :schema :gcp.pubsub/SchemaServiceSettings {:depth 2})
+(ps/discover :schema :gcp.pubsub/Publisher {:depth 2})
 (ps/discover :contract 'acknowledge)
 (ps/discover :validate 'acknowledge ...)
 ```
@@ -69,4 +69,4 @@ Primary facades load cleanly without these libraries. Add only the coordinates f
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/pubsub/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/pubsub/README.md`.

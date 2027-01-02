@@ -206,6 +206,7 @@
                    'gcp.dwim-test
                    'gcp.global.operation-future-test
                    'gcp.global.anonymize-test
+                   'gcp.global.discovery-test
                    'gcp.global.helpers-and-lifecycle-test]
         expr      (str "(do "
                        "(require 'clojure.test 'gcp.global 'gcp.dwim) "

@@ -371,7 +371,7 @@
                            (into (map (fn [^File f]
                                         (let [d (try (edn/read-string (slurp f)) (catch Exception _ nil))]
                                           (str "=== " (u/relative-path root f) " (summary) ===\n"
-                                               "primer: " (pr-str (:primer d)) "\n"
+                                               "readme: " (pr-str (or (:readme d) (:primer d))) "\n"
                                                "ops-count: " (count (:ops d)) "\n"
                                                "ops-sample: " (pr-str (take 10 (keys (:ops d)))))))
                                       disc-files)))]

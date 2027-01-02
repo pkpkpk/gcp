@@ -46,7 +46,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.storage-control :as sc])
 
 (sc/discover)                         ;; summary, groups, op/schema counts
-(sc/discover :primer)                 ;; this canonical primer
+(sc/discover :readme)                 ;; this package README (offline from JAR)
 (sc/discover :search "create") ;; offline search
 (sc/discover :schema :gcp.storage-control/StorageControlSettings {:depth 2})
 (sc/discover :contract 'create-anywhere-cache-async)
@@ -58,4 +58,4 @@ Requires **Clojure 1.12+**.
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/storage-control/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/storage-control/README.md`.

@@ -2,7 +2,7 @@
 {:package gcp.run.tasks,
  :service "tasks",
  :sdk-version "0.106.0",
- :primer {:resource "gcp/run/primer.md"},
+ :readme {:resource "gcp/run/README.md"},
  :ops
  {gcp.run.tasks/get-task
   {:cmd :gcp.run.tasks.core/GetTask,
@@ -40,4 +40,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1b8dfd98-4683-5220-9a64-fb18367adbce"}}
+  :hash "3ec90817-1ca7-597d-acf3-6cec0e98caca"}}

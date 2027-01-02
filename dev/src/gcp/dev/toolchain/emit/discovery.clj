@@ -110,14 +110,16 @@
         groups       (or (:groups facade-entry)
                          (:groups existing-disc))
         pkg-dir      (some-> (:package-root pkg) .getName)
-        default-primer (when pkg-dir
-                         (let [pf (io/file (:package-root pkg) "resources" "gcp" pkg-dir "primer.md")]
-                           (when (.exists pf)
-                             {:resource (str "gcp/" pkg-dir "/primer.md")})))
-        primer       (or (:primer facade-entry)
-                         (:primer pkg)
-                         (:primer existing-disc)
-                         default-primer)
+        default-readme (when pkg-dir
+                         (let [rf (io/file (:package-root pkg) "resources" "gcp" pkg-dir "README.md")]
+                           (when (.exists rf)
+                             {:resource (str "gcp/" pkg-dir "/README.md")})))
+        readme       (or (:readme facade-entry)
+                         (:readme pkg)
+                         default-readme
+                         (:readme existing-disc)
+                         (:primer facade-entry)
+                         (:primer pkg))
         guides       (or (:guides facade-entry)
                          (:guides pkg)
                          (:guides existing-disc))
@@ -131,7 +133,7 @@
                         :discovery-url  disc-url
                         :dk-filter      dk-filter
                         :groups         (when (seq groups) (vec groups))
-                        :primer         primer
+                        :readme         readme
                         :guides         (when (seq guides) guides)
                         :examples-index (when (seq examples-idx) examples-idx)
                         :ops            ops-map})

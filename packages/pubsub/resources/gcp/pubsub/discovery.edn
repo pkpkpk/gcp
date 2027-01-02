@@ -27,7 +27,7 @@
    :doc
    "High-throughput batching Publisher and streaming core.async / callback Subscriber helpers.",
    :url "https://docs.cloud.google.com/pubsub/docs/publisher"}],
- :primer {:resource "gcp/pubsub/primer.md"},
+ :readme {:resource "gcp/pubsub/README.md"},
  :ops
  {gcp.pubsub/acknowledge
   {:summary
@@ -900,4 +900,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0f0872c8-aa7a-5332-8d1e-0ccb63789078"}}
+  :hash "1f7d59b3-16b6-51dd-9094-2feb50db08fb"}}

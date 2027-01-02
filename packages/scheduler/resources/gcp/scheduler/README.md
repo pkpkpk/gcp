@@ -42,7 +42,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.scheduler :as sched])
 
 (sched/discover)                         ;; summary, groups, op/schema counts
-(sched/discover :primer)                 ;; this canonical primer
+(sched/discover :readme)                 ;; this package README (offline from JAR)
 (sched/discover :search "create") ;; offline search
 (sched/discover :schema :gcp.scheduler/CloudSchedulerSettings {:depth 2})
 (sched/discover :contract 'create-job)

@@ -46,7 +46,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.tasks :as tasks])
 
 (tasks/discover)                         ;; summary, groups, op/schema counts
-(tasks/discover :primer)                 ;; this canonical primer
+(tasks/discover :readme)                 ;; this package README (offline from JAR)
 (tasks/discover :search "batch") ;; offline search
 (tasks/discover :schema :gcp.tasks/CloudTasksSettings {:depth 2})
 (tasks/discover :contract 'batch-create-tasks-async)

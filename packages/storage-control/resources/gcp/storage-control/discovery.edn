@@ -3,7 +3,7 @@
  :service "storage-control",
  :sdk-version "2.82.0",
  :dk-filter "uri = \"https://docs.cloud.google.com/storage/*\"",
- :primer {:resource "gcp/storage-control/primer.md"},
+ :readme {:resource "gcp/storage-control/README.md"},
  :ops
  {gcp.storage-control/create-anywhere-cache-async
   {:cmd :gcp.storage-control.core/CreateAnywhereCacheAsync,
@@ -772,4 +772,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1709c506-47e9-582b-b04b-05ca2954e393"}}
+  :hash "269a8d62-aa34-5b20-bfa2-3ce61a37e1ec"}}

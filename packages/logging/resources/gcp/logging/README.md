@@ -41,7 +41,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.logging :as log])
 
 (log/discover)                         ;; summary, groups, op/schema counts
-(log/discover :primer)                 ;; this canonical primer
+(log/discover :readme)                 ;; this package README (offline from JAR)
 (log/discover :search "create") ;; offline search
 (log/discover :schema :gcp.logging/Exclusion {:depth 2})
 (log/discover :contract 'create-exclusion)

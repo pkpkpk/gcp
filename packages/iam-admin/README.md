@@ -49,7 +49,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.iam-admin :as iam])
 
 (iam/discover)                         ;; summary, groups, op/schema counts
-(iam/discover :primer)                 ;; this canonical primer
+(iam/discover :readme)                 ;; this package README (offline from JAR)
 (iam/discover :search "create") ;; offline search
 (iam/discover :schema :gcp.iam-admin/IAMSettings {:depth 2})
 (iam/discover :contract 'create-role)
@@ -61,4 +61,4 @@ Requires **Clojure 1.12+**.
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/iam-admin/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/iam-admin/README.md`.

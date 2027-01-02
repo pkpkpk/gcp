@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.region-operations
-  {:gcp.dev/facade-hash "37f6c701-81d5-5948-8e57-d0d3c6128220"}
+  {:gcp.dev/facade-hash "215fe01e-1e07-5882-b3c5-2d0044de0e46"}
   (:refer-clojure :exclude [get list])
   (:require
    [gcp.compute.region-operations.core :as core]

@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.zones
-  {:gcp.dev/facade-hash "2b429c48-78df-5e14-854f-99c31ab6736a"}
+  {:gcp.dev/facade-hash "07e7b54b-d0a4-51f7-8562-1d897163e30d"}
   (:refer-clojure :exclude [get list])
   (:require
    [gcp.compute.zones.core :as core]

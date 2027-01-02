@@ -2,7 +2,7 @@
 {:package gcp.tasks,
  :service "tasks",
  :sdk-version "2.106.0",
- :primer {:resource "gcp/tasks/primer.md"},
+ :readme {:resource "gcp/tasks/README.md"},
  :ops
  {gcp.tasks/batch-create-tasks-async
   {:cmd :gcp.tasks.core/BatchCreateTasksAsync,
@@ -461,4 +461,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0a974566-27dd-5a28-92d1-9682c942c732"}}
+  :hash "29b2c7aa-ae36-5fde-bb63-f16bc902dc91"}}

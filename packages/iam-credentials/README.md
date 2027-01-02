@@ -46,7 +46,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.iam-credentials :as iam-cred])
 
 (iam-cred/discover)                         ;; summary, groups, op/schema counts
-(iam-cred/discover :primer)                 ;; this canonical primer
+(iam-cred/discover :readme)                 ;; this package README (offline from JAR)
 (iam-cred/discover :search "generate") ;; offline search
 (iam-cred/discover :schema :gcp.iam-credentials/IamCredentialsSettings {:depth 2})
 (iam-cred/discover :contract 'generate-access-token)
@@ -58,4 +58,4 @@ Requires **Clojure 1.12+**.
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/iam-credentials/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/iam-credentials/README.md`.

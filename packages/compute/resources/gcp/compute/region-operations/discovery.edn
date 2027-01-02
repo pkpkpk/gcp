@@ -2,7 +2,7 @@
 {:package gcp.compute.region-operations,
  :service "region-operations",
  :sdk-version "1.116.0",
- :primer {:resource "gcp/compute/primer.md"},
+ :readme {:resource "gcp/compute/README.md"},
  :ops
  {gcp.compute.region-operations/delete
   {:cmd :gcp.compute.region-operations.core/Delete,
@@ -25,4 +25,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "0996847f-3f5f-5f8e-8972-d1fffe29f24c"}}
+  :hash "2efef9f4-378e-5317-aab8-6c4a589ff788"}}

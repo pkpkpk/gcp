@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage-control
-  {:gcp.dev/facade-hash "0bd96519-83b9-58a5-9c4e-be1563955107"}
+  {:gcp.dev/facade-hash "04f81a30-f4c6-5f40-b744-e9045edda459"}
   (:require
    [gcp.storage-control.core :as core]
    [gcp.global :as g]

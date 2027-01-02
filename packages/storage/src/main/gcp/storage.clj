@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage
-  {:gcp.dev/facade-hash "29f4c48f-496c-55fe-9756-1c3f1f2b466a"}
+  {:gcp.dev/facade-hash "1ed746f1-1002-50f8-b310-90ab27fd1ff3"}
   (:require
    [gcp.storage.core :as core]
    [gcp.global :as g]

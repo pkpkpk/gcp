@@ -2,7 +2,7 @@
 {:package gcp.iam-policy.policies,
  :service "policies",
  :sdk-version "1.103.0",
- :primer {:resource "gcp/iam-policy/primer.md"},
+ :readme {:resource "gcp/iam-policy/README.md"},
  :ops
  {gcp.iam-policy.policies/create-policy-async
   {:cmd :gcp.iam-policy.policies.core/CreatePolicyAsync,
@@ -130,4 +130,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2c368c31-0936-5c11-a93f-aedd9a9d2f4c"}}
+  :hash "09f3fb72-c8c3-5e2a-a8ad-6b6e7f79e063"}}

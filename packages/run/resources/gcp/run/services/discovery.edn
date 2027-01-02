@@ -2,7 +2,7 @@
 {:package gcp.run.services,
  :service "services",
  :sdk-version "0.106.0",
- :primer {:resource "gcp/run/primer.md"},
+ :readme {:resource "gcp/run/README.md"},
  :ops
  {gcp.run.services/create-service-async
   {:cmd :gcp.run.services.core/CreateServiceAsync,
@@ -173,4 +173,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "28858cc9-21a6-5548-92aa-2ad8951df871"}}
+  :hash "200a6464-f023-5068-b5e3-9d3a5258fc7a"}}

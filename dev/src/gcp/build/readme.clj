@@ -1,6 +1,6 @@
 (ns gcp.build.readme
   "Deterministic upstream link metadata, root README.md package table sync,
-   and dual-role per-package README.md projection from resources/gcp/<pkg>/primer.md."
+   and dual-role per-package README.md projection from resources/gcp/<pkg>/README.md."
   (:require
     [clojure.java.io :as io]
     [clojure.string :as string]
@@ -29,11 +29,11 @@
   [pkg]
   (.getName ^File (:package-root pkg)))
 
-(defn ^File primer-file
+(defn ^File classpath-readme-file
   [pkg-or-key]
   (let [pkg (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))
         dir (pkg-dir-name pkg)]
-    (io/file (:package-root pkg) "resources" "gcp" dir "primer.md")))
+    (io/file (:package-root pkg) "resources" "gcp" dir "README.md")))
 
 (defn ^File package-readme-file
   [pkg-or-key]
@@ -245,7 +245,7 @@
      :changed? changed?}))
 
 #!----------------------------------------------------------------------------------------------------------------------
-#! Per-Package README.md Projection (from canonical resources/gcp/<pkg>/primer.md)
+#! Per-Package README.md Projection (from canonical resources/gcp/<pkg>/README.md)
 
 (defn- strip-leading-h1
   [md]
@@ -265,18 +265,18 @@
       [])))
 
 (defn render-package-readme
-  "Deterministically projects packages/<pkg>/README.md from resources/gcp/<pkg>/primer.md
+  "Deterministically projects packages/<pkg>/README.md from resources/gcp/<pkg>/README.md
    wrapped with a top badge/metadata bar and footer links."
   [pkg-or-key]
   (let [pkg      (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))
-        ^File pf (primer-file pkg)
-        _        (when-not (.exists pf)
-                   (throw (ex-info (str "Missing primer.md for " (:name pkg))
-                                   {:package (:name pkg) :file (.getPath pf)})))
+        ^File rf (classpath-readme-file pkg)
+        _        (when-not (.exists rf)
+                   (throw (ex-info (str "Missing resources/gcp/" (pkg-dir-name pkg) "/README.md for " (:name pkg))
+                                   {:package (:name pkg) :file (.getPath rf)})))
         dir      (pkg-dir-name pkg)
         lib-sym  (:lib pkg)
         up       (upstream-info pkg)
-        body     (strip-leading-h1 (slurp pf))
+        body     (strip-leading-h1 (slurp rf))
         cl-file  (io/file (:package-root pkg) "CHANGELOG.md")
         guides   (guide-files pkg)
         up-links (cond-> []
@@ -299,14 +299,14 @@
                              "\n\n"))
                       "### See Also\n\n"
                       "- [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).\n"
-                      "- Canonical offline primer bundled inside this JAR: `resources/gcp/" dir "/primer.md`.\n")]
+                      "- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/" dir "/README.md`.\n")]
     (str "# " (:name pkg) "\n\n"
          top-bar "\n\n"
          body "\n\n"
          footer)))
 
 (defn emit-readme!
-  "Writes packages/<pkg>/README.md projected from resources/gcp/<pkg>/primer.md."
+  "Writes packages/<pkg>/README.md projected from resources/gcp/<pkg>/README.md."
   [pkg-or-key]
   (let [pkg      (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))
         ^File rf (package-readme-file pkg)
@@ -324,13 +324,13 @@
 
 (defn package-readme-stale?
   "Returns true when packages/<pkg>/README.md is missing or differs from the
-   deterministic projection of resources/gcp/<pkg>/primer.md."
+   deterministic projection of resources/gcp/<pkg>/README.md."
   [pkg-or-key]
   (let [pkg      (if (map? pkg-or-key) pkg-or-key (p/as-pkg pkg-or-key))
         ^File rf (package-readme-file pkg)
-        ^File pf (primer-file pkg)]
+        ^File cf (classpath-readme-file pkg)]
     (cond
-      (not (.exists pf)) true
+      (not (.exists cf)) true
       (not (.exists rf)) true
       :else (not= (slurp rf) (render-package-readme pkg)))))
 

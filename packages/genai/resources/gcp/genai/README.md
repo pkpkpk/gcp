@@ -59,7 +59,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.genai :as genai])
 
 (genai/discover)                         ;; summary, groups, op/schema counts
-(genai/discover :primer)                 ;; this canonical primer
+(genai/discover :readme)                 ;; this package README (offline from JAR)
 (genai/discover :search "compute") ;; offline search
 (genai/discover :schema :gcp.genai.gaos.models.decisions/Answer {:depth 2})
 (genai/discover :contract 'compute-tokens)

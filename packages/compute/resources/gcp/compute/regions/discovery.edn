@@ -2,7 +2,7 @@
 {:package gcp.compute.regions,
  :service "regions",
  :sdk-version "1.116.0",
- :primer {:resource "gcp/compute/primer.md"},
+ :readme {:resource "gcp/compute/README.md"},
  :ops
  {gcp.compute.regions/get
   {:cmd :gcp.compute.regions.core/Get,
@@ -19,4 +19,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "3e0c37b1-dd49-5ae4-aae8-b6767f4f9083"}}
+  :hash "29fc93e0-3b23-57da-993c-6fc648e7d48b"}}

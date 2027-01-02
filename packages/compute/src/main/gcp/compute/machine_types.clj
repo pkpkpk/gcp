@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.machine-types
-  {:gcp.dev/facade-hash "3ae868be-87c0-5b4f-9c9e-36fb19c99767"}
+  {:gcp.dev/facade-hash "27c33c4d-84da-549b-9f48-fd9ac6f19f8c"}
   (:refer-clojure :exclude [get list])
   (:require
    [gcp.compute.machine-types.core :as core]

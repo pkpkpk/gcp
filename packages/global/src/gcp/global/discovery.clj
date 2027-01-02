@@ -285,19 +285,25 @@
               :examples-count (count ex-idx)
               :schemas-count  (count sch-keys)}))))
 
-(defn primer
-  "Loads the package primer markdown if bundled, else returns a descriptive :not-bundled map."
+(defn readme
+  "Loads the package README markdown if bundled, else returns a descriptive :not-bundled map.
+   Falls back to legacy :primer resource descriptor when :readme is absent."
   [pkg-sym]
   (let [sym  (pkg->sym pkg-sym)
         disc (load-package-discovery sym)]
-    (if-let [spec (:primer disc)]
+    (if-let [spec (or (:readme disc) (:primer disc))]
       (or (load-resource spec)
           {:status  :not-bundled
            :package sym
-           :message "Primer resource declared but not found."})
+           :message "README resource declared but not found."})
       {:status  :not-bundled
        :package sym
-       :message "Primer not yet bundled for this package."})))
+       :message "README not yet bundled for this package."})))
+
+(defn primer
+  "Backward-compatible alias for `readme`."
+  [pkg-sym]
+  (readme pkg-sym))
 
 (defn- safe-schema-obj
   [schema-k]
@@ -704,7 +710,7 @@
 
    Usage:
      (discover pkg)
-     (discover pkg :primer)
+     (discover pkg :readme)
      (discover pkg :ops)
      (discover pkg :op op-sym-or-kw)
      (discover pkg :contract op-sym-or-kw)
@@ -722,7 +728,7 @@
   ([pkg-sym action & args]
    (let [sym (pkg->sym pkg-sym)]
      (case action
-       :primer   (primer sym)
+       (:readme :primer) (readme sym)
        :ops      (ops sym)
        :op       (op sym (first args))
        :contract (contract sym (first args))
@@ -743,5 +749,5 @@
        (throw (ex-info (str "Unknown discover action: " (pr-str action))
                        {:package sym
                         :action  action
-                        :valid   [:primer :ops :op :contract :search :schemas :schema
+                        :valid   [:readme :ops :op :contract :search :schemas :schema
                                   :validate :guides :guide :examples :example :links]}))))))

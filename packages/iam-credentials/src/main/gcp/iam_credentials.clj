@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-credentials
-  {:gcp.dev/facade-hash "3c35b849-ca02-5536-b50b-458e6b45c016"}
+  {:gcp.dev/facade-hash "3a76abb0-1ae8-519a-8891-a4a94ba731ce"}
   (:require
    [gcp.iam-credentials.core :as core]
    [gcp.global :as g]

@@ -52,7 +52,7 @@ Primary facades load cleanly without these libraries. Add only the coordinates f
 (require '[gcp.storage :as gcs])
 
 (gcs/discover)                         ;; summary, groups, op/schema counts
-(gcs/discover :primer)                 ;; this canonical primer
+(gcs/discover :readme)                 ;; this package README (offline from JAR)
 (gcs/discover :search "batch") ;; offline search
 (gcs/discover :schema :gcp.storage/Acl {:depth 2})
 (gcs/discover :contract 'batch)

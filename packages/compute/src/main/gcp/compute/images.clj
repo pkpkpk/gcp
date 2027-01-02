@@ -1,6 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.images
-  {:gcp.dev/facade-hash "259ea593-0b39-57ac-b1b1-caac2998e1d6"}
+  {:gcp.dev/facade-hash "1ce447a0-f35e-59f5-b6d3-c7a8a8edade7"}
   (:refer-clojure :exclude [get list])
   (:require
    [gcp.compute.images.core :as core]

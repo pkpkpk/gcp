@@ -47,7 +47,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.developer-knowledge :as dk])
 
 (dk/discover)                         ;; summary, groups, op/schema counts
-(dk/discover :primer)                 ;; this canonical primer
+(dk/discover :readme)                 ;; this package README (offline from JAR)
 (dk/discover :search "answer") ;; offline search
 (dk/discover :schema :gcp.developer-knowledge/DeveloperKnowledgeSettings {:depth 2})
 (dk/discover :contract 'answer-query)
@@ -59,4 +59,4 @@ Requires **Clojure 1.12+**.
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/developer-knowledge/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/developer-knowledge/README.md`.

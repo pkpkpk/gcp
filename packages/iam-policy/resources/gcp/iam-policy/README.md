@@ -45,7 +45,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.iam-policy.policies :as policies])
 
 (policies/discover)                         ;; summary, groups, op/schema counts
-(policies/discover :primer)                 ;; this canonical primer
+(policies/discover :readme)                 ;; this package README (offline from JAR)
 (policies/discover :search "create") ;; offline search
 (policies/discover :schema :gcp.iam-policy.policies.core/CreatePolicyAsync {:depth 2})
 (policies/discover :contract 'create-policy-async)

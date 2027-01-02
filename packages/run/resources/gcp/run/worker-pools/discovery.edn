@@ -2,7 +2,7 @@
 {:package gcp.run.worker-pools,
  :service "worker-pools",
  :sdk-version "0.106.0",
- :primer {:resource "gcp/run/primer.md"},
+ :readme {:resource "gcp/run/README.md"},
  :ops
  {gcp.run.worker-pools/create-worker-pool-async
   {:cmd :gcp.run.worker-pools.core/CreateWorkerPoolAsync,
@@ -173,4 +173,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "00bc814f-aebf-5d5c-95aa-6e3a6a60ad7d"}}
+  :hash "0f92b6ac-34c0-5589-ac63-220705fc826c"}}

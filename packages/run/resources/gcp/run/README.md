@@ -50,7 +50,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.run.services :as services])
 
 (services/discover)                         ;; summary, groups, op/schema counts
-(services/discover :primer)                 ;; this canonical primer
+(services/discover :readme)                 ;; this package README (offline from JAR)
 (services/discover :search "create") ;; offline search
 (services/discover :schema :gcp.run.services.core/CreateServiceAsync {:depth 2})
 (services/discover :contract 'create-service-async)

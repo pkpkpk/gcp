@@ -43,7 +43,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.developer-knowledge :as dk])
 
 (dk/discover)                         ;; summary, groups, op/schema counts
-(dk/discover :primer)                 ;; this canonical primer
+(dk/discover :readme)                 ;; this package README (offline from JAR)
 (dk/discover :search "answer") ;; offline search
 (dk/discover :schema :gcp.developer-knowledge/DeveloperKnowledgeSettings {:depth 2})
 (dk/discover :contract 'answer-query)

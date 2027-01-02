@@ -63,7 +63,7 @@ Requires **Clojure 1.12+**.
 (require '[gcp.artifact-registry :as ar])
 
 (ar/discover)                         ;; summary, groups, op/schema counts
-(ar/discover :primer)                 ;; this canonical primer
+(ar/discover :readme)                 ;; this package README (offline from JAR)
 (ar/discover :search "batch") ;; offline search
 (ar/discover :schema :gcp.artifact-registry/ArtifactRegistrySettings {:depth 2})
 (ar/discover :contract 'batch-delete-versions-async)
@@ -75,4 +75,4 @@ Requires **Clojure 1.12+**.
 ### See Also
 
 - [Root `README.md`](../../README.md) — DWIM, offline `discover`, async & LROs, client lifecycle, and consumer AOT (`compile-clj`).
-- Canonical offline primer bundled inside this JAR: `resources/gcp/artifact-registry/primer.md`.
+- Offline copy bundled in JAR (`(pkg/discover :readme)`): `resources/gcp/artifact-registry/README.md`.

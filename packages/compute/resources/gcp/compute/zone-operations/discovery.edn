@@ -2,7 +2,7 @@
 {:package gcp.compute.zone-operations,
  :service "zone-operations",
  :sdk-version "1.116.0",
- :primer {:resource "gcp/compute/primer.md"},
+ :readme {:resource "gcp/compute/README.md"},
  :ops
  {gcp.compute.zone-operations/delete
   {:cmd :gcp.compute.zone-operations.core/Delete,
@@ -25,4 +25,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "1cf445ca-eb09-557d-af04-3c3590b3204d"}}
+  :hash "1088fd56-b3be-5cfb-ac03-e80f7bfa4c92"}}

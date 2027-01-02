@@ -2,7 +2,7 @@
 {:package gcp.iam-policy.principal-access-boundary-policies,
  :service "principal-access-boundary-policies",
  :sdk-version "1.103.0",
- :primer {:resource "gcp/iam-policy/primer.md"},
+ :readme {:resource "gcp/iam-policy/README.md"},
  :ops
  {gcp.iam-policy.principal-access-boundary-policies/create-principal-access-boundary-policy-async
   {:cmd
@@ -146,4 +146,4 @@
  :gcp.dev/generated
  {:emitter gcp.dev.toolchain.emit.discovery,
   :version "v1",
-  :hash "2ca345e4-e11f-520d-adde-9d240a7c2dc0"}}
+  :hash "388d9586-f9f7-5019-9ebe-181517e13f26"}}

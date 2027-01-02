@@ -1,14 +1,14 @@
 {:unit
- {:hash "0c0f4af5-1451-5362-aa36-f5c3e7067a5f",
+ {:hash "3bdb2b7a-465d-5d5e-a93e-a84a85191078",
   :pkg-hash
-  "5afd72f74bc518d845e01f72b2408c0005e0040ea50ac307c065a59c1f577cc2",
+  "d63cfb20d1f94f16bc02667727c7a7bc2ec214e542de7c822ef3865d72a1a688",
   :global-hash
-  "962766899df5a8ad516d5cb90004ff5c06f26e5f6e15610cc9db30f4d38eb7a0",
+  "5d5b6465962da76b08b56c94801cb1cc381600f83b562dba4cdd6573eecd7528",
   :sdk-version "2.106.0",
   :test-ns gcp.tasks.tests,
   :passed? true,
   :exit 0,
-  :timestamp "2027-01-01T22:48:38.232175534Z",
+  :timestamp "2027-01-02T01:45:23.979527147Z",
   :summary {:test 3, :pass 51, :fail 0, :error 0, :type :summary}},
  :cloud
  {:hash "231b029f-5dac-50c2-acde-34f52a12dfa7",
