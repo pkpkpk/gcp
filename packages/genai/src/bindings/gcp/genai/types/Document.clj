@@ -4,13 +4,13 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.Document"
    :gcp.dev/certification
-     {:base-seed 1798637245754
+     {:base-seed 1798842868265
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637245754 :standard 1798637245755 :stress 1798637245756}
+        {:smoke 1798842868265 :standard 1798842868266 :stress 1798842868267}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:25.781922895Z"}}
+      :timestamp "2027-01-01T22:34:28.298371346Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get instance? let long mapv seq
                    some? when])
@@ -93,57 +93,43 @@
     :gcp/key :gcp.genai.types/Document}
    [:createTime
     {:optional true,
-     :getter-doc
-       "Output only. The Timestamp of when the `Document` was created.",
-     :setter-doc
-       "Setter for createTime.\n\n<p>createTime: Output only. The Timestamp of when the `Document` was created."}
+     :doc
+       "Setter for createTime.\n\ncreateTime: Output only. The Timestamp of when the `Document` was created."}
     :inst]
    [:customMetadata
     {:optional true,
-     :getter-doc
-       "Optional. User provided custom metadata stored as key-value pairs used for querying. A\n`Document` can have a maximum of 20 `CustomMetadata`.",
-     :setter-doc
-       "Setter for customMetadata.\n\n<p>customMetadata: Optional. User provided custom metadata stored as key-value pairs used for\nquerying. A `Document` can have a maximum of 20 `CustomMetadata`."}
+     :doc
+       "Setter for customMetadata.\n\ncustomMetadata: Optional. User provided custom metadata stored as key-value pairs used for\nquerying. A `Document` can have a maximum of 20 `CustomMetadata`."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/CustomMetadata]]
    [:displayName
     {:optional true,
-     :getter-doc
-       "Optional. The human-readable display name for the `Document`. The display name must be no more\nthan 512 characters in length, including spaces. Example: \"Semantic Retriever Documentation\".",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: Optional. The human-readable display name for the `Document`. The display\nname must be no more than 512 characters in length, including spaces. Example: \"Semantic\nRetriever Documentation\"."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: Optional. The human-readable display name for the `Document`. The display\nname must be no more than 512 characters in length, including spaces. Example: \"Semantic\nRetriever Documentation\"."}
     [:string {:min 1, :gen/max 1}]]
    [:mimeType
     {:optional true,
-     :getter-doc "Output only. The mime type of the Document.",
-     :setter-doc
-       "Setter for mimeType.\n\n<p>mimeType: Output only. The mime type of the Document."}
+     :doc
+       "Setter for mimeType.\n\nmimeType: Output only. The mime type of the Document."}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc
-       "Immutable. Identifier. The `Document` resource name. The ID (name excluding the\n\"fileSearchStores/&#42;/documents/\" prefix) can contain up to 40 characters that are lowercase\nalphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is empty on\ncreate, a unique name will be derived from `display_name` along with a 12 character random\nsuffix. Example:\n`fileSearchStores/{file_search_store_id}/documents/my-awesome-doc-123a456b789c`",
-     :setter-doc
-       "Setter for name.\n\n<p>name: Immutable. Identifier. The `Document` resource name. The ID (name excluding the\n\"fileSearchStores/&#42;/documents/\" prefix) can contain up to 40 characters that are\nlowercase alphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is\nempty on create, a unique name will be derived from `display_name` along with a 12 character\nrandom suffix. Example:\n`fileSearchStores/{file_search_store_id}/documents/my-awesome-doc-123a456b789c`"}
+     :doc
+       "Setter for name.\n\nname: Immutable. Identifier. The `Document` resource name. The ID (name excluding the\n\"fileSearchStores/*/documents/\" prefix) can contain up to 40 characters that are\nlowercase alphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is\nempty on create, a unique name will be derived from `display_name` along with a 12 character\nrandom suffix. Example:\n`fileSearchStores/{file_search_store_id}/documents/my-awesome-doc-123a456b789c`"}
     [:string {:min 1, :gen/max 1}]]
    [:sizeBytes
     {:optional true,
-     :getter-doc
-       "Output only. The size of raw bytes ingested into the Document.",
-     :setter-doc
-       "Setter for sizeBytes.\n\n<p>sizeBytes: Output only. The size of raw bytes ingested into the Document."}
+     :doc
+       "Setter for sizeBytes.\n\nsizeBytes: Output only. The size of raw bytes ingested into the Document."}
     :i64]
    [:state
     {:optional true,
-     :getter-doc "Output only. Current state of the `Document`.",
-     :setter-doc
-       "Setter for state.\n\n<p>state: Output only. Current state of the `Document`."}
+     :doc
+       "Setter for state.\n\nstate: Output only. Current state of the `Document`."}
     :gcp.genai.types/DocumentState]
    [:updateTime
     {:optional true,
-     :getter-doc
-       "Output only. The Timestamp of when the `Document` was last updated.",
-     :setter-doc
-       "Setter for updateTime.\n\n<p>updateTime: Output only. The Timestamp of when the `Document` was last updated."}
+     :doc
+       "Setter for updateTime.\n\nupdateTime: Output only. The Timestamp of when the `Document` was last updated."}
     :inst]])
 
 (global/include-registry! "gcp.genai.types.Document"

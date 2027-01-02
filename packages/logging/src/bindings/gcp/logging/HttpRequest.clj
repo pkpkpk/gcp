@@ -1,17 +1,19 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.logging.HttpRequest
   {:doc
-     "Objects of this class represent information about the (optional) HTTP request associated with a\nlog entry.\n\n@see <a href=\n    \"https://cloud.google.com/logging/docs/api/ref_v2beta1/rest/v2beta1/LogEntry#httprequest\">\n    Http Request</a>"
+     "Objects of this class represent information about the (optional) HTTP request associated with a\nlog entry."
    :file-git-sha "fc7006b1e9e1325ebb21077c7e310bc31b1a9ba6"
    :fqcn "com.google.cloud.logging.HttpRequest"
    :gcp.dev/certification
-     {:base-seed 1798636930900
+     {:base-seed 1798842876155
       :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :passed-stages
-        {:smoke 1798636930900 :standard 1798636930901 :stress 1798636930902}
+        {:smoke 1798842876155 :standard 1798842876156 :stress 1798842876157}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:22:10.926226577Z"}}
+      :timestamp "2027-01-01T22:34:36.178226055Z"}
+   :gcp/see
+     ["https://cloud.google.com/logging/docs/api/ref_v2beta1/rest/v2beta1/LogEntry#httprequest"]}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let long not= some->> some?
                    when])
@@ -106,102 +108,84 @@
   [:map
    {:closed true,
     :doc
-      "Objects of this class represent information about the (optional) HTTP request associated with a\nlog entry.\n\n@see <a href=\n    \"https://cloud.google.com/logging/docs/api/ref_v2beta1/rest/v2beta1/LogEntry#httprequest\">\n    Http Request</a>",
+      "Objects of this class represent information about the (optional) HTTP request associated with a\nlog entry.",
     :gcp/category :accessor-with-builder,
-    :gcp/key :gcp.logging/HttpRequest}
+    :gcp/key :gcp.logging/HttpRequest,
+    :gcp/see
+      ["https://cloud.google.com/logging/docs/api/ref_v2beta1/rest/v2beta1/LogEntry#httprequest"]}
    [:cacheFillBytes
     {:optional true,
-     :getter-doc
-       "Returns the number of HTTP response bytes inserted into cache. Set only when a cache fill was\nattempted.",
-     :setter-doc
-       "Sets the number of HTTP response bytes inserted into cache. Set only when a cache fill was\nattempted."}
+     :doc
+       "Returns the number of HTTP response bytes inserted into cache. Set only when a cache fill was\nattempted."}
     :i64]
    [:cacheHit
     {:optional true,
-     :getter-doc
-       "Returns whether or not an entity was served from cache (with or without validation). If not\nset, this method returns {@code false}.",
+     :doc
+       "Returns whether or not an entity was served from cache (with or without validation). If not\nset, this method returns `false`.",
      :setter-doc
-       "Sets whether or not an entity was served from cache (with or without validation). If not set,\n{@code false} is used."}
+       "Sets whether or not an entity was served from cache (with or without validation). If not set,\n`false` is used."}
     :boolean]
    [:cacheLookup
     {:optional true,
-     :getter-doc
-       "Returns whether or not a cache lookup was attempted. If not set, this method returns {@code\nfalse}.",
+     :doc
+       "Returns whether or not a cache lookup was attempted. If not set, this method returns `false`.",
      :setter-doc
-       "Sets whether or not a cache lookup was attempted. If not set, {@code false} is used."}
+       "Sets whether or not a cache lookup was attempted. If not set, `false` is used."}
     :boolean]
    [:cacheValidatedWithOriginServer
     {:optional true,
-     :getter-doc
-       "Returns whether or not the response was validated with the origin server before being served\nfrom cache. If not set, this method returns {@code false}. This field is only meaningful if\n{@link #cacheHit()} is set to {@code true}.",
+     :doc
+       "Returns whether or not the response was validated with the origin server before being served\nfrom cache. If not set, this method returns `false`. This field is only meaningful if\n`#cacheHit()` is set to `true`.",
      :setter-doc
-       "Sets whether or not the response was validated with the origin server before being served\nfrom cache. This field is only meaningful if {@link #setCacheHit(boolean)} is set to {@code\ntrue}. If not set, {@code false} is used."}
+       "Sets whether or not the response was validated with the origin server before being served\nfrom cache. This field is only meaningful if `#setCacheHit(boolean)` is set to `true`. If not set, `false` is used."}
     :boolean]
    [:latency
     {:optional true,
-     :getter-doc
-       "Returns the processing latency on the server, from the time the request was received until the\nresponse was sent.\n\n@return the latency, for null if not populated.",
+     :doc
+       "Returns the processing latency on the server, from the time the request was received until the\nresponse was sent.",
      :setter-doc
        "Sets the latency on the server, from the time the request was received until the response was\nsent."}
     :Duration]
    [:referer
     {:optional true,
-     :getter-doc
-       "Returns the referer URL of the request, as defined in HTTP/1.1 Header Field Definitions.\n\n@see <a href=\"http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html\">HTTP/1.1 Header Field\n    Definitions</a>",
-     :setter-doc
-       "Sets the referer URL of the request, as defined in HTTP/1.1 Header Field Definitions.\n\n@see <a href=\"http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html\">HTTP/1.1 Header Field\n    Definitions</a>"}
+     :doc
+       "Returns the referer URL of the request, as defined in HTTP/1.1 Header Field Definitions.",
+     :gcp/see ["http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html"]}
     [:string {:min 1, :gen/max 1}]]
    [:remoteIp
     {:optional true,
-     :getter-doc
-       "Returns the IP address (IPv4 or IPv6) of the client that issued the HTTP request. Examples:\n{@code 192.168.1.1}, {@code FE80::0202:B3FF:FE1E:8329}.",
-     :setter-doc
-       "Sets the IP address (IPv4 or IPv6) of the client that issued the HTTP request. Examples:\n{@code 192.168.1.1}, {@code FE80::0202:B3FF:FE1E:8329}."}
+     :doc
+       "Returns the IP address (IPv4 or IPv6) of the client that issued the HTTP request. Examples:\n`192.168.1.1`, `FE80::0202:B3FF:FE1E:8329`."}
     [:string {:min 1, :gen/max 1}]]
-   [:requestMethod
-    {:optional true,
-     :getter-doc "Returns the HTTP request method.",
-     :setter-doc "Sets the HTTP request method."}
+   [:requestMethod {:optional true, :doc "Returns the HTTP request method."}
     [:enum {:closed true} "GET" "HEAD" "PUT" "POST"]]
    [:requestSize
     {:optional true,
-     :getter-doc
-       "Returns the size of the HTTP request message in bytes, including the request headers and the\nrequest body.",
-     :setter-doc
-       "Sets the size of the HTTP request message in bytes, including the request headers and the\nrequest body."}
+     :doc
+       "Returns the size of the HTTP request message in bytes, including the request headers and the\nrequest body."}
     :i64]
    [:requestUrl
     {:optional true,
-     :getter-doc
-       "Returns the requested URL. Request URL contains the scheme ({@code http}, {@code https}), the\nhost name, the path and the query portion of the URL that was requested. Example: {@code\nhttp://example.com/some/info?color=red}.",
-     :setter-doc
-       "Sets the requested URL. Request URL contains the scheme ({@code http}, {@code https}), the\nhost name, the path and the query portion of the URL that was requested. Example: {@code\nhttp://example.com/some/info?color=red}."}
+     :doc
+       "Returns the requested URL. Request URL contains the scheme (`http`, `https`), the\nhost name, the path and the query portion of the URL that was requested. Example: `http://example.com/some/info?color=red`."}
     [:string {:min 1, :gen/max 1}]]
    [:responseSize
     {:optional true,
-     :getter-doc
-       "Returns the size of the HTTP response message sent back to the client, in bytes, including the\nresponse headers and the response body.",
-     :setter-doc
-       "Sets the size of the HTTP response message sent back to the client, in bytes, including the\nresponse headers and the response body."}
+     :doc
+       "Returns the size of the HTTP response message sent back to the client, in bytes, including the\nresponse headers and the response body."}
     :i64]
    [:serverIp
     {:optional true,
-     :getter-doc
-       "Returns the IP address (IPv4 or IPv6) of the origin server that the request was sent to.\nExamples: {@code 192.168.1.1}, {@code FE80::0202:B3FF:FE1E:8329}.",
-     :setter-doc
-       "Sets the IP address (IPv4 or IPv6) of the origin server that the request was sent to.\nExamples: {@code 192.168.1.1}, {@code FE80::0202:B3FF:FE1E:8329}."}
+     :doc
+       "Returns the IP address (IPv4 or IPv6) of the origin server that the request was sent to.\nExamples: `192.168.1.1`, `FE80::0202:B3FF:FE1E:8329`."}
     [:string {:min 1, :gen/max 1}]]
    [:status
     {:optional true,
-     :getter-doc "Returns the response code indicating the status of response.",
-     :setter-doc "Sets the response code indicating the status of response."}
-    :i32]
+     :doc "Returns the response code indicating the status of response."} :i32]
    [:userAgent
     {:optional true,
-     :getter-doc
-       "Returns the user agent sent by the client. Example: {@code Mozilla/4.0 (compatible; MSIE 6.0;\nWindows 98; Q312461; .NET CLR 1.0.3705)}.",
-     :setter-doc
-       "Sets the user agent sent by the client. Example: {@code Mozilla/4.0 (compatible; MSIE 6.0;\nWindows 98; Q312461; .NET CLR 1.0.3705)}."}
+     :doc
+       "Returns the user agent sent by the client. Example: `Mozilla/4.0 (compatible; MSIE 6.0; Windows 98; Q312461; .NET CLR 1.0.3705)`."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.logging.HttpRequest"

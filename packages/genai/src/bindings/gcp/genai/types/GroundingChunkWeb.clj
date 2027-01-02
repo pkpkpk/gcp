@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.GroundingChunkWeb"
    :gcp.dev/certification
-     {:base-seed 1798637228302
+     {:base-seed 1798842848213
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637228302 :standard 1798637228303 :stress 1798637228304}
+        {:smoke 1798842848213 :standard 1798842848214 :stress 1798842848215}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:08.306547159Z"}}
+      :timestamp "2027-01-01T22:34:08.217840761Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types GroundingChunkWeb
@@ -53,22 +53,18 @@
     :gcp/key :gcp.genai.types/GroundingChunkWeb}
    [:domain
     {:optional true,
-     :getter-doc
-       "The domain of the web page that contains the evidence. This can be used to filter out\nlow-quality sources. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for domain.\n\n<p>domain: The domain of the web page that contains the evidence. This can be used to filter\nout low-quality sources. This field is not supported in Gemini API."}
+     :doc
+       "Setter for domain.\n\ndomain: The domain of the web page that contains the evidence. This can be used to filter\nout low-quality sources. This field is not supported in Gemini API."}
     [:string {:min 1, :gen/max 1}]]
    [:title
     {:optional true,
-     :getter-doc "The title of the web page that contains the evidence.",
-     :setter-doc
-       "Setter for title.\n\n<p>title: The title of the web page that contains the evidence."}
+     :doc
+       "Setter for title.\n\ntitle: The title of the web page that contains the evidence."}
     [:string {:min 1, :gen/max 1}]]
    [:uri
     {:optional true,
-     :getter-doc "The URI of the web page that contains the evidence.",
-     :setter-doc
-       "Setter for uri.\n\n<p>uri: The URI of the web page that contains the evidence."}
+     :doc
+       "Setter for uri.\n\nuri: The URI of the web page that contains the evidence."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.GroundingChunkWeb"

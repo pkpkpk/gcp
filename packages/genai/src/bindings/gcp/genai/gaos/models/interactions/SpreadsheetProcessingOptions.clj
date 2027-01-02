@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.SpreadsheetProcessingOptions
-  {:doc "SpreadsheetProcessingOptions\n\n<p>Processing options for spreadsheets."
+  {:doc "SpreadsheetProcessingOptions\n\nProcessing options for spreadsheets."
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.SpreadsheetProcessingOptions"
    :gcp.dev/certification
-     {:base-seed 1798637238830
+     {:base-seed 1798842860056
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238830 :standard 1798637238831 :stress 1798637238832}
+        {:smoke 1798842860056 :standard 1798842860057 :stress 1798842860058}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.834340981Z"}}
+      :timestamp "2027-01-01T22:34:20.061178877Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let mapv seq some? when])
   (:require
@@ -65,28 +65,22 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "SpreadsheetProcessingOptions\n\n<p>Processing options for spreadsheets.",
+    :doc "SpreadsheetProcessingOptions\n\nProcessing options for spreadsheets.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/SpreadsheetProcessingOptions}
    [:contentLayers
     {:optional true,
-     :getter-doc "Optional. Content layers to extract from a spreadsheet.",
-     :setter-doc "Optional. Content layers to extract from a spreadsheet."}
+     :doc "Optional. Content layers to extract from a spreadsheet."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.gaos.models.interactions/SpreadsheetProcessingOptionsContentLayer]]
    [:sheetIndex
     {:optional true,
-     :getter-doc
-       "Optional. The 1-indexed index of the sheet to extract, in workbook\norder. If not set, all sheets are extracted.",
-     :setter-doc
+     :doc
        "Optional. The 1-indexed index of the sheet to extract, in workbook\norder. If not set, all sheets are extracted."}
     :i32]
    [:visibleCells
     {:optional true,
-     :getter-doc
-       "Optional. The range of cells to extract, in A1 notation (e.g. \"A1:D10\").\nIf not set, the full occupied area of the sheet is used.",
-     :setter-doc
+     :doc
        "Optional. The range of cells to extract, in A1 notation (e.g. \"A1:D10\").\nIf not set, the full occupied area of the sheet is used."}
     [:string {:min 1, :gen/max 1}]]])
 

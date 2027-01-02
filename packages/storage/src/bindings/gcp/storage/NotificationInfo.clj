@@ -4,13 +4,13 @@
    :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.NotificationInfo"
    :gcp.dev/certification
-     {:base-seed 1798637120731
+     {:base-seed 1798842899186
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798637120731 :standard 1798637120732 :stress 1798637120733}
+        {:smoke 1798842899186 :standard 1798842899187 :stress 1798842899188}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:25:20.759685538Z"}}
+      :timestamp "2027-01-01T22:34:59.207878178Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn fn get let mapv not= seq
                    simple-keyword? some->> some? when])
@@ -28,14 +28,12 @@
 (def PayloadFormat-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/NotificationInfo.PayloadFormat} "JSON_API_V1" "NONE"])
 
 (def EventType-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/NotificationInfo.EventType} "OBJECT_FINALIZE"
    "OBJECT_METADATA_UPDATE" "OBJECT_DELETE" "OBJECT_ARCHIVE"])
@@ -96,44 +94,41 @@
     :gcp/key :gcp.storage/NotificationInfo}
    [:customAttributes
     {:optional true,
-     :getter-doc
-       "Returns the list of additional attributes to attach to each Cloud PubSub message published for\nthis notification subscription.",
-     :setter-doc nil}
+     :doc
+       "Returns the list of additional attributes to attach to each Cloud PubSub message published for\nthis notification subscription."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:etag
     {:optional true,
-     :getter-doc
-       "Returns HTTP 1.1 Entity tag for the notification. See <a\nhref=\"http://tools.ietf.org/html/rfc2616#section-3.11\">Entity Tags</a>",
-     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
+     :doc
+       "Returns HTTP 1.1 Entity tag for the notification. See Entity Tags (http://tools.ietf.org/html/rfc2616#section-3.11)"}
+    [:string {:min 1, :gen/max 1}]]
    [:eventTypes
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the events that trigger a notification to be sent. If empty, notifications are\ntriggered by any event. See <a\nhref=\"https://cloud.google.com/storage/docs/pubsub-notifications#events\">Event types</a> to get\nlist of available events."}
+     :doc
+       "Returns the events that trigger a notification to be sent. If empty, notifications are\ntriggered by any event. See Event types (https://cloud.google.com/storage/docs/pubsub-notifications#events) to get\nlist of available events."}
     [:sequential {:min 1, :gen/max 2}
      [:enum {:closed true} "OBJECT_FINALIZE" "OBJECT_METADATA_UPDATE"
       "OBJECT_DELETE" "OBJECT_ARCHIVE"]]]
    [:notificationId
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the service-generated id for the notification."}
+     :doc "Returns the service-generated id for the notification."}
     [:string {:min 1, :gen/max 1}]]
    [:objectNamePrefix
     {:optional true,
-     :getter-doc
-       "Returns the object name prefix for which this notification configuration applies.",
-     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
+     :doc
+       "Returns the object name prefix for which this notification configuration applies."}
+    [:string {:min 1, :gen/max 1}]]
    [:payloadFormat
-    {:optional true,
-     :getter-doc "Returns the desired content of the Payload.",
-     :setter-doc nil} [:enum {:closed true} "JSON_API_V1" "NONE"]]
+    {:optional true, :doc "Returns the desired content of the Payload."}
+    [:enum {:closed true} "JSON_API_V1" "NONE"]]
    [:selfLink
     {:optional true,
-     :getter-doc "Returns the canonical URI of this topic as a string.",
-     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
-   [:topic
-    {:getter-doc "Returns the topic in Pub/Sub that receives notifications."}
+     :doc "Returns the canonical URI of this topic as a string."}
+    [:string {:min 1, :gen/max 1}]]
+   [:topic {:doc "Returns the topic in Pub/Sub that receives notifications."}
     [:re #"^projects/[^/]+/topics/[^/]+$"]]])
 
 (global/include-registry!

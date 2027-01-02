@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.ListModelsConfig
-  {:doc ""
-   :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
+  {:file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.ListModelsConfig"
    :gcp.dev/certification
-     {:base-seed 1798637246380
+     {:base-seed 1798842868924
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637246380 :standard 1798637246381 :stress 1798637246382}
+        {:smoke 1798842868924 :standard 1798842868925 :stress 1798842868926}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:26.392474420Z"}}
+      :timestamp "2027-01-01T22:34:28.938339761Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
@@ -61,34 +60,22 @@
 (def schema
   [:map
    {:closed true,
-    :doc "",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/ListModelsConfig}
-   [:filter
-    {:optional true,
-     :getter-doc "",
-     :setter-doc "Setter for filter.\n\n<p>filter:"}
+   [:filter {:optional true, :doc "Setter for filter.\n\nfilter:"}
     [:string {:min 1, :gen/max 1}]]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]
-   [:pageSize
-    {:optional true,
-     :getter-doc "",
-     :setter-doc "Setter for pageSize.\n\n<p>pageSize:"} :i32]
-   [:pageToken
-    {:optional true,
-     :getter-doc "",
-     :setter-doc "Setter for pageToken.\n\n<p>pageToken:"}
+   [:pageSize {:optional true, :doc "Setter for pageSize.\n\npageSize:"} :i32]
+   [:pageToken {:optional true, :doc "Setter for pageToken.\n\npageToken:"}
     [:string {:min 1, :gen/max 1}]]
    [:queryBase
     {:optional true,
-     :getter-doc "Set true to list base models, false to list tuned models.",
-     :setter-doc
-       "Setter for queryBase.\n\n<p>queryBase: Set true to list base models, false to list tuned models."}
+     :doc
+       "Setter for queryBase.\n\nqueryBase: Set true to list base models, false to list tuned models."}
     :boolean]])
 
 (global/include-registry! "gcp.genai.types.ListModelsConfig"

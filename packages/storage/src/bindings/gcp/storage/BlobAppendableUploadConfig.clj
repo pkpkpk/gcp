@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.BlobAppendableUploadConfig
   {:doc
-     "Configuration parameters for an appendable uploads channel.\n\n<p>Instances of this class are immutable and thread safe.\n\n@see Storage#blobAppendableUpload(BlobInfo, BlobAppendableUploadConfig, BlobWriteOption...)\n@since 2.51.0 This new api is in preview and is subject to breaking changes."
+     "Configuration parameters for an appendable uploads channel.\n\nInstances of this class are immutable and thread safe.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."
    :file-git-sha "b14f81385c9cf9aadd7e94c8478ae3a2dad1e65b"
    :fqcn "com.google.cloud.storage.BlobAppendableUploadConfig"
    :gcp.dev/certification
-     {:base-seed 1798637120621
+     {:base-seed 1798842899045
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798637120621 :standard 1798637120622 :stress 1798637120623}
+        {:smoke 1798842899045 :standard 1798842899046 :stress 1798842899047}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:25:20.625997436Z"}}
+      :timestamp "2027-01-01T22:34:59.050659392Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global]
             [gcp.storage.FlushPolicy :as FlushPolicy])
@@ -24,7 +24,7 @@
   [:enum
    {:closed true,
     :doc
-      "Enum providing the possible actions which can be taken during the {@link\nAppendableUploadWriteableByteChannel#close()} call.\n\n@see AppendableUploadWriteableByteChannel#close()\n@see BlobAppendableUploadConfig#withCloseAction(CloseAction)\n@see BlobAppendableUploadConfig#getCloseAction()\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
+      "Enum providing the possible actions which can be taken during the `AppendableUploadWriteableByteChannel#close()` call.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/BlobAppendableUploadConfig.CloseAction}
    "FINALIZE_WHEN_CLOSING" "CLOSE_WITHOUT_FINALIZING"])
@@ -55,22 +55,22 @@
   [:map
    {:closed true,
     :doc
-      "Configuration parameters for an appendable uploads channel.\n\n<p>Instances of this class are immutable and thread safe.\n\n@see Storage#blobAppendableUpload(BlobInfo, BlobAppendableUploadConfig, BlobWriteOption...)\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
+      "Configuration parameters for an appendable uploads channel.\n\nInstances of this class are immutable and thread safe.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
     :gcp/category :static-factory,
     :gcp/key :gcp.storage/BlobAppendableUploadConfig}
    [:closeAction
     {:optional true,
-     :getter-doc
-       "The {@link CloseAction} which will dictate the behavior of {@link\nAppendableUploadWriteableByteChannel#close()}.\n\n<p><i>Default:</i> {@link CloseAction#CLOSE_WITHOUT_FINALIZING}\n\n@see #withCloseAction(CloseAction)\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
+     :doc
+       "The `CloseAction` which will dictate the behavior of `AppendableUploadWriteableByteChannel#close()`.\n\nDefault: `CloseAction#CLOSE_WITHOUT_FINALIZING`\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
      :setter-doc
-       "Return an instance with the {@code CloseAction} set to be the specified value.\n\n<p><i>Default:</i> {@link CloseAction#CLOSE_WITHOUT_FINALIZING}\n\n@see #getCloseAction()\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
+       "Return an instance with the `CloseAction` set to be the specified value.\n\nDefault: `CloseAction#CLOSE_WITHOUT_FINALIZING`\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
     [:enum {:closed true} "FINALIZE_WHEN_CLOSING" "CLOSE_WITHOUT_FINALIZING"]]
    [:flushPolicy
     {:optional true,
-     :getter-doc
-       "The {@link FlushPolicy} which will be used to determine when and how many bytes to flush to\nGCS.\n\n<p><i>Default:</i> {@link FlushPolicy#minFlushSize()}\n\n@see #withFlushPolicy(FlushPolicy)\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
+     :doc
+       "The `FlushPolicy` which will be used to determine when and how many bytes to flush to\nGCS.\n\nDefault: `FlushPolicy#minFlushSize()`\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
      :setter-doc
-       "Return an instance with the {@code FlushPolicy} set to be the specified value.\n\n<p><i>Default:</i> {@link FlushPolicy#minFlushSize()}\n\n@see #getFlushPolicy()\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
+       "Return an instance with the `FlushPolicy` set to be the specified value.\n\nDefault: `FlushPolicy#minFlushSize()`\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
     :gcp.storage/FlushPolicy]])
 
 (global/include-registry! "gcp.storage.BlobAppendableUploadConfig"

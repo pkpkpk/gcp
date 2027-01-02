@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.DisksScopedList
-  {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.DisksScopedList}"
+  {:doc "Protobuf type `google.cloud.compute.v1.DisksScopedList`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.DisksScopedList"
    :gcp.dev/certification
-     {:base-seed 1798810106888
+     {:base-seed 1798842834011
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810106888 :standard 1798810106889 :stress 1798810106890}
+        {:smoke 1798842834011 :standard 1798842834012 :stress 1798842834013}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:26.934764054Z"}}
+      :timestamp "2027-01-01T22:33:54.070403906Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.compute.v1.Disk :as Disk]
             [gcp.compute.v1.Warning :as Warning]
@@ -45,23 +44,18 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.DisksScopedList}",
+    :doc "Protobuf type `google.cloud.compute.v1.DisksScopedList`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/DisksScopedList}
    [:disks
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] A list of disks contained in this scope.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.Disk disks = 95594102;</code>",
-     :setter-doc
-       "<pre>\n[Output Only] A list of disks contained in this scope.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.Disk disks = 95594102;</code>"}
+     :doc
+       "[Output Only] A list of disks contained in this scope.\n\n`repeated .google.cloud.compute.v1.Disk disks = 95594102;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/Disk]]
    [:warning
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Informational warning which replaces the list of disks when\nthe list is empty.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Warning warning = 50704284;</code>\n\n@return The warning.",
-     :setter-doc
-       "<pre>\n[Output Only] Informational warning which replaces the list of disks when\nthe list is empty.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Warning warning = 50704284;</code>"}
+     :doc
+       "[Output Only] Informational warning which replaces the list of disks when\nthe list is empty.\n\n`optional .google.cloud.compute.v1.Warning warning = 50704284;`"}
     :gcp.compute.v1/Warning]])
 
 (global/include-registry! "gcp.compute.v1.DisksScopedList"

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.Revision
   {:doc
-     "<pre>\nA Revision is an immutable snapshot of code and configuration.  A Revision\nreferences a container image. Revisions are only created by updates to its\nparent Service.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.Revision}"
+     "A Revision is an immutable snapshot of code and configuration.  A Revision\nreferences a container image. Revisions are only created by updates to its\nparent Service.\n\nProtobuf type `google.cloud.run.v2.Revision`"
    :file-git-sha "3608a7545e1fa9b1094ae19c3397e292e4d43982"
    :fqcn "com.google.cloud.run.v2.Revision"
    :gcp.dev/certification
-     {:base-seed 1798637209787
+     {:base-seed 1798842884350
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637209787 :standard 1798637209788 :stress 1798637209789}
+        {:smoke 1798842884350 :standard 1798842884351 :stress 1798842884352}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:50.028450929Z"}}
+      :timestamp "2027-01-01T22:34:44.630471383Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let long mapv not= seq
                    simple-keyword? some->> some? when])
@@ -262,269 +262,235 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA Revision is an immutable snapshot of code and configuration.  A Revision\nreferences a container image. Revisions are only created by updates to its\nparent Service.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.Revision}",
+      "A Revision is an immutable snapshot of code and configuration.  A Revision\nreferences a container image. Revisions are only created by updates to its\nparent Service.\n\nProtobuf type `google.cloud.run.v2.Revision`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/Revision}
    [:ambientNetworking
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The ambient networking configuration for this revision.\n</pre>\n\n<code>\n.google.cloud.run.v2.AmbientNetworking ambient_networking = 59 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The ambientNetworking."}
+     :doc
+       "Output only. The ambient networking configuration for this revision.\n\n`.google.cloud.run.v2.AmbientNetworking ambient_networking = 59 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.run.v2/AmbientNetworking]
    [:annotations
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Unstructured key value map that may\nbe set by external tools to store and arbitrary metadata.\nThey are not queryable and should be preserved\nwhen modifying objects.\n</pre>\n\n<code>map&lt;string, string&gt; annotations = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. Unstructured key value map that may\nbe set by external tools to store and arbitrary metadata.\nThey are not queryable and should be preserved\nwhen modifying objects.\n\n`map<string, string> annotations = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:client
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Arbitrary identifier for the API client.\n</pre>\n\n<code>string client = 53 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The client."}
+     :doc
+       "Output only. Arbitrary identifier for the API client.\n\n`string client = 53 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:clientVersion
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Arbitrary version identifier for the API client.\n</pre>\n\n<code>string client_version = 54 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The clientVersion."}
+     :doc
+       "Output only. Arbitrary version identifier for the API client.\n\n`string client_version = 54 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:conditions
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The Condition of this Revision, containing its readiness\nstatus, and detailed error information in case it did not reach a serving\nstate.\n</pre>\n\n<code>\nrepeated .google.cloud.run.v2.Condition conditions = 31 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. The Condition of this Revision, containing its readiness\nstatus, and detailed error information in case it did not reach a serving\nstate.\n\n`repeated .google.cloud.run.v2.Condition conditions = 31 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/Condition]]
    [:containerStatuses
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Status information for each of the specified containers. The\nstatus includes the resolved digest for specified images.\n</pre>\n\n<code>\nrepeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. Status information for each of the specified containers. The\nstatus includes the resolved digest for specified images.\n\n`repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/ContainerStatus]]
    [:containers
     {:optional true,
-     :getter-doc
-       "<pre>\nHolds the list which define the units of execution for this\nRevision.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Container containers = 17;</code>",
-     :setter-doc
-       "<pre>\nHolds the list which define the units of execution for this\nRevision.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Container containers = 17;</code>"}
+     :doc
+       "Holds the list which define the units of execution for this\nRevision.\n\n`repeated .google.cloud.run.v2.Container containers = 17;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/Container]]
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The creation time.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. The creation time.\n\n`.google.protobuf.Timestamp create_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:creator
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Email address of the authenticated creator.\n</pre>\n\n<code>string creator = 49 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The creator."}
+     :doc
+       "Output only. Email address of the authenticated creator.\n\n`string creator = 49 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:deleteTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. For a deleted resource, the deletion time. It is only\npopulated as a response to a Delete request.\n</pre>\n\n<code>.google.protobuf.Timestamp delete_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The deleteTime."}
+     :doc
+       "Output only. For a deleted resource, the deletion time. It is only\npopulated as a response to a Delete request.\n\n`.google.protobuf.Timestamp delete_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:encryptionKey
     {:optional true,
-     :getter-doc
-       "<pre>\nA reference to a customer managed encryption key (CMEK) to use to encrypt\nthis container image. For more information, go to\nhttps://cloud.google.com/run/docs/securing/using-cmek\n</pre>\n\n<code>string encryption_key = 21 [(.google.api.resource_reference) = { ... }</code>\n\n@return The encryptionKey.",
-     :setter-doc
-       "<pre>\nA reference to a customer managed encryption key (CMEK) to use to encrypt\nthis container image. For more information, go to\nhttps://cloud.google.com/run/docs/securing/using-cmek\n</pre>\n\n<code>string encryption_key = 21 [(.google.api.resource_reference) = { ... }</code>\n\n@param value The encryptionKey to set.\n@return This builder for chaining."}
+     :doc
+       "A reference to a customer managed encryption key (CMEK) to use to encrypt\nthis container image. For more information, go to\nhttps://cloud.google.com/run/docs/securing/using-cmek\n\n`string encryption_key = 21 [(.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:encryptionKeyRevocationAction
     {:optional true,
-     :getter-doc
-       "<pre>\nThe action to take if the encryption key is revoked.\n</pre>\n\n<code>.google.cloud.run.v2.EncryptionKeyRevocationAction encryption_key_revocation_action = 23;\n</code>\n\n@return The encryptionKeyRevocationAction.",
-     :setter-doc
-       "<pre>\nThe action to take if the encryption key is revoked.\n</pre>\n\n<code>\n.google.cloud.run.v2.EncryptionKeyRevocationAction encryption_key_revocation_action = 23;\n</code>\n\n@param value The encryptionKeyRevocationAction to set.\n@return This builder for chaining."}
+     :doc
+       "The action to take if the encryption key is revoked.\n\n`.google.cloud.run.v2.EncryptionKeyRevocationAction encryption_key_revocation_action = 23;`"}
     [:enum {:closed true} "ENCRYPTION_KEY_REVOCATION_ACTION_UNSPECIFIED"
      "PREVENT_NEW" "SHUTDOWN"]]
    [:encryptionKeyShutdownDuration
     {:optional true,
-     :getter-doc
-       "<pre>\nIf encryption_key_revocation_action is SHUTDOWN, the duration before\nshutting down all instances. The minimum increment is 1 hour.\n</pre>\n\n<code>.google.protobuf.Duration encryption_key_shutdown_duration = 24;</code>\n\n@return The encryptionKeyShutdownDuration.",
-     :setter-doc
-       "<pre>\nIf encryption_key_revocation_action is SHUTDOWN, the duration before\nshutting down all instances. The minimum increment is 1 hour.\n</pre>\n\n<code>.google.protobuf.Duration encryption_key_shutdown_duration = 24;</code>"}
+     :doc
+       "If encryption_key_revocation_action is SHUTDOWN, the duration before\nshutting down all instances. The minimum increment is 1 hour.\n\n`.google.protobuf.Duration encryption_key_shutdown_duration = 24;`"}
     :gcp.foreign.com.google.protobuf/Duration]
    [:etag
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A system-generated fingerprint for this version of the\nresource. May be used to detect modification conflict during updates.\n</pre>\n\n<code>string etag = 99 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The etag."}
+     :doc
+       "Output only. A system-generated fingerprint for this version of the\nresource. May be used to detect modification conflict during updates.\n\n`string etag = 99 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:executionEnvironment
     {:optional true,
-     :getter-doc
-       "<pre>\nThe execution environment being used to host this Revision.\n</pre>\n\n<code>.google.cloud.run.v2.ExecutionEnvironment execution_environment = 20;</code>\n\n@return The executionEnvironment.",
-     :setter-doc
-       "<pre>\nThe execution environment being used to host this Revision.\n</pre>\n\n<code>.google.cloud.run.v2.ExecutionEnvironment execution_environment = 20;</code>\n\n@param value The executionEnvironment to set.\n@return This builder for chaining."}
+     :doc
+       "The execution environment being used to host this Revision.\n\n`.google.cloud.run.v2.ExecutionEnvironment execution_environment = 20;`"}
     [:enum {:closed true} "EXECUTION_ENVIRONMENT_UNSPECIFIED"
      "EXECUTION_ENVIRONMENT_GEN1" "EXECUTION_ENVIRONMENT_GEN2"]]
    [:expireTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. For a deleted resource, the time after which it will be\npermamently deleted. It is only populated as a response to a Delete\nrequest.\n</pre>\n\n<code>.google.protobuf.Timestamp expire_time = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The expireTime."}
+     :doc
+       "Output only. For a deleted resource, the time after which it will be\npermamently deleted. It is only populated as a response to a Delete\nrequest.\n\n`.google.protobuf.Timestamp expire_time = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:generation
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A number that monotonically increases every time the user\nmodifies the desired state.\n</pre>\n\n<code>int64 generation = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The generation."}
+     :doc
+       "Output only. A number that monotonically increases every time the user\nmodifies the desired state.\n\n`int64 generation = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]
    [:gpuZonalRedundancyDisabled
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOptional. Output only. True if GPU zonal redundancy is disabled on this\nrevision.\n</pre>\n\n<code>\noptional bool gpu_zonal_redundancy_disabled = 48 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The gpuZonalRedundancyDisabled."}
+     :doc
+       "Optional. Output only. True if GPU zonal redundancy is disabled on this\nrevision.\n\n`optional bool gpu_zonal_redundancy_disabled = 48 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :boolean]
    [:labels
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Unstructured key value map that can be used to organize and\ncategorize objects. User-provided labels are shared with Google's billing\nsystem, so they can be used to filter, or break down billing charges by\nteam, component, environment, state, etc. For more information, visit\nhttps://cloud.google.com/resource-manager/docs/creating-managing-labels or\nhttps://cloud.google.com/run/docs/configuring/labels.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>"}
+     :doc
+       "Output only. Unstructured key value map that can be used to organize and\ncategorize objects. User-provided labels are shared with Google's billing\nsystem, so they can be used to filter, or break down billing charges by\nteam, component, environment, state, etc. For more information, visit\nhttps://cloud.google.com/resource-manager/docs/creating-managing-labels or\nhttps://cloud.google.com/run/docs/configuring/labels.\n\n`map<string, string> labels = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:launchStage
     {:optional true,
-     :getter-doc
-       "<pre>\nThe least stable launch stage needed to create this resource, as defined by\n[Google Cloud Platform Launch\nStages](https://cloud.google.com/terms/launch-stages). Cloud Run supports\n`ALPHA`, `BETA`, and `GA`.\n\nNote that this value might not be what was used\nas input. For example, if ALPHA was provided as input in the parent\nresource, but only BETA and GA-level features are used, this field will be\nBETA.\n</pre>\n\n<code>.google.api.LaunchStage launch_stage = 10;</code>\n\n@return The launchStage.",
-     :setter-doc
-       "<pre>\nThe least stable launch stage needed to create this resource, as defined by\n[Google Cloud Platform Launch\nStages](https://cloud.google.com/terms/launch-stages). Cloud Run supports\n`ALPHA`, `BETA`, and `GA`.\n\nNote that this value might not be what was used\nas input. For example, if ALPHA was provided as input in the parent\nresource, but only BETA and GA-level features are used, this field will be\nBETA.\n</pre>\n\n<code>.google.api.LaunchStage launch_stage = 10;</code>\n\n@param value The launchStage to set.\n@return This builder for chaining."}
+     :doc
+       "The least stable launch stage needed to create this resource, as defined by\n[Google Cloud Platform Launch\nStages](https://cloud.google.com/terms/launch-stages). Cloud Run supports\n`ALPHA`, `BETA`, and `GA`.\n\nNote that this value might not be what was used\nas input. For example, if ALPHA was provided as input in the parent\nresource, but only BETA and GA-level features are used, this field will be\nBETA.\n\n`.google.api.LaunchStage launch_stage = 10;`"}
     [:enum {:closed true} "LAUNCH_STAGE_UNSPECIFIED" "UNIMPLEMENTED" "PRELAUNCH"
      "EARLY_ACCESS" "ALPHA" "BETA" "GA" "DEPRECATED"]]
    [:logUri
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The Google Console URI to obtain logs for the Revision.\n</pre>\n\n<code>string log_uri = 33 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The logUri."}
+     :doc
+       "Output only. The Google Console URI to obtain logs for the Revision.\n\n`string log_uri = 33 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:maxInstanceRequestConcurrency
     {:optional true,
-     :getter-doc
-       "<pre>\nSets the maximum number of requests that each serving instance can receive.\n</pre>\n\n<code>int32 max_instance_request_concurrency = 34;</code>\n\n@return The maxInstanceRequestConcurrency.",
-     :setter-doc
-       "<pre>\nSets the maximum number of requests that each serving instance can receive.\n</pre>\n\n<code>int32 max_instance_request_concurrency = 34;</code>\n\n@param value The maxInstanceRequestConcurrency to set.\n@return This builder for chaining."}
+     :doc
+       "Sets the maximum number of requests that each serving instance can receive.\n\n`int32 max_instance_request_concurrency = 34;`"}
     :i32]
    [:name
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The unique name of this Revision.\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The name."}
+     :doc
+       "Output only. The unique name of this Revision.\n\n`string name = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:nodeSelector
     {:optional true,
-     :getter-doc
-       "<pre>\nThe node selector for the revision.\n</pre>\n\n<code>.google.cloud.run.v2.NodeSelector node_selector = 40;</code>\n\n@return The nodeSelector.",
-     :setter-doc
-       "<pre>\nThe node selector for the revision.\n</pre>\n\n<code>.google.cloud.run.v2.NodeSelector node_selector = 40;</code>"}
+     :doc
+       "The node selector for the revision.\n\n`.google.cloud.run.v2.NodeSelector node_selector = 40;`"}
     :gcp.run.v2/NodeSelector]
    [:observedGeneration
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The generation of this Revision currently serving traffic. See\ncomments in `reconciling` for additional information on reconciliation\nprocess in Cloud Run.\n</pre>\n\n<code>int64 observed_generation = 32 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The observedGeneration."}
+     :doc
+       "Output only. The generation of this Revision currently serving traffic. See\ncomments in `reconciling` for additional information on reconciliation\nprocess in Cloud Run.\n\n`int64 observed_generation = 32 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]
    [:reconciling
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Indicates whether the resource's reconciliation is still in\nprogress. See comments in `Service.reconciling` for additional information\non reconciliation process in Cloud Run.\n</pre>\n\n<code>bool reconciling = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The reconciling."}
+     :doc
+       "Output only. Indicates whether the resource's reconciliation is still in\nprogress. See comments in `Service.reconciling` for additional information\non reconciliation process in Cloud Run.\n\n`bool reconciling = 30 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :boolean]
    [:sandboxes
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Configuration for sandboxes.\n</pre>\n\n<code>\n.google.cloud.run.v2.SandboxConfiguration sandboxes = 56 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The sandboxes."}
+     :doc
+       "Output only. Configuration for sandboxes.\n\n`.google.cloud.run.v2.SandboxConfiguration sandboxes = 56 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.run.v2/SandboxConfiguration]
    [:satisfiesPzs
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Reserved for future use.\n</pre>\n\n<code>bool satisfies_pzs = 37 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The satisfiesPzs."}
+     :doc
+       "Output only. Reserved for future use.\n\n`bool satisfies_pzs = 37 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :boolean]
    [:scaling
     {:optional true,
-     :getter-doc
-       "<pre>\nScaling settings for this revision.\n</pre>\n\n<code>.google.cloud.run.v2.RevisionScaling scaling = 12;</code>\n\n@return The scaling.",
-     :setter-doc
-       "<pre>\nScaling settings for this revision.\n</pre>\n\n<code>.google.cloud.run.v2.RevisionScaling scaling = 12;</code>"}
+     :doc
+       "Scaling settings for this revision.\n\n`.google.cloud.run.v2.RevisionScaling scaling = 12;`"}
     :gcp.run.v2/RevisionScaling]
    [:scalingStatus
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The current effective scaling settings for the revision.\n</pre>\n\n<code>\n.google.cloud.run.v2.RevisionScalingStatus scaling_status = 39 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The scalingStatus."}
+     :doc
+       "Output only. The current effective scaling settings for the revision.\n\n`.google.cloud.run.v2.RevisionScalingStatus scaling_status = 39 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.run.v2/RevisionScalingStatus]
    [:service
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The name of the parent service.\n</pre>\n\n<code>\nstring service = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The service."}
+     :doc
+       "Output only. The name of the parent service.\n\n`string service = 11 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:serviceAccount
     {:optional true,
-     :getter-doc
-       "<pre>\nEmail address of the IAM service account associated with the revision of\nthe service. The service account represents the identity of the running\nrevision, and determines what permissions the revision has.\n</pre>\n\n<code>string service_account = 16;</code>\n\n@return The serviceAccount.",
-     :setter-doc
-       "<pre>\nEmail address of the IAM service account associated with the revision of\nthe service. The service account represents the identity of the running\nrevision, and determines what permissions the revision has.\n</pre>\n\n<code>string service_account = 16;</code>\n\n@param value The serviceAccount to set.\n@return This builder for chaining."}
+     :doc
+       "Email address of the IAM service account associated with the revision of\nthe service. The service account represents the identity of the running\nrevision, and determines what permissions the revision has.\n\n`string service_account = 16;`"}
     [:string {:min 1, :gen/max 1}]]
    [:serviceMesh
     {:optional true,
-     :getter-doc
-       "<pre>\nEnables service mesh connectivity.\n</pre>\n\n<code>.google.cloud.run.v2.ServiceMesh service_mesh = 22;</code>\n\n@return The serviceMesh.",
-     :setter-doc
-       "<pre>\nEnables service mesh connectivity.\n</pre>\n\n<code>.google.cloud.run.v2.ServiceMesh service_mesh = 22;</code>"}
+     :doc
+       "Enables service mesh connectivity.\n\n`.google.cloud.run.v2.ServiceMesh service_mesh = 22;`"}
     :gcp.run.v2/ServiceMesh]
    [:sessionAffinity
     {:optional true,
-     :getter-doc
-       "<pre>\nEnable session affinity.\n</pre>\n\n<code>bool session_affinity = 38;</code>\n\n@return The sessionAffinity.",
-     :setter-doc
-       "<pre>\nEnable session affinity.\n</pre>\n\n<code>bool session_affinity = 38;</code>\n\n@param value The sessionAffinity to set.\n@return This builder for chaining."}
-    :boolean]
+     :doc "Enable session affinity.\n\n`bool session_affinity = 38;`"} :boolean]
    [:timeout
     {:optional true,
-     :getter-doc
-       "<pre>\nMax allowed time for an instance to respond to a request.\n</pre>\n\n<code>.google.protobuf.Duration timeout = 15;</code>\n\n@return The timeout.",
-     :setter-doc
-       "<pre>\nMax allowed time for an instance to respond to a request.\n</pre>\n\n<code>.google.protobuf.Duration timeout = 15;</code>"}
+     :doc
+       "Max allowed time for an instance to respond to a request.\n\n`.google.protobuf.Duration timeout = 15;`"}
     :gcp.foreign.com.google.protobuf/Duration]
    [:uid
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Server assigned unique identifier for the Revision. The value\nis a UUID4 string and guaranteed to remain unchanged until the resource is\ndeleted.\n</pre>\n\n<code>string uid = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The uid."}
+     :doc
+       "Output only. Server assigned unique identifier for the Revision. The value\nis a UUID4 string and guaranteed to remain unchanged until the resource is\ndeleted.\n\n`string uid = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The last-modified time.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The last-modified time.\n\n`.google.protobuf.Timestamp update_time = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:volumes
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of Volumes to make available to containers.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Volume volumes = 18;</code>",
-     :setter-doc
-       "<pre>\nA list of Volumes to make available to containers.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Volume volumes = 18;</code>"}
+     :doc
+       "A list of Volumes to make available to containers.\n\n`repeated .google.cloud.run.v2.Volume volumes = 18;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/Volume]]
    [:vpcAccess
     {:optional true,
-     :getter-doc
-       "<pre>\nVPC Access configuration for this Revision. For more information, visit\nhttps://cloud.google.com/run/docs/configuring/connecting-vpc.\n</pre>\n\n<code>.google.cloud.run.v2.VpcAccess vpc_access = 13;</code>\n\n@return The vpcAccess.",
-     :setter-doc
-       "<pre>\nVPC Access configuration for this Revision. For more information, visit\nhttps://cloud.google.com/run/docs/configuring/connecting-vpc.\n</pre>\n\n<code>.google.cloud.run.v2.VpcAccess vpc_access = 13;</code>"}
+     :doc
+       "VPC Access configuration for this Revision. For more information, visit\nhttps://cloud.google.com/run/docs/configuring/connecting-vpc.\n\n`.google.cloud.run.v2.VpcAccess vpc_access = 13;`"}
     :gcp.run.v2/VpcAccess]
    [:workloadIdentityConfig
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The Revision's workload identity settings.\n</pre>\n\n<code>\n.google.cloud.run.v2.WorkloadIdentityConfig workload_identity_config = 52 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The workloadIdentityConfig.",
-     :setter-doc
-       "<pre>\nOptional. The Revision's workload identity settings.\n</pre>\n\n<code>\n.google.cloud.run.v2.WorkloadIdentityConfig workload_identity_config = 52 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. The Revision's workload identity settings.\n\n`.google.cloud.run.v2.WorkloadIdentityConfig workload_identity_config = 52 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.run.v2/WorkloadIdentityConfig]])
 
 (global/include-registry! "gcp.run.v2.Revision" {:gcp.run.v2/Revision schema})

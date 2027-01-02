@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.tasks.v2.ListTasksRequest
   {:doc
-     "<pre>\nRequest message for listing tasks using\n[ListTasks][google.cloud.tasks.v2.CloudTasks.ListTasks].\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.ListTasksRequest}"
+     "Request message for listing tasks using\n[ListTasks][google.cloud.tasks.v2.CloudTasks.ListTasks].\n\nProtobuf type `google.cloud.tasks.v2.ListTasksRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.tasks.v2.ListTasksRequest"
    :gcp.dev/certification
-     {:base-seed 1798637274213
+     {:base-seed 1798842905230
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798637274213 :standard 1798637274214 :stress 1798637274215}
+        {:smoke 1798842905230 :standard 1798842905231 :stress 1798842905232}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:54.218356122Z"}}
+      :timestamp "2027-01-01T22:35:05.235474780Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -51,35 +51,27 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for listing tasks using\n[ListTasks][google.cloud.tasks.v2.CloudTasks.ListTasks].\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.ListTasksRequest}",
+      "Request message for listing tasks using\n[ListTasks][google.cloud.tasks.v2.CloudTasks.ListTasks].\n\nProtobuf type `google.cloud.tasks.v2.ListTasksRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.tasks.v2/ListTasksRequest}
    [:pageSize
     {:optional true,
-     :getter-doc
-       "<pre>\nMaximum page size.\n\nFewer tasks than requested might be returned, even if more tasks exist; use\n[next_page_token][google.cloud.tasks.v2.ListTasksResponse.next_page_token]\nin the response to determine if more tasks exist.\n\nThe maximum page size is 1000. If unspecified, the page size will be the\nmaximum.\n</pre>\n\n<code>int32 page_size = 3;</code>\n\n@return The pageSize.",
-     :setter-doc
-       "<pre>\nMaximum page size.\n\nFewer tasks than requested might be returned, even if more tasks exist; use\n[next_page_token][google.cloud.tasks.v2.ListTasksResponse.next_page_token]\nin the response to determine if more tasks exist.\n\nThe maximum page size is 1000. If unspecified, the page size will be the\nmaximum.\n</pre>\n\n<code>int32 page_size = 3;</code>\n\n@param value The pageSize to set.\n@return This builder for chaining."}
+     :doc
+       "Maximum page size.\n\nFewer tasks than requested might be returned, even if more tasks exist; use\n[next_page_token][google.cloud.tasks.v2.ListTasksResponse.next_page_token]\nin the response to determine if more tasks exist.\n\nThe maximum page size is 1000. If unspecified, the page size will be the\nmaximum.\n\n`int32 page_size = 3;`"}
     :i32]
    [:pageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nA token identifying the page of results to return.\n\nTo request the first page results, page_token must be empty. To\nrequest the next page of results, page_token must be the value of\n[next_page_token][google.cloud.tasks.v2.ListTasksResponse.next_page_token]\nreturned from the previous call to\n[ListTasks][google.cloud.tasks.v2.CloudTasks.ListTasks] method.\n\nThe page token is valid for only 2 hours.\n</pre>\n\n<code>string page_token = 4;</code>\n\n@return The pageToken.",
-     :setter-doc
-       "<pre>\nA token identifying the page of results to return.\n\nTo request the first page results, page_token must be empty. To\nrequest the next page of results, page_token must be the value of\n[next_page_token][google.cloud.tasks.v2.ListTasksResponse.next_page_token]\nreturned from the previous call to\n[ListTasks][google.cloud.tasks.v2.CloudTasks.ListTasks] method.\n\nThe page token is valid for only 2 hours.\n</pre>\n\n<code>string page_token = 4;</code>\n\n@param value The pageToken to set.\n@return This builder for chaining."}
+     :doc
+       "A token identifying the page of results to return.\n\nTo request the first page results, page_token must be empty. To\nrequest the next page of results, page_token must be the value of\n[next_page_token][google.cloud.tasks.v2.ListTasksResponse.next_page_token]\nreturned from the previous call to\n[ListTasks][google.cloud.tasks.v2.CloudTasks.ListTasks] method.\n\nThe page token is valid for only 2 hours.\n\n`string page_token = 4;`"}
     [:string {:min 1, :gen/max 1}]]
    [:parent
-    {:getter-doc
-       "<pre>\nRequired. The queue name. For example:\n`projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID`\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The parent.",
-     :setter-doc
-       "<pre>\nRequired. The queue name. For example:\n`projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID`\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The queue name. For example:\n`projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID`\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:responseView
     {:optional true,
-     :getter-doc
-       "<pre>\nThe response_view specifies which subset of the\n[Task][google.cloud.tasks.v2.Task] will be returned.\n\nBy default response_view is [BASIC][google.cloud.tasks.v2.Task.View.BASIC];\nnot all information is retrieved by default because some data, such as\npayloads, might be desirable to return only when needed because\nof its large size or because of the sensitivity of data that it\ncontains.\n\nAuthorization for [FULL][google.cloud.tasks.v2.Task.View.FULL] requires\n`cloudtasks.tasks.fullView` [Google IAM](https://cloud.google.com/iam/)\npermission on the [Task][google.cloud.tasks.v2.Task] resource.\n</pre>\n\n<code>.google.cloud.tasks.v2.Task.View response_view = 2;</code>\n\n@return The responseView.",
-     :setter-doc
-       "<pre>\nThe response_view specifies which subset of the\n[Task][google.cloud.tasks.v2.Task] will be returned.\n\nBy default response_view is [BASIC][google.cloud.tasks.v2.Task.View.BASIC];\nnot all information is retrieved by default because some data, such as\npayloads, might be desirable to return only when needed because\nof its large size or because of the sensitivity of data that it\ncontains.\n\nAuthorization for [FULL][google.cloud.tasks.v2.Task.View.FULL] requires\n`cloudtasks.tasks.fullView` [Google IAM](https://cloud.google.com/iam/)\npermission on the [Task][google.cloud.tasks.v2.Task] resource.\n</pre>\n\n<code>.google.cloud.tasks.v2.Task.View response_view = 2;</code>\n\n@param value The responseView to set.\n@return This builder for chaining."}
+     :doc
+       "The response_view specifies which subset of the\n[Task][google.cloud.tasks.v2.Task] will be returned.\n\nBy default response_view is [BASIC][google.cloud.tasks.v2.Task.View.BASIC];\nnot all information is retrieved by default because some data, such as\npayloads, might be desirable to return only when needed because\nof its large size or because of the sensitivity of data that it\ncontains.\n\nAuthorization for [FULL][google.cloud.tasks.v2.Task.View.FULL] requires\n`cloudtasks.tasks.fullView` [Google IAM](https://cloud.google.com/iam/)\npermission on the [Task][google.cloud.tasks.v2.Task] resource.\n\n`.google.cloud.tasks.v2.Task.View response_view = 2;`"}
     [:enum {:closed true} "VIEW_UNSPECIFIED" "BASIC" "FULL"]]])
 
 (global/include-registry! "gcp.tasks.v2.ListTasksRequest"

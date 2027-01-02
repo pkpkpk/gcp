@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.tasks.v2.QueueName
-  {:doc nil
-   :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
+  {:file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.cloud.tasks.v2.QueueName"
    :gcp.dev/certification
-     {:base-seed 1798637276735
+     {:base-seed 1798842907555
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798637276735 :standard 1798637276736 :stress 1798637276737}
+        {:smoke 1798842907555 :standard 1798842907556 :stress 1798842907557}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:56.744220349Z"}}
+      :timestamp "2027-01-01T22:35:07.564048251Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? some?
                    when])
@@ -44,15 +43,13 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.tasks.v2/QueueName}
    [:fieldValuesMap {:optional true, :read-only? true}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
-     [:string {:min 1, :gen/max 1}]]]
-   [:location {:getter-doc nil, :setter-doc nil} [:string {:min 1, :gen/max 1}]]
-   [:project {:getter-doc nil, :setter-doc nil} [:string {:min 1, :gen/max 1}]]
-   [:queue {:getter-doc nil, :setter-doc nil} [:string {:min 1, :gen/max 1}]]])
+     [:string {:min 1, :gen/max 1}]]] [:location [:string {:min 1, :gen/max 1}]]
+   [:project [:string {:min 1, :gen/max 1}]]
+   [:queue [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.tasks.v2.QueueName"
                           {:gcp.tasks.v2/QueueName schema})

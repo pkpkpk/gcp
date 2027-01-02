@@ -4,13 +4,13 @@
    :file-git-sha "5ffcf2b20c95bf7cd84070700383b105e849d7a3"
    :fqcn "com.google.genai.types.VoiceActivityType"
    :gcp.dev/certification
-     {:base-seed 1798637237165
+     {:base-seed 1798842857959
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637237165 :standard 1798637237166 :stress 1798637237167}
+        {:smoke 1798842857959 :standard 1798842857960 :stress 1798842857961}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:17.168295851Z"}}
+      :timestamp "2027-01-01T22:34:17.962543315Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types VoiceActivityType VoiceActivityType$Known]))

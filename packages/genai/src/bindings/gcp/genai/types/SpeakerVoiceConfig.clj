@@ -4,13 +4,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.SpeakerVoiceConfig"
    :gcp.dev/certification
-     {:base-seed 1798637226110
+     {:base-seed 1798842845597
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637226110 :standard 1798637226111 :stress 1798637226112}
+        {:smoke 1798842845597 :standard 1798842845598 :stress 1798842845599}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:06.139982434Z"}}
+      :timestamp "2027-01-01T22:34:05.631581867Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.VoiceConfig :as VoiceConfig]
             [gcp.global :as global])
@@ -50,16 +50,13 @@
     :gcp/key :gcp.genai.types/SpeakerVoiceConfig}
    [:speaker
     {:optional true,
-     :getter-doc
-       "Required. The name of the speaker. This should be the same as the speaker name used in the\nprompt.",
-     :setter-doc
-       "Setter for speaker.\n\n<p>speaker: Required. The name of the speaker. This should be the same as the speaker name\nused in the prompt."}
+     :doc
+       "Setter for speaker.\n\nspeaker: Required. The name of the speaker. This should be the same as the speaker name\nused in the prompt."}
     [:string {:min 1, :gen/max 1}]]
    [:voiceConfig
     {:optional true,
-     :getter-doc "Required. The configuration for the voice of this speaker.",
-     :setter-doc
-       "Setter for voiceConfig.\n\n<p>voiceConfig: Required. The configuration for the voice of this speaker."}
+     :doc
+       "Setter for voiceConfig.\n\nvoiceConfig: Required. The configuration for the voice of this speaker."}
     :gcp.genai.types/VoiceConfig]])
 
 (global/include-registry! "gcp.genai.types.SpeakerVoiceConfig"

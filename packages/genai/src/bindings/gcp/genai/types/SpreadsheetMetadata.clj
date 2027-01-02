@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.SpreadsheetMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637221243
+     {:base-seed 1798842839445
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637221243 :standard 1798637221244 :stress 1798637221245}
+        {:smoke 1798842839445 :standard 1798842839446 :stress 1798842839447}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:01.250156590Z"}}
+      :timestamp "2027-01-01T22:33:59.451198919Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn fn get int let mapv seq some?
                    when])
@@ -74,25 +74,19 @@
     :gcp/key :gcp.genai.types/SpreadsheetMetadata}
    [:contentLayers
     {:optional true,
-     :getter-doc
-       "Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS] when\nSpreadsheetMetadata is set.",
-     :setter-doc
-       "Setter for contentLayers.\n\n<p>contentLayers: Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS]\nwhen SpreadsheetMetadata is set."}
+     :doc
+       "Setter for contentLayers.\n\ncontentLayers: Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS]\nwhen SpreadsheetMetadata is set."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.types/SpreadsheetMetadataContentLayer]]
    [:sheetIndex
     {:optional true,
-     :getter-doc
-       "Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all\nsheets are extracted.",
-     :setter-doc
-       "Setter for sheetIndex.\n\n<p>sheetIndex: Optional. The 1-indexed index of the sheet to extract, in workbook order. If\nnot set, all sheets are extracted."}
+     :doc
+       "Setter for sheetIndex.\n\nsheetIndex: Optional. The 1-indexed index of the sheet to extract, in workbook order. If\nnot set, all sheets are extracted."}
     :i32]
    [:visibleCells
     {:optional true,
-     :getter-doc
-       "Optional. The range of cells to extract, in A1 notation (e.g. \"A1:D10\"). If not set, the full\noccupied area of the sheet is used.",
-     :setter-doc
-       "Setter for visibleCells.\n\n<p>visibleCells: Optional. The range of cells to extract, in A1 notation (e.g. \"A1:D10\"). If\nnot set, the full occupied area of the sheet is used."}
+     :doc
+       "Setter for visibleCells.\n\nvisibleCells: Optional. The range of cells to extract, in A1 notation (e.g. \"A1:D10\"). If\nnot set, the full occupied area of the sheet is used."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.SpreadsheetMetadata"

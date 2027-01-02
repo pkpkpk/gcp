@@ -5,13 +5,13 @@
    :file-git-sha "4c0c5cae89d470b6f1304b1b386867d51f5a3ca1"
    :fqcn "com.google.cloud.storage.RangeSpec"
    :gcp.dev/certification
-     {:base-seed 1798637120545
+     {:base-seed 1798842898940
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798637120545 :standard 1798637120546 :stress 1798637120547}
+        {:smoke 1798842898940 :standard 1798842898941 :stress 1798842898942}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:25:20.550969837Z"}}
+      :timestamp "2027-01-01T22:34:58.944788812Z"}}
   (:refer-clojure :only
                   [and assoc cond cond-> contains? declare defn empty? ex-info
                    get int? let long map? nil? or when])
@@ -44,7 +44,6 @@
 (def RangeSpecWithoutLimit-schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :nested/read-only,
     :gcp/key :gcp.storage/RangeSpec.RangeSpecWithoutLimit}
    [:begin {:read-only? true, :optional true} :i64]
@@ -68,7 +67,6 @@
 (def RangeSpecWithMaxLength-schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :nested/read-only,
     :gcp/key :gcp.storage/RangeSpec.RangeSpecWithMaxLength}
    [:begin {:read-only? true, :optional true} :i64]
@@ -113,12 +111,12 @@
     [:map
      {:closed true,
       :doc
-        "A RangeSpec that represents to read from {@code 0} to {@code EOF}\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}]]
+        "A RangeSpec that represents to read from `0` to `EOF`\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}]]
    [:int {:min 0}]
    [:map
     {:closed true,
      :doc
-       "Create a new RangeSpec with the provided {@code begin}.\n\n@param begin The beginning of the range, must be >= 0\n@throws IllegalArgumentException if begin is &lt; 0\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
+       "Create a new RangeSpec with the provided `begin`.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
     [:begin
      {:doc
         "The beginning of the range.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
@@ -126,14 +124,14 @@
    [:map
     {:closed true,
      :doc
-       "Create a new RangeSpec with the provided {@code begin} and {@code maxLength}.\n\n@param begin The beginning of the range, must be >= 0\n@param maxLength The max length of the range, must be >= 0. 0 means no limit.\n@throws IllegalArgumentException if begin is &lt; 0, or if maxLength is &lt; 0\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
+       "Create a new RangeSpec with the provided `begin` and `maxLength`.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
     [:begin
      {:doc
         "The beginning of the range.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
      [:int {:min 0}]]
     [:maxLength
      {:doc
-        "The max length of the range if defined.\n\n@see RangeSpecWithMaxLength\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
+        "The max length of the range if defined.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
      [:int {:min 0}]]]])
 
 (global/include-registry!

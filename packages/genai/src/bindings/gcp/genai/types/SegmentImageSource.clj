@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.SegmentImageSource"
    :gcp.dev/certification
-     {:base-seed 1798637245678
+     {:base-seed 1798842868185
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637245678 :standard 1798637245679 :stress 1798637245680}
+        {:smoke 1798842868185 :standard 1798842868186 :stress 1798842868187}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:25.710045937Z"}}
+      :timestamp "2027-01-01T22:34:28.212119988Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Image :as Image]
             [gcp.genai.types.ScribbleImage :as ScribbleImage]
@@ -58,22 +58,17 @@
     :gcp/key :gcp.genai.types/SegmentImageSource}
    [:image
     {:optional true,
-     :getter-doc "The image to be segmented.",
-     :setter-doc "Setter for image.\n\n<p>image: The image to be segmented."}
+     :doc "Setter for image.\n\nimage: The image to be segmented."}
     :gcp.genai.types/Image]
    [:prompt
     {:optional true,
-     :getter-doc
-       "A text prompt for guiding the model during image segmentation. Required for prompt mode and\nsemantic mode, disallowed for other modes.",
-     :setter-doc
-       "Setter for prompt.\n\n<p>prompt: A text prompt for guiding the model during image segmentation. Required for prompt\nmode and semantic mode, disallowed for other modes."}
+     :doc
+       "Setter for prompt.\n\nprompt: A text prompt for guiding the model during image segmentation. Required for prompt\nmode and semantic mode, disallowed for other modes."}
     [:string {:min 1, :gen/max 1}]]
    [:scribbleImage
     {:optional true,
-     :getter-doc
-       "The brush scribble to guide segmentation. Required for the interactive mode, disallowed for\nother modes.",
-     :setter-doc
-       "Setter for scribbleImage.\n\n<p>scribbleImage: The brush scribble to guide segmentation. Required for the interactive\nmode, disallowed for other modes."}
+     :doc
+       "Setter for scribbleImage.\n\nscribbleImage: The brush scribble to guide segmentation. Required for the interactive\nmode, disallowed for other modes."}
     :gcp.genai.types/ScribbleImage]])
 
 (global/include-registry! "gcp.genai.types.SegmentImageSource"

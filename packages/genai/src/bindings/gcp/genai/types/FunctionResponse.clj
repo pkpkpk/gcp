@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.FunctionResponse"
    :gcp.dev/certification
-     {:base-seed 1798637221496
+     {:base-seed 1798842839766
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637221496 :standard 1798637221497 :stress 1798637221498}
+        {:smoke 1798842839766 :standard 1798842839767 :stress 1798842839768}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:01.580981168Z"}}
+      :timestamp "2027-01-01T22:33:59.853177296Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv seq simple-keyword?
                    some? when])
@@ -78,45 +78,33 @@
     :gcp/key :gcp.genai.types/FunctionResponse}
    [:id
     {:optional true,
-     :getter-doc
-       "Optional. The id of the function call this response is for. Populated by the client to match\nthe corresponding function call `id`.",
-     :setter-doc
-       "Setter for id.\n\n<p>id: Optional. The id of the function call this response is for. Populated by the client to\nmatch the corresponding function call `id`."}
+     :doc
+       "Setter for id.\n\nid: Optional. The id of the function call this response is for. Populated by the client to\nmatch the corresponding function call `id`."}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc
-       "Required. The name of the function to call. Matches FunctionDeclaration.name and\nFunctionCall.name.",
-     :setter-doc
-       "Setter for name.\n\n<p>name: Required. The name of the function to call. Matches FunctionDeclaration.name and\nFunctionCall.name."}
+     :doc
+       "Setter for name.\n\nname: Required. The name of the function to call. Matches FunctionDeclaration.name and\nFunctionCall.name."}
     [:string {:min 1, :gen/max 1}]]
    [:parts
     {:optional true,
-     :getter-doc
-       "Optional. Ordered `Parts` that constitute a function response. Parts may have different IANA\nMIME types.",
-     :setter-doc
-       "Setter for parts.\n\n<p>parts: Optional. Ordered `Parts` that constitute a function response. Parts may have\ndifferent IANA MIME types."}
+     :doc
+       "Setter for parts.\n\nparts: Optional. Ordered `Parts` that constitute a function response. Parts may have\ndifferent IANA MIME types."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/FunctionResponsePart]]
    [:response
     {:optional true,
-     :getter-doc
-       "Required. The function response in JSON object format. Use \"output\" key to specify function\noutput and \"error\" key to specify error details (if any). If \"output\" and \"error\" keys are not\nspecified, then whole \"response\" is treated as function output.",
-     :setter-doc
-       "Setter for response.\n\n<p>response: Required. The function response in JSON object format. Use \"output\" key to\nspecify function output and \"error\" key to specify error details (if any). If \"output\" and\n\"error\" keys are not specified, then whole \"response\" is treated as function output."}
+     :doc
+       "Setter for response.\n\nresponse: Required. The function response in JSON object format. Use \"output\" key to\nspecify function output and \"error\" key to specify error details (if any). If \"output\" and\n\"error\" keys are not specified, then whole \"response\" is treated as function output."}
     [:map-of [:or simple-keyword? [:string {:min 1}]] :any]]
    [:scheduling
     {:optional true,
-     :getter-doc
-       "Optional. Specifies how the response should be scheduled in the conversation. Only applicable\nto NON_BLOCKING function calls, is ignored otherwise. Defaults to WHEN_IDLE.",
-     :setter-doc
-       "Setter for scheduling.\n\n<p>scheduling: Optional. Specifies how the response should be scheduled in the conversation.\nOnly applicable to NON_BLOCKING function calls, is ignored otherwise. Defaults to WHEN_IDLE."}
+     :doc
+       "Setter for scheduling.\n\nscheduling: Optional. Specifies how the response should be scheduled in the conversation.\nOnly applicable to NON_BLOCKING function calls, is ignored otherwise. Defaults to WHEN_IDLE."}
     :gcp.genai.types/FunctionResponseScheduling]
    [:willContinue
     {:optional true,
-     :getter-doc
-       "Optional. Signals that function call continues, and more responses will be returned, turning\nthe function call into a generator. Is only applicable to NON_BLOCKING function calls, is\nignored otherwise. If set to false, future responses will not be considered. It is allowed to\nreturn empty `response` with `will_continue=False` to signal that the function call is\nfinished. This may still trigger the model generation. To avoid triggering the generation and\nfinish the function call, additionally set `scheduling` to `SILENT`. This field is not\nsupported in Gemini platform.",
-     :setter-doc
-       "Setter for willContinue.\n\n<p>willContinue: Optional. Signals that function call continues, and more responses will be\nreturned, turning the function call into a generator. Is only applicable to NON_BLOCKING\nfunction calls, is ignored otherwise. If set to false, future responses will not be\nconsidered. It is allowed to return empty `response` with `will_continue=False` to signal\nthat the function call is finished. This may still trigger the model generation. To avoid\ntriggering the generation and finish the function call, additionally set `scheduling` to\n`SILENT`. This field is not supported in Gemini platform."}
+     :doc
+       "Setter for willContinue.\n\nwillContinue: Optional. Signals that function call continues, and more responses will be\nreturned, turning the function call into a generator. Is only applicable to NON_BLOCKING\nfunction calls, is ignored otherwise. If set to false, future responses will not be\nconsidered. It is allowed to return empty `response` with `will_continue=False` to signal\nthat the function call is finished. This may still trigger the model generation. To avoid\ntriggering the generation and finish the function call, additionally set `scheduling` to\n`SILENT`. This field is not supported in Gemini platform."}
     :boolean]])
 
 (global/include-registry! "gcp.genai.types.FunctionResponse"

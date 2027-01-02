@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.ObjectFullContext
   {:doc
-     "<pre>\nA full representation of an object context.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.ObjectFullContext}"
+     "A full representation of an object context.\n\nProtobuf type `google.storage.control.v2.ObjectFullContext`"
    :file-git-sha "6bf696fa2b83da2d7e006876286632b9079920d7"
    :fqcn "com.google.storage.control.v2.ObjectFullContext"
    :gcp.dev/certification
-     {:base-seed 1798637270892
+     {:base-seed 1798842902280
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637270892 :standard 1798637270893 :stress 1798637270894}
+        {:smoke 1798842902280 :standard 1798842902281 :stress 1798842902282}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:50.907034022Z"}}
+      :timestamp "2027-01-01T22:35:02.298095366Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
@@ -26,7 +26,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nTypes of object contexts.\n</pre>\n\nProtobuf enum {@code google.storage.control.v2.ObjectFullContext.Type}",
+      "Types of object contexts.\n\nProtobuf enum `google.storage.control.v2.ObjectFullContext.Type`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage.control.v2/ObjectFullContext.Type} "TYPE_UNSPECIFIED"
    "CUSTOM" "GOOGLE"])
@@ -77,50 +77,37 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA full representation of an object context.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.ObjectFullContext}",
+      "A full representation of an object context.\n\nProtobuf type `google.storage.control.v2.ObjectFullContext`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/ObjectFullContext}
    [:createTime
     {:optional true,
-     :getter-doc
-       "<pre>\nThe time at which the object context was created.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 4;</code>\n\n@return The createTime.",
-     :setter-doc
-       "<pre>\nThe time at which the object context was created.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 4;</code>"}
+     :doc
+       "The time at which the object context was created.\n\n`.google.protobuf.Timestamp create_time = 4;`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:extendedData
     {:optional true,
-     :getter-doc
-       "<pre>\nThe extended data of the object context.\n</pre>\n\n<code>.google.protobuf.Any extended_data = 6;</code>\n\n@return The extendedData.",
-     :setter-doc
-       "<pre>\nThe extended data of the object context.\n</pre>\n\n<code>.google.protobuf.Any extended_data = 6;</code>"}
+     :doc
+       "The extended data of the object context.\n\n`.google.protobuf.Any extended_data = 6;`"}
     :gcp.foreign.com.google.protobuf/Any]
    [:key
     {:optional true,
-     :getter-doc
-       "<pre>\nThe key of the object context, which is unique among contexts of an object.\n</pre>\n\n<code>string key = 2;</code>\n\n@return The key.",
-     :setter-doc
-       "<pre>\nThe key of the object context, which is unique among contexts of an object.\n</pre>\n\n<code>string key = 2;</code>\n\n@param value The key to set.\n@return This builder for chaining."}
+     :doc
+       "The key of the object context, which is unique among contexts of an object.\n\n`string key = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:type
     {:optional true,
-     :getter-doc
-       "<pre>\nThe type of the object context.\n</pre>\n\n<code>.google.storage.control.v2.ObjectFullContext.Type type = 1;</code>\n\n@return The type.",
-     :setter-doc
-       "<pre>\nThe type of the object context.\n</pre>\n\n<code>.google.storage.control.v2.ObjectFullContext.Type type = 1;</code>\n\n@param value The type to set.\n@return This builder for chaining."}
+     :doc
+       "The type of the object context.\n\n`.google.storage.control.v2.ObjectFullContext.Type type = 1;`"}
     [:enum {:closed true} "TYPE_UNSPECIFIED" "CUSTOM" "GOOGLE"]]
    [:updateTime
     {:optional true,
-     :getter-doc
-       "<pre>\nThe time at which the object context was updated.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 5;</code>\n\n@return The updateTime.",
-     :setter-doc
-       "<pre>\nThe time at which the object context was updated.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 5;</code>"}
+     :doc
+       "The time at which the object context was updated.\n\n`.google.protobuf.Timestamp update_time = 5;`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:value
     {:optional true,
-     :getter-doc
-       "<pre>\nThe value of the object context.\n</pre>\n\n<code>string value = 3;</code>\n\n@return The value.",
-     :setter-doc
-       "<pre>\nThe value of the object context.\n</pre>\n\n<code>string value = 3;</code>\n\n@param value The value to set.\n@return This builder for chaining."}
+     :doc "The value of the object context.\n\n`string value = 3;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.storage.control.v2.ObjectFullContext"

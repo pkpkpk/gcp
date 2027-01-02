@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.SchedulingNodeAffinity
   {:doc
-     "<pre>\nNode Affinity: the configuration of desired nodes onto which this Instance\ncould be scheduled.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.SchedulingNodeAffinity}"
+     "Node Affinity: the configuration of desired nodes onto which this Instance\ncould be scheduled.\n\nProtobuf type `google.cloud.compute.v1.SchedulingNodeAffinity`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.SchedulingNodeAffinity"
    :gcp.dev/certification
-     {:base-seed 1798810096942
+     {:base-seed 1798842823112
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810096942 :standard 1798810096943 :stress 1798810096944}
+        {:smoke 1798842823112 :standard 1798842823113 :stress 1798842823114}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:16.952016615Z"}}
+      :timestamp "2027-01-01T22:33:43.121516203Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
@@ -25,7 +25,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nDefines the operation of node selection. Valid operators areIN for affinity and NOT_IN for anti-affinity.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.SchedulingNodeAffinity.Operator}",
+      "Defines the operation of node selection. Valid operators areIN for affinity and NOT_IN for anti-affinity.\n\nProtobuf enum `google.cloud.compute.v1.SchedulingNodeAffinity.Operator`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/SchedulingNodeAffinity.Operator}
    "UNDEFINED_OPERATOR" "IN" "NOT_IN" "OPERATOR_UNSPECIFIED"])
@@ -57,29 +57,23 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nNode Affinity: the configuration of desired nodes onto which this Instance\ncould be scheduled.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.SchedulingNodeAffinity}",
+      "Node Affinity: the configuration of desired nodes onto which this Instance\ncould be scheduled.\n\nProtobuf type `google.cloud.compute.v1.SchedulingNodeAffinity`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/SchedulingNodeAffinity}
    [:key
     {:optional true,
-     :getter-doc
-       "<pre>\nCorresponds to the label key of Node resource.\n</pre>\n\n<code>optional string key = 106079;</code>\n\n@return The key.",
-     :setter-doc
-       "<pre>\nCorresponds to the label key of Node resource.\n</pre>\n\n<code>optional string key = 106079;</code>\n\n@param value The key to set.\n@return This builder for chaining."}
+     :doc
+       "Corresponds to the label key of Node resource.\n\n`optional string key = 106079;`"}
     [:string {:gen/max 1}]]
    [:operator
     {:optional true,
-     :getter-doc
-       "<pre>\nDefines the operation of node selection. Valid operators areIN for affinity and NOT_IN for anti-affinity.\nCheck the Operator enum for the list of possible values.\n</pre>\n\n<code>optional string operator = 36317348;</code>\n\n@return The operator.",
-     :setter-doc
-       "<pre>\nDefines the operation of node selection. Valid operators areIN for affinity and NOT_IN for anti-affinity.\nCheck the Operator enum for the list of possible values.\n</pre>\n\n<code>optional string operator = 36317348;</code>\n\n@param value The operator to set.\n@return This builder for chaining."}
+     :doc
+       "Defines the operation of node selection. Valid operators areIN for affinity and NOT_IN for anti-affinity.\nCheck the Operator enum for the list of possible values.\n\n`optional string operator = 36317348;`"}
     [:string {:gen/max 1}]]
    [:values
     {:optional true,
-     :getter-doc
-       "<pre>\nCorresponds to the label values of Node resource.\n</pre>\n\n<code>repeated string values = 249928994;</code>\n\n@return A list containing the values.",
-     :setter-doc
-       "<pre>\nCorresponds to the label values of Node resource.\n</pre>\n\n<code>repeated string values = 249928994;</code>\n\n@param values The values to add.\n@return This builder for chaining."}
+     :doc
+       "Corresponds to the label values of Node resource.\n\n`repeated string values = 249928994;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (global/include-registry! "gcp.compute.v1.SchedulingNodeAffinity"

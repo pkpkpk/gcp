@@ -4,13 +4,13 @@
    :file-git-sha "ddf5a80a285f1b09da596e2544888ad4e161268f"
    :fqcn "com.google.cloud.bigquery.RoutineArgument"
    :gcp.dev/certification
-     {:base-seed 1798637194112
+     {:base-seed 1798842817248
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637194112 :standard 1798637194113 :stress 1798637194114}
+        {:smoke 1798842817248 :standard 1798842817249 :stress 1798842817250}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:34.130555750Z"}}
+      :timestamp "2027-01-01T22:33:37.265096837Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.bigquery.custom.StandardSQL :as StandardSQL]
@@ -59,24 +59,22 @@
     :gcp/key :gcp.bigquery/RoutineArgument}
    [:dataType
     {:optional true,
-     :setter-doc
+     :doc
        "Sets the data type specification for the argument. It is required except for ANY_TYPE\nargument kinds."}
     :gcp.bigquery/StandardSQLDataType]
    [:kind
     {:optional true,
-     :getter-doc "Returns the kind of the argument.",
-     :setter-doc
-       "Sets the kind of argument.\n\n<p>A FIXED_TYPE argument is a fully specified type. It can be a struct or an array, but not a\ntable.\n\n<p>An ANY_TYPE argument is any type. It can be a struct or an array, but not a table."}
+     :doc
+       "Sets the kind of argument.\n\nA FIXED_TYPE argument is a fully specified type. It can be a struct or an array, but not a\ntable.\n\nAn ANY_TYPE argument is any type. It can be a struct or an array, but not a table."}
     [:string {:min 1, :gen/max 1}]]
    [:mode
     {:optional true,
-     :getter-doc "Returns the mode of the argument.",
-     :setter-doc
-       "Optionally specifies the input/output mode of the argument.\n\n<p>An IN mode argument is input-only. An OUT mode argument is output-only. An INOUT mode\nargument is both an input and output."}
+     :doc
+       "Optionally specifies the input/output mode of the argument.\n\nAn IN mode argument is input-only. An OUT mode argument is output-only. An INOUT mode\nargument is both an input and output."}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc "Returns the name of the argument.",
+     :doc "Returns the name of the argument.",
      :setter-doc "Sets the argument name."} [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.bigquery.RoutineArgument"

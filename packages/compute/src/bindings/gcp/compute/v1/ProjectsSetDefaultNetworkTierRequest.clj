@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.ProjectsSetDefaultNetworkTierRequest
   {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ProjectsSetDefaultNetworkTierRequest}"
+     "Protobuf type `google.cloud.compute.v1.ProjectsSetDefaultNetworkTierRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.ProjectsSetDefaultNetworkTierRequest"
    :gcp.dev/certification
-     {:base-seed 1798810100108
+     {:base-seed 1798842826545
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810100108 :standard 1798810100109 :stress 1798810100110}
+        {:smoke 1798842826545 :standard 1798842826546 :stress 1798842826547}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:20.110910689Z"}}
+      :timestamp "2027-01-01T22:33:46.548601872Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 ProjectsSetDefaultNetworkTierRequest
@@ -24,7 +24,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nDefault network tier to be set.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.ProjectsSetDefaultNetworkTierRequest.NetworkTier}",
+      "Default network tier to be set.\n\nProtobuf enum `google.cloud.compute.v1.ProjectsSetDefaultNetworkTierRequest.NetworkTier`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/ProjectsSetDefaultNetworkTierRequest.NetworkTier}
    "UNDEFINED_NETWORK_TIER" "FIXED_STANDARD" "PREMIUM" "STANDARD"
@@ -55,15 +55,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ProjectsSetDefaultNetworkTierRequest}",
+      "Protobuf type `google.cloud.compute.v1.ProjectsSetDefaultNetworkTierRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/ProjectsSetDefaultNetworkTierRequest}
    [:networkTier
     {:optional true,
-     :getter-doc
-       "<pre>\nDefault network tier to be set.\nCheck the NetworkTier enum for the list of possible values.\n</pre>\n\n<code>optional string network_tier = 517397843;</code>\n\n@return The networkTier.",
-     :setter-doc
-       "<pre>\nDefault network tier to be set.\nCheck the NetworkTier enum for the list of possible values.\n</pre>\n\n<code>optional string network_tier = 517397843;</code>\n\n@param value The networkTier to set.\n@return This builder for chaining."}
+     :doc
+       "Default network tier to be set.\nCheck the NetworkTier enum for the list of possible values.\n\n`optional string network_tier = 517397843;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry!

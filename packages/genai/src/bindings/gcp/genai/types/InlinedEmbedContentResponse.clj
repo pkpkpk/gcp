@@ -4,13 +4,13 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.InlinedEmbedContentResponse"
    :gcp.dev/certification
-     {:base-seed 1798637230326
+     {:base-seed 1798842850729
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637230326 :standard 1798637230327 :stress 1798637230328}
+        {:smoke 1798842850729 :standard 1798842850730 :stress 1798842850731}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:10.365305378Z"}}
+      :timestamp "2027-01-01T22:34:10.776829290Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? some?
                    when])
@@ -64,22 +64,18 @@
     :gcp/key :gcp.genai.types/InlinedEmbedContentResponse}
    [:error
     {:optional true,
-     :getter-doc
-       "Output only. The error encountered while processing the request.",
-     :setter-doc
-       "Setter for error.\n\n<p>error: Output only. The error encountered while processing the request."}
+     :doc
+       "Setter for error.\n\nerror: Output only. The error encountered while processing the request."}
     :gcp.genai.types/JobError]
    [:metadata
     {:optional true,
-     :getter-doc "Output only. The metadata associated with the request.",
-     :setter-doc
-       "Setter for metadata.\n\n<p>metadata: Output only. The metadata associated with the request."}
+     :doc
+       "Setter for metadata.\n\nmetadata: Output only. The metadata associated with the request."}
     [:map-of [:or simple-keyword? [:string {:min 1}]] :any]]
    [:response
     {:optional true,
-     :getter-doc "Output only. The response to the request.",
-     :setter-doc
-       "Setter for response.\n\n<p>response: Output only. The response to the request."}
+     :doc
+       "Setter for response.\n\nresponse: Output only. The response to the request."}
     :gcp.genai.types/SingleEmbedContentResponse]])
 
 (global/include-registry! "gcp.genai.types.InlinedEmbedContentResponse"

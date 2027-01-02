@@ -1,17 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.BucketInfo
-  {:doc
-     "Google Storage bucket metadata;\n\n@see <a href=\"https://cloud.google.com/storage/docs/concepts-techniques#concepts\">Concepts and\n    Terminology</a>"
+  {:doc "Google Storage bucket metadata;"
    :file-git-sha "940aa9c72b3856739dbe472fa297382640c158be"
    :fqcn "com.google.cloud.storage.BucketInfo"
    :gcp.dev/certification
-     {:base-seed 1798637120058
+     {:base-seed 1798842898351
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798637120058 :standard 1798637120059 :stress 1798637120060}
+        {:smoke 1798842898351 :standard 1798842898352 :stress 1798842898353}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:25:20.263891632Z"}}
+      :timestamp "2027-01-01T22:34:58.584197545Z"}
+   :gcp/see
+     ["https://cloud.google.com/storage/docs/concepts-techniques#concepts"]}
   (:refer-clojure :only
                   [and assoc cond cond-> contains? declare defn ex-info fn get
                    int let mapv not= seq simple-keyword? some->> some? string?
@@ -98,11 +99,11 @@
 (def PublicAccessPrevention-schema
   [:enum
    {:closed true,
-    :doc
-      "Public Access Prevention enum with expected values.\n\n@see <a\n    href=\"https://cloud.google.com/storage/docs/public-access-prevention\">public-access-prevention</a>",
+    :doc "Public Access Prevention enum with expected values.",
     :gcp/category :nested/enum,
-    :gcp/key :gcp.storage/BucketInfo.PublicAccessPrevention} "ENFORCED"
-   "UNSPECIFIED" "UNKNOWN" "INHERITED"])
+    :gcp/key :gcp.storage/BucketInfo.PublicAccessPrevention,
+    :gcp/see ["https://cloud.google.com/storage/docs/public-access-prevention"]}
+   "ENFORCED" "UNSPECIFIED" "UNKNOWN" "INHERITED"])
 
 (defn ^BucketInfo$IamConfiguration IamConfiguration-from-edn
   [arg]
@@ -133,20 +134,24 @@
 (def IamConfiguration-schema
   [:map
    {:closed true,
-    :doc
-      "The Bucket's IAM Configuration.\n\n@see <a href=\"https://cloud.google.com/storage/docs/uniform-bucket-level-access\">uniform\n    bucket-level access</a>\n@see <a\n    href=\"https://cloud.google.com/storage/docs/public-access-prevention\">public-access-prevention</a>",
+    :doc "The Bucket's IAM Configuration.",
     :gcp/category :nested/accessor-with-builder,
-    :gcp/key :gcp.storage/BucketInfo.IamConfiguration}
+    :gcp/key :gcp.storage/BucketInfo.IamConfiguration,
+    :gcp/see
+      ["https://cloud.google.com/storage/docs/uniform-bucket-level-access"
+       "https://cloud.google.com/storage/docs/public-access-prevention"]}
    [:publicAccessPrevention
     {:optional true,
-     :getter-doc "Returns the Public Access Prevention. *",
+     :doc "Returns the Public Access Prevention. *",
      :setter-doc
-       "Sets the bucket's Public Access Prevention configuration. Currently supported options are\n{@link PublicAccessPrevention#INHERITED} or {@link PublicAccessPrevention#ENFORCED}\n\n@see <a\n    href=\"https://cloud.google.com/storage/docs/public-access-prevention\">public-access-prevention</a>"}
+       "Sets the bucket's Public Access Prevention configuration. Currently supported options are\n`PublicAccessPrevention#INHERITED` or `PublicAccessPrevention#ENFORCED`",
+     :gcp/see
+       ["https://cloud.google.com/storage/docs/public-access-prevention"]}
     [:enum {:closed true} "ENFORCED" "UNSPECIFIED" "UNKNOWN" "INHERITED"]]
    [:uniformBucketLevelAccessEnabled
     {:optional true,
-     :setter-doc
-       "Sets whether uniform bucket-level access is enabled for this bucket. When this is enabled,\naccess to the bucket will be configured through IAM, and legacy ACL policies will not work.\nWhen this is first enabled, {@code uniformBucketLevelAccess.lockedTime} will be set by the\nAPI automatically. This field can then be disabled until the time specified, after which it\nwill become immutable and calls to change it will fail. If this is enabled, calls to access\nlegacy ACL information will fail."}
+     :doc
+       "Sets whether uniform bucket-level access is enabled for this bucket. When this is enabled,\naccess to the bucket will be configured through IAM, and legacy ACL policies will not work.\nWhen this is first enabled, `uniformBucketLevelAccess.lockedTime` will be set by the\nAPI automatically. This field can then be disabled until the time specified, after which it\nwill become immutable and calls to change it will fail. If this is enabled, calls to access\nlegacy ACL information will fail."}
     :boolean]
    [:uniformBucketLevelAccessLockedTime {:optional true, :read-only? true}
     :OffsetDateTime]])
@@ -176,7 +181,7 @@
    [:effectiveTime {:optional true, :read-only? true} :OffsetDateTime]
    [:retentionDuration
     {:optional true,
-     :setter-doc
+     :doc
        "Sets the length of time to retain soft-deleted objects for, expressed as a Duration"}
     :Duration]])
 
@@ -205,19 +210,19 @@
 (def Autoclass-schema
   [:map
    {:closed true,
-    :doc
-      "Configuration for the Autoclass settings of a bucket.\n\n@see <a\n    href=\"https://cloud.google.com/storage/docs/autoclass\">https://cloud.google.com/storage/docs/autoclass</a>",
+    :doc "Configuration for the Autoclass settings of a bucket.",
     :gcp/category :nested/accessor-with-builder,
-    :gcp/key :gcp.storage/BucketInfo.Autoclass}
+    :gcp/key :gcp.storage/BucketInfo.Autoclass,
+    :gcp/see ["https://cloud.google.com/storage/docs/autoclass"]}
    [:enabled
     {:optional true,
-     :setter-doc
+     :doc
        "Sets whether Autoclass is enabled for this bucket. Currently, autoclass can only be enabled\nat bucket create time. Any calls to update an existing Autoclass configuration must be to\ndisable it, calls to enable Autoclass on an existing bucket will fail."}
     :boolean]
    [:terminalStorageClass
     {:optional true,
-     :setter-doc
-       "When set to {@link StorageClass#NEARLINE}, Autoclass restricts transitions between Standard\nand Nearline storage classes only.\n\n<p>When set to {@link StorageClass#ARCHIVE}, Autoclass allows transitions to Coldline and\nArchive as well.\n\n<p>Only valid values are {@code NEARLINE} and {@code ARCHIVE}."}
+     :doc
+       "When set to `StorageClass#NEARLINE`, Autoclass restricts transitions between Standard\nand Nearline storage classes only.\n\nWhen set to `StorageClass#ARCHIVE`, Autoclass allows transitions to Coldline and\nArchive as well.\n\nOnly valid values are `NEARLINE` and `ARCHIVE`."}
     [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE"
      "STANDARD_ENTERPRISE" "LR_STANDARD_ENTERPRISE"
      "STANDARD_FLEXBACKUP_ENTERPRISE" "REGIONAL" "MULTI_REGIONAL"
@@ -229,7 +234,6 @@
 (def ObjectRetention$Mode-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/string-enum,
     :gcp/key :gcp.storage/BucketInfo.ObjectRetention.Mode} "ENABLED"
    "DISABLED"])
@@ -249,12 +253,11 @@
 (def ObjectRetention-schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :nested/accessor-with-builder,
     :gcp/key :gcp.storage/BucketInfo.ObjectRetention}
    [:mode
     {:optional true,
-     :setter-doc "Sets the object retention mode. Can be Enabled or Disabled."}
+     :doc "Sets the object retention mode. Can be Enabled or Disabled."}
     [:enum {:closed true} "Enabled" "Disabled"]]])
 
 (defn ^BucketInfo$CustomPlacementConfig CustomPlacementConfig-from-edn
@@ -280,7 +283,7 @@
     :gcp/key :gcp.storage/BucketInfo.CustomPlacementConfig}
    [:dataLocations
     {:optional true,
-     :setter-doc "A list of regions for custom placement configurations."}
+     :doc "A list of regions for custom placement configurations."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]])
 
 (defn ^BucketInfo$Logging Logging-from-edn
@@ -312,11 +315,10 @@
     :gcp/key :gcp.storage/BucketInfo.Logging}
    [:logBucket
     {:optional true,
-     :setter-doc
+     :doc
        "The destination bucket where the current bucket's logs should be placed."}
     [:string {:min 1, :gen/max 1}]]
-   [:logObjectPrefix
-    {:optional true, :setter-doc "A prefix for log object names."}
+   [:logObjectPrefix {:optional true, :doc "A prefix for log object names."}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn ^BucketInfo$HierarchicalNamespace HierarchicalNamespace-from-edn
@@ -338,7 +340,7 @@
     :gcp/key :gcp.storage/BucketInfo.HierarchicalNamespace}
    [:enabled
     {:optional true,
-     :setter-doc
+     :doc
        "Sets whether Hierarchical Namespace (Folders) is enabled for this bucket. This can only be\nenabled at bucket create time. If this is enabled, Uniform Bucket-Level Access must also be\nenabled."}
     :boolean]])
 
@@ -405,55 +407,56 @@
   [:map
    {:closed true,
     :doc
-      "Condition for a Lifecycle rule, specifies under what criteria an Action should be executed.\n\n@see <a href=\"https://cloud.google.com/storage/docs/lifecycle#conditions\">Object Lifecycle\n    Management</a>",
+      "Condition for a Lifecycle rule, specifies under what criteria an Action should be executed.",
     :gcp/category :nested/accessor-with-builder,
-    :gcp/key :gcp.storage/BucketInfo.LifecycleRule.LifecycleCondition}
+    :gcp/key :gcp.storage/BucketInfo.LifecycleRule.LifecycleCondition,
+    :gcp/see ["https://cloud.google.com/storage/docs/lifecycle#conditions"]}
    [:age
     {:optional true,
-     :setter-doc
+     :doc
        "Sets the age in days. This condition is satisfied when a Blob reaches the specified age\n(in days). When you specify the Age condition, you are specifying a Time to Live (TTL)\nfor objects in a bucket with lifecycle management configured. The time when the Age\ncondition is considered to be satisfied is calculated by adding the specified value to\nthe object creation time."}
     :i32]
    [:createdBefore
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the date and offset from UTC for this condition. If a time other than 00:00:00.000\nis present in the value, GCS will truncate to 00:00:00.000.",
      :setter-doc
        "Sets the date a Blob should be created before for an Action to be executed. Note that\nonly the date will be considered, if the time is specified it will be truncated. This\ncondition is satisfied when an object is created before midnight of the specified date in\nUTC."}
     :OffsetDateTime]
    [:customTimeBefore
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the date and offset from UTC for this condition. If a time other than 00:00:00.000\nis present in the value, GCS will truncate to 00:00:00.000.",
      :setter-doc
        "Sets the date with only the date part (for instance, \"2013-01-15\"). Note that only date\npart will be considered, if the time is specified it will be truncated. This condition is\nsatisfied when the custom time on an object is before this date in UTC."}
     :OffsetDateTime]
    [:daysSinceCustomTime
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the number of days elapsed since the user-specified timestamp set on an object.",
      :setter-doc
        "Sets the number of days elapsed since the user-specified timestamp set on an object. The\ncondition is satisfied if the days elapsed is at least this number. If no custom\ntimestamp is specified on an object, the condition does not apply."}
     :i32]
    [:daysSinceNoncurrentTime
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the number of days elapsed since the noncurrent timestamp of an object.",
      :setter-doc
        "Sets the number of days elapsed since the noncurrent timestamp of an object. The\ncondition is satisfied if the days elapsed is at least this number. This condition is\nrelevant only for versioned objects. The value of the field must be a nonnegative\ninteger. If it's zero, the object version will become eligible for Lifecycle action as\nsoon as it becomes noncurrent."}
     :i32]
    [:live
     {:optional true,
-     :setter-doc
+     :doc
        "Sets an isLive Boolean condition. If the value is true, this lifecycle condition matches\nonly live Blobs; if the value is false, it matches only archived objects. For the\npurposes of this condition, Blobs in non-versioned buckets are considered live."}
     :boolean]
    [:matchesPrefix
     {:optional true,
-     :setter-doc
+     :doc
        "Sets the list of prefixes. If any prefix matches the beginning of the object’s name, this\nportion of the condition is satisfied for that object."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:matchesStorageClass
     {:optional true,
-     :setter-doc
+     :doc
        "Sets a list of Storage Classes for a objects that satisfy the condition to execute the\nAction. *"}
     [:sequential {:min 1, :gen/max 2}
      [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE"
@@ -462,19 +465,19 @@
       "DURABLE_REDUCED_AVAILABILITY"]]]
    [:matchesSuffix
     {:optional true,
-     :setter-doc
+     :doc
        "Sets the list of suffixes. If any suffix matches the end of the object’s name, this\nportion of the condition is satisfied for that object."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:noncurrentTimeBefore
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the date and offset from UTC for this condition. If a time other than 00:00:00.000\nis present in the value, GCS will truncate to 00:00:00.000.",
      :setter-doc
        "Sets the date with only the date part (for instance, \"2013-01-15\"). Note that only date\npart will be considered, if the time is specified it will be truncated. This condition is\nsatisfied when the noncurrent time on an object is before this date. This condition is\nrelevant only for versioned objects."}
     :OffsetDateTime]
    [:numberOfNewerVersions
     {:optional true,
-     :setter-doc
+     :doc
        "Sets the number of newer versions a Blob should have for an Action to be executed.\nRelevant only when versioning is enabled on a bucket. *"}
     :i32]])
 
@@ -502,7 +505,7 @@
       "Base class for the Action to take when a Lifecycle Condition is met. Supported Actions are\nexpressed as subclasses of this class, accessed by static factory methods.",
     :gcp/category :nested/pojo,
     :gcp/key :gcp.storage/BucketInfo.LifecycleRule.LifecycleAction}
-   [:actionType {} [:string {:min 1, :gen/max 1}]]])
+   [:actionType [:string {:min 1, :gen/max 1}]]])
 
 (defn
   ^BucketInfo$LifecycleRule$DeleteLifecycleAction LifecycleRule$DeleteLifecycleAction-from-edn
@@ -519,7 +522,6 @@
 (def LifecycleRule$DeleteLifecycleAction-schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :nested/variant-read-only,
     :gcp/key :gcp.storage/BucketInfo.LifecycleRule.DeleteLifecycleAction}
    [:type [:= "TYPE"]]])
@@ -539,7 +541,6 @@
 (def LifecycleRule$SetStorageClassLifecycleAction-schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :nested/variant-read-only,
     :gcp/key
       :gcp.storage/BucketInfo.LifecycleRule.SetStorageClassLifecycleAction}
@@ -560,7 +561,6 @@
 (def LifecycleRule$AbortIncompleteMPUAction-schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :nested/variant-read-only,
     :gcp/key :gcp.storage/BucketInfo.LifecycleRule.AbortIncompleteMPUAction}
    [:type [:= "TYPE"]]])
@@ -597,12 +597,12 @@
   [:map
    {:closed true,
     :doc
-      "Lifecycle rule for a bucket. Allows supported Actions, such as deleting and changing storage\nclass, to be executed when certain Conditions are met.\n\n<p>Versions 1.50.0-1.111.2 of this library don’t support the CustomTimeBefore,\nDaysSinceCustomTime, DaysSinceNoncurrentTime and NoncurrentTimeBefore lifecycle conditions. To\nread GCS objects with those lifecycle conditions, update your Java client library to the latest\nversion.\n\n@see <a href=\"https://cloud.google.com/storage/docs/lifecycle#actions\">Object Lifecycle\n    Management</a>",
+      "Lifecycle rule for a bucket. Allows supported Actions, such as deleting and changing storage\nclass, to be executed when certain Conditions are met.\n\nVersions 1.50.0-1.111.2 of this library don’t support the CustomTimeBefore,\nDaysSinceCustomTime, DaysSinceNoncurrentTime and NoncurrentTimeBefore lifecycle conditions. To\nread GCS objects with those lifecycle conditions, update your Java client library to the latest\nversion.",
     :gcp/category :nested/pojo,
-    :gcp/key :gcp.storage/BucketInfo.LifecycleRule}
-   [:action {} [:ref :gcp.storage/BucketInfo.LifecycleRule.LifecycleAction]]
-   [:condition {}
-    [:ref :gcp.storage/BucketInfo.LifecycleRule.LifecycleCondition]]
+    :gcp/key :gcp.storage/BucketInfo.LifecycleRule,
+    :gcp/see ["https://cloud.google.com/storage/docs/lifecycle#actions"]}
+   [:action [:ref :gcp.storage/BucketInfo.LifecycleRule.LifecycleAction]]
+   [:condition [:ref :gcp.storage/BucketInfo.LifecycleRule.LifecycleCondition]]
    [:lifecycleaction
     {:doc "Synthetic getter for lifecycleAction", :optional true}
     [:ref :gcp.storage/BucketInfo.LifecycleRule.LifecycleAction]]
@@ -623,7 +623,6 @@
 (def RawDeleteRule-schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :nested/variant-read-only,
     :gcp/key :gcp.storage/BucketInfo.RawDeleteRule} [:type [:= "UNKNOWN"]]])
 
@@ -681,17 +680,13 @@
     :gcp/key :gcp.storage/BucketInfo.IpFilter.VpcNetworkSource}
    [:allowedIpCidrRanges
     {:optional true,
-     :getter-doc
-       "Optional. The list of public or private IPv4 and IPv6 CIDR ranges that can access the\nbucket. In the CIDR IP address block, the specified IP address must be properly truncated,\nmeaning all the host bits must be zero or else the input is considered malformed. For\nexample, `192.0.2.0/24` is accepted but `192.0.2.1/24` is not. Similarly, for IPv6,\n`2001:db8::/32` is accepted whereas `2001:db8::1/32` is not.\n\n@since 2.54.0\n@see Builder#setAllowedIpCidrRanges(List)",
-     :setter-doc
-       "Optional. The list of public or private IPv4 and IPv6 CIDR ranges that can access the\nbucket. In the CIDR IP address block, the specified IP address must be properly\ntruncated, meaning all the host bits must be zero or else the input is considered\nmalformed. For example, `192.0.2.0/24` is accepted but `192.0.2.1/24` is not. Similarly,\nfor IPv6, `2001:db8::/32` is accepted whereas `2001:db8::1/32` is not.\n\n@since 2.54.0\n@see VpcNetworkSource#getAllowedIpCidrRanges()"}
+     :doc
+       "Optional. The list of public or private IPv4 and IPv6 CIDR ranges that can access the\nbucket. In the CIDR IP address block, the specified IP address must be properly truncated,\nmeaning all the host bits must be zero or else the input is considered malformed. For\nexample, `192.0.2.0/24` is accepted but `192.0.2.1/24` is not. Similarly, for IPv6,\n`2001:db8::/32` is accepted whereas `2001:db8::1/32` is not.\n\n@since 2.54.0"}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:network
     {:optional true,
-     :getter-doc
-       "Name of the network.\n\n<p>Format: `projects/PROJECT_ID/global/networks/NETWORK_NAME`\n\n@since 2.54.0\n@see Builder#setNetwork(String)",
-     :setter-doc
-       "Name of the network.\n\n<p>Format: `projects/PROJECT_ID/global/networks/NETWORK_NAME`\n\n@since 2.54.0\n@see VpcNetworkSource#getNetwork()"}
+     :doc
+       "Name of the network.\n\nFormat: `projects/PROJECT_ID/global/networks/NETWORK_NAME`\n\n@since 2.54.0"}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn ^BucketInfo$IpFilter IpFilter-from-edn
@@ -735,43 +730,33 @@
   [:map
    {:closed true,
     :doc
-      "A buckets <a href=\"https://cloud.google.com/storage/docs/ip-filtering-overview\">IP\nfiltering</a> configuration. Specifies the network sources that can access the bucket, as well\nas its underlying objects.\n\n@since 2.54.0",
+      "A buckets IP filtering (https://cloud.google.com/storage/docs/ip-filtering-overview) configuration. Specifies the network sources that can access the bucket, as well\nas its underlying objects.\n\n@since 2.54.0",
     :gcp/category :nested/accessor-with-builder,
     :gcp/key :gcp.storage/BucketInfo.IpFilter}
    [:allowAllServiceAgentAccess
     {:optional true,
-     :getter-doc
-       "Whether or not to allow all P4SA access to the bucket. When set to true, IP filter config\nvalidation will not apply.\n\n@since 2.54.0\n@see Builder#setAllowAllServiceAgentAccess(Boolean)",
-     :setter-doc
-       "Whether or not to allow all P4SA access to the bucket. When set to true, IP filter config\nvalidation will not apply.\n\n@since 2.54.0\n@see IpFilter#getAllowAllServiceAgentAccess()"}
+     :doc
+       "Whether or not to allow all P4SA access to the bucket. When set to true, IP filter config\nvalidation will not apply.\n\n@since 2.54.0"}
     :boolean]
    [:allowCrossOrgVpcs
     {:optional true,
-     :getter-doc
-       "Optional. Whether or not to allow VPCs from orgs different than the bucket's parent org to\naccess the bucket. When set to true, validations on the existence of the VPCs won't be\nperformed. If set to false, each VPC network source will be checked to belong to the same org\nas the bucket as well as validated for existence.\n\n@since 2.54.0\n@see Builder#setAllowCrossOrgVpcs(Boolean)",
-     :setter-doc
-       "Optional. Whether or not to allow VPCs from orgs different than the bucket's parent org to\naccess the bucket. When set to true, validations on the existence of the VPCs won't be\nperformed. If set to false, each VPC network source will be checked to belong to the same\norg as the bucket as well as validated for existence.\n\n@since 2.54.0\n@see IpFilter#getAllowCrossOrgVpcs()"}
+     :doc
+       "Optional. Whether or not to allow VPCs from orgs different than the bucket's parent org to\naccess the bucket. When set to true, validations on the existence of the VPCs won't be\nperformed. If set to false, each VPC network source will be checked to belong to the same org\nas the bucket as well as validated for existence.\n\n@since 2.54.0"}
     :boolean]
    [:mode
     {:optional true,
-     :getter-doc
-       "The state of the IP filter configuration. Valid values are `Enabled` and `Disabled`. When set\nto `Enabled`, IP filtering rules are applied to a bucket and all incoming requests to the\nbucket are evaluated against these rules. When set to `Disabled`, IP filtering rules are not\napplied to a bucket.\n\n@since 2.54.0\n@see Builder#setMode",
-     :setter-doc
-       "The state of the IP filter configuration. Valid values are `Enabled` and `Disabled`. When\nset to `Enabled`, IP filtering rules are applied to a bucket and all incoming requests to\nthe bucket are evaluated against these rules. When set to `Disabled`, IP filtering rules\nare not applied to a bucket.\n\n@since 2.54.0\n@see IpFilter#getMode"}
+     :doc
+       "The state of the IP filter configuration. Valid values are `Enabled` and `Disabled`. When set\nto `Enabled`, IP filtering rules are applied to a bucket and all incoming requests to the\nbucket are evaluated against these rules. When set to `Disabled`, IP filtering rules are not\napplied to a bucket.\n\n@since 2.54.0"}
     [:string {:min 1, :gen/max 1}]]
    [:publicNetworkSource
     {:optional true,
-     :getter-doc
-       "Optional. Public IPs allowed to operate or access the bucket.\n\n@since 2.54.0\n@see Builder#setPublicNetworkSource(PublicNetworkSource)",
-     :setter-doc
-       "Optional. Public IPs allowed to operate or access the bucket.\n\n@since 2.54.0\n@see IpFilter#getPublicNetworkSource()"}
+     :doc
+       "Optional. Public IPs allowed to operate or access the bucket.\n\n@since 2.54.0"}
     [:ref :gcp.storage/BucketInfo.IpFilter.PublicNetworkSource]]
    [:vpcNetworkSources
     {:optional true,
-     :getter-doc
-       "Optional. The list of network sources that are allowed to access operations on the bucket or\nthe underlying objects.\n\n@since 2.54.0\n@see Builder#setVpcNetworkSources(List)",
-     :setter-doc
-       "Optional. The list of network sources that are allowed to access operations on the bucket\nor the underlying objects.\n\n@since 2.54.0\n@see IpFilter#getVpcNetworkSources()"}
+     :doc
+       "Optional. The list of network sources that are allowed to access operations on the bucket or\nthe underlying objects.\n\n@since 2.54.0"}
     [:sequential {:min 1, :gen/max 2}
      [:ref :gcp.storage/BucketInfo.IpFilter.VpcNetworkSource]]]])
 
@@ -812,7 +797,7 @@
       :optional true} :OffsetDateTime]
     [:restrictionMode
      {:doc
-        "Restriction mode for new objects within the bucket. If {@link\nEncryptionEnforcementRestrictionMode#NOT_RESTRICTED NotRestricted} or {@code null}, creation\nof new objects with google-managed encryption is allowed. If `FullyRestricted`, new objects\ncan not be created using google-managed encryption.\n\n@since 2.55.0 This new api is in preview and is subject to breaking changes."}
+        "Restriction mode for new objects within the bucket. If `EncryptionEnforcementRestrictionMode#NOT_RESTRICTED NotRestricted` or `null`, creation\nof new objects with google-managed encryption is allowed. If `FullyRestricted`, new objects\ncan not be created using google-managed encryption.\n\n@since 2.55.0 This new api is in preview and is subject to breaking changes."}
      [:enum {:closed true} "NotRestricted" "FullyRestricted"]]]])
 
 (defn
@@ -852,7 +837,7 @@
       :optional true} :OffsetDateTime]
     [:restrictionMode
      {:doc
-        "Restriction mode for new objects within the bucket. If {@link\nEncryptionEnforcementRestrictionMode#NOT_RESTRICTED NotRestricted} or {@code null}, creation\nof new objects with customer-managed encryption is allowed. If `FullyRestricted`, new objects\ncan not be created using customer-managed encryption.\n\n@since 2.55.0 This new api is in preview and is subject to breaking changes."}
+        "Restriction mode for new objects within the bucket. If `EncryptionEnforcementRestrictionMode#NOT_RESTRICTED NotRestricted` or `null`, creation\nof new objects with customer-managed encryption is allowed. If `FullyRestricted`, new objects\ncan not be created using customer-managed encryption.\n\n@since 2.55.0 This new api is in preview and is subject to breaking changes."}
      [:enum {:closed true} "NotRestricted" "FullyRestricted"]]]])
 
 (defn
@@ -893,7 +878,7 @@
       :optional true} :OffsetDateTime]
     [:restrictionMode
      {:doc
-        "Restriction mode for new objects within the bucket. If {@link\nEncryptionEnforcementRestrictionMode#NOT_RESTRICTED NotRestricted} or {@code null}, creation\nof new objects with customer-supplied encryption is allowed. If `FullyRestricted`, new\nobjects can not be created using customer-supplied encryption.\n\n@since 2.55.0 This new api is in preview and is subject to breaking changes."}
+        "Restriction mode for new objects within the bucket. If `EncryptionEnforcementRestrictionMode#NOT_RESTRICTED NotRestricted` or `null`, creation\nof new objects with customer-supplied encryption is allowed. If `FullyRestricted`, new\nobjects can not be created using customer-supplied encryption.\n\n@since 2.55.0 This new api is in preview and is subject to breaking changes."}
      [:enum {:closed true} "NotRestricted" "FullyRestricted"]]]])
 
 (def EncryptionEnforcementRestrictionMode-schema
@@ -1085,199 +1070,192 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "Google Storage bucket metadata;\n\n@see <a href=\"https://cloud.google.com/storage/docs/concepts-techniques#concepts\">Concepts and\n    Terminology</a>",
+    :doc "Google Storage bucket metadata;",
     :gcp/category :accessor-with-builder,
-    :gcp/key :gcp.storage/BucketInfo}
+    :gcp/key :gcp.storage/BucketInfo,
+    :gcp/see
+      ["https://cloud.google.com/storage/docs/concepts-techniques#concepts"]}
    [:acl
     {:optional true,
-     :getter-doc
-       "Returns the bucket's access control configuration.\n\n@see <a href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>",
-     :setter-doc
-       "Sets the bucket's access control configuration.\n\n@see <a\n    href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>"}
+     :doc "Returns the bucket's access control configuration.",
+     :gcp/see
+       ["https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists"]}
     [:sequential {:min 1, :gen/max 2} :gcp.storage/Acl]]
-   [:autoclass
-    {:optional true,
-     :getter-doc "Returns the Autoclass configuration",
-     :setter-doc nil} [:ref :gcp.storage/BucketInfo.Autoclass]]
+   [:autoclass {:optional true, :doc "Returns the Autoclass configuration"}
+    [:ref :gcp.storage/BucketInfo.Autoclass]]
    [:cors
     {:optional true,
-     :getter-doc
-       "Returns the bucket's Cross-Origin Resource Sharing (CORS) configuration.\n\n@see <a href=\"https://cloud.google.com/storage/docs/cross-origin\">Cross-Origin Resource Sharing\n    (CORS)</a>",
-     :setter-doc
-       "Sets the bucket's Cross-Origin Resource Sharing (CORS) configuration.\n\n@see <a href=\"https://cloud.google.com/storage/docs/cross-origin\">Cross-Origin Resource\n    Sharing (CORS)</a>"}
+     :doc
+       "Returns the bucket's Cross-Origin Resource Sharing (CORS) configuration.",
+     :gcp/see ["https://cloud.google.com/storage/docs/cross-origin"]}
     [:sequential {:min 1, :gen/max 2} :gcp.storage/Cors]]
    [:createTime {:optional true, :read-only? true} :OffsetDateTime]
    [:customPlacementConfig
-    {:optional true,
-     :getter-doc "Returns the Custom Placement Configuration",
-     :setter-doc nil} [:ref :gcp.storage/BucketInfo.CustomPlacementConfig]]
+    {:optional true, :doc "Returns the Custom Placement Configuration"}
+    [:ref :gcp.storage/BucketInfo.CustomPlacementConfig]]
    [:customerManagedEncryptionEnforcementConfig
     {:optional true,
-     :setter-doc
+     :doc
        "@since 2.55.0 This new api is in preview and is subject to breaking changes."}
     [:ref :gcp.storage/BucketInfo.CustomerManagedEncryptionEnforcementConfig]]
    [:customerSuppliedEncryptionEnforcementConfig
     {:optional true,
-     :setter-doc
+     :doc
        "@since 2.55.0 This new api is in preview and is subject to breaking changes."}
     [:ref :gcp.storage/BucketInfo.CustomerSuppliedEncryptionEnforcementConfig]]
    [:defaultAcl
     {:optional true,
-     :getter-doc
-       "Returns the default access control configuration for this bucket's blobs.\n\n@see <a href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>",
+     :doc
+       "Returns the default access control configuration for this bucket's blobs.",
      :setter-doc
-       "Sets the default access control configuration to apply to bucket's blobs when no other\nconfiguration is specified.\n\n@see <a\n    href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>"}
+       "Sets the default access control configuration to apply to bucket's blobs when no other\nconfiguration is specified.",
+     :gcp/see
+       ["https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists"]}
     [:sequential {:min 1, :gen/max 2} :gcp.storage/Acl]]
    [:defaultEventBasedHold
     {:optional true,
-     :getter-doc
-       "Returns a {@code Boolean} with either {@code true}, {@code null} and in certain cases {@code\nfalse}.\n\n<p>Case 1: {@code true} the field {@link\ncom.google.cloud.storage.Storage.BucketField#DEFAULT_EVENT_BASED_HOLD} is selected in a {@link\nStorage#get(String, Storage.BucketGetOption...)} and default event-based hold for the bucket is\nenabled.\n\n<p>Case 2.1: {@code null} the field {@link\ncom.google.cloud.storage.Storage.BucketField#DEFAULT_EVENT_BASED_HOLD} is selected in a {@link\nStorage#get(String, Storage.BucketGetOption...)}, but default event-based hold for the bucket\nis not enabled. This case can be considered implicitly {@code false}.\n\n<p>Case 2.2: {@code null} the field {@link\ncom.google.cloud.storage.Storage.BucketField#DEFAULT_EVENT_BASED_HOLD} is not selected in a\n{@link Storage#get(String, Storage.BucketGetOption...)}, and the state for this field is\nunknown.\n\n<p>Case 3: {@code false} default event-based hold is explicitly set to false using in a {@link\nBuilder#setDefaultEventBasedHold(Boolean)} client side for a follow-up request e.g. {@link\nStorage#update(BucketInfo, Storage.BucketTargetOption...)} in which case the value of default\nevent-based hold will remain {@code false} for the given instance.",
-     :setter-doc "Sets the default event-based hold for this bucket."} :boolean]
+     :doc
+       "Returns a `Boolean` with either `true`, `null` and in certain cases `false`.\n\nCase 1: `true` the field `com.google.cloud.storage.Storage.BucketField#DEFAULT_EVENT_BASED_HOLD` is selected in a `Storage#get(String, Storage.BucketGetOption...)` and default event-based hold for the bucket is\nenabled.\n\nCase 2.1: `null` the field `com.google.cloud.storage.Storage.BucketField#DEFAULT_EVENT_BASED_HOLD` is selected in a `Storage#get(String, Storage.BucketGetOption...)`, but default event-based hold for the bucket\nis not enabled. This case can be considered implicitly `false`.\n\nCase 2.2: `null` the field `com.google.cloud.storage.Storage.BucketField#DEFAULT_EVENT_BASED_HOLD` is not selected in a\n`Storage#get(String, Storage.BucketGetOption...)`, and the state for this field is\nunknown.\n\nCase 3: `false` default event-based hold is explicitly set to false using in a `Builder#setDefaultEventBasedHold(Boolean)` client side for a follow-up request e.g. `Storage#update(BucketInfo, Storage.BucketTargetOption...)` in which case the value of default\nevent-based hold will remain `false` for the given instance."}
+    :boolean]
    [:defaultKmsKeyName
     {:optional true,
-     :getter-doc
-       "Returns the default Cloud KMS key to be applied to newly inserted objects in this bucket.",
-     :setter-doc "Sets the default Cloud KMS key name for this bucket."}
+     :doc
+       "Returns the default Cloud KMS key to be applied to newly inserted objects in this bucket."}
     [:string {:min 1, :gen/max 1}]]
    [:etag
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns HTTP 1.1 Entity tag for the bucket.\n\n@see <a href=\"http://tools.ietf.org/html/rfc2616#section-3.11\">Entity Tags</a>"}
+     :doc "Returns HTTP 1.1 Entity tag for the bucket.",
+     :gcp/see ["http://tools.ietf.org/html/rfc2616#section-3.11"]}
     [:string {:min 1, :gen/max 1}]]
    [:generatedId
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the service-generated id for the bucket."}
+     :doc "Returns the service-generated id for the bucket."}
     [:string {:min 1, :gen/max 1}]]
    [:googleManagedEncryptionEnforcementConfig
     {:optional true,
-     :setter-doc
+     :doc
        "@since 2.55.0 This new api is in preview and is subject to breaking changes."}
     [:ref :gcp.storage/BucketInfo.GoogleManagedEncryptionEnforcementConfig]]
    [:hierarchicalNamespace
     {:optional true,
-     :getter-doc "Returns the Hierarchical Namespace (Folders) Configuration",
-     :setter-doc nil} [:ref :gcp.storage/BucketInfo.HierarchicalNamespace]]
+     :doc "Returns the Hierarchical Namespace (Folders) Configuration"}
+    [:ref :gcp.storage/BucketInfo.HierarchicalNamespace]]
    [:iamConfiguration
     {:optional true,
-     :getter-doc "Returns the IAM configuration",
-     :setter-doc
-       "Sets the IamConfiguration to specify whether IAM access should be enabled.\n\n@see <a href=\"https://cloud.google.com/storage/docs/bucket-policy-only\">Bucket Policy\n    Only</a>"}
+     :doc
+       "Sets the IamConfiguration to specify whether IAM access should be enabled.",
+     :gcp/see ["https://cloud.google.com/storage/docs/bucket-policy-only"]}
     [:ref :gcp.storage/BucketInfo.IamConfiguration]]
    [:indexPage
     {:optional true,
-     :getter-doc
+     :doc
        "Returns bucket's website index page. Behaves as the bucket's directory index where missing\nblobs are treated as potential directories.",
      :setter-doc
        "Sets the bucket's website index page. Behaves as the bucket's directory index where missing\nblobs are treated as potential directories."}
     [:string {:min 1, :gen/max 1}]]
-   [:ipFilter
-    {:optional true, :getter-doc "@since 2.54.0", :setter-doc "@since 2.54.0"}
+   [:ipFilter {:optional true, :doc "@since 2.54.0"}
     [:ref :gcp.storage/BucketInfo.IpFilter]]
    [:labels
     {:optional true,
-     :getter-doc "Returns the labels for this bucket.",
+     :doc "Returns the labels for this bucket.",
      :setter-doc "Sets the label of this bucket."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:lifecycleRules
     {:optional true,
-     :setter-doc
-       "Sets the bucket's lifecycle configuration as a number of lifecycle rules, consisting of an\naction and a condition.\n\n@see <a href=\"https://cloud.google.com/storage/docs/lifecycle\">Object Lifecycle\n    Management</a>"}
+     :doc
+       "Sets the bucket's lifecycle configuration as a number of lifecycle rules, consisting of an\naction and a condition.",
+     :gcp/see ["https://cloud.google.com/storage/docs/lifecycle"]}
     [:sequential {:min 1, :gen/max 2}
      [:ref :gcp.storage/BucketInfo.LifecycleRule]]]
    [:location
     {:optional true,
-     :getter-doc
-       "Returns the bucket's location. Data for blobs in the bucket resides in physical storage within\nthis region or regions. If specifying more than one region `customPlacementConfig` should be\nset in conjunction.\n\n@see <a href=\"https://cloud.google.com/storage/docs/bucket-locations\">Bucket Locations</a>",
+     :doc
+       "Returns the bucket's location. Data for blobs in the bucket resides in physical storage within\nthis region or regions. If specifying more than one region `customPlacementConfig` should be\nset in conjunction.",
      :setter-doc
-       "Sets the bucket's location. Data for blobs in the bucket resides in physical storage within\nthis region or regions. A list of supported values is available <a\nhref=\"https://cloud.google.com/storage/docs/bucket-locations\">here</a>."}
+       "Sets the bucket's location. Data for blobs in the bucket resides in physical storage within\nthis region or regions. A list of supported values is available here (https://cloud.google.com/storage/docs/bucket-locations).",
+     :gcp/see ["https://cloud.google.com/storage/docs/bucket-locations"]}
     [:string {:min 1, :gen/max 1}]]
    [:locationType
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the bucket's locationType.\n\n@see <a href=\"https://cloud.google.com/storage/docs/bucket-locations\">Bucket LocationType</a>"}
+     :doc "Returns the bucket's locationType.",
+     :gcp/see ["https://cloud.google.com/storage/docs/bucket-locations"]}
     [:string {:min 1, :gen/max 1}]]
-   [:logging
-    {:optional true, :getter-doc "Returns the Logging", :setter-doc nil}
+   [:logging {:optional true, :doc "Returns the Logging"}
     [:ref :gcp.storage/BucketInfo.Logging]]
    [:metageneration
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the metadata generation of this bucket."} :i64]
-   [:name {:getter-doc "Returns the bucket's name."}
-    [:string {:min 1, :gen/max 1}]]
+     :doc "Returns the metadata generation of this bucket."} :i64]
+   [:name {:doc "Returns the bucket's name."} [:string {:min 1, :gen/max 1}]]
    [:notFoundPage
     {:optional true,
-     :getter-doc
-       "Returns the custom object to return when a requested resource is not found.",
-     :setter-doc
-       "Sets the custom object to return when a requested resource is not found."}
+     :doc
+       "Returns the custom object to return when a requested resource is not found."}
     [:string {:min 1, :gen/max 1}]]
    [:objectRetention
     {:optional true,
      :read-only? true,
-     :getter-doc "returns the Object Retention configuration"}
+     :doc "returns the Object Retention configuration"}
     [:ref :gcp.storage/BucketInfo.ObjectRetention]]
    [:owner
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns the bucket's owner. This is always the project team's owner group."}
     :gcp.storage/Acl.Entity]
    [:project
     {:optional true,
      :read-only? true,
-     :getter-doc "The project number of the project the bucket belongs to"}
-    :bigint]
+     :doc "The project number of the project the bucket belongs to"} :bigint]
    [:requesterPays
     {:optional true,
-     :getter-doc
-       "Returns a {@code Boolean} with either {@code true}, {@code false}, and in a specific case\n{@code null}.\n\n<p>Case 1: {@code true} the field {@link com.google.cloud.storage.Storage.BucketField#BILLING}\nis selected in a {@link Storage#get(String, Storage.BucketGetOption...)} and requester pays for\nthe bucket is enabled.\n\n<p>Case 2: {@code false} the field {@link com.google.cloud.storage.Storage.BucketField#BILLING}\nin a {@link Storage#get(String, Storage.BucketGetOption...)} is selected and requester pays for\nthe bucket is disable.\n\n<p>Case 3: {@code null} the field {@link com.google.cloud.storage.Storage.BucketField#BILLING}\nin a {@link Storage#get(String, Storage.BucketGetOption...)} is not selected, the value is\nunknown.",
+     :doc
+       "Returns a `Boolean` with either `true`, `false`, and in a specific case\n`null`.\n\nCase 1: `true` the field `com.google.cloud.storage.Storage.BucketField#BILLING`\nis selected in a `Storage#get(String, Storage.BucketGetOption...)` and requester pays for\nthe bucket is enabled.\n\nCase 2: `false` the field `com.google.cloud.storage.Storage.BucketField#BILLING`\nin a `Storage#get(String, Storage.BucketGetOption...)` is selected and requester pays for\nthe bucket is disable.\n\nCase 3: `null` the field `com.google.cloud.storage.Storage.BucketField#BILLING`\nin a `Storage#get(String, Storage.BucketGetOption...)` is not selected, the value is\nunknown.",
      :setter-doc
        "Sets whether a user accessing the bucket or an object it contains should assume the transit\ncosts related to the access."}
     :boolean]
    [:retentionEffectiveTime
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns the retention effective time a policy took effect if a retention policy is defined."}
     :OffsetDateTime]
    [:retentionPeriod
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the retention policy retention period."} :Duration]
+     :doc "Returns the retention policy retention period."} :Duration]
    [:retentionPolicyIsLocked
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns a {@code Boolean} with either {@code true} or {@code null}.\n\n<p>Case 1: {@code true} the field {@link\ncom.google.cloud.storage.Storage.BucketField#RETENTION_POLICY} is selected in a {@link\nStorage#get(String, Storage.BucketGetOption...)} and retention policy for the bucket is locked.\n\n<p>Case 2.1: {@code null} the field {@link\ncom.google.cloud.storage.Storage.BucketField#RETENTION_POLICY} is selected in a {@link\nStorage#get(String, Storage.BucketGetOption...)}, but retention policy for the bucket is not\nlocked. This case can be considered implicitly {@code false}.\n\n<p>Case 2.2: {@code null} the field {@link\ncom.google.cloud.storage.Storage.BucketField#RETENTION_POLICY} is not selected in a {@link\nStorage#get(String, Storage.BucketGetOption...)}, and the state for this field is unknown."}
+     :doc
+       "Returns a `Boolean` with either `true` or `null`.\n\nCase 1: `true` the field `com.google.cloud.storage.Storage.BucketField#RETENTION_POLICY` is selected in a `Storage#get(String, Storage.BucketGetOption...)` and retention policy for the bucket is locked.\n\nCase 2.1: `null` the field `com.google.cloud.storage.Storage.BucketField#RETENTION_POLICY` is selected in a `Storage#get(String, Storage.BucketGetOption...)`, but retention policy for the bucket is not\nlocked. This case can be considered implicitly `false`.\n\nCase 2.2: `null` the field `com.google.cloud.storage.Storage.BucketField#RETENTION_POLICY` is not selected in a `Storage#get(String, Storage.BucketGetOption...)`, and the state for this field is unknown."}
     :boolean]
    [:rpo
     {:optional true,
-     :getter-doc
-       "Returns the bucket's recovery point objective (RPO). This defines how quickly data is\nreplicated between regions in a dual-region bucket. Not defined for single-region buckets.\n\n@see <a href=\"https://cloud.google.com/storage/docs/turbo-replication\">Turbo Replication\"</a>",
+     :doc
+       "Returns the bucket's recovery point objective (RPO). This defines how quickly data is\nreplicated between regions in a dual-region bucket. Not defined for single-region buckets.",
      :setter-doc
-       "Sets the bucket's Recovery Point Objective (RPO). This can only be set for a dual-region\nbucket, and determines the speed at which data will be replicated between regions. See the\n{@code Rpo} class for supported values, and <a\nhref=\"https://cloud.google.com/storage/docs/turbo-replication\">here</a> for additional\ndetails."}
+       "Sets the bucket's Recovery Point Objective (RPO). This can only be set for a dual-region\nbucket, and determines the speed at which data will be replicated between regions. See the\n`Rpo` class for supported values, and here (https://cloud.google.com/storage/docs/turbo-replication) for additional\ndetails.",
+     :gcp/see ["https://cloud.google.com/storage/docs/turbo-replication"]}
     [:enum {:closed true} "DEFAULT" "ASYNC_TURBO"]]
    [:selfLink
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the URI of this bucket as a string."}
+     :doc "Returns the URI of this bucket as a string."}
     [:string {:min 1, :gen/max 1}]]
-   [:softDeletePolicy
-    {:optional true,
-     :getter-doc "returns the Soft Delete policy",
-     :setter-doc nil} [:ref :gcp.storage/BucketInfo.SoftDeletePolicy]]
+   [:softDeletePolicy {:optional true, :doc "returns the Soft Delete policy"}
+    [:ref :gcp.storage/BucketInfo.SoftDeletePolicy]]
    [:storageClass
     {:optional true,
-     :getter-doc
-       "Returns the bucket's storage class. This defines how blobs in the bucket are stored and\ndetermines the SLA and the cost of storage.\n\n@see <a href=\"https://cloud.google.com/storage/docs/storage-classes\">Storage Classes</a>",
+     :doc
+       "Returns the bucket's storage class. This defines how blobs in the bucket are stored and\ndetermines the SLA and the cost of storage.",
      :setter-doc
-       "Sets the bucket's storage class. This defines how blobs in the bucket are stored and\ndetermines the SLA and the cost of storage. A list of supported values is available <a\nhref=\"https://cloud.google.com/storage/docs/storage-classes\">here</a>."}
+       "Sets the bucket's storage class. This defines how blobs in the bucket are stored and\ndetermines the SLA and the cost of storage. A list of supported values is available here (https://cloud.google.com/storage/docs/storage-classes).",
+     :gcp/see ["https://cloud.google.com/storage/docs/storage-classes"]}
     [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE"
      "STANDARD_ENTERPRISE" "LR_STANDARD_ENTERPRISE"
      "STANDARD_FLEXBACKUP_ENTERPRISE" "REGIONAL" "MULTI_REGIONAL"
@@ -1285,13 +1263,13 @@
    [:unreachable
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns a {@code Boolean} with {@code true} if the bucket is unreachable, else {@code null}\n\n<p>A bucket may be unreachable if the region in which it resides is experiencing an outage or\nif there are other temporary access issues."}
+     :doc
+       "Returns a `Boolean` with `true` if the bucket is unreachable, else `null`\n\nA bucket may be unreachable if the region in which it resides is experiencing an outage or\nif there are other temporary access issues."}
     :boolean] [:updateTime {:optional true, :read-only? true} :OffsetDateTime]
    [:versioningEnabled
     {:optional true,
-     :getter-doc
-       "Returns a {@code Boolean} with either {@code true}, {@code null} and in certain cases {@code\nfalse}.\n\n<p>Case 1: {@code true} the field {@link\ncom.google.cloud.storage.Storage.BucketField#VERSIONING} is selected in a {@link\nStorage#get(String, Storage.BucketGetOption...)} and versions for the bucket is enabled.\n\n<p>Case 2.1: {@code null} the field {@link\ncom.google.cloud.storage.Storage.BucketField#VERSIONING} is selected in a {@link\nStorage#get(String, Storage.BucketGetOption...)}, but versions for the bucket is not enabled.\nThis case can be considered implicitly {@code false}.\n\n<p>Case 2.2: {@code null} the field {@link\ncom.google.cloud.storage.Storage.BucketField#VERSIONING} is not selected in a {@link\nStorage#get(String, Storage.BucketGetOption...)}, and the state for this field is unknown.\n\n<p>Case 3: {@code false} versions is explicitly set to false client side for a follow-up\nrequest for example {@link Storage#update(BucketInfo, Storage.BucketTargetOption...)} in which\ncase the value of versions will remain {@code false} for for the given instance.",
+     :doc
+       "Returns a `Boolean` with either `true`, `null` and in certain cases `false`.\n\nCase 1: `true` the field `com.google.cloud.storage.Storage.BucketField#VERSIONING` is selected in a `Storage#get(String, Storage.BucketGetOption...)` and versions for the bucket is enabled.\n\nCase 2.1: `null` the field `com.google.cloud.storage.Storage.BucketField#VERSIONING` is selected in a `Storage#get(String, Storage.BucketGetOption...)`, but versions for the bucket is not enabled.\nThis case can be considered implicitly `false`.\n\nCase 2.2: `null` the field `com.google.cloud.storage.Storage.BucketField#VERSIONING` is not selected in a `Storage#get(String, Storage.BucketGetOption...)`, and the state for this field is unknown.\n\nCase 3: `false` versions is explicitly set to false client side for a follow-up\nrequest for example `Storage#update(BucketInfo, Storage.BucketTargetOption...)` in which\ncase the value of versions will remain `false` for for the given instance.",
      :setter-doc
        "Sets whether versioning should be enabled for this bucket. When set to true, versioning is\nfully enabled."}
     :boolean]])

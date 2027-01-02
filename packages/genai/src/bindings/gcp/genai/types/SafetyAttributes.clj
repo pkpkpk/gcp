@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.SafetyAttributes"
    :gcp.dev/certification
-     {:base-seed 1798637225196
+     {:base-seed 1798842844363
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225196 :standard 1798637225197 :stress 1798637225198}
+        {:smoke 1798842844363 :standard 1798842844364 :stress 1798842844365}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.215572851Z"}}
+      :timestamp "2027-01-01T22:34:04.382395457Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types SafetyAttributes SafetyAttributes$Builder]))
@@ -54,21 +54,15 @@
     :gcp/key :gcp.genai.types/SafetyAttributes}
    [:categories
     {:optional true,
-     :getter-doc "List of RAI categories.",
-     :setter-doc
-       "Setter for categories.\n\n<p>categories: List of RAI categories."}
+     :doc "Setter for categories.\n\ncategories: List of RAI categories."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:contentType
     {:optional true,
-     :getter-doc "Internal use only.",
-     :setter-doc
-       "Setter for contentType.\n\n<p>contentType: Internal use only."}
+     :doc "Setter for contentType.\n\ncontentType: Internal use only."}
     [:string {:min 1, :gen/max 1}]]
    [:scores
     {:optional true,
-     :getter-doc "List of scores of each categories.",
-     :setter-doc
-       "Setter for scores.\n\n<p>scores: List of scores of each categories."}
+     :doc "Setter for scores.\n\nscores: List of scores of each categories."}
     [:sequential {:min 1, :gen/max 2} :f32]]])
 
 (global/include-registry! "gcp.genai.types.SafetyAttributes"

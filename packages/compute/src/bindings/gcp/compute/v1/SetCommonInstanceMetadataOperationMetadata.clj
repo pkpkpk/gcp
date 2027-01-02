@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.SetCommonInstanceMetadataOperationMetadata
   {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.SetCommonInstanceMetadataOperationMetadata}"
+     "Protobuf type `google.cloud.compute.v1.SetCommonInstanceMetadataOperationMetadata`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.SetCommonInstanceMetadataOperationMetadata"
    :gcp.dev/certification
-     {:base-seed 1798810101735
+     {:base-seed 1798842828225
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810101735 :standard 1798810101736 :stress 1798810101737}
+        {:smoke 1798842828225 :standard 1798842828226 :stress 1798842828227}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:21.752055098Z"}}
+      :timestamp "2027-01-01T22:33:48.239236147Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? some?
                    when])
@@ -63,22 +63,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.SetCommonInstanceMetadataOperationMetadata}",
+      "Protobuf type `google.cloud.compute.v1.SetCommonInstanceMetadataOperationMetadata`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/SetCommonInstanceMetadataOperationMetadata}
    [:clientOperationId
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] The client operation id.\n</pre>\n\n<code>optional string client_operation_id = 297240295;</code>\n\n@return The clientOperationId.",
-     :setter-doc
-       "<pre>\n[Output Only] The client operation id.\n</pre>\n\n<code>optional string client_operation_id = 297240295;</code>\n\n@param value The clientOperationId to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] The client operation id.\n\n`optional string client_operation_id = 297240295;`"}
     [:string {:gen/max 1}]]
    [:perLocationOperations
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Status information per location (location name is key).\nExample key: zones/us-central1-a\n</pre>\n\n<code>\nmap&lt;string, .google.cloud.compute.v1.SetCommonInstanceMetadataOperationMetadataPerLocationOperationInfo&gt; per_location_operations = 408987796;\n</code>",
-     :setter-doc
-       "<pre>\n[Output Only] Status information per location (location name is key).\nExample key: zones/us-central1-a\n</pre>\n\n<code>\nmap&lt;string, .google.cloud.compute.v1.SetCommonInstanceMetadataOperationMetadataPerLocationOperationInfo&gt; per_location_operations = 408987796;\n</code>"}
+     :doc
+       "[Output Only] Status information per location (location name is key).\nExample key: zones/us-central1-a\n\n`map<string, .google.cloud.compute.v1.SetCommonInstanceMetadataOperationMetadataPerLocationOperationInfo> per_location_operations = 408987796;`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      :gcp.compute.v1/SetCommonInstanceMetadataOperationMetadataPerLocationOperationInfo]]])
 

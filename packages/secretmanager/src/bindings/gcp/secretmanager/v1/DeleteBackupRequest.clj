@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager.v1.DeleteBackupRequest
   {:doc
-     "<pre>\nRequest message for\n[SecretOperationsService.DeleteBackup][google.cloud.secretmanager.v1.SecretOperationsService.DeleteBackup].\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.DeleteBackupRequest}"
+     "Request message for\n[SecretOperationsService.DeleteBackup][google.cloud.secretmanager.v1.SecretOperationsService.DeleteBackup].\n\nProtobuf type `google.cloud.secretmanager.v1.DeleteBackupRequest`"
    :file-git-sha "57129235c894855b12d94a2ea15539e924ce7ad5"
    :fqcn "com.google.cloud.secretmanager.v1.DeleteBackupRequest"
    :gcp.dev/certification
-     {:base-seed 1798637266591
+     {:base-seed 1798842895350
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798637266591 :standard 1798637266592 :stress 1798637266593}
+        {:smoke 1798842895350 :standard 1798842895351 :stress 1798842895352}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:46.594910875Z"}}
+      :timestamp "2027-01-01T22:34:55.354577680Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -42,21 +42,17 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for\n[SecretOperationsService.DeleteBackup][google.cloud.secretmanager.v1.SecretOperationsService.DeleteBackup].\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.DeleteBackupRequest}",
+      "Request message for\n[SecretOperationsService.DeleteBackup][google.cloud.secretmanager.v1.SecretOperationsService.DeleteBackup].\n\nProtobuf type `google.cloud.secretmanager.v1.DeleteBackupRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.secretmanager.v1/DeleteBackupRequest}
    [:etag
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. If set, the request will only succeed if it matches the etag of\nthe currently stored [Backup][google.cloud.secretmanager.v1.Backup].\n</pre>\n\n<code>string etag = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The etag.",
-     :setter-doc
-       "<pre>\nOptional. If set, the request will only succeed if it matches the etag of\nthe currently stored [Backup][google.cloud.secretmanager.v1.Backup].\n</pre>\n\n<code>string etag = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The etag to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. If set, the request will only succeed if it matches the etag of\nthe currently stored [Backup][google.cloud.secretmanager.v1.Backup].\n\n`string etag = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:name
-    {:getter-doc
-       "<pre>\nRequired. The resource name of the\n[Backup][google.cloud.secretmanager.v1.Backup] to delete, in the format\n`projects/{project}/locations/{location}/backups/{backup}`.\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nRequired. The resource name of the\n[Backup][google.cloud.secretmanager.v1.Backup] to delete, in the format\n`projects/{project}/locations/{location}/backups/{backup}`.\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The resource name of the\n[Backup][google.cloud.secretmanager.v1.Backup] to delete, in the format\n`projects/{project}/locations/{location}/backups/{backup}`.\n\n`string name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.secretmanager.v1.DeleteBackupRequest"

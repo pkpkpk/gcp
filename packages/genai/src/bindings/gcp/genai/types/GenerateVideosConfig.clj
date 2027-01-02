@@ -4,13 +4,13 @@
    :file-git-sha "e089fcb3d99a03cc1ecb7786b8ef58966c25ac4d"
    :fqcn "com.google.genai.types.GenerateVideosConfig"
    :gcp.dev/certification
-     {:base-seed 1798637247234
+     {:base-seed 1798842869864
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637247234 :standard 1798637247235 :stress 1798637247236}
+        {:smoke 1798842869864 :standard 1798842869865 :stress 1798842869866}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:27.306002209Z"}}
+      :timestamp "2027-01-01T22:34:29.938210520Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let mapv seq
                    simple-keyword? some? when])
@@ -172,134 +172,103 @@
     :gcp/key :gcp.genai.types/GenerateVideosConfig}
    [:aspectRatio
     {:optional true,
-     :getter-doc
-       "The aspect ratio for the generated video. 16:9 (landscape) and 9:16 (portrait) are supported.",
-     :setter-doc
-       "Setter for aspectRatio.\n\n<p>aspectRatio: The aspect ratio for the generated video. 16:9 (landscape) and 9:16\n(portrait) are supported."}
+     :doc
+       "Setter for aspectRatio.\n\naspectRatio: The aspect ratio for the generated video. 16:9 (landscape) and 9:16\n(portrait) are supported."}
     [:string {:min 1, :gen/max 1}]]
    [:compressionQuality
     {:optional true,
-     :getter-doc "Compression quality of the generated videos.",
-     :setter-doc
-       "Setter for compressionQuality.\n\n<p>compressionQuality: Compression quality of the generated videos."}
+     :doc
+       "Setter for compressionQuality.\n\ncompressionQuality: Compression quality of the generated videos."}
     :gcp.genai.types/VideoCompressionQuality]
    [:durationSeconds
     {:optional true,
-     :getter-doc "Duration of the clip for video generation in seconds.",
-     :setter-doc
-       "Setter for durationSeconds.\n\n<p>durationSeconds: Duration of the clip for video generation in seconds."}
+     :doc
+       "Setter for durationSeconds.\n\ndurationSeconds: Duration of the clip for video generation in seconds."}
     :i32]
    [:enhancePrompt
     {:optional true,
-     :getter-doc "Whether to use the prompt rewriting logic.",
-     :setter-doc
-       "Setter for enhancePrompt.\n\n<p>enhancePrompt: Whether to use the prompt rewriting logic."}
+     :doc
+       "Setter for enhancePrompt.\n\nenhancePrompt: Whether to use the prompt rewriting logic."}
     :boolean]
    [:fps
     {:optional true,
-     :getter-doc "Frames per second for video generation.",
-     :setter-doc
-       "Setter for fps.\n\n<p>fps: Frames per second for video generation."}
+     :doc "Setter for fps.\n\nfps: Frames per second for video generation."}
     :i32]
    [:generateAudio
     {:optional true,
-     :getter-doc "Whether to generate audio along with the video.",
-     :setter-doc
-       "Setter for generateAudio.\n\n<p>generateAudio: Whether to generate audio along with the video."}
+     :doc
+       "Setter for generateAudio.\n\ngenerateAudio: Whether to generate audio along with the video."}
     :boolean]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]
    [:labels
     {:optional true,
-     :getter-doc "User specified labels to track billing usage.",
-     :setter-doc
-       "Setter for labels.\n\n<p>labels: User specified labels to track billing usage."}
+     :doc
+       "Setter for labels.\n\nlabels: User specified labels to track billing usage."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:lastFrame
     {:optional true,
-     :getter-doc
-       "Image to use as the last frame of generated videos. Only supported for image to video use\ncases.",
-     :setter-doc
-       "Setter for lastFrame.\n\n<p>lastFrame: Image to use as the last frame of generated videos. Only supported for image to\nvideo use cases."}
+     :doc
+       "Setter for lastFrame.\n\nlastFrame: Image to use as the last frame of generated videos. Only supported for image to\nvideo use cases."}
     :gcp.genai.types/Image]
    [:mask
     {:optional true,
-     :getter-doc "The mask to use for generating videos.",
-     :setter-doc
-       "Setter for mask.\n\n<p>mask: The mask to use for generating videos."}
+     :doc "Setter for mask.\n\nmask: The mask to use for generating videos."}
     :gcp.genai.types/VideoGenerationMask]
    [:negativePrompt
     {:optional true,
-     :getter-doc
-       "Explicitly state what should not be included in the generated videos.",
-     :setter-doc
-       "Setter for negativePrompt.\n\n<p>negativePrompt: Explicitly state what should not be included in the generated videos."}
+     :doc
+       "Setter for negativePrompt.\n\nnegativePrompt: Explicitly state what should not be included in the generated videos."}
     [:string {:min 1, :gen/max 1}]]
    [:numberOfVideos
     {:optional true,
-     :getter-doc "Number of output videos.",
-     :setter-doc
-       "Setter for numberOfVideos.\n\n<p>numberOfVideos: Number of output videos."}
+     :doc
+       "Setter for numberOfVideos.\n\nnumberOfVideos: Number of output videos."}
     :i32]
    [:outputGcsUri
     {:optional true,
-     :getter-doc "The gcs bucket where to save the generated videos.",
-     :setter-doc
-       "Setter for outputGcsUri.\n\n<p>outputGcsUri: The gcs bucket where to save the generated videos."}
+     :doc
+       "Setter for outputGcsUri.\n\noutputGcsUri: The gcs bucket where to save the generated videos."}
     [:string {:min 1, :gen/max 1}]]
    [:personGeneration
     {:optional true,
-     :getter-doc
-       "Whether allow to generate person videos, and restrict to specific ages. Supported values are:\ndont_allow, allow_adult.",
-     :setter-doc
-       "Setter for personGeneration.\n\n<p>personGeneration: Whether allow to generate person videos, and restrict to specific ages.\nSupported values are: dont_allow, allow_adult."}
+     :doc
+       "Setter for personGeneration.\n\npersonGeneration: Whether allow to generate person videos, and restrict to specific ages.\nSupported values are: dont_allow, allow_adult."}
     [:string {:min 1, :gen/max 1}]]
    [:pubsubTopic
     {:optional true,
-     :getter-doc
-       "The pubsub topic where to publish the video generation progress.",
-     :setter-doc
-       "Setter for pubsubTopic.\n\n<p>pubsubTopic: The pubsub topic where to publish the video generation progress."}
+     :doc
+       "Setter for pubsubTopic.\n\npubsubTopic: The pubsub topic where to publish the video generation progress."}
     [:string {:min 1, :gen/max 1}]]
    [:referenceImages
     {:optional true,
-     :getter-doc
-       "The images to use as the references to generate the videos. If this field is provided, the text\nprompt field must also be provided. The image, video, or last_frame field are not supported.\nEach image must be associated with a type. Veo 2 supports up to 3 asset images *or* 1 style\nimage.",
-     :setter-doc
-       "Setter for referenceImages.\n\n<p>referenceImages: The images to use as the references to generate the videos. If this field\nis provided, the text prompt field must also be provided. The image, video, or last_frame\nfield are not supported. Each image must be associated with a type. Veo 2 supports up to 3\nasset images *or* 1 style image."}
+     :doc
+       "Setter for referenceImages.\n\nreferenceImages: The images to use as the references to generate the videos. If this field\nis provided, the text prompt field must also be provided. The image, video, or last_frame\nfield are not supported. Each image must be associated with a type. Veo 2 supports up to 3\nasset images *or* 1 style image."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.types/VideoGenerationReferenceImage]]
    [:resizeMode
     {:optional true,
-     :getter-doc "Resize mode of the image input for video generation.",
-     :setter-doc
-       "Setter for resizeMode.\n\n<p>resizeMode: Resize mode of the image input for video generation."}
+     :doc
+       "Setter for resizeMode.\n\nresizeMode: Resize mode of the image input for video generation."}
     :gcp.genai.types/ImageResizeMode]
    [:resolution
     {:optional true,
-     :getter-doc
-       "The resolution for the generated video. 720p and 1080p are supported.",
-     :setter-doc
-       "Setter for resolution.\n\n<p>resolution: The resolution for the generated video. 720p and 1080p are supported."}
+     :doc
+       "Setter for resolution.\n\nresolution: The resolution for the generated video. 720p and 1080p are supported."}
     [:string {:min 1, :gen/max 1}]]
    [:seed
     {:optional true,
-     :getter-doc
-       "The RNG seed. If RNG seed is exactly same for each request with unchanged inputs, the\nprediction results will be consistent. Otherwise, a random RNG seed will be used each time to\nproduce a different result.",
-     :setter-doc
-       "Setter for seed.\n\n<p>seed: The RNG seed. If RNG seed is exactly same for each request with unchanged inputs,\nthe prediction results will be consistent. Otherwise, a random RNG seed will be used each\ntime to produce a different result."}
+     :doc
+       "Setter for seed.\n\nseed: The RNG seed. If RNG seed is exactly same for each request with unchanged inputs,\nthe prediction results will be consistent. Otherwise, a random RNG seed will be used each\ntime to produce a different result."}
     :i32]
    [:webhookConfig
     {:optional true,
-     :getter-doc
-       "Webhook configuration for receiving notifications when the video generation operation\ncompletes.",
-     :setter-doc
-       "Setter for webhookConfig.\n\n<p>webhookConfig: Webhook configuration for receiving notifications when the video generation\noperation completes."}
+     :doc
+       "Setter for webhookConfig.\n\nwebhookConfig: Webhook configuration for receiving notifications when the video generation\noperation completes."}
     :gcp.genai.types/WebhookConfig]])
 
 (global/include-registry! "gcp.genai.types.GenerateVideosConfig"

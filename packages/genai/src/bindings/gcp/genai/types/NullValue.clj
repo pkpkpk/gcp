@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.NullValue"
    :gcp.dev/certification
-     {:base-seed 1798637220946
+     {:base-seed 1798842839061
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220946 :standard 1798637220947 :stress 1798637220948}
+        {:smoke 1798842839061 :standard 1798842839062 :stress 1798842839063}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.948800894Z"}}
+      :timestamp "2027-01-01T22:33:59.063942281Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types NullValue NullValue$Known]))

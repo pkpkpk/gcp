@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.Interval"
    :gcp.dev/certification
-     {:base-seed 1798637223357
+     {:base-seed 1798842842059
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637223357 :standard 1798637223358 :stress 1798637223359}
+        {:smoke 1798842842059 :standard 1798842842060 :stress 1798842842061}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:03.362791920Z"}}
+      :timestamp "2027-01-01T22:34:02.066980141Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get instance? let some? when])
   (:require [gcp.global :as global])
@@ -58,17 +58,13 @@
     :gcp/key :gcp.genai.types/Interval}
    [:endTime
     {:optional true,
-     :getter-doc
-       "Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will\nhave to be before the end.",
-     :setter-doc
-       "Setter for endTime.\n\n<p>endTime: Optional. Exclusive end of the interval. If specified, a Timestamp matching this\ninterval will have to be before the end."}
+     :doc
+       "Setter for endTime.\n\nendTime: Optional. Exclusive end of the interval. If specified, a Timestamp matching this\ninterval will have to be before the end."}
     :inst]
    [:startTime
     {:optional true,
-     :getter-doc
-       "Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval\nwill have to be the same or after the start.",
-     :setter-doc
-       "Setter for startTime.\n\n<p>startTime: Optional. Inclusive start of the interval. If specified, a Timestamp matching\nthis interval will have to be the same or after the start."}
+     :doc
+       "Setter for startTime.\n\nstartTime: Optional. Inclusive start of the interval. If specified, a Timestamp matching\nthis interval will have to be the same or after the start."}
     :inst]])
 
 (global/include-registry! "gcp.genai.types.Interval"

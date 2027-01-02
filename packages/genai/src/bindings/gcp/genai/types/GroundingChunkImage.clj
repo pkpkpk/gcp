@@ -5,13 +5,13 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.GroundingChunkImage"
    :gcp.dev/certification
-     {:base-seed 1798637227828
+     {:base-seed 1798842847578
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637227828 :standard 1798637227829 :stress 1798637227830}
+        {:smoke 1798842847578 :standard 1798842847579 :stress 1798842847580}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:07.833285422Z"}}
+      :timestamp "2027-01-01T22:34:07.583540574Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types GroundingChunkImage
@@ -59,26 +59,22 @@
     :gcp/key :gcp.genai.types/GroundingChunkImage}
    [:domain
     {:optional true,
-     :getter-doc "The domain of the image search result page.",
-     :setter-doc
-       "Setter for domain.\n\n<p>domain: The domain of the image search result page."}
+     :doc
+       "Setter for domain.\n\ndomain: The domain of the image search result page."}
     [:string {:min 1, :gen/max 1}]]
    [:imageUri
     {:optional true,
-     :getter-doc "The URI of the image.",
-     :setter-doc "Setter for imageUri.\n\n<p>imageUri: The URI of the image."}
+     :doc "Setter for imageUri.\n\nimageUri: The URI of the image."}
     [:string {:min 1, :gen/max 1}]]
    [:sourceUri
     {:optional true,
-     :getter-doc "The URI of the image search result page.",
-     :setter-doc
-       "Setter for sourceUri.\n\n<p>sourceUri: The URI of the image search result page."}
+     :doc
+       "Setter for sourceUri.\n\nsourceUri: The URI of the image search result page."}
     [:string {:min 1, :gen/max 1}]]
    [:title
     {:optional true,
-     :getter-doc "The title of the image search result page.",
-     :setter-doc
-       "Setter for title.\n\n<p>title: The title of the image search result page."}
+     :doc
+       "Setter for title.\n\ntitle: The title of the image search result page."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.GroundingChunkImage"

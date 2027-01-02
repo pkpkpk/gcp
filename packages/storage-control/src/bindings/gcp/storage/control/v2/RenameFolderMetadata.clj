@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.RenameFolderMetadata
   {:doc
-     "<pre>\nMessage returned in the metadata field of the Operation resource for\nRenameFolder operations.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.RenameFolderMetadata}"
+     "Message returned in the metadata field of the Operation resource for\nRenameFolder operations.\n\nProtobuf type `google.storage.control.v2.RenameFolderMetadata`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.RenameFolderMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637271600
+     {:base-seed 1798842903145
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637271600 :standard 1798637271601 :stress 1798637271602}
+        {:smoke 1798842903145 :standard 1798842903146 :stress 1798842903147}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:51.606005508Z"}}
+      :timestamp "2027-01-01T22:35:03.151785805Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
@@ -57,29 +57,22 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nMessage returned in the metadata field of the Operation resource for\nRenameFolder operations.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.RenameFolderMetadata}",
+      "Message returned in the metadata field of the Operation resource for\nRenameFolder operations.\n\nProtobuf type `google.storage.control.v2.RenameFolderMetadata`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/RenameFolderMetadata}
    [:commonMetadata
     {:optional true,
-     :getter-doc
-       "<pre>\nGeneric metadata for the long running operation.\n</pre>\n\n<code>.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;</code>\n\n@return The commonMetadata.",
-     :setter-doc
-       "<pre>\nGeneric metadata for the long running operation.\n</pre>\n\n<code>.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;\n</code>"}
+     :doc
+       "Generic metadata for the long running operation.\n\n`.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;`"}
     :gcp.storage.control.v2/CommonLongRunningOperationMetadata]
    [:destinationFolderId
     {:optional true,
-     :getter-doc
-       "<pre>\nThe path of the destination folder.\n</pre>\n\n<code>string destination_folder_id = 3;</code>\n\n@return The destinationFolderId.",
-     :setter-doc
-       "<pre>\nThe path of the destination folder.\n</pre>\n\n<code>string destination_folder_id = 3;</code>\n\n@param value The destinationFolderId to set.\n@return This builder for chaining."}
+     :doc
+       "The path of the destination folder.\n\n`string destination_folder_id = 3;`"}
     [:string {:min 1, :gen/max 1}]]
    [:sourceFolderId
     {:optional true,
-     :getter-doc
-       "<pre>\nThe path of the source folder.\n</pre>\n\n<code>string source_folder_id = 2;</code>\n\n@return The sourceFolderId.",
-     :setter-doc
-       "<pre>\nThe path of the source folder.\n</pre>\n\n<code>string source_folder_id = 2;</code>\n\n@param value The sourceFolderId to set.\n@return This builder for chaining."}
+     :doc "The path of the source folder.\n\n`string source_folder_id = 2;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.storage.control.v2.RenameFolderMetadata"

@@ -4,13 +4,13 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.SearchTypes"
    :gcp.dev/certification
-     {:base-seed 1798637223431
+     {:base-seed 1798842842159
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637223431 :standard 1798637223432 :stress 1798637223433}
+        {:smoke 1798842842159 :standard 1798842842160 :stress 1798842842161}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:03.435685169Z"}}
+      :timestamp "2027-01-01T22:34:02.164985938Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ImageSearch :as ImageSearch]
             [gcp.genai.types.WebSearch :as WebSearch]
@@ -53,17 +53,13 @@
     :gcp/key :gcp.genai.types/SearchTypes}
    [:imageSearch
     {:optional true,
-     :getter-doc
-       "Optional. Setting this field enables image search. Image bytes are returned.",
-     :setter-doc
-       "Setter for imageSearch.\n\n<p>imageSearch: Optional. Setting this field enables image search. Image bytes are returned."}
+     :doc
+       "Setter for imageSearch.\n\nimageSearch: Optional. Setting this field enables image search. Image bytes are returned."}
     :gcp.genai.types/ImageSearch]
    [:webSearch
     {:optional true,
-     :getter-doc
-       "Optional. Setting this field enables web search. Only text results are returned.",
-     :setter-doc
-       "Setter for webSearch.\n\n<p>webSearch: Optional. Setting this field enables web search. Only text results are\nreturned."}
+     :doc
+       "Setter for webSearch.\n\nwebSearch: Optional. Setting this field enables web search. Only text results are\nreturned."}
     :gcp.genai.types/WebSearch]])
 
 (global/include-registry! "gcp.genai.types.SearchTypes"

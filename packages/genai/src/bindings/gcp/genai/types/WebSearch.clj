@@ -5,13 +5,13 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.WebSearch"
    :gcp.dev/certification
-     {:base-seed 1798637223397
+     {:base-seed 1798842842110
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637223397 :standard 1798637223398 :stress 1798637223399}
+        {:smoke 1798842842110 :standard 1798842842111 :stress 1798842842112}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:03.399288619Z"}}
+      :timestamp "2027-01-01T22:34:02.113374865Z"}}
   (:refer-clojure :only [cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types WebSearch WebSearch$Builder]))

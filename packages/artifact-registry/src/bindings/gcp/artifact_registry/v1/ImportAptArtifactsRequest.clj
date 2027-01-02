@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.ImportAptArtifactsRequest
   {:doc
-     "<pre>\nThe request to import new apt artifacts.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ImportAptArtifactsRequest}"
+     "The request to import new apt artifacts.\n\nProtobuf type `google.devtools.artifactregistry.v1.ImportAptArtifactsRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ImportAptArtifactsRequest"
    :gcp.dev/certification
-     {:base-seed 1798637250032
+     {:base-seed 1798842798259
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637250032 :standard 1798637250033 :stress 1798637250034}
+        {:smoke 1798842798259 :standard 1798842798260 :stress 1798842798261}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:30.056212245Z"}}
+      :timestamp "2027-01-01T22:33:18.283359179Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let not=
                    some->> some? when])
@@ -27,7 +27,6 @@
 (def SourceCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/ImportAptArtifactsRequest.SourceCase}
    "GCS_SOURCE" "SOURCE_NOT_SET"])
@@ -68,23 +67,19 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nThe request to import new apt artifacts.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ImportAptArtifactsRequest}",
+      "The request to import new apt artifacts.\n\nProtobuf type `google.devtools.artifactregistry.v1.ImportAptArtifactsRequest`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/ImportAptArtifactsRequest}
    [:map {:closed true}
     [:gcsSource
      {:optional true,
-      :getter-doc
-        "<pre>\nGoogle Cloud Storage location where input content is located.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.ImportAptArtifactsGcsSource gcs_source = 2;</code>\n\n@return The gcsSource.",
-      :setter-doc
-        "<pre>\nGoogle Cloud Storage location where input content is located.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.ImportAptArtifactsGcsSource gcs_source = 2;</code>"}
+      :doc
+        "Google Cloud Storage location where input content is located.\n\n`.google.devtools.artifactregistry.v1.ImportAptArtifactsGcsSource gcs_source = 2;`"}
      :gcp.artifact-registry.v1/ImportAptArtifactsGcsSource]
     [:parent
      {:optional true,
-      :getter-doc
-        "<pre>\nThe name of the parent resource where the artifacts will be imported.\n</pre>\n\n<code>string parent = 1;</code>\n\n@return The parent.",
-      :setter-doc
-        "<pre>\nThe name of the parent resource where the artifacts will be imported.\n</pre>\n\n<code>string parent = 1;</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+      :doc
+        "The name of the parent resource where the artifacts will be imported.\n\n`string parent = 1;`"}
      [:string {:min 1, :gen/max 1}]]]
    [:fn {:error/message "Only one of these keys may be present: #{:gcsSource}"}
     (quote (fn [m] (<= (count (filter (set (keys m)) #{:gcsSource})) 1)))]])

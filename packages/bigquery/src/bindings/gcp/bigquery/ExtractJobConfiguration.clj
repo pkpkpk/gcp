@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.ExtractJobConfiguration
   {:doc
-     "Google BigQuery extract job configuration. An extract job exports a BigQuery table to Google\nCloud Storage. The extract destination provided as URIs that point to objects in Google Cloud\nStorage. Extract job configurations have {@link JobConfiguration.Type#EXTRACT} type."
+     "Google BigQuery extract job configuration. An extract job exports a BigQuery table to Google\nCloud Storage. The extract destination provided as URIs that point to objects in Google Cloud\nStorage. Extract job configurations have `JobConfiguration.Type#EXTRACT` type."
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.ExtractJobConfiguration"
    :gcp.dev/certification
-     {:base-seed 1798637188596
+     {:base-seed 1798842810994
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637188596 :standard 1798637188597 :stress 1798637188598}
+        {:smoke 1798842810994 :standard 1798842810995 :stress 1798842810996}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:28.615586908Z"}}
+      :timestamp "2027-01-01T22:33:31.012129867Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long not= seq
                    simple-keyword? some->> some? when])
@@ -82,69 +82,60 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery extract job configuration. An extract job exports a BigQuery table to Google\nCloud Storage. The extract destination provided as URIs that point to objects in Google Cloud\nStorage. Extract job configurations have {@link JobConfiguration.Type#EXTRACT} type.",
+      "Google BigQuery extract job configuration. An extract job exports a BigQuery table to Google\nCloud Storage. The extract destination provided as URIs that point to objects in Google Cloud\nStorage. Extract job configurations have `JobConfiguration.Type#EXTRACT` type.",
     :gcp/category :variant-accessor,
     :gcp/key :gcp.bigquery/ExtractJobConfiguration} [:type [:= "EXTRACT"]]
    [:compression
     {:optional true,
-     :getter-doc "Returns the compression value of exported files.",
-     :setter-doc
-       "Sets the compression value to use for exported files. If not set exported files are not\ncompressed.\n\n<p><a\nhref=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationExtract.FIELDS.compression\">\nCompression</a>"}
+     :doc
+       "Sets the compression value to use for exported files. If not set exported files are not\ncompressed.\n\nCompression (https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationExtract.FIELDS.compression)"}
     [:string {:min 1, :gen/max 1}]]
    [:destinationUris
-    {:getter-doc
-       "Returns the list of fully-qualified Google Cloud Storage URIs where the extracted table should\nbe written.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/exporting-data#exporting_data_into_one_or_more_files\">\n    Exporting Data Into One or More Files</a>"}
+    {:doc
+       "Returns the list of fully-qualified Google Cloud Storage URIs where the extracted table should\nbe written.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/exporting-data#exporting_data_into_one_or_more_files"]}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:fieldDelimiter
     {:optional true,
-     :getter-doc
-       "Returns the delimiter used between fields in the exported data.",
-     :setter-doc
+     :doc
        "Sets the delimiter to use between fields in the exported data. By default \",\" is used."}
     [:string {:min 1, :gen/max 1}]]
    [:format
     {:optional true,
-     :getter-doc "Returns the exported files format.",
-     :setter-doc
-       "Sets the exported file format. If not set table is exported in CSV format.\n\n<p><a\nhref=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationExtract.FIELDS.destination_format\">\nDestination Format</a>"}
+     :doc
+       "Sets the exported file format. If not set table is exported in CSV format.\n\nDestination Format (https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationExtract.FIELDS.destination_format)"}
     [:string {:min 1, :gen/max 1}]]
    [:jobTimeoutMs
     {:optional true,
-     :getter-doc "Returns the timeout associated with this job",
-     :setter-doc
-       "[Optional] Job timeout in milliseconds. If this time limit is exceeded, BigQuery may attempt\nto terminate the job.\n\n@param jobTimeoutMs jobTimeoutMs or {@code null} for none"}
+     :doc
+       "[Optional] Job timeout in milliseconds. If this time limit is exceeded, BigQuery may attempt\nto terminate the job."}
     :i64]
    [:labels
     {:optional true,
-     :getter-doc "Returns the labels associated with this job",
-     :setter-doc
-       "The labels associated with this job. You can use these to organize and group your jobs. Label\nkeys and values can be no longer than 63 characters, can only contain lowercase letters,\nnumeric characters, underscores and dashes. International characters are allowed. Label\nvalues are optional. Label keys must start with a letter and each label in the list must have\na different key.\n\n@param labels labels or {@code null} for none"}
+     :doc
+       "The labels associated with this job. You can use these to organize and group your jobs. Label\nkeys and values can be no longer than 63 characters, can only contain lowercase letters,\nnumeric characters, underscores and dashes. International characters are allowed. Label\nvalues are optional. Label keys must start with a letter and each label in the list must have\na different key."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:printHeader
     {:optional true,
-     :getter-doc "Returns whether an header row is printed with the result.",
-     :setter-doc
+     :doc
        "Sets whether to print out a header row in the results. By default an header is printed."}
     :boolean]
    [:reservation
     {:optional true,
-     :getter-doc "Returns the reservation associated with this job",
-     :setter-doc
-       "[Optional] The reservation that job would use. User can specify a reservation to execute the\njob. If reservation is not set, reservation is determined based on the rules defined by the\nreservation assignments. The expected format is\n`projects/{project}/locations/{location}/reservations/{reservation}`.\n\n@param reservation reservation or {@code null} for none"}
+     :doc
+       "[Optional] The reservation that job would use. User can specify a reservation to execute the\njob. If reservation is not set, reservation is determined based on the rules defined by the\nreservation assignments. The expected format is\n`projects/{project}/locations/{location}/reservations/{reservation}`."}
     [:string {:min 1, :gen/max 1}]]
-   [:sourceModel
-    {:optional true,
-     :getter-doc "Returns the model to export.",
-     :setter-doc "Sets the model to export."} :gcp.bigquery/ModelId]
-   [:sourceTable {:getter-doc "Returns the table to export."}
-    :gcp.bigquery/TableId]
+   [:sourceModel {:optional true, :doc "Returns the model to export."}
+    :gcp.bigquery/ModelId]
+   [:sourceTable {:doc "Returns the table to export."} :gcp.bigquery/TableId]
    [:useAvroLogicalTypes
     {:optional true,
-     :getter-doc
+     :doc
        "Returns True/False. Indicates whether exported avro files include logical type annotations.",
      :setter-doc
-       "[Optional] If destinationFormat is set to \"AVRO\", this flag indicates whether to enable\nextracting applicable column types (such as TIMESTAMP) to their corresponding AVRO logical\ntypes (timestamp-micros), instead of only using their raw types (avro-long).\n\n@param useAvroLogicalTypes useAvroLogicalTypes or {@code null} for none"}
+       "[Optional] If destinationFormat is set to \"AVRO\", this flag indicates whether to enable\nextracting applicable column types (such as TIMESTAMP) to their corresponding AVRO logical\ntypes (timestamp-micros), instead of only using their raw types (avro-long)."}
     :boolean]])
 
 (global/include-registry! "gcp.bigquery.ExtractJobConfiguration"

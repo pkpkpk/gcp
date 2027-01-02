@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.AmbientNetworking
   {:doc
-     "<pre>\nConfiguration for Ambient Networking.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.AmbientNetworking}"
+     "Configuration for Ambient Networking.\n\nProtobuf type `google.cloud.run.v2.AmbientNetworking`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.AmbientNetworking"
    :gcp.dev/certification
-     {:base-seed 1798637206358
+     {:base-seed 1798842880772
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637206358 :standard 1798637206359 :stress 1798637206360}
+        {:smoke 1798842880772 :standard 1798842880773 :stress 1798842880774}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:46.361586110Z"}}
+      :timestamp "2027-01-01T22:34:40.776323610Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 AmbientNetworking AmbientNetworking$Builder
@@ -42,23 +42,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nConfiguration for Ambient Networking.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.AmbientNetworking}",
+      "Configuration for Ambient Networking.\n\nProtobuf type `google.cloud.run.v2.AmbientNetworking`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/AmbientNetworking}
    [:ambientScope
     {:optional true,
-     :getter-doc
-       "<pre>\nThe ambient networking scope of the instance.\n</pre>\n\n<code>.google.cloud.run.v2.AmbientScope ambient_scope = 2;</code>\n\n@return The ambientScope.",
-     :setter-doc
-       "<pre>\nThe ambient networking scope of the instance.\n</pre>\n\n<code>.google.cloud.run.v2.AmbientScope ambient_scope = 2;</code>\n\n@param value The ambientScope to set.\n@return This builder for chaining."}
+     :doc
+       "The ambient networking scope of the instance.\n\n`.google.cloud.run.v2.AmbientScope ambient_scope = 2;`"}
     [:enum {:closed true} "AMBIENT_SCOPE_UNSPECIFIED" "AMBIENT_SCOPE_REGIONAL"
      "AMBIENT_SCOPE_GLOBAL"]]
    [:enabled
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Whether ambient networking is enabled.\n</pre>\n\n<code>optional bool enabled = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The enabled.",
-     :setter-doc
-       "<pre>\nOptional. Whether ambient networking is enabled.\n</pre>\n\n<code>optional bool enabled = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The enabled to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Whether ambient networking is enabled.\n\n`optional bool enabled = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :boolean]])
 
 (global/include-registry! "gcp.run.v2.AmbientNetworking"

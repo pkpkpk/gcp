@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.api.services.bigquery.model.QueryParameter
   {:doc
-     "A parameter given to a query.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc."
+     "A parameter given to a query.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc."
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.QueryParameter"
    :gcp.dev/certification
-     {:base-seed 1798637191008
+     {:base-seed 1798842813829
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798637191008 :standard 1798637191009 :stress 1798637191010}
+        {:smoke 1798842813829 :standard 1798842813830 :stress 1798842813831}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:31.067059378Z"}}
+      :timestamp "2027-01-01T22:33:33.887073256Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.api.services.bigquery.custom :as custom]
@@ -59,27 +59,20 @@
   [:map
    {:closed true,
     :doc
-      "A parameter given to a query.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc.",
+      "A parameter given to a query.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc.",
     :gcp/category :mutable-pojo,
     :gcp/key :gcp.api.services.bigquery.model/QueryParameter}
    [:name
-    {:getter-doc
-       "Optional. If unset, this is a positional parameter. Otherwise, should be unique within a query.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Optional. If unset, this is a positional parameter. Otherwise, should be unique within a query.\n\n@param name name or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "Optional. If unset, this is a positional parameter. Otherwise, should be unique within a query."}
+    [:string {:min 1, :gen/max 1}]]
    [:parameterType
-    {:getter-doc
-       "Required. The type of this parameter.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Required. The type of this parameter.\n\n@param parameterType parameterType or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/QueryParameterType]
+    {:optional true, :doc "Required. The type of this parameter."}
+    :gcp.api.services.bigquery.model/QueryParameterType]
    [:parameterValue
-    {:getter-doc
-       "Required. The value of this parameter.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Required. The value of this parameter.\n\n@param parameterValue parameterValue or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/QueryParameterValue]])
+    {:optional true, :doc "Required. The value of this parameter."}
+    :gcp.api.services.bigquery.model/QueryParameterValue]])
 
 (global/include-registry! "gcp.api.services.bigquery.model.QueryParameter"
                           {:gcp.api.services.bigquery.model/QueryParameter

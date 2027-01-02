@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GenerateVideosResponse"
    :gcp.dev/certification
-     {:base-seed 1798637238440
+     {:base-seed 1798842859534
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238440 :standard 1798637238441 :stress 1798637238442}
+        {:smoke 1798842859534 :standard 1798842859535 :stress 1798842859536}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.460336133Z"}}
+      :timestamp "2027-01-01T22:34:19.554758204Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let mapv seq some? when])
   (:require [gcp.genai.types.GeneratedVideo :as GeneratedVideo]
@@ -63,21 +63,18 @@
     :gcp/key :gcp.genai.types/GenerateVideosResponse}
    [:generatedVideos
     {:optional true,
-     :getter-doc "List of the generated videos",
-     :setter-doc
-       "Setter for generatedVideos.\n\n<p>generatedVideos: List of the generated videos"}
+     :doc
+       "Setter for generatedVideos.\n\ngeneratedVideos: List of the generated videos"}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/GeneratedVideo]]
    [:raiMediaFilteredCount
     {:optional true,
-     :getter-doc "Returns if any videos were filtered due to RAI policies.",
-     :setter-doc
-       "Setter for raiMediaFilteredCount.\n\n<p>raiMediaFilteredCount: Returns if any videos were filtered due to RAI policies."}
+     :doc
+       "Setter for raiMediaFilteredCount.\n\nraiMediaFilteredCount: Returns if any videos were filtered due to RAI policies."}
     :i32]
    [:raiMediaFilteredReasons
     {:optional true,
-     :getter-doc "Returns rai failure reasons if any.",
-     :setter-doc
-       "Setter for raiMediaFilteredReasons.\n\n<p>raiMediaFilteredReasons: Returns rai failure reasons if any."}
+     :doc
+       "Setter for raiMediaFilteredReasons.\n\nraiMediaFilteredReasons: Returns rai failure reasons if any."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]])
 
 (global/include-registry! "gcp.genai.types.GenerateVideosResponse"

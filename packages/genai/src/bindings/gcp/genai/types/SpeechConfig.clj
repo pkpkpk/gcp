@@ -4,13 +4,13 @@
    :file-git-sha "cd173282e8cd4f18253bfafdad56a2c73e324602"
    :fqcn "com.google.genai.types.SpeechConfig"
    :gcp.dev/certification
-     {:base-seed 1798637226252
+     {:base-seed 1798842845794
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637226252 :standard 1798637226253 :stress 1798637226254}
+        {:smoke 1798842845794 :standard 1798842845795 :stress 1798842845796}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:06.307272474Z"}}
+      :timestamp "2027-01-01T22:34:05.850128036Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.MultiSpeakerVoiceConfig :as
              MultiSpeakerVoiceConfig]
@@ -72,30 +72,23 @@
     :gcp/key :gcp.genai.types/SpeechConfig}
    [:languageCode
     {:optional true,
-     :getter-doc
-       "Optional. The language code (ISO 639-1) for the speech synthesis.",
-     :setter-doc
-       "Setter for languageCode.\n\n<p>languageCode: Optional. The language code (ISO 639-1) for the speech synthesis."}
+     :doc
+       "Setter for languageCode.\n\nlanguageCode: Optional. The language code (ISO 639-1) for the speech synthesis."}
     [:string {:min 1, :gen/max 1}]]
    [:multiSpeakerVoiceConfig
     {:optional true,
-     :getter-doc
-       "The configuration for a multi-speaker text-to-speech request. This field is mutually exclusive\nwith `voice_config`.",
-     :setter-doc
-       "Setter for multiSpeakerVoiceConfig.\n\n<p>multiSpeakerVoiceConfig: The configuration for a multi-speaker text-to-speech request.\nThis field is mutually exclusive with `voice_config`."}
+     :doc
+       "Setter for multiSpeakerVoiceConfig.\n\nmultiSpeakerVoiceConfig: The configuration for a multi-speaker text-to-speech request.\nThis field is mutually exclusive with `voice_config`."}
     :gcp.genai.types/MultiSpeakerVoiceConfig]
    [:textNormalization
     {:optional true,
-     :getter-doc
-       "Optional. Controls text normalization before speech synthesis. This field is not supported in\nVertex AI.",
-     :setter-doc
-       "Setter for textNormalization.\n\n<p>textNormalization: Optional. Controls text normalization before speech synthesis. This\nfield is not supported in Vertex AI."}
+     :doc
+       "Setter for textNormalization.\n\ntextNormalization: Optional. Controls text normalization before speech synthesis. This\nfield is not supported in Vertex AI."}
     :gcp.genai.types/TextNormalization]
    [:voiceConfig
     {:optional true,
-     :getter-doc "The configuration in case of single-voice output.",
-     :setter-doc
-       "Setter for voiceConfig.\n\n<p>voiceConfig: The configuration in case of single-voice output."}
+     :doc
+       "Setter for voiceConfig.\n\nvoiceConfig: The configuration in case of single-voice output."}
     :gcp.genai.types/VoiceConfig]])
 
 (global/include-registry! "gcp.genai.types.SpeechConfig"

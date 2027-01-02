@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.ImageContent
-  {:doc "ImageContent\n\n<p>An image content block."
+  {:doc "ImageContent\n\nAn image content block."
    :file-git-sha "8c3cca49e8cc23466f8cecb59fd8b52cbdfa1877"
    :fqcn "com.google.genai.gaos.models.interactions.ImageContent"
    :gcp.dev/certification
-     {:base-seed 1798637239040
+     {:base-seed 1798842860335
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637239040 :standard 1798637239041 :stress 1798637239042}
+        {:smoke 1798842860335 :standard 1798842860336 :stress 1798842860337}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:19.051797309Z"}}
+      :timestamp "2027-01-01T22:34:20.347596702Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -74,31 +74,22 @@
 (def schema
   [:map
    {:closed true,
-    :doc "ImageContent\n\n<p>An image content block.",
+    :doc "ImageContent\n\nAn image content block.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/ImageContent}
    [:annotations
-    {:optional true,
-     :getter-doc "Metadata and annotations for this image.",
-     :setter-doc "Metadata and annotations for this image."}
+    {:optional true, :doc "Metadata and annotations for this image."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.gaos.models.interactions/ImageAnnotation]]
-   [:data
-    {:optional true,
-     :getter-doc "The image content.",
-     :setter-doc "The image content."} [:string {:min 1, :gen/max 1}]]
-   [:mimeType
-    {:optional true,
-     :getter-doc "The mime type of the image.",
-     :setter-doc "The mime type of the image."}
+   [:data {:optional true, :doc "The image content."}
+    [:string {:min 1, :gen/max 1}]]
+   [:mimeType {:optional true, :doc "The mime type of the image."}
     :gcp.genai.gaos.models.interactions/ImageContentMimeType]
-   [:resolution {:optional true, :setter-doc nil}
+   [:resolution {:optional true}
     :gcp.genai.gaos.models.interactions/MediaResolution]
    [:type {:read-only? true} [:= "image"]]
-   [:uri
-    {:optional true,
-     :getter-doc "The URI of the image.",
-     :setter-doc "The URI of the image."} [:string {:min 1, :gen/max 1}]]])
+   [:uri {:optional true, :doc "The URI of the image."}
+    [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.gaos.models.interactions.ImageContent"
                           {:gcp.genai.gaos.models.interactions/ImageContent

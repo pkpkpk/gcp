@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.ToolCall"
    :gcp.dev/certification
-     {:base-seed 1798637221704
+     {:base-seed 1798842840021
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637221704 :standard 1798637221705 :stress 1798637221706}
+        {:smoke 1798842840021 :standard 1798842840022 :stress 1798842840023}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:01.713604158Z"}}
+      :timestamp "2027-01-01T22:34:00.034130062Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? some?
                    when])
@@ -62,30 +62,23 @@
     :gcp/key :gcp.genai.types/ToolCall}
    [:args
     {:optional true,
-     :getter-doc
-       "Optional. The tool call arguments. Example: {\"arg1\" : \"value1\", \"arg2\" : \"value2\" , ...}",
-     :setter-doc
-       "Setter for args.\n\n<p>args: Optional. The tool call arguments. Example: {\"arg1\" : \"value1\", \"arg2\" : \"value2\" ,\n...}"}
+     :doc
+       "Setter for args.\n\nargs: Optional. The tool call arguments. Example: {\"arg1\" : \"value1\", \"arg2\" : \"value2\" ,\n...}"}
     [:map-of [:or simple-keyword? [:string {:min 1}]] :any]]
    [:id
     {:optional true,
-     :getter-doc
-       "Optional. Unique identifier of the tool call. The server returns the tool response with the\nmatching `id`.",
-     :setter-doc
-       "Setter for id.\n\n<p>id: Optional. Unique identifier of the tool call. The server returns the tool response\nwith the matching `id`."}
+     :doc
+       "Setter for id.\n\nid: Optional. Unique identifier of the tool call. The server returns the tool response\nwith the matching `id`."}
     [:string {:min 1, :gen/max 1}]]
    [:toolName
     {:optional true,
-     :getter-doc
-       "Optional. The name of the tool that was called. This field is not supported in Gemini platform.",
-     :setter-doc
-       "Setter for toolName.\n\n<p>toolName: Optional. The name of the tool that was called. This field is not supported in\nGemini platform."}
+     :doc
+       "Setter for toolName.\n\ntoolName: Optional. The name of the tool that was called. This field is not supported in\nGemini platform."}
     [:string {:min 1, :gen/max 1}]]
    [:toolType
     {:optional true,
-     :getter-doc "Optional. The type of tool that was called.",
-     :setter-doc
-       "Setter for toolType.\n\n<p>toolType: Optional. The type of tool that was called."}
+     :doc
+       "Setter for toolType.\n\ntoolType: Optional. The type of tool that was called."}
     :gcp.genai.types/ToolType]])
 
 (global/include-registry! "gcp.genai.types.ToolCall"

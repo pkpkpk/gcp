@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.ActivityEnd
   {:doc
-     "Marks the end of user activity.\n\n<p>This can only be sent if automatic (i.e. server-side) activity detection is disabled."
+     "Marks the end of user activity.\n\nThis can only be sent if automatic (i.e. server-side) activity detection is disabled."
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ActivityEnd"
    :gcp.dev/certification
-     {:base-seed 1798637240491
+     {:base-seed 1798842862010
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637240491 :standard 1798637240492 :stress 1798637240493}
+        {:smoke 1798842862010 :standard 1798842862011 :stress 1798842862012}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:20.493569165Z"}}
+      :timestamp "2027-01-01T22:34:22.013311148Z"}}
   (:refer-clojure :only [cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ActivityEnd ActivityEnd$Builder]))
@@ -34,7 +34,7 @@
   [:map
    {:closed true,
     :doc
-      "Marks the end of user activity.\n\n<p>This can only be sent if automatic (i.e. server-side) activity detection is disabled.",
+      "Marks the end of user activity.\n\nThis can only be sent if automatic (i.e. server-side) activity detection is disabled.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/ActivityEnd}])
 

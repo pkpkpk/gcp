@@ -5,13 +5,13 @@
    :file-git-sha "5716305543f07985b191b54882156a8385f35ea0"
    :fqcn "com.google.genai.types.ExecutableCode"
    :gcp.dev/certification
-     {:base-seed 1798637220895
+     {:base-seed 1798842838987
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220895 :standard 1798637220896 :stress 1798637220897}
+        {:smoke 1798842838987 :standard 1798842838988 :stress 1798842838989}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.899677270Z"}}
+      :timestamp "2027-01-01T22:33:58.993117195Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Language :as Language]
             [gcp.global :as global])
@@ -54,22 +54,17 @@
     :gcp/key :gcp.genai.types/ExecutableCode}
    [:code
     {:optional true,
-     :getter-doc "Required. The code to be executed.",
-     :setter-doc
-       "Setter for code.\n\n<p>code: Required. The code to be executed."}
+     :doc "Setter for code.\n\ncode: Required. The code to be executed."}
     [:string {:min 1, :gen/max 1}]]
    [:id
     {:optional true,
-     :getter-doc
-       "Optional. Unique identifier of the `ExecutableCode` part. The server returns the\n`CodeExecutionResult` with the matching `id`.",
-     :setter-doc
-       "Setter for id.\n\n<p>id: Optional. Unique identifier of the `ExecutableCode` part. The server returns the\n`CodeExecutionResult` with the matching `id`."}
+     :doc
+       "Setter for id.\n\nid: Optional. Unique identifier of the `ExecutableCode` part. The server returns the\n`CodeExecutionResult` with the matching `id`."}
     [:string {:min 1, :gen/max 1}]]
    [:language
     {:optional true,
-     :getter-doc "Required. Programming language of the `code`.",
-     :setter-doc
-       "Setter for language.\n\n<p>language: Required. Programming language of the `code`."}
+     :doc
+       "Setter for language.\n\nlanguage: Required. Programming language of the `code`."}
     :gcp.genai.types/Language]])
 
 (global/include-registry! "gcp.genai.types.ExecutableCode"

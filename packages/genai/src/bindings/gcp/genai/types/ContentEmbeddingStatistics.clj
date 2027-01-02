@@ -5,13 +5,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.ContentEmbeddingStatistics"
    :gcp.dev/certification
-     {:base-seed 1798637230159
+     {:base-seed 1798842850501
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637230159 :standard 1798637230160 :stress 1798637230161}
+        {:smoke 1798842850501 :standard 1798842850502 :stress 1798842850503}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:10.178684852Z"}}
+      :timestamp "2027-01-01T22:34:10.527404304Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn float get let mapv seq some? when])
   (:require [gcp.genai.types.ModalityTokenCount :as ModalityTokenCount]
@@ -64,23 +64,18 @@
     :gcp/key :gcp.genai.types/ContentEmbeddingStatistics}
    [:tokenCount
     {:optional true,
-     :getter-doc "Gemini platform only. Number of tokens of the input text.",
-     :setter-doc
-       "Setter for tokenCount.\n\n<p>tokenCount: Gemini platform only. Number of tokens of the input text."}
+     :doc
+       "Setter for tokenCount.\n\ntokenCount: Gemini platform only. Number of tokens of the input text."}
     :f32]
    [:tokensDetails
     {:optional true,
-     :getter-doc
-       "Gemini platform only. List of modalities and their token count for the input content.",
-     :setter-doc
-       "Setter for tokensDetails.\n\n<p>tokensDetails: Gemini platform only. List of modalities and their token count for the\ninput content."}
+     :doc
+       "Setter for tokensDetails.\n\ntokensDetails: Gemini platform only. List of modalities and their token count for the\ninput content."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/ModalityTokenCount]]
    [:truncated
     {:optional true,
-     :getter-doc
-       "Gemini platform only. If the input text was truncated due to having a length longer than the\nallowed maximum input.",
-     :setter-doc
-       "Setter for truncated.\n\n<p>truncated: Gemini platform only. If the input text was truncated due to having a length\nlonger than the allowed maximum input."}
+     :doc
+       "Setter for truncated.\n\ntruncated: Gemini platform only. If the input text was truncated due to having a length\nlonger than the allowed maximum input."}
     :boolean]])
 
 (global/include-registry! "gcp.genai.types.ContentEmbeddingStatistics"

@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GroundingMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637228650
+     {:base-seed 1798842848666
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637228650 :standard 1798637228651 :stress 1798637228652}
+        {:smoke 1798842848666 :standard 1798842848667 :stress 1798842848668}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:08.744228910Z"}}
+      :timestamp "2027-01-01T22:34:08.762819388Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.GroundingChunk :as GroundingChunk]
             [gcp.genai.types.GroundingMetadataSourceFlaggingUri :as
@@ -113,66 +113,49 @@
     :gcp/key :gcp.genai.types/GroundingMetadata}
    [:googleMapsWidgetContextToken
     {:optional true,
-     :getter-doc
-       "Optional. Output only. Deprecated: The Google Maps contextual widget behavior in Grounding with\nGoogle Maps is being deprecated; this field is planned for removal and will no longer be\npopulated once removed. A token that can be used to render a Google Maps widget with the\ncontextual data. This field is populated only when the grounding source is Google Maps.",
-     :setter-doc
-       "Setter for googleMapsWidgetContextToken.\n\n<p>googleMapsWidgetContextToken: Optional. Output only. Deprecated: The Google Maps\ncontextual widget behavior in Grounding with Google Maps is being deprecated; this field is\nplanned for removal and will no longer be populated once removed. A token that can be used to\nrender a Google Maps widget with the contextual data. This field is populated only when the\ngrounding source is Google Maps."}
+     :doc
+       "Setter for googleMapsWidgetContextToken.\n\ngoogleMapsWidgetContextToken: Optional. Output only. Deprecated: The Google Maps\ncontextual widget behavior in Grounding with Google Maps is being deprecated; this field is\nplanned for removal and will no longer be populated once removed. A token that can be used to\nrender a Google Maps widget with the contextual data. This field is populated only when the\ngrounding source is Google Maps."}
     [:string {:min 1, :gen/max 1}]]
    [:groundingChunks
     {:optional true,
-     :getter-doc
-       "A list of supporting references retrieved from the grounding source. This field is populated\nwhen the grounding source is Google Search, Vertex AI Search, or Google Maps.",
-     :setter-doc
-       "Setter for groundingChunks.\n\n<p>groundingChunks: A list of supporting references retrieved from the grounding source. This\nfield is populated when the grounding source is Google Search, Vertex AI Search, or Google\nMaps."}
+     :doc
+       "Setter for groundingChunks.\n\ngroundingChunks: A list of supporting references retrieved from the grounding source. This\nfield is populated when the grounding source is Google Search, Vertex AI Search, or Google\nMaps."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/GroundingChunk]]
    [:groundingSupports
     {:optional true,
-     :getter-doc "List of grounding support.",
-     :setter-doc
-       "Setter for groundingSupports.\n\n<p>groundingSupports: List of grounding support."}
+     :doc
+       "Setter for groundingSupports.\n\ngroundingSupports: List of grounding support."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/GroundingSupport]]
    [:imageSearchQueries
     {:optional true,
-     :getter-doc
-       "Optional. The image search queries that were used to generate the content. This field is\npopulated only when the grounding source is Google Search with the Image Search search_type\nenabled.",
-     :setter-doc
-       "Setter for imageSearchQueries.\n\n<p>imageSearchQueries: Optional. The image search queries that were used to generate the\ncontent. This field is populated only when the grounding source is Google Search with the\nImage Search search_type enabled."}
+     :doc
+       "Setter for imageSearchQueries.\n\nimageSearchQueries: Optional. The image search queries that were used to generate the\ncontent. This field is populated only when the grounding source is Google Search with the\nImage Search search_type enabled."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:retrievalMetadata
     {:optional true,
-     :getter-doc
-       "Optional. Output only. Metadata related to the retrieval grounding source.",
-     :setter-doc
-       "Setter for retrievalMetadata.\n\n<p>retrievalMetadata: Optional. Output only. Metadata related to the retrieval grounding\nsource."}
+     :doc
+       "Setter for retrievalMetadata.\n\nretrievalMetadata: Optional. Output only. Metadata related to the retrieval grounding\nsource."}
     :gcp.genai.types/RetrievalMetadata]
    [:retrievalQueries
     {:optional true,
-     :getter-doc
-       "Optional. The queries that were executed by the retrieval tools. This field is populated only\nwhen the grounding source is a retrieval tool, such as Vertex AI Search. This field is not\nsupported in Gemini API.",
-     :setter-doc
-       "Setter for retrievalQueries.\n\n<p>retrievalQueries: Optional. The queries that were executed by the retrieval tools. This\nfield is populated only when the grounding source is a retrieval tool, such as Vertex AI\nSearch. This field is not supported in Gemini API."}
+     :doc
+       "Setter for retrievalQueries.\n\nretrievalQueries: Optional. The queries that were executed by the retrieval tools. This\nfield is populated only when the grounding source is a retrieval tool, such as Vertex AI\nSearch. This field is not supported in Gemini API."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:searchEntryPoint
     {:optional true,
-     :getter-doc
-       "Optional. A web search entry point that can be used to display search results. This field is\npopulated only when the grounding source is Google Search.",
-     :setter-doc
-       "Setter for searchEntryPoint.\n\n<p>searchEntryPoint: Optional. A web search entry point that can be used to display search\nresults. This field is populated only when the grounding source is Google Search."}
+     :doc
+       "Setter for searchEntryPoint.\n\nsearchEntryPoint: Optional. A web search entry point that can be used to display search\nresults. This field is populated only when the grounding source is Google Search."}
     :gcp.genai.types/SearchEntryPoint]
    [:sourceFlaggingUris
     {:optional true,
-     :getter-doc
-       "Optional. Output only. A list of URIs that can be used to flag a place or review for\ninappropriate content. This field is populated only when the grounding source is Google Maps.\nThis field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for sourceFlaggingUris.\n\n<p>sourceFlaggingUris: Optional. Output only. A list of URIs that can be used to flag a place\nor review for inappropriate content. This field is populated only when the grounding source\nis Google Maps. This field is not supported in Gemini API."}
+     :doc
+       "Setter for sourceFlaggingUris.\n\nsourceFlaggingUris: Optional. Output only. A list of URIs that can be used to flag a place\nor review for inappropriate content. This field is populated only when the grounding source\nis Google Maps. This field is not supported in Gemini API."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.types/GroundingMetadataSourceFlaggingUri]]
    [:webSearchQueries
     {:optional true,
-     :getter-doc
-       "Optional. The web search queries that were used to generate the content. This field is\npopulated only when the grounding source is Google Search.",
-     :setter-doc
-       "Setter for webSearchQueries.\n\n<p>webSearchQueries: Optional. The web search queries that were used to generate the content.\nThis field is populated only when the grounding source is Google Search."}
+     :doc
+       "Setter for webSearchQueries.\n\nwebSearchQueries: Optional. The web search queries that were used to generate the content.\nThis field is populated only when the grounding source is Google Search."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]])
 
 (global/include-registry! "gcp.genai.types.GroundingMetadata"

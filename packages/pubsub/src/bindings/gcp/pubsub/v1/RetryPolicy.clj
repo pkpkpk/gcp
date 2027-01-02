@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub.v1.RetryPolicy
   {:doc
-     "<pre>\nA policy that specifies how Pub/Sub retries message delivery.\n\nRetry delay will be exponential based on provided minimum and maximum\nbackoffs. https://en.wikipedia.org/wiki/Exponential_backoff.\n\nRetryPolicy will be triggered on NACKs or acknowledgment deadline exceeded\nevents for a given message.\n\nRetry Policy is implemented on a best effort basis. At times, the delay\nbetween consecutive deliveries may not match the configuration. That is,\ndelay can be more or less than configured backoff.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.RetryPolicy}"
+     "A policy that specifies how Pub/Sub retries message delivery.\n\nRetry delay will be exponential based on provided minimum and maximum\nbackoffs. https://en.wikipedia.org/wiki/Exponential_backoff.\n\nRetryPolicy will be triggered on NACKs or acknowledgment deadline exceeded\nevents for a given message.\n\nRetry Policy is implemented on a best effort basis. At times, the delay\nbetween consecutive deliveries may not match the configuration. That is,\ndelay can be more or less than configured backoff.\n\nProtobuf type `google.pubsub.v1.RetryPolicy`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.RetryPolicy"
    :gcp.dev/certification
-     {:base-seed 1798637203330
+     {:base-seed 1798842878740
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798637203330 :standard 1798637203331 :stress 1798637203332}
+        {:smoke 1798842878740 :standard 1798842878741 :stress 1798842878742}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:43.335784060Z"}}
+      :timestamp "2027-01-01T22:34:38.745419690Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
@@ -51,22 +51,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA policy that specifies how Pub/Sub retries message delivery.\n\nRetry delay will be exponential based on provided minimum and maximum\nbackoffs. https://en.wikipedia.org/wiki/Exponential_backoff.\n\nRetryPolicy will be triggered on NACKs or acknowledgment deadline exceeded\nevents for a given message.\n\nRetry Policy is implemented on a best effort basis. At times, the delay\nbetween consecutive deliveries may not match the configuration. That is,\ndelay can be more or less than configured backoff.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.RetryPolicy}",
+      "A policy that specifies how Pub/Sub retries message delivery.\n\nRetry delay will be exponential based on provided minimum and maximum\nbackoffs. https://en.wikipedia.org/wiki/Exponential_backoff.\n\nRetryPolicy will be triggered on NACKs or acknowledgment deadline exceeded\nevents for a given message.\n\nRetry Policy is implemented on a best effort basis. At times, the delay\nbetween consecutive deliveries may not match the configuration. That is,\ndelay can be more or less than configured backoff.\n\nProtobuf type `google.pubsub.v1.RetryPolicy`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.pubsub.v1/RetryPolicy}
    [:maximumBackoff
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The maximum delay between consecutive deliveries of a given\nmessage. Value should be between 0 and 600 seconds. Defaults to 600\nseconds.\n</pre>\n\n<code>.google.protobuf.Duration maximum_backoff = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The maximumBackoff.",
-     :setter-doc
-       "<pre>\nOptional. The maximum delay between consecutive deliveries of a given\nmessage. Value should be between 0 and 600 seconds. Defaults to 600\nseconds.\n</pre>\n\n<code>\n.google.protobuf.Duration maximum_backoff = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. The maximum delay between consecutive deliveries of a given\nmessage. Value should be between 0 and 600 seconds. Defaults to 600\nseconds.\n\n`.google.protobuf.Duration maximum_backoff = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/Duration]
    [:minimumBackoff
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The minimum delay between consecutive deliveries of a given\nmessage. Value should be between 0 and 600 seconds. Defaults to 10 seconds.\n</pre>\n\n<code>.google.protobuf.Duration minimum_backoff = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The minimumBackoff.",
-     :setter-doc
-       "<pre>\nOptional. The minimum delay between consecutive deliveries of a given\nmessage. Value should be between 0 and 600 seconds. Defaults to 10 seconds.\n</pre>\n\n<code>\n.google.protobuf.Duration minimum_backoff = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. The minimum delay between consecutive deliveries of a given\nmessage. Value should be between 0 and 600 seconds. Defaults to 10 seconds.\n\n`.google.protobuf.Duration minimum_backoff = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/Duration]])
 
 (global/include-registry! "gcp.pubsub.v1.RetryPolicy"

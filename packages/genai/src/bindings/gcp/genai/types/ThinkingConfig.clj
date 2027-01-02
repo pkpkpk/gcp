@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.ThinkingConfig"
    :gcp.dev/certification
-     {:base-seed 1798637226364
+     {:base-seed 1798842845923
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637226364 :standard 1798637226365 :stress 1798637226366}
+        {:smoke 1798842845923 :standard 1798842845924 :stress 1798842845925}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:06.368763853Z"}}
+      :timestamp "2027-01-01T22:34:05.928368378Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.ThinkingLevel :as ThinkingLevel]
             [gcp.global :as global])
@@ -58,24 +58,18 @@
     :gcp/key :gcp.genai.types/ThinkingConfig}
    [:includeThoughts
     {:optional true,
-     :getter-doc
-       "Optional. If true, the model will include its thoughts in the response. \"Thoughts\" are the\nintermediate steps the model takes to arrive at the final response. They can provide insights\ninto the model's reasoning process and help with debugging. If this is true, thoughts are\nreturned only when available.",
-     :setter-doc
-       "Setter for includeThoughts.\n\n<p>includeThoughts: Optional. If true, the model will include its thoughts in the response.\n\"Thoughts\" are the intermediate steps the model takes to arrive at the final response. They\ncan provide insights into the model's reasoning process and help with debugging. If this is\ntrue, thoughts are returned only when available."}
+     :doc
+       "Setter for includeThoughts.\n\nincludeThoughts: Optional. If true, the model will include its thoughts in the response.\n\"Thoughts\" are the intermediate steps the model takes to arrive at the final response. They\ncan provide insights into the model's reasoning process and help with debugging. If this is\ntrue, thoughts are returned only when available."}
     :boolean]
    [:thinkingBudget
     {:optional true,
-     :getter-doc
-       "Indicates the thinking budget in tokens. 0 is DISABLED. -1 is AUTOMATIC. The default values and\nallowed ranges are model dependent.",
-     :setter-doc
-       "Setter for thinkingBudget.\n\n<p>thinkingBudget: Indicates the thinking budget in tokens. 0 is DISABLED. -1 is AUTOMATIC.\nThe default values and allowed ranges are model dependent."}
+     :doc
+       "Setter for thinkingBudget.\n\nthinkingBudget: Indicates the thinking budget in tokens. 0 is DISABLED. -1 is AUTOMATIC.\nThe default values and allowed ranges are model dependent."}
     :i32]
    [:thinkingLevel
     {:optional true,
-     :getter-doc
-       "Optional. The number of thoughts tokens that the model should generate.",
-     :setter-doc
-       "Setter for thinkingLevel.\n\n<p>thinkingLevel: Optional. The number of thoughts tokens that the model should generate."}
+     :doc
+       "Setter for thinkingLevel.\n\nthinkingLevel: Optional. The number of thoughts tokens that the model should generate."}
     :gcp.genai.types/ThinkingLevel]])
 
 (global/include-registry! "gcp.genai.types.ThinkingConfig"

@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ImportFileResponse"
    :gcp.dev/certification
-     {:base-seed 1798637243076
+     {:base-seed 1798842865343
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637243076 :standard 1798637243077 :stress 1798637243078}
+        {:smoke 1798842865343 :standard 1798842865344 :stress 1798842865345}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:23.082869079Z"}}
+      :timestamp "2027-01-01T22:34:25.350640200Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.global :as global])
@@ -59,21 +59,18 @@
     :gcp/key :gcp.genai.types/ImportFileResponse}
    [:documentName
     {:optional true,
-     :getter-doc "The identifier for the Document imported.",
-     :setter-doc
-       "Setter for documentName.\n\n<p>documentName: The identifier for the Document imported."}
+     :doc
+       "Setter for documentName.\n\ndocumentName: The identifier for the Document imported."}
     [:string {:min 1, :gen/max 1}]]
    [:parent
     {:optional true,
-     :getter-doc "The name of the FileSearchStore containing Documents.",
-     :setter-doc
-       "Setter for parent.\n\n<p>parent: The name of the FileSearchStore containing Documents."}
+     :doc
+       "Setter for parent.\n\nparent: The name of the FileSearchStore containing Documents."}
     [:string {:min 1, :gen/max 1}]]
    [:sdkHttpResponse
     {:optional true,
-     :getter-doc "Used to retain the full HTTP response.",
-     :setter-doc
-       "Setter for sdkHttpResponse.\n\n<p>sdkHttpResponse: Used to retain the full HTTP response."}
+     :doc
+       "Setter for sdkHttpResponse.\n\nsdkHttpResponse: Used to retain the full HTTP response."}
     :gcp.genai.types/HttpResponse]])
 
 (global/include-registry! "gcp.genai.types.ImportFileResponse"

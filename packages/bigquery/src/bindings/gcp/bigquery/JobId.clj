@@ -4,13 +4,13 @@
    :file-git-sha "9b6aa80452ca4b123ad92df10545db8bfca2e622"
    :fqcn "com.google.cloud.bigquery.JobId"
    :gcp.dev/certification
-     {:base-seed 1798637190895
+     {:base-seed 1798842813644
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637190895 :standard 1798637190896 :stress 1798637190897}
+        {:smoke 1798842813644 :standard 1798842813645 :stress 1798842813646}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:30.899397925Z"}}
+      :timestamp "2027-01-01T22:33:33.648745349Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -52,18 +52,18 @@
     :gcp/key :gcp.bigquery/JobId}
    [:job
     {:optional true,
-     :getter-doc
-       "Returns the job's id.\n\n<p>The server returns null job id for dry-run queries.",
-     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
+     :doc
+       "Returns the job's id.\n\nThe server returns null job id for dry-run queries."}
+    [:string {:min 1, :gen/max 1}]]
    [:location
     {:optional true,
-     :getter-doc
-       "Returns the job's location.\n\n<p>When sending requests, the location must be specified for jobs whose location not \"US\" or\n\"EU\".",
-     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
+     :doc
+       "Returns the job's location.\n\nWhen sending requests, the location must be specified for jobs whose location not \"US\" or\n\"EU\"."}
+    [:string {:min 1, :gen/max 1}]]
    [:project
     {:optional true,
-     :getter-doc
-       "Returns job's project id.\n\n<p>When sending requests with null project, the client will attempt to infer the project name\nfrom the environment.",
-     :setter-doc nil} [:string {:min 1, :gen/max 1}]]])
+     :doc
+       "Returns job's project id.\n\nWhen sending requests with null project, the client will attempt to infer the project name\nfrom the environment."}
+    [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.bigquery.JobId" {:gcp.bigquery/JobId schema})

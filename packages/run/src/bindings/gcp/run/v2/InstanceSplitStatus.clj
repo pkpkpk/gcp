@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.InstanceSplitStatus
   {:doc
-     "<pre>\nRepresents the observed state of a single `InstanceSplit` entry.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.InstanceSplitStatus}"
+     "Represents the observed state of a single `InstanceSplit` entry.\n\nProtobuf type `google.cloud.run.v2.InstanceSplitStatus`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.InstanceSplitStatus"
    :gcp.dev/certification
-     {:base-seed 1798637210085
+     {:base-seed 1798842884702
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637210085 :standard 1798637210086 :stress 1798637210087}
+        {:smoke 1798842884702 :standard 1798842884703 :stress 1798842884704}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:50.089957873Z"}}
+      :timestamp "2027-01-01T22:34:44.707854720Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -49,29 +49,23 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents the observed state of a single `InstanceSplit` entry.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.InstanceSplitStatus}",
+      "Represents the observed state of a single `InstanceSplit` entry.\n\nProtobuf type `google.cloud.run.v2.InstanceSplitStatus`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/InstanceSplitStatus}
    [:percent
     {:optional true,
-     :getter-doc
-       "<pre>\nSpecifies percent of the instance split to this Revision.\n</pre>\n\n<code>int32 percent = 3;</code>\n\n@return The percent.",
-     :setter-doc
-       "<pre>\nSpecifies percent of the instance split to this Revision.\n</pre>\n\n<code>int32 percent = 3;</code>\n\n@param value The percent to set.\n@return This builder for chaining."}
+     :doc
+       "Specifies percent of the instance split to this Revision.\n\n`int32 percent = 3;`"}
     :i32]
    [:revision
     {:optional true,
-     :getter-doc
-       "<pre>\nRevision to which this instance split is assigned.\n</pre>\n\n<code>string revision = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@return The revision.",
-     :setter-doc
-       "<pre>\nRevision to which this instance split is assigned.\n</pre>\n\n<code>string revision = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@param value The revision to set.\n@return This builder for chaining."}
+     :doc
+       "Revision to which this instance split is assigned.\n\n`string revision = 2 [(.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:type
     {:optional true,
-     :getter-doc
-       "<pre>\nThe allocation type for this instance split.\n</pre>\n\n<code>.google.cloud.run.v2.InstanceSplitAllocationType type = 1;</code>\n\n@return The type.",
-     :setter-doc
-       "<pre>\nThe allocation type for this instance split.\n</pre>\n\n<code>.google.cloud.run.v2.InstanceSplitAllocationType type = 1;</code>\n\n@param value The type to set.\n@return This builder for chaining."}
+     :doc
+       "The allocation type for this instance split.\n\n`.google.cloud.run.v2.InstanceSplitAllocationType type = 1;`"}
     [:enum {:closed true} "INSTANCE_SPLIT_ALLOCATION_TYPE_UNSPECIFIED"
      "INSTANCE_SPLIT_ALLOCATION_TYPE_LATEST"
      "INSTANCE_SPLIT_ALLOCATION_TYPE_REVISION"]]])

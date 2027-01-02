@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.EnterpriseWebSearch"
    :gcp.dev/certification
-     {:base-seed 1798637222722
+     {:base-seed 1798842841268
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637222722 :standard 1798637222723 :stress 1798637222724}
+        {:smoke 1798842841268 :standard 1798842841269 :stress 1798842841270}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:02.727154437Z"}}
+      :timestamp "2027-01-01T22:34:01.274216474Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.genai.types.PhishBlockThreshold :as PhishBlockThreshold]
             [gcp.global :as global])
@@ -57,17 +57,13 @@
     :gcp/key :gcp.genai.types/EnterpriseWebSearch}
    [:blockingConfidence
     {:optional true,
-     :getter-doc
-       "Optional. Sites with confidence level chosen & above this value will be blocked from the search\nresults.",
-     :setter-doc
-       "Setter for blockingConfidence.\n\n<p>blockingConfidence: Optional. Sites with confidence level chosen & above this value will\nbe blocked from the search results."}
+     :doc
+       "Setter for blockingConfidence.\n\nblockingConfidence: Optional. Sites with confidence level chosen & above this value will\nbe blocked from the search results."}
     :gcp.genai.types/PhishBlockThreshold]
    [:excludeDomains
     {:optional true,
-     :getter-doc
-       "Optional. List of domains to be excluded from the search results. The default limit is 2000\ndomains.",
-     :setter-doc
-       "Setter for excludeDomains.\n\n<p>excludeDomains: Optional. List of domains to be excluded from the search results. The\ndefault limit is 2000 domains."}
+     :doc
+       "Setter for excludeDomains.\n\nexcludeDomains: Optional. List of domains to be excluded from the search results. The\ndefault limit is 2000 domains."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]])
 
 (global/include-registry! "gcp.genai.types.EnterpriseWebSearch"

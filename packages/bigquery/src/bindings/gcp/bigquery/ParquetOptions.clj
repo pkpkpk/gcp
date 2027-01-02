@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.ParquetOptions
-  {:doc nil
-   :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
+  {:file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.ParquetOptions"
    :gcp.dev/certification
-     {:base-seed 1798637182131
+     {:base-seed 1798842803813
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637182131 :standard 1798637182132 :stress 1798637182133}
+        {:smoke 1798842803813 :standard 1798842803814 :stress 1798842803815}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:22.135268725Z"}}
+      :timestamp "2027-01-01T22:33:23.817302132Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -47,16 +46,15 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :variant-accessor,
     :gcp/key :gcp.bigquery/ParquetOptions} [:type [:= "PARQUET"]]
    [:enableListInference {:optional true} :boolean]
    [:enumAsString {:optional true} :boolean]
    [:mapTargetType
     {:optional true,
-     :getter-doc "Returns how the Parquet map is represented.",
-     :setter-doc
-       "[Optional] Indicates how to represent a Parquet map if present.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#maptargettype\">\n    MapTargetType</a>"}
+     :doc "[Optional] Indicates how to represent a Parquet map if present.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#maptargettype"]}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.bigquery.ParquetOptions"

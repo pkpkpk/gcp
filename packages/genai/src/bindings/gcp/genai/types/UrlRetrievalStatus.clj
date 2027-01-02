@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.UrlRetrievalStatus"
    :gcp.dev/certification
-     {:base-seed 1798637219115
+     {:base-seed 1798842836481
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219115 :standard 1798637219116 :stress 1798637219117}
+        {:smoke 1798842836481 :standard 1798842836482 :stress 1798842836483}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.117606969Z"}}
+      :timestamp "2027-01-01T22:33:56.483951563Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types UrlRetrievalStatus

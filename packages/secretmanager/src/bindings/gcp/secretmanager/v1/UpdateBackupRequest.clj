@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager.v1.UpdateBackupRequest
   {:doc
-     "<pre>\nRequest message for\n[SecretOperationsService.UpdateBackup][google.cloud.secretmanager.v1.SecretOperationsService.UpdateBackup].\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.UpdateBackupRequest}"
+     "Request message for\n[SecretOperationsService.UpdateBackup][google.cloud.secretmanager.v1.SecretOperationsService.UpdateBackup].\n\nProtobuf type `google.cloud.secretmanager.v1.UpdateBackupRequest`"
    :file-git-sha "57129235c894855b12d94a2ea15539e924ce7ad5"
    :fqcn "com.google.cloud.secretmanager.v1.UpdateBackupRequest"
    :gcp.dev/certification
-     {:base-seed 1798637267074
+     {:base-seed 1798842895954
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798637267074 :standard 1798637267075 :stress 1798637267076}
+        {:smoke 1798842895954 :standard 1798842895955 :stress 1798842895956}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:47.088799428Z"}}
+      :timestamp "2027-01-01T22:34:55.971672811Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
@@ -47,21 +47,17 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for\n[SecretOperationsService.UpdateBackup][google.cloud.secretmanager.v1.SecretOperationsService.UpdateBackup].\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.UpdateBackupRequest}",
+      "Request message for\n[SecretOperationsService.UpdateBackup][google.cloud.secretmanager.v1.SecretOperationsService.UpdateBackup].\n\nProtobuf type `google.cloud.secretmanager.v1.UpdateBackupRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.secretmanager.v1/UpdateBackupRequest}
    [:backup
-    {:getter-doc
-       "<pre>\nRequired. The [Backup][google.cloud.secretmanager.v1.Backup] resource with\nupdated fields.\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.Backup backup = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The backup.",
-     :setter-doc
-       "<pre>\nRequired. The [Backup][google.cloud.secretmanager.v1.Backup] resource with\nupdated fields.\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.Backup backup = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    {:doc
+       "Required. The [Backup][google.cloud.secretmanager.v1.Backup] resource with\nupdated fields.\n\n`.google.cloud.secretmanager.v1.Backup backup = 2 [(.google.api.field_behavior) = REQUIRED];`"}
     :gcp.secretmanager.v1/Backup]
    [:updateMask
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Field mask is used to specify the fields to be overwritten in the\n[Backup][google.cloud.secretmanager.v1.Backup] resource by the update.\nThe fields specified in the `update_mask` are relative to the resource, not\nthe full request. A field will be overwritten if it is in the mask. If the\nuser does not provide a mask then all fields present in the request will be\noverwritten.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The updateMask.",
-     :setter-doc
-       "<pre>\nOptional. Field mask is used to specify the fields to be overwritten in the\n[Backup][google.cloud.secretmanager.v1.Backup] resource by the update.\nThe fields specified in the `update_mask` are relative to the resource, not\nthe full request. A field will be overwritten if it is in the mask. If the\nuser does not provide a mask then all fields present in the request will be\noverwritten.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. Field mask is used to specify the fields to be overwritten in the\n[Backup][google.cloud.secretmanager.v1.Backup] resource by the update.\nThe fields specified in the `update_mask` are relative to the resource, not\nthe full request. A field will be overwritten if it is in the mask. If the\nuser does not provide a mask then all fields present in the request will be\noverwritten.\n\n`.google.protobuf.FieldMask update_mask = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/FieldMask]])
 
 (global/include-registry! "gcp.secretmanager.v1.UpdateBackupRequest"

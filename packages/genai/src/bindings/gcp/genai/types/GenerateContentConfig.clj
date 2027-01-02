@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.GenerateContentConfig
   {:doc
-     "Optional model configuration parameters.\n\n<p>For more information, see `Content generation parameters\n&lt;https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/content-generation-parameters&gt;`_."
+     "Optional model configuration parameters.\n\nFor more information, see `Content generation parameters\n<https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/content-generation-parameters>`_."
    :file-git-sha "a955c64ab69a3429e13de759fc332fb7984fd05c"
    :fqcn "com.google.genai.types.GenerateContentConfig"
    :gcp.dev/certification
-     {:base-seed 1798637226496
+     {:base-seed 1798842846062
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637226496 :standard 1798637226497 :stress 1798637226498}
+        {:smoke 1798842846062 :standard 1798842846063 :stress 1798842846064}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:07.048399180Z"}}
+      :timestamp "2027-01-01T22:34:06.698509390Z"}}
   (:refer-clojure :only
                   [assoc byte-array cond-> declare defn float get int let mapv
                    seq simple-keyword? some? when])
@@ -312,278 +312,209 @@
   [:map
    {:closed true,
     :doc
-      "Optional model configuration parameters.\n\n<p>For more information, see `Content generation parameters\n&lt;https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/content-generation-parameters&gt;`_.",
+      "Optional model configuration parameters.\n\nFor more information, see `Content generation parameters\n<https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/content-generation-parameters>`_.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/GenerateContentConfig}
    [:audioTimestamp
     {:optional true,
-     :getter-doc
-       "If enabled, audio timestamp will be included in the request to the model.",
-     :setter-doc
-       "Setter for audioTimestamp.\n\n<p>audioTimestamp: If enabled, audio timestamp will be included in the request to the model."}
+     :doc
+       "Setter for audioTimestamp.\n\naudioTimestamp: If enabled, audio timestamp will be included in the request to the model."}
     :boolean]
    [:audioTranscriptionConfig
     {:optional true,
-     :getter-doc
-       "Optional. Configuration for audio transcription (speech recognition).",
-     :setter-doc
-       "Setter for audioTranscriptionConfig.\n\n<p>audioTranscriptionConfig: Optional. Configuration for audio transcription (speech\nrecognition)."}
+     :doc
+       "Setter for audioTranscriptionConfig.\n\naudioTranscriptionConfig: Optional. Configuration for audio transcription (speech\nrecognition)."}
     :gcp.genai.types/AudioTranscriptionConfig]
    [:automaticContinuation
     {:optional true,
-     :getter-doc
-       "Defaults to true. When a response ends with finish reason `CONTINUATION`, the SDK sends the\nsame request again with the response's continuation token until the model finishes. Timeouts,\nretries and billing apply to each request. Set to false to turn this off.",
-     :setter-doc
-       "Setter for automaticContinuation.\n\n<p>automaticContinuation: Defaults to true. When a response ends with finish reason\n`CONTINUATION`, the SDK sends the same request again with the response's continuation token\nuntil the model finishes. Timeouts, retries and billing apply to each request. Set to false\nto turn this off."}
+     :doc
+       "Setter for automaticContinuation.\n\nautomaticContinuation: Defaults to true. When a response ends with finish reason\n`CONTINUATION`, the SDK sends the same request again with the response's continuation token\nuntil the model finishes. Timeouts, retries and billing apply to each request. Set to false\nto turn this off."}
     :boolean]
    [:automaticFunctionCalling
     {:optional true,
-     :getter-doc "The configuration for automatic function calling.",
-     :setter-doc
-       "Setter for automaticFunctionCalling.\n\n<p>automaticFunctionCalling: The configuration for automatic function calling."}
+     :doc
+       "Setter for automaticFunctionCalling.\n\nautomaticFunctionCalling: The configuration for automatic function calling."}
     :gcp.genai.types/AutomaticFunctionCallingConfig]
    [:cacheControl
     {:optional true,
-     :getter-doc
-       "Request-level prefix caching controls. When omitted, the project or platform default applies.\nCannot be combined with `cached_content` unless `mode` is `OFF`. This field is not supported in\nGemini platform.",
-     :setter-doc
-       "Setter for cacheControl.\n\n<p>cacheControl: Request-level prefix caching controls. When omitted, the project or platform\ndefault applies. Cannot be combined with `cached_content` unless `mode` is `OFF`. This field\nis not supported in Gemini platform."}
+     :doc
+       "Setter for cacheControl.\n\ncacheControl: Request-level prefix caching controls. When omitted, the project or platform\ndefault applies. Cannot be combined with `cached_content` unless `mode` is `OFF`. This field\nis not supported in Gemini platform."}
     :gcp.genai.types/RequestCacheControl]
    [:cachedContent
     {:optional true,
-     :getter-doc
-       "Resource name of a context cache that can be used in subsequent requests.",
-     :setter-doc
-       "Setter for cachedContent.\n\n<p>cachedContent: Resource name of a context cache that can be used in subsequent requests."}
+     :doc
+       "Setter for cachedContent.\n\ncachedContent: Resource name of a context cache that can be used in subsequent requests."}
     [:string {:min 1, :gen/max 1}]]
    [:candidateCount
     {:optional true,
-     :getter-doc "Number of response variations to return.",
-     :setter-doc
-       "Setter for candidateCount.\n\n<p>candidateCount: Number of response variations to return."}
+     :doc
+       "Setter for candidateCount.\n\ncandidateCount: Number of response variations to return."}
     :i32]
    [:continuationToken
     {:optional true,
-     :getter-doc
-       "An opaque continuation token used to resume generation from a previous response that stopped\nwith `finish_reason` set to `CONTINUATION`.",
-     :setter-doc
-       "Setter for continuationToken.\n\n<p>continuationToken: An opaque continuation token used to resume generation from a previous\nresponse that stopped with `finish_reason` set to `CONTINUATION`."}
+     :doc
+       "Setter for continuationToken.\n\ncontinuationToken: An opaque continuation token used to resume generation from a previous\nresponse that stopped with `finish_reason` set to `CONTINUATION`."}
     [:sequential {:min 1, :gen/max 2} :byte]]
    [:enableEnhancedCivicAnswers
     {:optional true,
-     :getter-doc
-       "Enables enhanced civic answers. It may not be available for all models. This field is not\nsupported in Gemini platform.",
-     :setter-doc
-       "Setter for enableEnhancedCivicAnswers.\n\n<p>enableEnhancedCivicAnswers: Enables enhanced civic answers. It may not be available for\nall models. This field is not supported in Gemini platform."}
+     :doc
+       "Setter for enableEnhancedCivicAnswers.\n\nenableEnhancedCivicAnswers: Enables enhanced civic answers. It may not be available for\nall models. This field is not supported in Gemini platform."}
     :boolean]
    [:frequencyPenalty
     {:optional true,
-     :getter-doc
-       "Positive values penalize tokens that repeatedly appear in the generated text, increasing the\nprobability of generating more diverse content.",
-     :setter-doc
-       "Setter for frequencyPenalty.\n\n<p>frequencyPenalty: Positive values penalize tokens that repeatedly appear in the generated\ntext, increasing the probability of generating more diverse content."}
+     :doc
+       "Setter for frequencyPenalty.\n\nfrequencyPenalty: Positive values penalize tokens that repeatedly appear in the generated\ntext, increasing the probability of generating more diverse content."}
     :f32]
    [:generationOutputConfig
     {:optional true,
-     :getter-doc
-       "Optional. Configuration for persisting output assets to external storage.",
-     :setter-doc
-       "Setter for generationOutputConfig.\n\n<p>generationOutputConfig: Optional. Configuration for persisting output assets to external\nstorage."}
+     :doc
+       "Setter for generationOutputConfig.\n\ngenerationOutputConfig: Optional. Configuration for persisting output assets to external\nstorage."}
     :gcp.genai.types/GenerationOutputConfig]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]
    [:imageConfig
     {:optional true,
-     :getter-doc "The image generation configuration.",
-     :setter-doc
-       "Setter for imageConfig.\n\n<p>imageConfig: The image generation configuration."}
+     :doc
+       "Setter for imageConfig.\n\nimageConfig: The image generation configuration."}
     :gcp.genai.types/ImageConfig]
    [:labels
     {:optional true,
-     :getter-doc "Labels with user-defined metadata for the request.",
-     :setter-doc
-       "Setter for labels.\n\n<p>labels: Labels with user-defined metadata for the request."}
+     :doc
+       "Setter for labels.\n\nlabels: Labels with user-defined metadata for the request."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:logprobs
     {:optional true,
-     :getter-doc
-       "Number of top candidate tokens to return the log probabilities for at each generation step.",
-     :setter-doc
-       "Setter for logprobs.\n\n<p>logprobs: Number of top candidate tokens to return the log probabilities for at each\ngeneration step."}
+     :doc
+       "Setter for logprobs.\n\nlogprobs: Number of top candidate tokens to return the log probabilities for at each\ngeneration step."}
     :i32]
    [:maxOutputTokens
     {:optional true,
-     :getter-doc
-       "Maximum number of tokens that can be generated in the response.",
-     :setter-doc
-       "Setter for maxOutputTokens.\n\n<p>maxOutputTokens: Maximum number of tokens that can be generated in the response."}
+     :doc
+       "Setter for maxOutputTokens.\n\nmaxOutputTokens: Maximum number of tokens that can be generated in the response."}
     :i32]
    [:mediaResolution
     {:optional true,
-     :getter-doc "If specified, the media resolution specified will be used.",
-     :setter-doc
-       "Setter for mediaResolution.\n\n<p>mediaResolution: If specified, the media resolution specified will be used."}
+     :doc
+       "Setter for mediaResolution.\n\nmediaResolution: If specified, the media resolution specified will be used."}
     :gcp.genai.types/MediaResolution]
    [:modelArmorConfig
     {:optional true,
-     :getter-doc
-       "Settings for prompt and response sanitization using the Model Armor service. If supplied,\nsafety_settings must not be supplied.",
-     :setter-doc
-       "Setter for modelArmorConfig.\n\n<p>modelArmorConfig: Settings for prompt and response sanitization using the Model Armor\nservice. If supplied, safety_settings must not be supplied."}
+     :doc
+       "Setter for modelArmorConfig.\n\nmodelArmorConfig: Settings for prompt and response sanitization using the Model Armor\nservice. If supplied, safety_settings must not be supplied."}
     :gcp.genai.types/ModelArmorConfig]
    [:modelSelectionConfig
     {:optional true,
-     :getter-doc "Configuration for model selection.",
-     :setter-doc
-       "Setter for modelSelectionConfig.\n\n<p>modelSelectionConfig: Configuration for model selection."}
+     :doc
+       "Setter for modelSelectionConfig.\n\nmodelSelectionConfig: Configuration for model selection."}
     :gcp.genai.types/ModelSelectionConfig]
    [:presencePenalty
     {:optional true,
-     :getter-doc
-       "Positive values penalize tokens that already appear in the generated text, increasing the\nprobability of generating more diverse content.",
-     :setter-doc
-       "Setter for presencePenalty.\n\n<p>presencePenalty: Positive values penalize tokens that already appear in the generated\ntext, increasing the probability of generating more diverse content."}
+     :doc
+       "Setter for presencePenalty.\n\npresencePenalty: Positive values penalize tokens that already appear in the generated\ntext, increasing the probability of generating more diverse content."}
     :f32]
    [:responseJsonSchema
     {:optional true,
-     :getter-doc
-       "Optional. Output schema of the generated response. This is an alternative to `response_schema`\nthat accepts [JSON Schema](https://json-schema.org/). If set, `response_schema` must be\nomitted, but `response_mime_type` is required. While the full JSON Schema may be sent, not all\nfeatures are supported. Specifically, only the following properties are supported: - `$id` -\n`$defs` - `$ref` - `$anchor` - `type` - `format` - `title` - `description` - `enum` (for\nstrings and numbers) - `items` - `prefixItems` - `minItems` - `maxItems` - `minimum` -\n`maximum` - `anyOf` - `oneOf` (interpreted the same as `anyOf`) - `properties` -\n`additionalProperties` - `required` The non-standard `propertyOrdering` property may also be\nset. Cyclic references are unrolled to a limited degree and, as such, may only be used within\nnon-required properties. (Nullable properties are not sufficient.) If `$ref` is set on a\nsub-schema, no other properties, except for than those starting as a `$`, may be set.",
-     :setter-doc
-       "Setter for responseJsonSchema.\n\n<p>responseJsonSchema: Optional. Output schema of the generated response. This is an\nalternative to `response_schema` that accepts [JSON Schema](https://json-schema.org/). If\nset, `response_schema` must be omitted, but `response_mime_type` is required. While the full\nJSON Schema may be sent, not all features are supported. Specifically, only the following\nproperties are supported: - `$id` - `$defs` - `$ref` - `$anchor` - `type` - `format` -\n`title` - `description` - `enum` (for strings and numbers) - `items` - `prefixItems` -\n`minItems` - `maxItems` - `minimum` - `maximum` - `anyOf` - `oneOf` (interpreted the same as\n`anyOf`) - `properties` - `additionalProperties` - `required` The non-standard\n`propertyOrdering` property may also be set. Cyclic references are unrolled to a limited\ndegree and, as such, may only be used within non-required properties. (Nullable properties\nare not sufficient.) If `$ref` is set on a sub-schema, no other properties, except for than\nthose starting as a `$`, may be set."}
+     :doc
+       "Setter for responseJsonSchema.\n\nresponseJsonSchema: Optional. Output schema of the generated response. This is an\nalternative to `response_schema` that accepts [JSON Schema](https://json-schema.org/). If\nset, `response_schema` must be omitted, but `response_mime_type` is required. While the full\nJSON Schema may be sent, not all features are supported. Specifically, only the following\nproperties are supported: - `$id` - `$defs` - `$ref` - `$anchor` - `type` - `format` -\n`title` - `description` - `enum` (for strings and numbers) - `items` - `prefixItems` -\n`minItems` - `maxItems` - `minimum` - `maximum` - `anyOf` - `oneOf` (interpreted the same as\n`anyOf`) - `properties` - `additionalProperties` - `required` The non-standard\n`propertyOrdering` property may also be set. Cyclic references are unrolled to a limited\ndegree and, as such, may only be used within non-required properties. (Nullable properties\nare not sufficient.) If `$ref` is set on a sub-schema, no other properties, except for than\nthose starting as a `$`, may be set."}
     :any]
    [:responseLogprobs
     {:optional true,
-     :getter-doc
-       "Whether to return the log probabilities of the tokens that were chosen by the model at each\nstep.",
-     :setter-doc
-       "Setter for responseLogprobs.\n\n<p>responseLogprobs: Whether to return the log probabilities of the tokens that were chosen\nby the model at each step."}
+     :doc
+       "Setter for responseLogprobs.\n\nresponseLogprobs: Whether to return the log probabilities of the tokens that were chosen\nby the model at each step."}
     :boolean]
    [:responseMimeType
     {:optional true,
-     :getter-doc
-       "Output response mimetype of the generated candidate text. Supported mimetype: - `text/plain`:\n(default) Text output. - `application/json`: JSON response in the candidates. The model needs\nto be prompted to output the appropriate response type, otherwise the behavior is undefined.",
-     :setter-doc
-       "Setter for responseMimeType.\n\n<p>responseMimeType: Output response mimetype of the generated candidate text. Supported\nmimetype: - `text/plain`: (default) Text output. - `application/json`: JSON response in the\ncandidates. The model needs to be prompted to output the appropriate response type, otherwise\nthe behavior is undefined."}
+     :doc
+       "Setter for responseMimeType.\n\nresponseMimeType: Output response mimetype of the generated candidate text. Supported\nmimetype: - `text/plain`: (default) Text output. - `application/json`: JSON response in the\ncandidates. The model needs to be prompted to output the appropriate response type, otherwise\nthe behavior is undefined."}
     [:string {:min 1, :gen/max 1}]]
    [:responseModalities
     {:optional true,
-     :getter-doc
-       "The requested modalities of the response. Represents the set of modalities that the model can\nreturn.",
-     :setter-doc
-       "Setter for responseModalities.\n\n<p>responseModalities: The requested modalities of the response. Represents the set of\nmodalities that the model can return."}
+     :doc
+       "Setter for responseModalities.\n\nresponseModalities: The requested modalities of the response. Represents the set of\nmodalities that the model can return."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:responseSchema
     {:optional true,
-     :getter-doc
-       "The `Schema` object allows the definition of input and output data types. These types can be\nobjects, but also primitives and arrays. Represents a select subset of an [OpenAPI 3.0 schema\nobject](https://spec.openapis.org/oas/v3.0.3#schema). If set, a compatible response_mime_type\nmust also be set. Compatible mimetypes: `application/json`: Schema for JSON response.\n\n<p>If `response_schema` doesn't process your schema correctly, try using `response_json_schema`\ninstead.",
-     :setter-doc
-       "Setter for responseSchema.\n\n<p>responseSchema: The `Schema` object allows the definition of input and output data types.\nThese types can be objects, but also primitives and arrays. Represents a select subset of an\n[OpenAPI 3.0 schema object](https://spec.openapis.org/oas/v3.0.3#schema). If set, a\ncompatible response_mime_type must also be set. Compatible mimetypes: `application/json`:\nSchema for JSON response.\n\n<p>If `response_schema` doesn't process your schema correctly, try using\n`response_json_schema` instead."}
+     :doc
+       "Setter for responseSchema.\n\nresponseSchema: The `Schema` object allows the definition of input and output data types.\nThese types can be objects, but also primitives and arrays. Represents a select subset of an\n[OpenAPI 3.0 schema object](https://spec.openapis.org/oas/v3.0.3#schema). If set, a\ncompatible response_mime_type must also be set. Compatible mimetypes: `application/json`:\nSchema for JSON response.\n\nIf `response_schema` doesn't process your schema correctly, try using\n`response_json_schema` instead."}
     :gcp.genai.types/Schema]
    [:routingConfig
     {:optional true,
-     :getter-doc "Configuration for model router requests.",
-     :setter-doc
-       "Setter for routingConfig.\n\n<p>routingConfig: Configuration for model router requests."}
+     :doc
+       "Setter for routingConfig.\n\nroutingConfig: Configuration for model router requests."}
     :gcp.genai.types/GenerationConfigRoutingConfig]
    [:safetySettings
     {:optional true,
-     :getter-doc
-       "Safety settings in the request to block unsafe content in the response.",
-     :setter-doc
-       "Setter for safetySettings.\n\n<p>safetySettings: Safety settings in the request to block unsafe content in the response."}
+     :doc
+       "Setter for safetySettings.\n\nsafetySettings: Safety settings in the request to block unsafe content in the response."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/SafetySetting]]
    [:seed
     {:optional true,
-     :getter-doc
-       "When ``seed`` is fixed to a specific number, the model makes a best effort to provide the same\nresponse for repeated requests. By default, a random number is used.",
-     :setter-doc
-       "Setter for seed.\n\n<p>seed: When ``seed`` is fixed to a specific number, the model makes a best effort to\nprovide the same response for repeated requests. By default, a random number is used."}
+     :doc
+       "Setter for seed.\n\nseed: When ``seed`` is fixed to a specific number, the model makes a best effort to\nprovide the same response for repeated requests. By default, a random number is used."}
     :i32]
    [:serviceTier
     {:optional true,
-     :getter-doc
-       "The service tier to use for the request. For example, ServiceTier.FLEX.",
-     :setter-doc
-       "Setter for serviceTier.\n\n<p>serviceTier: The service tier to use for the request. For example, ServiceTier.FLEX."}
+     :doc
+       "Setter for serviceTier.\n\nserviceTier: The service tier to use for the request. For example, ServiceTier.FLEX."}
     :gcp.genai.types/ServiceTier]
    [:shouldReturnHttpResponse
     {:optional true,
-     :getter-doc
-       "If true, the raw HTTP response will be returned in the 'sdk_http_response' field.",
-     :setter-doc
-       "Setter for shouldReturnHttpResponse.\n\n<p>shouldReturnHttpResponse: If true, the raw HTTP response will be returned in the\n'sdk_http_response' field."}
+     :doc
+       "Setter for shouldReturnHttpResponse.\n\nshouldReturnHttpResponse: If true, the raw HTTP response will be returned in the\n'sdk_http_response' field."}
     :boolean]
    [:speechConfig
     {:optional true,
-     :getter-doc "The speech generation configuration.",
-     :setter-doc
-       "Setter for speechConfig.\n\n<p>speechConfig: The speech generation configuration."}
+     :doc
+       "Setter for speechConfig.\n\nspeechConfig: The speech generation configuration."}
     :gcp.genai.types/SpeechConfig]
    [:stopSequences
     {:optional true,
-     :getter-doc
-       "List of strings that tells the model to stop generating text if one of the strings is\nencountered in the response.",
-     :setter-doc
-       "Setter for stopSequences.\n\n<p>stopSequences: List of strings that tells the model to stop generating text if one of the\nstrings is encountered in the response."}
+     :doc
+       "Setter for stopSequences.\n\nstopSequences: List of strings that tells the model to stop generating text if one of the\nstrings is encountered in the response."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:store
     {:optional true,
-     :getter-doc
-       "Configures the logging behavior for a given request. If set, it takes precedence over the\nproject-level logging config. This field is not supported in Gemini platform.",
-     :setter-doc
-       "Setter for store.\n\n<p>store: Configures the logging behavior for a given request. If set, it takes precedence\nover the project-level logging config. This field is not supported in Gemini platform."}
+     :doc
+       "Setter for store.\n\nstore: Configures the logging behavior for a given request. If set, it takes precedence\nover the project-level logging config. This field is not supported in Gemini platform."}
     :boolean]
    [:systemInstruction
     {:optional true,
-     :getter-doc
-       "Instructions for the model to steer it toward better performance. For example, \"Answer as\nconcisely as possible\" or \"Don't use technical terms in your response\".",
-     :setter-doc
-       "Setter for systemInstruction.\n\n<p>systemInstruction: Instructions for the model to steer it toward better performance. For\nexample, \"Answer as concisely as possible\" or \"Don't use technical terms in your response\"."}
+     :doc
+       "Setter for systemInstruction.\n\nsystemInstruction: Instructions for the model to steer it toward better performance. For\nexample, \"Answer as concisely as possible\" or \"Don't use technical terms in your response\"."}
     :gcp.genai.types/Content]
    [:temperature
     {:optional true,
-     :getter-doc
-       "Value that controls the degree of randomness in token selection. Lower temperatures are good\nfor prompts that require a less open-ended or creative response, while higher temperatures can\nlead to more diverse or creative results.",
-     :setter-doc
-       "Setter for temperature.\n\n<p>temperature: Value that controls the degree of randomness in token selection. Lower\ntemperatures are good for prompts that require a less open-ended or creative response, while\nhigher temperatures can lead to more diverse or creative results."}
+     :doc
+       "Setter for temperature.\n\ntemperature: Value that controls the degree of randomness in token selection. Lower\ntemperatures are good for prompts that require a less open-ended or creative response, while\nhigher temperatures can lead to more diverse or creative results."}
     :f32]
    [:thinkingConfig
     {:optional true,
-     :getter-doc "The thinking features configuration.",
-     :setter-doc
-       "Setter for thinkingConfig.\n\n<p>thinkingConfig: The thinking features configuration."}
+     :doc
+       "Setter for thinkingConfig.\n\nthinkingConfig: The thinking features configuration."}
     :gcp.genai.types/ThinkingConfig]
    [:toolConfig
     {:optional true,
-     :getter-doc "Associates model output to a specific function call.",
-     :setter-doc
-       "Setter for toolConfig.\n\n<p>toolConfig: Associates model output to a specific function call."}
+     :doc
+       "Setter for toolConfig.\n\ntoolConfig: Associates model output to a specific function call."}
     :gcp.genai.types/ToolConfig]
    [:tools
     {:optional true,
-     :getter-doc
-       "Code that enables the system to interact with external systems to perform an action outside of\nthe knowledge and scope of the model.",
-     :setter-doc
-       "Setter for tools.\n\n<p>tools: Code that enables the system to interact with external systems to perform an action\noutside of the knowledge and scope of the model."}
+     :doc
+       "Setter for tools.\n\ntools: Code that enables the system to interact with external systems to perform an action\noutside of the knowledge and scope of the model."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/Tool]]
    [:topK
     {:optional true,
-     :getter-doc
-       "For each token selection step, the ``top_k`` tokens with the highest probabilities are sampled.\nThen tokens are further filtered based on ``top_p`` with the final token selected using\ntemperature sampling. Use a lower number for less random responses and a higher number for more\nrandom responses.",
-     :setter-doc
-       "Setter for topK.\n\n<p>topK: For each token selection step, the ``top_k`` tokens with the highest probabilities\nare sampled. Then tokens are further filtered based on ``top_p`` with the final token\nselected using temperature sampling. Use a lower number for less random responses and a\nhigher number for more random responses."}
+     :doc
+       "Setter for topK.\n\ntopK: For each token selection step, the ``top_k`` tokens with the highest probabilities\nare sampled. Then tokens are further filtered based on ``top_p`` with the final token\nselected using temperature sampling. Use a lower number for less random responses and a\nhigher number for more random responses."}
     :f32]
    [:topP
     {:optional true,
-     :getter-doc
-       "Tokens are selected from the most to least probable until the sum of their probabilities equals\nthis value. Use a lower value for less random responses and a higher value for more random\nresponses.",
-     :setter-doc
-       "Setter for topP.\n\n<p>topP: Tokens are selected from the most to least probable until the sum of their\nprobabilities equals this value. Use a lower value for less random responses and a higher\nvalue for more random responses."}
+     :doc
+       "Setter for topP.\n\ntopP: Tokens are selected from the most to least probable until the sum of their\nprobabilities equals this value. Use a lower value for less random responses and a higher\nvalue for more random responses."}
     :f32]])
 
 (global/include-registry! "gcp.genai.types.GenerateContentConfig"

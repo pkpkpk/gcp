@@ -1,18 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.api.services.bigquery.model.ArimaSingleModelForecastingMetrics
   {:doc
-     "Model evaluation metrics for a single ARIMA forecasting model.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc."
+     "Model evaluation metrics for a single ARIMA forecasting model.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc."
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn
      "com.google.api.services.bigquery.model.ArimaSingleModelForecastingMetrics"
    :gcp.dev/certification
-     {:base-seed 1798637194316
+     {:base-seed 1798842817488
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798637194316 :standard 1798637194317 :stress 1798637194318}
+        {:smoke 1798842817488 :standard 1798842817489 :stress 1798842817490}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:34.324098635Z"}}
+      :timestamp "2027-01-01T22:33:37.495663933Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= seq some->> some?
                    when])
@@ -88,65 +88,48 @@
   [:map
    {:closed true,
     :doc
-      "Model evaluation metrics for a single ARIMA forecasting model.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc.",
+      "Model evaluation metrics for a single ARIMA forecasting model.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc.",
     :gcp/category :mutable-pojo,
     :gcp/key
       :gcp.api.services.bigquery.model/ArimaSingleModelForecastingMetrics}
-   [:arimaFittingMetrics
-    {:getter-doc
-       "Arima fitting metrics.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Arima fitting metrics.\n\n@param arimaFittingMetrics arimaFittingMetrics or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/ArimaFittingMetrics]
+   [:arimaFittingMetrics {:optional true, :doc "Arima fitting metrics."}
+    :gcp.api.services.bigquery.model/ArimaFittingMetrics]
    [:hasDrift
-    {:getter-doc
-       "Is arima model fitted with drift or not. It is always false when d is not 1.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Is arima model fitted with drift or not. It is always false when d is not 1.\n\n@param hasDrift hasDrift or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc
+       "Is arima model fitted with drift or not. It is always false when d is not 1."}
+    :boolean]
    [:hasHolidayEffect
-    {:getter-doc
-       "If true, holiday_effect is a part of time series decomposition result.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "If true, holiday_effect is a part of time series decomposition result.\n\n@param hasHolidayEffect hasHolidayEffect or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc
+       "If true, holiday_effect is a part of time series decomposition result."}
+    :boolean]
    [:hasSpikesAndDips
-    {:getter-doc
-       "If true, spikes_and_dips is a part of time series decomposition result.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "If true, spikes_and_dips is a part of time series decomposition result.\n\n@param hasSpikesAndDips hasSpikesAndDips or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc
+       "If true, spikes_and_dips is a part of time series decomposition result."}
+    :boolean]
    [:hasStepChanges
-    {:getter-doc
-       "If true, step_changes is a part of time series decomposition result.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "If true, step_changes is a part of time series decomposition result.\n\n@param hasStepChanges hasStepChanges or {@code null} for none",
-     :optional true} :boolean]
-   [:nonSeasonalOrder
-    {:getter-doc
-       "Non-seasonal order.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Non-seasonal order.\n\n@param nonSeasonalOrder nonSeasonalOrder or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/ArimaOrder]
+    {:optional true,
+     :doc
+       "If true, step_changes is a part of time series decomposition result."}
+    :boolean]
+   [:nonSeasonalOrder {:optional true, :doc "Non-seasonal order."}
+    :gcp.api.services.bigquery.model/ArimaOrder]
    [:seasonalPeriods
-    {:getter-doc
-       "Seasonal periods. Repeated because multiple periods are supported for one time series.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Seasonal periods. Repeated because multiple periods are supported for one time series.\n\n@param seasonalPeriods seasonalPeriods or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "Seasonal periods. Repeated because multiple periods are supported for one time series."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:timeSeriesId
-    {:getter-doc
-       "The time_series_id value for this time series. It will be one of the unique values from the\ntime_series_id_column specified during ARIMA model training. Only present when\ntime_series_id_column training option was used.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The time_series_id value for this time series. It will be one of the unique values from the\ntime_series_id_column specified during ARIMA model training. Only present when\ntime_series_id_column training option was used.\n\n@param timeSeriesId timeSeriesId or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The time_series_id value for this time series. It will be one of the unique values from the\ntime_series_id_column specified during ARIMA model training. Only present when\ntime_series_id_column training option was used."}
+    [:string {:min 1, :gen/max 1}]]
    [:timeSeriesIds
-    {:getter-doc
-       "The tuple of time_series_ids identifying this time series. It will be one of the unique tuples\nof values present in the time_series_id_columns specified during ARIMA model training. Only\npresent when time_series_id_columns training option was used and the order of values here are\nsame as the order of time_series_id_columns.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The tuple of time_series_ids identifying this time series. It will be one of the unique tuples\nof values present in the time_series_id_columns specified during ARIMA model training. Only\npresent when time_series_id_columns training option was used and the order of values here are\nsame as the order of time_series_id_columns.\n\n@param timeSeriesIds timeSeriesIds or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "The tuple of time_series_ids identifying this time series. It will be one of the unique tuples\nof values present in the time_series_id_columns specified during ARIMA model training. Only\npresent when time_series_id_columns training option was used and the order of values here are\nsame as the order of time_series_id_columns."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]])
 
 (global/include-registry!

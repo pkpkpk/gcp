@@ -4,13 +4,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.EndSensitivity"
    :gcp.dev/certification
-     {:base-seed 1798637236205
+     {:base-seed 1798842856907
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637236205 :standard 1798637236206 :stress 1798637236207}
+        {:smoke 1798842856907 :standard 1798842856908 :stress 1798842856909}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:16.207544786Z"}}
+      :timestamp "2027-01-01T22:34:16.909639681Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types EndSensitivity EndSensitivity$Known]))

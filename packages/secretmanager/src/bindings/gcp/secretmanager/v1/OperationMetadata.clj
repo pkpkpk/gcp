@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager.v1.OperationMetadata
   {:doc
-     "<pre>\nRepresents the metadata of the long-running operation.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.OperationMetadata}"
+     "Represents the metadata of the long-running operation.\n\nProtobuf type `google.cloud.secretmanager.v1.OperationMetadata`"
    :file-git-sha "57129235c894855b12d94a2ea15539e924ce7ad5"
    :fqcn "com.google.cloud.secretmanager.v1.OperationMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637266180
+     {:base-seed 1798842894833
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798637266180 :standard 1798637266181 :stress 1798637266182}
+        {:smoke 1798842894833 :standard 1798842894834 :stress 1798842894835}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:46.188620401Z"}}
+      :timestamp "2027-01-01T22:34:54.842705601Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -51,26 +51,26 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents progress information for operations involving multiple secret\nversions.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.OperationMetadata.Progress}",
+      "Represents progress information for operations involving multiple secret\nversions.\n\nProtobuf type `google.cloud.secretmanager.v1.OperationMetadata.Progress`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.secretmanager.v1/OperationMetadata.Progress}
    [:completedVersionCount
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Number of secret versions that have been successfully\nprocessed so far.\n</pre>\n\n<code>int32 completed_version_count = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The completedVersionCount."}
+     :doc
+       "Output only. Number of secret versions that have been successfully\nprocessed so far.\n\n`int32 completed_version_count = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i32]
    [:failedVersionCount
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Number of secret versions that failed to process.\n</pre>\n\n<code>int32 failed_version_count = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The failedVersionCount."}
+     :doc
+       "Output only. Number of secret versions that failed to process.\n\n`int32 failed_version_count = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i32]
    [:totalVersionCount
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Provides the total number of secret versions to be processed\nby the operation.\n</pre>\n\n<code>int32 total_version_count = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The totalVersionCount."}
+     :doc
+       "Output only. Provides the total number of secret versions to be processed\nby the operation.\n\n`int32 total_version_count = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i32]])
 
 (defn ^OperationMetadata from-edn
@@ -126,56 +126,56 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents the metadata of the long-running operation.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.OperationMetadata}",
+      "Represents the metadata of the long-running operation.\n\nProtobuf type `google.cloud.secretmanager.v1.OperationMetadata`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.secretmanager.v1/OperationMetadata}
    [:apiVersion
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. API version used to start the operation.\n</pre>\n\n<code>string api_version = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The apiVersion."}
+     :doc
+       "Output only. API version used to start the operation.\n\n`string api_version = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Time the operation was created.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. Time the operation was created.\n\n`.google.protobuf.Timestamp create_time = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:endTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Time the operation finished running.\n</pre>\n\n<code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The endTime."}
+     :doc
+       "Output only. Time the operation finished running.\n\n`.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:progress
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Represents the progress of the operation. This field is\npopulated for operations that involve processing multiple secret versions.\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.OperationMetadata.Progress progress = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The progress."}
+     :doc
+       "Output only. Represents the progress of the operation. This field is\npopulated for operations that involve processing multiple secret versions.\n\n`.google.cloud.secretmanager.v1.OperationMetadata.Progress progress = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:ref :gcp.secretmanager.v1/OperationMetadata.Progress]]
    [:requestedCancellation
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Identifies whether the user has requested cancellation\nof the operation. Operations that have been cancelled successfully\nhave\n[google.longrunning.Operation.error][google.longrunning.Operation.error]\nvalue with a [google.rpc.Status.code][google.rpc.Status.code] of `1`,\ncorresponding to `Code.CANCELLED`.\n</pre>\n\n<code>bool requested_cancellation = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The requestedCancellation."}
+     :doc
+       "Output only. Identifies whether the user has requested cancellation\nof the operation. Operations that have been cancelled successfully\nhave\n[google.longrunning.Operation.error][google.longrunning.Operation.error]\nvalue with a [google.rpc.Status.code][google.rpc.Status.code] of `1`,\ncorresponding to `Code.CANCELLED`.\n\n`bool requested_cancellation = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :boolean]
    [:statusMessage
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Human-readable status of the operation, if any.\n</pre>\n\n<code>string status_message = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The statusMessage."}
+     :doc
+       "Output only. Human-readable status of the operation, if any.\n\n`string status_message = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:target
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Server-defined resource path for the target of the operation.\n</pre>\n\n<code>string target = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The target."}
+     :doc
+       "Output only. Server-defined resource path for the target of the operation.\n\n`string target = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:verb
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Name of the verb executed by the operation.\n</pre>\n\n<code>string verb = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The verb."}
+     :doc
+       "Output only. Name of the verb executed by the operation.\n\n`string verb = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.secretmanager.v1.OperationMetadata"

@@ -4,13 +4,13 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.ImageSize"
    :gcp.dev/certification
-     {:base-seed 1798637238156
+     {:base-seed 1798842859160
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238156 :standard 1798637238157 :stress 1798637238158}
+        {:smoke 1798842859160 :standard 1798842859161 :stress 1798842859162}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.159145206Z"}}
+      :timestamp "2027-01-01T22:34:19.163213594Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ImageSize ImageSize$Known]))

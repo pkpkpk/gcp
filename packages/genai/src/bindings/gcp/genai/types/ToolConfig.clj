@@ -5,13 +5,13 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.ToolConfig"
    :gcp.dev/certification
-     {:base-seed 1798637224063
+     {:base-seed 1798842842958
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637224063 :standard 1798637224064 :stress 1798637224065}
+        {:smoke 1798842842958 :standard 1798842842959 :stress 1798842842960}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:04.071125359Z"}}
+      :timestamp "2027-01-01T22:34:02.967609954Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.FunctionCallingConfig :as FunctionCallingConfig]
             [gcp.genai.types.RetrievalConfig :as RetrievalConfig]
@@ -66,22 +66,18 @@
     :gcp/key :gcp.genai.types/ToolConfig}
    [:functionCallingConfig
     {:optional true,
-     :getter-doc "Optional. Function calling config.",
-     :setter-doc
-       "Setter for functionCallingConfig.\n\n<p>functionCallingConfig: Optional. Function calling config."}
+     :doc
+       "Setter for functionCallingConfig.\n\nfunctionCallingConfig: Optional. Function calling config."}
     :gcp.genai.types/FunctionCallingConfig]
    [:includeServerSideToolInvocations
     {:optional true,
-     :getter-doc
-       "Optional. If true, the API response will include the server-side tool calls and responses\nwithin the `Content` message. This allows clients to observe the server's tool interactions.",
-     :setter-doc
-       "Setter for includeServerSideToolInvocations.\n\n<p>includeServerSideToolInvocations: Optional. If true, the API response will include the\nserver-side tool calls and responses within the `Content` message. This allows clients to\nobserve the server's tool interactions."}
+     :doc
+       "Setter for includeServerSideToolInvocations.\n\nincludeServerSideToolInvocations: Optional. If true, the API response will include the\nserver-side tool calls and responses within the `Content` message. This allows clients to\nobserve the server's tool interactions."}
     :boolean]
    [:retrievalConfig
     {:optional true,
-     :getter-doc "Optional. Retrieval config.",
-     :setter-doc
-       "Setter for retrievalConfig.\n\n<p>retrievalConfig: Optional. Retrieval config."}
+     :doc
+       "Setter for retrievalConfig.\n\nretrievalConfig: Optional. Retrieval config."}
     :gcp.genai.types/RetrievalConfig]])
 
 (global/include-registry! "gcp.genai.types.ToolConfig"

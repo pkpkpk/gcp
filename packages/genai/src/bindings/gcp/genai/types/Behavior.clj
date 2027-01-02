@@ -5,13 +5,13 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.Behavior"
    :gcp.dev/certification
-     {:base-seed 1798637222777
+     {:base-seed 1798842841341
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637222777 :standard 1798637222778 :stress 1798637222779}
+        {:smoke 1798842841341 :standard 1798842841342 :stress 1798842841343}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:02.779152450Z"}}
+      :timestamp "2027-01-01T22:34:01.344166902Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Behavior Behavior$Known]))

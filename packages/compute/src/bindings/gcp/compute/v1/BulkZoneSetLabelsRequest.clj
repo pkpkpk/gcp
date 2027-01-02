@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.BulkZoneSetLabelsRequest
-  {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.BulkZoneSetLabelsRequest}"
+  {:doc "Protobuf type `google.cloud.compute.v1.BulkZoneSetLabelsRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.BulkZoneSetLabelsRequest"
    :gcp.dev/certification
-     {:base-seed 1798810103824
+     {:base-seed 1798842830497
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810103824 :standard 1798810103825 :stress 1798810103826}
+        {:smoke 1798842830497 :standard 1798842830498 :stress 1798842830499}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:23.831999601Z"}}
+      :timestamp "2027-01-01T22:33:50.505124346Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.compute.v1.BulkSetLabelsRequest :as BulkSetLabelsRequest]
             [gcp.global :as global])
@@ -43,16 +42,13 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.BulkZoneSetLabelsRequest}",
+    :doc "Protobuf type `google.cloud.compute.v1.BulkZoneSetLabelsRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/BulkZoneSetLabelsRequest}
    [:requests
     {:optional true,
-     :getter-doc
-       "<code>repeated .google.cloud.compute.v1.BulkSetLabelsRequest requests = 143613892;</code>",
-     :setter-doc
-       "<code>repeated .google.cloud.compute.v1.BulkSetLabelsRequest requests = 143613892;</code>"}
+     :doc
+       "`repeated .google.cloud.compute.v1.BulkSetLabelsRequest requests = 143613892;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/BulkSetLabelsRequest]]])
 
 (global/include-registry! "gcp.compute.v1.BulkZoneSetLabelsRequest"

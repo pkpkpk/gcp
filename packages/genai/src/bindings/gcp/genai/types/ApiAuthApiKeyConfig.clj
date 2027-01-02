@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ApiAuthApiKeyConfig"
    :gcp.dev/certification
-     {:base-seed 1798637219386
+     {:base-seed 1798842836853
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219386 :standard 1798637219387 :stress 1798637219388}
+        {:smoke 1798842836853 :standard 1798842836854 :stress 1798842836855}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.389678085Z"}}
+      :timestamp "2027-01-01T22:33:56.857635202Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ApiAuthApiKeyConfig
@@ -51,17 +51,13 @@
     :gcp/key :gcp.genai.types/ApiAuthApiKeyConfig}
    [:apiKeySecretVersion
     {:optional true,
-     :getter-doc
-       "Required. The SecretManager secret version resource name storing API key. e.g.\nprojects/{project}/secrets/{secret}/versions/{version}",
-     :setter-doc
-       "Setter for apiKeySecretVersion.\n\n<p>apiKeySecretVersion: Required. The SecretManager secret version resource name storing API\nkey. e.g. projects/{project}/secrets/{secret}/versions/{version}"}
+     :doc
+       "Setter for apiKeySecretVersion.\n\napiKeySecretVersion: Required. The SecretManager secret version resource name storing API\nkey. e.g. projects/{project}/secrets/{secret}/versions/{version}"}
     [:string {:min 1, :gen/max 1}]]
    [:apiKeyString
     {:optional true,
-     :getter-doc
-       "The API key string. Either this or `api_key_secret_version` must be set.",
-     :setter-doc
-       "Setter for apiKeyString.\n\n<p>apiKeyString: The API key string. Either this or `api_key_secret_version` must be set."}
+     :doc
+       "Setter for apiKeyString.\n\napiKeyString: The API key string. Either this or `api_key_secret_version` must be set."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.ApiAuthApiKeyConfig"

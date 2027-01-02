@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.SnapshotTableDefinition
-  {:doc nil
-   :file-git-sha "56d69efeaa90c9fa71e0c2c95412a1ad0c95dc90"
+  {:file-git-sha "56d69efeaa90c9fa71e0c2c95412a1ad0c95dc90"
    :fqcn "com.google.cloud.bigquery.SnapshotTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1798637184638
+     {:base-seed 1798842806780
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637184638 :standard 1798637184639 :stress 1798637184640}
+        {:smoke 1798842806780 :standard 1798842806781 :stress 1798842806782}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:24.950631289Z"}}
+      :timestamp "2027-01-01T22:33:27.082650832Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.bigquery.Clustering :as Clustering]
@@ -69,23 +68,20 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :variant-accessor,
     :gcp/key :gcp.bigquery/SnapshotTableDefinition} [:type [:= "SNAPSHOT"]]
    [:baseTableId
     {:optional true,
-     :setter-doc
-       "Reference describing the ID of the table that was snapshot. *"}
+     :doc "Reference describing the ID of the table that was snapshot. *"}
     :gcp.bigquery/TableId]
    [:clustering {:optional true} :gcp.bigquery/Clustering]
    [:rangePartitioning {:optional true} :gcp.bigquery/RangePartitioning]
    [:schema
-    {:optional true,
-     :read-only? true,
-     :getter-doc "Returns the table's schema."} :gcp.bigquery/Schema]
+    {:optional true, :read-only? true, :doc "Returns the table's schema."}
+    :gcp.bigquery/Schema]
    [:snapshotTime
     {:optional true,
-     :setter-doc
+     :doc
        "The time at which the base table was snapshot. This value is reported in the JSON response\nusing RFC3339 format. *"}
     [:string {:min 1, :gen/max 1}]]
    [:timePartitioning {:optional true} :gcp.bigquery/TimePartitioning]])

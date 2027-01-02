@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.UploadFileConfig"
    :gcp.dev/certification
-     {:base-seed 1798637245094
+     {:base-seed 1798842867545
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637245094 :standard 1798637245095 :stress 1798637245096}
+        {:smoke 1798842867545 :standard 1798842867546 :stress 1798842867547}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:25.105893260Z"}}
+      :timestamp "2027-01-01T22:34:27.559951198Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
@@ -59,29 +59,23 @@
     :gcp/key :gcp.genai.types/UploadFileConfig}
    [:displayName
     {:optional true,
-     :getter-doc "Optional display name of the file.",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: Optional display name of the file."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: Optional display name of the file."}
     [:string {:min 1, :gen/max 1}]]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]
    [:mimeType
     {:optional true,
-     :getter-doc
-       "mime_type: The MIME type of the file. If not provided, it will be inferred from the file\nextension.",
-     :setter-doc
-       "Setter for mimeType.\n\n<p>mimeType: mime_type: The MIME type of the file. If not provided, it will be inferred from\nthe file extension."}
+     :doc
+       "Setter for mimeType.\n\nmimeType: mime_type: The MIME type of the file. If not provided, it will be inferred from\nthe file extension."}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc
-       "The name of the file in the destination (e.g., 'files/sample-image'. If not provided one will\nbe generated.",
-     :setter-doc
-       "Setter for name.\n\n<p>name: The name of the file in the destination (e.g., 'files/sample-image'. If not provided\none will be generated."}
+     :doc
+       "Setter for name.\n\nname: The name of the file in the destination (e.g., 'files/sample-image'. If not provided\none will be generated."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.UploadFileConfig"

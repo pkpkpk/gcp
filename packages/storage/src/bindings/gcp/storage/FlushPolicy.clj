@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.FlushPolicy
   {:doc
-     "Base class used for flush policies which are responsible for configuring an upload channel's\nbehavior with regard to flushes.\n\n<p>Instances of this class and all its subclasses are immutable and thread safe.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."
+     "Base class used for flush policies which are responsible for configuring an upload channel's\nbehavior with regard to flushes.\n\nInstances of this class and all its subclasses are immutable and thread safe.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."
    :file-git-sha "c7058c73624d25e6963fe5f08aa53aa6160085a1"
    :fqcn "com.google.cloud.storage.FlushPolicy"
    :gcp.dev/certification
-     {:base-seed 1798637120432
+     {:base-seed 1798842898800
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798637120432 :standard 1798637120433 :stress 1798637120434}
+        {:smoke 1798842898800 :standard 1798842898801 :stress 1798842898802}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:25:20.436809559Z"}}
+      :timestamp "2027-01-01T22:34:58.804471418Z"}}
   (:refer-clojure :only
                   [assoc cond cond-> contains? declare defn ex-info get
                    instance? int let long some? when])
@@ -44,14 +44,14 @@
   [:map
    {:closed true,
     :doc
-      "Define a {@link FlushPolicy} where a max number of bytes will be flushed to GCS per flush.\n\n<p>If there are not enough bytes to trigger a flush, they will be held in memory until there\nare enough bytes, or an explicit flush is performed by closing the channel. If more bytes are\nprovided than the configured {@code maxFlushSize}, multiple flushes will be performed.\n\n<p>Instances of this class are immutable and thread safe.\n\n<p>Instead of this, strategy use {@link FlushPolicy#minFlushSize()}{@code .}{@link\nMinFlushSizeFlushPolicy#withMaxPendingBytes(long) withMaxPendingBytes(long)}\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
+      "Define a `FlushPolicy` where a max number of bytes will be flushed to GCS per flush.\n\nIf there are not enough bytes to trigger a flush, they will be held in memory until there\nare enough bytes, or an explicit flush is performed by closing the channel. If more bytes are\nprovided than the configured `maxFlushSize`, multiple flushes will be performed.\n\nInstances of this class are immutable and thread safe.\n\nInstead of this, strategy use `FlushPolicy#minFlushSize()``.``MinFlushSizeFlushPolicy#withMaxPendingBytes(long) withMaxPendingBytes(long)`\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
     :gcp/category :nested/read-only,
     :gcp/key :gcp.storage/FlushPolicy.MaxFlushSizeFlushPolicy}
    [:maxFlushSize
     {:read-only? true,
      :optional true,
      :doc
-       "The maximum number of bytes to include in each automatic flush\n\n<p><i>Default:</i> {@code 2097152 (2 MiB)}\n\n@see #withMaxFlushSize(int)"}
+       "The maximum number of bytes to include in each automatic flush\n\nDefault: `2097152 (2 MiB)`"}
     :i32]])
 
 (defn ^FlushPolicy$MinFlushSizeFlushPolicy MinFlushSizeFlushPolicy-from-edn
@@ -73,7 +73,7 @@
   [:map
    {:closed true,
     :doc
-      "Define a {@link FlushPolicy} where a min number of bytes will be required before a flush GCS\nhappens.\n\n<p>If there are not enough bytes to trigger a flush, they will be held in memory until there\nare enough bytes, or an explicit flush is performed by closing the channel.\n\n<p>Instances of this class are immutable and thread safe.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
+      "Define a `FlushPolicy` where a min number of bytes will be required before a flush GCS\nhappens.\n\nIf there are not enough bytes to trigger a flush, they will be held in memory until there\nare enough bytes, or an explicit flush is performed by closing the channel.\n\nInstances of this class are immutable and thread safe.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
     :gcp/category :nested/read-only,
     :gcp/key :gcp.storage/FlushPolicy.MinFlushSizeFlushPolicy}
    [:maxPendingBytes {:read-only? true, :optional true} :i64]
@@ -81,7 +81,7 @@
     {:read-only? true,
      :optional true,
      :doc
-       "The minimum number of bytes to include in each automatic flush\n\n<p><i>Default:</i> {@code 4194304 (4 MiB)}\n\n@see #withMinFlushSize(int)"}
+       "The minimum number of bytes to include in each automatic flush\n\nDefault: `4194304 (4 MiB)`"}
     :i32]])
 
 (defn ^FlushPolicy from-edn
@@ -120,29 +120,29 @@
   [:or
    {:closed true,
     :doc
-      "Base class used for flush policies which are responsible for configuring an upload channel's\nbehavior with regard to flushes.\n\n<p>Instances of this class and all its subclasses are immutable and thread safe.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
+      "Base class used for flush policies which are responsible for configuring an upload channel's\nbehavior with regard to flushes.\n\nInstances of this class and all its subclasses are immutable and thread safe.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes.",
     :gcp/category :static-factory,
     :gcp/key :gcp.storage/FlushPolicy}
    [:map
     {:closed true,
      :doc
-       "Define a {@link FlushPolicy} where a max number of bytes will be flushed to GCS per flush.\n\n<p>If there are not enough bytes to trigger a flush, they will be held in memory until there\nare enough bytes, or an explicit flush is performed by closing the channel. If more bytes are\nprovided than the configured {@code maxFlushSize}, multiple flushes will be performed.\n\n<p>Instances of this class are immutable and thread safe.\n\n<p>Instead of this, strategy use {@link FlushPolicy#minFlushSize()}{@code .}{@link\nMinFlushSizeFlushPolicy#withMaxPendingBytes(long) withMaxPendingBytes(long)}\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
+       "Define a `FlushPolicy` where a max number of bytes will be flushed to GCS per flush.\n\nIf there are not enough bytes to trigger a flush, they will be held in memory until there\nare enough bytes, or an explicit flush is performed by closing the channel. If more bytes are\nprovided than the configured `maxFlushSize`, multiple flushes will be performed.\n\nInstances of this class are immutable and thread safe.\n\nInstead of this, strategy use `FlushPolicy#minFlushSize()``.``MinFlushSizeFlushPolicy#withMaxPendingBytes(long) withMaxPendingBytes(long)`\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
     [:maxFlushSize
-     {:getter-doc
-        "The maximum number of bytes to include in each automatic flush\n\n<p><i>Default:</i> {@code 2097152 (2 MiB)}\n\n@see #withMaxFlushSize(int)",
+     {:doc
+        "The maximum number of bytes to include in each automatic flush\n\nDefault: `2097152 (2 MiB)`",
       :setter-doc
-        "Return an instance with the {@code maxFlushSize} set to the specified value.\n\n<p><i>Default:</i> {@code 2097152 (2 MiB)}\n\n@param maxFlushSize The number of bytes to buffer before flushing.\n@return The new instance\n@see #getMaxFlushSize()"}
+        "Return an instance with the `maxFlushSize` set to the specified value.\n\nDefault: `2097152 (2 MiB)`"}
      :i32]]
    [:map
     {:closed true,
      :doc
-       "Define a {@link FlushPolicy} where a min number of bytes will be required before a flush GCS\nhappens.\n\n<p>If there are not enough bytes to trigger a flush, they will be held in memory until there\nare enough bytes, or an explicit flush is performed by closing the channel.\n\n<p>Instances of this class are immutable and thread safe.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
+       "Define a `FlushPolicy` where a min number of bytes will be required before a flush GCS\nhappens.\n\nIf there are not enough bytes to trigger a flush, they will be held in memory until there\nare enough bytes, or an explicit flush is performed by closing the channel.\n\nInstances of this class are immutable and thread safe.\n\n@since 2.51.0 This new api is in preview and is subject to breaking changes."}
     [:maxPendingBytes {:optional true} :i64]
     [:minFlushSize
-     {:getter-doc
-        "The minimum number of bytes to include in each automatic flush\n\n<p><i>Default:</i> {@code 4194304 (4 MiB)}\n\n@see #withMinFlushSize(int)",
+     {:doc
+        "The minimum number of bytes to include in each automatic flush\n\nDefault: `4194304 (4 MiB)`",
       :setter-doc
-        "Return an instance with the {@code minFlushSize} set to the specified value.\n\n<p><i>Default:</i> {@code 4194304 (4 MiB)}\n\n@param minFlushSize The number of bytes to buffer before flushing.\n@return The new instance\n@see #getMinFlushSize()"}
+        "Return an instance with the `minFlushSize` set to the specified value.\n\nDefault: `4194304 (4 MiB)`"}
      :i32]]])
 
 (global/include-registry! "gcp.storage.FlushPolicy"

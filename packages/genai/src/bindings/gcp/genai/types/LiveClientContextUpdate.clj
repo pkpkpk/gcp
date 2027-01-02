@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.LiveClientContextUpdate
   {:doc
-     "Updates to the context of the current session.\n\n<p>Only fields that are set will be updated. Updates are guaranteed to be processed *in order*\nwith the rest of the inputs."
+     "Updates to the context of the current session.\n\nOnly fields that are set will be updated. Updates are guaranteed to be processed *in order*\nwith the rest of the inputs."
    :file-git-sha "89ef7e58d273fb42c02593e57ed60f98d2fe35c5"
    :fqcn "com.google.genai.types.LiveClientContextUpdate"
    :gcp.dev/certification
-     {:base-seed 1798637236827
+     {:base-seed 1798842857612
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637236827 :standard 1798637236828 :stress 1798637236829}
+        {:smoke 1798842857612 :standard 1798842857613 :stress 1798842857614}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:17.086374708Z"}}
+      :timestamp "2027-01-01T22:34:17.868922900Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Content :as Content]
             [gcp.genai.types.LiveClientContextUpdateTools :as
@@ -53,22 +53,18 @@
   [:map
    {:closed true,
     :doc
-      "Updates to the context of the current session.\n\n<p>Only fields that are set will be updated. Updates are guaranteed to be processed *in order*\nwith the rest of the inputs.",
+      "Updates to the context of the current session.\n\nOnly fields that are set will be updated. Updates are guaranteed to be processed *in order*\nwith the rest of the inputs.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/LiveClientContextUpdate}
    [:systemInstruction
     {:optional true,
-     :getter-doc
-       "Updated system instruction for the model. If set, overrides\n`BidiGenerateContentSetup.system_instruction`. The system instructions are part of the model\npreamble, so updating them invalidates the prefix cache. Clients should only update this field\nwhen strictly necessary as it might have a performance impact on the model generation.",
-     :setter-doc
-       "Setter for systemInstruction.\n\n<p>systemInstruction: Updated system instruction for the model. If set, overrides\n`BidiGenerateContentSetup.system_instruction`. The system instructions are part of the model\npreamble, so updating them invalidates the prefix cache. Clients should only update this\nfield when strictly necessary as it might have a performance impact on the model generation."}
+     :doc
+       "Setter for systemInstruction.\n\nsystemInstruction: Updated system instruction for the model. If set, overrides\n`BidiGenerateContentSetup.system_instruction`. The system instructions are part of the model\npreamble, so updating them invalidates the prefix cache. Clients should only update this\nfield when strictly necessary as it might have a performance impact on the model generation."}
     :gcp.genai.types/Content]
    [:tools
     {:optional true,
-     :getter-doc
-       "An updated list of tools the model may use to generate the subsequent responses. If set, this\nlist replaces the previously provided tools. The tools are part of the model preamble, so\nupdating them invalidates the prefix cache. Clients should only update this field when strictly\nnecessary as it might have a performance impact on the model generation.",
-     :setter-doc
-       "Setter for tools.\n\n<p>tools: An updated list of tools the model may use to generate the subsequent responses. If\nset, this list replaces the previously provided tools. The tools are part of the model\npreamble, so updating them invalidates the prefix cache. Clients should only update this\nfield when strictly necessary as it might have a performance impact on the model generation."}
+     :doc
+       "Setter for tools.\n\ntools: An updated list of tools the model may use to generate the subsequent responses. If\nset, this list replaces the previously provided tools. The tools are part of the model\npreamble, so updating them invalidates the prefix cache. Clients should only update this\nfield when strictly necessary as it might have a performance impact on the model generation."}
     :gcp.genai.types/LiveClientContextUpdateTools]])
 
 (global/include-registry! "gcp.genai.types.LiveClientContextUpdate"

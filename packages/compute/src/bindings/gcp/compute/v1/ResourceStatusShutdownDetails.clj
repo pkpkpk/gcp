@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.ResourceStatusShutdownDetails
   {:doc
-     "<pre>\nSpecifies if the instance is in `PENDING_STOP` state or there is a\nprogrammed stop scheduled.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ResourceStatusShutdownDetails}"
+     "Specifies if the instance is in `PENDING_STOP` state or there is a\nprogrammed stop scheduled.\n\nProtobuf type `google.cloud.compute.v1.ResourceStatusShutdownDetails`"
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.cloud.compute.v1.ResourceStatusShutdownDetails"
    :gcp.dev/certification
-     {:base-seed 1798810100318
+     {:base-seed 1798842826773
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810100318 :standard 1798810100319 :stress 1798810100320}
+        {:smoke 1798842826773 :standard 1798842826774 :stress 1798842826775}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:20.323504943Z"}}
+      :timestamp "2027-01-01T22:33:46.779525056Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.compute.v1.Duration :as Duration]
             [gcp.global :as global])
@@ -31,7 +31,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nCurrent stopping state of the instance.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.ResourceStatusShutdownDetails.StopState}",
+      "Current stopping state of the instance.\n\nProtobuf enum `google.cloud.compute.v1.ResourceStatusShutdownDetails.StopState`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/ResourceStatusShutdownDetails.StopState}
    "UNDEFINED_STOP_STATE" "PENDING_STOP" "STOPPING"])
@@ -40,7 +40,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nTarget instance state.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.ResourceStatusShutdownDetails.TargetState}",
+      "Target instance state.\n\nProtobuf enum `google.cloud.compute.v1.ResourceStatusShutdownDetails.TargetState`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/ResourceStatusShutdownDetails.TargetState}
    "UNDEFINED_TARGET_STATE" "DELETED" "STOPPED"])
@@ -77,36 +77,28 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nSpecifies if the instance is in `PENDING_STOP` state or there is a\nprogrammed stop scheduled.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ResourceStatusShutdownDetails}",
+      "Specifies if the instance is in `PENDING_STOP` state or there is a\nprogrammed stop scheduled.\n\nProtobuf type `google.cloud.compute.v1.ResourceStatusShutdownDetails`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/ResourceStatusShutdownDetails}
    [:maxDuration
     {:optional true,
-     :getter-doc
-       "<pre>\nThe duration for graceful shutdown. Only applicable when\n`stop_state=PENDING_STOP`.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Duration max_duration = 39954959;</code>\n\n@return The maxDuration.",
-     :setter-doc
-       "<pre>\nThe duration for graceful shutdown. Only applicable when\n`stop_state=PENDING_STOP`.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Duration max_duration = 39954959;</code>"}
+     :doc
+       "The duration for graceful shutdown. Only applicable when\n`stop_state=PENDING_STOP`.\n\n`optional .google.cloud.compute.v1.Duration max_duration = 39954959;`"}
     :gcp.compute.v1/Duration]
    [:requestTimestamp
     {:optional true,
-     :getter-doc
-       "<pre>\nPast timestamp indicating the beginning of current `stopState` in RFC3339 text format.\n</pre>\n\n<code>optional string request_timestamp = 521301862;</code>\n\n@return The requestTimestamp.",
-     :setter-doc
-       "<pre>\nPast timestamp indicating the beginning of current `stopState` in RFC3339 text format.\n</pre>\n\n<code>optional string request_timestamp = 521301862;</code>\n\n@param value The requestTimestamp to set.\n@return This builder for chaining."}
+     :doc
+       "Past timestamp indicating the beginning of current `stopState` in RFC3339 text format.\n\n`optional string request_timestamp = 521301862;`"}
     [:string {:gen/max 1}]]
    [:stopState
     {:optional true,
-     :getter-doc
-       "<pre>\nCurrent stopping state of the instance.\nCheck the StopState enum for the list of possible values.\n</pre>\n\n<code>optional string stop_state = 67347988;</code>\n\n@return The stopState.",
-     :setter-doc
-       "<pre>\nCurrent stopping state of the instance.\nCheck the StopState enum for the list of possible values.\n</pre>\n\n<code>optional string stop_state = 67347988;</code>\n\n@param value The stopState to set.\n@return This builder for chaining."}
+     :doc
+       "Current stopping state of the instance.\nCheck the StopState enum for the list of possible values.\n\n`optional string stop_state = 67347988;`"}
     [:string {:gen/max 1}]]
    [:targetState
     {:optional true,
-     :getter-doc
-       "<pre>\nTarget instance state.\nCheck the TargetState enum for the list of possible values.\n</pre>\n\n<code>optional string target_state = 338978915;</code>\n\n@return The targetState.",
-     :setter-doc
-       "<pre>\nTarget instance state.\nCheck the TargetState enum for the list of possible values.\n</pre>\n\n<code>optional string target_state = 338978915;</code>\n\n@param value The targetState to set.\n@return This builder for chaining."}
+     :doc
+       "Target instance state.\nCheck the TargetState enum for the list of possible values.\n\n`optional string target_state = 338978915;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry!

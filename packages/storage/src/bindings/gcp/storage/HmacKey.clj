@@ -4,13 +4,13 @@
    :file-git-sha "12cc1b0390726cf6b29c4caa4af6d6c133e0901e"
    :fqcn "com.google.cloud.storage.HmacKey"
    :gcp.dev/certification
-     {:base-seed 1798637120661
+     {:base-seed 1798842899100
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798637120661 :standard 1798637120662 :stress 1798637120663}
+        {:smoke 1798842899100 :standard 1798842899101 :stress 1798842899102}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:25:20.679870092Z"}}
+      :timestamp "2027-01-01T22:34:59.119262932Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
@@ -29,7 +29,6 @@
 (def HmacKeyState-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/HmacKey.HmacKeyState} "ACTIVE" "INACTIVE" "DELETED"])
 
@@ -82,37 +81,32 @@
     :gcp/key :gcp.storage/HmacKey.HmacKeyMetadata}
    [:accessId
     {:optional true,
-     :getter-doc
-       "Returns the access id for this HMAC key. This is the id needed to get or delete the key. *",
-     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
+     :doc
+       "Returns the access id for this HMAC key. This is the id needed to get or delete the key. *"}
+    [:string {:min 1, :gen/max 1}]]
    [:createTime
-    {:optional true,
-     :getter-doc "Returns the creation time of this HMAC key. *",
-     :setter-doc nil} :OffsetDateTime]
+    {:optional true, :doc "Returns the creation time of this HMAC key. *"}
+    :OffsetDateTime]
    [:etag
     {:optional true,
-     :getter-doc
-       "Returns HTTP 1.1 Entity tag for this HMAC key.\n\n@see <a href=\"http://tools.ietf.org/html/rfc2616#section-3.11\">Entity Tags</a>",
-     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
-   [:id
-    {:optional true,
-     :getter-doc "Returns the resource name of this HMAC key. *",
-     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
+     :doc "Returns HTTP 1.1 Entity tag for this HMAC key.",
+     :gcp/see ["http://tools.ietf.org/html/rfc2616#section-3.11"]}
+    [:string {:min 1, :gen/max 1}]]
+   [:id {:optional true, :doc "Returns the resource name of this HMAC key. *"}
+    [:string {:min 1, :gen/max 1}]]
    [:projectId
     {:optional true,
-     :getter-doc "Returns the project id associated with this HMAC key. *",
-     :setter-doc nil} [:string {:min 1, :gen/max 1}]]
+     :doc "Returns the project id associated with this HMAC key. *"}
+    [:string {:min 1, :gen/max 1}]]
    [:serviceAccount
-    {:getter-doc "Returns the service account associated with this HMAC key. *"}
+    {:doc "Returns the service account associated with this HMAC key. *"}
     :gcp.storage/ServiceAccount]
    [:state
-    {:optional true,
-     :getter-doc "Returns the current state of this HMAC key. *",
-     :setter-doc nil} [:enum {:closed true} "ACTIVE" "INACTIVE" "DELETED"]]
+    {:optional true, :doc "Returns the current state of this HMAC key. *"}
+    [:enum {:closed true} "ACTIVE" "INACTIVE" "DELETED"]]
    [:updateTime
-    {:optional true,
-     :getter-doc "Returns the last updated time of this HMAC key. *",
-     :setter-doc nil} :OffsetDateTime]])
+    {:optional true, :doc "Returns the last updated time of this HMAC key. *"}
+    :OffsetDateTime]])
 
 (defn ^HmacKey from-edn
   [arg]
@@ -140,10 +134,9 @@
     :gcp/key :gcp.storage/HmacKey}
    [:metadata
     {:optional true,
-     :getter-doc "Returns the metadata associated with this HMAC key. *",
-     :setter-doc nil} [:ref :gcp.storage/HmacKey.HmacKeyMetadata]]
-   [:secretKey
-    {:getter-doc "Returns the secret key associated with this HMAC key. *"}
+     :doc "Returns the metadata associated with this HMAC key. *"}
+    [:ref :gcp.storage/HmacKey.HmacKeyMetadata]]
+   [:secretKey {:doc "Returns the secret key associated with this HMAC key. *"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry!

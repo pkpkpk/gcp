@@ -4,13 +4,13 @@
    :file-git-sha "d4b0867de323902cad5e8c7e4085a937f6c4aa25"
    :fqcn "com.google.genai.types.FileSearchStore"
    :gcp.dev/certification
-     {:base-seed 1798637245986
+     {:base-seed 1798842868564
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637245986 :standard 1798637245987 :stress 1798637245988}
+        {:smoke 1798842868564 :standard 1798842868565 :stress 1798842868566}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:25.993123915Z"}}
+      :timestamp "2027-01-01T22:34:28.572164980Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get instance? let long some? when])
   (:require [gcp.global :as global])
@@ -96,65 +96,48 @@
     :gcp/key :gcp.genai.types/FileSearchStore}
    [:activeDocumentsCount
     {:optional true,
-     :getter-doc
-       "Output only. The number of documents in the `FileSearchStore` that are active and ready for\nretrieval.",
-     :setter-doc
-       "Setter for activeDocumentsCount.\n\n<p>activeDocumentsCount: Output only. The number of documents in the `FileSearchStore` that\nare active and ready for retrieval."}
+     :doc
+       "Setter for activeDocumentsCount.\n\nactiveDocumentsCount: Output only. The number of documents in the `FileSearchStore` that\nare active and ready for retrieval."}
     :i64]
    [:createTime
     {:optional true,
-     :getter-doc
-       "Output only. The Timestamp of when the `FileSearchStore` was created.",
-     :setter-doc
-       "Setter for createTime.\n\n<p>createTime: Output only. The Timestamp of when the `FileSearchStore` was created."}
+     :doc
+       "Setter for createTime.\n\ncreateTime: Output only. The Timestamp of when the `FileSearchStore` was created."}
     :inst]
    [:displayName
     {:optional true,
-     :getter-doc
-       "Optional. The human-readable display name for the `FileSearchStore`. The display name must be\nno more than 512 characters in length, including spaces. Example: \"Docs on Semantic Retriever\".",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: Optional. The human-readable display name for the `FileSearchStore`. The\ndisplay name must be no more than 512 characters in length, including spaces. Example: \"Docs\non Semantic Retriever\"."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: Optional. The human-readable display name for the `FileSearchStore`. The\ndisplay name must be no more than 512 characters in length, including spaces. Example: \"Docs\non Semantic Retriever\"."}
     [:string {:min 1, :gen/max 1}]]
    [:embeddingModel
     {:optional true,
-     :getter-doc "The embedding model used by the FileSearchStore.",
-     :setter-doc
-       "Setter for embeddingModel.\n\n<p>embeddingModel: The embedding model used by the FileSearchStore."}
+     :doc
+       "Setter for embeddingModel.\n\nembeddingModel: The embedding model used by the FileSearchStore."}
     [:string {:min 1, :gen/max 1}]]
    [:failedDocumentsCount
     {:optional true,
-     :getter-doc
-       "Output only. The number of documents in the `FileSearchStore` that have failed processing.",
-     :setter-doc
-       "Setter for failedDocumentsCount.\n\n<p>failedDocumentsCount: Output only. The number of documents in the `FileSearchStore` that\nhave failed processing."}
+     :doc
+       "Setter for failedDocumentsCount.\n\nfailedDocumentsCount: Output only. The number of documents in the `FileSearchStore` that\nhave failed processing."}
     :i64]
    [:name
     {:optional true,
-     :getter-doc
-       "Output only. Immutable. Identifier. The `FileSearchStore` resource name. It is an ID (name\nexcluding the \"fileSearchStores/\" prefix) that can contain up to 40 characters that are\nlowercase alphanumeric or dashes (-). It is output only. The unique name will be derived from\n`display_name` along with a 12 character random suffix. Example:\n`fileSearchStores/my-awesome-file-search-store-123a456b789c` If `display_name` is not provided,\nthe name will be randomly generated.",
-     :setter-doc
-       "Setter for name.\n\n<p>name: Output only. Immutable. Identifier. The `FileSearchStore` resource name. It is an ID\n(name excluding the \"fileSearchStores/\" prefix) that can contain up to 40 characters that are\nlowercase alphanumeric or dashes (-). It is output only. The unique name will be derived from\n`display_name` along with a 12 character random suffix. Example:\n`fileSearchStores/my-awesome-file-search-store-123a456b789c` If `display_name` is not\nprovided, the name will be randomly generated."}
+     :doc
+       "Setter for name.\n\nname: Output only. Immutable. Identifier. The `FileSearchStore` resource name. It is an ID\n(name excluding the \"fileSearchStores/\" prefix) that can contain up to 40 characters that are\nlowercase alphanumeric or dashes (-). It is output only. The unique name will be derived from\n`display_name` along with a 12 character random suffix. Example:\n`fileSearchStores/my-awesome-file-search-store-123a456b789c` If `display_name` is not\nprovided, the name will be randomly generated."}
     [:string {:min 1, :gen/max 1}]]
    [:pendingDocumentsCount
     {:optional true,
-     :getter-doc
-       "Output only. The number of documents in the `FileSearchStore` that are being processed.",
-     :setter-doc
-       "Setter for pendingDocumentsCount.\n\n<p>pendingDocumentsCount: Output only. The number of documents in the `FileSearchStore` that\nare being processed."}
+     :doc
+       "Setter for pendingDocumentsCount.\n\npendingDocumentsCount: Output only. The number of documents in the `FileSearchStore` that\nare being processed."}
     :i64]
    [:sizeBytes
     {:optional true,
-     :getter-doc
-       "Output only. The size of raw bytes ingested into the `FileSearchStore`. This is the total size\nof all the documents in the `FileSearchStore`.",
-     :setter-doc
-       "Setter for sizeBytes.\n\n<p>sizeBytes: Output only. The size of raw bytes ingested into the `FileSearchStore`. This is\nthe total size of all the documents in the `FileSearchStore`."}
+     :doc
+       "Setter for sizeBytes.\n\nsizeBytes: Output only. The size of raw bytes ingested into the `FileSearchStore`. This is\nthe total size of all the documents in the `FileSearchStore`."}
     :i64]
    [:updateTime
     {:optional true,
-     :getter-doc
-       "Output only. The Timestamp of when the `FileSearchStore` was last updated.",
-     :setter-doc
-       "Setter for updateTime.\n\n<p>updateTime: Output only. The Timestamp of when the `FileSearchStore` was last updated."}
+     :doc
+       "Setter for updateTime.\n\nupdateTime: Output only. The Timestamp of when the `FileSearchStore` was last updated."}
     :inst]])
 
 (global/include-registry! "gcp.genai.types.FileSearchStore"

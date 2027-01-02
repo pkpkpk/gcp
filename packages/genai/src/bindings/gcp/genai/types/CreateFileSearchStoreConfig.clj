@@ -4,13 +4,13 @@
    :file-git-sha "aaf0c40d15cc9c8a128d75c7fa71c6f9fb6ea480"
    :fqcn "com.google.genai.types.CreateFileSearchStoreConfig"
    :gcp.dev/certification
-     {:base-seed 1798637241044
+     {:base-seed 1798842862751
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637241044 :standard 1798637241045 :stress 1798637241046}
+        {:smoke 1798842862751 :standard 1798842862752 :stress 1798842862753}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:21.053121689Z"}}
+      :timestamp "2027-01-01T22:34:22.763215614Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
@@ -58,22 +58,18 @@
     :gcp/key :gcp.genai.types/CreateFileSearchStoreConfig}
    [:displayName
     {:optional true,
-     :getter-doc "The human-readable display name for the file search store.",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: The human-readable display name for the file search store."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: The human-readable display name for the file search store."}
     [:string {:min 1, :gen/max 1}]]
    [:embeddingModel
     {:optional true,
-     :getter-doc
-       "The embedding model to use for the FileSearchStore. Format: `models/{model}`. If not specified,\nthe default embedding model will be used.",
-     :setter-doc
-       "Setter for embeddingModel.\n\n<p>embeddingModel: The embedding model to use for the FileSearchStore. Format:\n`models/{model}`. If not specified, the default embedding model will be used."}
+     :doc
+       "Setter for embeddingModel.\n\nembeddingModel: The embedding model to use for the FileSearchStore. Format:\n`models/{model}`. If not specified, the default embedding model will be used."}
     [:string {:min 1, :gen/max 1}]]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]])
 
 (global/include-registry! "gcp.genai.types.CreateFileSearchStoreConfig"

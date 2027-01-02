@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.InstancesReportHostAsFaultyRequest
   {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstancesReportHostAsFaultyRequest}"
+     "Protobuf type `google.cloud.compute.v1.InstancesReportHostAsFaultyRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.InstancesReportHostAsFaultyRequest"
    :gcp.dev/certification
-     {:base-seed 1798810104919
+     {:base-seed 1798842831703
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810104919 :standard 1798810104920 :stress 1798810104921}
+        {:smoke 1798842831703 :standard 1798842831704 :stress 1798842831705}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:24.924921672Z"}}
+      :timestamp "2027-01-01T22:33:51.707634226Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.compute.v1.InstancesReportHostAsFaultyRequestFaultReason :as
              InstancesReportHostAsFaultyRequestFaultReason]
@@ -26,7 +26,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe disruption schedule for the VM. Required field, only allows IMMEDIATE.\n</pre>\n\nProtobuf enum {@code\ngoogle.cloud.compute.v1.InstancesReportHostAsFaultyRequest.DisruptionSchedule}",
+      "The disruption schedule for the VM. Required field, only allows IMMEDIATE.\n\nProtobuf enum `google.cloud.compute.v1.InstancesReportHostAsFaultyRequest.DisruptionSchedule`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.compute.v1/InstancesReportHostAsFaultyRequest.DisruptionSchedule}
@@ -67,22 +67,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstancesReportHostAsFaultyRequest}",
+      "Protobuf type `google.cloud.compute.v1.InstancesReportHostAsFaultyRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/InstancesReportHostAsFaultyRequest}
    [:disruptionSchedule
     {:optional true,
-     :getter-doc
-       "<pre>\nThe disruption schedule for the VM. Required field, only allows IMMEDIATE.\nCheck the DisruptionSchedule enum for the list of possible values.\n</pre>\n\n<code>optional string disruption_schedule = 95871619;</code>\n\n@return The disruptionSchedule.",
-     :setter-doc
-       "<pre>\nThe disruption schedule for the VM. Required field, only allows IMMEDIATE.\nCheck the DisruptionSchedule enum for the list of possible values.\n</pre>\n\n<code>optional string disruption_schedule = 95871619;</code>\n\n@param value The disruptionSchedule to set.\n@return This builder for chaining."}
+     :doc
+       "The disruption schedule for the VM. Required field, only allows IMMEDIATE.\nCheck the DisruptionSchedule enum for the list of possible values.\n\n`optional string disruption_schedule = 95871619;`"}
     [:string {:gen/max 1}]]
    [:faultReasons
     {:optional true,
-     :getter-doc
-       "<code>\nrepeated .google.cloud.compute.v1.InstancesReportHostAsFaultyRequestFaultReason fault_reasons = 168056210;\n</code>",
-     :setter-doc
-       "<code>\nrepeated .google.cloud.compute.v1.InstancesReportHostAsFaultyRequestFaultReason fault_reasons = 168056210;\n</code>"}
+     :doc
+       "`repeated .google.cloud.compute.v1.InstancesReportHostAsFaultyRequestFaultReason fault_reasons = 168056210;`"}
     [:sequential {:min 1, :gen/max 2}
      :gcp.compute.v1/InstancesReportHostAsFaultyRequestFaultReason]]])
 

@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.ResourceStatusScheduling
-  {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ResourceStatusScheduling}"
+  {:doc "Protobuf type `google.cloud.compute.v1.ResourceStatusScheduling`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.compute.v1.ResourceStatusScheduling"
    :gcp.dev/certification
-     {:base-seed 1798810100281
+     {:base-seed 1798842826736
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810100281 :standard 1798810100282 :stress 1798810100283}
+        {:smoke 1798842826736 :standard 1798842826737 :stress 1798842826738}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:20.285759585Z"}}
+      :timestamp "2027-01-01T22:33:46.739622181Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 ResourceStatusScheduling
@@ -24,7 +23,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nOutput only. Protection tier for the workload which specifies the workload\nexpectations in the event of infrastructure failures at data center\n(e.g. power and/or cooling failures).\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.ResourceStatusScheduling.ProtectionTier}",
+      "Output only. Protection tier for the workload which specifies the workload\nexpectations in the event of infrastructure failures at data center\n(e.g. power and/or cooling failures).\n\nProtobuf enum `google.cloud.compute.v1.ResourceStatusScheduling.ProtectionTier`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/ResourceStatusScheduling.ProtectionTier}
    "UNDEFINED_PROTECTION_TIER" "PROTECTION_TIER_CAPACITY_OPTIMIZED"
@@ -64,35 +63,30 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ResourceStatusScheduling}",
+    :doc "Protobuf type `google.cloud.compute.v1.ResourceStatusScheduling`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/ResourceStatusScheduling}
    [:availabilityDomain
     {:optional true,
-     :getter-doc
-       "<pre>\nSpecifies the availability domain to place the instance in. The value\nmust be a number between 1 and the number of availability domains\nspecified in the spread placement policy attached to the instance.\n</pre>\n\n<code>optional int32 availability_domain = 252514344;</code>\n\n@return The availabilityDomain.",
-     :setter-doc
-       "<pre>\nSpecifies the availability domain to place the instance in. The value\nmust be a number between 1 and the number of availability domains\nspecified in the spread placement policy attached to the instance.\n</pre>\n\n<code>optional int32 availability_domain = 252514344;</code>\n\n@param value The availabilityDomain to set.\n@return This builder for chaining."}
+     :doc
+       "Specifies the availability domain to place the instance in. The value\nmust be a number between 1 and the number of availability domains\nspecified in the spread placement policy attached to the instance.\n\n`optional int32 availability_domain = 252514344;`"}
     :i32]
    [:gracefulShutdownTimestamp
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Specifies the timestamp, when the instance will start graceful shutdown\nprocess, in RFC3339 text format.\n</pre>\n\n<code>optional string graceful_shutdown_timestamp = 403022375;</code>\n\n@return The gracefulShutdownTimestamp."}
+     :doc
+       "Output only. Specifies the timestamp, when the instance will start graceful shutdown\nprocess, in RFC3339 text format.\n\n`optional string graceful_shutdown_timestamp = 403022375;`"}
     [:string {:gen/max 1}]]
    [:protectionTier
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Protection tier for the workload which specifies the workload\nexpectations in the event of infrastructure failures at data center\n(e.g. power and/or cooling failures).\nCheck the ProtectionTier enum for the list of possible values.\n</pre>\n\n<code>optional string protection_tier = 503959432;</code>\n\n@return The protectionTier."}
+     :doc
+       "Output only. Protection tier for the workload which specifies the workload\nexpectations in the event of infrastructure failures at data center\n(e.g. power and/or cooling failures).\nCheck the ProtectionTier enum for the list of possible values.\n\n`optional string protection_tier = 503959432;`"}
     [:string {:gen/max 1}]]
    [:terminationTimestamp
     {:optional true,
-     :getter-doc
-       "<pre>\nTime in future when the instance will be terminated inRFC3339 text format.\n</pre>\n\n<code>optional string termination_timestamp = 364180891;</code>\n\n@return The terminationTimestamp.",
-     :setter-doc
-       "<pre>\nTime in future when the instance will be terminated inRFC3339 text format.\n</pre>\n\n<code>optional string termination_timestamp = 364180891;</code>\n\n@param value The terminationTimestamp to set.\n@return This builder for chaining."}
+     :doc
+       "Time in future when the instance will be terminated inRFC3339 text format.\n\n`optional string termination_timestamp = 364180891;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry!

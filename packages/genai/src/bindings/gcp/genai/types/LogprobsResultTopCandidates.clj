@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.LogprobsResultTopCandidates"
    :gcp.dev/certification
-     {:base-seed 1798637230551
+     {:base-seed 1798842851022
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637230551 :standard 1798637230552 :stress 1798637230553}
+        {:smoke 1798842851022 :standard 1798842851023 :stress 1798842851024}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:10.569798972Z"}}
+      :timestamp "2027-01-01T22:34:11.040938663Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.LogprobsResultCandidate :as
              LogprobsResultCandidate]
@@ -52,10 +52,8 @@
     :gcp/key :gcp.genai.types/LogprobsResultTopCandidates}
    [:candidates
     {:optional true,
-     :getter-doc
-       "The list of candidate tokens, sorted by log probability in descending order.",
-     :setter-doc
-       "Setter for candidates.\n\n<p>candidates: The list of candidate tokens, sorted by log probability in descending order."}
+     :doc
+       "Setter for candidates.\n\ncandidates: The list of candidate tokens, sorted by log probability in descending order."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.types/LogprobsResultCandidate]]])
 

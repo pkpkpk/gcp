@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.SafetyRating"
    :gcp.dev/certification
-     {:base-seed 1798637230716
+     {:base-seed 1798842851227
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637230716 :standard 1798637230717 :stress 1798637230718}
+        {:smoke 1798842851227 :standard 1798842851228 :stress 1798842851229}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:10.747739834Z"}}
+      :timestamp "2027-01-01T22:34:11.256820222Z"}}
   (:refer-clojure :only [assoc cond-> declare defn float get let some? when])
   (:require [gcp.genai.types.HarmBlockThreshold :as HarmBlockThreshold]
             [gcp.genai.types.HarmCategory :as HarmCategory]
@@ -87,50 +87,38 @@
     :gcp/key :gcp.genai.types/SafetyRating}
    [:blocked
     {:optional true,
-     :getter-doc
-       "Output only. Indicates whether the content was blocked because of this rating.",
-     :setter-doc
-       "Setter for blocked.\n\n<p>blocked: Output only. Indicates whether the content was blocked because of this rating."}
+     :doc
+       "Setter for blocked.\n\nblocked: Output only. Indicates whether the content was blocked because of this rating."}
     :boolean]
    [:category
     {:optional true,
-     :getter-doc "Output only. The harm category of this rating.",
-     :setter-doc
-       "Setter for category.\n\n<p>category: Output only. The harm category of this rating."}
+     :doc
+       "Setter for category.\n\ncategory: Output only. The harm category of this rating."}
     :gcp.genai.types/HarmCategory]
    [:overwrittenThreshold
     {:optional true,
-     :getter-doc
-       "Output only. The overwritten threshold for the safety category of Gemini 2.0 image out. If\nminors are detected in the output image, the threshold of each safety category will be\noverwritten if user sets a lower threshold. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for overwrittenThreshold.\n\n<p>overwrittenThreshold: Output only. The overwritten threshold for the safety category of\nGemini 2.0 image out. If minors are detected in the output image, the threshold of each\nsafety category will be overwritten if user sets a lower threshold. This field is not\nsupported in Gemini API."}
+     :doc
+       "Setter for overwrittenThreshold.\n\noverwrittenThreshold: Output only. The overwritten threshold for the safety category of\nGemini 2.0 image out. If minors are detected in the output image, the threshold of each\nsafety category will be overwritten if user sets a lower threshold. This field is not\nsupported in Gemini API."}
     :gcp.genai.types/HarmBlockThreshold]
    [:probability
     {:optional true,
-     :getter-doc "Output only. The probability of harm for this category.",
-     :setter-doc
-       "Setter for probability.\n\n<p>probability: Output only. The probability of harm for this category."}
+     :doc
+       "Setter for probability.\n\nprobability: Output only. The probability of harm for this category."}
     :gcp.genai.types/HarmProbability]
    [:probabilityScore
     {:optional true,
-     :getter-doc
-       "Output only. The probability score of harm for this category. This field is not supported in\nGemini API.",
-     :setter-doc
-       "Setter for probabilityScore.\n\n<p>probabilityScore: Output only. The probability score of harm for this category. This field\nis not supported in Gemini API."}
+     :doc
+       "Setter for probabilityScore.\n\nprobabilityScore: Output only. The probability score of harm for this category. This field\nis not supported in Gemini API."}
     :f32]
    [:severity
     {:optional true,
-     :getter-doc
-       "Output only. The severity of harm for this category. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for severity.\n\n<p>severity: Output only. The severity of harm for this category. This field is not supported\nin Gemini API."}
+     :doc
+       "Setter for severity.\n\nseverity: Output only. The severity of harm for this category. This field is not supported\nin Gemini API."}
     :gcp.genai.types/HarmSeverity]
    [:severityScore
     {:optional true,
-     :getter-doc
-       "Output only. The severity score of harm for this category. This field is not supported in\nGemini API.",
-     :setter-doc
-       "Setter for severityScore.\n\n<p>severityScore: Output only. The severity score of harm for this category. This field is\nnot supported in Gemini API."}
+     :doc
+       "Setter for severityScore.\n\nseverityScore: Output only. The severity score of harm for this category. This field is\nnot supported in Gemini API."}
     :f32]])
 
 (global/include-registry! "gcp.genai.types.SafetyRating"

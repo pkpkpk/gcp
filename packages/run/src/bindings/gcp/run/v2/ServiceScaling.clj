@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.ServiceScaling
   {:doc
-     "<pre>\nScaling settings applied at the service level rather than\nat the revision level.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.ServiceScaling}"
+     "Scaling settings applied at the service level rather than\nat the revision level.\n\nProtobuf type `google.cloud.run.v2.ServiceScaling`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ServiceScaling"
    :gcp.dev/certification
-     {:base-seed 1798637207916
+     {:base-seed 1798842882596
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637207916 :standard 1798637207917 :stress 1798637207918}
+        {:smoke 1798842882596 :standard 1798842882597 :stress 1798842882598}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:47.920400857Z"}}
+      :timestamp "2027-01-01T22:34:42.601752786Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 ServiceScaling ServiceScaling$Builder
@@ -23,7 +23,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe scaling mode for the service. If not provided, it defaults to\nAUTOMATIC.\n</pre>\n\nProtobuf enum {@code google.cloud.run.v2.ServiceScaling.ScalingMode}",
+      "The scaling mode for the service. If not provided, it defaults to\nAUTOMATIC.\n\nProtobuf enum `google.cloud.run.v2.ServiceScaling.ScalingMode`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.run.v2/ServiceScaling.ScalingMode} "SCALING_MODE_UNSPECIFIED"
    "AUTOMATIC" "MANUAL"])
@@ -63,36 +63,28 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nScaling settings applied at the service level rather than\nat the revision level.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.ServiceScaling}",
+      "Scaling settings applied at the service level rather than\nat the revision level.\n\nProtobuf type `google.cloud.run.v2.ServiceScaling`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/ServiceScaling}
    [:manualInstanceCount
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. total instance count for the service in manual scaling mode. This\nnumber of instances is divided among all revisions with specified traffic\nbased on the percent of traffic they are receiving.\n</pre>\n\n<code>optional int32 manual_instance_count = 6 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The manualInstanceCount.",
-     :setter-doc
-       "<pre>\nOptional. total instance count for the service in manual scaling mode. This\nnumber of instances is divided among all revisions with specified traffic\nbased on the percent of traffic they are receiving.\n</pre>\n\n<code>optional int32 manual_instance_count = 6 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The manualInstanceCount to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. total instance count for the service in manual scaling mode. This\nnumber of instances is divided among all revisions with specified traffic\nbased on the percent of traffic they are receiving.\n\n`optional int32 manual_instance_count = 6 [(.google.api.field_behavior) = OPTIONAL];`"}
     :i32]
    [:maxInstanceCount
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. total max instances for the service. This number of instances is\ndivided among all revisions with specified traffic based on the percent\nof traffic they are receiving.\n</pre>\n\n<code>int32 max_instance_count = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The maxInstanceCount.",
-     :setter-doc
-       "<pre>\nOptional. total max instances for the service. This number of instances is\ndivided among all revisions with specified traffic based on the percent\nof traffic they are receiving.\n</pre>\n\n<code>int32 max_instance_count = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The maxInstanceCount to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. total max instances for the service. This number of instances is\ndivided among all revisions with specified traffic based on the percent\nof traffic they are receiving.\n\n`int32 max_instance_count = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
     :i32]
    [:minInstanceCount
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. total min instances for the service. This number of instances is\ndivided among all revisions with specified traffic based on the percent\nof traffic they are receiving.\n</pre>\n\n<code>int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The minInstanceCount.",
-     :setter-doc
-       "<pre>\nOptional. total min instances for the service. This number of instances is\ndivided among all revisions with specified traffic based on the percent\nof traffic they are receiving.\n</pre>\n\n<code>int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The minInstanceCount to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. total min instances for the service. This number of instances is\ndivided among all revisions with specified traffic based on the percent\nof traffic they are receiving.\n\n`int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :i32]
    [:scalingMode
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The scaling mode for the service.\n</pre>\n\n<code>\n.google.cloud.run.v2.ServiceScaling.ScalingMode scaling_mode = 3 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The scalingMode.",
-     :setter-doc
-       "<pre>\nOptional. The scaling mode for the service.\n</pre>\n\n<code>\n.google.cloud.run.v2.ServiceScaling.ScalingMode scaling_mode = 3 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The scalingMode to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The scaling mode for the service.\n\n`.google.cloud.run.v2.ServiceScaling.ScalingMode scaling_mode = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:enum {:closed true} "SCALING_MODE_UNSPECIFIED" "AUTOMATIC" "MANUAL"]]])
 
 (global/include-registry! "gcp.run.v2.ServiceScaling"

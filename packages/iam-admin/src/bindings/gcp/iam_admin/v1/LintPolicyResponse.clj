@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-admin.v1.LintPolicyResponse
   {:doc
-     "<pre>\nThe response of a lint operation. An empty response indicates\nthe operation was able to fully execute and no lint issue was found.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.LintPolicyResponse}"
+     "The response of a lint operation. An empty response indicates\nthe operation was able to fully execute and no lint issue was found.\n\nProtobuf type `google.iam.admin.v1.LintPolicyResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.LintPolicyResponse"
    :gcp.dev/certification
-     {:base-seed 1798637256336
+     {:base-seed 1798842870703
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798637256336 :standard 1798637256337 :stress 1798637256338}
+        {:smoke 1798842870703 :standard 1798842870704 :stress 1798842870705}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:36.343741433Z"}}
+      :timestamp "2027-01-01T22:34:30.714077857Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.global :as global]
             [gcp.iam-admin.v1.LintResult :as LintResult])
@@ -43,15 +43,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe response of a lint operation. An empty response indicates\nthe operation was able to fully execute and no lint issue was found.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.LintPolicyResponse}",
+      "The response of a lint operation. An empty response indicates\nthe operation was able to fully execute and no lint issue was found.\n\nProtobuf type `google.iam.admin.v1.LintPolicyResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.iam-admin.v1/LintPolicyResponse}
    [:lintResults
     {:optional true,
-     :getter-doc
-       "<pre>\nList of lint results sorted by `severity` in descending order.\n</pre>\n\n<code>repeated .google.iam.admin.v1.LintResult lint_results = 1;</code>",
-     :setter-doc
-       "<pre>\nList of lint results sorted by `severity` in descending order.\n</pre>\n\n<code>repeated .google.iam.admin.v1.LintResult lint_results = 1;</code>"}
+     :doc
+       "List of lint results sorted by `severity` in descending order.\n\n`repeated .google.iam.admin.v1.LintResult lint_results = 1;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.iam-admin.v1/LintResult]]])
 
 (global/include-registry! "gcp.iam-admin.v1.LintPolicyResponse"

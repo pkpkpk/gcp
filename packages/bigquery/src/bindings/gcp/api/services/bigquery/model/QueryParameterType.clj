@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.api.services.bigquery.model.QueryParameterType
   {:doc
-     "The type of a query parameter.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc."
+     "The type of a query parameter.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc."
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.QueryParameterType"
    :gcp.dev/certification
-     {:base-seed 1798637190933
+     {:base-seed 1798842813692
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798637190933 :standard 1798637190934 :stress 1798637190935}
+        {:smoke 1798842813692 :standard 1798842813693 :stress 1798842813694}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:30.964701892Z"}}
+      :timestamp "2027-01-01T22:33:33.761959018Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long mapv not= seq some->>
                    some? when])
@@ -49,23 +49,11 @@
     :gcp/category :nested/mutable-pojo,
     :gcp/key :gcp.api.services.bigquery.model/QueryParameterType.StructTypes}
    [:description
-    {:getter-doc
-       "Optional. Human-oriented description of the field.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Optional. Human-oriented description of the field.\n\n@param description description or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
-   [:name
-    {:getter-doc
-       "Optional. The name of this field.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Optional. The name of this field.\n\n@param name name or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
-   [:type
-    {:getter-doc
-       "Required. The type of this field.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Required. The type of this field.\n\n@param type type or {@code null} for none",
-     :optional true}
+    {:optional true, :doc "Optional. Human-oriented description of the field."}
+    [:string {:min 1, :gen/max 1}]]
+   [:name {:optional true, :doc "Optional. The name of this field."}
+    [:string {:min 1, :gen/max 1}]]
+   [:type {:optional true, :doc "Required. The type of this field."}
     [:ref :gcp.api.services.bigquery.model/QueryParameterType]]])
 
 (defn ^QueryParameterType from-edn
@@ -110,41 +98,30 @@
   [:map
    {:closed true,
     :doc
-      "The type of a query parameter.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc.",
+      "The type of a query parameter.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc.",
     :gcp/category :mutable-pojo,
     :gcp/key :gcp.api.services.bigquery.model/QueryParameterType}
    [:arrayType
-    {:getter-doc
-       "Optional. The type of the array's elements, if this is an array.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Optional. The type of the array's elements, if this is an array.\n\n@param arrayType arrayType or {@code null} for none",
-     :optional true} [:ref :gcp.api.services.bigquery.model/QueryParameterType]]
+    {:optional true,
+     :doc "Optional. The type of the array's elements, if this is an array."}
+    [:ref :gcp.api.services.bigquery.model/QueryParameterType]]
    [:rangeElementType
-    {:getter-doc
-       "Optional. The element type of the range, if this is a range.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Optional. The element type of the range, if this is a range.\n\n@param rangeElementType rangeElementType or {@code null} for none",
-     :optional true} [:ref :gcp.api.services.bigquery.model/QueryParameterType]]
+    {:optional true,
+     :doc "Optional. The element type of the range, if this is a range."}
+    [:ref :gcp.api.services.bigquery.model/QueryParameterType]]
    [:structTypes
-    {:getter-doc
-       "Optional. The types of the fields of this struct, in order, if this is a struct.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Optional. The types of the fields of this struct, in order, if this is a struct.\n\n@param structTypes structTypes or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "Optional. The types of the fields of this struct, in order, if this is a struct."}
     [:sequential {:min 1, :gen/max 2}
      [:ref :gcp.api.services.bigquery.model/QueryParameterType.StructTypes]]]
    [:timestampPrecision
-    {:getter-doc
-       "Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type.\nPossible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For\nTIMESTAMP type with picosecond precision)\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type.\nPossible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For\nTIMESTAMP type with picosecond precision)\n\n@param timestampPrecision timestampPrecision or {@code null} for none",
-     :optional true} :i64]
-   [:type
-    {:getter-doc
-       "Required. The top level type of this field.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Required. The top level type of this field.\n\n@param type type or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]])
+    {:optional true,
+     :doc
+       "Optional. Precision (maximum number of total digits in base 10) for seconds of TIMESTAMP type.\nPossible values include: * 6 (Default, for TIMESTAMP type with microsecond precision) * 12 (For\nTIMESTAMP type with picosecond precision)"}
+    :i64]
+   [:type {:optional true, :doc "Required. The top level type of this field."}
+    [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry!
   "gcp.api.services.bigquery.model.QueryParameterType"

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.IntelligenceFinding
   {:doc
-     "<pre>\nThe `IntelligenceFinding` resource that represents a security, performance,\nor cost-related finding about a project or bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceFinding}"
+     "The `IntelligenceFinding` resource that represents a security, performance,\nor cost-related finding about a project or bucket.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.IntelligenceFinding"
    :gcp.dev/certification
-     {:base-seed 1798637269663
+     {:base-seed 1798842900665
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637269663 :standard 1798637269664 :stress 1798637269665}
+        {:smoke 1798842900665 :standard 1798842900666 :stress 1798842900667}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:49.740609176Z"}}
+      :timestamp "2027-01-01T22:35:00.757582687Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn double get let
                    long mapv not= seq some->> some? when])
@@ -131,27 +131,27 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents the operation spike details for an object prefix.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution.PrefixContribution}",
+      "Represents the operation spike details for an object prefix.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution.PrefixContribution`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution.PrefixContribution}
    [:percentageIncrease
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The percentage increase in operations for the object\nprefix.\n</pre>\n\n<code>double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The percentageIncrease."}
+     :doc
+       "Output only. The percentage increase in operations for the object\nprefix.\n\n`double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :f64]
    [:prefix
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The object prefix.\nFormat: `a/b/c`, 'a/b/d', etc.\n</pre>\n\n<code>string prefix = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The prefix."}
+     :doc
+       "Output only. The object prefix.\nFormat: `a/b/c`, 'a/b/d', etc.\n\n`string prefix = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:totalOperationsCount
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The total count of operations for the object prefix.\n</pre>\n\n<code>int64 total_operations_count = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The totalOperationsCount."}
+     :doc
+       "Output only. The total count of operations for the object prefix.\n\n`int64 total_operations_count = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]])
 
 (defn
@@ -184,15 +184,15 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents the contribution of the bucket towards the\n`IntelligenceFinding`.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution}",
+      "Represents the contribution of the bucket towards the\n`IntelligenceFinding`.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution}
    [:topPrefixes
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A list of the top object prefixes driving the increase\nin operations.\n</pre>\n\n<code>\nrepeated .google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution.PrefixContribution top_prefixes = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. A list of the top object prefixes driving the increase\nin operations.\n\n`repeated .google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution.PrefixContribution top_prefixes = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution.PrefixContribution]]]])
@@ -201,7 +201,6 @@
   ColdlineAndArchivalStorageOperationsSpike$BucketContribution$DetailsCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.DetailsCase}
@@ -256,7 +255,7 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nRepresents the operation spike details for a bucket.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution}",
+      "Represents the operation spike details for a bucket.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution}
@@ -264,33 +263,33 @@
     [:bucket
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The name of the bucket.\n</pre>\n\n<code>\nstring bucket = 1 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The bucket."}
+      :doc
+        "Output only. The name of the bucket.\n\n`string bucket = 1 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]
     [:contribution
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The details about the contribution of the bucket.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution contribution = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The contribution."}
+      :doc
+        "Output only. The details about the contribution of the bucket.\n\n`.google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution contribution = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution.Contribution]]
     [:error
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The error related to accessing the details about the\ncontribution of the bucket.\n</pre>\n\n<code>.google.rpc.Status error = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The error."}
+      :doc
+        "Output only. The error related to accessing the details about the\ncontribution of the bucket.\n\n`.google.rpc.Status error = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.rpc/Status]
     [:percentageIncrease
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The percentage increase in operations for the bucket.\n</pre>\n\n<code>double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The percentageIncrease."}
+      :doc
+        "Output only. The percentage increase in operations for the bucket.\n\n`double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :f64]
     [:totalOperationsCount
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The total count of operations for the bucket.\n</pre>\n\n<code>int64 total_operations_count = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The totalOperationsCount."}
+      :doc
+        "Output only. The total count of operations for the bucket.\n\n`int64 total_operations_count = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :i64]]
    [:fn
     {:error/message
@@ -335,29 +334,29 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents a finding about a spike in Class A/B operations on Coldline\nor Archive Cloud Storage objects.\nThis corresponds to the `COLD_AND_ARCHIVAL_STORAGE_OPERATIONS_SPIKE`\nfinding type.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike}",
+      "Represents a finding about a spike in Class A/B operations on Coldline\nor Archive Cloud Storage objects.\nThis corresponds to the `COLD_AND_ARCHIVAL_STORAGE_OPERATIONS_SPIKE`\nfinding type.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike}
    [:percentageIncrease
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The percentage increase in operations across the project.\n</pre>\n\n<code>double percentage_increase = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The percentageIncrease."}
+     :doc
+       "Output only. The percentage increase in operations across the project.\n\n`double percentage_increase = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :f64]
    [:topBuckets
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A list of the top buckets driving the increase in\noperations.\n</pre>\n\n<code>\nrepeated .google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution top_buckets = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. A list of the top buckets driving the increase in\noperations.\n\n`repeated .google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution top_buckets = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike.BucketContribution]]]
    [:totalOperationsCount
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The total count of operations across the project.\n</pre>\n\n<code>int64 total_operations_count = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The totalOperationsCount."}
+     :doc
+       "Output only. The total count of operations across the project.\n\n`int64 total_operations_count = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]])
 
 (defn
@@ -391,27 +390,27 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents the cross-region egress spike details for an object\nprefix.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution.PrefixContribution}",
+      "Represents the cross-region egress spike details for an object\nprefix.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution.PrefixContribution`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution.PrefixContribution}
    [:percentageIncrease
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The percentage increase in cross-region egress for the\nobject prefix.\n</pre>\n\n<code>double percentage_increase = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The percentageIncrease."}
+     :doc
+       "Output only. The percentage increase in cross-region egress for the\nobject prefix.\n\n`double percentage_increase = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :f64]
    [:prefix
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The object prefix.\nFormat: `a/b/c`, 'a/b/d', etc.\n</pre>\n\n<code>string prefix = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The prefix."}
+     :doc
+       "Output only. The object prefix.\nFormat: `a/b/c`, 'a/b/d', etc.\n\n`string prefix = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:totalEgressBytes
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The total cross-region egress volume in bytes from the\nobject prefix.\n</pre>\n\n<code>int64 total_egress_bytes = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The totalEgressBytes."}
+     :doc
+       "Output only. The total cross-region egress volume in bytes from the\nobject prefix.\n\n`int64 total_egress_bytes = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]])
 
 (defn
@@ -443,15 +442,15 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents the contribution of the bucket towards the\n`IntelligenceFinding`.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution}",
+      "Represents the contribution of the bucket towards the\n`IntelligenceFinding`.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution}
    [:topPrefixes
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A list of the top object prefixes driving the increase\nin cross-region egress.\n</pre>\n\n<code>\nrepeated .google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution.PrefixContribution top_prefixes = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. A list of the top object prefixes driving the increase\nin cross-region egress.\n\n`repeated .google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution.PrefixContribution top_prefixes = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution.PrefixContribution]]]])
@@ -459,7 +458,6 @@
 (def CrossRegionEgressSpike$BucketContribution$DetailsCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.DetailsCase}
@@ -513,7 +511,7 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nRepresents the cross-region egress spike details for a bucket.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution}",
+      "Represents the cross-region egress spike details for a bucket.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.CrossRegionEgressSpike.BucketContribution}
@@ -521,33 +519,33 @@
     [:bucket
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The name of the bucket.\n</pre>\n\n<code>\nstring bucket = 1 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The bucket."}
+      :doc
+        "Output only. The name of the bucket.\n\n`string bucket = 1 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]
     [:contribution
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The details about the contribution of the bucket.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution contribution = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The contribution."}
+      :doc
+        "Output only. The details about the contribution of the bucket.\n\n`.google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution contribution = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.CrossRegionEgressSpike.BucketContribution.Contribution]]
     [:error
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The error related to accessing the details about the\ncontribution of the bucket.\n</pre>\n\n<code>.google.rpc.Status error = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The error."}
+      :doc
+        "Output only. The error related to accessing the details about the\ncontribution of the bucket.\n\n`.google.rpc.Status error = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.rpc/Status]
     [:percentageIncrease
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The percentage increase in cross-region egress for the\nbucket.\n</pre>\n\n<code>double percentage_increase = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The percentageIncrease."}
+      :doc
+        "Output only. The percentage increase in cross-region egress for the\nbucket.\n\n`double percentage_increase = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :f64]
     [:totalEgressBytes
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The total cross-region egress volume in bytes for the\nbucket.\n</pre>\n\n<code>int64 total_egress_bytes = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The totalEgressBytes."}
+      :doc
+        "Output only. The total cross-region egress volume in bytes for the\nbucket.\n\n`int64 total_egress_bytes = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :i64]]
    [:fn
     {:error/message
@@ -588,28 +586,28 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents a finding about a spike in cross-region egress from Cloud\nStorage.\nThis corresponds to the `CROSS_REGION_EGRESS_SPIKE` finding type.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike}",
+      "Represents a finding about a spike in cross-region egress from Cloud\nStorage.\nThis corresponds to the `CROSS_REGION_EGRESS_SPIKE` finding type.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.storage.control.v2/IntelligenceFinding.CrossRegionEgressSpike}
    [:percentageIncrease
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The percentage increase in cross-region egress across the\nproject.\n</pre>\n\n<code>double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The percentageIncrease."}
+     :doc
+       "Output only. The percentage increase in cross-region egress across the\nproject.\n\n`double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :f64]
    [:topBuckets
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A list of top buckets driving the increase in cross-region\negress.\n</pre>\n\n<code>\nrepeated .google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution top_buckets = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. A list of top buckets driving the increase in cross-region\negress.\n\n`repeated .google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike.BucketContribution top_buckets = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.CrossRegionEgressSpike.BucketContribution]]]
    [:totalEgressBytes
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The total cross-region egress volume in bytes across the\nproject.\n</pre>\n\n<code>int64 total_egress_bytes = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The totalEgressBytes."}
+     :doc
+       "Output only. The total cross-region egress volume in bytes across the\nproject.\n\n`int64 total_egress_bytes = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]])
 
 (defn
@@ -643,27 +641,27 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents throttled requests details for an object prefix.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution.PrefixContribution}",
+      "Represents throttled requests details for an object prefix.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution.PrefixContribution`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution.PrefixContribution}
    [:percentageIncrease
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The percentage increase in throttled requests for the\nobject prefix.\n</pre>\n\n<code>double percentage_increase = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The percentageIncrease."}
+     :doc
+       "Output only. The percentage increase in throttled requests for the\nobject prefix.\n\n`double percentage_increase = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :f64]
    [:prefix
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The object prefix.\nFormat: `a/b/c`, 'a/b/d', etc.\n</pre>\n\n<code>string prefix = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The prefix."}
+     :doc
+       "Output only. The object prefix.\nFormat: `a/b/c`, 'a/b/d', etc.\n\n`string prefix = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:throttledRequests
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The count of throttled requests for the object prefix.\n</pre>\n\n<code>int64 throttled_requests = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The throttledRequests."}
+     :doc
+       "Output only. The count of throttled requests for the object prefix.\n\n`int64 throttled_requests = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]])
 
 (defn
@@ -695,15 +693,15 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents the contribution of the bucket towards the\n`IntelligenceFinding`.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution}",
+      "Represents the contribution of the bucket towards the\n`IntelligenceFinding`.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution}
    [:topPrefixes
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A list of top object prefixes driving the increase in\nthrottled requests.\n</pre>\n\n<code>\nrepeated .google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution.PrefixContribution top_prefixes = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. A list of top object prefixes driving the increase in\nthrottled requests.\n\n`repeated .google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution.PrefixContribution top_prefixes = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution.PrefixContribution]]]])
@@ -711,7 +709,6 @@
 (def ThrottledRequestSpike$BucketContribution$DetailsCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.ThrottledRequestSpike.BucketContribution.DetailsCase}
@@ -764,7 +761,7 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nRepresents the throttled requests details for a bucket.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution}",
+      "Represents the throttled requests details for a bucket.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.ThrottledRequestSpike.BucketContribution}
@@ -772,33 +769,33 @@
     [:bucket
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The name of the bucket.\n</pre>\n\n<code>\nstring bucket = 1 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The bucket."}
+      :doc
+        "Output only. The name of the bucket.\n\n`string bucket = 1 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]
     [:contribution
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The details about the contribution of the bucket.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution contribution = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The contribution."}
+      :doc
+        "Output only. The details about the contribution of the bucket.\n\n`.google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution contribution = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.ThrottledRequestSpike.BucketContribution.Contribution]]
     [:error
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The error related to accessing the details about the\ncontribution of the bucket.\n</pre>\n\n<code>.google.rpc.Status error = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The error."}
+      :doc
+        "Output only. The error related to accessing the details about the\ncontribution of the bucket.\n\n`.google.rpc.Status error = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.rpc/Status]
     [:percentageIncrease
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The percentage increase in throttled requests for the\nbucket.\n</pre>\n\n<code>double percentage_increase = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The percentageIncrease."}
+      :doc
+        "Output only. The percentage increase in throttled requests for the\nbucket.\n\n`double percentage_increase = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :f64]
     [:throttledRequests
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The count of throttled requests for the bucket.\n</pre>\n\n<code>int64 throttled_requests = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The throttledRequests."}
+      :doc
+        "Output only. The count of throttled requests for the bucket.\n\n`int64 throttled_requests = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :i64]]
    [:fn
     {:error/message
@@ -838,26 +835,26 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents a finding about a spike in throttled requests (429 errors)\nwithin a project.\nThis corresponds to the `THROTTLED_REQUEST_SPIKE` finding type.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike}",
+      "Represents a finding about a spike in throttled requests (429 errors)\nwithin a project.\nThis corresponds to the `THROTTLED_REQUEST_SPIKE` finding type.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.storage.control.v2/IntelligenceFinding.ThrottledRequestSpike}
    [:percentageIncrease
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The percentage increase in throttled requests across the\nproject.\n</pre>\n\n<code>double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The percentageIncrease."}
+     :doc
+       "Output only. The percentage increase in throttled requests across the\nproject.\n\n`double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :f64]
    [:throttledRequests
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The count of throttled requests across the project.\n</pre>\n\n<code>int64 throttled_requests = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The throttledRequests."}
+     :doc
+       "Output only. The count of throttled requests across the project.\n\n`int64 throttled_requests = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]
    [:topBuckets
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A list of top buckets driving the increase in throttled\nrequests.\n</pre>\n\n<code>\nrepeated .google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution top_buckets = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. A list of top buckets driving the increase in throttled\nrequests.\n\n`repeated .google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike.BucketContribution top_buckets = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.ThrottledRequestSpike.BucketContribution]]]])
@@ -865,7 +862,6 @@
 (def StorageGrowthAboveTrend$BucketContribution$DetailsCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.StorageGrowthAboveTrend.BucketContribution.DetailsCase}
@@ -909,7 +905,7 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nRepresents the storage growth details for a bucket.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceFinding.StorageGrowthAboveTrend.BucketContribution}",
+      "Represents the storage growth details for a bucket.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.StorageGrowthAboveTrend.BucketContribution`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.StorageGrowthAboveTrend.BucketContribution}
@@ -917,26 +913,26 @@
     [:bucket
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The name of the bucket.\n</pre>\n\n<code>\nstring bucket = 1 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The bucket."}
+      :doc
+        "Output only. The name of the bucket.\n\n`string bucket = 1 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]
     [:error
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The error related to accessing the details about the\ncontribution of the bucket.\n</pre>\n\n<code>.google.rpc.Status error = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The error."}
+      :doc
+        "Output only. The error related to accessing the details about the\ncontribution of the bucket.\n\n`.google.rpc.Status error = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.rpc/Status]
     [:percentageIncrease
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The percentage increase in storage growth for the bucket.\n</pre>\n\n<code>double percentage_increase = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The percentageIncrease."}
+      :doc
+        "Output only. The percentage increase in storage growth for the bucket.\n\n`double percentage_increase = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :f64]
     [:totalStorageGrowthBytes
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The total storage growth in bytes for the bucket.\n</pre>\n\n<code>int64 total_storage_growth_bytes = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The totalStorageGrowthBytes."}
+      :doc
+        "Output only. The total storage growth in bytes for the bucket.\n\n`int64 total_storage_growth_bytes = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :i64]]
    [:fn {:error/message "Only one of these keys may be present: #{:error}"}
     (quote (fn [m] (<= (count (filter (set (keys m)) #{:error})) 1)))]])
@@ -975,35 +971,34 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents a finding about a storage growth above the expected trend.\nThis corresponds to the `STORAGE_GROWTH_ABOVE_TREND` finding type.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceFinding.StorageGrowthAboveTrend}",
+      "Represents a finding about a storage growth above the expected trend.\nThis corresponds to the `STORAGE_GROWTH_ABOVE_TREND` finding type.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding.StorageGrowthAboveTrend`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.StorageGrowthAboveTrend}
    [:percentageIncrease
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The percentage increase in storage growth.\n</pre>\n\n<code>double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The percentageIncrease."}
+     :doc
+       "Output only. The percentage increase in storage growth.\n\n`double percentage_increase = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :f64]
    [:topBuckets
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A list of top buckets driving the increase in storage\ngrowth.\n</pre>\n\n<code>\nrepeated .google.storage.control.v2.IntelligenceFinding.StorageGrowthAboveTrend.BucketContribution top_buckets = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. A list of top buckets driving the increase in storage\ngrowth.\n\n`repeated .google.storage.control.v2.IntelligenceFinding.StorageGrowthAboveTrend.BucketContribution top_buckets = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.StorageGrowthAboveTrend.BucketContribution]]]
    [:totalStorageGrowthBytes
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The total storage growth in bytes.\n</pre>\n\n<code>int64 total_storage_growth_bytes = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The totalStorageGrowthBytes."}
+     :doc
+       "Output only. The total storage growth in bytes.\n\n`int64 total_storage_growth_bytes = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]])
 
 (def IntelligenceFindingDetailsCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceFinding.IntelligenceFindingDetailsCase}
@@ -1120,91 +1115,89 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nThe `IntelligenceFinding` resource that represents a security, performance,\nor cost-related finding about a project or bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceFinding}",
+      "The `IntelligenceFinding` resource that represents a security, performance,\nor cost-related finding about a project or bucket.\n\nProtobuf type `google.storage.control.v2.IntelligenceFinding`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.storage.control.v2/IntelligenceFinding}
    [:map {:closed true}
     [:associatedResources
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Contains GCP resource names that are\nrelevant to this `IntelligenceFinding`. The `target_resource` is also added\nas part of `associated_resources`. eg:\n- `storage.googleapis.com/projects/_/buckets/b1`\n- `cloudresourecemanager.googleapis.com/projects/p1`\n</pre>\n\n<code>repeated string associated_resources = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return A list containing the associatedResources."}
+      :doc
+        "Output only. Contains GCP resource names that are\nrelevant to this `IntelligenceFinding`. The `target_resource` is also added\nas part of `associated_resources`. eg:\n- `storage.googleapis.com/projects/_/buckets/b1`\n- `cloudresourecemanager.googleapis.com/projects/p1`\n\n`repeated string associated_resources = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.protobuf/ProtocolStringList]
     [:category
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Category of this finding.\n</pre>\n\n<code>\n.google.storage.control.v2.FindingCategory category = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The category."}
+      :doc
+        "Output only. Category of this finding.\n\n`.google.storage.control.v2.FindingCategory category = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:enum {:closed true} "FINDING_CATEGORY_UNSPECIFIED"
       "FINDING_CATEGORY_DATA_MANAGEMENT" "FINDING_CATEGORY_PERFORMANCE"]]
     [:coldlineAndArchivalStorageOperationsSpike
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. `IntelligenceFinding` about a spike in Class A/B operations\non Coldline or Archive Cloud Storage objects.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike coldline_and_archival_storage_operations_spike = 11 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The coldlineAndArchivalStorageOperationsSpike."}
+      :doc
+        "Output only. `IntelligenceFinding` about a spike in Class A/B operations\non Coldline or Archive Cloud Storage objects.\n\n`.google.storage.control.v2.IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike coldline_and_archival_storage_operations_spike = 11 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:ref
       :gcp.storage.control.v2/IntelligenceFinding.ColdlineAndArchivalStorageOperationsSpike]]
     [:createTime
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The time at which the finding was created.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+      :doc
+        "Output only. The time at which the finding was created.\n\n`.google.protobuf.Timestamp create_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.protobuf/Timestamp]
     [:crossRegionEgressSpike
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. `IntelligenceFinding` about a spike in cross-region egress.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike cross_region_egress_spike = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The crossRegionEgressSpike."}
+      :doc
+        "Output only. `IntelligenceFinding` about a spike in cross-region egress.\n\n`.google.storage.control.v2.IntelligenceFinding.CrossRegionEgressSpike cross_region_egress_spike = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:ref :gcp.storage.control.v2/IntelligenceFinding.CrossRegionEgressSpike]]
     [:description
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. A short description about the finding.\n</pre>\n\n<code>string description = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The description."}
+      :doc
+        "Output only. A short description about the finding.\n\n`string description = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:string {:min 1, :gen/max 1}]]
     [:name
      {:optional true,
-      :getter-doc
-        "<pre>\nIdentifier. The resource name of `IntelligenceFinding`.\nFormat:\n`projects/{project}/locations/{location}/intelligenceFindings/{intelligence_finding}`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>\n\n@return The name.",
-      :setter-doc
-        "<pre>\nIdentifier. The resource name of `IntelligenceFinding`.\nFormat:\n`projects/{project}/locations/{location}/intelligenceFindings/{intelligence_finding}`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+      :doc
+        "Identifier. The resource name of `IntelligenceFinding`.\nFormat:\n`projects/{project}/locations/{location}/intelligenceFindings/{intelligence_finding}`\n\n`string name = 1 [(.google.api.field_behavior) = IDENTIFIER];`"}
      [:string {:min 1, :gen/max 1}]]
     [:observationPeriod
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The time interval during which the underlying data was used to\ngenerate this `IntelligenceFinding`.\n</pre>\n\n<code>\n.google.type.Interval observation_period = 10 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The observationPeriod."}
+      :doc
+        "Output only. The time interval during which the underlying data was used to\ngenerate this `IntelligenceFinding`.\n\n`.google.type.Interval observation_period = 10 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.type/Interval]
     [:severity
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Severity of the finding.\n</pre>\n\n<code>\n.google.storage.control.v2.FindingSeverity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The severity."}
+      :doc
+        "Output only. Severity of the finding.\n\n`.google.storage.control.v2.FindingSeverity severity = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:enum {:closed true} "FINDING_SEVERITY_UNSPECIFIED"
       "FINDING_SEVERITY_CRITICAL"]]
     [:storageGrowthAboveTrend
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. `IntelligenceFinding` about growth in storage above the\nexpected trend.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceFinding.StorageGrowthAboveTrend storage_growth_above_trend = 14 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The storageGrowthAboveTrend."}
+      :doc
+        "Output only. `IntelligenceFinding` about growth in storage above the\nexpected trend.\n\n`.google.storage.control.v2.IntelligenceFinding.StorageGrowthAboveTrend storage_growth_above_trend = 14 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:ref :gcp.storage.control.v2/IntelligenceFinding.StorageGrowthAboveTrend]]
     [:targetResource
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The fully qualified resource name of the resource that this\n`IntelligenceFinding` applies to. eg:\n- `storage.googleapis.com/projects/_/buckets/b1`\n- `cloudresourecemanager.googleapis.com/projects/p1`\n</pre>\n\n<code>string target_resource = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The targetResource."}
+      :doc
+        "Output only. The fully qualified resource name of the resource that this\n`IntelligenceFinding` applies to. eg:\n- `storage.googleapis.com/projects/_/buckets/b1`\n- `cloudresourecemanager.googleapis.com/projects/p1`\n\n`string target_resource = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:string {:min 1, :gen/max 1}]]
     [:throttledRequestsSpike
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. `IntelligenceFinding` about a spike in throttled requests\n(429 errors) within a project.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike throttled_requests_spike = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The throttledRequestsSpike."}
+      :doc
+        "Output only. `IntelligenceFinding` about a spike in throttled requests\n(429 errors) within a project.\n\n`.google.storage.control.v2.IntelligenceFinding.ThrottledRequestSpike throttled_requests_spike = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:ref :gcp.storage.control.v2/IntelligenceFinding.ThrottledRequestSpike]]
     [:type
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Type of this finding.\n</pre>\n\n<code>\n.google.storage.control.v2.FindingType type = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The type."}
+      :doc
+        "Output only. Type of this finding.\n\n`.google.storage.control.v2.FindingType type = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:enum {:closed true} "FINDING_TYPE_UNSPECIFIED"
       "FINDING_TYPE_COLDLINE_AND_ARCHIVAL_STORAGE_OPERATIONS_SPIKE"
       "FINDING_TYPE_THROTTLED_REQUEST_SPIKE"
@@ -1213,8 +1206,8 @@
     [:updateTime
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The time at which the finding was last updated.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+      :doc
+        "Output only. The time at which the finding was last updated.\n\n`.google.protobuf.Timestamp update_time = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.protobuf/Timestamp]]
    [:fn
     {:error/message

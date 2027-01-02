@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.SchedulingGracefulShutdown
   {:doc
-     "<pre>\nThe configuration for gracefully shutting down the instance.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.SchedulingGracefulShutdown}"
+     "The configuration for gracefully shutting down the instance.\n\nProtobuf type `google.cloud.compute.v1.SchedulingGracefulShutdown`"
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.cloud.compute.v1.SchedulingGracefulShutdown"
    :gcp.dev/certification
-     {:base-seed 1798810098455
+     {:base-seed 1798842824782
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810098455 :standard 1798810098456 :stress 1798810098457}
+        {:smoke 1798842824782 :standard 1798842824783 :stress 1798842824784}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:18.458479032Z"}}
+      :timestamp "2027-01-01T22:33:44.786963574Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.compute.v1.Duration :as Duration]
             [gcp.global :as global])
@@ -43,22 +43,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe configuration for gracefully shutting down the instance.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.SchedulingGracefulShutdown}",
+      "The configuration for gracefully shutting down the instance.\n\nProtobuf type `google.cloud.compute.v1.SchedulingGracefulShutdown`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/SchedulingGracefulShutdown}
    [:enabled
     {:optional true,
-     :getter-doc
-       "<pre>\nOpts-in for graceful shutdown.\n</pre>\n\n<code>optional bool enabled = 1018689;</code>\n\n@return The enabled.",
-     :setter-doc
-       "<pre>\nOpts-in for graceful shutdown.\n</pre>\n\n<code>optional bool enabled = 1018689;</code>\n\n@param value The enabled to set.\n@return This builder for chaining."}
+     :doc
+       "Opts-in for graceful shutdown.\n\n`optional bool enabled = 1018689;`"}
     :boolean]
    [:maxDuration
     {:optional true,
-     :getter-doc
-       "<pre>\nThe time allotted for the instance to gracefully shut down. If the\ngraceful shutdown isn't complete after this time, then the instance\ntransitions to the STOPPING state.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Duration max_duration = 39954959;</code>\n\n@return The maxDuration.",
-     :setter-doc
-       "<pre>\nThe time allotted for the instance to gracefully shut down. If the\ngraceful shutdown isn't complete after this time, then the instance\ntransitions to the STOPPING state.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Duration max_duration = 39954959;</code>"}
+     :doc
+       "The time allotted for the instance to gracefully shut down. If the\ngraceful shutdown isn't complete after this time, then the instance\ntransitions to the STOPPING state.\n\n`optional .google.cloud.compute.v1.Duration max_duration = 39954959;`"}
     :gcp.compute.v1/Duration]])
 
 (global/include-registry! "gcp.compute.v1.SchedulingGracefulShutdown"

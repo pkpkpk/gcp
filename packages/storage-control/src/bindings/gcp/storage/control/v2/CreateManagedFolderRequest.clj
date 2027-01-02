@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.CreateManagedFolderRequest
   {:doc
-     "<pre>\nRequest message for CreateManagedFolder.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.CreateManagedFolderRequest}"
+     "Request message for CreateManagedFolder.\n\nProtobuf type `google.storage.control.v2.CreateManagedFolderRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.CreateManagedFolderRequest"
    :gcp.dev/certification
-     {:base-seed 1798637271467
+     {:base-seed 1798842902973
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637271467 :standard 1798637271468 :stress 1798637271469}
+        {:smoke 1798842902973 :standard 1798842902974 :stress 1798842902975}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:51.479086395Z"}}
+      :timestamp "2027-01-01T22:35:02.985925425Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
@@ -56,33 +56,25 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for CreateManagedFolder.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.CreateManagedFolderRequest}",
+      "Request message for CreateManagedFolder.\n\nProtobuf type `google.storage.control.v2.CreateManagedFolderRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/CreateManagedFolderRequest}
    [:managedFolder
-    {:getter-doc
-       "<pre>\nRequired. Properties of the managed folder being created.\nThe bucket and managed folder names are specified in the `parent` and\n`managed_folder_id` fields. Populating these fields in `managed_folder`\nwill result in an error.\n</pre>\n\n<code>\n.google.storage.control.v2.ManagedFolder managed_folder = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The managedFolder.",
-     :setter-doc
-       "<pre>\nRequired. Properties of the managed folder being created.\nThe bucket and managed folder names are specified in the `parent` and\n`managed_folder_id` fields. Populating these fields in `managed_folder`\nwill result in an error.\n</pre>\n\n<code>\n.google.storage.control.v2.ManagedFolder managed_folder = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    {:doc
+       "Required. Properties of the managed folder being created.\nThe bucket and managed folder names are specified in the `parent` and\n`managed_folder_id` fields. Populating these fields in `managed_folder`\nwill result in an error.\n\n`.google.storage.control.v2.ManagedFolder managed_folder = 2 [(.google.api.field_behavior) = REQUIRED];`"}
     :gcp.storage.control.v2/ManagedFolder]
    [:managedFolderId
-    {:getter-doc
-       "<pre>\nRequired. The name of the managed folder. It uses a single `/` as delimiter\nand leading and trailing `/` are allowed.\n</pre>\n\n<code>string managed_folder_id = 3 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The managedFolderId.",
-     :setter-doc
-       "<pre>\nRequired. The name of the managed folder. It uses a single `/` as delimiter\nand leading and trailing `/` are allowed.\n</pre>\n\n<code>string managed_folder_id = 3 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The managedFolderId to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The name of the managed folder. It uses a single `/` as delimiter\nand leading and trailing `/` are allowed.\n\n`string managed_folder_id = 3 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:parent
-    {:getter-doc
-       "<pre>\nRequired. Name of the bucket this managed folder belongs to.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The parent.",
-     :setter-doc
-       "<pre>\nRequired. Name of the bucket this managed folder belongs to.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. Name of the bucket this managed folder belongs to.\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:requestId
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@return The requestId.",
-     :setter-doc
-       "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@param value The requestId to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n\n`string request_id = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.storage.control.v2.CreateManagedFolderRequest"

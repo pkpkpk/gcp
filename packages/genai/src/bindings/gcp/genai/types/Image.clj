@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.Image"
    :gcp.dev/certification
-     {:base-seed 1798637222490
+     {:base-seed 1798842840976
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637222490 :standard 1798637222491 :stress 1798637222492}
+        {:smoke 1798842840976 :standard 1798842840977 :stress 1798842840978}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:02.508962314Z"}}
+      :timestamp "2027-01-01T22:34:00.994337592Z"}}
   (:refer-clojure :only
                   [assoc byte-array cond-> declare defn get let seq some? when])
   (:require [gcp.global :as global])
@@ -54,23 +54,17 @@
     :gcp/key :gcp.genai.types/Image}
    [:gcsUri
     {:optional true,
-     :getter-doc
-       "The Cloud Storage URI of the image. ``Image`` can contain a value for this field or the\n``image_bytes`` field but not both.",
-     :setter-doc
-       "Setter for gcsUri.\n\n<p>gcsUri: The Cloud Storage URI of the image. ``Image`` can contain a value for this field\nor the ``image_bytes`` field but not both."}
+     :doc
+       "Setter for gcsUri.\n\ngcsUri: The Cloud Storage URI of the image. ``Image`` can contain a value for this field\nor the ``image_bytes`` field but not both."}
     [:string {:min 1, :gen/max 1}]]
    [:imageBytes
     {:optional true,
-     :getter-doc
-       "The image bytes data. ``Image`` can contain a value for this field or the ``gcs_uri`` field but\nnot both.",
-     :setter-doc
-       "Setter for imageBytes.\n\n<p>imageBytes: The image bytes data. ``Image`` can contain a value for this field or the\n``gcs_uri`` field but not both."}
+     :doc
+       "Setter for imageBytes.\n\nimageBytes: The image bytes data. ``Image`` can contain a value for this field or the\n``gcs_uri`` field but not both."}
     [:sequential {:min 1, :gen/max 2} :byte]]
    [:mimeType
     {:optional true,
-     :getter-doc "The MIME type of the image.",
-     :setter-doc
-       "Setter for mimeType.\n\n<p>mimeType: The MIME type of the image."}
+     :doc "Setter for mimeType.\n\nmimeType: The MIME type of the image."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.Image"

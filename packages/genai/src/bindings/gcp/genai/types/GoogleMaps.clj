@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GoogleMaps"
    :gcp.dev/certification
-     {:base-seed 1798637223323
+     {:base-seed 1798842842013
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637223323 :standard 1798637223324 :stress 1798637223325}
+        {:smoke 1798842842013 :standard 1798842842014 :stress 1798842842015}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:03.332083316Z"}}
+      :timestamp "2027-01-01T22:34:02.024095272Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.AuthConfig :as AuthConfig]
             [gcp.genai.types.GoogleMapsGroundingTypes :as
@@ -62,24 +62,18 @@
     :gcp/key :gcp.genai.types/GoogleMaps}
    [:authConfig
     {:optional true,
-     :getter-doc
-       "The authentication config to access the API. Only API key is supported. This field is not\nsupported in Gemini API.",
-     :setter-doc
-       "Setter for authConfig.\n\n<p>authConfig: The authentication config to access the API. Only API key is supported. This\nfield is not supported in Gemini API."}
+     :doc
+       "Setter for authConfig.\n\nauthConfig: The authentication config to access the API. Only API key is supported. This\nfield is not supported in Gemini API."}
     :gcp.genai.types/AuthConfig]
    [:enableWidget
     {:optional true,
-     :getter-doc
-       "Optional. Deprecated: The Google Maps contextual widget behavior in Grounding with Google Maps\nis being deprecated; this field is planned for removal and no longer has any effect once\nremoved. If true, include the widget context token in the response.",
-     :setter-doc
-       "Setter for enableWidget.\n\n<p>enableWidget: Optional. Deprecated: The Google Maps contextual widget behavior in\nGrounding with Google Maps is being deprecated; this field is planned for removal and no\nlonger has any effect once removed. If true, include the widget context token in the\nresponse."}
+     :doc
+       "Setter for enableWidget.\n\nenableWidget: Optional. Deprecated: The Google Maps contextual widget behavior in\nGrounding with Google Maps is being deprecated; this field is planned for removal and no\nlonger has any effect once removed. If true, include the widget context token in the\nresponse."}
     :boolean]
    [:groundingTypes
     {:optional true,
-     :getter-doc
-       "Optional. Specifies the types of Google Maps grounding to enable. Defaults to `places` when\nunset, and to `places` and `routing` for Gemini 4 and later models. When set, only the listed\ntypes are enabled; for example, setting only `places` disables routing. This field is not\nsupported in Gemini API.",
-     :setter-doc
-       "Setter for groundingTypes.\n\n<p>groundingTypes: Optional. Specifies the types of Google Maps grounding to enable. Defaults\nto `places` when unset, and to `places` and `routing` for Gemini 4 and later models. When\nset, only the listed types are enabled; for example, setting only `places` disables routing.\nThis field is not supported in Gemini API."}
+     :doc
+       "Setter for groundingTypes.\n\ngroundingTypes: Optional. Specifies the types of Google Maps grounding to enable. Defaults\nto `places` when unset, and to `places` and `routing` for Gemini 4 and later models. When\nset, only the listed types are enabled; for example, setting only `places` disables routing.\nThis field is not supported in Gemini API."}
     :gcp.genai.types/GoogleMapsGroundingTypes]])
 
 (global/include-registry! "gcp.genai.types.GoogleMaps"

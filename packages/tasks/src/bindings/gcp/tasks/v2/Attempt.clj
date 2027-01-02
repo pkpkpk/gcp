@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.tasks.v2.Attempt
   {:doc
-     "<pre>\nThe status of a task attempt.\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.Attempt}"
+     "The status of a task attempt.\n\nProtobuf type `google.cloud.tasks.v2.Attempt`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.tasks.v2.Attempt"
    :gcp.dev/certification
-     {:base-seed 1798637272830
+     {:base-seed 1798842903505
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798637272830 :standard 1798637272831 :stress 1798637272832}
+        {:smoke 1798842903505 :standard 1798842903506 :stress 1798842903507}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:52.841799340Z"}}
+      :timestamp "2027-01-01T22:35:03.516980351Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.foreign.com.google.rpc :as rpc]
@@ -63,32 +63,32 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe status of a task attempt.\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.Attempt}",
+      "The status of a task attempt.\n\nProtobuf type `google.cloud.tasks.v2.Attempt`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.tasks.v2/Attempt}
    [:dispatchTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time that this attempt was dispatched.\n\n`dispatch_time` will be truncated to the nearest microsecond.\n</pre>\n\n<code>.google.protobuf.Timestamp dispatch_time = 2;</code>\n\n@return The dispatchTime."}
+     :doc
+       "Output only. The time that this attempt was dispatched.\n\n`dispatch_time` will be truncated to the nearest microsecond.\n\n`.google.protobuf.Timestamp dispatch_time = 2;`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:responseStatus
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The response from the worker for this attempt.\n\nIf `response_time` is unset, then the task has not been attempted or is\ncurrently running and the `response_status` field is meaningless.\n</pre>\n\n<code>.google.rpc.Status response_status = 4;</code>\n\n@return The responseStatus."}
+     :doc
+       "Output only. The response from the worker for this attempt.\n\nIf `response_time` is unset, then the task has not been attempted or is\ncurrently running and the `response_status` field is meaningless.\n\n`.google.rpc.Status response_status = 4;`"}
     :gcp.foreign.com.google.rpc/Status]
    [:responseTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time that this attempt response was received.\n\n`response_time` will be truncated to the nearest microsecond.\n</pre>\n\n<code>.google.protobuf.Timestamp response_time = 3;</code>\n\n@return The responseTime."}
+     :doc
+       "Output only. The time that this attempt response was received.\n\n`response_time` will be truncated to the nearest microsecond.\n\n`.google.protobuf.Timestamp response_time = 3;`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:scheduleTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time that this attempt was scheduled.\n\n`schedule_time` will be truncated to the nearest microsecond.\n</pre>\n\n<code>.google.protobuf.Timestamp schedule_time = 1;</code>\n\n@return The scheduleTime."}
+     :doc
+       "Output only. The time that this attempt was scheduled.\n\n`schedule_time` will be truncated to the nearest microsecond.\n\n`.google.protobuf.Timestamp schedule_time = 1;`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (global/include-registry! "gcp.tasks.v2.Attempt" {:gcp.tasks.v2/Attempt schema})

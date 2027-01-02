@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-admin.v1.QueryAuditableServicesResponse
   {:doc
-     "<pre>\nA response containing a list of auditable services for a resource.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.QueryAuditableServicesResponse}"
+     "A response containing a list of auditable services for a resource.\n\nProtobuf type `google.iam.admin.v1.QueryAuditableServicesResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.QueryAuditableServicesResponse"
    :gcp.dev/certification
-     {:base-seed 1798637257227
+     {:base-seed 1798842871803
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798637257227 :standard 1798637257228 :stress 1798637257229}
+        {:smoke 1798842871803 :standard 1798842871804 :stress 1798842871805}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:37.232291594Z"}}
+      :timestamp "2027-01-01T22:34:31.809471777Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -43,15 +43,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nContains information about an auditable service.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.QueryAuditableServicesResponse.AuditableService}",
+      "Contains information about an auditable service.\n\nProtobuf type `google.iam.admin.v1.QueryAuditableServicesResponse.AuditableService`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.iam-admin.v1/QueryAuditableServicesResponse.AuditableService}
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nPublic name of the service.\nFor example, the service name for Cloud IAM is 'iam.googleapis.com'.\n</pre>\n\n<code>string name = 1;</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nPublic name of the service.\nFor example, the service name for Cloud IAM is 'iam.googleapis.com'.\n</pre>\n\n<code>string name = 1;</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc
+       "Public name of the service.\nFor example, the service name for Cloud IAM is 'iam.googleapis.com'.\n\n`string name = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn ^QueryAuditableServicesResponse from-edn
@@ -81,15 +79,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA response containing a list of auditable services for a resource.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.QueryAuditableServicesResponse}",
+      "A response containing a list of auditable services for a resource.\n\nProtobuf type `google.iam.admin.v1.QueryAuditableServicesResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.iam-admin.v1/QueryAuditableServicesResponse}
    [:services
     {:optional true,
-     :getter-doc
-       "<pre>\nThe auditable services for a resource.\n</pre>\n\n<code>\nrepeated .google.iam.admin.v1.QueryAuditableServicesResponse.AuditableService services = 1;\n</code>",
-     :setter-doc
-       "<pre>\nThe auditable services for a resource.\n</pre>\n\n<code>\nrepeated .google.iam.admin.v1.QueryAuditableServicesResponse.AuditableService services = 1;\n</code>"}
+     :doc
+       "The auditable services for a resource.\n\n`repeated .google.iam.admin.v1.QueryAuditableServicesResponse.AuditableService services = 1;`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref
       :gcp.iam-admin.v1/QueryAuditableServicesResponse.AuditableService]]]])

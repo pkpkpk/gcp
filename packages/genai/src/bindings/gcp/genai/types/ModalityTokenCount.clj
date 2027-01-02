@@ -5,13 +5,13 @@
    :file-git-sha "df1288b41fb885186781caa62321085034cac6eb"
    :fqcn "com.google.genai.types.ModalityTokenCount"
    :gcp.dev/certification
-     {:base-seed 1798637220226
+     {:base-seed 1798842837991
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220226 :standard 1798637220227 :stress 1798637220228}
+        {:smoke 1798842837991 :standard 1798842837992 :stress 1798842837993}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.230695943Z"}}
+      :timestamp "2027-01-01T22:33:57.996244435Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.MediaModality :as MediaModality]
             [gcp.global :as global])
@@ -54,15 +54,13 @@
     :gcp/key :gcp.genai.types/ModalityTokenCount}
    [:modality
     {:optional true,
-     :getter-doc "The modality that this token count applies to.",
-     :setter-doc
-       "Setter for modality.\n\n<p>modality: The modality that this token count applies to."}
+     :doc
+       "Setter for modality.\n\nmodality: The modality that this token count applies to."}
     :gcp.genai.types/MediaModality]
    [:tokenCount
     {:optional true,
-     :getter-doc "The number of tokens counted for this modality.",
-     :setter-doc
-       "Setter for tokenCount.\n\n<p>tokenCount: The number of tokens counted for this modality."}
+     :doc
+       "Setter for tokenCount.\n\ntokenCount: The number of tokens counted for this modality."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.ModalityTokenCount"

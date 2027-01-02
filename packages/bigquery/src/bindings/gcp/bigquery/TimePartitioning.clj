@@ -1,17 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.TimePartitioning
   {:doc
-     "Objects of this class allow to configure table partitioning based on time. By dividing a large\ntable into smaller partitions, you can improve query performance and reduce the number of bytes\nbilled by restricting the amount of data scanned.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/partitioned-tables\">Partitioned\n    Tables</a>"
+     "Objects of this class allow to configure table partitioning based on time. By dividing a large\ntable into smaller partitions, you can improve query performance and reduce the number of bytes\nbilled by restricting the amount of data scanned."
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.TimePartitioning"
    :gcp.dev/certification
-     {:base-seed 1798637183612
+     {:base-seed 1798842805575
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637183612 :standard 1798637183613 :stress 1798637183614}
+        {:smoke 1798842805575 :standard 1798842805576 :stress 1798842805577}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:23.617038937Z"}}
+      :timestamp "2027-01-01T22:33:25.581777069Z"}
+   :gcp/see ["https://docs.cloud.google.com/bigquery/docs/partitioned-tables"]}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long not= some->> some?
                    when])
@@ -59,26 +60,27 @@
   [:map
    {:closed true,
     :doc
-      "Objects of this class allow to configure table partitioning based on time. By dividing a large\ntable into smaller partitions, you can improve query performance and reduce the number of bytes\nbilled by restricting the amount of data scanned.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/partitioned-tables\">Partitioned\n    Tables</a>",
+      "Objects of this class allow to configure table partitioning based on time. By dividing a large\ntable into smaller partitions, you can improve query performance and reduce the number of bytes\nbilled by restricting the amount of data scanned.",
     :gcp/category :accessor-with-builder,
-    :gcp/key :gcp.bigquery/TimePartitioning}
+    :gcp/key :gcp.bigquery/TimePartitioning,
+    :gcp/see ["https://docs.cloud.google.com/bigquery/docs/partitioned-tables"]}
    [:expirationMs
     {:optional true,
-     :getter-doc
-       "Returns the number of milliseconds for which to keep the storage for a partition. When expired,\nthe storage for the partition is reclaimed. If null, the partion does not expire.",
-     :setter-doc nil} :i64]
+     :doc
+       "Returns the number of milliseconds for which to keep the storage for a partition. When expired,\nthe storage for the partition is reclaimed. If null, the partion does not expire."}
+    :i64]
    [:field
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "If not set, the table is partitioned by pseudo column '_PARTITIONTIME'; if set, the table is\npartitioned by this field."}
     [:string {:min 1, :gen/max 1}]]
    [:requirePartitionFilter
     {:optional true,
-     :getter-doc
-       "If set to true, queries over this table require a partition filter (that can be used for\npartition elimination) to be specified.",
-     :setter-doc nil} :boolean]
-   [:type {:getter-doc "Returns the time partitioning type."}
+     :doc
+       "If set to true, queries over this table require a partition filter (that can be used for\npartition elimination) to be specified."}
+    :boolean]
+   [:type {:doc "Returns the time partitioning type."}
     [:enum {:closed true} "DAY" "HOUR" "MONTH" "YEAR"]]])
 
 (global/include-registry! "gcp.bigquery.TimePartitioning"

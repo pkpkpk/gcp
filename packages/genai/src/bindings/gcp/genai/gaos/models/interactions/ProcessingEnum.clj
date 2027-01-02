@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.ProcessingEnum
   {:doc
-     "Wrapper for an \"open\" enum that can handle unknown values from API responses\nwithout runtime errors. Instances are immutable singletons with reference equality.\nUse {@code asEnum()} for switch expressions."
+     "Wrapper for an \"open\" enum that can handle unknown values from API responses\nwithout runtime errors. Instances are immutable singletons with reference equality.\nUse `asEnum()` for switch expressions."
    :file-git-sha "1478e081f588b8409491889bfce9d402546fb4fa"
    :fqcn "com.google.genai.gaos.models.interactions.ProcessingEnum"
    :gcp.dev/certification
-     {:base-seed 1798637229975
+     {:base-seed 1798842850252
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637229975 :standard 1798637229976 :stress 1798637229977}
+        {:smoke 1798842850252 :standard 1798842850253 :stress 1798842850254}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:09.977345353Z"}}
+      :timestamp "2027-01-01T22:34:10.254838453Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions ProcessingEnum
@@ -22,7 +22,6 @@
 (def ProcessingEnumEnum-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.genai.gaos.models.interactions/ProcessingEnum.ProcessingEnumEnum}
@@ -48,7 +47,7 @@
   [:enum
    {:closed true,
     :doc
-      "Wrapper for an \"open\" enum that can handle unknown values from API responses\nwithout runtime errors. Instances are immutable singletons with reference equality.\nUse {@code asEnum()} for switch expressions.",
+      "Wrapper for an \"open\" enum that can handle unknown values from API responses\nwithout runtime errors. Instances are immutable singletons with reference equality.\nUse `asEnum()` for switch expressions.",
     :gcp/category :string-enum,
     :gcp/key :gcp.genai.gaos.models.interactions/ProcessingEnum} "static"
    "agentic" "auto"])

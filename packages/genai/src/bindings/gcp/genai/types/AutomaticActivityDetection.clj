@@ -4,13 +4,13 @@
    :file-git-sha "0e0b6c7ebdbe31977557478efefca738a3917e44"
    :fqcn "com.google.genai.types.AutomaticActivityDetection"
    :gcp.dev/certification
-     {:base-seed 1798637239263
+     {:base-seed 1798842860610
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637239263 :standard 1798637239264 :stress 1798637239265}
+        {:smoke 1798842860610 :standard 1798842860611 :stress 1798842860612}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:19.268336435Z"}}
+      :timestamp "2027-01-01T22:34:20.615929553Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.EndSensitivity :as EndSensitivity]
             [gcp.genai.types.StartSensitivity :as StartSensitivity]
@@ -75,36 +75,28 @@
     :gcp/key :gcp.genai.types/AutomaticActivityDetection}
    [:disabled
     {:optional true,
-     :getter-doc
-       "If enabled, detected voice and text input count as activity. If disabled, the client must send\nactivity signals.",
-     :setter-doc
-       "Setter for disabled.\n\n<p>disabled: If enabled, detected voice and text input count as activity. If disabled, the\nclient must send activity signals."}
+     :doc
+       "Setter for disabled.\n\ndisabled: If enabled, detected voice and text input count as activity. If disabled, the\nclient must send activity signals."}
     :boolean]
    [:endOfSpeechSensitivity
     {:optional true,
-     :getter-doc "Determines how likely detected speech is ended.",
-     :setter-doc
-       "Setter for endOfSpeechSensitivity.\n\n<p>endOfSpeechSensitivity: Determines how likely detected speech is ended."}
+     :doc
+       "Setter for endOfSpeechSensitivity.\n\nendOfSpeechSensitivity: Determines how likely detected speech is ended."}
     :gcp.genai.types/EndSensitivity]
    [:prefixPaddingMs
     {:optional true,
-     :getter-doc
-       "The duration of audio in milliseconds to include before speech is detected. This look-back\nensures the model captures the full onset of speech, including the first syllable, which may\nstart before voice activity detection triggers. A smaller value may cause the beginning of\nwords to be clipped.",
-     :setter-doc
-       "Setter for prefixPaddingMs.\n\n<p>prefixPaddingMs: The duration of audio in milliseconds to include before speech is\ndetected. This look-back ensures the model captures the full onset of speech, including the\nfirst syllable, which may start before voice activity detection triggers. A smaller value may\ncause the beginning of words to be clipped."}
+     :doc
+       "Setter for prefixPaddingMs.\n\nprefixPaddingMs: The duration of audio in milliseconds to include before speech is\ndetected. This look-back ensures the model captures the full onset of speech, including the\nfirst syllable, which may start before voice activity detection triggers. A smaller value may\ncause the beginning of words to be clipped."}
     :i32]
    [:silenceDurationMs
     {:optional true,
-     :getter-doc
-       "The required duration of detected non-speech (e.g. silence) before end-of-speech is committed.\nThe larger this value, the longer speech gaps can be without interrupting the user's activity\nbut this will increase the model's latency.",
-     :setter-doc
-       "Setter for silenceDurationMs.\n\n<p>silenceDurationMs: The required duration of detected non-speech (e.g. silence) before\nend-of-speech is committed. The larger this value, the longer speech gaps can be without\ninterrupting the user's activity but this will increase the model's latency."}
+     :doc
+       "Setter for silenceDurationMs.\n\nsilenceDurationMs: The required duration of detected non-speech (e.g. silence) before\nend-of-speech is committed. The larger this value, the longer speech gaps can be without\ninterrupting the user's activity but this will increase the model's latency."}
     :i32]
    [:startOfSpeechSensitivity
     {:optional true,
-     :getter-doc "Determines how likely speech is to be detected.",
-     :setter-doc
-       "Setter for startOfSpeechSensitivity.\n\n<p>startOfSpeechSensitivity: Determines how likely speech is to be detected."}
+     :doc
+       "Setter for startOfSpeechSensitivity.\n\nstartOfSpeechSensitivity: Determines how likely speech is to be detected."}
     :gcp.genai.types/StartSensitivity]])
 
 (global/include-registry! "gcp.genai.types.AutomaticActivityDetection"

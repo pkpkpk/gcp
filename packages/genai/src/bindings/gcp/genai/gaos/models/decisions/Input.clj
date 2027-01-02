@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.decisions.Input
   {:doc
-     "Input\n\n<p>Required. Shared input prefix evaluated once across all decision questions."
+     "Input\n\nRequired. Shared input prefix evaluated once across all decision questions."
    :file-git-sha "237e9a307db588cbf40d4051fdc717970b6165be"
    :fqcn "com.google.genai.gaos.models.decisions.Input"
    :gcp.dev/certification
-     {:base-seed 1798637241360
+     {:base-seed 1798842863192
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637241360 :standard 1798637241361 :stress 1798637241362}
+        {:smoke 1798842863192 :standard 1798842863193 :stress 1798842863194}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:21.503080041Z"}}
+      :timestamp "2027-01-01T22:34:23.392836809Z"}}
   (:refer-clojure :only
                   [and cond contains? declare defn ex-info get let map? mapv
                    string? when])
@@ -77,7 +77,7 @@
   [:or
    {:closed true,
     :doc
-      "Input\n\n<p>Required. Shared input prefix evaluated once across all decision questions.",
+      "Input\n\nRequired. Shared input prefix evaluated once across all decision questions.",
     :gcp/category :static-factory,
     :gcp/key :gcp.genai.gaos.models.decisions/Input}
    :gcp.genai.gaos.models.decisions/DecisionInputContent

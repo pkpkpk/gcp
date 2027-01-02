@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.FirewallPolicyRuleMatcher
   {:doc
-     "<pre>\nRepresents a match condition that incoming traffic is evaluated against.\nExactly one field must be specified.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.FirewallPolicyRuleMatcher}"
+     "Represents a match condition that incoming traffic is evaluated against.\nExactly one field must be specified.\n\nProtobuf type `google.cloud.compute.v1.FirewallPolicyRuleMatcher`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.FirewallPolicyRuleMatcher"
    :gcp.dev/certification
-     {:base-seed 1798810097473
+     {:base-seed 1798842823691
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810097473 :standard 1798810097474 :stress 1798810097475}
+        {:smoke 1798842823691 :standard 1798842823692 :stress 1798842823693}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:17.531442774Z"}}
+      :timestamp "2027-01-01T22:33:43.752855622Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.compute.v1.FirewallPolicyRuleMatcherLayer4Config :as
              FirewallPolicyRuleMatcherLayer4Config]
@@ -42,7 +42,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nNetwork context of the traffic destination. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- NON_INTERNET\nAdditional supported values which may be not listed in the enum directly due to technical reasons:\nINTERNET\nINTRA_VPC\nNON_INTERNET\nUNSPECIFIED\nVPC_NETWORKS\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.FirewallPolicyRuleMatcher.DestNetworkContext}",
+      "Network context of the traffic destination. Allowed values are:\n\n- UNSPECIFIED\n- INTERNET\n- NON_INTERNET\nAdditional supported values which may be not listed in the enum directly due to technical reasons:\nINTERNET\nINTRA_VPC\nNON_INTERNET\nUNSPECIFIED\nVPC_NETWORKS\n\nProtobuf enum `google.cloud.compute.v1.FirewallPolicyRuleMatcher.DestNetworkContext`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/FirewallPolicyRuleMatcher.DestNetworkContext}
    "UNDEFINED_DEST_NETWORK_CONTEXT"])
@@ -51,7 +51,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nNetwork type of the traffic destination. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- NON_INTERNET\nAdditional supported values which may be not listed in the enum directly due to technical reasons:\nINTERNET\nINTRA_VPC\nNON_INTERNET\nUNSPECIFIED\nVPC_NETWORKS\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.FirewallPolicyRuleMatcher.DestNetworkType}",
+      "Network type of the traffic destination. Allowed values are:\n\n- UNSPECIFIED\n- INTERNET\n- NON_INTERNET\nAdditional supported values which may be not listed in the enum directly due to technical reasons:\nINTERNET\nINTRA_VPC\nNON_INTERNET\nUNSPECIFIED\nVPC_NETWORKS\n\nProtobuf enum `google.cloud.compute.v1.FirewallPolicyRuleMatcher.DestNetworkType`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/FirewallPolicyRuleMatcher.DestNetworkType}
    "UNDEFINED_DEST_NETWORK_TYPE"])
@@ -60,7 +60,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nNetwork context of the traffic source. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- INTRA_VPC\n- NON_INTERNET\n- VPC_NETWORKS\nAdditional supported values which may be not listed in the enum directly due to technical reasons:\nINTERNET\nINTRA_VPC\nNON_INTERNET\nUNSPECIFIED\nVPC_NETWORKS\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.FirewallPolicyRuleMatcher.SrcNetworkContext}",
+      "Network context of the traffic source. Allowed values are:\n\n- UNSPECIFIED\n- INTERNET\n- INTRA_VPC\n- NON_INTERNET\n- VPC_NETWORKS\nAdditional supported values which may be not listed in the enum directly due to technical reasons:\nINTERNET\nINTRA_VPC\nNON_INTERNET\nUNSPECIFIED\nVPC_NETWORKS\n\nProtobuf enum `google.cloud.compute.v1.FirewallPolicyRuleMatcher.SrcNetworkContext`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/FirewallPolicyRuleMatcher.SrcNetworkContext}
    "UNDEFINED_SRC_NETWORK_CONTEXT"])
@@ -69,7 +69,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nNetwork type of the traffic source. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- INTRA_VPC\n- NON_INTERNET\n- VPC_NETWORKS\nAdditional supported values which may be not listed in the enum directly due to technical reasons:\nINTERNET\nINTRA_VPC\nNON_INTERNET\nUNSPECIFIED\nVPC_NETWORKS\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.FirewallPolicyRuleMatcher.SrcNetworkType}",
+      "Network type of the traffic source. Allowed values are:\n\n- UNSPECIFIED\n- INTERNET\n- INTRA_VPC\n- NON_INTERNET\n- VPC_NETWORKS\nAdditional supported values which may be not listed in the enum directly due to technical reasons:\nINTERNET\nINTRA_VPC\nNON_INTERNET\nUNSPECIFIED\nVPC_NETWORKS\n\nProtobuf enum `google.cloud.compute.v1.FirewallPolicyRuleMatcher.SrcNetworkType`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/FirewallPolicyRuleMatcher.SrcNetworkType}
    "UNDEFINED_SRC_NETWORK_TYPE"])
@@ -190,129 +190,95 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents a match condition that incoming traffic is evaluated against.\nExactly one field must be specified.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.FirewallPolicyRuleMatcher}",
+      "Represents a match condition that incoming traffic is evaluated against.\nExactly one field must be specified.\n\nProtobuf type `google.cloud.compute.v1.FirewallPolicyRuleMatcher`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/FirewallPolicyRuleMatcher}
    [:destAddressGroups
     {:optional true,
-     :getter-doc
-       "<pre>\nAddress groups which should be matched against the traffic destination.\nMaximum number of destination address groups is 10.\n</pre>\n\n<code>repeated string dest_address_groups = 468760508;</code>\n\n@return A list containing the destAddressGroups.",
-     :setter-doc
-       "<pre>\nAddress groups which should be matched against the traffic destination.\nMaximum number of destination address groups is 10.\n</pre>\n\n<code>repeated string dest_address_groups = 468760508;</code>\n\n@param values The destAddressGroups to add.\n@return This builder for chaining."}
+     :doc
+       "Address groups which should be matched against the traffic destination.\nMaximum number of destination address groups is 10.\n\n`repeated string dest_address_groups = 468760508;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:destFqdns
     {:optional true,
-     :getter-doc
-       "<pre>\nFully Qualified Domain Name (FQDN) which should be matched against\ntraffic destination.\nMaximum number of destination fqdn allowed is 100.\n</pre>\n\n<code>repeated string dest_fqdns = 370712737;</code>\n\n@return A list containing the destFqdns.",
-     :setter-doc
-       "<pre>\nFully Qualified Domain Name (FQDN) which should be matched against\ntraffic destination.\nMaximum number of destination fqdn allowed is 100.\n</pre>\n\n<code>repeated string dest_fqdns = 370712737;</code>\n\n@param values The destFqdns to add.\n@return This builder for chaining."}
+     :doc
+       "Fully Qualified Domain Name (FQDN) which should be matched against\ntraffic destination.\nMaximum number of destination fqdn allowed is 100.\n\n`repeated string dest_fqdns = 370712737;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:destIpRanges
     {:optional true,
-     :getter-doc
-       "<pre>\nCIDR IP address range.\nMaximum number of destination CIDR IP ranges allowed is 5000.\n</pre>\n\n<code>repeated string dest_ip_ranges = 337357713;</code>\n\n@return A list containing the destIpRanges.",
-     :setter-doc
-       "<pre>\nCIDR IP address range.\nMaximum number of destination CIDR IP ranges allowed is 5000.\n</pre>\n\n<code>repeated string dest_ip_ranges = 337357713;</code>\n\n@param values The destIpRanges to add.\n@return This builder for chaining."}
+     :doc
+       "CIDR IP address range.\nMaximum number of destination CIDR IP ranges allowed is 5000.\n\n`repeated string dest_ip_ranges = 337357713;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:destNetworkContext
     {:optional true,
-     :getter-doc
-       "<pre>\nNetwork context of the traffic destination. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- NON_INTERNET\nCheck the DestNetworkContext enum for the list of possible values.\n</pre>\n\n<code>optional string dest_network_context = 76347649;</code>\n\n@return The destNetworkContext.",
-     :setter-doc
-       "<pre>\nNetwork context of the traffic destination. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- NON_INTERNET\nCheck the DestNetworkContext enum for the list of possible values.\n</pre>\n\n<code>optional string dest_network_context = 76347649;</code>\n\n@param value The destNetworkContext to set.\n@return This builder for chaining."}
+     :doc
+       "Network context of the traffic destination. Allowed values are:\n\n- UNSPECIFIED\n- INTERNET\n- NON_INTERNET\nCheck the DestNetworkContext enum for the list of possible values.\n\n`optional string dest_network_context = 76347649;`"}
     [:string {:gen/max 1}]]
    [:destNetworkType
     {:optional true,
-     :getter-doc
-       "<pre>\nNetwork type of the traffic destination. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- NON_INTERNET\nCheck the DestNetworkType enum for the list of possible values.\n</pre>\n\n<code>optional string dest_network_type = 409853224;</code>\n\n@return The destNetworkType.",
-     :setter-doc
-       "<pre>\nNetwork type of the traffic destination. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- NON_INTERNET\nCheck the DestNetworkType enum for the list of possible values.\n</pre>\n\n<code>optional string dest_network_type = 409853224;</code>\n\n@param value The destNetworkType to set.\n@return This builder for chaining."}
+     :doc
+       "Network type of the traffic destination. Allowed values are:\n\n- UNSPECIFIED\n- INTERNET\n- NON_INTERNET\nCheck the DestNetworkType enum for the list of possible values.\n\n`optional string dest_network_type = 409853224;`"}
     [:string {:gen/max 1}]]
    [:destRegionCodes
     {:optional true,
-     :getter-doc
-       "<pre>\nRegion codes whose IP addresses will be used to match for destination\nof traffic. Should be specified as 2 letter country code defined as per\nISO 3166 alpha-2 country codes. ex.\"US\"\nMaximum number of dest region codes allowed is 5000.\n</pre>\n\n<code>repeated string dest_region_codes = 199120280;</code>\n\n@return A list containing the destRegionCodes.",
-     :setter-doc
-       "<pre>\nRegion codes whose IP addresses will be used to match for destination\nof traffic. Should be specified as 2 letter country code defined as per\nISO 3166 alpha-2 country codes. ex.\"US\"\nMaximum number of dest region codes allowed is 5000.\n</pre>\n\n<code>repeated string dest_region_codes = 199120280;</code>\n\n@param values The destRegionCodes to add.\n@return This builder for chaining."}
+     :doc
+       "Region codes whose IP addresses will be used to match for destination\nof traffic. Should be specified as 2 letter country code defined as per\nISO 3166 alpha-2 country codes. ex.\"US\"\nMaximum number of dest region codes allowed is 5000.\n\n`repeated string dest_region_codes = 199120280;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:destThreatIntelligences
     {:optional true,
-     :getter-doc
-       "<pre>\nNames of Network Threat Intelligence lists.\nThe IPs in these lists will be matched against traffic destination.\n</pre>\n\n<code>repeated string dest_threat_intelligences = 119896492;</code>\n\n@return A list containing the destThreatIntelligences.",
-     :setter-doc
-       "<pre>\nNames of Network Threat Intelligence lists.\nThe IPs in these lists will be matched against traffic destination.\n</pre>\n\n<code>repeated string dest_threat_intelligences = 119896492;</code>\n\n@param values The destThreatIntelligences to add.\n@return This builder for chaining."}
+     :doc
+       "Names of Network Threat Intelligence lists.\nThe IPs in these lists will be matched against traffic destination.\n\n`repeated string dest_threat_intelligences = 119896492;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:layer4Configs
     {:optional true,
-     :getter-doc
-       "<pre>\nPairs of IP protocols and ports that the rule should match.\n</pre>\n\n<code>\nrepeated .google.cloud.compute.v1.FirewallPolicyRuleMatcherLayer4Config layer4_configs = 373534261;\n</code>",
-     :setter-doc
-       "<pre>\nPairs of IP protocols and ports that the rule should match.\n</pre>\n\n<code>\nrepeated .google.cloud.compute.v1.FirewallPolicyRuleMatcherLayer4Config layer4_configs = 373534261;\n</code>"}
+     :doc
+       "Pairs of IP protocols and ports that the rule should match.\n\n`repeated .google.cloud.compute.v1.FirewallPolicyRuleMatcherLayer4Config layer4_configs = 373534261;`"}
     [:sequential {:min 1, :gen/max 2}
      :gcp.compute.v1/FirewallPolicyRuleMatcherLayer4Config]]
    [:srcAddressGroups
     {:optional true,
-     :getter-doc
-       "<pre>\nAddress groups which should be matched against the traffic source.\nMaximum number of source address groups is 10.\n</pre>\n\n<code>repeated string src_address_groups = 436423738;</code>\n\n@return A list containing the srcAddressGroups.",
-     :setter-doc
-       "<pre>\nAddress groups which should be matched against the traffic source.\nMaximum number of source address groups is 10.\n</pre>\n\n<code>repeated string src_address_groups = 436423738;</code>\n\n@param values The srcAddressGroups to add.\n@return This builder for chaining."}
+     :doc
+       "Address groups which should be matched against the traffic source.\nMaximum number of source address groups is 10.\n\n`repeated string src_address_groups = 436423738;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:srcFqdns
     {:optional true,
-     :getter-doc
-       "<pre>\nFully Qualified Domain Name (FQDN) which should be matched against\ntraffic source.\nMaximum number of source fqdn allowed is 100.\n</pre>\n\n<code>repeated string src_fqdns = 435906147;</code>\n\n@return A list containing the srcFqdns.",
-     :setter-doc
-       "<pre>\nFully Qualified Domain Name (FQDN) which should be matched against\ntraffic source.\nMaximum number of source fqdn allowed is 100.\n</pre>\n\n<code>repeated string src_fqdns = 435906147;</code>\n\n@param values The srcFqdns to add.\n@return This builder for chaining."}
+     :doc
+       "Fully Qualified Domain Name (FQDN) which should be matched against\ntraffic source.\nMaximum number of source fqdn allowed is 100.\n\n`repeated string src_fqdns = 435906147;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:srcIpRanges
     {:optional true,
-     :getter-doc
-       "<pre>\nCIDR IP address range.\nMaximum number of source CIDR IP ranges allowed is 5000.\n</pre>\n\n<code>repeated string src_ip_ranges = 432128083;</code>\n\n@return A list containing the srcIpRanges.",
-     :setter-doc
-       "<pre>\nCIDR IP address range.\nMaximum number of source CIDR IP ranges allowed is 5000.\n</pre>\n\n<code>repeated string src_ip_ranges = 432128083;</code>\n\n@param values The srcIpRanges to add.\n@return This builder for chaining."}
+     :doc
+       "CIDR IP address range.\nMaximum number of source CIDR IP ranges allowed is 5000.\n\n`repeated string src_ip_ranges = 432128083;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:srcNetworkContext
     {:optional true,
-     :getter-doc
-       "<pre>\nNetwork context of the traffic source. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- INTRA_VPC\n- NON_INTERNET\n- VPC_NETWORKS\nCheck the SrcNetworkContext enum for the list of possible values.\n</pre>\n\n<code>optional string src_network_context = 147649603;</code>\n\n@return The srcNetworkContext.",
-     :setter-doc
-       "<pre>\nNetwork context of the traffic source. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- INTRA_VPC\n- NON_INTERNET\n- VPC_NETWORKS\nCheck the SrcNetworkContext enum for the list of possible values.\n</pre>\n\n<code>optional string src_network_context = 147649603;</code>\n\n@param value The srcNetworkContext to set.\n@return This builder for chaining."}
+     :doc
+       "Network context of the traffic source. Allowed values are:\n\n- UNSPECIFIED\n- INTERNET\n- INTRA_VPC\n- NON_INTERNET\n- VPC_NETWORKS\nCheck the SrcNetworkContext enum for the list of possible values.\n\n`optional string src_network_context = 147649603;`"}
     [:string {:gen/max 1}]]
    [:srcNetworkType
     {:optional true,
-     :getter-doc
-       "<pre>\nNetwork type of the traffic source. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- INTRA_VPC\n- NON_INTERNET\n- VPC_NETWORKS\nCheck the SrcNetworkType enum for the list of possible values.\n</pre>\n\n<code>optional string src_network_type = 309819686;</code>\n\n@return The srcNetworkType.",
-     :setter-doc
-       "<pre>\nNetwork type of the traffic source. Allowed values are:\n\n\n- UNSPECIFIED\n- INTERNET\n- INTRA_VPC\n- NON_INTERNET\n- VPC_NETWORKS\nCheck the SrcNetworkType enum for the list of possible values.\n</pre>\n\n<code>optional string src_network_type = 309819686;</code>\n\n@param value The srcNetworkType to set.\n@return This builder for chaining."}
+     :doc
+       "Network type of the traffic source. Allowed values are:\n\n- UNSPECIFIED\n- INTERNET\n- INTRA_VPC\n- NON_INTERNET\n- VPC_NETWORKS\nCheck the SrcNetworkType enum for the list of possible values.\n\n`optional string src_network_type = 309819686;`"}
     [:string {:gen/max 1}]]
    [:srcNetworks
     {:optional true,
-     :getter-doc
-       "<pre>\nNetworks of the traffic source. It can be either a full or partial url.\n</pre>\n\n<code>repeated string src_networks = 247119872;</code>\n\n@return A list containing the srcNetworks.",
-     :setter-doc
-       "<pre>\nNetworks of the traffic source. It can be either a full or partial url.\n</pre>\n\n<code>repeated string src_networks = 247119872;</code>\n\n@param values The srcNetworks to add.\n@return This builder for chaining."}
+     :doc
+       "Networks of the traffic source. It can be either a full or partial url.\n\n`repeated string src_networks = 247119872;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:srcRegionCodes
     {:optional true,
-     :getter-doc
-       "<pre>\nRegion codes whose IP addresses will be used to match for source\nof traffic. Should be specified as 2 letter country code defined as per\nISO 3166 alpha-2 country codes. ex.\"US\"\nMaximum number of source region codes allowed is 5000.\n</pre>\n\n<code>repeated string src_region_codes = 99086742;</code>\n\n@return A list containing the srcRegionCodes.",
-     :setter-doc
-       "<pre>\nRegion codes whose IP addresses will be used to match for source\nof traffic. Should be specified as 2 letter country code defined as per\nISO 3166 alpha-2 country codes. ex.\"US\"\nMaximum number of source region codes allowed is 5000.\n</pre>\n\n<code>repeated string src_region_codes = 99086742;</code>\n\n@param values The srcRegionCodes to add.\n@return This builder for chaining."}
+     :doc
+       "Region codes whose IP addresses will be used to match for source\nof traffic. Should be specified as 2 letter country code defined as per\nISO 3166 alpha-2 country codes. ex.\"US\"\nMaximum number of source region codes allowed is 5000.\n\n`repeated string src_region_codes = 99086742;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:srcSecureTags
     {:optional true,
-     :getter-doc
-       "<pre>\nList of secure tag values, which should be matched at the source\nof the traffic.\nFor INGRESS rule, if all the srcSecureTag are INEFFECTIVE,\nand there is no srcIpRange, this rule will be ignored.\nMaximum number of source tag values allowed is 256.\n</pre>\n\n<code>\nrepeated .google.cloud.compute.v1.FirewallPolicyRuleSecureTag src_secure_tags = 508791302;\n</code>",
-     :setter-doc
-       "<pre>\nList of secure tag values, which should be matched at the source\nof the traffic.\nFor INGRESS rule, if all the srcSecureTag are INEFFECTIVE,\nand there is no srcIpRange, this rule will be ignored.\nMaximum number of source tag values allowed is 256.\n</pre>\n\n<code>\nrepeated .google.cloud.compute.v1.FirewallPolicyRuleSecureTag src_secure_tags = 508791302;\n</code>"}
+     :doc
+       "List of secure tag values, which should be matched at the source\nof the traffic.\nFor INGRESS rule, if all the srcSecureTag are INEFFECTIVE,\nand there is no srcIpRange, this rule will be ignored.\nMaximum number of source tag values allowed is 256.\n\n`repeated .google.cloud.compute.v1.FirewallPolicyRuleSecureTag src_secure_tags = 508791302;`"}
     [:sequential {:min 1, :gen/max 2}
      :gcp.compute.v1/FirewallPolicyRuleSecureTag]]
    [:srcThreatIntelligences
     {:optional true,
-     :getter-doc
-       "<pre>\nNames of Network Threat Intelligence lists.\nThe IPs in these lists will be matched against traffic source.\n</pre>\n\n<code>repeated string src_threat_intelligences = 323631018;</code>\n\n@return A list containing the srcThreatIntelligences.",
-     :setter-doc
-       "<pre>\nNames of Network Threat Intelligence lists.\nThe IPs in these lists will be matched against traffic source.\n</pre>\n\n<code>repeated string src_threat_intelligences = 323631018;</code>\n\n@param values The srcThreatIntelligences to add.\n@return This builder for chaining."}
+     :doc
+       "Names of Network Threat Intelligence lists.\nThe IPs in these lists will be matched against traffic source.\n\n`repeated string src_threat_intelligences = 323631018;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (global/include-registry!

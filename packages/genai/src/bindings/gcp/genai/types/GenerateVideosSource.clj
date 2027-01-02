@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GenerateVideosSource"
    :gcp.dev/certification
-     {:base-seed 1798637244851
+     {:base-seed 1798842867228
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637244851 :standard 1798637244852 :stress 1798637244853}
+        {:smoke 1798842867228 :standard 1798842867229 :stress 1798842867230}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:24.880047856Z"}}
+      :timestamp "2027-01-01T22:34:27.261401949Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Image :as Image]
             [gcp.genai.types.Video :as Video]
@@ -57,24 +57,18 @@
     :gcp/key :gcp.genai.types/GenerateVideosSource}
    [:image
     {:optional true,
-     :getter-doc
-       "The input image for generating the videos. Optional if prompt is provided. Not allowed if video\nis provided.",
-     :setter-doc
-       "Setter for image.\n\n<p>image: The input image for generating the videos. Optional if prompt is provided. Not\nallowed if video is provided."}
+     :doc
+       "Setter for image.\n\nimage: The input image for generating the videos. Optional if prompt is provided. Not\nallowed if video is provided."}
     :gcp.genai.types/Image]
    [:prompt
     {:optional true,
-     :getter-doc
-       "The text prompt for generating the videos. Optional if image or video is provided.",
-     :setter-doc
-       "Setter for prompt.\n\n<p>prompt: The text prompt for generating the videos. Optional if image or video is provided."}
+     :doc
+       "Setter for prompt.\n\nprompt: The text prompt for generating the videos. Optional if image or video is provided."}
     [:string {:min 1, :gen/max 1}]]
    [:video
     {:optional true,
-     :getter-doc
-       "The input video for video extension use cases. Optional if prompt is provided. Not allowed if\nimage is provided.",
-     :setter-doc
-       "Setter for video.\n\n<p>video: The input video for video extension use cases. Optional if prompt is provided. Not\nallowed if image is provided."}
+     :doc
+       "Setter for video.\n\nvideo: The input video for video extension use cases. Optional if prompt is provided. Not\nallowed if image is provided."}
     :gcp.genai.types/Video]])
 
 (global/include-registry! "gcp.genai.types.GenerateVideosSource"

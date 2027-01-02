@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.FunctionResponsePart
   {:doc
-     "A datatype containing media that is part of a `FunctionResponse` message.\n\n<p>A `FunctionResponsePart` consists of data which has an associated datatype. A\n`FunctionResponsePart` can only contain one of the accepted types in `FunctionResponsePart.data`.\nA `FunctionResponsePart` must have a fixed IANA MIME type identifying the type and subtype of the\nmedia if the `inline_data` field is filled with raw bytes."
+     "A datatype containing media that is part of a `FunctionResponse` message.\n\nA `FunctionResponsePart` consists of data which has an associated datatype. A\n`FunctionResponsePart` can only contain one of the accepted types in `FunctionResponsePart.data`.\nA `FunctionResponsePart` must have a fixed IANA MIME type identifying the type and subtype of the\nmedia if the `inline_data` field is filled with raw bytes."
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.FunctionResponsePart"
    :gcp.dev/certification
-     {:base-seed 1798637221369
+     {:base-seed 1798842839612
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637221369 :standard 1798637221370 :stress 1798637221371}
+        {:smoke 1798842839612 :standard 1798842839613 :stress 1798842839614}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:01.438421822Z"}}
+      :timestamp "2027-01-01T22:33:59.685286564Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.AudioMetadata :as AudioMetadata]
             [gcp.genai.types.DocumentMetadata :as DocumentMetadata]
@@ -106,59 +106,45 @@
   [:map
    {:closed true,
     :doc
-      "A datatype containing media that is part of a `FunctionResponse` message.\n\n<p>A `FunctionResponsePart` consists of data which has an associated datatype. A\n`FunctionResponsePart` can only contain one of the accepted types in `FunctionResponsePart.data`.\nA `FunctionResponsePart` must have a fixed IANA MIME type identifying the type and subtype of the\nmedia if the `inline_data` field is filled with raw bytes.",
+      "A datatype containing media that is part of a `FunctionResponse` message.\n\nA `FunctionResponsePart` consists of data which has an associated datatype. A\n`FunctionResponsePart` can only contain one of the accepted types in `FunctionResponsePart.data`.\nA `FunctionResponsePart` must have a fixed IANA MIME type identifying the type and subtype of the\nmedia if the `inline_data` field is filled with raw bytes.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/FunctionResponsePart}
    [:audioMetadata
     {:optional true,
-     :getter-doc
-       "Optional. Audio metadata. The metadata should only be specified while the audio data is\npresented in inline_data or file_data.",
-     :setter-doc
-       "Setter for audioMetadata.\n\n<p>audioMetadata: Optional. Audio metadata. The metadata should only be specified while the\naudio data is presented in inline_data or file_data."}
+     :doc
+       "Setter for audioMetadata.\n\naudioMetadata: Optional. Audio metadata. The metadata should only be specified while the\naudio data is presented in inline_data or file_data."}
     :gcp.genai.types/AudioMetadata]
    [:documentMetadata
     {:optional true,
-     :getter-doc
-       "Optional. Document metadata. The metadata should only be specified while the document data is\npresented in inline_data or file_data.",
-     :setter-doc
-       "Setter for documentMetadata.\n\n<p>documentMetadata: Optional. Document metadata. The metadata should only be specified while\nthe document data is presented in inline_data or file_data."}
+     :doc
+       "Setter for documentMetadata.\n\ndocumentMetadata: Optional. Document metadata. The metadata should only be specified while\nthe document data is presented in inline_data or file_data."}
     :gcp.genai.types/DocumentMetadata]
    [:fileData
-    {:optional true,
-     :getter-doc "URI based data.",
-     :setter-doc "Setter for fileData.\n\n<p>fileData: URI based data."}
+    {:optional true, :doc "Setter for fileData.\n\nfileData: URI based data."}
     :gcp.genai.types/FunctionResponseFileData]
    [:inlineData
     {:optional true,
-     :getter-doc "Inline media bytes.",
-     :setter-doc "Setter for inlineData.\n\n<p>inlineData: Inline media bytes."}
+     :doc "Setter for inlineData.\n\ninlineData: Inline media bytes."}
     :gcp.genai.types/FunctionResponseBlob]
    [:mediaProcessing
     {:optional true,
-     :getter-doc
-       "Optional. The strategy used by the model to process this part's media. This field is only\nmeaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video\nparts ignore this field.",
-     :setter-doc
-       "Setter for mediaProcessing.\n\n<p>mediaProcessing: Optional. The strategy used by the model to process this part's media.\nThis field is only meaningful for video parts (`inline_data` or `file_data` with a video MIME\ntype). Non-video parts ignore this field."}
+     :doc
+       "Setter for mediaProcessing.\n\nmediaProcessing: Optional. The strategy used by the model to process this part's media.\nThis field is only meaningful for video parts (`inline_data` or `file_data` with a video MIME\ntype). Non-video parts ignore this field."}
     :gcp.genai.types/MediaProcessing]
    [:mediaResolution
     {:optional true,
-     :getter-doc "Media resolution for the input media.",
-     :setter-doc
-       "Setter for mediaResolution.\n\n<p>mediaResolution: Media resolution for the input media."}
+     :doc
+       "Setter for mediaResolution.\n\nmediaResolution: Media resolution for the input media."}
     :gcp.genai.types/PartMediaResolution]
    [:spreadsheetMetadata
     {:optional true,
-     :getter-doc
-       "Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet\ndata is presented in inline_data or file_data.",
-     :setter-doc
-       "Setter for spreadsheetMetadata.\n\n<p>spreadsheetMetadata: Optional. Spreadsheet metadata. The metadata should only be specified\nwhile the spreadsheet data is presented in inline_data or file_data."}
+     :doc
+       "Setter for spreadsheetMetadata.\n\nspreadsheetMetadata: Optional. Spreadsheet metadata. The metadata should only be specified\nwhile the spreadsheet data is presented in inline_data or file_data."}
     :gcp.genai.types/SpreadsheetMetadata]
    [:videoMetadata
     {:optional true,
-     :getter-doc
-       "Optional. Video metadata. The metadata should only be specified while the video data is\npresented in inline_data or file_data.",
-     :setter-doc
-       "Setter for videoMetadata.\n\n<p>videoMetadata: Optional. Video metadata. The metadata should only be specified while the\nvideo data is presented in inline_data or file_data."}
+     :doc
+       "Setter for videoMetadata.\n\nvideoMetadata: Optional. Video metadata. The metadata should only be specified while the\nvideo data is presented in inline_data or file_data."}
     :gcp.genai.types/VideoMetadata]])
 
 (global/include-registry! "gcp.genai.types.FunctionResponsePart"

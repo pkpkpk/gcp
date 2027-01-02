@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.FormatOptions
   {:doc
-     "Base class for Google BigQuery format options. These class define the format of external data\nused by BigQuery, for either federated tables or load jobs.\n\n<p>Load jobs support the following formats: AVRO, CSV, DATASTORE_BACKUP, GOOGLE_SHEETS, JSON,\nORC, PARQUET\n\n<p>Federated tables can be defined against following formats: AVRO, BIGTABLE, CSV,\nDATASTORE_BACKUP, GOOGLE_SHEETS, JSON"
+     "Base class for Google BigQuery format options. These class define the format of external data\nused by BigQuery, for either federated tables or load jobs.\n\nLoad jobs support the following formats: AVRO, CSV, DATASTORE_BACKUP, GOOGLE_SHEETS, JSON,\nORC, PARQUET\n\nFederated tables can be defined against following formats: AVRO, BIGTABLE, CSV,\nDATASTORE_BACKUP, GOOGLE_SHEETS, JSON"
    :file-git-sha "e8841639b4b2fac7b3b2ce601ec4b50cb354a9e1"
    :fqcn "com.google.cloud.bigquery.FormatOptions"
    :gcp.dev/certification
-     {:base-seed 1798637182160
+     {:base-seed 1798842803850
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637182160 :standard 1798637182161 :stress 1798637182162}
+        {:smoke 1798842803850 :standard 1798842803851 :stress 1798842803852}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:22.169816116Z"}}
+      :timestamp "2027-01-01T22:33:23.860053609Z"}}
   (:refer-clojure :only [case declare defn get let when])
   (:require [gcp.bigquery.AvroOptions :as AvroOptions]
             [gcp.bigquery.BigtableOptions :as BigtableOptions]
@@ -58,7 +58,7 @@
   [:or
    {:closed true,
     :doc
-      "Base class for Google BigQuery format options. These class define the format of external data\nused by BigQuery, for either federated tables or load jobs.\n\n<p>Load jobs support the following formats: AVRO, CSV, DATASTORE_BACKUP, GOOGLE_SHEETS, JSON,\nORC, PARQUET\n\n<p>Federated tables can be defined against following formats: AVRO, BIGTABLE, CSV,\nDATASTORE_BACKUP, GOOGLE_SHEETS, JSON",
+      "Base class for Google BigQuery format options. These class define the format of external data\nused by BigQuery, for either federated tables or load jobs.\n\nLoad jobs support the following formats: AVRO, CSV, DATASTORE_BACKUP, GOOGLE_SHEETS, JSON,\nORC, PARQUET\n\nFederated tables can be defined against following formats: AVRO, BIGTABLE, CSV,\nDATASTORE_BACKUP, GOOGLE_SHEETS, JSON",
     :gcp/category :union-concrete,
     :gcp/key :gcp.bigquery/FormatOptions} :gcp.bigquery/DatastoreBackupOptions
    :gcp.bigquery/CsvOptions :gcp.bigquery/GoogleSheetsOptions

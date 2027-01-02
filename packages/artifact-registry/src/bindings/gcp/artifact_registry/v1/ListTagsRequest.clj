@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.ListTagsRequest
   {:doc
-     "<pre>\nThe request to list tags.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ListTagsRequest}"
+     "The request to list tags.\n\nProtobuf type `google.devtools.artifactregistry.v1.ListTagsRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ListTagsRequest"
    :gcp.dev/certification
-     {:base-seed 1798637248979
+     {:base-seed 1798842796697
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637248979 :standard 1798637248980 :stress 1798637248981}
+        {:smoke 1798842796697 :standard 1798842796698 :stress 1798842796699}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:28.983640177Z"}}
+      :timestamp "2027-01-01T22:33:16.703754077Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -54,36 +54,28 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe request to list tags.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ListTagsRequest}",
+      "The request to list tags.\n\nProtobuf type `google.devtools.artifactregistry.v1.ListTagsRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/ListTagsRequest}
    [:filter
     {:optional true,
-     :getter-doc
-       "<pre>\nAn expression for filtering the results of the request. Filter rules are\ncase insensitive. The fields eligible for filtering are:\n\n* `name`\n* `version`\n\nExamples of using a filter:\n\nTo filter the results of your request to tags with the name `my-tag` in\npackage `my-package` in repository `my-repo` in project \"`y-project` in\nthe us-central region, append the following filter expression to your\nrequest:\n\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my-tag\"`\n\nYou can also use wildcards to match any number of characters before or\nafter the value:\n\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my*\"`\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/&#42;tag\"`\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/&#42;tag*\"`\n\nTo filter the results of your request to tags applied to the version\n`1.0` in package `my-package`, append the following filter expression to\nyour request:\n\n* `version=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/1.0\"`\n</pre>\n\n<code>string filter = 4;</code>\n\n@return The filter.",
-     :setter-doc
-       "<pre>\nAn expression for filtering the results of the request. Filter rules are\ncase insensitive. The fields eligible for filtering are:\n\n* `name`\n* `version`\n\nExamples of using a filter:\n\nTo filter the results of your request to tags with the name `my-tag` in\npackage `my-package` in repository `my-repo` in project \"`y-project` in\nthe us-central region, append the following filter expression to your\nrequest:\n\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my-tag\"`\n\nYou can also use wildcards to match any number of characters before or\nafter the value:\n\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my*\"`\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/&#42;tag\"`\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/&#42;tag*\"`\n\nTo filter the results of your request to tags applied to the version\n`1.0` in package `my-package`, append the following filter expression to\nyour request:\n\n* `version=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/1.0\"`\n</pre>\n\n<code>string filter = 4;</code>\n\n@param value The filter to set.\n@return This builder for chaining."}
+     :doc
+       "An expression for filtering the results of the request. Filter rules are\ncase insensitive. The fields eligible for filtering are:\n\n* `name`\n* `version`\n\nExamples of using a filter:\n\nTo filter the results of your request to tags with the name `my-tag` in\npackage `my-package` in repository `my-repo` in project \"`y-project` in\nthe us-central region, append the following filter expression to your\nrequest:\n\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my-tag\"`\n\nYou can also use wildcards to match any number of characters before or\nafter the value:\n\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/my*\"`\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/*tag\"`\n* `name=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/tags/*tag*\"`\n\nTo filter the results of your request to tags applied to the version\n`1.0` in package `my-package`, append the following filter expression to\nyour request:\n\n* `version=\"projects/my-project/locations/us-central1/repositories/my-repo/packages/my-package/versions/1.0\"`\n\n`string filter = 4;`"}
     [:string {:min 1, :gen/max 1}]]
    [:pageSize
     {:optional true,
-     :getter-doc
-       "<pre>\nThe maximum number of tags to return. Maximum page size is 1,000.\n</pre>\n\n<code>int32 page_size = 2;</code>\n\n@return The pageSize.",
-     :setter-doc
-       "<pre>\nThe maximum number of tags to return. Maximum page size is 1,000.\n</pre>\n\n<code>int32 page_size = 2;</code>\n\n@param value The pageSize to set.\n@return This builder for chaining."}
+     :doc
+       "The maximum number of tags to return. Maximum page size is 1,000.\n\n`int32 page_size = 2;`"}
     :i32]
    [:pageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nThe next_page_token value returned from a previous list request, if any.\n</pre>\n\n<code>string page_token = 3;</code>\n\n@return The pageToken.",
-     :setter-doc
-       "<pre>\nThe next_page_token value returned from a previous list request, if any.\n</pre>\n\n<code>string page_token = 3;</code>\n\n@param value The pageToken to set.\n@return This builder for chaining."}
+     :doc
+       "The next_page_token value returned from a previous list request, if any.\n\n`string page_token = 3;`"}
     [:string {:min 1, :gen/max 1}]]
    [:parent
     {:optional true,
-     :getter-doc
-       "<pre>\nThe name of the parent package whose tags will be listed.\nFor example:\n`projects/p1/locations/us-central1/repositories/repo1/packages/pkg1`.\n</pre>\n\n<code>string parent = 1;</code>\n\n@return The parent.",
-     :setter-doc
-       "<pre>\nThe name of the parent package whose tags will be listed.\nFor example:\n`projects/p1/locations/us-central1/repositories/repo1/packages/pkg1`.\n</pre>\n\n<code>string parent = 1;</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+     :doc
+       "The name of the parent package whose tags will be listed.\nFor example:\n`projects/p1/locations/us-central1/repositories/repo1/packages/pkg1`.\n\n`string parent = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.artifact-registry.v1.ListTagsRequest"

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.FirewallPolicyRule
   {:doc
-     "<pre>\nRepresents a rule that describes one or more match conditions along with\nthe action to be taken when traffic matches this condition (allow or deny).\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.FirewallPolicyRule}"
+     "Represents a rule that describes one or more match conditions along with\nthe action to be taken when traffic matches this condition (allow or deny).\n\nProtobuf type `google.cloud.compute.v1.FirewallPolicyRule`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.FirewallPolicyRule"
    :gcp.dev/certification
-     {:base-seed 1798810097582
+     {:base-seed 1798842823806
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810097582 :standard 1798810097583 :stress 1798810097584}
+        {:smoke 1798842823806 :standard 1798842823807 :stress 1798842823808}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:17.632655581Z"}}
+      :timestamp "2027-01-01T22:33:43.864872984Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let mapv seq some? when])
   (:require
@@ -35,7 +35,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe direction in which this rule applies.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.FirewallPolicyRule.Direction}",
+      "The direction in which this rule applies.\n\nProtobuf enum `google.cloud.compute.v1.FirewallPolicyRule.Direction`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/FirewallPolicyRule.Direction} "UNDEFINED_DIRECTION"
    "EGRESS" "INGRESS"])
@@ -44,7 +44,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nTarget types of the firewall policy rule.\nDefault value is INSTANCES.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.FirewallPolicyRule.TargetType}",
+      "Target types of the firewall policy rule.\nDefault value is INSTANCES.\n\nProtobuf enum `google.cloud.compute.v1.FirewallPolicyRule.TargetType`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/FirewallPolicyRule.TargetType}
    "UNDEFINED_TARGET_TYPE" "INSTANCES" "INTERNAL_MANAGED_LB"])
@@ -136,126 +136,96 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents a rule that describes one or more match conditions along with\nthe action to be taken when traffic matches this condition (allow or deny).\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.FirewallPolicyRule}",
+      "Represents a rule that describes one or more match conditions along with\nthe action to be taken when traffic matches this condition (allow or deny).\n\nProtobuf type `google.cloud.compute.v1.FirewallPolicyRule`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/FirewallPolicyRule}
    [:action
     {:optional true,
-     :getter-doc
-       "<pre>\nThe Action to perform when the client connection triggers the rule.\nValid actions for firewall rules are: \"allow\", \"deny\",\n\"apply_security_profile_group\" and \"goto_next\" (\n\"apply_security_profile_group\" can be specified only for global\nnetwork firewall policies or hierarchical firewall policies).\nValid actions for packet mirroring rules are: \"mirror\", \"do_not_mirror\"\nand \"goto_next\".\n</pre>\n\n<code>optional string action = 187661878;</code>\n\n@return The action.",
-     :setter-doc
-       "<pre>\nThe Action to perform when the client connection triggers the rule.\nValid actions for firewall rules are: \"allow\", \"deny\",\n\"apply_security_profile_group\" and \"goto_next\" (\n\"apply_security_profile_group\" can be specified only for global\nnetwork firewall policies or hierarchical firewall policies).\nValid actions for packet mirroring rules are: \"mirror\", \"do_not_mirror\"\nand \"goto_next\".\n</pre>\n\n<code>optional string action = 187661878;</code>\n\n@param value The action to set.\n@return This builder for chaining."}
+     :doc
+       "The Action to perform when the client connection triggers the rule.\nValid actions for firewall rules are: \"allow\", \"deny\",\n\"apply_security_profile_group\" and \"goto_next\" (\n\"apply_security_profile_group\" can be specified only for global\nnetwork firewall policies or hierarchical firewall policies).\nValid actions for packet mirroring rules are: \"mirror\", \"do_not_mirror\"\nand \"goto_next\".\n\n`optional string action = 187661878;`"}
     [:string {:gen/max 1}]]
    [:description
     {:optional true,
-     :getter-doc
-       "<pre>\nAn optional description for this resource.\n</pre>\n\n<code>optional string description = 422937596;</code>\n\n@return The description.",
-     :setter-doc
-       "<pre>\nAn optional description for this resource.\n</pre>\n\n<code>optional string description = 422937596;</code>\n\n@param value The description to set.\n@return This builder for chaining."}
+     :doc
+       "An optional description for this resource.\n\n`optional string description = 422937596;`"}
     [:string {:gen/max 1}]]
    [:direction
     {:optional true,
-     :getter-doc
-       "<pre>\nThe direction in which this rule applies.\nCheck the Direction enum for the list of possible values.\n</pre>\n\n<code>optional string direction = 111150975;</code>\n\n@return The direction.",
-     :setter-doc
-       "<pre>\nThe direction in which this rule applies.\nCheck the Direction enum for the list of possible values.\n</pre>\n\n<code>optional string direction = 111150975;</code>\n\n@param value The direction to set.\n@return This builder for chaining."}
+     :doc
+       "The direction in which this rule applies.\nCheck the Direction enum for the list of possible values.\n\n`optional string direction = 111150975;`"}
     [:string {:gen/max 1}]]
    [:disabled
     {:optional true,
-     :getter-doc
-       "<pre>\nDenotes whether the firewall policy rule is disabled. When set to true,\nthe firewall policy rule is not enforced and traffic behaves as if it did\nnot exist. If this is unspecified, the firewall policy rule will be\nenabled.\n</pre>\n\n<code>optional bool disabled = 270940796;</code>\n\n@return The disabled.",
-     :setter-doc
-       "<pre>\nDenotes whether the firewall policy rule is disabled. When set to true,\nthe firewall policy rule is not enforced and traffic behaves as if it did\nnot exist. If this is unspecified, the firewall policy rule will be\nenabled.\n</pre>\n\n<code>optional bool disabled = 270940796;</code>\n\n@param value The disabled to set.\n@return This builder for chaining."}
+     :doc
+       "Denotes whether the firewall policy rule is disabled. When set to true,\nthe firewall policy rule is not enforced and traffic behaves as if it did\nnot exist. If this is unspecified, the firewall policy rule will be\nenabled.\n\n`optional bool disabled = 270940796;`"}
     :boolean]
    [:enableLogging
     {:optional true,
-     :getter-doc
-       "<pre>\nDenotes whether to enable logging for a particular rule. If logging is\nenabled, logs will be exported to the configured export destination in\nStackdriver. Logs may be exported to BigQuery or Pub/Sub. Note: you\ncannot enable logging on \"goto_next\" rules.\n</pre>\n\n<code>optional bool enable_logging = 295396515;</code>\n\n@return The enableLogging.",
-     :setter-doc
-       "<pre>\nDenotes whether to enable logging for a particular rule. If logging is\nenabled, logs will be exported to the configured export destination in\nStackdriver. Logs may be exported to BigQuery or Pub/Sub. Note: you\ncannot enable logging on \"goto_next\" rules.\n</pre>\n\n<code>optional bool enable_logging = 295396515;</code>\n\n@param value The enableLogging to set.\n@return This builder for chaining."}
+     :doc
+       "Denotes whether to enable logging for a particular rule. If logging is\nenabled, logs will be exported to the configured export destination in\nStackdriver. Logs may be exported to BigQuery or Pub/Sub. Note: you\ncannot enable logging on \"goto_next\" rules.\n\n`optional bool enable_logging = 295396515;`"}
     :boolean]
    [:kind
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output only] Type of the resource. Returnscompute#firewallPolicyRule for firewall rules andcompute#packetMirroringRule for packet mirroring rules.\n</pre>\n\n<code>optional string kind = 3292052;</code>\n\n@return The kind."}
+     :doc
+       "Output only. [Output only] Type of the resource. Returnscompute#firewallPolicyRule for firewall rules andcompute#packetMirroringRule for packet mirroring rules.\n\n`optional string kind = 3292052;`"}
     [:string {:gen/max 1}]]
    [:match
     {:optional true,
-     :getter-doc
-       "<pre>\nA match condition that incoming traffic is evaluated against.\nIf it evaluates to true, the corresponding 'action' is enforced.\n</pre>\n\n<code>optional .google.cloud.compute.v1.FirewallPolicyRuleMatcher match = 103668165;</code>\n\n@return The match.",
-     :setter-doc
-       "<pre>\nA match condition that incoming traffic is evaluated against.\nIf it evaluates to true, the corresponding 'action' is enforced.\n</pre>\n\n<code>optional .google.cloud.compute.v1.FirewallPolicyRuleMatcher match = 103668165;</code>"}
+     :doc
+       "A match condition that incoming traffic is evaluated against.\nIf it evaluates to true, the corresponding 'action' is enforced.\n\n`optional .google.cloud.compute.v1.FirewallPolicyRuleMatcher match = 103668165;`"}
     :gcp.compute.v1/FirewallPolicyRuleMatcher]
    [:priority
     {:optional true,
-     :getter-doc
-       "<pre>\nAn integer indicating the priority of a rule in the list. The priority\nmust be a positive value between 0 and 2147483647.\nRules are evaluated from highest to lowest priority where 0 is the\nhighest priority and 2147483647 is the lowest priority.\n</pre>\n\n<code>optional int32 priority = 445151652;</code>\n\n@return The priority.",
-     :setter-doc
-       "<pre>\nAn integer indicating the priority of a rule in the list. The priority\nmust be a positive value between 0 and 2147483647.\nRules are evaluated from highest to lowest priority where 0 is the\nhighest priority and 2147483647 is the lowest priority.\n</pre>\n\n<code>optional int32 priority = 445151652;</code>\n\n@param value The priority to set.\n@return This builder for chaining."}
+     :doc
+       "An integer indicating the priority of a rule in the list. The priority\nmust be a positive value between 0 and 2147483647.\nRules are evaluated from highest to lowest priority where 0 is the\nhighest priority and 2147483647 is the lowest priority.\n\n`optional int32 priority = 445151652;`"}
     :i32]
    [:ruleName
     {:optional true,
-     :getter-doc
-       "<pre>\nAn optional name for the rule. This field is not a unique identifier\nand can be updated.\n</pre>\n\n<code>optional string rule_name = 55286254;</code>\n\n@return The ruleName.",
-     :setter-doc
-       "<pre>\nAn optional name for the rule. This field is not a unique identifier\nand can be updated.\n</pre>\n\n<code>optional string rule_name = 55286254;</code>\n\n@param value The ruleName to set.\n@return This builder for chaining."}
+     :doc
+       "An optional name for the rule. This field is not a unique identifier\nand can be updated.\n\n`optional string rule_name = 55286254;`"}
     [:string {:gen/max 1}]]
    [:ruleTupleCount
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Calculation of the complexity of a single firewall policy\nrule.\n</pre>\n\n<code>optional int32 rule_tuple_count = 388342037;</code>\n\n@return The ruleTupleCount."}
+     :doc
+       "Output only. [Output Only] Calculation of the complexity of a single firewall policy\nrule.\n\n`optional int32 rule_tuple_count = 388342037;`"}
     :i32]
    [:securityProfileGroup
     {:optional true,
-     :getter-doc
-       "<pre>\nA fully-qualified URL of a SecurityProfileGroup resource instance.\nExample:\nhttps://networksecurity.googleapis.com/v1/projects/{project}/locations/{location}/securityProfileGroups/my-security-profile-group\nMust be specified if action is one of 'apply_security_profile_group' or\n'mirror'. Cannot be specified for other actions. Can be specified only\nfor global network firewall policies or hierarchical firewall policies.\n</pre>\n\n<code>optional string security_profile_group = 207411626;</code>\n\n@return The securityProfileGroup.",
-     :setter-doc
-       "<pre>\nA fully-qualified URL of a SecurityProfileGroup resource instance.\nExample:\nhttps://networksecurity.googleapis.com/v1/projects/{project}/locations/{location}/securityProfileGroups/my-security-profile-group\nMust be specified if action is one of 'apply_security_profile_group' or\n'mirror'. Cannot be specified for other actions. Can be specified only\nfor global network firewall policies or hierarchical firewall policies.\n</pre>\n\n<code>optional string security_profile_group = 207411626;</code>\n\n@param value The securityProfileGroup to set.\n@return This builder for chaining."}
+     :doc
+       "A fully-qualified URL of a SecurityProfileGroup resource instance.\nExample:\nhttps://networksecurity.googleapis.com/v1/projects/{project}/locations/{location}/securityProfileGroups/my-security-profile-group\nMust be specified if action is one of 'apply_security_profile_group' or\n'mirror'. Cannot be specified for other actions. Can be specified only\nfor global network firewall policies or hierarchical firewall policies.\n\n`optional string security_profile_group = 207411626;`"}
     [:string {:gen/max 1}]]
    [:targetForwardingRules
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of forwarding rules to which this rule applies.\nThis field allows you to control which load balancers get this rule.\nFor example, the following are valid values:\n\n\n- https://www.googleapis.com/compute/v1/projects/project/global/forwardingRules/forwardingRule\n- https://www.googleapis.com/compute/v1/projects/project/regions/region/forwardingRules/forwardingRule\n- projects/project/global/\nforwardingRules/forwardingRule\n- projects/project/regions/region/forwardingRules/\nforwardingRule\n</pre>\n\n<code>repeated string target_forwarding_rules = 495923747;</code>\n\n@return A list containing the targetForwardingRules.",
-     :setter-doc
-       "<pre>\nA list of forwarding rules to which this rule applies.\nThis field allows you to control which load balancers get this rule.\nFor example, the following are valid values:\n\n\n- https://www.googleapis.com/compute/v1/projects/project/global/forwardingRules/forwardingRule\n- https://www.googleapis.com/compute/v1/projects/project/regions/region/forwardingRules/forwardingRule\n- projects/project/global/\nforwardingRules/forwardingRule\n- projects/project/regions/region/forwardingRules/\nforwardingRule\n</pre>\n\n<code>repeated string target_forwarding_rules = 495923747;</code>\n\n@param values The targetForwardingRules to add.\n@return This builder for chaining."}
+     :doc
+       "A list of forwarding rules to which this rule applies.\nThis field allows you to control which load balancers get this rule.\nFor example, the following are valid values:\n\n- https://www.googleapis.com/compute/v1/projects/project/global/forwardingRules/forwardingRule\n- https://www.googleapis.com/compute/v1/projects/project/regions/region/forwardingRules/forwardingRule\n- projects/project/global/\nforwardingRules/forwardingRule\n- projects/project/regions/region/forwardingRules/\nforwardingRule\n\n`repeated string target_forwarding_rules = 495923747;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:targetResources
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of network resource URLs to which this rule applies.  This field\nallows you to control which network's VMs get this rule.  If this field\nis left blank, all VMs within the organization will receive the rule.\n</pre>\n\n<code>repeated string target_resources = 528230647;</code>\n\n@return A list containing the targetResources.",
-     :setter-doc
-       "<pre>\nA list of network resource URLs to which this rule applies.  This field\nallows you to control which network's VMs get this rule.  If this field\nis left blank, all VMs within the organization will receive the rule.\n</pre>\n\n<code>repeated string target_resources = 528230647;</code>\n\n@param values The targetResources to add.\n@return This builder for chaining."}
+     :doc
+       "A list of network resource URLs to which this rule applies.  This field\nallows you to control which network's VMs get this rule.  If this field\nis left blank, all VMs within the organization will receive the rule.\n\n`repeated string target_resources = 528230647;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:targetSecureTags
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of secure tags that controls which instances the firewall rule\napplies to. If targetSecureTag are specified, then the\nfirewall rule applies only to instances in the VPC network that have one\nof those EFFECTIVE secure tags, if all the target_secure_tag are in\nINEFFECTIVE state, then this rule will be ignored.targetSecureTag may not be set at the same time astargetServiceAccounts.\nIf neither targetServiceAccounts nortargetSecureTag are specified, the firewall rule applies\nto all instances on the specified network.\nMaximum number of target label tags allowed is 256.\n</pre>\n\n<code>\nrepeated .google.cloud.compute.v1.FirewallPolicyRuleSecureTag target_secure_tags = 468132403;\n</code>",
-     :setter-doc
-       "<pre>\nA list of secure tags that controls which instances the firewall rule\napplies to. If targetSecureTag are specified, then the\nfirewall rule applies only to instances in the VPC network that have one\nof those EFFECTIVE secure tags, if all the target_secure_tag are in\nINEFFECTIVE state, then this rule will be ignored.targetSecureTag may not be set at the same time astargetServiceAccounts.\nIf neither targetServiceAccounts nortargetSecureTag are specified, the firewall rule applies\nto all instances on the specified network.\nMaximum number of target label tags allowed is 256.\n</pre>\n\n<code>\nrepeated .google.cloud.compute.v1.FirewallPolicyRuleSecureTag target_secure_tags = 468132403;\n</code>"}
+     :doc
+       "A list of secure tags that controls which instances the firewall rule\napplies to. If targetSecureTag are specified, then the\nfirewall rule applies only to instances in the VPC network that have one\nof those EFFECTIVE secure tags, if all the target_secure_tag are in\nINEFFECTIVE state, then this rule will be ignored.targetSecureTag may not be set at the same time astargetServiceAccounts.\nIf neither targetServiceAccounts nortargetSecureTag are specified, the firewall rule applies\nto all instances on the specified network.\nMaximum number of target label tags allowed is 256.\n\n`repeated .google.cloud.compute.v1.FirewallPolicyRuleSecureTag target_secure_tags = 468132403;`"}
     [:sequential {:min 1, :gen/max 2}
      :gcp.compute.v1/FirewallPolicyRuleSecureTag]]
    [:targetServiceAccounts
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of service accounts indicating the sets of instances that are\napplied with this rule.\n</pre>\n\n<code>repeated string target_service_accounts = 457639710;</code>\n\n@return A list containing the targetServiceAccounts.",
-     :setter-doc
-       "<pre>\nA list of service accounts indicating the sets of instances that are\napplied with this rule.\n</pre>\n\n<code>repeated string target_service_accounts = 457639710;</code>\n\n@param values The targetServiceAccounts to add.\n@return This builder for chaining."}
+     :doc
+       "A list of service accounts indicating the sets of instances that are\napplied with this rule.\n\n`repeated string target_service_accounts = 457639710;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:targetType
     {:optional true,
-     :getter-doc
-       "<pre>\nTarget types of the firewall policy rule.\nDefault value is INSTANCES.\nCheck the TargetType enum for the list of possible values.\n</pre>\n\n<code>optional string target_type = 62925096;</code>\n\n@return The targetType.",
-     :setter-doc
-       "<pre>\nTarget types of the firewall policy rule.\nDefault value is INSTANCES.\nCheck the TargetType enum for the list of possible values.\n</pre>\n\n<code>optional string target_type = 62925096;</code>\n\n@param value The targetType to set.\n@return This builder for chaining."}
+     :doc
+       "Target types of the firewall policy rule.\nDefault value is INSTANCES.\nCheck the TargetType enum for the list of possible values.\n\n`optional string target_type = 62925096;`"}
     [:string {:gen/max 1}]]
    [:tlsInspect
     {:optional true,
-     :getter-doc
-       "<pre>\nBoolean flag indicating if the traffic should be TLS decrypted.\nCan be set only if action = 'apply_security_profile_group' and cannot\nbe set for other actions.\n</pre>\n\n<code>optional bool tls_inspect = 43425488;</code>\n\n@return The tlsInspect.",
-     :setter-doc
-       "<pre>\nBoolean flag indicating if the traffic should be TLS decrypted.\nCan be set only if action = 'apply_security_profile_group' and cannot\nbe set for other actions.\n</pre>\n\n<code>optional bool tls_inspect = 43425488;</code>\n\n@param value The tlsInspect to set.\n@return This builder for chaining."}
+     :doc
+       "Boolean flag indicating if the traffic should be TLS decrypted.\nCan be set only if action = 'apply_security_profile_group' and cannot\nbe set for other actions.\n\n`optional bool tls_inspect = 43425488;`"}
     :boolean]])
 
 (global/include-registry!

@@ -4,13 +4,13 @@
    :file-git-sha "5410f6bbd78031621045db8ac9f56dc8ab6bb837"
    :fqcn "com.google.cloud.bigquery.RoutineId"
    :gcp.dev/certification
-     {:base-seed 1798637188423
+     {:base-seed 1798842810777
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637188423 :standard 1798637188424 :stress 1798637188425}
+        {:smoke 1798842810777 :standard 1798842810778 :stress 1798842810779}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:28.426233013Z"}}
+      :timestamp "2027-01-01T22:33:30.780171104Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery RoutineId]))

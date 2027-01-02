@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.WriteChannelConfiguration
   {:doc
-     "Google BigQuery Configuration for a load operation. A load configuration can be used to load data\ninto a table with a {@link com.google.cloud.WriteChannel} ({@link\nBigQuery#writer(WriteChannelConfiguration)})."
+     "Google BigQuery Configuration for a load operation. A load configuration can be used to load data\ninto a table with a `com.google.cloud.WriteChannel` (`BigQuery#writer(WriteChannelConfiguration)`)."
    :file-git-sha "de961473b1d4c361814b939126c8aabea7cb1d5e"
    :fqcn "com.google.cloud.bigquery.WriteChannelConfiguration"
    :gcp.dev/certification
-     {:base-seed 1798637195850
+     {:base-seed 1798842819633
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637195850 :standard 1798637195851 :stress 1798637195852}
+        {:smoke 1798842819633 :standard 1798842819634 :stress 1798842819635}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:36.221212951Z"}}
+      :timestamp "2027-01-01T22:33:40.022215649Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn fn get int let mapv not= seq
                    simple-keyword? some->> some? when])
@@ -138,37 +138,34 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery Configuration for a load operation. A load configuration can be used to load data\ninto a table with a {@link com.google.cloud.WriteChannel} ({@link\nBigQuery#writer(WriteChannelConfiguration)}).",
+      "Google BigQuery Configuration for a load operation. A load configuration can be used to load data\ninto a table with a `com.google.cloud.WriteChannel` (`BigQuery#writer(WriteChannelConfiguration)`).",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.bigquery/WriteChannelConfiguration}
-   [:autodetect {:optional true, :setter-doc nil} :boolean]
-   [:clustering {:optional true, :setter-doc nil} :gcp.bigquery/Clustering]
-   [:connectionProperties {:optional true, :setter-doc nil}
+   [:autodetect {:optional true} :boolean]
+   [:clustering {:optional true} :gcp.bigquery/Clustering]
+   [:connectionProperties {:optional true}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/ConnectionProperty]]
-   [:createDisposition {:optional true, :setter-doc nil}
+   [:createDisposition {:optional true}
     [:enum {:closed true} "CREATE_IF_NEEDED" "CREATE_NEVER"]]
-   [:createSession {:optional true, :setter-doc nil} :boolean]
-   [:decimalTargetTypes {:optional true, :setter-doc nil}
+   [:createSession {:optional true} :boolean]
+   [:decimalTargetTypes {:optional true}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
-   [:destinationEncryptionConfiguration {:optional true, :setter-doc nil}
+   [:destinationEncryptionConfiguration {:optional true}
     :gcp.bigquery/EncryptionConfiguration]
-   [:destinationTable {:getter-doc nil} :gcp.bigquery/TableId]
-   [:formatOptions {:optional true, :setter-doc nil} :gcp.bigquery/CsvOptions]
-   [:ignoreUnknownValues {:optional true, :setter-doc nil} :boolean]
-   [:labels {:optional true, :setter-doc nil}
+   [:destinationTable :gcp.bigquery/TableId]
+   [:formatOptions {:optional true} :gcp.bigquery/CsvOptions]
+   [:ignoreUnknownValues {:optional true} :boolean]
+   [:labels {:optional true}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
-     [:string {:min 1, :gen/max 1}]]]
-   [:maxBadRecords {:optional true, :setter-doc nil} :i32]
-   [:nullMarker {:optional true, :setter-doc nil}
-    [:string {:min 1, :gen/max 1}]]
-   [:schema {:optional true, :setter-doc nil} :gcp.bigquery/Schema]
-   [:schemaUpdateOptions {:optional true, :setter-doc nil}
+     [:string {:min 1, :gen/max 1}]]] [:maxBadRecords {:optional true} :i32]
+   [:nullMarker {:optional true} [:string {:min 1, :gen/max 1}]]
+   [:schema {:optional true} :gcp.bigquery/Schema]
+   [:schemaUpdateOptions {:optional true}
     [:sequential {:min 1, :gen/max 2}
      [:enum {:closed true} "ALLOW_FIELD_ADDITION" "ALLOW_FIELD_RELAXATION"]]]
-   [:timePartitioning {:optional true, :setter-doc nil}
-    :gcp.bigquery/TimePartitioning]
-   [:useAvroLogicalTypes {:optional true, :setter-doc nil} :boolean]
-   [:writeDisposition {:optional true, :setter-doc nil}
+   [:timePartitioning {:optional true} :gcp.bigquery/TimePartitioning]
+   [:useAvroLogicalTypes {:optional true} :boolean]
+   [:writeDisposition {:optional true}
     [:enum {:closed true} "WRITE_TRUNCATE" "WRITE_TRUNCATE_DATA" "WRITE_APPEND"
      "WRITE_EMPTY"]]])
 

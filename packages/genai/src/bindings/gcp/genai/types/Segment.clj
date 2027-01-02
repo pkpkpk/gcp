@@ -4,13 +4,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.Segment"
    :gcp.dev/certification
-     {:base-seed 1798637228441
+     {:base-seed 1798842848398
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637228441 :standard 1798637228442 :stress 1798637228443}
+        {:smoke 1798842848398 :standard 1798842848399 :stress 1798842848400}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:08.446066328Z"}}
+      :timestamp "2027-01-01T22:34:08.403671315Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Segment Segment$Builder]))
@@ -59,31 +59,23 @@
     :gcp/key :gcp.genai.types/Segment}
    [:endIndex
     {:optional true,
-     :getter-doc
-       "Output only. End index in the given Part, measured in bytes.\n\n<p>Offset from the start of the Part, exclusive, starting at zero.",
-     :setter-doc
-       "Setter for endIndex.\n\n<p>endIndex: Output only. End index in the given Part, measured in bytes.\n\n<p>Offset from the start of the Part, exclusive, starting at zero."}
+     :doc
+       "Setter for endIndex.\n\nendIndex: Output only. End index in the given Part, measured in bytes.\n\nOffset from the start of the Part, exclusive, starting at zero."}
     :i32]
    [:partIndex
     {:optional true,
-     :getter-doc
-       "Output only. The index of a Part object within its parent Content object.",
-     :setter-doc
-       "Setter for partIndex.\n\n<p>partIndex: Output only. The index of a Part object within its parent Content object."}
+     :doc
+       "Setter for partIndex.\n\npartIndex: Output only. The index of a Part object within its parent Content object."}
     :i32]
    [:startIndex
     {:optional true,
-     :getter-doc
-       "Output only. Start index in the given Part, measured in bytes.\n\n<p>Offset from the start of the Part, inclusive, starting at zero.",
-     :setter-doc
-       "Setter for startIndex.\n\n<p>startIndex: Output only. Start index in the given Part, measured in bytes.\n\n<p>Offset from the start of the Part, inclusive, starting at zero."}
+     :doc
+       "Setter for startIndex.\n\nstartIndex: Output only. Start index in the given Part, measured in bytes.\n\nOffset from the start of the Part, inclusive, starting at zero."}
     :i32]
    [:text
     {:optional true,
-     :getter-doc
-       "Output only. The text corresponding to the segment from the response.",
-     :setter-doc
-       "Setter for text.\n\n<p>text: Output only. The text corresponding to the segment from the response."}
+     :doc
+       "Setter for text.\n\ntext: Output only. The text corresponding to the segment from the response."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.Segment"

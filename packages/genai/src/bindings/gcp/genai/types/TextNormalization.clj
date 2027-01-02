@@ -4,13 +4,13 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.TextNormalization"
    :gcp.dev/certification
-     {:base-seed 1798637226213
+     {:base-seed 1798842845735
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637226213 :standard 1798637226214 :stress 1798637226215}
+        {:smoke 1798842845735 :standard 1798842845736 :stress 1798842845737}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:06.215573588Z"}}
+      :timestamp "2027-01-01T22:34:05.738741196Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types TextNormalization TextNormalization$Known]))

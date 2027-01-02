@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.Job
   {:doc
-     "<pre>\nJob represents the configuration of a single job, which references a\ncontainer image that is run to completion.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.Job}"
+     "Job represents the configuration of a single job, which references a\ncontainer image that is run to completion.\n\nProtobuf type `google.cloud.run.v2.Job`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.Job"
    :gcp.dev/certification
-     {:base-seed 1798637215074
+     {:base-seed 1798842890297
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637215074 :standard 1798637215075 :stress 1798637215076}
+        {:smoke 1798842890297 :standard 1798842890298 :stress 1798842890299}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:55.369434500Z"}}
+      :timestamp "2027-01-01T22:34:50.598319388Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get int let
                    long mapv not= seq simple-keyword? some->> some? when])
@@ -34,7 +34,6 @@
 (def CreateExecutionCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.run.v2/Job.CreateExecutionCase} "START_EXECUTION_TOKEN"
    "RUN_EXECUTION_TOKEN" "CREATEEXECUTION_NOT_SET"])
@@ -196,186 +195,161 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nJob represents the configuration of a single job, which references a\ncontainer image that is run to completion.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.Job}",
+      "Job represents the configuration of a single job, which references a\ncontainer image that is run to completion.\n\nProtobuf type `google.cloud.run.v2.Job`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.run.v2/Job}
    [:map {:closed true}
     [:annotations
      {:optional true,
-      :getter-doc
-        "<pre>\nUnstructured key value map that may\nbe set by external tools to store and arbitrary metadata.\nThey are not queryable and should be preserved\nwhen modifying objects.\n\n&lt;p&gt;Cloud Run API v2 does not support annotations with `run.googleapis.com`,\n`cloud.googleapis.com`, `serving.knative.dev`, or `autoscaling.knative.dev`\nnamespaces, and they will be rejected on new resources. All system\nannotations in v1 now have a corresponding field in v2 Job.\n\n&lt;p&gt;This field follows Kubernetes annotations' namespacing, limits, and\nrules.\n</pre>\n\n<code>map&lt;string, string&gt; annotations = 5;</code>",
-      :setter-doc
-        "<pre>\nUnstructured key value map that may\nbe set by external tools to store and arbitrary metadata.\nThey are not queryable and should be preserved\nwhen modifying objects.\n\n&lt;p&gt;Cloud Run API v2 does not support annotations with `run.googleapis.com`,\n`cloud.googleapis.com`, `serving.knative.dev`, or `autoscaling.knative.dev`\nnamespaces, and they will be rejected on new resources. All system\nannotations in v1 now have a corresponding field in v2 Job.\n\n&lt;p&gt;This field follows Kubernetes annotations' namespacing, limits, and\nrules.\n</pre>\n\n<code>map&lt;string, string&gt; annotations = 5;</code>"}
+      :doc
+        "Unstructured key value map that may\nbe set by external tools to store and arbitrary metadata.\nThey are not queryable and should be preserved\nwhen modifying objects.\n\n<p>Cloud Run API v2 does not support annotations with `run.googleapis.com`,\n`cloud.googleapis.com`, `serving.knative.dev`, or `autoscaling.knative.dev`\nnamespaces, and they will be rejected on new resources. All system\nannotations in v1 now have a corresponding field in v2 Job.\n\n<p>This field follows Kubernetes annotations' namespacing, limits, and\nrules.\n\n`map<string, string> annotations = 5;`"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]
     [:binaryAuthorization
      {:optional true,
-      :getter-doc
-        "<pre>\nSettings for the Binary Authorization feature.\n</pre>\n\n<code>.google.cloud.run.v2.BinaryAuthorization binary_authorization = 15;</code>\n\n@return The binaryAuthorization.",
-      :setter-doc
-        "<pre>\nSettings for the Binary Authorization feature.\n</pre>\n\n<code>.google.cloud.run.v2.BinaryAuthorization binary_authorization = 15;</code>"}
+      :doc
+        "Settings for the Binary Authorization feature.\n\n`.google.cloud.run.v2.BinaryAuthorization binary_authorization = 15;`"}
      :gcp.run.v2/BinaryAuthorization]
     [:client
      {:optional true,
-      :getter-doc
-        "<pre>\nArbitrary identifier for the API client.\n</pre>\n\n<code>string client = 12;</code>\n\n@return The client.",
-      :setter-doc
-        "<pre>\nArbitrary identifier for the API client.\n</pre>\n\n<code>string client = 12;</code>\n\n@param value The client to set.\n@return This builder for chaining."}
+      :doc "Arbitrary identifier for the API client.\n\n`string client = 12;`"}
      [:string {:min 1, :gen/max 1}]]
     [:clientVersion
      {:optional true,
-      :getter-doc
-        "<pre>\nArbitrary version identifier for the API client.\n</pre>\n\n<code>string client_version = 13;</code>\n\n@return The clientVersion.",
-      :setter-doc
-        "<pre>\nArbitrary version identifier for the API client.\n</pre>\n\n<code>string client_version = 13;</code>\n\n@param value The clientVersion to set.\n@return This builder for chaining."}
+      :doc
+        "Arbitrary version identifier for the API client.\n\n`string client_version = 13;`"}
      [:string {:min 1, :gen/max 1}]]
     [:conditions
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The Conditions of all other associated sub-resources. They\ncontain additional diagnostics information in case the Job does not reach\nits desired state. See comments in `reconciling` for additional information\non reconciliation process in Cloud Run.\n</pre>\n\n<code>\nrepeated .google.cloud.run.v2.Condition conditions = 19 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+      :doc
+        "Output only. The Conditions of all other associated sub-resources. They\ncontain additional diagnostics information in case the Job does not reach\nits desired state. See comments in `reconciling` for additional information\non reconciliation process in Cloud Run.\n\n`repeated .google.cloud.run.v2.Condition conditions = 19 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:sequential {:min 1, :gen/max 2} :gcp.run.v2/Condition]]
     [:createTime
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The creation time.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+      :doc
+        "Output only. The creation time.\n\n`.google.protobuf.Timestamp create_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.protobuf/Timestamp]
     [:creator
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Email address of the authenticated creator.\n</pre>\n\n<code>string creator = 10 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The creator."}
+      :doc
+        "Output only. Email address of the authenticated creator.\n\n`string creator = 10 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:string {:min 1, :gen/max 1}]]
     [:deleteTime
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The deletion time. It is only populated as a response to a\nDelete request.\n</pre>\n\n<code>.google.protobuf.Timestamp delete_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The deleteTime."}
+      :doc
+        "Output only. The deletion time. It is only populated as a response to a\nDelete request.\n\n`.google.protobuf.Timestamp delete_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.protobuf/Timestamp]
     [:etag
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. A system-generated fingerprint for this version of the\nresource. May be used to detect modification conflict during updates.\n</pre>\n\n<code>string etag = 99 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The etag.",
-      :setter-doc
-        "<pre>\nOptional. A system-generated fingerprint for this version of the\nresource. May be used to detect modification conflict during updates.\n</pre>\n\n<code>string etag = 99 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The etag to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. A system-generated fingerprint for this version of the\nresource. May be used to detect modification conflict during updates.\n\n`string etag = 99 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:string {:min 1, :gen/max 1}]]
     [:executionCount
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Number of executions created for this job.\n</pre>\n\n<code>int32 execution_count = 20 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The executionCount."}
+      :doc
+        "Output only. Number of executions created for this job.\n\n`int32 execution_count = 20 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :i32]
     [:expireTime
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. For a deleted resource, the time after which it will be\npermamently deleted.\n</pre>\n\n<code>.google.protobuf.Timestamp expire_time = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The expireTime."}
+      :doc
+        "Output only. For a deleted resource, the time after which it will be\npermamently deleted.\n\n`.google.protobuf.Timestamp expire_time = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.protobuf/Timestamp]
     [:functionalType
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. The functional type of the Job.\n</pre>\n\n<code>\n.google.cloud.run.v2.FunctionalType functional_type = 31 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The functionalType.",
-      :setter-doc
-        "<pre>\nOptional. The functional type of the Job.\n</pre>\n\n<code>\n.google.cloud.run.v2.FunctionalType functional_type = 31 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The functionalType to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. The functional type of the Job.\n\n`.google.cloud.run.v2.FunctionalType functional_type = 31 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:enum {:closed true} "FUNCTIONAL_TYPE_UNSPECIFIED" "FUNCTIONAL_TYPE_AGENT"
       "FUNCTIONAL_TYPE_MCP_SERVER"]]
     [:generation
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. A number that monotonically increases every time the user\nmodifies the desired state.\n</pre>\n\n<code>int64 generation = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The generation."}
+      :doc
+        "Output only. A number that monotonically increases every time the user\nmodifies the desired state.\n\n`int64 generation = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :i64]
     [:labels
      {:optional true,
-      :getter-doc
-        "<pre>\nUnstructured key value map that can be used to organize and categorize\nobjects.\nUser-provided labels are shared with Google's billing system, so they can\nbe used to filter, or break down billing charges by team, component,\nenvironment, state, etc. For more information, visit\nhttps://cloud.google.com/resource-manager/docs/creating-managing-labels or\nhttps://cloud.google.com/run/docs/configuring/labels.\n\n&lt;p&gt;Cloud Run API v2 does not support labels with `run.googleapis.com`,\n`cloud.googleapis.com`, `serving.knative.dev`, or `autoscaling.knative.dev`\nnamespaces, and they will be rejected. All system labels in v1 now have a\ncorresponding field in v2 Job.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 4;</code>",
-      :setter-doc
-        "<pre>\nUnstructured key value map that can be used to organize and categorize\nobjects.\nUser-provided labels are shared with Google's billing system, so they can\nbe used to filter, or break down billing charges by team, component,\nenvironment, state, etc. For more information, visit\nhttps://cloud.google.com/resource-manager/docs/creating-managing-labels or\nhttps://cloud.google.com/run/docs/configuring/labels.\n\n&lt;p&gt;Cloud Run API v2 does not support labels with `run.googleapis.com`,\n`cloud.googleapis.com`, `serving.knative.dev`, or `autoscaling.knative.dev`\nnamespaces, and they will be rejected. All system labels in v1 now have a\ncorresponding field in v2 Job.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 4;</code>"}
+      :doc
+        "Unstructured key value map that can be used to organize and categorize\nobjects.\nUser-provided labels are shared with Google's billing system, so they can\nbe used to filter, or break down billing charges by team, component,\nenvironment, state, etc. For more information, visit\nhttps://cloud.google.com/resource-manager/docs/creating-managing-labels or\nhttps://cloud.google.com/run/docs/configuring/labels.\n\n<p>Cloud Run API v2 does not support labels with `run.googleapis.com`,\n`cloud.googleapis.com`, `serving.knative.dev`, or `autoscaling.knative.dev`\nnamespaces, and they will be rejected. All system labels in v1 now have a\ncorresponding field in v2 Job.\n\n`map<string, string> labels = 4;`"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]
     [:lastModifier
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Email address of the last authenticated modifier.\n</pre>\n\n<code>string last_modifier = 11 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The lastModifier."}
+      :doc
+        "Output only. Email address of the last authenticated modifier.\n\n`string last_modifier = 11 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:string {:min 1, :gen/max 1}]]
     [:latestCreatedExecution
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Name of the last created execution.\n</pre>\n\n<code>\n.google.cloud.run.v2.ExecutionReference latest_created_execution = 22 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The latestCreatedExecution."}
+      :doc
+        "Output only. Name of the last created execution.\n\n`.google.cloud.run.v2.ExecutionReference latest_created_execution = 22 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.run.v2/ExecutionReference]
     [:launchStage
      {:optional true,
-      :getter-doc
-        "<pre>\nThe launch stage as defined by [Google Cloud Platform\nLaunch Stages](https://cloud.google.com/terms/launch-stages).\nCloud Run supports `ALPHA`, `BETA`, and `GA`. If no value is specified, GA\nis assumed.\nSet the launch stage to a preview stage on input to allow use of preview\nfeatures in that stage. On read (or output), describes whether the resource\nuses preview features.\n\nFor example, if ALPHA is provided as input, but only BETA and GA-level\nfeatures are used, this field will be BETA on output.\n</pre>\n\n<code>.google.api.LaunchStage launch_stage = 14;</code>\n\n@return The launchStage.",
-      :setter-doc
-        "<pre>\nThe launch stage as defined by [Google Cloud Platform\nLaunch Stages](https://cloud.google.com/terms/launch-stages).\nCloud Run supports `ALPHA`, `BETA`, and `GA`. If no value is specified, GA\nis assumed.\nSet the launch stage to a preview stage on input to allow use of preview\nfeatures in that stage. On read (or output), describes whether the resource\nuses preview features.\n\nFor example, if ALPHA is provided as input, but only BETA and GA-level\nfeatures are used, this field will be BETA on output.\n</pre>\n\n<code>.google.api.LaunchStage launch_stage = 14;</code>\n\n@param value The launchStage to set.\n@return This builder for chaining."}
+      :doc
+        "The launch stage as defined by [Google Cloud Platform\nLaunch Stages](https://cloud.google.com/terms/launch-stages).\nCloud Run supports `ALPHA`, `BETA`, and `GA`. If no value is specified, GA\nis assumed.\nSet the launch stage to a preview stage on input to allow use of preview\nfeatures in that stage. On read (or output), describes whether the resource\nuses preview features.\n\nFor example, if ALPHA is provided as input, but only BETA and GA-level\nfeatures are used, this field will be BETA on output.\n\n`.google.api.LaunchStage launch_stage = 14;`"}
      [:enum {:closed true} "LAUNCH_STAGE_UNSPECIFIED" "UNIMPLEMENTED"
       "PRELAUNCH" "EARLY_ACCESS" "ALPHA" "BETA" "GA" "DEPRECATED"]]
     [:name
      {:optional true,
-      :getter-doc
-        "<pre>\nThe fully qualified name of this Job.\n\nFormat:\nprojects/{project}/locations/{location}/jobs/{job}\n</pre>\n\n<code>string name = 1;</code>\n\n@return The name.",
-      :setter-doc
-        "<pre>\nThe fully qualified name of this Job.\n\nFormat:\nprojects/{project}/locations/{location}/jobs/{job}\n</pre>\n\n<code>string name = 1;</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+      :doc
+        "The fully qualified name of this Job.\n\nFormat:\nprojects/{project}/locations/{location}/jobs/{job}\n\n`string name = 1;`"}
      [:string {:min 1, :gen/max 1}]]
     [:observedGeneration
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The generation of this Job. See comments in `reconciling` for\nadditional information on reconciliation process in Cloud Run.\n</pre>\n\n<code>int64 observed_generation = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The observedGeneration."}
+      :doc
+        "Output only. The generation of this Job. See comments in `reconciling` for\nadditional information on reconciliation process in Cloud Run.\n\n`int64 observed_generation = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :i64]
     [:reconciling
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Returns true if the Job is currently being acted upon by the\nsystem to bring it into the desired state.\n\nWhen a new Job is created, or an existing one is updated, Cloud Run\nwill asynchronously perform all necessary steps to bring the Job to the\ndesired state. This process is called reconciliation.\nWhile reconciliation is in process, `observed_generation` and\n`latest_succeeded_execution`, will have transient values that might\nmismatch the intended state: Once reconciliation is over (and this field is\nfalse), there are two possible outcomes: reconciliation succeeded and the\nstate matches the Job, or there was an error,  and reconciliation failed.\nThis state can be found in `terminal_condition.state`.\n\nIf reconciliation succeeded, the following fields will match:\n`observed_generation` and `generation`, `latest_succeeded_execution` and\n`latest_created_execution`.\n\nIf reconciliation failed, `observed_generation` and\n`latest_succeeded_execution` will have the state of the last succeeded\nexecution or empty for newly created Job. Additional information on the\nfailure can be found in `terminal_condition` and `conditions`.\n</pre>\n\n<code>bool reconciling = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The reconciling."}
+      :doc
+        "Output only. Returns true if the Job is currently being acted upon by the\nsystem to bring it into the desired state.\n\nWhen a new Job is created, or an existing one is updated, Cloud Run\nwill asynchronously perform all necessary steps to bring the Job to the\ndesired state. This process is called reconciliation.\nWhile reconciliation is in process, `observed_generation` and\n`latest_succeeded_execution`, will have transient values that might\nmismatch the intended state: Once reconciliation is over (and this field is\nfalse), there are two possible outcomes: reconciliation succeeded and the\nstate matches the Job, or there was an error,  and reconciliation failed.\nThis state can be found in `terminal_condition.state`.\n\nIf reconciliation succeeded, the following fields will match:\n`observed_generation` and `generation`, `latest_succeeded_execution` and\n`latest_created_execution`.\n\nIf reconciliation failed, `observed_generation` and\n`latest_succeeded_execution` will have the state of the last succeeded\nexecution or empty for newly created Job. Additional information on the\nfailure can be found in `terminal_condition` and `conditions`.\n\n`bool reconciling = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :boolean]
     [:runExecutionToken
      {:optional true,
-      :getter-doc
-        "<pre>\nA unique string used as a suffix for creating a new execution. The Job\nwill become ready when the execution is successfully completed.\nThe sum of job name and token length must be fewer than 63 characters.\n</pre>\n\n<code>string run_execution_token = 27;</code>\n\n@return The runExecutionToken.",
-      :setter-doc
-        "<pre>\nA unique string used as a suffix for creating a new execution. The Job\nwill become ready when the execution is successfully completed.\nThe sum of job name and token length must be fewer than 63 characters.\n</pre>\n\n<code>string run_execution_token = 27;</code>\n\n@param value The runExecutionToken to set.\n@return This builder for chaining."}
+      :doc
+        "A unique string used as a suffix for creating a new execution. The Job\nwill become ready when the execution is successfully completed.\nThe sum of job name and token length must be fewer than 63 characters.\n\n`string run_execution_token = 27;`"}
      [:string {:min 1, :gen/max 1}]]
     [:satisfiesPzs
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Reserved for future use.\n</pre>\n\n<code>bool satisfies_pzs = 25 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The satisfiesPzs."}
+      :doc
+        "Output only. Reserved for future use.\n\n`bool satisfies_pzs = 25 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :boolean]
     [:startExecutionToken
      {:optional true,
-      :getter-doc
-        "<pre>\nA unique string used as a suffix creating a new execution. The Job will\nbecome ready when the execution is successfully started.\nThe sum of job name and token length must be fewer than 63 characters.\n</pre>\n\n<code>string start_execution_token = 26;</code>\n\n@return The startExecutionToken.",
-      :setter-doc
-        "<pre>\nA unique string used as a suffix creating a new execution. The Job will\nbecome ready when the execution is successfully started.\nThe sum of job name and token length must be fewer than 63 characters.\n</pre>\n\n<code>string start_execution_token = 26;</code>\n\n@param value The startExecutionToken to set.\n@return This builder for chaining."}
+      :doc
+        "A unique string used as a suffix creating a new execution. The Job will\nbecome ready when the execution is successfully started.\nThe sum of job name and token length must be fewer than 63 characters.\n\n`string start_execution_token = 26;`"}
      [:string {:min 1, :gen/max 1}]]
     [:template
-     {:getter-doc
-        "<pre>\nRequired. The template used to create executions for this Job.\n</pre>\n\n<code>\n.google.cloud.run.v2.ExecutionTemplate template = 16 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The template.",
-      :setter-doc
-        "<pre>\nRequired. The template used to create executions for this Job.\n</pre>\n\n<code>\n.google.cloud.run.v2.ExecutionTemplate template = 16 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+     {:doc
+        "Required. The template used to create executions for this Job.\n\n`.google.cloud.run.v2.ExecutionTemplate template = 16 [(.google.api.field_behavior) = REQUIRED];`"}
      :gcp.run.v2/ExecutionTemplate]
     [:terminalCondition
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The Condition of this Job, containing its readiness status,\nand detailed error information in case it did not reach the desired state.\n</pre>\n\n<code>\n.google.cloud.run.v2.Condition terminal_condition = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The terminalCondition."}
+      :doc
+        "Output only. The Condition of this Job, containing its readiness status,\nand detailed error information in case it did not reach the desired state.\n\n`.google.cloud.run.v2.Condition terminal_condition = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.run.v2/Condition]
     [:uid
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Server assigned unique identifier for the Execution. The value\nis a UUID4 string and guaranteed to remain unchanged until the resource is\ndeleted.\n</pre>\n\n<code>string uid = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The uid."}
+      :doc
+        "Output only. Server assigned unique identifier for the Execution. The value\nis a UUID4 string and guaranteed to remain unchanged until the resource is\ndeleted.\n\n`string uid = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:string {:min 1, :gen/max 1}]]
     [:updateTime
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The last-modified time.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+      :doc
+        "Output only. The last-modified time.\n\n`.google.protobuf.Timestamp update_time = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.protobuf/Timestamp]]
    [:fn
     {:error/message

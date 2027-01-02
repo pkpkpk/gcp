@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.RangePartitioning
-  {:doc nil
-   :file-git-sha "038c3454011ecff892bd44471e16f184b9f05ce8"
+  {:file-git-sha "038c3454011ecff892bd44471e16f184b9f05ce8"
    :fqcn "com.google.cloud.bigquery.RangePartitioning"
    :gcp.dev/certification
-     {:base-seed 1798637183580
+     {:base-seed 1798842805532
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637183580 :standard 1798637183581 :stress 1798637183582}
+        {:smoke 1798842805532 :standard 1798842805533 :stress 1798842805534}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:23.585304473Z"}}
+      :timestamp "2027-01-01T22:33:25.537136750Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long not= some->> some?
                    when])
@@ -41,26 +40,21 @@
 (def Range-schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :nested/accessor-with-builder,
     :gcp/key :gcp.bigquery/RangePartitioning.Range}
    [:end
     {:optional true,
-     :getter-doc "Returns the end of range partitioning.",
-     :setter-doc
-       "[Required] The end of range partitioning, exclusive. The value may be {@code null}."}
+     :doc
+       "[Required] The end of range partitioning, exclusive. The value may be `null`."}
     :i64]
    [:interval
     {:optional true,
-     :getter-doc "Returns the width of each interval.",
-     :setter-doc
-       "[Required] The width of each interval. The value may be {@code null}."}
+     :doc "[Required] The width of each interval. The value may be `null`."}
     :i64]
    [:start
     {:optional true,
-     :getter-doc "Returns the start of range partitioning.",
-     :setter-doc
-       "[Required] The start of range partitioning, inclusive. The value may be {@code null}."}
+     :doc
+       "[Required] The start of range partitioning, inclusive. The value may be `null`."}
     :i64]])
 
 (defn ^RangePartitioning from-edn
@@ -85,19 +79,16 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.bigquery/RangePartitioning}
    [:field
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the range partitioning field."}
+     :doc "Returns the range partitioning field."}
     [:string {:min 1, :gen/max 1}]]
    [:range
     {:optional true,
-     :getter-doc "Returns the range of range partitioning.",
-     :setter-doc
-       "[Required] Defines the ranges for range partitioning.\n\n@param range range or {@code null} for none"}
+     :doc "[Required] Defines the ranges for range partitioning."}
     [:ref :gcp.bigquery/RangePartitioning.Range]]])
 
 (global/include-registry! "gcp.bigquery.RangePartitioning"

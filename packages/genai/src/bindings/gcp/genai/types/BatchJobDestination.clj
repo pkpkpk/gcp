@@ -4,13 +4,13 @@
    :file-git-sha "88f6e069a97c2f6115e2e3f0cecbd8a393d026bb"
    :fqcn "com.google.genai.types.BatchJobDestination"
    :gcp.dev/certification
-     {:base-seed 1798637233159
+     {:base-seed 1798842853832
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637233159 :standard 1798637233160 :stress 1798637233161}
+        {:smoke 1798842853832 :standard 1798842853833 :stress 1798842853834}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:13.895110200Z"}}
+      :timestamp "2027-01-01T22:34:14.574315385Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.InlinedEmbedContentResponse :as
              InlinedEmbedContentResponse]
@@ -90,51 +90,39 @@
     :gcp/key :gcp.genai.types/BatchJobDestination}
    [:bigqueryUri
     {:optional true,
-     :getter-doc "The BigQuery URI to the output table.",
-     :setter-doc
-       "Setter for bigqueryUri.\n\n<p>bigqueryUri: The BigQuery URI to the output table."}
+     :doc
+       "Setter for bigqueryUri.\n\nbigqueryUri: The BigQuery URI to the output table."}
     [:string {:min 1, :gen/max 1}]]
    [:fileName
     {:optional true,
-     :getter-doc
-       "The Gemini Developer API's file resource name of the output data (e.g. \"files/12345\"). The file\nwill be a JSONL file with a single response per line. The responses will be\nGenerateContentResponse messages formatted as JSON. The responses will be written in the same\norder as the input requests.",
-     :setter-doc
-       "Setter for fileName.\n\n<p>fileName: The Gemini Developer API's file resource name of the output data (e.g.\n\"files/12345\"). The file will be a JSONL file with a single response per line. The responses\nwill be GenerateContentResponse messages formatted as JSON. The responses will be written in\nthe same order as the input requests."}
+     :doc
+       "Setter for fileName.\n\nfileName: The Gemini Developer API's file resource name of the output data (e.g.\n\"files/12345\"). The file will be a JSONL file with a single response per line. The responses\nwill be GenerateContentResponse messages formatted as JSON. The responses will be written in\nthe same order as the input requests."}
     [:string {:min 1, :gen/max 1}]]
    [:format
     {:optional true,
-     :getter-doc
-       "Storage format of the output files. Must be one of: 'jsonl', 'bigquery', 'vertex-dataset'.",
-     :setter-doc
-       "Setter for format.\n\n<p>format: Storage format of the output files. Must be one of: 'jsonl', 'bigquery',\n'vertex-dataset'."}
+     :doc
+       "Setter for format.\n\nformat: Storage format of the output files. Must be one of: 'jsonl', 'bigquery',\n'vertex-dataset'."}
     [:string {:min 1, :gen/max 1}]]
    [:gcsUri
     {:optional true,
-     :getter-doc "The Google Cloud Storage URI to the output file.",
-     :setter-doc
-       "Setter for gcsUri.\n\n<p>gcsUri: The Google Cloud Storage URI to the output file."}
+     :doc
+       "Setter for gcsUri.\n\ngcsUri: The Google Cloud Storage URI to the output file."}
     [:string {:min 1, :gen/max 1}]]
    [:inlinedEmbedContentResponses
     {:optional true,
-     :getter-doc
-       "The responses to the requests in the batch. Returned when the batch was built using inlined\nrequests. The responses will be in the same order as the input requests.",
-     :setter-doc
-       "Setter for inlinedEmbedContentResponses.\n\n<p>inlinedEmbedContentResponses: The responses to the requests in the batch. Returned when\nthe batch was built using inlined requests. The responses will be in the same order as the\ninput requests."}
+     :doc
+       "Setter for inlinedEmbedContentResponses.\n\ninlinedEmbedContentResponses: The responses to the requests in the batch. Returned when\nthe batch was built using inlined requests. The responses will be in the same order as the\ninput requests."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.types/InlinedEmbedContentResponse]]
    [:inlinedResponses
     {:optional true,
-     :getter-doc
-       "The responses to the requests in the batch. Returned when the batch was built using inlined\nrequests. The responses will be in the same order as the input requests.",
-     :setter-doc
-       "Setter for inlinedResponses.\n\n<p>inlinedResponses: The responses to the requests in the batch. Returned when the batch was\nbuilt using inlined requests. The responses will be in the same order as the input requests."}
+     :doc
+       "Setter for inlinedResponses.\n\ninlinedResponses: The responses to the requests in the batch. Returned when the batch was\nbuilt using inlined requests. The responses will be in the same order as the input requests."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/InlinedResponse]]
    [:vertexDataset
     {:optional true,
-     :getter-doc
-       "This field is experimental and may change in future versions. The Vertex AI dataset\ndestination.",
-     :setter-doc
-       "Setter for vertexDataset.\n\n<p>vertexDataset: This field is experimental and may change in future versions. The Vertex AI\ndataset destination."}
+     :doc
+       "Setter for vertexDataset.\n\nvertexDataset: This field is experimental and may change in future versions. The Vertex AI\ndataset destination."}
     :gcp.genai.types/VertexMultimodalDatasetDestination]])
 
 (global/include-registry! "gcp.genai.types.BatchJobDestination"

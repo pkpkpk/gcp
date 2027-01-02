@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfigRankingRankService"
    :gcp.dev/certification
-     {:base-seed 1798637219919
+     {:base-seed 1798842837563
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219919 :standard 1798637219920 :stress 1798637219921}
+        {:smoke 1798842837563 :standard 1798842837564 :stress 1798842837565}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.923040999Z"}}
+      :timestamp "2027-01-01T22:33:57.567235876Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types RagRetrievalConfigRankingRankService
@@ -50,10 +50,8 @@
     :gcp/key :gcp.genai.types/RagRetrievalConfigRankingRankService}
    [:modelName
     {:optional true,
-     :getter-doc
-       "Optional. The model name of the rank service. Format: `semantic-ranker-512@latest`",
-     :setter-doc
-       "Setter for modelName.\n\n<p>modelName: Optional. The model name of the rank service. Format:\n`semantic-ranker-512@latest`"}
+     :doc
+       "Setter for modelName.\n\nmodelName: Optional. The model name of the rank service. Format:\n`semantic-ranker-512@latest`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.RagRetrievalConfigRankingRankService"

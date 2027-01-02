@@ -1,17 +1,19 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.BlobInfo
   {:doc
-     "Information about an object in Google Cloud Storage. A {@code BlobInfo} object includes the\n{@code BlobId} instance and the set of properties, such as the blob's access control\nconfiguration, user provided metadata, the CRC32C checksum, etc. Instances of this class are used\nto create a new object in Google Cloud Storage or update the properties of an existing object. To\ndeal with existing Storage objects the API includes the {@link Blob} class which extends {@code\nBlobInfo} and declares methods to perform operations on the object. Neither {@code BlobInfo} nor\n{@code Blob} instances keep the object content, just the object properties.\n\n<p>Example of usage {@code BlobInfo} to create an object in Google Cloud Storage:\n\n<pre>{@code\nBlobId blobId = BlobId.of(bucketName, blobName);\nBlobInfo blobInfo = BlobInfo.newBuilder(blobId).setContentType(\"text/plain\").build();\nBlob blob = storage.create(blobInfo, \"Hello, world\".getBytes(StandardCharsets.UTF_8));\n}</pre>\n\n@see <a href=\"https://cloud.google.com/storage/docs/concepts-techniques#concepts\">Concepts and\n    Terminology</a>"
+     "Information about an object in Google Cloud Storage. A `BlobInfo` object includes the\n`BlobId` instance and the set of properties, such as the blob's access control\nconfiguration, user provided metadata, the CRC32C checksum, etc. Instances of this class are used\nto create a new object in Google Cloud Storage or update the properties of an existing object. To\ndeal with existing Storage objects the API includes the `Blob` class which extends `BlobInfo` and declares methods to perform operations on the object. Neither `BlobInfo` nor\n`Blob` instances keep the object content, just the object properties.\n\nExample of usage `BlobInfo` to create an object in Google Cloud Storage:\n\n```\nBlobId blobId = BlobId.of(bucketName, blobName);\nBlobInfo blobInfo = BlobInfo.newBuilder(blobId).setContentType(\"text/plain\").build();\nBlob blob = storage.create(blobInfo, \"Hello, world\".getBytes(StandardCharsets.UTF_8));\n```"
    :file-git-sha "ea3067e8ff721dec38528af2a8da1c7d5ce32932"
    :fqcn "com.google.cloud.storage.BlobInfo"
    :gcp.dev/certification
-     {:base-seed 1798637119102
+     {:base-seed 1798842896887
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798637119102 :standard 1798637119103 :stress 1798637119104}
+        {:smoke 1798842896887 :standard 1798842896888 :stress 1798842896889}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:25:19.229263491Z"}}
+      :timestamp "2027-01-01T22:34:57.026459950Z"}
+   :gcp/see
+     ["https://cloud.google.com/storage/docs/concepts-techniques#concepts"]}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq
                    simple-keyword? some->> some? when])
@@ -75,7 +77,6 @@
 (def Retention$Mode-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/string-enum,
     :gcp/key :gcp.storage/BlobInfo.Retention.Mode} "UNLOCKED" "LOCKED"])
 
@@ -105,16 +106,12 @@
     :gcp/key :gcp.storage/BlobInfo.Retention}
    [:mode
     {:optional true,
-     :getter-doc
-       "Returns the retention policy's Mode. Can be Locked or Unlocked.",
-     :setter-doc "Sets the retention policy's Mode. Can be Locked or Unlocked."}
+     :doc "Returns the retention policy's Mode. Can be Locked or Unlocked."}
     [:enum {:closed true} "Unlocked" "Locked"]]
    [:retainUntilTime
     {:optional true,
-     :getter-doc
-       "Returns what time this object will be retained until, if the mode is Locked.",
-     :setter-doc
-       "Sets what time this object will be retained until, if the mode is Locked."}
+     :doc
+       "Returns what time this object will be retained until, if the mode is Locked."}
     :OffsetDateTime]])
 
 (defn ^BlobInfo$ObjectContexts ObjectContexts-from-edn
@@ -138,13 +135,10 @@
 (def ObjectContexts-schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :nested/accessor-with-builder,
     :gcp/key :gcp.storage/BlobInfo.ObjectContexts}
    [:custom
-    {:optional true,
-     :getter-doc "Returns the map of user-defined object contexts.",
-     :setter-doc nil}
+    {:optional true, :doc "Returns the map of user-defined object contexts."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      :gcp.storage/BlobInfo.ObjectCustomContextPayload]]])
 
@@ -176,9 +170,9 @@
     :doc "Represents the payload of a user-defined object context.",
     :gcp/category :nested/accessor-with-builder,
     :gcp/key :gcp.storage/BlobInfo.ObjectCustomContextPayload}
-   [:createTime {:optional true, :setter-doc nil} :OffsetDateTime]
-   [:updateTime {:optional true, :setter-doc nil} :OffsetDateTime]
-   [:value {:optional true, :setter-doc nil} [:string {:min 1, :gen/max 1}]]])
+   [:createTime {:optional true} :OffsetDateTime]
+   [:updateTime {:optional true} :OffsetDateTime]
+   [:value {:optional true} [:string {:min 1, :gen/max 1}]]])
 
 (defn ^BlobInfo from-edn
   [arg]
@@ -319,212 +313,194 @@
   [:map
    {:closed true,
     :doc
-      "Information about an object in Google Cloud Storage. A {@code BlobInfo} object includes the\n{@code BlobId} instance and the set of properties, such as the blob's access control\nconfiguration, user provided metadata, the CRC32C checksum, etc. Instances of this class are used\nto create a new object in Google Cloud Storage or update the properties of an existing object. To\ndeal with existing Storage objects the API includes the {@link Blob} class which extends {@code\nBlobInfo} and declares methods to perform operations on the object. Neither {@code BlobInfo} nor\n{@code Blob} instances keep the object content, just the object properties.\n\n<p>Example of usage {@code BlobInfo} to create an object in Google Cloud Storage:\n\n<pre>{@code\nBlobId blobId = BlobId.of(bucketName, blobName);\nBlobInfo blobInfo = BlobInfo.newBuilder(blobId).setContentType(\"text/plain\").build();\nBlob blob = storage.create(blobInfo, \"Hello, world\".getBytes(StandardCharsets.UTF_8));\n}</pre>\n\n@see <a href=\"https://cloud.google.com/storage/docs/concepts-techniques#concepts\">Concepts and\n    Terminology</a>",
+      "Information about an object in Google Cloud Storage. A `BlobInfo` object includes the\n`BlobId` instance and the set of properties, such as the blob's access control\nconfiguration, user provided metadata, the CRC32C checksum, etc. Instances of this class are used\nto create a new object in Google Cloud Storage or update the properties of an existing object. To\ndeal with existing Storage objects the API includes the `Blob` class which extends `BlobInfo` and declares methods to perform operations on the object. Neither `BlobInfo` nor\n`Blob` instances keep the object content, just the object properties.\n\nExample of usage `BlobInfo` to create an object in Google Cloud Storage:\n\n```\nBlobId blobId = BlobId.of(bucketName, blobName);\nBlobInfo blobInfo = BlobInfo.newBuilder(blobId).setContentType(\"text/plain\").build();\nBlob blob = storage.create(blobInfo, \"Hello, world\".getBytes(StandardCharsets.UTF_8));\n```",
     :gcp/category :accessor-with-builder,
-    :gcp/key :gcp.storage/BlobInfo}
+    :gcp/key :gcp.storage/BlobInfo,
+    :gcp/see
+      ["https://cloud.google.com/storage/docs/concepts-techniques#concepts"]}
    [:acl
     {:optional true,
-     :getter-doc
-       "Returns the blob's access control configuration.\n\n@see <a href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>",
-     :setter-doc
-       "Sets the blob's access control configuration.\n\n@see <a\n    href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>"}
+     :doc "Returns the blob's access control configuration.",
+     :gcp/see
+       ["https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists"]}
     [:sequential {:min 1, :gen/max 2} :gcp.storage/Acl]]
-   [:blobId {:getter-doc "Returns the blob's identity."} :gcp.storage/BlobId]
+   [:blobId {:doc "Returns the blob's identity."} :gcp.storage/BlobId]
    [:bucket
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the name of the containing bucket."}
+     :doc "Returns the name of the containing bucket."}
     [:string {:min 1, :gen/max 1}]]
    [:cacheControl
     {:optional true,
-     :getter-doc
-       "Returns the blob's data cache control.\n\n@see <a href=\"https://tools.ietf.org/html/rfc7234#section-5.2\">Cache-Control</a>",
-     :setter-doc
-       "Sets the blob's data cache control.\n\n@see <a href=\"https://tools.ietf.org/html/rfc7234#section-5.2\">Cache-Control</a>"}
+     :doc "Returns the blob's data cache control.",
+     :gcp/see ["https://tools.ietf.org/html/rfc7234#section-5.2"]}
     [:string {:min 1, :gen/max 1}]]
    [:componentCount
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the number of components that make up this blob. Components are accumulated through the\n{@link Storage#compose(Storage.ComposeRequest)} operation and are limited to a count of 1024,\ncounting 1 for each non-composite component blob and componentCount for each composite\ncomponent blob. This value is set only for composite blobs.\n\n@see <a href=\"https://cloud.google.com/storage/docs/composite-objects#_Count\">Component Count\n    Property</a>"}
-    :i32]
+     :doc
+       "Returns the number of components that make up this blob. Components are accumulated through the\n`Storage#compose(Storage.ComposeRequest)` operation and are limited to a count of 1024,\ncounting 1 for each non-composite component blob and componentCount for each composite\ncomponent blob. This value is set only for composite blobs.",
+     :gcp/see
+       ["https://cloud.google.com/storage/docs/composite-objects#_Count"]} :i32]
    [:contentDisposition
     {:optional true,
-     :getter-doc
-       "Returns the blob's data content disposition.\n\n@see <a href=\"https://tools.ietf.org/html/rfc6266\">Content-Disposition</a>",
-     :setter-doc
-       "Sets the blob's data content disposition.\n\n@see <a href=\"https://tools.ietf.org/html/rfc6266\">Content-Disposition</a>"}
+     :doc "Returns the blob's data content disposition.",
+     :gcp/see ["https://tools.ietf.org/html/rfc6266"]}
     [:string {:min 1, :gen/max 1}]]
    [:contentEncoding
     {:optional true,
-     :getter-doc
-       "Returns the blob's data content encoding.\n\n@see <a href=\"https://tools.ietf.org/html/rfc7231#section-3.1.2.2\">Content-Encoding</a>",
-     :setter-doc
-       "Sets the blob's data content encoding.\n\n@see <a href=\"https://tools.ietf.org/html/rfc7231#section-3.1.2.2\">Content-Encoding</a>"}
+     :doc "Returns the blob's data content encoding.",
+     :gcp/see ["https://tools.ietf.org/html/rfc7231#section-3.1.2.2"]}
     [:string {:min 1, :gen/max 1}]]
    [:contentLanguage
     {:optional true,
-     :getter-doc
-       "Returns the blob's data content language.\n\n@see <a href=\"http://tools.ietf.org/html/bcp47\">Content-Language</a>",
-     :setter-doc
-       "Sets the blob's data content language.\n\n@see <a href=\"http://tools.ietf.org/html/bcp47\">Content-Language</a>"}
+     :doc "Returns the blob's data content language.",
+     :gcp/see ["http://tools.ietf.org/html/bcp47"]}
     [:string {:min 1, :gen/max 1}]]
    [:contentType
     {:optional true,
-     :getter-doc
-       "Returns the blob's data content type.\n\n@see <a href=\"https://tools.ietf.org/html/rfc2616#section-14.17\">Content-Type</a>",
-     :setter-doc
-       "Sets the blob's data content type.\n\n@see <a href=\"https://tools.ietf.org/html/rfc2616#section-14.17\">Content-Type</a>"}
+     :doc "Returns the blob's data content type.",
+     :gcp/see ["https://tools.ietf.org/html/rfc2616#section-14.17"]}
     [:string {:min 1, :gen/max 1}]]
-   [:contexts {:optional true, :setter-doc nil}
-    [:ref :gcp.storage/BlobInfo.ObjectContexts]]
+   [:contexts {:optional true} [:ref :gcp.storage/BlobInfo.ObjectContexts]]
    [:crc32c
     {:optional true,
-     :getter-doc
-       "Returns the CRC32C checksum of blob's data as described in <a\nhref=\"http://tools.ietf.org/html/rfc4960#appendix-B\">RFC 4960, Appendix B;</a> encoded in\nbase64 in big-endian order.\n\n@see <a href=\"https://cloud.google.com/storage/docs/hashes-etags#_JSONAPI\">Hashes and ETags:\n    Best Practices</a>",
-     :setter-doc
-       "Sets the CRC32C checksum of blob's data as described in <a\nhref=\"http://tools.ietf.org/html/rfc4960#appendix-B\">RFC 4960, Appendix B;</a> encoded in\nbase64 in big-endian order.\n\n@see <a href=\"https://cloud.google.com/storage/docs/hashes-etags#_JSONAPI\">Hashes and ETags:\n    Best Practices</a>"}
+     :doc
+       "Returns the CRC32C checksum of blob's data as described in RFC 4960, Appendix B; (http://tools.ietf.org/html/rfc4960#appendix-B) encoded in\nbase64 in big-endian order.",
+     :gcp/see ["https://cloud.google.com/storage/docs/hashes-etags#_JSONAPI"]}
     [:string {:min 1, :gen/max 1}]]
    [:createTime
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the creation time of the blob."} :OffsetDateTime]
+     :doc "Returns the creation time of the blob."} :OffsetDateTime]
    [:customTime
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the custom time specified by the user for an object."}
+     :doc "Returns the custom time specified by the user for an object."}
     :OffsetDateTime]
    [:customerEncryption
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns information on the customer-supplied encryption key, if the blob is encrypted using\nsuch a key."}
     [:ref :gcp.storage/BlobInfo.CustomerEncryption]]
    [:deleteTime
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the deletion time of the blob."} :OffsetDateTime]
+     :doc "Returns the deletion time of the blob."} :OffsetDateTime]
    [:directory
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns {@code true} if the current blob represents a directory. This can only happen if the\nblob is returned by {@link Storage#list(String, Storage.BlobListOption...)} when the {@link\nStorage.BlobListOption#currentDirectory()} option is used. When this is the case only {@link\n#getBlobId()} and {@link #getSize()} are set for the current blob: {@link BlobId#getName()}\nends with the '/' character, {@link BlobId#getGeneration()} returns {@code null} and {@link\n#getSize()} is {@code 0}."}
+     :doc
+       "Returns `true` if the current blob represents a directory. This can only happen if the\nblob is returned by `Storage#list(String, Storage.BlobListOption...)` when the `Storage.BlobListOption#currentDirectory()` option is used. When this is the case only `#getBlobId()` and `#getSize()` are set for the current blob: `BlobId#getName()`\nends with the '/' character, `BlobId#getGeneration()` returns `null` and `#getSize()` is `0`."}
     :boolean]
    [:etag
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns HTTP 1.1 Entity tag for the blob.\n\n@see <a href=\"http://tools.ietf.org/html/rfc2616#section-3.11\">Entity Tags</a>"}
+     :doc "Returns HTTP 1.1 Entity tag for the blob.",
+     :gcp/see ["http://tools.ietf.org/html/rfc2616#section-3.11"]}
     [:string {:min 1, :gen/max 1}]]
    [:eventBasedHold
     {:optional true,
-     :getter-doc
-       "Returns a {@code Boolean} with either {@code true}, {@code null} and in certain cases {@code\nfalse}.\n\n<p>Case 1: {@code true} the field {@link\ncom.google.cloud.storage.Storage.BlobField#EVENT_BASED_HOLD} is selected in a {@link\nStorage#get(BlobId, Storage.BlobGetOption...)} and event-based hold for the blob is enabled.\n\n<p>Case 2.1: {@code null} the field {@link\ncom.google.cloud.storage.Storage.BlobField#EVENT_BASED_HOLD} is selected in a {@link\nStorage#get(BlobId, Storage.BlobGetOption...)}, but event-based hold for the blob is not\nenabled. This case can be considered implicitly {@code false}.\n\n<p>Case 2.2: {@code null} the field {@link\ncom.google.cloud.storage.Storage.BlobField#EVENT_BASED_HOLD} is not selected in a {@link\nStorage#get(BlobId, Storage.BlobGetOption...)}, and the state for this field is unknown.\n\n<p>Case 3: {@code false} event-based hold is explicitly set to false using in a {@link\nBuilder#setEventBasedHold(Boolean)} client side for a follow-up request e.g. {@link\nStorage#update(BlobInfo, Storage.BlobTargetOption...)} in which case the value of event-based\nhold will remain {@code false} for the given instance.",
+     :doc
+       "Returns a `Boolean` with either `true`, `null` and in certain cases `false`.\n\nCase 1: `true` the field `com.google.cloud.storage.Storage.BlobField#EVENT_BASED_HOLD` is selected in a `Storage#get(BlobId, Storage.BlobGetOption...)` and event-based hold for the blob is enabled.\n\nCase 2.1: `null` the field `com.google.cloud.storage.Storage.BlobField#EVENT_BASED_HOLD` is selected in a `Storage#get(BlobId, Storage.BlobGetOption...)`, but event-based hold for the blob is not\nenabled. This case can be considered implicitly `false`.\n\nCase 2.2: `null` the field `com.google.cloud.storage.Storage.BlobField#EVENT_BASED_HOLD` is not selected in a `Storage#get(BlobId, Storage.BlobGetOption...)`, and the state for this field is unknown.\n\nCase 3: `false` event-based hold is explicitly set to false using in a `Builder#setEventBasedHold(Boolean)` client side for a follow-up request e.g. `Storage#update(BlobInfo, Storage.BlobTargetOption...)` in which case the value of event-based\nhold will remain `false` for the given instance.",
      :setter-doc "Sets the blob's event-based hold."} :boolean]
    [:generatedId
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the service-generated for the blob."}
+     :doc "Returns the service-generated for the blob."}
     [:string {:min 1, :gen/max 1}]]
    [:generation
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns blob's data generation. Used for blob versioning."}
-    :i64]
+     :doc "Returns blob's data generation. Used for blob versioning."} :i64]
    [:hardDeleteTime
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "If this object has been soft-deleted, returns the time at which it will be permanently deleted."}
     :OffsetDateTime]
    [:kmsKeyName
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the Cloud KMS key used to encrypt the blob, if any."}
+     :doc "Returns the Cloud KMS key used to encrypt the blob, if any."}
     [:string {:min 1, :gen/max 1}]]
    [:md5
     {:optional true,
-     :getter-doc
-       "Returns the MD5 hash of blob's data encoded in base64.\n\n@see <a href=\"https://cloud.google.com/storage/docs/hashes-etags#_JSONAPI\">Hashes and ETags:\n    Best Practices</a>",
+     :doc "Returns the MD5 hash of blob's data encoded in base64.",
      :setter-doc
-       "Sets the MD5 hash of blob's data. MD5 value must be encoded in base64.\n\n@see <a href=\"https://cloud.google.com/storage/docs/hashes-etags#_JSONAPI\">Hashes and ETags:\n    Best Practices</a>"}
+       "Sets the MD5 hash of blob's data. MD5 value must be encoded in base64.",
+     :gcp/see ["https://cloud.google.com/storage/docs/hashes-etags#_JSONAPI"]}
     [:string {:min 1, :gen/max 1}]]
    [:mediaLink
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the blob's media download link."}
+     :doc "Returns the blob's media download link."}
     [:string {:min 1, :gen/max 1}]]
    [:metadata
     {:optional true,
-     :getter-doc "Returns blob's user provided metadata.",
+     :doc "Returns blob's user provided metadata.",
      :setter-doc "Sets the blob's user provided metadata."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:metageneration
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns blob's metageneration. Used for preconditions and for detecting changes in metadata. A\nmetageneration number is only meaningful in the context of a particular generation of a\nparticular blob."}
     :i64]
-   [:name
-    {:optional true, :read-only? true, :getter-doc "Returns the blob's name."}
+   [:name {:optional true, :read-only? true, :doc "Returns the blob's name."}
     [:string {:min 1, :gen/max 1}]]
    [:owner
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns the blob's owner. This will always be the uploader of the blob."}
     :gcp.storage/Acl.Entity]
-   [:retention
-    {:optional true,
-     :getter-doc "Returns the object's Retention policy.",
-     :setter-doc nil} [:ref :gcp.storage/BlobInfo.Retention]]
+   [:retention {:optional true, :doc "Returns the object's Retention policy."}
+    [:ref :gcp.storage/BlobInfo.Retention]]
    [:retentionExpirationTime
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the retention expiration time of the blob, if a retention period is defined. If\nretention period is not defined this value returns {@code null}"}
+     :doc
+       "Returns the retention expiration time of the blob, if a retention period is defined. If\nretention period is not defined this value returns `null`"}
     :OffsetDateTime]
    [:selfLink
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the URI of this blob as a string."}
+     :doc "Returns the URI of this blob as a string."}
     [:string {:min 1, :gen/max 1}]]
    [:size
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the content length of the data in bytes.\n\n@see <a href=\"https://tools.ietf.org/html/rfc2616#section-14.13\">Content-Length</a>"}
-    :i64]
+     :doc "Returns the content length of the data in bytes.",
+     :gcp/see ["https://tools.ietf.org/html/rfc2616#section-14.13"]} :i64]
    [:softDeleteTime
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "If this object has been soft-deleted, returns the time it was soft-deleted."}
     :OffsetDateTime]
-   [:storageClass
-    {:optional true,
-     :getter-doc "Returns the storage class of the blob.",
-     :setter-doc "Sets the blob's storage class."}
+   [:storageClass {:optional true, :doc "Sets the blob's storage class."}
     [:enum {:closed true} "STANDARD" "NEARLINE" "COLDLINE" "ARCHIVE"
      "STANDARD_ENTERPRISE" "LR_STANDARD_ENTERPRISE"
      "STANDARD_FLEXBACKUP_ENTERPRISE" "REGIONAL" "MULTI_REGIONAL"
      "DURABLE_REDUCED_AVAILABILITY"]]
    [:temporaryHold
     {:optional true,
-     :getter-doc
-       "Returns a {@code Boolean} with either {@code true}, {@code null} and in certain cases {@code\nfalse}.\n\n<p>Case 1: {@code true} the field {@link\ncom.google.cloud.storage.Storage.BlobField#TEMPORARY_HOLD} is selected in a {@link\nStorage#get(BlobId, Storage.BlobGetOption...)} and temporary hold for the blob is enabled.\n\n<p>Case 2.1: {@code null} the field {@link\ncom.google.cloud.storage.Storage.BlobField#TEMPORARY_HOLD} is selected in a {@link\nStorage#get(BlobId, Storage.BlobGetOption...)}, but temporary hold for the blob is not enabled.\nThis case can be considered implicitly {@code false}.\n\n<p>Case 2.2: {@code null} the field {@link\ncom.google.cloud.storage.Storage.BlobField#TEMPORARY_HOLD} is not selected in a {@link\nStorage#get(BlobId, Storage.BlobGetOption...)}, and the state for this field is unknown.\n\n<p>Case 3: {@code false} event-based hold is explicitly set to false using in a {@link\nBuilder#setEventBasedHold(Boolean)} client side for a follow-up request e.g. {@link\nStorage#update(BlobInfo, Storage.BlobTargetOption...)} in which case the value of temporary\nhold will remain {@code false} for the given instance.",
+     :doc
+       "Returns a `Boolean` with either `true`, `null` and in certain cases `false`.\n\nCase 1: `true` the field `com.google.cloud.storage.Storage.BlobField#TEMPORARY_HOLD` is selected in a `Storage#get(BlobId, Storage.BlobGetOption...)` and temporary hold for the blob is enabled.\n\nCase 2.1: `null` the field `com.google.cloud.storage.Storage.BlobField#TEMPORARY_HOLD` is selected in a `Storage#get(BlobId, Storage.BlobGetOption...)`, but temporary hold for the blob is not enabled.\nThis case can be considered implicitly `false`.\n\nCase 2.2: `null` the field `com.google.cloud.storage.Storage.BlobField#TEMPORARY_HOLD` is not selected in a `Storage#get(BlobId, Storage.BlobGetOption...)`, and the state for this field is unknown.\n\nCase 3: `false` event-based hold is explicitly set to false using in a `Builder#setEventBasedHold(Boolean)` client side for a follow-up request e.g. `Storage#update(BlobInfo, Storage.BlobTargetOption...)` in which case the value of temporary\nhold will remain `false` for the given instance.",
      :setter-doc "Sets the blob's temporary hold."} :boolean]
    [:timeStorageClassUpdated
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns the time that the object's storage class was last changed or the time of the object\ncreation."}
     :OffsetDateTime]
    [:updateTime
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the last modification time of the blob's metadata."}
+     :doc "Returns the last modification time of the blob's metadata."}
     :OffsetDateTime]])
 
 (global/include-registry!

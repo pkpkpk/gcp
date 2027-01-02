@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.WhiteSpaceConfig"
    :gcp.dev/certification
-     {:base-seed 1798637229680
+     {:base-seed 1798842849876
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637229680 :standard 1798637229681 :stress 1798637229682}
+        {:smoke 1798842849876 :standard 1798842849877 :stress 1798842849878}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:09.684398737Z"}}
+      :timestamp "2027-01-01T22:34:09.880218169Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types WhiteSpaceConfig WhiteSpaceConfig$Builder]))
@@ -50,16 +50,13 @@
     :gcp/key :gcp.genai.types/WhiteSpaceConfig}
    [:maxOverlapTokens
     {:optional true,
-     :getter-doc
-       "Maximum number of overlapping tokens between two adjacent chunks.",
-     :setter-doc
-       "Setter for maxOverlapTokens.\n\n<p>maxOverlapTokens: Maximum number of overlapping tokens between two adjacent chunks."}
+     :doc
+       "Setter for maxOverlapTokens.\n\nmaxOverlapTokens: Maximum number of overlapping tokens between two adjacent chunks."}
     :i32]
    [:maxTokensPerChunk
     {:optional true,
-     :getter-doc "Maximum number of tokens per chunk.",
-     :setter-doc
-       "Setter for maxTokensPerChunk.\n\n<p>maxTokensPerChunk: Maximum number of tokens per chunk."}
+     :doc
+       "Setter for maxTokensPerChunk.\n\nmaxTokensPerChunk: Maximum number of tokens per chunk."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.WhiteSpaceConfig"

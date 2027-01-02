@@ -4,13 +4,13 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.AudioResponseFormat"
    :gcp.dev/certification
-     {:base-seed 1798637238118
+     {:base-seed 1798842859110
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238118 :standard 1798637238119 :stress 1798637238120}
+        {:smoke 1798842859110 :standard 1798842859111 :stress 1798842859112}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.122501280Z"}}
+      :timestamp "2027-01-01T22:34:19.116384929Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.Delivery :as Delivery]
             [gcp.global :as global])
@@ -61,28 +61,23 @@
     :gcp/key :gcp.genai.types/AudioResponseFormat}
    [:bitRate
     {:optional true,
-     :getter-doc
-       "Optional. Bit rate in bits per second (bps). Only applicable for compressed formats (MP3,\nOpus).",
-     :setter-doc
-       "Setter for bitRate.\n\n<p>bitRate: Optional. Bit rate in bits per second (bps). Only applicable for compressed\nformats (MP3, Opus)."}
+     :doc
+       "Setter for bitRate.\n\nbitRate: Optional. Bit rate in bits per second (bps). Only applicable for compressed\nformats (MP3, Opus)."}
     :i32]
    [:delivery
     {:optional true,
-     :getter-doc "Optional. Delivery mode for the generated content.",
-     :setter-doc
-       "Setter for delivery.\n\n<p>delivery: Optional. Delivery mode for the generated content."}
+     :doc
+       "Setter for delivery.\n\ndelivery: Optional. Delivery mode for the generated content."}
     :gcp.genai.types/Delivery]
    [:mimeType
     {:optional true,
-     :getter-doc "Optional. The MIME type of the audio output.",
-     :setter-doc
-       "Setter for mimeType.\n\n<p>mimeType: Optional. The MIME type of the audio output."}
+     :doc
+       "Setter for mimeType.\n\nmimeType: Optional. The MIME type of the audio output."}
     [:string {:min 1, :gen/max 1}]]
    [:sampleRate
     {:optional true,
-     :getter-doc "Optional. Sample rate for the generated audio in Hertz.",
-     :setter-doc
-       "Setter for sampleRate.\n\n<p>sampleRate: Optional. Sample rate for the generated audio in Hertz."}
+     :doc
+       "Setter for sampleRate.\n\nsampleRate: Optional. Sample rate for the generated audio in Hertz."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.AudioResponseFormat"

@@ -1,18 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy
   {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code\ngoogle.cloud.compute.v1.InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy}"
+     "Protobuf type `google.cloud.compute.v1.InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn
      "com.google.cloud.compute.v1.InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy"
    :gcp.dev/certification
-     {:base-seed 1798810097674
+     {:base-seed 1798842823911
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810097674 :standard 1798810097675 :stress 1798810097676}
+        {:smoke 1798842823911 :standard 1798842823912 :stress 1798842823913}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:17.758414478Z"}}
+      :timestamp "2027-01-01T22:33:43.999773173Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let mapv seq some? when])
   (:require [gcp.compute.v1.FirewallPolicyRule :as FirewallPolicyRule]
@@ -29,7 +29,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nOutput only. [Output Only] The type of the firewall policy. Can be one of HIERARCHY,\nNETWORK, NETWORK_REGIONAL, SYSTEM_GLOBAL, SYSTEM_REGIONAL.\n</pre>\n\nProtobuf enum {@code\ngoogle.cloud.compute.v1.InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy.Type}",
+      "Output only. [Output Only] The type of the firewall policy. Can be one of HIERARCHY,\nNETWORK, NETWORK_REGIONAL, SYSTEM_GLOBAL, SYSTEM_REGIONAL.\n\nProtobuf enum `google.cloud.compute.v1.InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy.Type`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.compute.v1/InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy.Type}
@@ -90,52 +90,50 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code\ngoogle.cloud.compute.v1.InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy}",
+      "Protobuf type `google.cloud.compute.v1.InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy`",
     :gcp/category :protobuf-message,
     :gcp/key
       :gcp.compute.v1/InstancesGetEffectiveFirewallsResponseEffectiveFirewallPolicy}
    [:displayName
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Deprecated, please use short name instead. The display name\nof the firewall policy.\n</pre>\n\n<code>optional string display_name = 4473832;</code>\n\n@return The displayName."}
+     :doc
+       "Output only. [Output Only] Deprecated, please use short name instead. The display name\nof the firewall policy.\n\n`optional string display_name = 4473832;`"}
     [:string {:gen/max 1}]]
    [:name
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] The name of the firewall policy.\n</pre>\n\n<code>optional string name = 3373707;</code>\n\n@return The name."}
+     :doc
+       "Output only. [Output Only] The name of the firewall policy.\n\n`optional string name = 3373707;`"}
     [:string {:gen/max 1}]]
    [:packetMirroringRules
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] The packet mirroring rules that apply to the instance.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.FirewallPolicyRule packet_mirroring_rules = 531644356;\n</code>"}
+     :doc
+       "Output only. [Output Only] The packet mirroring rules that apply to the instance.\n\n`repeated .google.cloud.compute.v1.FirewallPolicyRule packet_mirroring_rules = 531644356;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/FirewallPolicyRule]]
    [:priority
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output only] Priority of firewall policy association. Not applicable for\ntype=HIERARCHY.\n</pre>\n\n<code>optional int32 priority = 445151652;</code>\n\n@return The priority."}
+     :doc
+       "Output only. [Output only] Priority of firewall policy association. Not applicable for\ntype=HIERARCHY.\n\n`optional int32 priority = 445151652;`"}
     :i32]
    [:rules
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] The rules that apply to the instance. Only rules that\ntarget the specific VM instance are returned if target service accounts\nor target secure tags are specified in the rules.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.FirewallPolicyRule rules = 108873975;</code>",
-     :setter-doc
-       "<pre>\n[Output Only] The rules that apply to the instance. Only rules that\ntarget the specific VM instance are returned if target service accounts\nor target secure tags are specified in the rules.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.FirewallPolicyRule rules = 108873975;</code>"}
+     :doc
+       "[Output Only] The rules that apply to the instance. Only rules that\ntarget the specific VM instance are returned if target service accounts\nor target secure tags are specified in the rules.\n\n`repeated .google.cloud.compute.v1.FirewallPolicyRule rules = 108873975;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/FirewallPolicyRule]]
    [:shortName
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] The short name of the firewall policy.\n</pre>\n\n<code>optional string short_name = 492051566;</code>\n\n@return The shortName."}
+     :doc
+       "Output only. [Output Only] The short name of the firewall policy.\n\n`optional string short_name = 492051566;`"}
     [:string {:gen/max 1}]]
    [:type
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] The type of the firewall policy. Can be one of HIERARCHY,\nNETWORK, NETWORK_REGIONAL, SYSTEM_GLOBAL, SYSTEM_REGIONAL.\nCheck the Type enum for the list of possible values.\n</pre>\n\n<code>optional string type = 3575610;</code>\n\n@return The type."}
+     :doc
+       "Output only. [Output Only] The type of the firewall policy. Can be one of HIERARCHY,\nNETWORK, NETWORK_REGIONAL, SYSTEM_GLOBAL, SYSTEM_REGIONAL.\nCheck the Type enum for the list of possible values.\n\n`optional string type = 3575610;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry!

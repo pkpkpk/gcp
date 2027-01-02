@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.BuildInfo
   {:doc
-     "<pre>\nBuild information of the image.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.BuildInfo}"
+     "Build information of the image.\n\nProtobuf type `google.cloud.run.v2.BuildInfo`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.BuildInfo"
    :gcp.dev/certification
-     {:base-seed 1798637206386
+     {:base-seed 1798842880805
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637206386 :standard 1798637206387 :stress 1798637206388}
+        {:smoke 1798842880805 :standard 1798842880806 :stress 1798842880807}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:46.389426677Z"}}
+      :timestamp "2027-01-01T22:34:40.808865248Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -46,20 +46,20 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nBuild information of the image.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.BuildInfo}",
+      "Build information of the image.\n\nProtobuf type `google.cloud.run.v2.BuildInfo`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/BuildInfo}
    [:functionTarget
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Entry point of the function when the image is a Cloud Run\nfunction.\n</pre>\n\n<code>string function_target = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The functionTarget."}
+     :doc
+       "Output only. Entry point of the function when the image is a Cloud Run\nfunction.\n\n`string function_target = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:sourceLocation
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Source code location of the image.\n</pre>\n\n<code>string source_location = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The sourceLocation."}
+     :doc
+       "Output only. Source code location of the image.\n\n`string source_location = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.run.v2.BuildInfo" {:gcp.run.v2/BuildInfo schema})

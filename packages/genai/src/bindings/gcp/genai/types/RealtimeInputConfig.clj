@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.RealtimeInputConfig
   {:doc
-     "Marks the end of user activity.\n\n<p>This can only be sent if automatic (i.e. server-side) activity detection is disabled."
+     "Marks the end of user activity.\n\nThis can only be sent if automatic (i.e. server-side) activity detection is disabled."
    :file-git-sha "2347e267945652b473a9c04e3935000944a630b1"
    :fqcn "com.google.genai.types.RealtimeInputConfig"
    :gcp.dev/certification
-     {:base-seed 1798637239320
+     {:base-seed 1798842860690
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637239320 :standard 1798637239321 :stress 1798637239322}
+        {:smoke 1798842860690 :standard 1798842860691 :stress 1798842860692}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:19.328488928Z"}}
+      :timestamp "2027-01-01T22:34:20.697491485Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ActivityHandling :as ActivityHandling]
             [gcp.genai.types.AutomaticActivityDetection :as
@@ -71,33 +71,28 @@
   [:map
    {:closed true,
     :doc
-      "Marks the end of user activity.\n\n<p>This can only be sent if automatic (i.e. server-side) activity detection is disabled.",
+      "Marks the end of user activity.\n\nThis can only be sent if automatic (i.e. server-side) activity detection is disabled.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/RealtimeInputConfig}
    [:activityHandling
     {:optional true,
-     :getter-doc "Defines what effect activity has.",
-     :setter-doc
-       "Setter for activityHandling.\n\n<p>activityHandling: Defines what effect activity has."}
+     :doc
+       "Setter for activityHandling.\n\nactivityHandling: Defines what effect activity has."}
     :gcp.genai.types/ActivityHandling]
    [:automaticActivityDetection
     {:optional true,
-     :getter-doc
-       "If not set, automatic activity detection is enabled by default. If automatic voice detection is\ndisabled, the client must send activity signals.",
-     :setter-doc
-       "Setter for automaticActivityDetection.\n\n<p>automaticActivityDetection: If not set, automatic activity detection is enabled by\ndefault. If automatic voice detection is disabled, the client must send activity signals."}
+     :doc
+       "Setter for automaticActivityDetection.\n\nautomaticActivityDetection: If not set, automatic activity detection is enabled by\ndefault. If automatic voice detection is disabled, the client must send activity signals."}
     :gcp.genai.types/AutomaticActivityDetection]
    [:interimTranscriptTimestampEnabled
     {:optional true,
-     :getter-doc "If true, enables interim transcript timestamps.",
-     :setter-doc
-       "Setter for interimTranscriptTimestampEnabled.\n\n<p>interimTranscriptTimestampEnabled: If true, enables interim transcript timestamps."}
+     :doc
+       "Setter for interimTranscriptTimestampEnabled.\n\ninterimTranscriptTimestampEnabled: If true, enables interim transcript timestamps."}
     :boolean]
    [:turnCoverage
     {:optional true,
-     :getter-doc "Defines which input is included in the user's turn.",
-     :setter-doc
-       "Setter for turnCoverage.\n\n<p>turnCoverage: Defines which input is included in the user's turn."}
+     :doc
+       "Setter for turnCoverage.\n\nturnCoverage: Defines which input is included in the user's turn."}
     :gcp.genai.types/TurnCoverage]])
 
 (global/include-registry! "gcp.genai.types.RealtimeInputConfig"

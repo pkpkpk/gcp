@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.VirtualRepositoryConfig
   {:doc
-     "<pre>\nVirtual repository configuration.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.VirtualRepositoryConfig}"
+     "Virtual repository configuration.\n\nProtobuf type `google.devtools.artifactregistry.v1.VirtualRepositoryConfig`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.VirtualRepositoryConfig"
    :gcp.dev/certification
-     {:base-seed 1798637249531
+     {:base-seed 1798842797566
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637249531 :standard 1798637249532 :stress 1798637249533}
+        {:smoke 1798842797566 :standard 1798842797567 :stress 1798842797568}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:29.535426447Z"}}
+      :timestamp "2027-01-01T22:33:17.572536241Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.artifact-registry.v1.UpstreamPolicy :as UpstreamPolicy]
             [gcp.global :as global])
@@ -49,15 +49,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nVirtual repository configuration.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.VirtualRepositoryConfig}",
+      "Virtual repository configuration.\n\nProtobuf type `google.devtools.artifactregistry.v1.VirtualRepositoryConfig`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/VirtualRepositoryConfig}
    [:upstreamPolicies
     {:optional true,
-     :getter-doc
-       "<pre>\nPolicies that configure the upstream artifacts distributed by the Virtual\nRepository. Upstream policies cannot be set on a standard repository.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.UpstreamPolicy upstream_policies = 1;\n</code>",
-     :setter-doc
-       "<pre>\nPolicies that configure the upstream artifacts distributed by the Virtual\nRepository. Upstream policies cannot be set on a standard repository.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.UpstreamPolicy upstream_policies = 1;\n</code>"}
+     :doc
+       "Policies that configure the upstream artifacts distributed by the Virtual\nRepository. Upstream policies cannot be set on a standard repository.\n\n`repeated .google.devtools.artifactregistry.v1.UpstreamPolicy upstream_policies = 1;`"}
     [:sequential {:min 1, :gen/max 2}
      :gcp.artifact-registry.v1/UpstreamPolicy]]])
 

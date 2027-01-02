@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.AuthConfigOidcConfig"
    :gcp.dev/certification
-     {:base-seed 1798637219143
+     {:base-seed 1798842836524
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219143 :standard 1798637219144 :stress 1798637219145}
+        {:smoke 1798842836524 :standard 1798842836525 :stress 1798842836526}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.146854667Z"}}
+      :timestamp "2027-01-01T22:33:56.528943459Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AuthConfigOidcConfig
@@ -51,17 +51,13 @@
     :gcp/key :gcp.genai.types/AuthConfigOidcConfig}
    [:idToken
     {:optional true,
-     :getter-doc
-       "OpenID Connect formatted ID token for extension endpoint. Only used to propagate token from\n[[ExecuteExtensionRequest.runtime_auth_config]] at request time.",
-     :setter-doc
-       "Setter for idToken.\n\n<p>idToken: OpenID Connect formatted ID token for extension endpoint. Only used to propagate\ntoken from [[ExecuteExtensionRequest.runtime_auth_config]] at request time."}
+     :doc
+       "Setter for idToken.\n\nidToken: OpenID Connect formatted ID token for extension endpoint. Only used to propagate\ntoken from [[ExecuteExtensionRequest.runtime_auth_config]] at request time."}
     [:string {:min 1, :gen/max 1}]]
    [:serviceAccount
     {:optional true,
-     :getter-doc
-       "The service account used to generate an OpenID Connect (OIDC)-compatible JWT token signed by\nthe Google OIDC Provider (accounts.google.com) for extension endpoint\n(https://cloud.google.com/iam/docs/create-short-lived-credentials-direct#sa-credentials-oidc).\n- The audience for the token will be set to the URL in the server url defined in the OpenApi\nspec. - If the service account is provided, the service account should grant\n`iam.serviceAccounts.getOpenIdToken` permission to Vertex AI Extension Service Agent\n(https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents).",
-     :setter-doc
-       "Setter for serviceAccount.\n\n<p>serviceAccount: The service account used to generate an OpenID Connect (OIDC)-compatible\nJWT token signed by the Google OIDC Provider (accounts.google.com) for extension endpoint\n(https://cloud.google.com/iam/docs/create-short-lived-credentials-direct#sa-credentials-oidc).\n- The audience for the token will be set to the URL in the server url defined in the OpenApi\nspec. - If the service account is provided, the service account should grant\n`iam.serviceAccounts.getOpenIdToken` permission to Vertex AI Extension Service Agent\n(https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents)."}
+     :doc
+       "Setter for serviceAccount.\n\nserviceAccount: The service account used to generate an OpenID Connect (OIDC)-compatible\nJWT token signed by the Google OIDC Provider (accounts.google.com) for extension endpoint\n(https://cloud.google.com/iam/docs/create-short-lived-credentials-direct#sa-credentials-oidc).\n- The audience for the token will be set to the URL in the server url defined in the OpenApi\nspec. - If the service account is provided, the service account should grant\n`iam.serviceAccounts.getOpenIdToken` permission to Vertex AI Extension Service Agent\n(https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents)."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.AuthConfigOidcConfig"

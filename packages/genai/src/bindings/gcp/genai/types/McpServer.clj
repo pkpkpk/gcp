@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.McpServer"
    :gcp.dev/certification
-     {:base-seed 1798637223691
+     {:base-seed 1798842842478
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637223691 :standard 1798637223692 :stress 1798637223693}
+        {:smoke 1798842842478 :standard 1798842842479 :stress 1798842842480}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:03.720348373Z"}}
+      :timestamp "2027-01-01T22:34:02.506225076Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.StreamableHttpTransport :as
              StreamableHttpTransport]
@@ -55,14 +55,12 @@
     :gcp/key :gcp.genai.types/McpServer}
    [:name
     {:optional true,
-     :getter-doc "The name of the MCPServer.",
-     :setter-doc "Setter for name.\n\n<p>name: The name of the MCPServer."}
+     :doc "Setter for name.\n\nname: The name of the MCPServer."}
     [:string {:min 1, :gen/max 1}]]
    [:streamableHttpTransport
     {:optional true,
-     :getter-doc "A transport that can stream HTTP requests and responses.",
-     :setter-doc
-       "Setter for streamableHttpTransport.\n\n<p>streamableHttpTransport: A transport that can stream HTTP requests and responses."}
+     :doc
+       "Setter for streamableHttpTransport.\n\nstreamableHttpTransport: A transport that can stream HTTP requests and responses."}
     :gcp.genai.types/StreamableHttpTransport]])
 
 (global/include-registry! "gcp.genai.types.McpServer"

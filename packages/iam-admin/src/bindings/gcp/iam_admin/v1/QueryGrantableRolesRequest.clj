@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-admin.v1.QueryGrantableRolesRequest
   {:doc
-     "<pre>\nThe grantable role query request.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.QueryGrantableRolesRequest}"
+     "The grantable role query request.\n\nProtobuf type `google.iam.admin.v1.QueryGrantableRolesRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.QueryGrantableRolesRequest"
    :gcp.dev/certification
-     {:base-seed 1798637257280
+     {:base-seed 1798842871875
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798637257280 :standard 1798637257281 :stress 1798637257282}
+        {:smoke 1798842871875 :standard 1798842871876 :stress 1798842871877}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:37.285049479Z"}}
+      :timestamp "2027-01-01T22:34:31.881340529Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -51,35 +51,24 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe grantable role query request.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.QueryGrantableRolesRequest}",
+      "The grantable role query request.\n\nProtobuf type `google.iam.admin.v1.QueryGrantableRolesRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.iam-admin.v1/QueryGrantableRolesRequest}
    [:fullResourceName
-    {:getter-doc
-       "<pre>\nRequired. The full resource name to query from the list of grantable roles.\n\nThe name follows the Google Cloud Platform resource format.\nFor example, a Cloud Platform project with id `my-project` will be named\n`//cloudresourcemanager.googleapis.com/projects/my-project`.\n</pre>\n\n<code>string full_resource_name = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The fullResourceName.",
-     :setter-doc
-       "<pre>\nRequired. The full resource name to query from the list of grantable roles.\n\nThe name follows the Google Cloud Platform resource format.\nFor example, a Cloud Platform project with id `my-project` will be named\n`//cloudresourcemanager.googleapis.com/projects/my-project`.\n</pre>\n\n<code>string full_resource_name = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The fullResourceName to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The full resource name to query from the list of grantable roles.\n\nThe name follows the Google Cloud Platform resource format.\nFor example, a Cloud Platform project with id `my-project` will be named\n`//cloudresourcemanager.googleapis.com/projects/my-project`.\n\n`string full_resource_name = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:pageSize
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional limit on the number of roles to include in the response.\n\nThe default is 300, and the maximum is 1,000.\n</pre>\n\n<code>int32 page_size = 3;</code>\n\n@return The pageSize.",
-     :setter-doc
-       "<pre>\nOptional limit on the number of roles to include in the response.\n\nThe default is 300, and the maximum is 1,000.\n</pre>\n\n<code>int32 page_size = 3;</code>\n\n@param value The pageSize to set.\n@return This builder for chaining."}
+     :doc
+       "Optional limit on the number of roles to include in the response.\n\nThe default is 300, and the maximum is 1,000.\n\n`int32 page_size = 3;`"}
     :i32]
    [:pageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional pagination token returned in an earlier\nQueryGrantableRolesResponse.\n</pre>\n\n<code>string page_token = 4;</code>\n\n@return The pageToken.",
-     :setter-doc
-       "<pre>\nOptional pagination token returned in an earlier\nQueryGrantableRolesResponse.\n</pre>\n\n<code>string page_token = 4;</code>\n\n@param value The pageToken to set.\n@return This builder for chaining."}
+     :doc
+       "Optional pagination token returned in an earlier\nQueryGrantableRolesResponse.\n\n`string page_token = 4;`"}
     [:string {:min 1, :gen/max 1}]]
-   [:view
-    {:optional true,
-     :getter-doc
-       "<code>.google.iam.admin.v1.RoleView view = 2;</code>\n\n@return The view.",
-     :setter-doc
-       "<code>.google.iam.admin.v1.RoleView view = 2;</code>\n\n@param value The view to set.\n@return This builder for chaining."}
+   [:view {:optional true, :doc "`.google.iam.admin.v1.RoleView view = 2;`"}
     [:enum {:closed true} "BASIC" "FULL"]]])
 
 (global/include-registry! "gcp.iam-admin.v1.QueryGrantableRolesRequest"

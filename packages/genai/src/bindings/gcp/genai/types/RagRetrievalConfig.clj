@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfig"
    :gcp.dev/certification
-     {:base-seed 1798637219990
+     {:base-seed 1798842837659
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219990 :standard 1798637219991 :stress 1798637219992}
+        {:smoke 1798842837659 :standard 1798842837660 :stress 1798842837661}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.012035201Z"}}
+      :timestamp "2027-01-01T22:33:57.683010538Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require
     [gcp.genai.types.RagRetrievalConfigFilter :as RagRetrievalConfigFilter]
@@ -72,27 +72,22 @@
     :gcp/key :gcp.genai.types/RagRetrievalConfig}
    [:filter
     {:optional true,
-     :getter-doc "Optional. Config for filters.",
-     :setter-doc
-       "Setter for filter.\n\n<p>filter: Optional. Config for filters."}
+     :doc "Setter for filter.\n\nfilter: Optional. Config for filters."}
     :gcp.genai.types/RagRetrievalConfigFilter]
    [:hybridSearch
     {:optional true,
-     :getter-doc "Optional. Config for Hybrid Search.",
-     :setter-doc
-       "Setter for hybridSearch.\n\n<p>hybridSearch: Optional. Config for Hybrid Search."}
+     :doc
+       "Setter for hybridSearch.\n\nhybridSearch: Optional. Config for Hybrid Search."}
     :gcp.genai.types/RagRetrievalConfigHybridSearch]
    [:ranking
     {:optional true,
-     :getter-doc "Optional. Config for ranking and reranking.",
-     :setter-doc
-       "Setter for ranking.\n\n<p>ranking: Optional. Config for ranking and reranking."}
+     :doc
+       "Setter for ranking.\n\nranking: Optional. Config for ranking and reranking."}
     :gcp.genai.types/RagRetrievalConfigRanking]
    [:topK
     {:optional true,
-     :getter-doc "Optional. The number of contexts to retrieve.",
-     :setter-doc
-       "Setter for topK.\n\n<p>topK: Optional. The number of contexts to retrieve."}
+     :doc
+       "Setter for topK.\n\ntopK: Optional. The number of contexts to retrieve."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.RagRetrievalConfig"

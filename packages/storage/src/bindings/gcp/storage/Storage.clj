@@ -1,7 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.Storage
-  {:doc
-     "An interface for Google Cloud Storage.\n\n@see <a href=\"https://cloud.google.com/storage/docs\">Google Cloud Storage</a>"
+  {:doc "An interface for Google Cloud Storage."
    :file-git-sha "18db3aaee84c8b922684bf2ca776dc250d788591"
    :fqcn "com.google.cloud.storage.Storage"
    :gcp.dev/certification
@@ -11,7 +10,8 @@
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :client
       :skipped true
-      :timestamp "2026-12-30T13:25:19.790062811Z"}}
+      :timestamp "2027-01-01T22:34:57.919086051Z"}
+   :gcp/see ["https://cloud.google.com/storage/docs"]}
   (:refer-clojure :only
                   [case cond conj defn doseq fn get into-array let long mapv
                    reduce-kv reduced seq simple-keyword? some? string? vec
@@ -42,7 +42,6 @@
 (def PredefinedAcl-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/Storage.PredefinedAcl} "AUTHENTICATED_READ"
    "ALL_AUTHENTICATED_USERS" "PRIVATE" "PROJECT_PRIVATE" "PUBLIC_READ"
@@ -51,7 +50,6 @@
 (def BucketField-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/Storage.BucketField} "ID" "SELF_LINK" "NAME"
    "TIME_CREATED" "METAGENERATION" "ACL" "DEFAULT_OBJECT_ACL" "OWNER" "LABELS"
@@ -64,7 +62,6 @@
 (def BlobField-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/Storage.BlobField} "ACL" "BUCKET" "CACHE_CONTROL"
    "COMPONENT_COUNT" "CONTENT_DISPOSITION" "CONTENT_ENCODING" "CONTENT_LANGUAGE"
@@ -78,7 +75,6 @@
 (def UriScheme-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/Storage.UriScheme} "HTTP" "HTTPS"])
 
@@ -193,12 +189,14 @@
     [:projection
      {:optional true,
       :doc
-        "Returns an option to define the projection in the API request. In some cases this option may\nbe needed to be set to `noAcl` to omit ACL data from the response. The default value is\n`full`\n\n@see <a href=\"https://cloud.google.com/storage/docs/json_api/v1/buckets/patch\">Buckets:\n    patch</a>"}
+        "Returns an option to define the projection in the API request. In some cases this option may\nbe needed to be set to `noAcl` to omit ACL data from the response. The default value is\n`full`",
+      :gcp/see
+        ["https://cloud.google.com/storage/docs/json_api/v1/buckets/patch"]}
      [:string {:min 1, :gen/max 1}]]
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -276,7 +274,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -365,7 +363,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -420,7 +418,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -474,7 +472,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -522,7 +520,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -570,7 +568,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -644,7 +642,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the bucket's fields to be returned by the RPC call. If this\noption is not provided all bucket's fields are returned. {@code BucketGetOption.fields}) can\nbe used to specify only the fields of interest. Bucket name is always returned, even if not\nspecified."}
+        "Returns an option to specify the bucket's fields to be returned by the RPC call. If this\noption is not provided all bucket's fields are returned. `BucketGetOption.fields`) can\nbe used to specify only the fields of interest. Bucket name is always returned, even if not\nspecified."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ID" "SELF_LINK" "NAME" "TIME_CREATED"
        "METAGENERATION" "ACL" "DEFAULT_OBJECT_ACL" "OWNER" "LABELS" "LOCATION"
@@ -656,7 +654,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -828,7 +826,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -984,7 +982,7 @@
     [:kmsKeyName
      {:optional true,
       :doc
-        "Returns an option to set a customer-managed KMS key for server-side encryption of the blob.\n\n@param kmsKeyName the KMS key resource id"}
+        "Returns an option to set a customer-managed KMS key for server-side encryption of the blob."}
      [:string {:min 1, :gen/max 1}]]
     [:userProject
      {:optional true,
@@ -999,17 +997,17 @@
     [:detectContentType
      {:optional true,
       :doc
-        "Returns an option for detecting content type. If this option is used, the content type is\ndetected from the blob name if not explicitly set. This option is on the client side only, it\ndoes not appear in a RPC call.\n\n<p>Content type detection is based on the database presented by {@link\nURLConnection#getFileNameMap()}"}
+        "Returns an option for detecting content type. If this option is used, the content type is\ndetected from the blob name if not explicitly set. This option is on the client side only, it\ndoes not appear in a RPC call.\n\nContent type detection is based on the database presented by `URLConnection#getFileNameMap()`"}
      :boolean]
     [:expectedObjectSize
      {:optional true,
       :doc
-        "Set a precondition on the number of bytes that GCS should expect for a resumable upload. See\nthe docs for <a\nhref=\"https://cloud.google.com/storage/docs/json_api/v1/parameters#xuploadcontentlength\">X-Upload-Content-Length</a>\nfor more detail.\n\n<p>If the method invoked with this option does not perform a resumable upload, this option\nwill be ignored.\n\n@since 2.42.0"}
+        "Set a precondition on the number of bytes that GCS should expect for a resumable upload. See\nthe docs for X-Upload-Content-Length (https://cloud.google.com/storage/docs/json_api/v1/parameters#xuploadcontentlength)\nfor more detail.\n\nIf the method invoked with this option does not perform a resumable upload, this option\nwill be ignored.\n\n@since 2.42.0"}
      :i64]
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -1078,7 +1076,7 @@
     [:generationMatch
      {:optional true,
       :doc
-        "Returns an option for blob's data generation match. If this option is used the request will\nfail if blob's generation does not match. The generation value to compare with the actual\nblob's generation is taken from a source {@link BlobId} object. When this option is passed to\na {@link Storage} method and {@link BlobId#getGeneration()} is {@code null} or no {@link\nBlobId} is provided an exception is thrown."}
+        "Returns an option for blob's data generation match. If this option is used the request will\nfail if blob's generation does not match. The generation value to compare with the actual\nblob's generation is taken from a source `BlobId` object. When this option is passed to\na `Storage` method and `BlobId#getGeneration()` is `null` or no `BlobId` is provided an exception is thrown."}
      :boolean]
     [:generationNotMatch
      {:optional true,
@@ -1113,7 +1111,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -1189,7 +1187,7 @@
     [:generationMatch
      {:optional true,
       :doc
-        "Returns an option for blob's data generation match. If this option is used the request will\nfail if blob's generation does not match. The generation value to compare with the actual\nblob's generation is taken from a source {@link BlobId} object. When this option is passed to\na {@link Storage} method and {@link BlobId#getGeneration()} is {@code null} or no {@link\nBlobId} is provided an exception is thrown."}
+        "Returns an option for blob's data generation match. If this option is used the request will\nfail if blob's generation does not match. The generation value to compare with the actual\nblob's generation is taken from a source `BlobId` object. When this option is passed to\na `Storage` method and `BlobId#getGeneration()` is `null` or no `BlobId` is provided an exception is thrown."}
      :boolean]
     [:generationNotMatch
      {:optional true,
@@ -1209,7 +1207,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the blob's fields to be returned by the RPC call. If this option\nis not provided all blob's fields are returned. {@code BlobGetOption.fields}) can be used to\nspecify only the fields of interest. Blob name and bucket are always returned, even if not\nspecified."}
+        "Returns an option to specify the blob's fields to be returned by the RPC call. If this option\nis not provided all blob's fields are returned. `BlobGetOption.fields`) can be used to\nspecify only the fields of interest. Blob name and bucket are always returned, even if not\nspecified."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ACL" "BUCKET" "CACHE_CONTROL" "COMPONENT_COUNT"
        "CONTENT_DISPOSITION" "CONTENT_ENCODING" "CONTENT_LANGUAGE"
@@ -1242,7 +1240,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -1330,7 +1328,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -1410,7 +1408,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the bucket's fields to be returned by the RPC call. If this\noption is not provided all bucket's fields are returned. {@code BucketListOption.fields}) can\nbe used to specify only the fields of interest. Bucket name is always returned, even if not\nspecified."}
+        "Returns an option to specify the bucket's fields to be returned by the RPC call. If this\noption is not provided all bucket's fields are returned. `BucketListOption.fields`) can\nbe used to specify only the fields of interest. Bucket name is always returned, even if not\nspecified."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ID" "SELF_LINK" "NAME" "TIME_CREATED"
        "METAGENERATION" "ACL" "DEFAULT_OBJECT_ACL" "OWNER" "LABELS" "LOCATION"
@@ -1422,7 +1420,7 @@
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -1526,27 +1524,26 @@
     [:currentDirectory
      {:optional true,
       :doc
-        "If specified, results are returned in a directory-like mode. Blobs whose names, after a\npossible {@link #prefix(String)}, do not contain the '/' delimiter are returned as is. Blobs\nwhose names, after a possible {@link #prefix(String)}, contain the '/' delimiter, will have\ntheir name truncated after the delimiter and will be returned as {@link Blob} objects where\nonly {@link Blob#getBlobId()}, {@link Blob#getSize()} and {@link Blob#isDirectory()} are set.\nFor such directory blobs, ({@link BlobId#getGeneration()} returns {@code null}), {@link\nBlob#getSize()} returns {@code 0} while {@link Blob#isDirectory()} returns {@code true}.\nDuplicate directory blobs are omitted."}
+        "If specified, results are returned in a directory-like mode. Blobs whose names, after a\npossible `#prefix(String)`, do not contain the '/' delimiter are returned as is. Blobs\nwhose names, after a possible `#prefix(String)`, contain the '/' delimiter, will have\ntheir name truncated after the delimiter and will be returned as `Blob` objects where\nonly `Blob#getBlobId()`, `Blob#getSize()` and `Blob#isDirectory()` are set.\nFor such directory blobs, (`BlobId#getGeneration()` returns `null`), `Blob#getSize()` returns `0` while `Blob#isDirectory()` returns `true`.\nDuplicate directory blobs are omitted."}
      :boolean]
-    [:delimiter
-     {:optional true,
-      :doc
-        "Returns an option to set a delimiter.\n\n@param delimiter generally '/' is the one used most often, but you can used other delimiters\n    as well."}
+    [:delimiter {:optional true, :doc "Returns an option to set a delimiter."}
      [:string {:min 1, :gen/max 1}]]
     [:startOffset
      {:optional true,
       :doc
-        "Returns an option to set a startOffset to filter results to objects whose names are\nlexicographically equal to or after startOffset. If endOffset is also set, the objects listed\nhave names between startOffset (inclusive) and endOffset (exclusive).\n\n@param startOffset startOffset to filter the results"}
+        "Returns an option to set a startOffset to filter results to objects whose names are\nlexicographically equal to or after startOffset. If endOffset is also set, the objects listed\nhave names between startOffset (inclusive) and endOffset (exclusive)."}
      [:string {:min 1, :gen/max 1}]]
     [:endOffset
      {:optional true,
       :doc
-        "Returns an option to set a endOffset to filter results to objects whose names are\nlexicographically before endOffset. If startOffset is also set, the objects listed have names\nbetween startOffset (inclusive) and endOffset (exclusive).\n\n@param endOffset endOffset to filter the results"}
+        "Returns an option to set a endOffset to filter results to objects whose names are\nlexicographically before endOffset. If startOffset is also set, the objects listed have names\nbetween startOffset (inclusive) and endOffset (exclusive)."}
      [:string {:min 1, :gen/max 1}]]
     [:matchGlob
      {:optional true,
       :doc
-        "Returns an option to set a glob pattern to filter results to blobs that match the pattern.\n\n@see <a href=\"https://cloud.google.com/storage/docs/json_api/v1/objects/list\">List\n    Objects</a>"}
+        "Returns an option to set a glob pattern to filter results to blobs that match the pattern.",
+      :gcp/see
+        ["https://cloud.google.com/storage/docs/json_api/v1/objects/list"]}
      [:string {:min 1, :gen/max 1}]]
     [:includeFolders
      {:optional true,
@@ -1561,17 +1558,18 @@
     [:userProject
      {:optional true,
       :doc
-        "Returns an option to define the billing user project. This option is required by buckets with\n`requester_pays` flag enabled to assign operation costs.\n\n@param userProject projectId of the billing user project."}
+        "Returns an option to define the billing user project. This option is required by buckets with\n`requester_pays` flag enabled to assign operation costs."}
      [:string {:min 1, :gen/max 1}]]
     [:versions
      {:optional true,
       :doc
-        "If set to {@code true}, lists all versions of a blob. The default is {@code false}.\n\n@see <a href=\"https://cloud.google.com/storage/docs/object-versioning\">Object Versioning</a>"}
+        "If set to `true`, lists all versions of a blob. The default is `false`.",
+      :gcp/see ["https://cloud.google.com/storage/docs/object-versioning"]}
      :boolean]
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the blob's fields to be returned by the RPC call. If this option\nis not provided all blob's fields are returned. {@code BlobListOption.fields}) can be used to\nspecify only the fields of interest. Blob name and bucket are always returned, even if not\nspecified."}
+        "Returns an option to specify the blob's fields to be returned by the RPC call. If this option\nis not provided all blob's fields are returned. `BlobListOption.fields`) can be used to\nspecify only the fields of interest. Blob name and bucket are always returned, even if not\nspecified."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ACL" "BUCKET" "CACHE_CONTROL" "COMPONENT_COUNT"
        "CONTENT_DISPOSITION" "CONTENT_ENCODING" "CONTENT_LANGUAGE"
@@ -1589,19 +1587,18 @@
     [:filter
      {:optional true,
       :doc
-        "Returns an option to filter list results based on object attributes, such as object contexts.\n\n@param filter The filter string."}
+        "Returns an option to filter list results based on object attributes, such as object contexts."}
      [:string {:min 1, :gen/max 1}]]
     [:extraHeaders
      {:optional true,
       :doc
-        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\n<p>If the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\n<p>The following headers are not allowed to be specified, and will result in an {@link\nIllegalArgumentException}.\n\n<ol>\n  <li>{@code Accept-Encoding}\n  <li>{@code Cache-Control}\n  <li>{@code Connection}\n  <li>{@code Content-ID}\n  <li>{@code Content-Length}\n  <li>{@code Content-Range}\n  <li>{@code Content-Transfer-Encoding}\n  <li>{@code Content-Type}\n  <li>{@code Date}\n  <li>{@code ETag}\n  <li>{@code If-Match}\n  <li>{@code If-None-Match}\n  <li>{@code Keep-Alive}\n  <li>{@code Range}\n  <li>{@code TE}\n  <li>{@code Trailer}\n  <li>{@code Transfer-Encoding}\n  <li>{@code User-Agent}\n  <li>{@code X-Goog-Api-Client}\n  <li>{@code X-Goog-Content-Length-Range}\n  <li>{@code X-Goog-Copy-Source-Encryption-Algorithm}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key}\n  <li>{@code X-Goog-Copy-Source-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Encryption-Algorithm}\n  <li>{@code X-Goog-Encryption-Key}\n  <li>{@code X-Goog-Encryption-Key-Sha256}\n  <li>{@code X-Goog-Gcs-Idempotency-Token}\n  <li>{@code X-Goog-Meta-*}\n  <li>{@code X-Goog-User-Project}\n  <li>{@code X-HTTP-Method-Override}\n  <li>{@code X-Upload-Content-Length}\n  <li>{@code X-Upload-Content-Type}\n</ol>\n\n@since 2.49.0"}
+        "A set of extra headers to be set for all requests performed within the scope of the operation\nthis option is passed to (a get, read, resumable upload etc).\n\nIf the same header name is specified across multiple options provided to a method, the\nfirst occurrence will be the value included in the request(s).\n\nThe following headers are not allowed to be specified, and will result in an `IllegalArgumentException`.\n\n- `Accept-Encoding`\n\n- `Cache-Control`\n\n- `Connection`\n\n- `Content-ID`\n\n- `Content-Length`\n\n- `Content-Range`\n\n- `Content-Transfer-Encoding`\n\n- `Content-Type`\n\n- `Date`\n\n- `ETag`\n\n- `If-Match`\n\n- `If-None-Match`\n\n- `Keep-Alive`\n\n- `Range`\n\n- `TE`\n\n- `Trailer`\n\n- `Transfer-Encoding`\n\n- `User-Agent`\n\n- `X-Goog-Api-Client`\n\n- `X-Goog-Content-Length-Range`\n\n- `X-Goog-Copy-Source-Encryption-Algorithm`\n\n- `X-Goog-Copy-Source-Encryption-Key`\n\n- `X-Goog-Copy-Source-Encryption-Key-Sha256`\n\n- `X-Goog-Encryption-Algorithm`\n\n- `X-Goog-Encryption-Key`\n\n- `X-Goog-Encryption-Key-Sha256`\n\n- `X-Goog-Gcs-Idempotency-Token`\n\n- `X-Goog-Meta-*`\n\n- `X-Goog-User-Project`\n\n- `X-HTTP-Method-Override`\n\n- `X-Upload-Content-Length`\n\n- `X-Upload-Content-Type`\n\n@since 2.49.0"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
 (def PostPolicyV4Option$Option-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/Storage.PostPolicyV4Option.Option} "PATH_STYLE"
    "VIRTUAL_HOSTED_STYLE" "BUCKET_BOUND_HOST_NAME" "SERVICE_ACCOUNT_CRED"])
@@ -1664,28 +1661,34 @@
     [:signWith
      {:optional true,
       :doc
-        "Provides a service account signer to sign the policy. If not provided an attempt is made to\nget it from the environment.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication#service_accounts\">Service\n    Accounts</a>"}
+        "Provides a service account signer to sign the policy. If not provided an attempt is made to\nget it from the environment.",
+      :gcp/see
+        ["https://cloud.google.com/storage/docs/authentication#service_accounts"]}
      :gcp.foreign.com.google.auth/ServiceAccountSigner]
     [:withVirtualHostedStyle
      {:optional true,
       :doc
-        "Use a virtual hosted-style hostname, which adds the bucket into the host portion of the URI\nrather than the path, e.g. 'https://mybucket.storage.googleapis.com/...'. The bucket name is\nobtained from the resource passed in.\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints\">Request Endpoints</a>"}
+        "Use a virtual hosted-style hostname, which adds the bucket into the host portion of the URI\nrather than the path, e.g. 'https://mybucket.storage.googleapis.com/...'. The bucket name is\nobtained from the resource passed in.",
+      :gcp/see ["https://cloud.google.com/storage/docs/request-endpoints"]}
      :boolean]
     [:withPathStyle
      {:optional true,
       :doc
-        "Generates a path-style URL, which places the bucket name in the path portion of the URL\ninstead of in the hostname, e.g 'https://storage.googleapis.com/mybucket/...'. Note that this\ncannot be used alongside {@code withVirtualHostedStyle()}. Virtual hosted-style URLs, which\ncan be used via the {@code withVirtualHostedStyle()} method, should generally be preferred\ninstead of path-style URLs.\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints\">Request Endpoints</a>"}
+        "Generates a path-style URL, which places the bucket name in the path portion of the URL\ninstead of in the hostname, e.g 'https://storage.googleapis.com/mybucket/...'. Note that this\ncannot be used alongside `withVirtualHostedStyle()`. Virtual hosted-style URLs, which\ncan be used via the `withVirtualHostedStyle()` method, should generally be preferred\ninstead of path-style URLs.",
+      :gcp/see ["https://cloud.google.com/storage/docs/request-endpoints"]}
      :boolean]
     [:withBucketBoundHostname
      {:optional true,
       :doc
-        "Use a bucket-bound hostname, which replaces the storage.googleapis.com host with the name of\na CNAME bucket, e.g. a bucket named 'gcs-subdomain.my.domain.tld', or a Google Cloud Load\nBalancer which routes to a bucket you own, e.g. 'my-load-balancer-domain.tld'. Note that this\ncannot be used alongside {@code withVirtualHostedStyle()} or {@code withPathStyle()}. This\nmethod signature uses HTTP for the URI scheme, and is equivalent to calling {@code\nwithBucketBoundHostname(\"...\", UriScheme.HTTP).}\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints#cname\">CNAME\n    Redirects</a>\n@see <a\n    href=\"https://cloud.google.com/load-balancing/docs/https/adding-backend-buckets-to-load-balancers\">\n    GCLB Redirects</a>"}
+        "Use a bucket-bound hostname, which replaces the storage.googleapis.com host with the name of\na CNAME bucket, e.g. a bucket named 'gcs-subdomain.my.domain.tld', or a Google Cloud Load\nBalancer which routes to a bucket you own, e.g. 'my-load-balancer-domain.tld'. Note that this\ncannot be used alongside `withVirtualHostedStyle()` or `withPathStyle()`. This\nmethod signature uses HTTP for the URI scheme, and is equivalent to calling `withBucketBoundHostname(\"...\", UriScheme.HTTP).`",
+      :gcp/see
+        ["https://cloud.google.com/storage/docs/request-endpoints#cname"
+         "https://cloud.google.com/load-balancing/docs/https/adding-backend-buckets-to-load-balancers"]}
      [:string {:min 1, :gen/max 1}]]]])
 
 (def SignUrlOption$Option-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/Storage.SignUrlOption.Option} "HTTP_METHOD"
    "CONTENT_TYPE" "MD5" "EXT_HEADERS" "SERVICE_ACCOUNT_CRED" "SIGNATURE_VERSION"
@@ -1695,7 +1698,6 @@
 (def SignUrlOption$SignatureVersion-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/Storage.SignUrlOption.SignatureVersion} "V2" "V4"])
 
@@ -1807,48 +1809,63 @@
     [:withExtHeaders
      {:optional true,
       :doc
-        "Use it if signature should include the blob's canonicalized extended headers. When used,\nusers of the signed URL should include the canonicalized extended headers with their request.\n\n@see <a href=\"https://cloud.google.com/storage/docs/xml-api/reference-headers\">Request\n    Headers</a>"}
+        "Use it if signature should include the blob's canonicalized extended headers. When used,\nusers of the signed URL should include the canonicalized extended headers with their request.",
+      :gcp/see
+        ["https://cloud.google.com/storage/docs/xml-api/reference-headers"]}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]
     [:withV2Signature
      {:optional true,
       :doc
-        "Use if signature version should be V2. This is the default if neither this or {@code\nwithV4Signature()} is called.\n\n<p>Warning: The legacy V2 signing process isn't considered secure and lacks the security\nprotections of V4 signing. For stronger security, use the <a\nhref=\"https://cloud.google.com/storage/docs/access-control/signed-urls\">V4 signing\nprocess</a> via {@link #withV4Signature()} instead and migrate any existing V2 signed URL\nworkflows to V4.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication/canonical-requests\">\n    Canonical Requests</a>\n@see <a href=\"https://cloud.google.com/storage/docs/access-control/signed-urls-v2\">V2 Signing\n    Process</a>"}
+        "Use if signature version should be V2. This is the default if neither this or `withV4Signature()` is called.\n\nWarning: The legacy V2 signing process isn't considered secure and lacks the security\nprotections of V4 signing. For stronger security, use the V4 signing process (https://cloud.google.com/storage/docs/access-control/signed-urls) via `#withV4Signature()` instead and migrate any existing V2 signed URL\nworkflows to V4.",
+      :gcp/see
+        ["https://cloud.google.com/storage/docs/authentication/canonical-requests"
+         "https://cloud.google.com/storage/docs/access-control/signed-urls-v2"]}
      :boolean]
     [:withV4Signature
      {:optional true,
       :doc
-        "Use if signature version should be V4. Note that V4 Signed URLs can't have an expiration\nlonger than 7 days. V2 will be the default if neither this or {@code withV2Signature()} is\ncalled."}
+        "Use if signature version should be V4. Note that V4 Signed URLs can't have an expiration\nlonger than 7 days. V2 will be the default if neither this or `withV2Signature()` is\ncalled."}
      :boolean]
     [:signWith
      {:optional true,
       :doc
-        "Provides a service account signer to sign the URL. If not provided an attempt is made to get\nit from the environment.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication#service_accounts\">Service\n    Accounts</a>"}
+        "Provides a service account signer to sign the URL. If not provided an attempt is made to get\nit from the environment.",
+      :gcp/see
+        ["https://cloud.google.com/storage/docs/authentication#service_accounts"]}
      :gcp.foreign.com.google.auth/ServiceAccountSigner]
     [:withHostName
      {:optional true,
       :doc
-        "Use a different host name than the default host name 'storage.googleapis.com'. This option is\nparticularly useful for developers to point requests to an alternate endpoint (e.g. a staging\nenvironment or sending requests through VPC). If using this with the {@code\nwithVirtualHostedStyle()} method, you should omit the bucket name from the hostname, as it\nautomatically gets prepended to the hostname for virtual hosted-style URLs."}
+        "Use a different host name than the default host name 'storage.googleapis.com'. This option is\nparticularly useful for developers to point requests to an alternate endpoint (e.g. a staging\nenvironment or sending requests through VPC). If using this with the `withVirtualHostedStyle()` method, you should omit the bucket name from the hostname, as it\nautomatically gets prepended to the hostname for virtual hosted-style URLs."}
      [:string {:min 1, :gen/max 1}]]
     [:withVirtualHostedStyle
      {:optional true,
       :doc
-        "Use a virtual hosted-style hostname, which adds the bucket into the host portion of the URI\nrather than the path, e.g. 'https://mybucket.storage.googleapis.com/...'. The bucket name is\nobtained from the resource passed in. For V4 signing, this also sets the \"host\" header in the\ncanonicalized extension headers to the virtual hosted-style host, unless that header is\nsupplied via the {@code withExtHeaders()} method.\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints\">Request Endpoints</a>"}
+        "Use a virtual hosted-style hostname, which adds the bucket into the host portion of the URI\nrather than the path, e.g. 'https://mybucket.storage.googleapis.com/...'. The bucket name is\nobtained from the resource passed in. For V4 signing, this also sets the \"host\" header in the\ncanonicalized extension headers to the virtual hosted-style host, unless that header is\nsupplied via the `withExtHeaders()` method.",
+      :gcp/see ["https://cloud.google.com/storage/docs/request-endpoints"]}
      :boolean]
     [:withPathStyle
      {:optional true,
       :doc
-        "Generates a path-style URL, which places the bucket name in the path portion of the URL\ninstead of in the hostname, e.g 'https://storage.googleapis.com/mybucket/...'. This cannot be\nused alongside {@code withVirtualHostedStyle()}. Virtual hosted-style URLs, which can be used\nvia the {@code withVirtualHostedStyle()} method, should generally be preferred instead of\npath-style URLs.\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints\">Request Endpoints</a>"}
+        "Generates a path-style URL, which places the bucket name in the path portion of the URL\ninstead of in the hostname, e.g 'https://storage.googleapis.com/mybucket/...'. This cannot be\nused alongside `withVirtualHostedStyle()`. Virtual hosted-style URLs, which can be used\nvia the `withVirtualHostedStyle()` method, should generally be preferred instead of\npath-style URLs.",
+      :gcp/see ["https://cloud.google.com/storage/docs/request-endpoints"]}
      :boolean]
     [:withBucketBoundHostname
      {:optional true,
       :doc
-        "Use a bucket-bound hostname, which replaces the storage.googleapis.com host with the name of\na CNAME bucket, e.g. a bucket named 'gcs-subdomain.my.domain.tld', or a Google Cloud Load\nBalancer which routes to a bucket you own, e.g. 'my-load-balancer-domain.tld'. This cannot be\nused alongside {@code withVirtualHostedStyle()} or {@code withPathStyle()}. This method\nsignature uses HTTP for the URI scheme, and is equivalent to calling {@code\nwithBucketBoundHostname(\"...\", UriScheme.HTTP).}\n\n@see <a href=\"https://cloud.google.com/storage/docs/request-endpoints#cname\">CNAME\n    Redirects</a>\n@see <a\n    href=\"https://cloud.google.com/load-balancing/docs/https/adding-backend-buckets-to-load-balancers\">\n    GCLB Redirects</a>"}
+        "Use a bucket-bound hostname, which replaces the storage.googleapis.com host with the name of\na CNAME bucket, e.g. a bucket named 'gcs-subdomain.my.domain.tld', or a Google Cloud Load\nBalancer which routes to a bucket you own, e.g. 'my-load-balancer-domain.tld'. This cannot be\nused alongside `withVirtualHostedStyle()` or `withPathStyle()`. This method\nsignature uses HTTP for the URI scheme, and is equivalent to calling `withBucketBoundHostname(\"...\", UriScheme.HTTP).`",
+      :gcp/see
+        ["https://cloud.google.com/storage/docs/request-endpoints#cname"
+         "https://cloud.google.com/load-balancing/docs/https/adding-backend-buckets-to-load-balancers"]}
      [:string {:min 1, :gen/max 1}]]
     [:withQueryParams
      {:optional true,
       :doc
-        "Use if the URL should contain additional query parameters.\n\n<p>Warning: The legacy V2 signing process isn't considered secure and lacks the security\nprotections of V4 signing. For stronger security, use the <a\nhref=\"https://cloud.google.com/storage/docs/access-control/signed-urls\">V4 signing\nprocess</a> via {@link #withV4Signature()} instead and migrate any existing V2 signed URL\nworkflows to V4.\n\n@see <a href=\"https://cloud.google.com/storage/docs/authentication/canonical-requests\">\n    Canonical Requests</a>\n@see <a href=\"https://cloud.google.com/storage/docs/access-control/signed-urls-v2\">V2 Signing\n    Process</a>"}
+        "Use if the URL should contain additional query parameters.\n\nWarning: The legacy V2 signing process isn't considered secure and lacks the security\nprotections of V4 signing. For stronger security, use the V4 signing process (https://cloud.google.com/storage/docs/access-control/signed-urls) via `#withV4Signature()` instead and migrate any existing V2 signed URL\nworkflows to V4.",
+      :gcp/see
+        ["https://cloud.google.com/storage/docs/authentication/canonical-requests"
+         "https://cloud.google.com/storage/docs/access-control/signed-urls-v2"]}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]]])
 
@@ -1893,29 +1910,28 @@
   [:map
    {:closed true,
     :doc
-      "A class to contain all information needed for a Google Cloud Storage Compose operation.\n\n@see <a href=\"https://cloud.google.com/storage/docs/composite-objects#_Compose\">Compose\n    Operation</a>",
+      "A class to contain all information needed for a Google Cloud Storage Compose operation.",
     :gcp/category :nested/accessor-with-builder,
-    :gcp/key :gcp.storage/Storage.ComposeRequest}
+    :gcp/key :gcp.storage/Storage.ComposeRequest,
+    :gcp/see
+      ["https://cloud.google.com/storage/docs/composite-objects#_Compose"]}
    [:deleteSourceObjects
     {:optional true,
-     :getter-doc
-       "Returns whether to delete source blobs after compose operation.",
-     :setter-doc
+     :doc
        "Sets whether to delete source blobs after compose operation.\n\n@since 2.67.0"}
     :boolean]
    [:sourceBlobs
-    {:getter-doc "Returns compose operation's source blobs.",
+    {:doc "Returns compose operation's source blobs.",
      :setter-doc "Add source blobs for compose operation."}
     [:sequential {:min 1, :gen/max 2}
      [:or [:string {:min 1, :gen/max 1}]
       [:map {:closed true} [:name [:string {:min 1, :gen/max 1}]]
        [:generation {:optional true} :i64]]]]]
-   [:target
-    {:getter-doc "Returns compose operation's target blob.",
-     :setter-doc "Sets compose operation's target blob."} :gcp.storage/BlobInfo]
+   [:target {:doc "Returns compose operation's target blob."}
+    :gcp.storage/BlobInfo]
    [:targetOptions
     {:optional true,
-     :getter-doc "Returns compose operation's target blob's options.",
+     :doc "Returns compose operation's target blob's options.",
      :setter-doc "Sets compose operation's target blob options."}
     [:ref :gcp.storage/Storage.BlobTargetOption]]])
 
@@ -1952,37 +1968,28 @@
     :gcp/key :gcp.storage/Storage.CopyRequest}
    [:megabytesCopiedPerChunk
     {:optional true,
-     :getter-doc
-       "Returns the maximum number of megabytes to copy for each RPC call. This parameter is ignored\nif source and target blob share the same location and storage class as copy is made with one\nsingle RPC.",
-     :setter-doc
-       "Sets the maximum number of megabytes to copy for each RPC call. This parameter is ignored\nif source and target blob share the same location and storage class as copy is made with\none single RPC.\n\n@return the builder"}
+     :doc
+       "Returns the maximum number of megabytes to copy for each RPC call. This parameter is ignored\nif source and target blob share the same location and storage class as copy is made with one\nsingle RPC."}
     :i64]
    [:overrideInfo
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns whether to override the target blob information with {@link #getTarget()}. If {@code\ntrue}, the value of {@link #getTarget()} is used to replace source blob information (e.g.\n{@code contentType}, {@code contentLanguage}). Target blob information is set exactly to this\nvalue, no information is inherited from the source blob. If {@code false}, target blob\ninformation is inherited from the source blob."}
+     :doc
+       "Returns whether to override the target blob information with `#getTarget()`. If `true`, the value of `#getTarget()` is used to replace source blob information (e.g.\n`contentType`, `contentLanguage`). Target blob information is set exactly to this\nvalue, no information is inherited from the source blob. If `false`, target blob\ninformation is inherited from the source blob."}
     :boolean]
-   [:source
-    {:getter-doc "Returns the blob to copy, as a {@link BlobId}.",
-     :setter-doc
-       "Sets the blob to copy given a {@link BlobId}.\n\n@return the builder"}
+   [:source {:doc "Returns the blob to copy, as a `BlobId`."}
     :gcp.storage/BlobId]
-   [:sourceOptions
-    {:optional true,
-     :getter-doc "Returns blob's source options.",
-     :setter-doc "Sets blob's source options.\n\n@return the builder"}
+   [:sourceOptions {:optional true, :doc "Returns blob's source options."}
     [:ref :gcp.storage/Storage.BlobSourceOption]]
    [:target
-    {:getter-doc "Returns the {@link BlobInfo} for the target blob.",
-     :setter-doc
-       "Sets the copy target and target options. {@code target} parameter is used to override\nsource blob information (e.g. {@code contentType}, {@code contentLanguage}). Target blob\ninformation is set exactly to {@code target}, no information is inherited from the source\nblob.\n\n@return the builder"}
+    {:doc
+       "Sets the copy target and target options. `target` parameter is used to override\nsource blob information (e.g. `contentType`, `contentLanguage`). Target blob\ninformation is set exactly to `target`, no information is inherited from the source\nblob."}
     [:or :gcp.storage/BlobInfo :gcp.storage/BlobId]]
    [:targetOptions
     {:optional true,
-     :getter-doc "Returns blob's target options.",
+     :doc "Returns blob's target options.",
      :setter-doc
-       "Sets the copy target and target options. {@code target} parameter is used to override\nsource blob information (e.g. {@code contentType}, {@code contentLanguage}). Target blob\ninformation is set exactly to {@code target}, no information is inherited from the source\nblob.\n\n@return the builder"}
+       "Sets the copy target and target options. `target` parameter is used to override\nsource blob information (e.g. `contentType`, `contentLanguage`). Target blob\ninformation is set exactly to `target`, no information is inherited from the source\nblob."}
     [:ref :gcp.storage/Storage.BlobTargetOption]]])
 
 (defn ^Storage$MoveBlobRequest MoveBlobRequest-from-edn
@@ -2006,14 +2013,14 @@
   [:map
    {:closed true,
     :doc
-      "A class to contain all information needed for a Google Cloud Storage Object Move.\n\n@since 2.48.0\n@see Storage#moveBlob(MoveBlobRequest)",
+      "A class to contain all information needed for a Google Cloud Storage Object Move.\n\n@since 2.48.0",
     :gcp/category :nested/accessor-with-builder,
     :gcp/key :gcp.storage/Storage.MoveBlobRequest}
-   [:source {:optional true, :setter-doc nil} :gcp.storage/BlobId]
-   [:sourceOptions {:optional true, :setter-doc nil}
+   [:source {:optional true} :gcp.storage/BlobId]
+   [:sourceOptions {:optional true}
     [:ref :gcp.storage/Storage.BlobSourceOption]]
-   [:target {:optional true, :setter-doc nil} :gcp.storage/BlobId]
-   [:targetOptions {:optional true, :setter-doc nil}
+   [:target {:optional true} :gcp.storage/BlobId]
+   [:targetOptions {:optional true}
     [:ref :gcp.storage/Storage.BlobTargetOption]]])
 
 (global/include-registry!

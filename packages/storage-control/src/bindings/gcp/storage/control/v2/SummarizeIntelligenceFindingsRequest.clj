@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.SummarizeIntelligenceFindingsRequest
   {:doc
-     "<pre>\nRequest message to summarize the intelligence findings for the specified\nscope (organization, folder or project).\n</pre>\n\nProtobuf type {@code google.storage.control.v2.SummarizeIntelligenceFindingsRequest}"
+     "Request message to summarize the intelligence findings for the specified\nscope (organization, folder or project).\n\nProtobuf type `google.storage.control.v2.SummarizeIntelligenceFindingsRequest`"
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.SummarizeIntelligenceFindingsRequest"
    :gcp.dev/certification
-     {:base-seed 1798637270199
+     {:base-seed 1798842901372
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637270199 :standard 1798637270200 :stress 1798637270201}
+        {:smoke 1798842901372 :standard 1798842901373 :stress 1798842901374}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:50.205271542Z"}}
+      :timestamp "2027-01-01T22:35:01.379012150Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -26,7 +26,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe list of resource scopes.\n</pre>\n\nProtobuf enum {@code\ngoogle.storage.control.v2.SummarizeIntelligenceFindingsRequest.ResourceScope}",
+      "The list of resource scopes.\n\nProtobuf enum `google.storage.control.v2.SummarizeIntelligenceFindingsRequest.ResourceScope`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/SummarizeIntelligenceFindingsRequest.ResourceScope}
@@ -74,42 +74,32 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message to summarize the intelligence findings for the specified\nscope (organization, folder or project).\n</pre>\n\nProtobuf type {@code google.storage.control.v2.SummarizeIntelligenceFindingsRequest}",
+      "Request message to summarize the intelligence findings for the specified\nscope (organization, folder or project).\n\nProtobuf type `google.storage.control.v2.SummarizeIntelligenceFindingsRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/SummarizeIntelligenceFindingsRequest}
    [:filter
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The filter expression, following AIP-160.\nSupports filtering by FindingType.\n</pre>\n\n<code>string filter = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The filter.",
-     :setter-doc
-       "<pre>\nOptional. The filter expression, following AIP-160.\nSupports filtering by FindingType.\n</pre>\n\n<code>string filter = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The filter to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The filter expression, following AIP-160.\nSupports filtering by FindingType.\n\n`string filter = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:pageSize
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The maximum number of findings to return.\n\nThe maximum value is `100`; values above `100` will be coerced to `100`.\nThe default value is `100`.\n</pre>\n\n<code>int32 page_size = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The pageSize.",
-     :setter-doc
-       "<pre>\nOptional. The maximum number of findings to return.\n\nThe maximum value is `100`; values above `100` will be coerced to `100`.\nThe default value is `100`.\n</pre>\n\n<code>int32 page_size = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The pageSize to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The maximum number of findings to return.\n\nThe maximum value is `100`; values above `100` will be coerced to `100`.\nThe default value is `100`.\n\n`int32 page_size = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
     :i32]
    [:pageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. A page token, received from a previous\n`SummarizeIntelligenceFindings` call. Provide this to retrieve the\nsubsequent page.\n\nWhen paginating, all other parameters provided to\n`SummarizeIntelligenceFindings` must match the call that provided the page\ntoken.\n</pre>\n\n<code>string page_token = 5 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The pageToken.",
-     :setter-doc
-       "<pre>\nOptional. A page token, received from a previous\n`SummarizeIntelligenceFindings` call. Provide this to retrieve the\nsubsequent page.\n\nWhen paginating, all other parameters provided to\n`SummarizeIntelligenceFindings` must match the call that provided the page\ntoken.\n</pre>\n\n<code>string page_token = 5 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The pageToken to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. A page token, received from a previous\n`SummarizeIntelligenceFindings` call. Provide this to retrieve the\nsubsequent page.\n\nWhen paginating, all other parameters provided to\n`SummarizeIntelligenceFindings` must match the call that provided the page\ntoken.\n\n`string page_token = 5 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:parent
-    {:getter-doc
-       "<pre>\nRequired. The scope to summarize the findings for.\nFormat:\n- `organizations/{organization}/locations/{location}`\n- `folders/{folder}/locations/{location}`\n- `projects/{project}/locations/{location}`\n</pre>\n\n<code>string parent = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The parent.",
-     :setter-doc
-       "<pre>\nRequired. The scope to summarize the findings for.\nFormat:\n- `organizations/{organization}/locations/{location}`\n- `folders/{folder}/locations/{location}`\n- `projects/{project}/locations/{location}`\n</pre>\n\n<code>string parent = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The scope to summarize the findings for.\nFormat:\n- `organizations/{organization}/locations/{location}`\n- `folders/{folder}/locations/{location}`\n- `projects/{project}/locations/{location}`\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:resourceScope
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Determines the granularity of the findings\nwhen the `parent` is an organization or folder.\n\n- `PARENT` (or not set): A single summary is\nreturned for each insight type, aggregated across the entire `parent`\nscope.\n- `PROJECT`: A separate summary is returned for each\ninsight type for every project within the `parent` scope.\n\nThe only supported values are `PARENT` and `PROJECT`.\nIf no value is specified, the API behaviour defaults to the `PARENT`.\n</pre>\n\n<code>\n.google.storage.control.v2.SummarizeIntelligenceFindingsRequest.ResourceScope resource_scope = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The resourceScope.",
-     :setter-doc
-       "<pre>\nOptional. Determines the granularity of the findings\nwhen the `parent` is an organization or folder.\n\n- `PARENT` (or not set): A single summary is\nreturned for each insight type, aggregated across the entire `parent`\nscope.\n- `PROJECT`: A separate summary is returned for each\ninsight type for every project within the `parent` scope.\n\nThe only supported values are `PARENT` and `PROJECT`.\nIf no value is specified, the API behaviour defaults to the `PARENT`.\n</pre>\n\n<code>\n.google.storage.control.v2.SummarizeIntelligenceFindingsRequest.ResourceScope resource_scope = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The resourceScope to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Determines the granularity of the findings\nwhen the `parent` is an organization or folder.\n\n- `PARENT` (or not set): A single summary is\nreturned for each insight type, aggregated across the entire `parent`\nscope.\n- `PROJECT`: A separate summary is returned for each\ninsight type for every project within the `parent` scope.\n\nThe only supported values are `PARENT` and `PROJECT`.\nIf no value is specified, the API behaviour defaults to the `PARENT`.\n\n`.google.storage.control.v2.SummarizeIntelligenceFindingsRequest.ResourceScope resource_scope = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:enum {:closed true} "RESOURCE_SCOPE_UNSPECIFIED" "PARENT" "PROJECT"]]])
 
 (global/include-registry!

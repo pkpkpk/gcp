@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-admin.v1.CreateServiceAccountKeyRequest
   {:doc
-     "<pre>\nThe service account key create request.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.CreateServiceAccountKeyRequest}"
+     "The service account key create request.\n\nProtobuf type `google.iam.admin.v1.CreateServiceAccountKeyRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.CreateServiceAccountKeyRequest"
    :gcp.dev/certification
-     {:base-seed 1798637256462
+     {:base-seed 1798842870837
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798637256462 :standard 1798637256463 :stress 1798637256464}
+        {:smoke 1798842870837 :standard 1798842870838 :stress 1798842870839}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:36.467978339Z"}}
+      :timestamp "2027-01-01T22:34:30.843097968Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.iam.admin.v1 CreateServiceAccountKeyRequest
@@ -54,29 +54,23 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe service account key create request.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.CreateServiceAccountKeyRequest}",
+      "The service account key create request.\n\nProtobuf type `google.iam.admin.v1.CreateServiceAccountKeyRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.iam-admin.v1/CreateServiceAccountKeyRequest}
    [:keyAlgorithm
     {:optional true,
-     :getter-doc
-       "<pre>\nWhich type of key and algorithm to use for the key.\nThe default is currently a 2K RSA key.  However this may change in the\nfuture.\n</pre>\n\n<code>.google.iam.admin.v1.ServiceAccountKeyAlgorithm key_algorithm = 3;</code>\n\n@return The keyAlgorithm.",
-     :setter-doc
-       "<pre>\nWhich type of key and algorithm to use for the key.\nThe default is currently a 2K RSA key.  However this may change in the\nfuture.\n</pre>\n\n<code>.google.iam.admin.v1.ServiceAccountKeyAlgorithm key_algorithm = 3;</code>\n\n@param value The keyAlgorithm to set.\n@return This builder for chaining."}
+     :doc
+       "Which type of key and algorithm to use for the key.\nThe default is currently a 2K RSA key.  However this may change in the\nfuture.\n\n`.google.iam.admin.v1.ServiceAccountKeyAlgorithm key_algorithm = 3;`"}
     [:enum {:closed true} "KEY_ALG_UNSPECIFIED" "KEY_ALG_RSA_1024"
      "KEY_ALG_RSA_2048"]]
    [:name
-    {:getter-doc
-       "<pre>\nRequired. The resource name of the service account in the following format:\n`projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}`.\nUsing `-` as a wildcard for the `PROJECT_ID` will infer the project from\nthe account. The `ACCOUNT` value can be the `email` address or the\n`unique_id` of the service account.\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nRequired. The resource name of the service account in the following format:\n`projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}`.\nUsing `-` as a wildcard for the `PROJECT_ID` will infer the project from\nthe account. The `ACCOUNT` value can be the `email` address or the\n`unique_id` of the service account.\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The resource name of the service account in the following format:\n`projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}`.\nUsing `-` as a wildcard for the `PROJECT_ID` will infer the project from\nthe account. The `ACCOUNT` value can be the `email` address or the\n`unique_id` of the service account.\n\n`string name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:privateKeyType
     {:optional true,
-     :getter-doc
-       "<pre>\nThe output format of the private key. The default value is\n`TYPE_GOOGLE_CREDENTIALS_FILE`, which is the Google Credentials File\nformat.\n</pre>\n\n<code>.google.iam.admin.v1.ServiceAccountPrivateKeyType private_key_type = 2;</code>\n\n@return The privateKeyType.",
-     :setter-doc
-       "<pre>\nThe output format of the private key. The default value is\n`TYPE_GOOGLE_CREDENTIALS_FILE`, which is the Google Credentials File\nformat.\n</pre>\n\n<code>.google.iam.admin.v1.ServiceAccountPrivateKeyType private_key_type = 2;</code>\n\n@param value The privateKeyType to set.\n@return This builder for chaining."}
+     :doc
+       "The output format of the private key. The default value is\n`TYPE_GOOGLE_CREDENTIALS_FILE`, which is the Google Credentials File\nformat.\n\n`.google.iam.admin.v1.ServiceAccountPrivateKeyType private_key_type = 2;`"}
     [:enum {:closed true} "TYPE_UNSPECIFIED" "TYPE_PKCS12_FILE"
      "TYPE_GOOGLE_CREDENTIALS_FILE"]]])
 

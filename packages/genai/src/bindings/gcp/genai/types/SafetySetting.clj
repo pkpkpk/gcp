@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.SafetySetting"
    :gcp.dev/certification
-     {:base-seed 1798637225901
+     {:base-seed 1798842845325
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225901 :standard 1798637225902 :stress 1798637225903}
+        {:smoke 1798842845325 :standard 1798842845326 :stress 1798842845327}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.906338086Z"}}
+      :timestamp "2027-01-01T22:34:05.331181932Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HarmBlockMethod :as HarmBlockMethod]
             [gcp.genai.types.HarmBlockThreshold :as HarmBlockThreshold]
@@ -61,23 +61,18 @@
     :gcp/key :gcp.genai.types/SafetySetting}
    [:category
     {:optional true,
-     :getter-doc "Required. The harm category to be blocked.",
-     :setter-doc
-       "Setter for category.\n\n<p>category: Required. The harm category to be blocked."}
+     :doc
+       "Setter for category.\n\ncategory: Required. The harm category to be blocked."}
     :gcp.genai.types/HarmCategory]
    [:method
     {:optional true,
-     :getter-doc
-       "Optional. The method for blocking content. If not specified, the default behavior is to use the\nprobability score. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for method.\n\n<p>method: Optional. The method for blocking content. If not specified, the default behavior\nis to use the probability score. This field is not supported in Gemini API."}
+     :doc
+       "Setter for method.\n\nmethod: Optional. The method for blocking content. If not specified, the default behavior\nis to use the probability score. This field is not supported in Gemini API."}
     :gcp.genai.types/HarmBlockMethod]
    [:threshold
     {:optional true,
-     :getter-doc
-       "Required. The threshold for blocking content. If the harm probability exceeds this threshold,\nthe content will be blocked.",
-     :setter-doc
-       "Setter for threshold.\n\n<p>threshold: Required. The threshold for blocking content. If the harm probability exceeds\nthis threshold, the content will be blocked."}
+     :doc
+       "Setter for threshold.\n\nthreshold: Required. The threshold for blocking content. If the harm probability exceeds\nthis threshold, the content will be blocked."}
     :gcp.genai.types/HarmBlockThreshold]])
 
 (global/include-registry! "gcp.genai.types.SafetySetting"

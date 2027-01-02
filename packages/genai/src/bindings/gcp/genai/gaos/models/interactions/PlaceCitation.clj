@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.PlaceCitation
-  {:doc "PlaceCitation\n\n<p>A place citation annotation."
+  {:doc "PlaceCitation\n\nA place citation annotation."
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.PlaceCitation"
    :gcp.dev/certification
-     {:base-seed 1798637220507
+     {:base-seed 1798842838414
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220507 :standard 1798637220508 :stress 1798637220509}
+        {:smoke 1798842838414 :standard 1798842838415 :stress 1798842838416}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.515996215Z"}}
+      :timestamp "2027-01-01T22:33:58.426084332Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let mapv not= seq some->>
                    some? when])
@@ -73,41 +73,28 @@
 (def schema
   [:map
    {:closed true,
-    :doc "PlaceCitation\n\n<p>A place citation annotation.",
+    :doc "PlaceCitation\n\nA place citation annotation.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/PlaceCitation}
-   [:endIndex
-    {:optional true,
-     :getter-doc "End of the attributed segment, exclusive.",
-     :setter-doc "End of the attributed segment, exclusive."} :i32]
-   [:name
-    {:optional true,
-     :getter-doc "Title of the place.",
-     :setter-doc "Title of the place."} [:string {:min 1, :gen/max 1}]]
+   [:endIndex {:optional true, :doc "End of the attributed segment, exclusive."}
+    :i32]
+   [:name {:optional true, :doc "Title of the place."}
+    [:string {:min 1, :gen/max 1}]]
    [:placeId
-    {:optional true,
-     :getter-doc "The ID of the place, in `places/{place_id}` format.",
-     :setter-doc "The ID of the place, in `places/{place_id}` format."}
+    {:optional true, :doc "The ID of the place, in `places/{place_id}` format."}
     [:string {:min 1, :gen/max 1}]]
    [:reviewSnippets
     {:optional true,
-     :getter-doc
-       "Snippets of reviews that are used to generate answers about the\nfeatures of a given place in Google Maps.",
-     :setter-doc
+     :doc
        "Snippets of reviews that are used to generate answers about the\nfeatures of a given place in Google Maps."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.gaos.models.interactions/ReviewSnippet]]
    [:startIndex
     {:optional true,
-     :getter-doc
-       "Start of segment of the response that is attributed to this source.\n\n<p>Index indicates the start of the segment, measured in bytes.",
-     :setter-doc
-       "Start of segment of the response that is attributed to this source.\n\n<p>Index indicates the start of the segment, measured in bytes."}
+     :doc
+       "Start of segment of the response that is attributed to this source.\n\nIndex indicates the start of the segment, measured in bytes."}
     :i32] [:type {:read-only? true} [:= "place_citation"]]
-   [:url
-    {:optional true,
-     :getter-doc "URI reference of the place.",
-     :setter-doc "URI reference of the place."}
+   [:url {:optional true, :doc "URI reference of the place."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.gaos.models.interactions.PlaceCitation"

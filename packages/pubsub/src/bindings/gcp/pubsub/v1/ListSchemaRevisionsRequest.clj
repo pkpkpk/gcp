@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub.v1.ListSchemaRevisionsRequest
   {:doc
-     "<pre>\nRequest for the `ListSchemaRevisions` method.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.ListSchemaRevisionsRequest}"
+     "Request for the `ListSchemaRevisions` method.\n\nProtobuf type `google.pubsub.v1.ListSchemaRevisionsRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.ListSchemaRevisionsRequest"
    :gcp.dev/certification
-     {:base-seed 1798637204704
+     {:base-seed 1798842880471
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798637204704 :standard 1798637204705 :stress 1798637204706}
+        {:smoke 1798842880471 :standard 1798842880472 :stress 1798842880473}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:44.709649961Z"}}
+      :timestamp "2027-01-01T22:34:40.477470764Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -50,35 +50,27 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest for the `ListSchemaRevisions` method.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.ListSchemaRevisionsRequest}",
+      "Request for the `ListSchemaRevisions` method.\n\nProtobuf type `google.pubsub.v1.ListSchemaRevisionsRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.pubsub.v1/ListSchemaRevisionsRequest}
    [:name
-    {:getter-doc
-       "<pre>\nRequired. The name of the schema to list revisions for.\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nRequired. The name of the schema to list revisions for.\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The name of the schema to list revisions for.\n\n`string name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:pageSize
     {:optional true,
-     :getter-doc
-       "<pre>\nThe maximum number of revisions to return per page.\n</pre>\n\n<code>int32 page_size = 3;</code>\n\n@return The pageSize.",
-     :setter-doc
-       "<pre>\nThe maximum number of revisions to return per page.\n</pre>\n\n<code>int32 page_size = 3;</code>\n\n@param value The pageSize to set.\n@return This builder for chaining."}
+     :doc
+       "The maximum number of revisions to return per page.\n\n`int32 page_size = 3;`"}
     :i32]
    [:pageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nThe page token, received from a previous ListSchemaRevisions call.\nProvide this to retrieve the subsequent page.\n</pre>\n\n<code>string page_token = 4;</code>\n\n@return The pageToken.",
-     :setter-doc
-       "<pre>\nThe page token, received from a previous ListSchemaRevisions call.\nProvide this to retrieve the subsequent page.\n</pre>\n\n<code>string page_token = 4;</code>\n\n@param value The pageToken to set.\n@return This builder for chaining."}
+     :doc
+       "The page token, received from a previous ListSchemaRevisions call.\nProvide this to retrieve the subsequent page.\n\n`string page_token = 4;`"}
     [:string {:min 1, :gen/max 1}]]
    [:view
     {:optional true,
-     :getter-doc
-       "<pre>\nThe set of Schema fields to return in the response. If not set, returns\nSchemas with `name` and `type`, but not `definition`. Set to `FULL` to\nretrieve all fields.\n</pre>\n\n<code>.google.pubsub.v1.SchemaView view = 2;</code>\n\n@return The view.",
-     :setter-doc
-       "<pre>\nThe set of Schema fields to return in the response. If not set, returns\nSchemas with `name` and `type`, but not `definition`. Set to `FULL` to\nretrieve all fields.\n</pre>\n\n<code>.google.pubsub.v1.SchemaView view = 2;</code>\n\n@param value The view to set.\n@return This builder for chaining."}
+     :doc
+       "The set of Schema fields to return in the response. If not set, returns\nSchemas with `name` and `type`, but not `definition`. Set to `FULL` to\nretrieve all fields.\n\n`.google.pubsub.v1.SchemaView view = 2;`"}
     [:enum {:closed true} "SCHEMA_VIEW_UNSPECIFIED" "BASIC" "FULL"]]])
 
 (global/include-registry! "gcp.pubsub.v1.ListSchemaRevisionsRequest"

@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.DocumentStaticMediaProcessing
-  {:doc nil
-   :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
+  {:file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.DocumentStaticMediaProcessing"
    :gcp.dev/certification
-     {:base-seed 1798637238861
+     {:base-seed 1798842860100
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238861 :standard 1798637238862 :stress 1798637238863}
+        {:smoke 1798842860100 :standard 1798842860101 :stress 1798842860102}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.868369344Z"}}
+      :timestamp "2027-01-01T22:34:20.106641687Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.gaos.models.interactions.PageProcessingOptions :as
              PageProcessingOptions]
@@ -64,20 +63,15 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/DocumentStaticMediaProcessing}
    [:pageOptions
     {:optional true,
-     :getter-doc
-       "Processing options for paginated documents, such as PDFs, Office\ndocuments, and presentations.",
-     :setter-doc
+     :doc
        "Processing options for paginated documents, such as PDFs, Office\ndocuments, and presentations."}
     :gcp.genai.gaos.models.interactions/PageProcessingOptions]
    [:spreadsheetOptions
-    {:optional true,
-     :getter-doc "Processing options for spreadsheets.",
-     :setter-doc "Processing options for spreadsheets."}
+    {:optional true, :doc "Processing options for spreadsheets."}
     :gcp.genai.gaos.models.interactions/SpreadsheetProcessingOptions]
    [:type {:optional true, :read-only? true} [:string {:min 1, :gen/max 1}]]])
 

@@ -1,7 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.logging.Logging
-  {:doc nil
-   :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
+  {:file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.logging.Logging"
    :gcp.dev/certification
      {:base-seed 0
@@ -10,7 +9,7 @@
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :client
       :skipped true
-      :timestamp "2026-12-30T13:22:10.811843557Z"}}
+      :timestamp "2027-01-01T22:34:36.074633924Z"}}
   (:refer-clojure :only
                   [case conj defn fn int into-array nth reduce-kv reduced
                    simple-keyword?])
@@ -28,7 +27,6 @@
 (def ListOption$OptionType-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.logging/Logging.ListOption.OptionType} "PAGE_SIZE"
    "PAGE_TOKEN"])
@@ -79,7 +77,6 @@
 (def WriteOption$OptionType-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.logging/Logging.WriteOption.OptionType} "LOG_NAME" "RESOURCE"
    "LABELS" "LOG_DESTINATION" "AUTO_POPULATE_METADATA" "PARTIAL_SUCCESS"])
@@ -138,23 +135,23 @@
     [:logName
      {:optional true,
       :doc
-        "Returns an option to specify a default log name (see {@link\ncom.google.cloud.logging.LogEntry#getLogName() LogEntry#getLogName()}) for those log entries\nthat do not specify their own log name. Example: {@code syslog}."}
+        "Returns an option to specify a default log name (see `com.google.cloud.logging.LogEntry#getLogName() LogEntry#getLogName()`) for those log entries\nthat do not specify their own log name. Example: `syslog`."}
      [:string {:min 1, :gen/max 1}]]
     [:resource
      {:optional true,
       :doc
-        "Returns an option to specify a default monitored resource (see {@link\ncom.google.cloud.logging.LogEntry#getResource() LogEntry#getResource()}) for those log\nentries that do not specify their own resource."}
+        "Returns an option to specify a default monitored resource (see `com.google.cloud.logging.LogEntry#getResource() LogEntry#getResource()`) for those log\nentries that do not specify their own resource."}
      :gcp.foreign.com.google.cloud/MonitoredResource]
     [:labels
      {:optional true,
       :doc
-        "Sets an option to specify (key, value) pairs that are added to the {@link\ncom.google.cloud.logging.LogEntry#getLabels() LogEntry#getLabels()} of each log entry\nwritten, except when a log entry already has a value associated to the same key."}
+        "Sets an option to specify (key, value) pairs that are added to the `com.google.cloud.logging.LogEntry#getLabels() LogEntry#getLabels()` of each log entry\nwritten, except when a log entry already has a value associated to the same key."}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]
     [:destination
      {:optional true,
       :doc
-        "Returns an option to specify a log destination resource path (see {@link LogDestinationName}\nfor details)"}
+        "Returns an option to specify a log destination resource path (see `LogDestinationName`\nfor details)"}
      :gcp.logging/LogDestinationName]
     [:autoPopulateMetadata
      {:optional true,
@@ -164,7 +161,7 @@
     [:partialSuccess
      {:optional true,
       :doc
-        "Returns an option to set partialSuccess flag. See <a\nhref=\"https://cloud.google.com/logging/docs/reference/v2/rest/v2/entries/write#body.request_body.FIELDS.partial_success\">the\nAPI documentation</a> for more details."}
+        "Returns an option to set partialSuccess flag. See the API documentation (https://cloud.google.com/logging/docs/reference/v2/rest/v2/entries/write#body.request_body.FIELDS.partial_success) for more details."}
      :boolean]]])
 
 (def SortingField-schema
@@ -184,7 +181,6 @@
 (def EntryListOption$OptionType-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.logging/Logging.EntryListOption.OptionType} "ORDER_BY"
    "FILTER" "ORGANIZATION" "BILLINGACCOUNT" "FOLDER"])
@@ -251,13 +247,14 @@
     [:sortOrder
      {:optional true,
       :doc
-        "Returns an option to sort log entries. If not specified, log entries are sorted in ascending\n(most-recent last) order with respect to the {@link\ncom.google.cloud.logging.LogEntry#getTimestamp() LogEntry#getTimestamp()} value."}
+        "Returns an option to sort log entries. If not specified, log entries are sorted in ascending\n(most-recent last) order with respect to the `com.google.cloud.logging.LogEntry#getTimestamp() LogEntry#getTimestamp()` value."}
      [:tuple [:enum {:closed true} "TIMESTAMP"]
       [:enum {:closed true} "DESCENDING" "ASCENDING"]]]
     [:filter
      {:optional true,
       :doc
-        "Returns an option to specify a filter to the log entries to be listed.\n\n@see <a href= \"https://cloud.google.com/logging/docs/view/advanced_filters\">Advanced Logs\n    Filters</a>"}
+        "Returns an option to specify a filter to the log entries to be listed.",
+      :gcp/see ["https://cloud.google.com/logging/docs/view/advanced_filters"]}
      [:string {:min 1, :gen/max 1}]]
     [:organization
      {:optional true,
@@ -278,7 +275,6 @@
 (def TailOption$OptionType-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.logging/Logging.TailOption.OptionType} "FILTER" "BUFFERWINDOW"
    "PROJECT" "ORGANIZATION" "BILLINGACCOUNT" "FOLDER"])
@@ -327,12 +323,15 @@
     [:filter
      {:optional true,
       :doc
-        "Returns an option to specify a filter to the log entries to be tailed.\n\n@see <a href= \"https://cloud.google.com/logging/docs/view/advanced_filters\">Advanced Logs\n    Filters</a>"}
+        "Returns an option to specify a filter to the log entries to be tailed.",
+      :gcp/see ["https://cloud.google.com/logging/docs/view/advanced_filters"]}
      [:string {:min 1, :gen/max 1}]]
     [:bufferWindow
      {:optional true,
       :doc
-        "Returns an option to specify the amount of time to buffer log entries at the server before\nbeing returned to prevent out of order results due to late arriving log entries. Valid values\nare between 0-60000 ms. Default is 2000 ms.\n\n@see <a href=\n    \"https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.Duration\">Duration\n    format</a>"}
+        "Returns an option to specify the amount of time to buffer log entries at the server before\nbeing returned to prevent out of order results due to late arriving log entries. Valid values\nare between 0-60000 ms. Default is 2000 ms.",
+      :gcp/see
+        ["https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.Duration"]}
      [:string {:min 1, :gen/max 1}]]
     [:organization
      {:optional true,

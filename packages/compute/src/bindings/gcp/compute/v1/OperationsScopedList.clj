@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.OperationsScopedList
-  {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.OperationsScopedList}"
+  {:doc "Protobuf type `google.cloud.compute.v1.OperationsScopedList`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.OperationsScopedList"
    :gcp.dev/certification
-     {:base-seed 1798810107677
+     {:base-seed 1798842834864
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810107677 :standard 1798810107678 :stress 1798810107679}
+        {:smoke 1798842834864 :standard 1798842834865 :stress 1798842834866}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:27.721678859Z"}}
+      :timestamp "2027-01-01T22:33:54.917551023Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.compute.v1.Operation :as Operation]
             [gcp.compute.v1.Warning :as Warning]
@@ -47,23 +46,18 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.OperationsScopedList}",
+    :doc "Protobuf type `google.cloud.compute.v1.OperationsScopedList`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/OperationsScopedList}
    [:operations
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] A list of operations contained in this scope.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.Operation operations = 4184044;</code>",
-     :setter-doc
-       "<pre>\n[Output Only] A list of operations contained in this scope.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.Operation operations = 4184044;</code>"}
+     :doc
+       "[Output Only] A list of operations contained in this scope.\n\n`repeated .google.cloud.compute.v1.Operation operations = 4184044;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/Operation]]
    [:warning
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Informational warning which replaces the list of operations\nwhen the list is empty.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Warning warning = 50704284;</code>\n\n@return The warning.",
-     :setter-doc
-       "<pre>\n[Output Only] Informational warning which replaces the list of operations\nwhen the list is empty.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Warning warning = 50704284;</code>"}
+     :doc
+       "[Output Only] Informational warning which replaces the list of operations\nwhen the list is empty.\n\n`optional .google.cloud.compute.v1.Warning warning = 50704284;`"}
     :gcp.compute.v1/Warning]])
 
 (global/include-registry! "gcp.compute.v1.OperationsScopedList"

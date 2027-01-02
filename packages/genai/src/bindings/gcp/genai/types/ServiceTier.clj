@@ -4,13 +4,13 @@
    :file-git-sha "d4641e422c4dff90fc6a62cdbbe3e0d634b64740"
    :fqcn "com.google.genai.types.ServiceTier"
    :gcp.dev/certification
-     {:base-seed 1798637220247
+     {:base-seed 1798842838018
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220247 :standard 1798637220248 :stress 1798637220249}
+        {:smoke 1798842838018 :standard 1798842838019 :stress 1798842838020}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.250081245Z"}}
+      :timestamp "2027-01-01T22:33:58.021921194Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ServiceTier ServiceTier$Known]))

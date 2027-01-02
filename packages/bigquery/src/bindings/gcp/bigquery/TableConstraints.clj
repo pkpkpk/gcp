@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.TableConstraints
-  {:doc nil
-   :file-git-sha "90b1e1a8b33e2f0ceedc9cdba1410c0f0053f7e8"
+  {:file-git-sha "90b1e1a8b33e2f0ceedc9cdba1410c0f0053f7e8"
    :fqcn "com.google.cloud.bigquery.TableConstraints"
    :gcp.dev/certification
-     {:base-seed 1798637185812
+     {:base-seed 1798842808115
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637185812 :standard 1798637185813 :stress 1798637185814}
+        {:smoke 1798842808115 :standard 1798842808116 :stress 1798842808117}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:25.820200718Z"}}
+      :timestamp "2027-01-01T22:33:28.123356873Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.bigquery.ForeignKey :as ForeignKey]
             [gcp.bigquery.PrimaryKey :as PrimaryKey]
@@ -46,15 +45,14 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.bigquery/TableConstraints}
    [:foreignKeys
     {:optional true,
-     :setter-doc "The list of foreign keys for the table constraints. *"}
+     :doc "The list of foreign keys for the table constraints. *"}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/ForeignKey]]
    [:primaryKey
-    {:optional true, :setter-doc "The primary key for the table constraints. *"}
+    {:optional true, :doc "The primary key for the table constraints. *"}
     :gcp.bigquery/PrimaryKey]])
 
 (global/include-registry! "gcp.bigquery.TableConstraints"

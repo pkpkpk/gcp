@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.LogprobsResult"
    :gcp.dev/certification
-     {:base-seed 1798637230602
+     {:base-seed 1798842851087
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637230602 :standard 1798637230603 :stress 1798637230604}
+        {:smoke 1798842851087 :standard 1798842851088 :stress 1798842851089}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:10.643435109Z"}}
+      :timestamp "2027-01-01T22:34:11.129121412Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn float get let mapv seq some? when])
   (:require [gcp.genai.types.LogprobsResultCandidate :as
@@ -69,24 +69,18 @@
     :gcp/key :gcp.genai.types/LogprobsResult}
    [:chosenCandidates
     {:optional true,
-     :getter-doc
-       "A list of the chosen candidate tokens at each decoding step. The length of this list is equal\nto the total number of decoding steps. Note that the chosen candidate might not be in\n`top_candidates`.",
-     :setter-doc
-       "Setter for chosenCandidates.\n\n<p>chosenCandidates: A list of the chosen candidate tokens at each decoding step. The length\nof this list is equal to the total number of decoding steps. Note that the chosen candidate\nmight not be in `top_candidates`."}
+     :doc
+       "Setter for chosenCandidates.\n\nchosenCandidates: A list of the chosen candidate tokens at each decoding step. The length\nof this list is equal to the total number of decoding steps. Note that the chosen candidate\nmight not be in `top_candidates`."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/LogprobsResultCandidate]]
    [:logProbabilitySum
     {:optional true,
-     :getter-doc
-       "Sum of log probabilities for all tokens. This field is not supported in Gemini platform.",
-     :setter-doc
-       "Setter for logProbabilitySum.\n\n<p>logProbabilitySum: Sum of log probabilities for all tokens. This field is not supported in\nGemini platform."}
+     :doc
+       "Setter for logProbabilitySum.\n\nlogProbabilitySum: Sum of log probabilities for all tokens. This field is not supported in\nGemini platform."}
     :f32]
    [:topCandidates
     {:optional true,
-     :getter-doc
-       "A list of the top candidate tokens at each decoding step. The length of this list is equal to\nthe total number of decoding steps.",
-     :setter-doc
-       "Setter for topCandidates.\n\n<p>topCandidates: A list of the top candidate tokens at each decoding step. The length of\nthis list is equal to the total number of decoding steps."}
+     :doc
+       "Setter for topCandidates.\n\ntopCandidates: A list of the top candidate tokens at each decoding step. The length of\nthis list is equal to the total number of decoding steps."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.types/LogprobsResultTopCandidates]]])
 

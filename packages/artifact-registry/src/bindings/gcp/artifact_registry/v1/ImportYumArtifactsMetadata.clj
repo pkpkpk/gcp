@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.ImportYumArtifactsMetadata
   {:doc
-     "<pre>\nThe operation metadata for importing artifacts.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ImportYumArtifactsMetadata}"
+     "The operation metadata for importing artifacts.\n\nProtobuf type `google.devtools.artifactregistry.v1.ImportYumArtifactsMetadata`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ImportYumArtifactsMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637253754
+     {:base-seed 1798842803131
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637253754 :standard 1798637253755 :stress 1798637253756}
+        {:smoke 1798842803131 :standard 1798842803132 :stress 1798842803133}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:33.756047848Z"}}
+      :timestamp "2027-01-01T22:33:23.134127930Z"}}
   (:refer-clojure :only [cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.devtools.artifactregistry.v1 ImportYumArtifactsMetadata
@@ -39,7 +39,7 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe operation metadata for importing artifacts.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ImportYumArtifactsMetadata}",
+      "The operation metadata for importing artifacts.\n\nProtobuf type `google.devtools.artifactregistry.v1.ImportYumArtifactsMetadata`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/ImportYumArtifactsMetadata}])
 

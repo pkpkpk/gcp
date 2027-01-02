@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.DocumentProcessing
   {:doc
-     "DocumentProcessing\n\n<p>How the model processes this document for understanding."
+     "DocumentProcessing\n\nHow the model processes this document for understanding."
    :file-git-sha "80058fb2628f9767221b35433aff585e2a98685e"
    :fqcn "com.google.genai.gaos.models.interactions.DocumentProcessing"
    :gcp.dev/certification
-     {:base-seed 1798637238945
+     {:base-seed 1798842860221
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238945 :standard 1798637238946 :stress 1798637238947}
+        {:smoke 1798842860221 :standard 1798842860222 :stress 1798842860223}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.961122889Z"}}
+      :timestamp "2027-01-01T22:34:20.236987123Z"}}
   (:refer-clojure :only
                   [and cond contains? declare defn ex-info get let map? when])
   (:require [gcp.genai.gaos.models.interactions.DocumentMediaProcessing :as
@@ -83,7 +83,7 @@
   [:or
    {:closed true,
     :doc
-      "DocumentProcessing\n\n<p>How the model processes this document for understanding.",
+      "DocumentProcessing\n\nHow the model processes this document for understanding.",
     :gcp/category :static-factory,
     :gcp/key :gcp.genai.gaos.models.interactions/DocumentProcessing}
    :gcp.genai.gaos.models.interactions/DocumentMediaProcessing

@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.TunedModelInfo"
    :gcp.dev/certification
-     {:base-seed 1798637241656
+     {:base-seed 1798842863586
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637241656 :standard 1798637241657 :stress 1798637241658}
+        {:smoke 1798842863586 :standard 1798842863587 :stress 1798842863588}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:21.661472820Z"}}
+      :timestamp "2027-01-01T22:34:23.592215923Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get instance? let some? when])
   (:require [gcp.global :as global])
@@ -63,21 +63,18 @@
     :gcp/key :gcp.genai.types/TunedModelInfo}
    [:baseModel
     {:optional true,
-     :getter-doc "ID of the base model that you want to tune.",
-     :setter-doc
-       "Setter for baseModel.\n\n<p>baseModel: ID of the base model that you want to tune."}
+     :doc
+       "Setter for baseModel.\n\nbaseModel: ID of the base model that you want to tune."}
     [:string {:min 1, :gen/max 1}]]
    [:createTime
     {:optional true,
-     :getter-doc "Date and time when the base model was created.",
-     :setter-doc
-       "Setter for createTime.\n\n<p>createTime: Date and time when the base model was created."}
+     :doc
+       "Setter for createTime.\n\ncreateTime: Date and time when the base model was created."}
     :inst]
    [:updateTime
     {:optional true,
-     :getter-doc "Date and time when the base model was last updated.",
-     :setter-doc
-       "Setter for updateTime.\n\n<p>updateTime: Date and time when the base model was last updated."}
+     :doc
+       "Setter for updateTime.\n\nupdateTime: Date and time when the base model was last updated."}
     :inst]])
 
 (global/include-registry! "gcp.genai.types.TunedModelInfo"

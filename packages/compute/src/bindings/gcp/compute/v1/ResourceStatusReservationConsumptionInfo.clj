@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.ResourceStatusReservationConsumptionInfo
   {:doc
-     "<pre>\nReservation consumption information that the instance is consuming from.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ResourceStatusReservationConsumptionInfo}"
+     "Reservation consumption information that the instance is consuming from.\n\nProtobuf type `google.cloud.compute.v1.ResourceStatusReservationConsumptionInfo`"
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.cloud.compute.v1.ResourceStatusReservationConsumptionInfo"
    :gcp.dev/certification
-     {:base-seed 1798810096883
+     {:base-seed 1798842823051
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810096883 :standard 1798810096884 :stress 1798810096885}
+        {:smoke 1798842823051 :standard 1798842823052 :stress 1798842823053}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:16.887397087Z"}}
+      :timestamp "2027-01-01T22:33:43.055856934Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 ResourceStatusReservationConsumptionInfo
@@ -56,26 +56,26 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nReservation consumption information that the instance is consuming from.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ResourceStatusReservationConsumptionInfo}",
+      "Reservation consumption information that the instance is consuming from.\n\nProtobuf type `google.cloud.compute.v1.ResourceStatusReservationConsumptionInfo`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/ResourceStatusReservationConsumptionInfo}
    [:consumedReservation
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] The full resource name of the reservation that this\ninstance is consuming from.\n</pre>\n\n<code>optional string consumed_reservation = 318474741;</code>\n\n@return The consumedReservation."}
+     :doc
+       "Output only. [Output Only] The full resource name of the reservation that this\ninstance is consuming from.\n\n`optional string consumed_reservation = 318474741;`"}
     [:string {:gen/max 1}]]
    [:consumedReservationBlock
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] The full resource name of the reservation block that this\ninstance is consuming from.\n</pre>\n\n<code>optional string consumed_reservation_block = 142321091;</code>\n\n@return The consumedReservationBlock."}
+     :doc
+       "Output only. [Output Only] The full resource name of the reservation block that this\ninstance is consuming from.\n\n`optional string consumed_reservation_block = 142321091;`"}
     [:string {:gen/max 1}]]
    [:consumedReservationSubBlock
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] The full resource name of the reservation sub-block that\nthis instance is consuming from.\n</pre>\n\n<code>optional string consumed_reservation_sub_block = 461540356;</code>\n\n@return The consumedReservationSubBlock."}
+     :doc
+       "Output only. [Output Only] The full resource name of the reservation sub-block that\nthis instance is consuming from.\n\n`optional string consumed_reservation_sub_block = 461540356;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry!

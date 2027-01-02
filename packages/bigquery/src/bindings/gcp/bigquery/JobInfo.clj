@@ -1,17 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.JobInfo
   {:doc
-     "Google BigQuery Job information. Jobs are objects that manage asynchronous tasks such as running\nqueries, loading data, and exporting data. Use {@link CopyJobConfiguration} for a job that copies\nan existing table. Use {@link ExtractJobConfiguration} for a job that exports a table to Google\nCloud Storage. Use {@link LoadJobConfiguration} for a job that loads data from Google Cloud\nStorage into a table. Use {@link QueryJobConfiguration} for a job that runs a query.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job\">Job</a>"
+     "Google BigQuery Job information. Jobs are objects that manage asynchronous tasks such as running\nqueries, loading data, and exporting data. Use `CopyJobConfiguration` for a job that copies\nan existing table. Use `ExtractJobConfiguration` for a job that exports a table to Google\nCloud Storage. Use `LoadJobConfiguration` for a job that loads data from Google Cloud\nStorage into a table. Use `QueryJobConfiguration` for a job that runs a query."
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.JobInfo"
    :gcp.dev/certification
-     {:base-seed 1798637191531
+     {:base-seed 1798842814464
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637191531 :standard 1798637191532 :stress 1798637191533}
+        {:smoke 1798842814464 :standard 1798842814465 :stress 1798842814466}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:34.060945961Z"}}
+      :timestamp "2027-01-01T22:33:37.188421344Z"}
+   :gcp/see ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job"]}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.bigquery.JobConfiguration :as JobConfiguration]
@@ -97,47 +98,47 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery Job information. Jobs are objects that manage asynchronous tasks such as running\nqueries, loading data, and exporting data. Use {@link CopyJobConfiguration} for a job that copies\nan existing table. Use {@link ExtractJobConfiguration} for a job that exports a table to Google\nCloud Storage. Use {@link LoadJobConfiguration} for a job that loads data from Google Cloud\nStorage into a table. Use {@link QueryJobConfiguration} for a job that runs a query.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job\">Job</a>",
+      "Google BigQuery Job information. Jobs are objects that manage asynchronous tasks such as running\nqueries, loading data, and exporting data. Use `CopyJobConfiguration` for a job that copies\nan existing table. Use `ExtractJobConfiguration` for a job that exports a table to Google\nCloud Storage. Use `LoadJobConfiguration` for a job that loads data from Google Cloud\nStorage into a table. Use `QueryJobConfiguration` for a job that runs a query.",
     :gcp/category :accessor-with-builder,
-    :gcp/key :gcp.bigquery/JobInfo}
-   [:configuration {:getter-doc "Returns the job's configuration."}
+    :gcp/key :gcp.bigquery/JobInfo,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job"]}
+   [:configuration {:doc "Returns the job's configuration."}
     :gcp.bigquery/JobConfiguration]
    [:etag
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the hash of the job resource."}
+     :doc "Returns the hash of the job resource."}
     [:string {:min 1, :gen/max 1}]]
    [:generatedId
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the service-generated id for the job."}
+     :doc "Returns the service-generated id for the job."}
     [:string {:min 1, :gen/max 1}]]
-   [:jobId
-    {:optional true,
-     :getter-doc "Returns the job identity.",
-     :setter-doc "Sets the job identity."} :gcp.bigquery/JobId]
+   [:jobId {:optional true, :doc "Returns the job identity."}
+    :gcp.bigquery/JobId]
    [:selfLink
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns an URL that can be used to access the resource again. The returned URL can be used for\nGET requests."}
     [:string {:min 1, :gen/max 1}]]
    [:statistics
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns information about the job, including starting time and ending time of the job."}
     :gcp.bigquery/JobStatistics]
    [:status
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns the status of this job. Examine this value when polling an asynchronous job to see if\nthe job is complete."}
     :gcp.bigquery/JobStatus]
    [:userEmail
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the email address of the user who ran the job."}
+     :doc "Returns the email address of the user who ran the job."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry!

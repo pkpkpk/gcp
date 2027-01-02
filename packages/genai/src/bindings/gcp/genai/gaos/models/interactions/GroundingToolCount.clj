@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.GroundingToolCount
-  {:doc "GroundingToolCount\n\n<p>The number of grounding tool counts."
+  {:doc "GroundingToolCount\n\nThe number of grounding tool counts."
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.GroundingToolCount"
    :gcp.dev/certification
-     {:base-seed 1798637229506
+     {:base-seed 1798842849646
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637229506 :standard 1798637229507 :stress 1798637229508}
+        {:smoke 1798842849646 :standard 1798842849647 :stress 1798842849648}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:09.509838183Z"}}
+      :timestamp "2027-01-01T22:34:09.651280049Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.gaos.models.interactions.GroundingToolCountType :as
              GroundingToolCountType]
@@ -50,17 +50,12 @@
 (def schema
   [:map
    {:closed true,
-    :doc "GroundingToolCount\n\n<p>The number of grounding tool counts.",
+    :doc "GroundingToolCount\n\nThe number of grounding tool counts.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/GroundingToolCount}
-   [:count
-    {:optional true,
-     :getter-doc "The number of grounding tool counts.",
-     :setter-doc "The number of grounding tool counts."} :i32]
+   [:count {:optional true, :doc "The number of grounding tool counts."} :i32]
    [:type
-    {:optional true,
-     :getter-doc "The grounding tool type associated with the count.",
-     :setter-doc "The grounding tool type associated with the count."}
+    {:optional true, :doc "The grounding tool type associated with the count."}
     :gcp.genai.gaos.models.interactions/GroundingToolCountType]])
 
 (global/include-registry!

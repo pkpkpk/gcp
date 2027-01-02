@@ -1,17 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.ExternalTableDefinition
   {:doc
-     "Google BigQuery external table definition. BigQuery's external tables are tables whose data\nreside outside of BigQuery but can be queried as normal BigQuery tables. External tables are\nexperimental and might be subject to change or removed.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/external-data-sources\">Federated Data\n    Sources </a>"
+     "Google BigQuery external table definition. BigQuery's external tables are tables whose data\nreside outside of BigQuery but can be queried as normal BigQuery tables. External tables are\nexperimental and might be subject to change or removed."
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ExternalTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1798637183061
+     {:base-seed 1798842804978
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637183061 :standard 1798637183062 :stress 1798637183063}
+        {:smoke 1798842804978 :standard 1798842804979 :stress 1798842804980}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:23.549541733Z"}}
+      :timestamp "2027-01-01T22:33:25.492230558Z"}
+   :gcp/see ["https://docs.cloud.google.com/bigquery/docs/external-data-sources"]}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= seq some->> some?
                    when])
@@ -28,7 +29,6 @@
 (def SourceColumnMatch-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/string-enum,
     :gcp/key :gcp.bigquery/ExternalTableDefinition.SourceColumnMatch} "POSITION"
    "NAME"])
@@ -153,138 +153,140 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery external table definition. BigQuery's external tables are tables whose data\nreside outside of BigQuery but can be queried as normal BigQuery tables. External tables are\nexperimental and might be subject to change or removed.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/external-data-sources\">Federated Data\n    Sources </a>",
+      "Google BigQuery external table definition. BigQuery's external tables are tables whose data\nreside outside of BigQuery but can be queried as normal BigQuery tables. External tables are\nexperimental and might be subject to change or removed.",
     :gcp/category :variant-accessor,
-    :gcp/key :gcp.bigquery/ExternalTableDefinition} [:type [:= "EXTERNAL"]]
+    :gcp/key :gcp.bigquery/ExternalTableDefinition,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/external-data-sources"]}
+   [:type [:= "EXTERNAL"]]
    [:autodetect
     {:optional true,
-     :getter-doc
+     :doc
        "[Experimental] Returns whether automatic detection of schema and format options should be\nperformed.",
      :setter-doc
        "[Experimental] Sets detection of schema and format options automatically. Any option\nspecified explicitly will be honored."}
     :boolean]
    [:compression
     {:optional true,
-     :getter-doc
-       "Returns the compression type of the data source.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.compression\">\n    Compression</a>",
-     :setter-doc
-       "Sets compression type of the data source. By default no compression is assumed.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.compression\">\n    Compression</a>"}
+     :doc
+       "Sets compression type of the data source. By default no compression is assumed.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.compression"]}
     [:string {:min 1, :gen/max 1}]]
    [:connectionId
     {:optional true,
-     :getter-doc
-       "Returns the connection ID used to connect to external data source.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.connection_id\">\n    ConnectionId</a>",
-     :setter-doc
-       "[Optional, Trusted Tester] connectionId for external data source. The value may be {@code\nnull}."}
+     :doc
+       "[Optional, Trusted Tester] connectionId for external data source. The value may be `null`.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.connection_id"]}
     [:string {:min 1, :gen/max 1}]]
    [:dateFormat
     {:optional true,
-     :getter-doc "Returns the format used to parse DATE values.",
-     :setter-doc
+     :doc
        "Format used to parse DATE values. Supports C-style and SQL-style values."}
     [:string {:min 1, :gen/max 1}]]
    [:datetimeFormat
     {:optional true,
-     :getter-doc "Returns the format used to parse DATETIME values.",
-     :setter-doc
+     :doc
        "Format used to parse DATETIME values. Supports C-style and SQL-style values."}
     [:string {:min 1, :gen/max 1}]]
    [:decimalTargetTypes
     {:optional true,
-     :setter-doc
-       "Defines the list of possible SQL data types to which the source decimal values are converted.\nThis list and the precision and the scale parameters of the decimal field determine the\ntarget type. In the order of NUMERIC, BIGNUMERIC, and STRING, a type is picked if it is in\nthe specified list and if it supports the precision and the scale. STRING supports all\nprecision and scale values.\n\n@param decimalTargetTypes decimalTargetType or {@code null} for none"}
+     :doc
+       "Defines the list of possible SQL data types to which the source decimal values are converted.\nThis list and the precision and the scale parameters of the decimal field determine the\ntarget type. In the order of NUMERIC, BIGNUMERIC, and STRING, a type is picked if it is in\nthe specified list and if it supports the precision and the scale. STRING supports all\nprecision and scale values."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:fileSetSpecType
     {:optional true,
-     :setter-doc
+     :doc
        "Defines how to interpret files denoted by URIs. By default the files are assumed to be data\nfiles (this can be specified explicitly via FILE_SET_SPEC_TYPE_FILE_SYSTEM_MATCH). A second\noption is \"FILE_SET_SPEC_TYPE_NEW_LINE_DELIMITED_MANIFEST\" which interprets each file as a\nmanifest file, where each line is a reference to a file."}
     [:string {:min 1, :gen/max 1}]]
    [:formatOptions
-    {:getter-doc
-       "Returns the source format, and possibly some parsing options, of the external data. Supported\nformats are {@code CSV} and {@code NEWLINE_DELIMITED_JSON}."}
+    {:doc
+       "Returns the source format, and possibly some parsing options, of the external data. Supported\nformats are `CSV` and `NEWLINE_DELIMITED_JSON`."}
     :gcp.bigquery/FormatOptions]
    [:hivePartitioningOptions
     {:optional true,
-     :getter-doc
-       "[Experimental] Returns the HivePartitioningOptions when the data layout follows Hive\npartitioning convention",
-     :setter-doc "Sets the table Hive partitioning options."}
+     :doc
+       "[Experimental] Returns the HivePartitioningOptions when the data layout follows Hive\npartitioning convention"}
     :gcp.bigquery/HivePartitioningOptions]
    [:ignoreUnknownValues
     {:optional true,
-     :getter-doc
-       "Returns whether BigQuery should allow extra values that are not represented in the table\nschema. If true, the extra values are ignored. If false, records with extra columns are treated\nas bad records, and if there are too many bad records, an invalid error is returned in the job\nresult. The default value is false. The value of {@link #getFormatOptions getFormatOptions()}\ndetermines what BigQuery treats as an extra value.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.ignore_unknown_values\">\n    Ignore Unknown Values</a>",
+     :doc
+       "Returns whether BigQuery should allow extra values that are not represented in the table\nschema. If true, the extra values are ignored. If false, records with extra columns are treated\nas bad records, and if there are too many bad records, an invalid error is returned in the job\nresult. The default value is false. The value of `#getFormatOptions getFormatOptions()`\ndetermines what BigQuery treats as an extra value.",
      :setter-doc
-       "Sets whether BigQuery should allow extra values that are not represented in the table schema.\nIf true, the extra values are ignored. If false, records with extra columns are treated as\nbad records, and if there are too many bad records, an invalid error is returned in the job\nresult. The default value is false. The value set with {@link\n#setFormatOptions(FormatOptions)} property determines what BigQuery treats as an extra value.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.ignore_unknown_values\">\n    Ignore Unknown Values</a>"}
+       "Sets whether BigQuery should allow extra values that are not represented in the table schema.\nIf true, the extra values are ignored. If false, records with extra columns are treated as\nbad records, and if there are too many bad records, an invalid error is returned in the job\nresult. The default value is false. The value set with `#setFormatOptions(FormatOptions)` property determines what BigQuery treats as an extra value.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.ignore_unknown_values"]}
     :boolean]
    [:maxBadRecords
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the maximum number of bad records that BigQuery can ignore when reading data. If the\nnumber of bad records exceeds this value, an invalid error is returned in the job result.",
      :setter-doc
        "Sets the maximum number of bad records that BigQuery can ignore when reading data. If the\nnumber of bad records exceeds this value, an invalid error is returned in the job result. The\ndefault value is 0, which requires that all records are valid."}
     :i32]
    [:maxStaleness
     {:optional true,
-     :getter-doc
-       "Returns the maximum staleness of data that could be returned when the table is queried.\nStaleness encoded as a string encoding of sql IntervalValue type.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#Table.FIELDS.max_staleness\">\n    MaxStaleness</a>",
+     :doc
+       "Returns the maximum staleness of data that could be returned when the table is queried.\nStaleness encoded as a string encoding of sql IntervalValue type.",
      :setter-doc
-       "[Optional] Metadata Cache Mode for the table. Set this to enable caching of metadata from\nexternal data source.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#Table.FIELDS.max_staleness\">\n    MaxStaleness</a>"}
+       "[Optional] Metadata Cache Mode for the table. Set this to enable caching of metadata from\nexternal data source.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#Table.FIELDS.max_staleness"]}
     [:string {:min 1, :gen/max 1}]]
    [:metadataCacheMode
     {:optional true,
-     :getter-doc
-       "Returns the metadata cache mode.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#metadatacachemode\">\n    MetadataCacheMode</a>",
-     :setter-doc
-       "[Optional] Metadata Cache Mode for the table. Set this to enable caching of metadata from\nexternal data source.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#metadatacachemode\">\n    MetadataCacheMode</a>"}
+     :doc
+       "[Optional] Metadata Cache Mode for the table. Set this to enable caching of metadata from\nexternal data source.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#metadatacachemode"]}
     [:string {:min 1, :gen/max 1}]]
    [:nullMarkers
     {:optional true,
-     :getter-doc
-       "Returns a list of strings represented as SQL NULL value in a CSV file.",
-     :setter-doc
+     :doc
        "A list of strings represented as SQL NULL value in a CSV file. null_marker and null_markers\ncan't be set at the same time. If null_marker is set, null_markers has to be not set. If\nnull_markers is set, null_marker has to be not set. If both null_marker and null_markers are\nset at the same time, a user error would be thrown. Any strings listed in null_markers,\nincluding empty string would be interpreted as SQL NULL. This applies to all column types."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:objectMetadata
     {:optional true,
-     :getter-doc
-       "Returns the object metadata.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.object_metadata\">\n    ObjectMetadata</a>"}
+     :doc "Returns the object metadata.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#ExternalDataConfiguration.FIELDS.object_metadata"]}
     [:string {:min 1, :gen/max 1}]]
    [:referenceFileSchemaUri
     {:optional true,
-     :setter-doc
-       "When creating an external table, the user can provide a reference file with the table schema.\nThis is enabled for the following formats: AVRO, PARQUET, ORC.\n\n@param referenceFileSchemaUri or {@code null} for none"}
+     :doc
+       "When creating an external table, the user can provide a reference file with the table schema.\nThis is enabled for the following formats: AVRO, PARQUET, ORC."}
     [:string {:min 1, :gen/max 1}]]
-   [:schema {:getter-doc "Returns the table's schema."} :gcp.bigquery/Schema]
+   [:schema {:doc "Returns the table's schema."} :gcp.bigquery/Schema]
    [:sourceColumnMatch
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the strategy used to match loaded columns to the schema, either POSITION or NAME.",
      :setter-doc
        "Controls the strategy used to match loaded columns to the schema. If not set, a sensible\ndefault is chosen based on how the schema is provided. If autodetect is used, then columns\nare matched by name. Otherwise, columns are matched by position. This is done to keep the\nbehavior backward-compatible. Acceptable values are: POSITION - matches by position. This\nassumes that the columns are ordered the same way as the schema. NAME - matches by name. This\nreads the header row as column names and reorders columns to match the field names in the\nschema."}
     [:enum {:closed true} "POSITION" "NAME"]]
    [:sourceUris
-    {:getter-doc
-       "Returns the fully-qualified URIs that point to your data in Google Cloud Storage. Each URI can\ncontain one '*' wildcard character that must come after the bucket's name. Size limits related\nto load jobs apply to external data sources, plus an additional limit of 10 GB maximum size\nacross all URIs.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/quotas#external_tables\">Quota</a>"}
+    {:doc
+       "Returns the fully-qualified URIs that point to your data in Google Cloud Storage. Each URI can\ncontain one '*' wildcard character that must come after the bucket's name. Size limits related\nto load jobs apply to external data sources, plus an additional limit of 10 GB maximum size\nacross all URIs.",
+     :gcp/see ["https://docs.cloud.google.com/bigquery/quotas#external_tables"]}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:sourceUrisImmut {:optional true, :read-only? true}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:timeFormat
     {:optional true,
-     :getter-doc "Returns the format used to parse TIME values.",
-     :setter-doc
+     :doc
        "Format used to parse TIME values. Supports C-style and SQL-style values."}
     [:string {:min 1, :gen/max 1}]]
    [:timeZone
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the time zone used when parsing timestamp values that don't have specific time zone\ninformation.",
      :setter-doc
        "Time zone used when parsing timestamp values that do not have specific time zone information\n(e.g. 2024-04-20 12:34:56). The expected format is a IANA timezone string (e.g.\nAmerica/Los_Angeles)."}
     [:string {:min 1, :gen/max 1}]]
    [:timestampFormat
     {:optional true,
-     :getter-doc "Returns the format used to parse TIMESTAMP values.",
-     :setter-doc
+     :doc
        "Format used to parse TIMESTAMP values. Supports C-style and SQL-style values."}
     [:string {:min 1, :gen/max 1}]]])
 

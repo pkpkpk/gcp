@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.ListRevisionsResponse
   {:doc
-     "<pre>\nResponse message containing a list of Revisions.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.ListRevisionsResponse}"
+     "Response message containing a list of Revisions.\n\nProtobuf type `google.cloud.run.v2.ListRevisionsResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ListRevisionsResponse"
    :gcp.dev/certification
-     {:base-seed 1798637217047
+     {:base-seed 1798842892417
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637217047 :standard 1798637217048 :stress 1798637217049}
+        {:smoke 1798842892417 :standard 1798842892418 :stress 1798842892419}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:57.286384234Z"}}
+      :timestamp "2027-01-01T22:34:52.675095106Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -49,22 +49,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nResponse message containing a list of Revisions.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.ListRevisionsResponse}",
+      "Response message containing a list of Revisions.\n\nProtobuf type `google.cloud.run.v2.ListRevisionsResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/ListRevisionsResponse}
    [:nextPageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nA token indicating there are more items than page_size. Use it in the next\nListRevisions request to continue.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@return The nextPageToken.",
-     :setter-doc
-       "<pre>\nA token indicating there are more items than page_size. Use it in the next\nListRevisions request to continue.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@param value The nextPageToken to set.\n@return This builder for chaining."}
+     :doc
+       "A token indicating there are more items than page_size. Use it in the next\nListRevisions request to continue.\n\n`string next_page_token = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:revisions
     {:optional true,
-     :getter-doc
-       "<pre>\nThe resulting list of Revisions.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Revision revisions = 1;</code>",
-     :setter-doc
-       "<pre>\nThe resulting list of Revisions.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Revision revisions = 1;</code>"}
+     :doc
+       "The resulting list of Revisions.\n\n`repeated .google.cloud.run.v2.Revision revisions = 1;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/Revision]]])
 
 (global/include-registry! "gcp.run.v2.ListRevisionsResponse"

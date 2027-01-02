@@ -1,17 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.Acl
-  {:doc
-     "Access Control List for buckets or blobs.\n\n@see <a href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>"
+  {:doc "Access Control List for buckets or blobs."
    :file-git-sha "980810b5903cc2ca741088979ea2ed75ed9362f1"
    :fqcn "com.google.cloud.storage.Acl"
    :gcp.dev/certification
-     {:base-seed 1798637118982
+     {:base-seed 1798842896763
       :manifest "0e0fcd0d-ebed-578c-ba0a-092ef600a6af"
       :passed-stages
-        {:smoke 1798637118982 :standard 1798637118983 :stress 1798637118984}
+        {:smoke 1798842896763 :standard 1798842896764 :stress 1798842896765}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:25:18.992565410Z"}}
+      :timestamp "2027-01-01T22:34:56.775194841Z"}
+   :gcp/see
+     ["https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists"]}
   (:refer-clojure :only
                   [and assoc case cond cond-> contains? declare defn ex-info get
                    let not= some->> when])
@@ -44,14 +45,12 @@
 (def Role-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/string-enum,
     :gcp/key :gcp.storage/Acl.Role} "OWNER" "READER" "WRITER"])
 
 (def Entity$Type-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage/Acl.Entity.Type} "DOMAIN" "GROUP" "USER" "PROJECT"
    "UNKNOWN"])
@@ -154,7 +153,6 @@
 (def Project$ProjectRole-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/string-enum,
     :gcp/key :gcp.storage/Acl.Project.ProjectRole} "OWNERS" "EDITORS"
    "VIEWERS"])
@@ -202,7 +200,6 @@
 (def RawEntity-schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :nested/variant-read-only,
     :gcp/key :gcp.storage/Acl.RawEntity} [:type [:= "UNKNOWN"]]])
 
@@ -230,26 +227,23 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "Access Control List for buckets or blobs.\n\n@see <a href=\"https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists\">\n    About Access Control Lists</a>",
+    :doc "Access Control List for buckets or blobs.",
     :gcp/category :accessor-with-builder,
-    :gcp/key :gcp.storage/Acl}
-   [:entity {:getter-doc "Returns the entity for this ACL object."}
+    :gcp/key :gcp.storage/Acl,
+    :gcp/see
+      ["https://cloud.google.com/storage/docs/access-control#About-Access-Control-Lists"]}
+   [:entity {:doc "Returns the entity for this ACL object."}
     [:ref :gcp.storage/Acl.Entity]]
    [:etag
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns HTTP 1.1 Entity tag for the ACL entry.\n\n@see <a href=\"http://tools.ietf.org/html/rfc2616#section-3.11\">Entity Tags</a>"}
+     :doc "Returns HTTP 1.1 Entity tag for the ACL entry.",
+     :gcp/see ["http://tools.ietf.org/html/rfc2616#section-3.11"]}
     [:string {:min 1, :gen/max 1}]]
    [:id
-    {:optional true,
-     :read-only? true,
-     :getter-doc "Returns the ID of the ACL entry."}
+    {:optional true, :read-only? true, :doc "Returns the ID of the ACL entry."}
     [:string {:min 1, :gen/max 1}]]
-   [:role
-    {:getter-doc
-       "Returns the role associated to the entity in this ACL object."}
+   [:role {:doc "Returns the role associated to the entity in this ACL object."}
     [:enum {:closed true} "OWNER" "READER" "WRITER"]]])
 
 (global/include-registry! "gcp.storage.Acl"

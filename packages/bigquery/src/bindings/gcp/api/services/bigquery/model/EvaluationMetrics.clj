@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.api.services.bigquery.model.EvaluationMetrics
   {:doc
-     "Evaluation metrics of a model. These are either computed on all training data or just the eval\ndata based on whether eval data was used during training. These are not present for imported\nmodels.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc."
+     "Evaluation metrics of a model. These are either computed on all training data or just the eval\ndata based on whether eval data was used during training. These are not present for imported\nmodels.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc."
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.EvaluationMetrics"
    :gcp.dev/certification
-     {:base-seed 1798637194698
+     {:base-seed 1798842817968
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798637194698 :standard 1798637194699 :stress 1798637194700}
+        {:smoke 1798842817968 :standard 1798842817969 :stress 1798842817970}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:34.724592412Z"}}
+      :timestamp "2027-01-01T22:33:37.997071576Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require
     [gcp.api.services.bigquery.model.ArimaForecastingMetrics :as
@@ -106,54 +106,36 @@
   [:map
    {:closed true,
     :doc
-      "Evaluation metrics of a model. These are either computed on all training data or just the eval\ndata based on whether eval data was used during training. These are not present for imported\nmodels.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc.",
+      "Evaluation metrics of a model. These are either computed on all training data or just the eval\ndata based on whether eval data was used during training. These are not present for imported\nmodels.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc.",
     :gcp/category :mutable-pojo,
     :gcp/key :gcp.api.services.bigquery.model/EvaluationMetrics}
    [:arimaForecastingMetrics
-    {:getter-doc
-       "Populated for ARIMA models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Populated for ARIMA models.\n\n@param arimaForecastingMetrics arimaForecastingMetrics or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/ArimaForecastingMetrics]
+    {:optional true, :doc "Populated for ARIMA models."}
+    :gcp.api.services.bigquery.model/ArimaForecastingMetrics]
    [:binaryClassificationMetrics
-    {:getter-doc
-       "Populated for binary classification/classifier models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Populated for binary classification/classifier models.\n\n@param binaryClassificationMetrics binaryClassificationMetrics or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc "Populated for binary classification/classifier models."}
     :gcp.api.services.bigquery.model/BinaryClassificationMetrics]
-   [:clusteringMetrics
-    {:getter-doc
-       "Populated for clustering models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Populated for clustering models.\n\n@param clusteringMetrics clusteringMetrics or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/ClusteringMetrics]
+   [:clusteringMetrics {:optional true, :doc "Populated for clustering models."}
+    :gcp.api.services.bigquery.model/ClusteringMetrics]
    [:dimensionalityReductionMetrics
-    {:getter-doc
-       "Evaluation metrics when the model is a dimensionality reduction model, which currently includes\nPCA.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Evaluation metrics when the model is a dimensionality reduction model, which currently includes\nPCA.\n\n@param dimensionalityReductionMetrics dimensionalityReductionMetrics or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "Evaluation metrics when the model is a dimensionality reduction model, which currently includes\nPCA."}
     :gcp.api.services.bigquery.model/DimensionalityReductionMetrics]
    [:multiClassClassificationMetrics
-    {:getter-doc
-       "Populated for multi-class classification/classifier models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Populated for multi-class classification/classifier models.\n\n@param multiClassClassificationMetrics multiClassClassificationMetrics or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc "Populated for multi-class classification/classifier models."}
     :gcp.api.services.bigquery.model/MultiClassClassificationMetrics]
    [:rankingMetrics
-    {:getter-doc
-       "Populated for implicit feedback type matrix factorization models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Populated for implicit feedback type matrix factorization models.\n\n@param rankingMetrics rankingMetrics or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/RankingMetrics]
+    {:optional true,
+     :doc "Populated for implicit feedback type matrix factorization models."}
+    :gcp.api.services.bigquery.model/RankingMetrics]
    [:regressionMetrics
-    {:getter-doc
-       "Populated for regression models and explicit feedback type matrix factorization models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Populated for regression models and explicit feedback type matrix factorization models.\n\n@param regressionMetrics regressionMetrics or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/RegressionMetrics]])
+    {:optional true,
+     :doc
+       "Populated for regression models and explicit feedback type matrix factorization models."}
+    :gcp.api.services.bigquery.model/RegressionMetrics]])
 
 (global/include-registry! "gcp.api.services.bigquery.model.EvaluationMetrics"
                           {:gcp.api.services.bigquery.model/EvaluationMetrics

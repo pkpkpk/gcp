@@ -4,13 +4,13 @@
    :file-git-sha "621a58bf6a916536ccac3cdf1cf550a589ea9c40"
    :fqcn "com.google.cloud.bigquery.ExternalDatasetReference"
    :gcp.dev/certification
-     {:base-seed 1798637196365
+     {:base-seed 1798842820205
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637196365 :standard 1798637196366 :stress 1798637196367}
+        {:smoke 1798842820205 :standard 1798842820206 :stress 1798842820207}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:36.368944788Z"}}
+      :timestamp "2027-01-01T22:33:40.209751429Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -51,11 +51,11 @@
     :gcp/key :gcp.bigquery/ExternalDatasetReference}
    [:connection
     {:optional true,
-     :setter-doc
+     :doc
        "The connection id that is used to access the external_source. Format:\nprojects/{project_id}/locations/{location_id}/connections/{connection_id} *"}
     [:string {:min 1, :gen/max 1}]]
    [:externalSource
-    {:optional true, :setter-doc "External source that backs this dataset *"}
+    {:optional true, :doc "External source that backs this dataset *"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.bigquery.ExternalDatasetReference"

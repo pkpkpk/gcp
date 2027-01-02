@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ExternalApiElasticSearchParams"
    :gcp.dev/certification
-     {:base-seed 1798637219664
+     {:base-seed 1798842837237
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219664 :standard 1798637219665 :stress 1798637219666}
+        {:smoke 1798842837237 :standard 1798842837238 :stress 1798842837239}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.668510721Z"}}
+      :timestamp "2027-01-01T22:33:57.242323925Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ExternalApiElasticSearchParams
@@ -58,22 +58,17 @@
     :gcp/key :gcp.genai.types/ExternalApiElasticSearchParams}
    [:index
     {:optional true,
-     :getter-doc "The ElasticSearch index to use.",
-     :setter-doc
-       "Setter for index.\n\n<p>index: The ElasticSearch index to use."}
+     :doc "Setter for index.\n\nindex: The ElasticSearch index to use."}
     [:string {:min 1, :gen/max 1}]]
    [:numHits
     {:optional true,
-     :getter-doc
-       "Optional. Number of hits (chunks) to request. When specified, it is passed to Elasticsearch as\nthe `num_hits` param.",
-     :setter-doc
-       "Setter for numHits.\n\n<p>numHits: Optional. Number of hits (chunks) to request. When specified, it is passed to\nElasticsearch as the `num_hits` param."}
+     :doc
+       "Setter for numHits.\n\nnumHits: Optional. Number of hits (chunks) to request. When specified, it is passed to\nElasticsearch as the `num_hits` param."}
     :i32]
    [:searchTemplate
     {:optional true,
-     :getter-doc "The ElasticSearch search template to use.",
-     :setter-doc
-       "Setter for searchTemplate.\n\n<p>searchTemplate: The ElasticSearch search template to use."}
+     :doc
+       "Setter for searchTemplate.\n\nsearchTemplate: The ElasticSearch search template to use."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.ExternalApiElasticSearchParams"

@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.UsageMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637229286
+     {:base-seed 1798842849377
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637229286 :standard 1798637229287 :stress 1798637229288}
+        {:smoke 1798842849377 :standard 1798842849378 :stress 1798842849379}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:09.300086508Z"}}
+      :timestamp "2027-01-01T22:34:09.391927294Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let mapv seq some? when])
   (:require [gcp.genai.types.ModalityTokenCount :as ModalityTokenCount]
@@ -128,86 +128,63 @@
     :gcp/key :gcp.genai.types/UsageMetadata}
    [:cacheTokensDetails
     {:optional true,
-     :getter-doc
-       "Output only. A detailed breakdown of the token count for each modality in the cached content.",
-     :setter-doc
-       "Setter for cacheTokensDetails.\n\n<p>cacheTokensDetails: Output only. A detailed breakdown of the token count for each modality\nin the cached content."}
+     :doc
+       "Setter for cacheTokensDetails.\n\ncacheTokensDetails: Output only. A detailed breakdown of the token count for each modality\nin the cached content."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/ModalityTokenCount]]
    [:cachedContentTokenCount
     {:optional true,
-     :getter-doc
-       "Output only. The number of tokens in the cached content that was used for this request.",
-     :setter-doc
-       "Setter for cachedContentTokenCount.\n\n<p>cachedContentTokenCount: Output only. The number of tokens in the cached content that was\nused for this request."}
+     :doc
+       "Setter for cachedContentTokenCount.\n\ncachedContentTokenCount: Output only. The number of tokens in the cached content that was\nused for this request."}
     :i32]
    [:promptTokenCount
     {:optional true,
-     :getter-doc
-       "The total number of tokens in the prompt. This includes any text, images, or other media\nprovided in the request. When `cached_content` is set, this also includes the number of tokens\nin the cached content.",
-     :setter-doc
-       "Setter for promptTokenCount.\n\n<p>promptTokenCount: The total number of tokens in the prompt. This includes any text,\nimages, or other media provided in the request. When `cached_content` is set, this also\nincludes the number of tokens in the cached content."}
+     :doc
+       "Setter for promptTokenCount.\n\npromptTokenCount: The total number of tokens in the prompt. This includes any text,\nimages, or other media provided in the request. When `cached_content` is set, this also\nincludes the number of tokens in the cached content."}
     :i32]
    [:promptTokensDetails
     {:optional true,
-     :getter-doc
-       "Output only. A detailed breakdown of the token count for each modality in the prompt.",
-     :setter-doc
-       "Setter for promptTokensDetails.\n\n<p>promptTokensDetails: Output only. A detailed breakdown of the token count for each\nmodality in the prompt."}
+     :doc
+       "Setter for promptTokensDetails.\n\npromptTokensDetails: Output only. A detailed breakdown of the token count for each\nmodality in the prompt."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/ModalityTokenCount]]
    [:responseTokenCount
     {:optional true,
-     :getter-doc
-       "Total number of tokens across all the generated response candidates.",
-     :setter-doc
-       "Setter for responseTokenCount.\n\n<p>responseTokenCount: Total number of tokens across all the generated response candidates."}
+     :doc
+       "Setter for responseTokenCount.\n\nresponseTokenCount: Total number of tokens across all the generated response candidates."}
     :i32]
    [:responseTokensDetails
     {:optional true,
-     :getter-doc "List of modalities that were returned in the response.",
-     :setter-doc
-       "Setter for responseTokensDetails.\n\n<p>responseTokensDetails: List of modalities that were returned in the response."}
+     :doc
+       "Setter for responseTokensDetails.\n\nresponseTokensDetails: List of modalities that were returned in the response."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/ModalityTokenCount]]
    [:serviceTier
     {:optional true,
-     :getter-doc
-       "Output only. Service tier of the request. This field is not supported in Gemini platform.",
-     :setter-doc
-       "Setter for serviceTier.\n\n<p>serviceTier: Output only. Service tier of the request. This field is not supported in\nGemini platform."}
+     :doc
+       "Setter for serviceTier.\n\nserviceTier: Output only. Service tier of the request. This field is not supported in\nGemini platform."}
     :gcp.genai.types/ServiceTier]
    [:thoughtsTokenCount
     {:optional true,
-     :getter-doc
-       "Output only. The number of tokens that were part of the model's generated \"thoughts\" output, if\napplicable.",
-     :setter-doc
-       "Setter for thoughtsTokenCount.\n\n<p>thoughtsTokenCount: Output only. The number of tokens that were part of the model's\ngenerated \"thoughts\" output, if applicable."}
+     :doc
+       "Setter for thoughtsTokenCount.\n\nthoughtsTokenCount: Output only. The number of tokens that were part of the model's\ngenerated \"thoughts\" output, if applicable."}
     :i32]
    [:toolUsePromptTokenCount
     {:optional true,
-     :getter-doc
-       "Output only. The number of tokens in the results from tool executions, which are provided back\nto the model as input, if applicable.",
-     :setter-doc
-       "Setter for toolUsePromptTokenCount.\n\n<p>toolUsePromptTokenCount: Output only. The number of tokens in the results from tool\nexecutions, which are provided back to the model as input, if applicable."}
+     :doc
+       "Setter for toolUsePromptTokenCount.\n\ntoolUsePromptTokenCount: Output only. The number of tokens in the results from tool\nexecutions, which are provided back to the model as input, if applicable."}
     :i32]
    [:toolUsePromptTokensDetails
     {:optional true,
-     :getter-doc
-       "Output only. A detailed breakdown by modality of the token counts from the results of tool\nexecutions, which are provided back to the model as input.",
-     :setter-doc
-       "Setter for toolUsePromptTokensDetails.\n\n<p>toolUsePromptTokensDetails: Output only. A detailed breakdown by modality of the token\ncounts from the results of tool executions, which are provided back to the model as input."}
+     :doc
+       "Setter for toolUsePromptTokensDetails.\n\ntoolUsePromptTokensDetails: Output only. A detailed breakdown by modality of the token\ncounts from the results of tool executions, which are provided back to the model as input."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/ModalityTokenCount]]
    [:totalTokenCount
     {:optional true,
-     :getter-doc
-       "The total number of tokens for the entire request. This is the sum of `prompt_token_count`,\n`candidates_token_count`, `tool_use_prompt_token_count`, and `thoughts_token_count`.",
-     :setter-doc
-       "Setter for totalTokenCount.\n\n<p>totalTokenCount: The total number of tokens for the entire request. This is the sum of\n`prompt_token_count`, `candidates_token_count`, `tool_use_prompt_token_count`, and\n`thoughts_token_count`."}
+     :doc
+       "Setter for totalTokenCount.\n\ntotalTokenCount: The total number of tokens for the entire request. This is the sum of\n`prompt_token_count`, `candidates_token_count`, `tool_use_prompt_token_count`, and\n`thoughts_token_count`."}
     :i32]
    [:trafficType
     {:optional true,
-     :getter-doc
-       "Output only. The traffic type for this request. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for trafficType.\n\n<p>trafficType: Output only. The traffic type for this request. This field is not supported\nin Gemini API."}
+     :doc
+       "Setter for trafficType.\n\ntrafficType: Output only. The traffic type for this request. This field is not supported\nin Gemini API."}
     :gcp.genai.types/TrafficType]])
 
 (global/include-registry! "gcp.genai.types.UsageMetadata"

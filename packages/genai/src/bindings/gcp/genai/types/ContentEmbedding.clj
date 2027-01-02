@@ -4,13 +4,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.ContentEmbedding"
    :gcp.dev/certification
-     {:base-seed 1798637230206
+     {:base-seed 1798842850568
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637230206 :standard 1798637230207 :stress 1798637230208}
+        {:smoke 1798842850568 :standard 1798842850569 :stress 1798842850570}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:10.236796207Z"}}
+      :timestamp "2027-01-01T22:34:10.600801671Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.genai.types.ContentEmbeddingStatistics :as
              ContentEmbeddingStatistics]
@@ -52,16 +52,13 @@
     :gcp/key :gcp.genai.types/ContentEmbedding}
    [:statistics
     {:optional true,
-     :getter-doc
-       "Gemini platform only. Statistics of the input text associated with this embedding.",
-     :setter-doc
-       "Setter for statistics.\n\n<p>statistics: Gemini platform only. Statistics of the input text associated with this\nembedding."}
+     :doc
+       "Setter for statistics.\n\nstatistics: Gemini platform only. Statistics of the input text associated with this\nembedding."}
     :gcp.genai.types/ContentEmbeddingStatistics]
    [:values
     {:optional true,
-     :getter-doc "A list of floats representing an embedding.",
-     :setter-doc
-       "Setter for values.\n\n<p>values: A list of floats representing an embedding."}
+     :doc
+       "Setter for values.\n\nvalues: A list of floats representing an embedding."}
     [:sequential {:min 1, :gen/max 2} :f32]]])
 
 (global/include-registry! "gcp.genai.types.ContentEmbedding"

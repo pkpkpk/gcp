@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.VertexAISearch"
    :gcp.dev/certification
-     {:base-seed 1798637219800
+     {:base-seed 1798842837409
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219800 :standard 1798637219801 :stress 1798637219802}
+        {:smoke 1798842837409 :standard 1798842837410 :stress 1798842837411}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.807425975Z"}}
+      :timestamp "2027-01-01T22:33:57.417400804Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let mapv seq some? when])
   (:require [gcp.genai.types.VertexAISearchDataStoreSpec :as
@@ -72,38 +72,29 @@
     :gcp/key :gcp.genai.types/VertexAISearch}
    [:dataStoreSpecs
     {:optional true,
-     :getter-doc
-       "Specifications that define the specific DataStores to be searched, along with configurations\nfor those data stores. This is only considered for Engines with multiple data stores. It should\nonly be set if engine is used.",
-     :setter-doc
-       "Setter for dataStoreSpecs.\n\n<p>dataStoreSpecs: Specifications that define the specific DataStores to be searched, along\nwith configurations for those data stores. This is only considered for Engines with multiple\ndata stores. It should only be set if engine is used."}
+     :doc
+       "Setter for dataStoreSpecs.\n\ndataStoreSpecs: Specifications that define the specific DataStores to be searched, along\nwith configurations for those data stores. This is only considered for Engines with multiple\ndata stores. It should only be set if engine is used."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.types/VertexAISearchDataStoreSpec]]
    [:datastore
     {:optional true,
-     :getter-doc
-       "Optional. Fully-qualified Vertex AI Search data store resource ID. Format:\n`projects/{project}/locations/{location}/collections/{collection}/dataStores/{dataStore}`",
-     :setter-doc
-       "Setter for datastore.\n\n<p>datastore: Optional. Fully-qualified Vertex AI Search data store resource ID. Format:\n`projects/{project}/locations/{location}/collections/{collection}/dataStores/{dataStore}`"}
+     :doc
+       "Setter for datastore.\n\ndatastore: Optional. Fully-qualified Vertex AI Search data store resource ID. Format:\n`projects/{project}/locations/{location}/collections/{collection}/dataStores/{dataStore}`"}
     [:string {:min 1, :gen/max 1}]]
    [:engine
     {:optional true,
-     :getter-doc
-       "Optional. Fully-qualified Vertex AI Search engine resource ID. Format:\n`projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`",
-     :setter-doc
-       "Setter for engine.\n\n<p>engine: Optional. Fully-qualified Vertex AI Search engine resource ID. Format:\n`projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`"}
+     :doc
+       "Setter for engine.\n\nengine: Optional. Fully-qualified Vertex AI Search engine resource ID. Format:\n`projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`"}
     [:string {:min 1, :gen/max 1}]]
    [:filter
     {:optional true,
-     :getter-doc "Optional. Filter strings to be passed to the search API.",
-     :setter-doc
-       "Setter for filter.\n\n<p>filter: Optional. Filter strings to be passed to the search API."}
+     :doc
+       "Setter for filter.\n\nfilter: Optional. Filter strings to be passed to the search API."}
     [:string {:min 1, :gen/max 1}]]
    [:maxResults
     {:optional true,
-     :getter-doc
-       "Optional. Number of search results to return per query. The default value is 10. The maximumm\nallowed value is 10.",
-     :setter-doc
-       "Setter for maxResults.\n\n<p>maxResults: Optional. Number of search results to return per query. The default value is\n10. The maximumm allowed value is 10."}
+     :doc
+       "Setter for maxResults.\n\nmaxResults: Optional. Number of search results to return per query. The default value is\n10. The maximumm allowed value is 10."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.VertexAISearch"

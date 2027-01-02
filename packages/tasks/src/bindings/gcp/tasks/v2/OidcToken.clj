@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.tasks.v2.OidcToken
   {:doc
-     "<pre>\nContains information needed for generating an\n[OpenID Connect\ntoken](https://developers.google.com/identity/protocols/OpenIDConnect).\nThis type of authorization can be used for many scenarios, including\ncalling Cloud Run, or endpoints where you intend to validate the token\nyourself.\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.OidcToken}"
+     "Contains information needed for generating an\n[OpenID Connect\ntoken](https://developers.google.com/identity/protocols/OpenIDConnect).\nThis type of authorization can be used for many scenarios, including\ncalling Cloud Run, or endpoints where you intend to validate the token\nyourself.\n\nProtobuf type `google.cloud.tasks.v2.OidcToken`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.tasks.v2.OidcToken"
    :gcp.dev/certification
-     {:base-seed 1798637272891
+     {:base-seed 1798842903585
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798637272891 :standard 1798637272892 :stress 1798637272893}
+        {:smoke 1798842903585 :standard 1798842903586 :stress 1798842903587}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:52.894990099Z"}}
+      :timestamp "2027-01-01T22:35:03.589168336Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -46,22 +46,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nContains information needed for generating an\n[OpenID Connect\ntoken](https://developers.google.com/identity/protocols/OpenIDConnect).\nThis type of authorization can be used for many scenarios, including\ncalling Cloud Run, or endpoints where you intend to validate the token\nyourself.\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.OidcToken}",
+      "Contains information needed for generating an\n[OpenID Connect\ntoken](https://developers.google.com/identity/protocols/OpenIDConnect).\nThis type of authorization can be used for many scenarios, including\ncalling Cloud Run, or endpoints where you intend to validate the token\nyourself.\n\nProtobuf type `google.cloud.tasks.v2.OidcToken`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.tasks.v2/OidcToken}
    [:audience
     {:optional true,
-     :getter-doc
-       "<pre>\nAudience to be used when generating OIDC token. If not specified, the URI\nspecified in target will be used.\n</pre>\n\n<code>string audience = 2;</code>\n\n@return The audience.",
-     :setter-doc
-       "<pre>\nAudience to be used when generating OIDC token. If not specified, the URI\nspecified in target will be used.\n</pre>\n\n<code>string audience = 2;</code>\n\n@param value The audience to set.\n@return This builder for chaining."}
+     :doc
+       "Audience to be used when generating OIDC token. If not specified, the URI\nspecified in target will be used.\n\n`string audience = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:serviceAccountEmail
     {:optional true,
-     :getter-doc
-       "<pre>\n[Service account email](https://cloud.google.com/iam/docs/service-accounts)\nto be used for generating OIDC token.\nThe service account must be within the same project as the queue. The\ncaller must have iam.serviceAccounts.actAs permission for the service\naccount.\n</pre>\n\n<code>string service_account_email = 1;</code>\n\n@return The serviceAccountEmail.",
-     :setter-doc
-       "<pre>\n[Service account email](https://cloud.google.com/iam/docs/service-accounts)\nto be used for generating OIDC token.\nThe service account must be within the same project as the queue. The\ncaller must have iam.serviceAccounts.actAs permission for the service\naccount.\n</pre>\n\n<code>string service_account_email = 1;</code>\n\n@param value The serviceAccountEmail to set.\n@return This builder for chaining."}
+     :doc
+       "[Service account email](https://cloud.google.com/iam/docs/service-accounts)\nto be used for generating OIDC token.\nThe service account must be within the same project as the queue. The\ncaller must have iam.serviceAccounts.actAs permission for the service\naccount.\n\n`string service_account_email = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.tasks.v2.OidcToken"

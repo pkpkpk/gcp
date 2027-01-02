@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.ResourceStatus
   {:doc
-     "<pre>\nContains output only fields.\nUse this sub-message for actual values set on Instance attributes as compared\nto the value requested by the user (intent) in their instance CRUD calls.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ResourceStatus}"
+     "Contains output only fields.\nUse this sub-message for actual values set on Instance attributes as compared\nto the value requested by the user (intent) in their instance CRUD calls.\n\nProtobuf type `google.cloud.compute.v1.ResourceStatus`"
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.cloud.compute.v1.ResourceStatus"
    :gcp.dev/certification
-     {:base-seed 1798810100414
+     {:base-seed 1798842826873
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810100414 :standard 1798810100415 :stress 1798810100416}
+        {:smoke 1798842826873 :standard 1798842826874 :stress 1798842826875}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:20.431979969Z"}}
+      :timestamp "2027-01-01T22:33:46.894145413Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.compute.v1.ResourceStatusEffectiveInstanceMetadata :as
              ResourceStatusEffectiveInstanceMetadata]
@@ -98,52 +98,48 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nContains output only fields.\nUse this sub-message for actual values set on Instance attributes as compared\nto the value requested by the user (intent) in their instance CRUD calls.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ResourceStatus}",
+      "Contains output only fields.\nUse this sub-message for actual values set on Instance attributes as compared\nto the value requested by the user (intent) in their instance CRUD calls.\n\nProtobuf type `google.cloud.compute.v1.ResourceStatus`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/ResourceStatus}
    [:effectiveInstanceMetadata
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Effective metadata is a field that consolidates project,\nzonal instance settings, and instance-level predefined metadata keys to\nprovide the overridden value for those metadata keys at the instance level.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.ResourceStatusEffectiveInstanceMetadata effective_instance_metadata = 55052033;\n</code>\n\n@return The effectiveInstanceMetadata."}
+     :doc
+       "Output only. [Output Only] Effective metadata is a field that consolidates project,\nzonal instance settings, and instance-level predefined metadata keys to\nprovide the overridden value for those metadata keys at the instance level.\n\n`optional .google.cloud.compute.v1.ResourceStatusEffectiveInstanceMetadata effective_instance_metadata = 55052033;`"}
     :gcp.compute.v1/ResourceStatusEffectiveInstanceMetadata]
    [:physicalHost
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] The precise location of your instance within the zone's data\ncenter, including the block, sub-block, and host. The field is formatted as\nfollows: blockId/subBlockId/hostId.\n</pre>\n\n<code>optional string physical_host = 464370704;</code>\n\n@return The physicalHost."}
+     :doc
+       "Output only. [Output Only] The precise location of your instance within the zone's data\ncenter, including the block, sub-block, and host. The field is formatted as\nfollows: blockId/subBlockId/hostId.\n\n`optional string physical_host = 464370704;`"}
     [:string {:gen/max 1}]]
    [:physicalHostTopology
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] A series of fields containing the global name of the Compute\nEngine cluster, as well as the ID of the block, sub-block, and host on\nwhich the running instance is located.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.ResourceStatusPhysicalHostTopology physical_host_topology = 390842814;\n</code>\n\n@return The physicalHostTopology."}
+     :doc
+       "Output only. [Output Only] A series of fields containing the global name of the Compute\nEngine cluster, as well as the ID of the block, sub-block, and host on\nwhich the running instance is located.\n\n`optional .google.cloud.compute.v1.ResourceStatusPhysicalHostTopology physical_host_topology = 390842814;`"}
     :gcp.compute.v1/ResourceStatusPhysicalHostTopology]
    [:reservationConsumptionInfo
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Reservation information that the instance is consuming from.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.ResourceStatusReservationConsumptionInfo reservation_consumption_info = 201056997;\n</code>\n\n@return The reservationConsumptionInfo."}
+     :doc
+       "Output only. [Output Only] Reservation information that the instance is consuming from.\n\n`optional .google.cloud.compute.v1.ResourceStatusReservationConsumptionInfo reservation_consumption_info = 201056997;`"}
     :gcp.compute.v1/ResourceStatusReservationConsumptionInfo]
    [:scheduling
     {:optional true,
-     :getter-doc
-       "<code>optional .google.cloud.compute.v1.ResourceStatusScheduling scheduling = 386688404;</code>\n\n@return The scheduling.",
-     :setter-doc
-       "<code>optional .google.cloud.compute.v1.ResourceStatusScheduling scheduling = 386688404;\n</code>"}
+     :doc
+       "`optional .google.cloud.compute.v1.ResourceStatusScheduling scheduling = 386688404;`"}
     :gcp.compute.v1/ResourceStatusScheduling]
    [:shutdownDetails
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Details about the instance stopping state.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.ResourceStatusShutdownDetails shutdown_details = 15198553;\n</code>\n\n@return The shutdownDetails."}
+     :doc
+       "Output only. [Output Only] Details about the instance stopping state.\n\n`optional .google.cloud.compute.v1.ResourceStatusShutdownDetails shutdown_details = 15198553;`"}
     :gcp.compute.v1/ResourceStatusShutdownDetails]
    [:upcomingMaintenance
     {:optional true,
-     :getter-doc
-       "<code>optional .google.cloud.compute.v1.UpcomingMaintenance upcoming_maintenance = 227348592;\n</code>\n\n@return The upcomingMaintenance.",
-     :setter-doc
-       "<code>optional .google.cloud.compute.v1.UpcomingMaintenance upcoming_maintenance = 227348592;\n</code>"}
+     :doc
+       "`optional .google.cloud.compute.v1.UpcomingMaintenance upcoming_maintenance = 227348592;`"}
     :gcp.compute.v1/UpcomingMaintenance]])
 
 (global/include-registry! "gcp.compute.v1.ResourceStatus"

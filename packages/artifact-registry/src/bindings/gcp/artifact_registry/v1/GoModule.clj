@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.GoModule
   {:doc
-     "<pre>\nGoModule represents a Go module.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.GoModule}"
+     "GoModule represents a Go module.\n\nProtobuf type `google.devtools.artifactregistry.v1.GoModule`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.GoModule"
    :gcp.dev/certification
-     {:base-seed 1798637248946
+     {:base-seed 1798842796650
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637248946 :standard 1798637248947 :stress 1798637248948}
+        {:smoke 1798842796650 :standard 1798842796651 :stress 1798842796652}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:28.951604124Z"}}
+      :timestamp "2027-01-01T22:33:16.656519248Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
@@ -58,34 +58,29 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nGoModule represents a Go module.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.GoModule}",
+      "GoModule represents a Go module.\n\nProtobuf type `google.devtools.artifactregistry.v1.GoModule`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/GoModule}
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time when the Go module is created.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. The time when the Go module is created.\n\n`.google.protobuf.Timestamp create_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nThe resource name of a Go module.\n</pre>\n\n<code>string name = 1;</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nThe resource name of a Go module.\n</pre>\n\n<code>string name = 1;</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc "The resource name of a Go module.\n\n`string name = 1;`"}
     [:string {:min 1, :gen/max 1}]]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time when the Go module is updated.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The time when the Go module is updated.\n\n`.google.protobuf.Timestamp update_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:version
     {:optional true,
-     :getter-doc
-       "<pre>\nThe version of the Go module. Must be a valid canonical version as defined\nin https://go.dev/ref/mod#glos-canonical-version.\n</pre>\n\n<code>string version = 2;</code>\n\n@return The version.",
-     :setter-doc
-       "<pre>\nThe version of the Go module. Must be a valid canonical version as defined\nin https://go.dev/ref/mod#glos-canonical-version.\n</pre>\n\n<code>string version = 2;</code>\n\n@param value The version to set.\n@return This builder for chaining."}
+     :doc
+       "The version of the Go module. Must be a valid canonical version as defined\nin https://go.dev/ref/mod#glos-canonical-version.\n\n`string version = 2;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.artifact-registry.v1.GoModule"

@@ -4,13 +4,13 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.TextResponseFormat"
    :gcp.dev/certification
-     {:base-seed 1798637238217
+     {:base-seed 1798842859243
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238217 :standard 1798637238218 :stress 1798637238219}
+        {:smoke 1798842859243 :standard 1798842859244 :stress 1798842859245}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.221050183Z"}}
+      :timestamp "2027-01-01T22:34:19.247837477Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types TextResponseFormat
@@ -47,16 +47,13 @@
     :gcp/key :gcp.genai.types/TextResponseFormat}
    [:mimeType
     {:optional true,
-     :getter-doc "Optional. The IANA standard MIME type of the response.",
-     :setter-doc
-       "Setter for mimeType.\n\n<p>mimeType: Optional. The IANA standard MIME type of the response."}
+     :doc
+       "Setter for mimeType.\n\nmimeType: Optional. The IANA standard MIME type of the response."}
     [:string {:min 1, :gen/max 1}]]
    [:schema
     {:optional true,
-     :getter-doc
-       "Optional. The JSON schema that the output should conform to. Only applicable when mime_type is\nAPPLICATION_JSON.",
-     :setter-doc
-       "Setter for schema.\n\n<p>schema: Optional. The JSON schema that the output should conform to. Only applicable when\nmime_type is APPLICATION_JSON."}
+     :doc
+       "Setter for schema.\n\nschema: Optional. The JSON schema that the output should conform to. Only applicable when\nmime_type is APPLICATION_JSON."}
     :any]])
 
 (global/include-registry! "gcp.genai.types.TextResponseFormat"

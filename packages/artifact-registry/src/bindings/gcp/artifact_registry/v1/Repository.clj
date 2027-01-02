@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.Repository
   {:doc
-     "<pre>\nA Repository for storing artifacts with a specific format.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.Repository}"
+     "A Repository for storing artifacts with a specific format.\n\nProtobuf type `google.devtools.artifactregistry.v1.Repository`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.Repository"
    :gcp.dev/certification
-     {:base-seed 1798637249632
+     {:base-seed 1798842797723
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637249632 :standard 1798637249633 :stress 1798637249634}
+        {:smoke 1798842797723 :standard 1798842797724 :stress 1798842797725}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:29.753736936Z"}}
+      :timestamp "2027-01-01T22:33:17.880664597Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let long
                    not= seq simple-keyword? some->> some? when])
@@ -61,7 +61,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nA package format.\n</pre>\n\nProtobuf enum {@code google.devtools.artifactregistry.v1.Repository.Format}",
+      "A package format.\n\nProtobuf enum `google.devtools.artifactregistry.v1.Repository.Format`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/Repository.Format} "FORMAT_UNSPECIFIED"
    "DOCKER" "MAVEN" "NPM" "APT" "YUM" "PYTHON" "KFP" "GO" "GENERIC" "RUBY"])
@@ -70,7 +70,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe mode configures the repository to serve artifacts from different\nsources.\n</pre>\n\nProtobuf enum {@code google.devtools.artifactregistry.v1.Repository.Mode}",
+      "The mode configures the repository to serve artifacts from different\nsources.\n\nProtobuf enum `google.devtools.artifactregistry.v1.Repository.Mode`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/Repository.Mode} "MODE_UNSPECIFIED"
    "STANDARD_REPOSITORY" "VIRTUAL_REPOSITORY" "REMOTE_REPOSITORY"])
@@ -79,7 +79,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nVersionPolicy is the version policy for the repository.\n</pre>\n\nProtobuf enum {@code\ngoogle.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig.VersionPolicy}",
+      "VersionPolicy is the version policy for the repository.\n\nProtobuf enum `google.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig.VersionPolicy`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/Repository.MavenRepositoryConfig.VersionPolicy}
@@ -109,22 +109,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nMavenRepositoryConfig is maven related repository details.\nProvides additional configuration details for repositories of the maven\nformat type.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig}",
+      "MavenRepositoryConfig is maven related repository details.\nProvides additional configuration details for repositories of the maven\nformat type.\n\nProtobuf type `google.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/Repository.MavenRepositoryConfig}
    [:allowSnapshotOverwrites
     {:optional true,
-     :getter-doc
-       "<pre>\nThe repository with this flag will allow publishing\nthe same snapshot versions.\n</pre>\n\n<code>bool allow_snapshot_overwrites = 1;</code>\n\n@return The allowSnapshotOverwrites.",
-     :setter-doc
-       "<pre>\nThe repository with this flag will allow publishing\nthe same snapshot versions.\n</pre>\n\n<code>bool allow_snapshot_overwrites = 1;</code>\n\n@param value The allowSnapshotOverwrites to set.\n@return This builder for chaining."}
+     :doc
+       "The repository with this flag will allow publishing\nthe same snapshot versions.\n\n`bool allow_snapshot_overwrites = 1;`"}
     :boolean]
    [:versionPolicy
     {:optional true,
-     :getter-doc
-       "<pre>\nVersion policy defines the versions that the registry will accept.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig.VersionPolicy version_policy = 2;\n</code>\n\n@return The versionPolicy.",
-     :setter-doc
-       "<pre>\nVersion policy defines the versions that the registry will accept.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig.VersionPolicy version_policy = 2;\n</code>\n\n@param value The versionPolicy to set.\n@return This builder for chaining."}
+     :doc
+       "Version policy defines the versions that the registry will accept.\n\n`.google.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig.VersionPolicy version_policy = 2;`"}
     [:enum {:closed true} "VERSION_POLICY_UNSPECIFIED" "RELEASE" "SNAPSHOT"]]])
 
 (defn ^Repository$DockerRepositoryConfig DockerRepositoryConfig-from-edn
@@ -144,22 +140,20 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nDockerRepositoryConfig is docker related repository details.\nProvides additional configuration details for repositories of the docker\nformat type.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.Repository.DockerRepositoryConfig}",
+      "DockerRepositoryConfig is docker related repository details.\nProvides additional configuration details for repositories of the docker\nformat type.\n\nProtobuf type `google.devtools.artifactregistry.v1.Repository.DockerRepositoryConfig`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/Repository.DockerRepositoryConfig}
    [:immutableTags
     {:optional true,
-     :getter-doc
-       "<pre>\nThe repository which enabled this flag prevents all tags from being\nmodified, moved or deleted. This does not prevent tags from being\ncreated.\n</pre>\n\n<code>bool immutable_tags = 1;</code>\n\n@return The immutableTags.",
-     :setter-doc
-       "<pre>\nThe repository which enabled this flag prevents all tags from being\nmodified, moved or deleted. This does not prevent tags from being\ncreated.\n</pre>\n\n<code>bool immutable_tags = 1;</code>\n\n@param value The immutableTags to set.\n@return This builder for chaining."}
+     :doc
+       "The repository which enabled this flag prevents all tags from being\nmodified, moved or deleted. This does not prevent tags from being\ncreated.\n\n`bool immutable_tags = 1;`"}
     :boolean]])
 
 (def VulnerabilityScanningConfig$EnablementConfig-schema
   [:enum
    {:closed true,
     :doc
-      "<pre>\nConfig for vulnerability scanning of resources in this repository.\n</pre>\n\nProtobuf enum {@code\ngoogle.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig.EnablementConfig}",
+      "Config for vulnerability scanning of resources in this repository.\n\nProtobuf enum `google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig.EnablementConfig`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/Repository.VulnerabilityScanningConfig.EnablementConfig}
@@ -169,7 +163,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nDescribes the state of vulnerability scanning in this repository,\nincluding both repository enablement and API enablement.\n</pre>\n\nProtobuf enum {@code\ngoogle.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig.EnablementState}",
+      "Describes the state of vulnerability scanning in this repository,\nincluding both repository enablement and API enablement.\n\nProtobuf enum `google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig.EnablementState`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/Repository.VulnerabilityScanningConfig.EnablementState}
@@ -218,41 +212,38 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nConfig on whether to perform vulnerability scanning for resources in this\nrepository, as well as output fields describing current state.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig}",
+      "Config on whether to perform vulnerability scanning for resources in this\nrepository, as well as output fields describing current state.\n\nProtobuf type `google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/Repository.VulnerabilityScanningConfig}
    [:enablementConfig
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Config for whether this repository has vulnerability scanning\ndisabled.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig.EnablementConfig enablement_config = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The enablementConfig.",
-     :setter-doc
-       "<pre>\nOptional. Config for whether this repository has vulnerability scanning\ndisabled.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig.EnablementConfig enablement_config = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The enablementConfig to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Config for whether this repository has vulnerability scanning\ndisabled.\n\n`.google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig.EnablementConfig enablement_config = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:enum {:closed true} "ENABLEMENT_CONFIG_UNSPECIFIED" "INHERITED"
      "DISABLED"]]
    [:enablementState
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. State of feature enablement, combining repository enablement\nconfig and API enablement state.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig.EnablementState enablement_state = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The enablementState."}
+     :doc
+       "Output only. State of feature enablement, combining repository enablement\nconfig and API enablement state.\n\n`.google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig.EnablementState enablement_state = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:enum {:closed true} "ENABLEMENT_STATE_UNSPECIFIED" "SCANNING_UNSUPPORTED"
      "SCANNING_DISABLED" "SCANNING_ACTIVE"]]
    [:enablementStateReason
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Reason for the repository state.\n</pre>\n\n<code>string enablement_state_reason = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The enablementStateReason."}
+     :doc
+       "Output only. Reason for the repository state.\n\n`string enablement_state_reason = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:lastEnableTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The last time this repository config was enabled.\n</pre>\n\n<code>\n.google.protobuf.Timestamp last_enable_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The lastEnableTime."}
+     :doc
+       "Output only. The last time this repository config was enabled.\n\n`.google.protobuf.Timestamp last_enable_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (def FormatConfigCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/Repository.FormatConfigCase}
    "MAVEN_CONFIG" "DOCKER_CONFIG" "FORMATCONFIG_NOT_SET"])
@@ -260,7 +251,6 @@
 (def ModeConfigCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/Repository.ModeConfigCase}
    "VIRTUAL_REPOSITORY_CONFIG" "REMOTE_REPOSITORY_CONFIG" "MODECONFIG_NOT_SET"])
@@ -403,147 +393,119 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nA Repository for storing artifacts with a specific format.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.Repository}",
+      "A Repository for storing artifacts with a specific format.\n\nProtobuf type `google.devtools.artifactregistry.v1.Repository`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/Repository}
    [:map {:closed true}
     [:cleanupPolicies
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. Cleanup policies for this repository. Cleanup policies indicate\nwhen certain package versions can be automatically deleted. Map keys are\npolicy IDs supplied by users during policy creation. They must unique\nwithin a repository and be under 128 characters in length.\n</pre>\n\n<code>\nmap&lt;string, .google.devtools.artifactregistry.v1.CleanupPolicy&gt; cleanup_policies = 12 [(.google.api.field_behavior) = OPTIONAL];\n</code>",
-      :setter-doc
-        "<pre>\nOptional. Cleanup policies for this repository. Cleanup policies indicate\nwhen certain package versions can be automatically deleted. Map keys are\npolicy IDs supplied by users during policy creation. They must unique\nwithin a repository and be under 128 characters in length.\n</pre>\n\n<code>\nmap&lt;string, .google.devtools.artifactregistry.v1.CleanupPolicy&gt; cleanup_policies = 12 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. Cleanup policies for this repository. Cleanup policies indicate\nwhen certain package versions can be automatically deleted. Map keys are\npolicy IDs supplied by users during policy creation. They must unique\nwithin a repository and be under 128 characters in length.\n\n`map<string, .google.devtools.artifactregistry.v1.CleanupPolicy> cleanup_policies = 12 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       :gcp.artifact-registry.v1/CleanupPolicy]]
     [:cleanupPolicyDryRun
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. If true, the cleanup pipeline is prevented from deleting versions\nin this repository.\n</pre>\n\n<code>bool cleanup_policy_dry_run = 18 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The cleanupPolicyDryRun.",
-      :setter-doc
-        "<pre>\nOptional. If true, the cleanup pipeline is prevented from deleting versions\nin this repository.\n</pre>\n\n<code>bool cleanup_policy_dry_run = 18 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The cleanupPolicyDryRun to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. If true, the cleanup pipeline is prevented from deleting versions\nin this repository.\n\n`bool cleanup_policy_dry_run = 18 [(.google.api.field_behavior) = OPTIONAL];`"}
      :boolean]
     [:createTime
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The time when the repository was created.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+      :doc
+        "Output only. The time when the repository was created.\n\n`.google.protobuf.Timestamp create_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.protobuf/Timestamp]
     [:description
      {:optional true,
-      :getter-doc
-        "<pre>\nThe user-provided description of the repository.\n</pre>\n\n<code>string description = 3;</code>\n\n@return The description.",
-      :setter-doc
-        "<pre>\nThe user-provided description of the repository.\n</pre>\n\n<code>string description = 3;</code>\n\n@param value The description to set.\n@return This builder for chaining."}
+      :doc
+        "The user-provided description of the repository.\n\n`string description = 3;`"}
      [:string {:min 1, :gen/max 1}]]
     [:disallowUnspecifiedMode
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. If this is true, an unspecified repo type will be treated as\nerror rather than defaulting to standard.\n</pre>\n\n<code>bool disallow_unspecified_mode = 21 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The disallowUnspecifiedMode.",
-      :setter-doc
-        "<pre>\nOptional. If this is true, an unspecified repo type will be treated as\nerror rather than defaulting to standard.\n</pre>\n\n<code>bool disallow_unspecified_mode = 21 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The disallowUnspecifiedMode to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. If this is true, an unspecified repo type will be treated as\nerror rather than defaulting to standard.\n\n`bool disallow_unspecified_mode = 21 [(.google.api.field_behavior) = OPTIONAL];`"}
      :boolean]
     [:dockerConfig
      {:optional true,
-      :getter-doc
-        "<pre>\nDocker repository config contains repository level configuration\nfor the repositories of docker type.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.DockerRepositoryConfig docker_config = 17;\n</code>\n\n@return The dockerConfig.",
-      :setter-doc
-        "<pre>\nDocker repository config contains repository level configuration\nfor the repositories of docker type.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.DockerRepositoryConfig docker_config = 17;\n</code>"}
+      :doc
+        "Docker repository config contains repository level configuration\nfor the repositories of docker type.\n\n`.google.devtools.artifactregistry.v1.Repository.DockerRepositoryConfig docker_config = 17;`"}
      [:ref :gcp.artifact-registry.v1/Repository.DockerRepositoryConfig]]
     [:format
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. The format of packages that are stored in the repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.Format format = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The format.",
-      :setter-doc
-        "<pre>\nOptional. The format of packages that are stored in the repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.Format format = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The format to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. The format of packages that are stored in the repository.\n\n`.google.devtools.artifactregistry.v1.Repository.Format format = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:enum {:closed true} "FORMAT_UNSPECIFIED" "DOCKER" "MAVEN" "NPM" "APT"
       "YUM" "PYTHON" "KFP" "GO" "GENERIC" "RUBY"]]
     [:kmsKeyName
      {:optional true,
-      :getter-doc
-        "<pre>\nThe Cloud KMS resource name of the customer managed encryption key that's\nused to encrypt the contents of the Repository. Has the form:\n`projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`.\nThis value may not be changed after the Repository has been created.\n</pre>\n\n<code>string kms_key_name = 8;</code>\n\n@return The kmsKeyName.",
-      :setter-doc
-        "<pre>\nThe Cloud KMS resource name of the customer managed encryption key that's\nused to encrypt the contents of the Repository. Has the form:\n`projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`.\nThis value may not be changed after the Repository has been created.\n</pre>\n\n<code>string kms_key_name = 8;</code>\n\n@param value The kmsKeyName to set.\n@return This builder for chaining."}
+      :doc
+        "The Cloud KMS resource name of the customer managed encryption key that's\nused to encrypt the contents of the Repository. Has the form:\n`projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`.\nThis value may not be changed after the Repository has been created.\n\n`string kms_key_name = 8;`"}
      [:string {:min 1, :gen/max 1}]]
     [:labels
      {:optional true,
-      :getter-doc
-        "<pre>\nLabels with user-defined metadata.\nThis field may contain up to 64 entries. Label keys and values may be no\nlonger than 63 characters. Label keys must begin with a lowercase letter\nand may only contain lowercase letters, numeric characters, underscores,\nand dashes.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 4;</code>",
-      :setter-doc
-        "<pre>\nLabels with user-defined metadata.\nThis field may contain up to 64 entries. Label keys and values may be no\nlonger than 63 characters. Label keys must begin with a lowercase letter\nand may only contain lowercase letters, numeric characters, underscores,\nand dashes.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 4;</code>"}
+      :doc
+        "Labels with user-defined metadata.\nThis field may contain up to 64 entries. Label keys and values may be no\nlonger than 63 characters. Label keys must begin with a lowercase letter\nand may only contain lowercase letters, numeric characters, underscores,\nand dashes.\n\n`map<string, string> labels = 4;`"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]
     [:mavenConfig
      {:optional true,
-      :getter-doc
-        "<pre>\nMaven repository config contains repository level configuration\nfor the repositories of maven type.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig maven_config = 9;\n</code>\n\n@return The mavenConfig.",
-      :setter-doc
-        "<pre>\nMaven repository config contains repository level configuration\nfor the repositories of maven type.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig maven_config = 9;\n</code>"}
+      :doc
+        "Maven repository config contains repository level configuration\nfor the repositories of maven type.\n\n`.google.devtools.artifactregistry.v1.Repository.MavenRepositoryConfig maven_config = 9;`"}
      [:ref :gcp.artifact-registry.v1/Repository.MavenRepositoryConfig]]
     [:mode
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. The mode of the repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.Mode mode = 10 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The mode.",
-      :setter-doc
-        "<pre>\nOptional. The mode of the repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.Mode mode = 10 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The mode to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. The mode of the repository.\n\n`.google.devtools.artifactregistry.v1.Repository.Mode mode = 10 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:enum {:closed true} "MODE_UNSPECIFIED" "STANDARD_REPOSITORY"
       "VIRTUAL_REPOSITORY" "REMOTE_REPOSITORY"]]
     [:name
      {:optional true,
-      :getter-doc
-        "<pre>\nThe name of the repository, for example:\n`projects/p1/locations/us-central1/repositories/repo1`. For each location\nin a project, repository names must be unique.\n</pre>\n\n<code>string name = 1;</code>\n\n@return The name.",
-      :setter-doc
-        "<pre>\nThe name of the repository, for example:\n`projects/p1/locations/us-central1/repositories/repo1`. For each location\nin a project, repository names must be unique.\n</pre>\n\n<code>string name = 1;</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+      :doc
+        "The name of the repository, for example:\n`projects/p1/locations/us-central1/repositories/repo1`. For each location\nin a project, repository names must be unique.\n\n`string name = 1;`"}
      [:string {:min 1, :gen/max 1}]]
     [:registryUri
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The repository endpoint, for example:\n`us-docker.pkg.dev/my-proj/my-repo`.\n</pre>\n\n<code>string registry_uri = 26 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The registryUri."}
+      :doc
+        "Output only. The repository endpoint, for example:\n`us-docker.pkg.dev/my-proj/my-repo`.\n\n`string registry_uri = 26 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:string {:min 1, :gen/max 1}]]
     [:remoteRepositoryConfig
      {:optional true,
-      :getter-doc
-        "<pre>\nConfiguration specific for a Remote Repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig remote_repository_config = 15;\n</code>\n\n@return The remoteRepositoryConfig.",
-      :setter-doc
-        "<pre>\nConfiguration specific for a Remote Repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig remote_repository_config = 15;\n</code>"}
+      :doc
+        "Configuration specific for a Remote Repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig remote_repository_config = 15;`"}
      :gcp.artifact-registry.v1/RemoteRepositoryConfig]
     [:satisfiesPzi
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Whether or not this repository satisfies PZI.\n</pre>\n\n<code>bool satisfies_pzi = 22 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The satisfiesPzi."}
+      :doc
+        "Output only. Whether or not this repository satisfies PZI.\n\n`bool satisfies_pzi = 22 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :boolean]
     [:satisfiesPzs
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. Whether or not this repository satisfies PZS.\n</pre>\n\n<code>bool satisfies_pzs = 16 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The satisfiesPzs."}
+      :doc
+        "Output only. Whether or not this repository satisfies PZS.\n\n`bool satisfies_pzs = 16 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :boolean]
     [:sizeBytes
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The size, in bytes, of all artifact storage in this\nrepository. Repositories that are generally available or in public preview\nuse this to calculate storage costs.\n</pre>\n\n<code>int64 size_bytes = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The sizeBytes."}
+      :doc
+        "Output only. The size, in bytes, of all artifact storage in this\nrepository. Repositories that are generally available or in public preview\nuse this to calculate storage costs.\n\n`int64 size_bytes = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :i64]
     [:updateTime
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The time when the repository was last updated.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+      :doc
+        "Output only. The time when the repository was last updated.\n\n`.google.protobuf.Timestamp update_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      :gcp.foreign.com.google.protobuf/Timestamp]
     [:virtualRepositoryConfig
      {:optional true,
-      :getter-doc
-        "<pre>\nConfiguration specific for a Virtual Repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.VirtualRepositoryConfig virtual_repository_config = 14;\n</code>\n\n@return The virtualRepositoryConfig.",
-      :setter-doc
-        "<pre>\nConfiguration specific for a Virtual Repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.VirtualRepositoryConfig virtual_repository_config = 14;\n</code>"}
+      :doc
+        "Configuration specific for a Virtual Repository.\n\n`.google.devtools.artifactregistry.v1.VirtualRepositoryConfig virtual_repository_config = 14;`"}
      :gcp.artifact-registry.v1/VirtualRepositoryConfig]
     [:vulnerabilityScanningConfig
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. Config and state for vulnerability scanning of resources within\nthis Repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig vulnerability_scanning_config = 19 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The vulnerabilityScanningConfig.",
-      :setter-doc
-        "<pre>\nOptional. Config and state for vulnerability scanning of resources within\nthis Repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig vulnerability_scanning_config = 19 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. Config and state for vulnerability scanning of resources within\nthis Repository.\n\n`.google.devtools.artifactregistry.v1.Repository.VulnerabilityScanningConfig vulnerability_scanning_config = 19 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:ref :gcp.artifact-registry.v1/Repository.VulnerabilityScanningConfig]]]
    [:fn
     {:error/message

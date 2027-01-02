@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager.v1.Backup
   {:doc
-     "<pre>\nA Backup of a Secret.\nBackups are regional resources.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.Backup}"
+     "A Backup of a Secret.\nBackups are regional resources.\n\nProtobuf type `google.cloud.secretmanager.v1.Backup`"
    :file-git-sha "57129235c894855b12d94a2ea15539e924ce7ad5"
    :fqcn "com.google.cloud.secretmanager.v1.Backup"
    :gcp.dev/certification
-     {:base-seed 1798637266363
+     {:base-seed 1798842895061
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798637266363 :standard 1798637266364 :stress 1798637266365}
+        {:smoke 1798842895061 :standard 1798842895062 :stress 1798842895063}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:46.376149466Z"}}
+      :timestamp "2027-01-01T22:34:55.074623779Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= seq
                    simple-keyword? some->> some? when])
@@ -27,7 +27,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nEnum representing the state of the\n[Backup][google.cloud.secretmanager.v1.Backup].\n</pre>\n\nProtobuf enum {@code google.cloud.secretmanager.v1.Backup.State}",
+      "Enum representing the state of the\n[Backup][google.cloud.secretmanager.v1.Backup].\n\nProtobuf enum `google.cloud.secretmanager.v1.Backup.State`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.secretmanager.v1/Backup.State} "STATE_UNSPECIFIED" "CREATING"
    "ACTIVE" "UPDATING" "FAILED"])
@@ -90,67 +90,59 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA Backup of a Secret.\nBackups are regional resources.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.Backup}",
+      "A Backup of a Secret.\nBackups are regional resources.\n\nProtobuf type `google.cloud.secretmanager.v1.Backup`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.secretmanager.v1/Backup}
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Time at which the backup resource was created.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. Time at which the backup resource was created.\n\n`.google.protobuf.Timestamp create_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:etag
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Used for optimistic concurrency control as a way to help prevent\nsimultaneous updates of a backup from overwriting each other.\n</pre>\n\n<code>string etag = 11 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The etag.",
-     :setter-doc
-       "<pre>\nOptional. Used for optimistic concurrency control as a way to help prevent\nsimultaneous updates of a backup from overwriting each other.\n</pre>\n\n<code>string etag = 11 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The etag to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Used for optimistic concurrency control as a way to help prevent\nsimultaneous updates of a backup from overwriting each other.\n\n`string etag = 11 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:labels
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Labels with user-defined metadata.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 7 [(.google.api.field_behavior) = OPTIONAL];</code>",
-     :setter-doc
-       "<pre>\nOptional. Labels with user-defined metadata.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 7 [(.google.api.field_behavior) = OPTIONAL];</code>"}
+     :doc
+       "Optional. Labels with user-defined metadata.\n\n`map<string, string> labels = 7 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nIdentifier. Resource name of the backup.\nFormat: `projects/{project}/locations/{location}/backups/{backup}`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nIdentifier. Resource name of the backup.\nFormat: `projects/{project}/locations/{location}/backups/{backup}`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc
+       "Identifier. Resource name of the backup.\nFormat: `projects/{project}/locations/{location}/backups/{backup}`\n\n`string name = 1 [(.google.api.field_behavior) = IDENTIFIER];`"}
     [:string {:min 1, :gen/max 1}]]
    [:sourceSecret
-    {:getter-doc
-       "<pre>\nRequired. Immutable. Resource name of the\n[Secret][google.cloud.secretmanager.v1.Secret] that this backup is for. The\nsource [Secret][google.cloud.secretmanager.v1.Secret] can be in a different\nregion than the [Backup][google.cloud.secretmanager.v1.Backup]. This field\nis immutable after creation. Formats:\n- `projects/{project}/locations/{location}/secrets/{secret}` (for regional\nsecrets)\n- `projects/{project}/secrets/{secret}` (for global secrets)\n</pre>\n\n<code>\nstring source_secret = 2 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The sourceSecret.",
-     :setter-doc
-       "<pre>\nRequired. Immutable. Resource name of the\n[Secret][google.cloud.secretmanager.v1.Secret] that this backup is for. The\nsource [Secret][google.cloud.secretmanager.v1.Secret] can be in a different\nregion than the [Backup][google.cloud.secretmanager.v1.Backup]. This field\nis immutable after creation. Formats:\n- `projects/{project}/locations/{location}/secrets/{secret}` (for regional\nsecrets)\n- `projects/{project}/secrets/{secret}` (for global secrets)\n</pre>\n\n<code>\nstring source_secret = 2 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The sourceSecret to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. Immutable. Resource name of the\n[Secret][google.cloud.secretmanager.v1.Secret] that this backup is for. The\nsource [Secret][google.cloud.secretmanager.v1.Secret] can be in a different\nregion than the [Backup][google.cloud.secretmanager.v1.Backup]. This field\nis immutable after creation. Formats:\n- `projects/{project}/locations/{location}/secrets/{secret}` (for regional\nsecrets)\n- `projects/{project}/secrets/{secret}` (for global secrets)\n\n`string source_secret = 2 [(.google.api.field_behavior) = REQUIRED, (.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:sourceSecretCreateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Creation time of the source\n[Secret][google.cloud.secretmanager.v1.Secret] at the moment the backup was\ninitiated.\n</pre>\n\n<code>\n.google.protobuf.Timestamp source_secret_create_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The sourceSecretCreateTime."}
+     :doc
+       "Output only. Creation time of the source\n[Secret][google.cloud.secretmanager.v1.Secret] at the moment the backup was\ninitiated.\n\n`.google.protobuf.Timestamp source_secret_create_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:state
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Current state of the Backup.\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.Backup.State state = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The state."}
+     :doc
+       "Output only. Current state of the Backup.\n\n`.google.cloud.secretmanager.v1.Backup.State state = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:enum {:closed true} "STATE_UNSPECIFIED" "CREATING" "ACTIVE" "UPDATING"
      "FAILED"]]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Time at which the backup resource was last updated.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. Time at which the backup resource was last updated.\n\n`.google.protobuf.Timestamp update_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:versionCount
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Number of non-destroyed secret versions contained in this\nbackup.\n</pre>\n\n<code>int32 version_count = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The versionCount."}
+     :doc
+       "Output only. Number of non-destroyed secret versions contained in this\nbackup.\n\n`int32 version_count = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i32]])
 
 (global/include-registry! "gcp.secretmanager.v1.Backup"

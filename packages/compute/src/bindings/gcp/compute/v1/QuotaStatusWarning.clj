@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.QuotaStatusWarning
   {:doc
-     "<pre>\nOutput only. [Output Only] Warning of fetching the `quotas` field for this region. This\nfield is populated only if fetching of the `quotas` field fails.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.QuotaStatusWarning}"
+     "Output only. [Output Only] Warning of fetching the `quotas` field for this region. This\nfield is populated only if fetching of the `quotas` field fails.\n\nProtobuf type `google.cloud.compute.v1.QuotaStatusWarning`"
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.cloud.compute.v1.QuotaStatusWarning"
    :gcp.dev/certification
-     {:base-seed 1798810102750
+     {:base-seed 1798842829312
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810102750 :standard 1798810102751 :stress 1798810102752}
+        {:smoke 1798842829312 :standard 1798842829313 :stress 1798842829314}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:22.755472837Z"}}
+      :timestamp "2027-01-01T22:33:49.317054568Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.compute.v1.Data :as Data]
             [gcp.global :as global])
@@ -24,7 +24,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\n[Output Only] A warning code, if applicable. For example, Compute\nEngine returns NO_RESULTS_ON_PAGE if there\nare no results in the response.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.QuotaStatusWarning.Code}",
+      "[Output Only] A warning code, if applicable. For example, Compute\nEngine returns NO_RESULTS_ON_PAGE if there\nare no results in the response.\n\nProtobuf enum `google.cloud.compute.v1.QuotaStatusWarning.Code`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/QuotaStatusWarning.Code} "UNDEFINED_CODE"
    "CLEANUP_FAILED" "DEPRECATED_RESOURCE_USED" "DEPRECATED_TYPE_USED"
@@ -66,29 +66,23 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nOutput only. [Output Only] Warning of fetching the `quotas` field for this region. This\nfield is populated only if fetching of the `quotas` field fails.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.QuotaStatusWarning}",
+      "Output only. [Output Only] Warning of fetching the `quotas` field for this region. This\nfield is populated only if fetching of the `quotas` field fails.\n\nProtobuf type `google.cloud.compute.v1.QuotaStatusWarning`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/QuotaStatusWarning}
    [:code
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] A warning code, if applicable. For example, Compute\nEngine returns NO_RESULTS_ON_PAGE if there\nare no results in the response.\nCheck the Code enum for the list of possible values.\n</pre>\n\n<code>optional string code = 3059181;</code>\n\n@return The code.",
-     :setter-doc
-       "<pre>\n[Output Only] A warning code, if applicable. For example, Compute\nEngine returns NO_RESULTS_ON_PAGE if there\nare no results in the response.\nCheck the Code enum for the list of possible values.\n</pre>\n\n<code>optional string code = 3059181;</code>\n\n@param value The code to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] A warning code, if applicable. For example, Compute\nEngine returns NO_RESULTS_ON_PAGE if there\nare no results in the response.\nCheck the Code enum for the list of possible values.\n\n`optional string code = 3059181;`"}
     [:string {:gen/max 1}]]
    [:data
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Metadata about this warning in key:\nvalue format. For example:\n\n\"data\": [\n{\n\"key\": \"scope\",\n\"value\": \"zones/us-east1-d\"\n}]\n</pre>\n\n<code>repeated .google.cloud.compute.v1.Data data = 3076010;</code>",
-     :setter-doc
-       "<pre>\n[Output Only] Metadata about this warning in key:\nvalue format. For example:\n\n\"data\": [\n{\n\"key\": \"scope\",\n\"value\": \"zones/us-east1-d\"\n}]\n</pre>\n\n<code>repeated .google.cloud.compute.v1.Data data = 3076010;</code>"}
+     :doc
+       "[Output Only] Metadata about this warning in key:\nvalue format. For example:\n\n\"data\": [\n{\n\"key\": \"scope\",\n\"value\": \"zones/us-east1-d\"\n}]\n\n`repeated .google.cloud.compute.v1.Data data = 3076010;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/Data]]
    [:message
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] A human-readable description of the warning code.\n</pre>\n\n<code>optional string message = 418054151;</code>\n\n@return The message.",
-     :setter-doc
-       "<pre>\n[Output Only] A human-readable description of the warning code.\n</pre>\n\n<code>optional string message = 418054151;</code>\n\n@param value The message to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] A human-readable description of the warning code.\n\n`optional string message = 418054151;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry! "gcp.compute.v1.QuotaStatusWarning"

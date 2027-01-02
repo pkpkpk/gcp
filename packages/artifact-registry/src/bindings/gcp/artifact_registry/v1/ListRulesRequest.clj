@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.ListRulesRequest
   {:doc
-     "<pre>\nThe request to list rules.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ListRulesRequest}"
+     "The request to list rules.\n\nProtobuf type `google.devtools.artifactregistry.v1.ListRulesRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ListRulesRequest"
    :gcp.dev/certification
-     {:base-seed 1798637251305
+     {:base-seed 1798842799956
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637251305 :standard 1798637251306 :stress 1798637251307}
+        {:smoke 1798842799956 :standard 1798842799957 :stress 1798842799958}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:31.309421521Z"}}
+      :timestamp "2027-01-01T22:33:19.961532050Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -47,28 +47,22 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe request to list rules.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ListRulesRequest}",
+      "The request to list rules.\n\nProtobuf type `google.devtools.artifactregistry.v1.ListRulesRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/ListRulesRequest}
    [:pageSize
     {:optional true,
-     :getter-doc
-       "<pre>\nThe maximum number of rules to return. Maximum page size is 1,000.\n</pre>\n\n<code>int32 page_size = 2;</code>\n\n@return The pageSize.",
-     :setter-doc
-       "<pre>\nThe maximum number of rules to return. Maximum page size is 1,000.\n</pre>\n\n<code>int32 page_size = 2;</code>\n\n@param value The pageSize to set.\n@return This builder for chaining."}
+     :doc
+       "The maximum number of rules to return. Maximum page size is 1,000.\n\n`int32 page_size = 2;`"}
     :i32]
    [:pageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nThe next_page_token value returned from a previous list request, if any.\n</pre>\n\n<code>string page_token = 3;</code>\n\n@return The pageToken.",
-     :setter-doc
-       "<pre>\nThe next_page_token value returned from a previous list request, if any.\n</pre>\n\n<code>string page_token = 3;</code>\n\n@param value The pageToken to set.\n@return This builder for chaining."}
+     :doc
+       "The next_page_token value returned from a previous list request, if any.\n\n`string page_token = 3;`"}
     [:string {:min 1, :gen/max 1}]]
    [:parent
-    {:getter-doc
-       "<pre>\nRequired. The name of the parent repository whose rules will be listed.\nFor example:\n`projects/p1/locations/us-central1/repositories/repo1`.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The parent.",
-     :setter-doc
-       "<pre>\nRequired. The name of the parent repository whose rules will be listed.\nFor example:\n`projects/p1/locations/us-central1/repositories/repo1`.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The name of the parent repository whose rules will be listed.\nFor example:\n`projects/p1/locations/us-central1/repositories/repo1`.\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.artifact-registry.v1.ListRulesRequest"

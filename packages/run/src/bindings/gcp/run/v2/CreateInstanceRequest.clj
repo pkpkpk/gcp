@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.CreateInstanceRequest
-  {:doc "Protobuf type {@code google.cloud.run.v2.CreateInstanceRequest}"
+  {:doc "Protobuf type `google.cloud.run.v2.CreateInstanceRequest`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.CreateInstanceRequest"
    :gcp.dev/certification
-     {:base-seed 1798637214656
+     {:base-seed 1798842889825
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637214656 :standard 1798637214657 :stress 1798637214658}
+        {:smoke 1798842889825 :standard 1798842889826 :stress 1798842889827}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:54.920130384Z"}}
+      :timestamp "2027-01-01T22:34:50.096094157Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
@@ -49,34 +49,26 @@
 (def schema
   [:map
    {:closed true,
-    :doc "Protobuf type {@code google.cloud.run.v2.CreateInstanceRequest}",
+    :doc "Protobuf type `google.cloud.run.v2.CreateInstanceRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/CreateInstanceRequest}
    [:instance
-    {:getter-doc
-       "<code>.google.cloud.run.v2.Instance instance = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The instance.",
-     :setter-doc
-       "<code>.google.cloud.run.v2.Instance instance = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    {:doc
+       "`.google.cloud.run.v2.Instance instance = 2 [(.google.api.field_behavior) = REQUIRED];`"}
     :gcp.run.v2/Instance]
    [:instanceId
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The unique identifier for the Instance. It must begin with\nletter, and cannot end with hyphen; must contain fewer than 50 characters.\nThe name of the instance becomes {parent}/instances/{instance_id}.\nIf not provided, the server will generate a unique `instance_id`.\n</pre>\n\n<code>string instance_id = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The instanceId.",
-     :setter-doc
-       "<pre>\nOptional. The unique identifier for the Instance. It must begin with\nletter, and cannot end with hyphen; must contain fewer than 50 characters.\nThe name of the instance becomes {parent}/instances/{instance_id}.\nIf not provided, the server will generate a unique `instance_id`.\n</pre>\n\n<code>string instance_id = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The instanceId to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The unique identifier for the Instance. It must begin with\nletter, and cannot end with hyphen; must contain fewer than 50 characters.\nThe name of the instance becomes {parent}/instances/{instance_id}.\nIf not provided, the server will generate a unique `instance_id`.\n\n`string instance_id = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:parent
-    {:getter-doc
-       "<pre>\nRequired. The location and project in which this Instance should be\ncreated.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The parent.",
-     :setter-doc
-       "<pre>\nRequired. The location and project in which this Instance should be\ncreated.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The location and project in which this Instance should be\ncreated.\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:validateOnly
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Indicates that the request should be validated and default values\npopulated, without persisting the request or creating any resources.\n</pre>\n\n<code>bool validate_only = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The validateOnly.",
-     :setter-doc
-       "<pre>\nOptional. Indicates that the request should be validated and default values\npopulated, without persisting the request or creating any resources.\n</pre>\n\n<code>bool validate_only = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The validateOnly to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Indicates that the request should be validated and default values\npopulated, without persisting the request or creating any resources.\n\n`bool validate_only = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
     :boolean]])
 
 (global/include-registry! "gcp.run.v2.CreateInstanceRequest"

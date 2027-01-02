@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.DeleteFolderRecursiveRequest
   {:doc
-     "<pre>\nRequest message for DeleteFolderRecursive.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.DeleteFolderRecursiveRequest}"
+     "Request message for DeleteFolderRecursive.\n\nProtobuf type `google.storage.control.v2.DeleteFolderRecursiveRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.DeleteFolderRecursiveRequest"
    :gcp.dev/certification
-     {:base-seed 1798637271174
+     {:base-seed 1798842902636
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637271174 :standard 1798637271175 :stress 1798637271176}
+        {:smoke 1798842902636 :standard 1798842902637 :stress 1798842902638}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:51.178528889Z"}}
+      :timestamp "2027-01-01T22:35:02.642572389Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long not= some->> some?
                    when])
@@ -59,35 +59,27 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for DeleteFolderRecursive.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.DeleteFolderRecursiveRequest}",
+      "Request message for DeleteFolderRecursive.\n\nProtobuf type `google.storage.control.v2.DeleteFolderRecursiveRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/DeleteFolderRecursiveRequest}
    [:ifMetagenerationMatch
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Makes the operation only succeed conditional on whether the root\nfolder's current metageneration matches the given value.\n</pre>\n\n<code>optional int64 if_metageneration_match = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The ifMetagenerationMatch.",
-     :setter-doc
-       "<pre>\nOptional. Makes the operation only succeed conditional on whether the root\nfolder's current metageneration matches the given value.\n</pre>\n\n<code>optional int64 if_metageneration_match = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The ifMetagenerationMatch to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Makes the operation only succeed conditional on whether the root\nfolder's current metageneration matches the given value.\n\n`optional int64 if_metageneration_match = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     :i64]
    [:ifMetagenerationNotMatch
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Makes the operation only succeed conditional on whether the root\nfolder's current metageneration does not match the given value.\n</pre>\n\n<code>optional int64 if_metageneration_not_match = 3 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The ifMetagenerationNotMatch.",
-     :setter-doc
-       "<pre>\nOptional. Makes the operation only succeed conditional on whether the root\nfolder's current metageneration does not match the given value.\n</pre>\n\n<code>\noptional int64 if_metageneration_not_match = 3 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The ifMetagenerationNotMatch to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Makes the operation only succeed conditional on whether the root\nfolder's current metageneration does not match the given value.\n\n`optional int64 if_metageneration_not_match = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
     :i64]
    [:name
-    {:getter-doc
-       "<pre>\nRequired. Name of the folder being deleted, however all of its contents\nwill be deleted too. Format:\n`projects/{project}/buckets/{bucket}/folders/{folder}`\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nRequired. Name of the folder being deleted, however all of its contents\nwill be deleted too. Format:\n`projects/{project}/buckets/{bucket}/folders/{folder}`\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. Name of the folder being deleted, however all of its contents\nwill be deleted too. Format:\n`projects/{project}/buckets/{bucket}/folders/{folder}`\n\n`string name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:requestId
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@return The requestId.",
-     :setter-doc
-       "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@param value The requestId to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n\n`string request_id = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.storage.control.v2.DeleteFolderRecursiveRequest"

@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.AudioContent
-  {:doc "AudioContent\n\n<p>An audio content block."
+  {:doc "AudioContent\n\nAn audio content block."
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.AudioContent"
    :gcp.dev/certification
-     {:base-seed 1798637238702
+     {:base-seed 1798842859884
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238702 :standard 1798637238703 :stress 1798637238704}
+        {:smoke 1798842859884 :standard 1798842859885 :stress 1798842859886}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.713621289Z"}}
+      :timestamp "2027-01-01T22:34:19.898113559Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -77,36 +77,22 @@
 (def schema
   [:map
    {:closed true,
-    :doc "AudioContent\n\n<p>An audio content block.",
+    :doc "AudioContent\n\nAn audio content block.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/AudioContent}
-   [:channels
-    {:optional true,
-     :getter-doc "The number of audio channels.",
-     :setter-doc "The number of audio channels."} :i32]
-   [:data
-    {:optional true,
-     :getter-doc "The audio content.",
-     :setter-doc "The audio content."} [:string {:min 1, :gen/max 1}]]
-   [:mimeType
-    {:optional true,
-     :getter-doc "The mime type of the audio.",
-     :setter-doc "The mime type of the audio."}
+   [:channels {:optional true, :doc "The number of audio channels."} :i32]
+   [:data {:optional true, :doc "The audio content."}
+    [:string {:min 1, :gen/max 1}]]
+   [:mimeType {:optional true, :doc "The mime type of the audio."}
     :gcp.genai.gaos.models.interactions/AudioContentMimeType]
    [:processing
     {:optional true,
-     :getter-doc "How the model processes this audio for understanding.",
-     :setter-doc "How the model processes this audio for understanding."}
+     :doc "How the model processes this audio for understanding."}
     :gcp.genai.gaos.models.interactions/AudioProcessing]
-   [:sampleRate
-    {:optional true,
-     :getter-doc "The sample rate of the audio.",
-     :setter-doc "The sample rate of the audio."} :i32]
+   [:sampleRate {:optional true, :doc "The sample rate of the audio."} :i32]
    [:type {:read-only? true} [:= "audio"]]
-   [:uri
-    {:optional true,
-     :getter-doc "The URI of the audio.",
-     :setter-doc "The URI of the audio."} [:string {:min 1, :gen/max 1}]]])
+   [:uri {:optional true, :doc "The URI of the audio."}
+    [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.gaos.models.interactions.AudioContent"
                           {:gcp.genai.gaos.models.interactions/AudioContent

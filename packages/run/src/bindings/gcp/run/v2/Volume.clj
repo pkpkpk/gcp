@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.Volume
   {:doc
-     "<pre>\nVolume represents a named volume in a container.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.Volume}"
+     "Volume represents a named volume in a container.\n\nProtobuf type `google.cloud.run.v2.Volume`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.Volume"
    :gcp.dev/certification
-     {:base-seed 1798637207503
+     {:base-seed 1798842882104
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637207503 :standard 1798637207504 :stress 1798637207505}
+        {:smoke 1798842882104 :standard 1798842882105 :stress 1798842882106}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:47.534831252Z"}}
+      :timestamp "2027-01-01T22:34:42.138412005Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let some?
                    when])
@@ -29,7 +29,6 @@
 (def VolumeTypeCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.run.v2/Volume.VolumeTypeCase} "SECRET" "CLOUD_SQL_INSTANCE"
    "EMPTY_DIR" "NFS" "GCS" "VOLUMETYPE_NOT_SET"])
@@ -83,50 +82,38 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nVolume represents a named volume in a container.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.Volume}",
+      "Volume represents a named volume in a container.\n\nProtobuf type `google.cloud.run.v2.Volume`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.run.v2/Volume}
    [:map {:closed true}
     [:cloudSqlInstance
      {:optional true,
-      :getter-doc
-        "<pre>\nFor Cloud SQL volumes, contains the specific instances that should be\nmounted. Visit https://cloud.google.com/sql/docs/mysql/connect-run for\nmore information on how to connect Cloud SQL and Cloud Run.\n</pre>\n\n<code>.google.cloud.run.v2.CloudSqlInstance cloud_sql_instance = 3;</code>\n\n@return The cloudSqlInstance.",
-      :setter-doc
-        "<pre>\nFor Cloud SQL volumes, contains the specific instances that should be\nmounted. Visit https://cloud.google.com/sql/docs/mysql/connect-run for\nmore information on how to connect Cloud SQL and Cloud Run.\n</pre>\n\n<code>.google.cloud.run.v2.CloudSqlInstance cloud_sql_instance = 3;</code>"}
+      :doc
+        "For Cloud SQL volumes, contains the specific instances that should be\nmounted. Visit https://cloud.google.com/sql/docs/mysql/connect-run for\nmore information on how to connect Cloud SQL and Cloud Run.\n\n`.google.cloud.run.v2.CloudSqlInstance cloud_sql_instance = 3;`"}
      :gcp.run.v2/CloudSqlInstance]
     [:emptyDir
      {:optional true,
-      :getter-doc
-        "<pre>\nEphemeral storage used as a shared volume.\n</pre>\n\n<code>.google.cloud.run.v2.EmptyDirVolumeSource empty_dir = 4;</code>\n\n@return The emptyDir.",
-      :setter-doc
-        "<pre>\nEphemeral storage used as a shared volume.\n</pre>\n\n<code>.google.cloud.run.v2.EmptyDirVolumeSource empty_dir = 4;</code>"}
+      :doc
+        "Ephemeral storage used as a shared volume.\n\n`.google.cloud.run.v2.EmptyDirVolumeSource empty_dir = 4;`"}
      :gcp.run.v2/EmptyDirVolumeSource]
     [:gcs
      {:optional true,
-      :getter-doc
-        "<pre>\nPersistent storage backed by a Google Cloud Storage bucket.\n</pre>\n\n<code>.google.cloud.run.v2.GCSVolumeSource gcs = 6;</code>\n\n@return The gcs.",
-      :setter-doc
-        "<pre>\nPersistent storage backed by a Google Cloud Storage bucket.\n</pre>\n\n<code>.google.cloud.run.v2.GCSVolumeSource gcs = 6;</code>"}
+      :doc
+        "Persistent storage backed by a Google Cloud Storage bucket.\n\n`.google.cloud.run.v2.GCSVolumeSource gcs = 6;`"}
      :gcp.run.v2/GCSVolumeSource]
     [:name
-     {:getter-doc
-        "<pre>\nRequired. Volume's name.\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The name.",
-      :setter-doc
-        "<pre>\nRequired. Volume's name.\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     {:doc
+        "Required. Volume's name.\n\n`string name = 1 [(.google.api.field_behavior) = REQUIRED];`"}
      [:string {:min 1, :gen/max 1}]]
     [:nfs
      {:optional true,
-      :getter-doc
-        "<pre>\nFor NFS Voumes, contains the path to the nfs Volume\n</pre>\n\n<code>.google.cloud.run.v2.NFSVolumeSource nfs = 5;</code>\n\n@return The nfs.",
-      :setter-doc
-        "<pre>\nFor NFS Voumes, contains the path to the nfs Volume\n</pre>\n\n<code>.google.cloud.run.v2.NFSVolumeSource nfs = 5;</code>"}
+      :doc
+        "For NFS Voumes, contains the path to the nfs Volume\n\n`.google.cloud.run.v2.NFSVolumeSource nfs = 5;`"}
      :gcp.run.v2/NFSVolumeSource]
     [:secret
      {:optional true,
-      :getter-doc
-        "<pre>\nSecret represents a secret that should populate this volume.\n</pre>\n\n<code>.google.cloud.run.v2.SecretVolumeSource secret = 2;</code>\n\n@return The secret.",
-      :setter-doc
-        "<pre>\nSecret represents a secret that should populate this volume.\n</pre>\n\n<code>.google.cloud.run.v2.SecretVolumeSource secret = 2;</code>"}
+      :doc
+        "Secret represents a secret that should populate this volume.\n\n`.google.cloud.run.v2.SecretVolumeSource secret = 2;`"}
      :gcp.run.v2/SecretVolumeSource]]
    [:fn
     {:error/message

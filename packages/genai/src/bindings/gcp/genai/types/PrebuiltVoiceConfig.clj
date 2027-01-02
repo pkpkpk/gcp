@@ -4,13 +4,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.PrebuiltVoiceConfig"
    :gcp.dev/certification
-     {:base-seed 1798637225927
+     {:base-seed 1798842845360
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225927 :standard 1798637225928 :stress 1798637225929}
+        {:smoke 1798842845360 :standard 1798842845361 :stress 1798842845362}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.930458024Z"}}
+      :timestamp "2027-01-01T22:34:05.363990832Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types PrebuiltVoiceConfig
@@ -45,9 +45,8 @@
     :gcp/key :gcp.genai.types/PrebuiltVoiceConfig}
    [:voiceName
     {:optional true,
-     :getter-doc "The name of the prebuilt voice to use.",
-     :setter-doc
-       "Setter for voiceName.\n\n<p>voiceName: The name of the prebuilt voice to use."}
+     :doc
+       "Setter for voiceName.\n\nvoiceName: The name of the prebuilt voice to use."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.PrebuiltVoiceConfig"

@@ -4,13 +4,13 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.MultiSpeakerVoiceConfig"
    :gcp.dev/certification
-     {:base-seed 1798637226165
+     {:base-seed 1798842845665
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637226165 :standard 1798637226166 :stress 1798637226167}
+        {:smoke 1798842845665 :standard 1798842845666 :stress 1798842845667}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:06.196181999Z"}}
+      :timestamp "2027-01-01T22:34:05.697928918Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.SpeakerVoiceConfig :as SpeakerVoiceConfig]
             [gcp.global :as global])
@@ -49,10 +49,8 @@
     :gcp/key :gcp.genai.types/MultiSpeakerVoiceConfig}
    [:speakerVoiceConfigs
     {:optional true,
-     :getter-doc
-       "Required. A list of configurations for the voices of the speakers. Between two and ten speaker\nvoice configurations must be provided.",
-     :setter-doc
-       "Setter for speakerVoiceConfigs.\n\n<p>speakerVoiceConfigs: Required. A list of configurations for the voices of the speakers.\nBetween two and ten speaker voice configurations must be provided."}
+     :doc
+       "Setter for speakerVoiceConfigs.\n\nspeakerVoiceConfigs: Required. A list of configurations for the voices of the speakers.\nBetween two and ten speaker voice configurations must be provided."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/SpeakerVoiceConfig]]])
 
 (global/include-registry! "gcp.genai.types.MultiSpeakerVoiceConfig"

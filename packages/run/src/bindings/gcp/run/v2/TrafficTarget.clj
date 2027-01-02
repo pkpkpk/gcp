@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.TrafficTarget
   {:doc
-     "<pre>\nHolds a single traffic routing entry for the Service. Allocations can be done\nto a specific Revision name, or pointing to the latest Ready Revision.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.TrafficTarget}"
+     "Holds a single traffic routing entry for the Service. Allocations can be done\nto a specific Revision name, or pointing to the latest Ready Revision.\n\nProtobuf type `google.cloud.run.v2.TrafficTarget`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.TrafficTarget"
    :gcp.dev/certification
-     {:base-seed 1798637207944
+     {:base-seed 1798842882632
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637207944 :standard 1798637207945 :stress 1798637207946}
+        {:smoke 1798842882632 :standard 1798842882633 :stress 1798842882634}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:47.949409142Z"}}
+      :timestamp "2027-01-01T22:34:42.637954299Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -53,36 +53,28 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nHolds a single traffic routing entry for the Service. Allocations can be done\nto a specific Revision name, or pointing to the latest Ready Revision.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.TrafficTarget}",
+      "Holds a single traffic routing entry for the Service. Allocations can be done\nto a specific Revision name, or pointing to the latest Ready Revision.\n\nProtobuf type `google.cloud.run.v2.TrafficTarget`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/TrafficTarget}
    [:percent
     {:optional true,
-     :getter-doc
-       "<pre>\nSpecifies percent of the traffic to this Revision.\nThis defaults to zero if unspecified.\n</pre>\n\n<code>int32 percent = 3;</code>\n\n@return The percent.",
-     :setter-doc
-       "<pre>\nSpecifies percent of the traffic to this Revision.\nThis defaults to zero if unspecified.\n</pre>\n\n<code>int32 percent = 3;</code>\n\n@param value The percent to set.\n@return This builder for chaining."}
+     :doc
+       "Specifies percent of the traffic to this Revision.\nThis defaults to zero if unspecified.\n\n`int32 percent = 3;`"}
     :i32]
    [:revision
     {:optional true,
-     :getter-doc
-       "<pre>\nRevision to which to send this portion of traffic, if traffic allocation is\nby revision.\n</pre>\n\n<code>string revision = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@return The revision.",
-     :setter-doc
-       "<pre>\nRevision to which to send this portion of traffic, if traffic allocation is\nby revision.\n</pre>\n\n<code>string revision = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@param value The revision to set.\n@return This builder for chaining."}
+     :doc
+       "Revision to which to send this portion of traffic, if traffic allocation is\nby revision.\n\n`string revision = 2 [(.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:tag
     {:optional true,
-     :getter-doc
-       "<pre>\nIndicates a string to be part of the URI to exclusively reference this\ntarget.\n</pre>\n\n<code>string tag = 4;</code>\n\n@return The tag.",
-     :setter-doc
-       "<pre>\nIndicates a string to be part of the URI to exclusively reference this\ntarget.\n</pre>\n\n<code>string tag = 4;</code>\n\n@param value The tag to set.\n@return This builder for chaining."}
+     :doc
+       "Indicates a string to be part of the URI to exclusively reference this\ntarget.\n\n`string tag = 4;`"}
     [:string {:min 1, :gen/max 1}]]
    [:type
     {:optional true,
-     :getter-doc
-       "<pre>\nThe allocation type for this traffic target.\n</pre>\n\n<code>.google.cloud.run.v2.TrafficTargetAllocationType type = 1;</code>\n\n@return The type.",
-     :setter-doc
-       "<pre>\nThe allocation type for this traffic target.\n</pre>\n\n<code>.google.cloud.run.v2.TrafficTargetAllocationType type = 1;</code>\n\n@param value The type to set.\n@return This builder for chaining."}
+     :doc
+       "The allocation type for this traffic target.\n\n`.google.cloud.run.v2.TrafficTargetAllocationType type = 1;`"}
     [:enum {:closed true} "TRAFFIC_TARGET_ALLOCATION_TYPE_UNSPECIFIED"
      "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST"
      "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION"]]])

@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfigRanking"
    :gcp.dev/certification
-     {:base-seed 1798637219952
+     {:base-seed 1798842837609
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219952 :standard 1798637219953 :stress 1798637219954}
+        {:smoke 1798842837609 :standard 1798842837610 :stress 1798842837611}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.958253556Z"}}
+      :timestamp "2027-01-01T22:33:57.614798581Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.RagRetrievalConfigRankingLlmRanker :as
              RagRetrievalConfigRankingLlmRanker]
@@ -63,15 +63,12 @@
     :gcp/key :gcp.genai.types/RagRetrievalConfigRanking}
    [:llmRanker
     {:optional true,
-     :getter-doc "Optional. Config for LlmRanker.",
-     :setter-doc
-       "Setter for llmRanker.\n\n<p>llmRanker: Optional. Config for LlmRanker."}
+     :doc "Setter for llmRanker.\n\nllmRanker: Optional. Config for LlmRanker."}
     :gcp.genai.types/RagRetrievalConfigRankingLlmRanker]
    [:rankService
     {:optional true,
-     :getter-doc "Optional. Config for Rank Service.",
-     :setter-doc
-       "Setter for rankService.\n\n<p>rankService: Optional. Config for Rank Service."}
+     :doc
+       "Setter for rankService.\n\nrankService: Optional. Config for Rank Service."}
     :gcp.genai.types/RagRetrievalConfigRankingRankService]])
 
 (global/include-registry! "gcp.genai.types.RagRetrievalConfigRanking"

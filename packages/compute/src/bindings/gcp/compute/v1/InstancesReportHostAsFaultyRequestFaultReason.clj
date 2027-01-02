@@ -1,18 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.InstancesReportHostAsFaultyRequestFaultReason
   {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstancesReportHostAsFaultyRequestFaultReason}"
+     "Protobuf type `google.cloud.compute.v1.InstancesReportHostAsFaultyRequestFaultReason`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn
      "com.google.cloud.compute.v1.InstancesReportHostAsFaultyRequestFaultReason"
    :gcp.dev/certification
-     {:base-seed 1798810103724
+     {:base-seed 1798842830385
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810103724 :standard 1798810103725 :stress 1798810103726}
+        {:smoke 1798842830385 :standard 1798842830386 :stress 1798842830387}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:23.727937385Z"}}
+      :timestamp "2027-01-01T22:33:50.388877268Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1
@@ -26,7 +26,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf enum {@code\ngoogle.cloud.compute.v1.InstancesReportHostAsFaultyRequestFaultReason.Behavior}",
+      "Protobuf enum `google.cloud.compute.v1.InstancesReportHostAsFaultyRequestFaultReason.Behavior`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.compute.v1/InstancesReportHostAsFaultyRequestFaultReason.Behavior}
@@ -62,22 +62,16 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstancesReportHostAsFaultyRequestFaultReason}",
+      "Protobuf type `google.cloud.compute.v1.InstancesReportHostAsFaultyRequestFaultReason`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/InstancesReportHostAsFaultyRequestFaultReason}
    [:behavior
     {:optional true,
-     :getter-doc
-       "<pre>\n\nCheck the Behavior enum for the list of possible values.\n</pre>\n\n<code>optional string behavior = 437170770;</code>\n\n@return The behavior.",
-     :setter-doc
-       "<pre>\n\nCheck the Behavior enum for the list of possible values.\n</pre>\n\n<code>optional string behavior = 437170770;</code>\n\n@param value The behavior to set.\n@return This builder for chaining."}
+     :doc
+       "Check the Behavior enum for the list of possible values.\n\n`optional string behavior = 437170770;`"}
     [:string {:gen/max 1}]]
    [:description
-    {:optional true,
-     :getter-doc
-       "<code>optional string description = 422937596;</code>\n\n@return The description.",
-     :setter-doc
-       "<code>optional string description = 422937596;</code>\n\n@param value The description to set.\n@return This builder for chaining."}
+    {:optional true, :doc "`optional string description = 422937596;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry!

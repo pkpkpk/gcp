@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.tasks.v2.BatchCreateTasksResponse
   {:doc
-     "<pre>\nResponse message for [BatchCreateTasks].\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.BatchCreateTasksResponse}"
+     "Response message for [BatchCreateTasks].\n\nProtobuf type `google.cloud.tasks.v2.BatchCreateTasksResponse`"
    :file-git-sha "3ece96405896145d50509b549580389cd8a3503a"
    :fqcn "com.google.cloud.tasks.v2.BatchCreateTasksResponse"
    :gcp.dev/certification
-     {:base-seed 1798637273198
+     {:base-seed 1798842903971
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798637273198 :standard 1798637273199 :stress 1798637273200}
+        {:smoke 1798842903971 :standard 1798842903972 :stress 1798842903973}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:53.286520205Z"}}
+      :timestamp "2027-01-01T22:35:04.063799201Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.global :as global]
             [gcp.tasks.v2.Task :as Task])
@@ -41,15 +41,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nResponse message for [BatchCreateTasks].\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.BatchCreateTasksResponse}",
+      "Response message for [BatchCreateTasks].\n\nProtobuf type `google.cloud.tasks.v2.BatchCreateTasksResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.tasks.v2/BatchCreateTasksResponse}
    [:tasks
     {:optional true,
-     :getter-doc
-       "<pre>\nThe tasks that were successfully created.\n</pre>\n\n<code>repeated .google.cloud.tasks.v2.Task tasks = 1;</code>",
-     :setter-doc
-       "<pre>\nThe tasks that were successfully created.\n</pre>\n\n<code>repeated .google.cloud.tasks.v2.Task tasks = 1;</code>"}
+     :doc
+       "The tasks that were successfully created.\n\n`repeated .google.cloud.tasks.v2.Task tasks = 1;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.tasks.v2/Task]]])
 
 (global/include-registry! "gcp.tasks.v2.BatchCreateTasksResponse"

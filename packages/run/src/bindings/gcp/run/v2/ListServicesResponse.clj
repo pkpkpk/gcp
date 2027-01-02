@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.ListServicesResponse
   {:doc
-     "<pre>\nResponse message containing a list of Services.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.ListServicesResponse}"
+     "Response message containing a list of Services.\n\nProtobuf type `google.cloud.run.v2.ListServicesResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ListServicesResponse"
    :gcp.dev/certification
-     {:base-seed 1798637215718
+     {:base-seed 1798842890955
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637215718 :standard 1798637215719 :stress 1798637215720}
+        {:smoke 1798842890955 :standard 1798842890956 :stress 1798842890957}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:55.989734814Z"}}
+      :timestamp "2027-01-01T22:34:51.225324491Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -56,28 +56,24 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nResponse message containing a list of Services.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.ListServicesResponse}",
+      "Response message containing a list of Services.\n\nProtobuf type `google.cloud.run.v2.ListServicesResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/ListServicesResponse}
    [:nextPageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nA token indicating there are more items than page_size. Use it in the next\nListServices request to continue.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@return The nextPageToken.",
-     :setter-doc
-       "<pre>\nA token indicating there are more items than page_size. Use it in the next\nListServices request to continue.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@param value The nextPageToken to set.\n@return This builder for chaining."}
+     :doc
+       "A token indicating there are more items than page_size. Use it in the next\nListServices request to continue.\n\n`string next_page_token = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:services
     {:optional true,
-     :getter-doc
-       "<pre>\nThe resulting list of Services.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Service services = 1;</code>",
-     :setter-doc
-       "<pre>\nThe resulting list of Services.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Service services = 1;</code>"}
+     :doc
+       "The resulting list of Services.\n\n`repeated .google.cloud.run.v2.Service services = 1;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/Service]]
    [:unreachable
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. For global requests, returns the list of regions that could\nnot be reached within the deadline.\n</pre>\n\n<code>repeated string unreachable = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return A list containing the unreachable."}
+     :doc
+       "Output only. For global requests, returns the list of regions that could\nnot be reached within the deadline.\n\n`repeated string unreachable = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (global/include-registry! "gcp.run.v2.ListServicesResponse"

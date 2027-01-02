@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.DeleteCachedContentResponse"
    :gcp.dev/certification
-     {:base-seed 1798637224726
+     {:base-seed 1798842843766
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637224726 :standard 1798637224727 :stress 1798637224728}
+        {:smoke 1798842843766 :standard 1798842843767 :stress 1798842843768}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:04.731399673Z"}}
+      :timestamp "2027-01-01T22:34:03.775918975Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.global :as global])
@@ -47,9 +47,8 @@
     :gcp/key :gcp.genai.types/DeleteCachedContentResponse}
    [:sdkHttpResponse
     {:optional true,
-     :getter-doc "Used to retain the full HTTP response.",
-     :setter-doc
-       "Setter for sdkHttpResponse.\n\n<p>sdkHttpResponse: Used to retain the full HTTP response."}
+     :doc
+       "Setter for sdkHttpResponse.\n\nsdkHttpResponse: Used to retain the full HTTP response."}
     :gcp.genai.types/HttpResponse]])
 
 (global/include-registry! "gcp.genai.types.DeleteCachedContentResponse"

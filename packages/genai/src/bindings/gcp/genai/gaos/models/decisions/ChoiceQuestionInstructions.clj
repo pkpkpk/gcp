@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.decisions.ChoiceQuestionInstructions
   {:doc
-     "ChoiceQuestionInstructions\n\n<p>Required. Human-readable decision guidelines, rubrics, or criteria evaluated\nagainst the shared `input`. At least one content block is required."
+     "ChoiceQuestionInstructions\n\nRequired. Human-readable decision guidelines, rubrics, or criteria evaluated\nagainst the shared `input`. At least one content block is required."
    :file-git-sha "237e9a307db588cbf40d4051fdc717970b6165be"
    :fqcn "com.google.genai.gaos.models.decisions.ChoiceQuestionInstructions"
    :gcp.dev/certification
-     {:base-seed 1798637237386
+     {:base-seed 1798842858221
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637237386 :standard 1798637237387 :stress 1798637237388}
+        {:smoke 1798842858221 :standard 1798842858222 :stress 1798842858223}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:17.440192488Z"}}
+      :timestamp "2027-01-01T22:34:18.272759511Z"}}
   (:refer-clojure :only
                   [and cond contains? declare defn ex-info get let map? mapv
                    string? when])
@@ -93,7 +93,7 @@
   [:or
    {:closed true,
     :doc
-      "ChoiceQuestionInstructions\n\n<p>Required. Human-readable decision guidelines, rubrics, or criteria evaluated\nagainst the shared `input`. At least one content block is required.",
+      "ChoiceQuestionInstructions\n\nRequired. Human-readable decision guidelines, rubrics, or criteria evaluated\nagainst the shared `input`. At least one content block is required.",
     :gcp/category :static-factory,
     :gcp/key :gcp.genai.gaos.models.decisions/ChoiceQuestionInstructions}
    :gcp.genai.gaos.models.decisions/DecisionInstructionContent

@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.HarmBlockMethod"
    :gcp.dev/certification
-     {:base-seed 1798637225833
+     {:base-seed 1798842845227
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225833 :standard 1798637225834 :stress 1798637225835}
+        {:smoke 1798842845227 :standard 1798842845228 :stress 1798842845229}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.835053451Z"}}
+      :timestamp "2027-01-01T22:34:05.229439107Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types HarmBlockMethod HarmBlockMethod$Known]))

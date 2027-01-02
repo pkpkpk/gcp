@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.FirewallPolicyRuleSecureTag
-  {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.FirewallPolicyRuleSecureTag}"
+  {:doc "Protobuf type `google.cloud.compute.v1.FirewallPolicyRuleSecureTag`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.FirewallPolicyRuleSecureTag"
    :gcp.dev/certification
-     {:base-seed 1798810097418
+     {:base-seed 1798842823633
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810097418 :standard 1798810097419 :stress 1798810097420}
+        {:smoke 1798842823633 :standard 1798842823634 :stress 1798842823635}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:17.421512865Z"}}
+      :timestamp "2027-01-01T22:33:43.636941779Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 FirewallPolicyRuleSecureTag
@@ -24,7 +23,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nOutput only. [Output Only] State of the secure tag, either `EFFECTIVE` or\n`INEFFECTIVE`. A secure tag is `INEFFECTIVE` when it is deleted\nor its network is deleted.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.FirewallPolicyRuleSecureTag.State}",
+      "Output only. [Output Only] State of the secure tag, either `EFFECTIVE` or\n`INEFFECTIVE`. A secure tag is `INEFFECTIVE` when it is deleted\nor its network is deleted.\n\nProtobuf enum `google.cloud.compute.v1.FirewallPolicyRuleSecureTag.State`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/FirewallPolicyRuleSecureTag.State}
    "UNDEFINED_STATE" "EFFECTIVE" "INEFFECTIVE"])
@@ -49,22 +48,19 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.FirewallPolicyRuleSecureTag}",
+    :doc "Protobuf type `google.cloud.compute.v1.FirewallPolicyRuleSecureTag`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/FirewallPolicyRuleSecureTag}
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nName of the secure tag, created with TagManager's TagValue API.\n</pre>\n\n<code>optional string name = 3373707;</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nName of the secure tag, created with TagManager's TagValue API.\n</pre>\n\n<code>optional string name = 3373707;</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc
+       "Name of the secure tag, created with TagManager's TagValue API.\n\n`optional string name = 3373707;`"}
     [:string {:gen/max 1}]]
    [:state
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] State of the secure tag, either `EFFECTIVE` or\n`INEFFECTIVE`. A secure tag is `INEFFECTIVE` when it is deleted\nor its network is deleted.\nCheck the State enum for the list of possible values.\n</pre>\n\n<code>optional string state = 109757585;</code>\n\n@return The state."}
+     :doc
+       "Output only. [Output Only] State of the secure tag, either `EFFECTIVE` or\n`INEFFECTIVE`. A secure tag is `INEFFECTIVE` when it is deleted\nor its network is deleted.\nCheck the State enum for the list of possible values.\n\n`optional string state = 109757585;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry! "gcp.compute.v1.FirewallPolicyRuleSecureTag"

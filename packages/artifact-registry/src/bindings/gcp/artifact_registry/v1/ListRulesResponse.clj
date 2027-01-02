@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.ListRulesResponse
   {:doc
-     "<pre>\nThe response from listing rules.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ListRulesResponse}"
+     "The response from listing rules.\n\nProtobuf type `google.devtools.artifactregistry.v1.ListRulesResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ListRulesResponse"
    :gcp.dev/certification
-     {:base-seed 1798637251268
+     {:base-seed 1798842799913
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637251268 :standard 1798637251269 :stress 1798637251270}
+        {:smoke 1798842799913 :standard 1798842799914 :stress 1798842799915}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:31.277494208Z"}}
+      :timestamp "2027-01-01T22:33:19.924600884Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -48,22 +48,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe response from listing rules.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ListRulesResponse}",
+      "The response from listing rules.\n\nProtobuf type `google.devtools.artifactregistry.v1.ListRulesResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/ListRulesResponse}
    [:nextPageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nThe token to retrieve the next page of rules, or empty if there are no\nmore rules to return.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@return The nextPageToken.",
-     :setter-doc
-       "<pre>\nThe token to retrieve the next page of rules, or empty if there are no\nmore rules to return.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@param value The nextPageToken to set.\n@return This builder for chaining."}
+     :doc
+       "The token to retrieve the next page of rules, or empty if there are no\nmore rules to return.\n\n`string next_page_token = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:rules
     {:optional true,
-     :getter-doc
-       "<pre>\nThe rules returned.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.Rule rules = 1;</code>",
-     :setter-doc
-       "<pre>\nThe rules returned.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.Rule rules = 1;</code>"}
+     :doc
+       "The rules returned.\n\n`repeated .google.devtools.artifactregistry.v1.Rule rules = 1;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.artifact-registry.v1/Rule]]])
 
 (global/include-registry! "gcp.artifact-registry.v1.ListRulesResponse"

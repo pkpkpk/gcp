@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.decisions.PromptFeedback
-  {:doc "PromptFeedback\n\n<p>Feedback from input content filters."
+  {:doc "PromptFeedback\n\nFeedback from input content filters."
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.decisions.PromptFeedback"
    :gcp.dev/certification
-     {:base-seed 1798637242890
+     {:base-seed 1798842865112
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637242890 :standard 1798637242891 :stress 1798637242892}
+        {:smoke 1798842865112 :standard 1798842865113 :stress 1798842865114}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:22.894109832Z"}}
+      :timestamp "2027-01-01T22:34:25.116604943Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.gaos.models.decisions.BlockReason :as BlockReason]
             [gcp.global :as global])
@@ -49,22 +49,17 @@
 (def schema
   [:map
    {:closed true,
-    :doc "PromptFeedback\n\n<p>Feedback from input content filters.",
+    :doc "PromptFeedback\n\nFeedback from input content filters.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.decisions/PromptFeedback}
    [:blockReason
     {:optional true,
-     :getter-doc
-       "Optional. If set, the input was blocked and no answers are returned.",
-     :setter-doc
+     :doc
        "Optional. If set, the input was blocked and no answers are returned."}
     :gcp.genai.gaos.models.decisions/BlockReason]
    [:blockReasonMessage
     {:optional true,
-     :getter-doc
-       "Optional. Optional message detailing the reason for blocking.",
-     :setter-doc
-       "Optional. Optional message detailing the reason for blocking."}
+     :doc "Optional. Optional message detailing the reason for blocking."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.gaos.models.decisions.PromptFeedback"

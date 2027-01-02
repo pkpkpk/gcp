@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.Tool"
    :gcp.dev/certification
-     {:base-seed 1798637223889
+     {:base-seed 1798842842728
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637223889 :standard 1798637223890 :stress 1798637223891}
+        {:smoke 1798842842728 :standard 1798842842729 :stress 1798842842730}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:03.977270946Z"}}
+      :timestamp "2027-01-01T22:34:02.834437378Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.ComputerUse :as ComputerUse]
             [gcp.genai.types.EnterpriseWebSearch :as EnterpriseWebSearch]
@@ -155,108 +155,79 @@
     :gcp/key :gcp.genai.types/Tool}
    [:codeExecution
     {:optional true,
-     :getter-doc
-       "Optional. CodeExecution tool type. Enables the model to execute code as part of generation.",
-     :setter-doc
-       "Setter for codeExecution.\n\n<p>codeExecution: Optional. CodeExecution tool type. Enables the model to execute code as\npart of generation."}
+     :doc
+       "Setter for codeExecution.\n\ncodeExecution: Optional. CodeExecution tool type. Enables the model to execute code as\npart of generation."}
     :gcp.genai.types/ToolCodeExecution]
    [:computerUse
     {:optional true,
-     :getter-doc
-       "Optional. Tool to support the model interacting directly with the computer. If enabled, it\nautomatically populates computer-use specific Function Declarations.",
-     :setter-doc
-       "Setter for computerUse.\n\n<p>computerUse: Optional. Tool to support the model interacting directly with the computer.\nIf enabled, it automatically populates computer-use specific Function Declarations."}
+     :doc
+       "Setter for computerUse.\n\ncomputerUse: Optional. Tool to support the model interacting directly with the computer.\nIf enabled, it automatically populates computer-use specific Function Declarations."}
     :gcp.genai.types/ComputerUse]
    [:enterpriseWebSearch
     {:optional true,
-     :getter-doc
-       "Optional. Tool to support searching public web data, powered by Vertex AI Search and Sec4\ncompliance. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for enterpriseWebSearch.\n\n<p>enterpriseWebSearch: Optional. Tool to support searching public web data, powered by\nVertex AI Search and Sec4 compliance. This field is not supported in Gemini API."}
+     :doc
+       "Setter for enterpriseWebSearch.\n\nenterpriseWebSearch: Optional. Tool to support searching public web data, powered by\nVertex AI Search and Sec4 compliance. This field is not supported in Gemini API."}
     :gcp.genai.types/EnterpriseWebSearch]
    [:exaAiSearch
     {:optional true,
-     :getter-doc
-       "Optional. Uses Exa.ai to search for information to answer user queries. The search results will\nbe grounded on Exa.ai and presented to the model for response generation. This field is not\nsupported in Gemini API.",
-     :setter-doc
-       "Setter for exaAiSearch.\n\n<p>exaAiSearch: Optional. Uses Exa.ai to search for information to answer user queries. The\nsearch results will be grounded on Exa.ai and presented to the model for response generation.\nThis field is not supported in Gemini API."}
+     :doc
+       "Setter for exaAiSearch.\n\nexaAiSearch: Optional. Uses Exa.ai to search for information to answer user queries. The\nsearch results will be grounded on Exa.ai and presented to the model for response generation.\nThis field is not supported in Gemini API."}
     :gcp.genai.types/ToolExaAiSearch]
    [:fileSearch
     {:optional true,
-     :getter-doc
-       "Optional. FileSearch tool type. Tool to retrieve knowledge from Semantic Retrieval corpora.\nThis field is not supported in Gemini platform.",
-     :setter-doc
-       "Setter for fileSearch.\n\n<p>fileSearch: Optional. FileSearch tool type. Tool to retrieve knowledge from Semantic\nRetrieval corpora. This field is not supported in Gemini platform."}
+     :doc
+       "Setter for fileSearch.\n\nfileSearch: Optional. FileSearch tool type. Tool to retrieve knowledge from Semantic\nRetrieval corpora. This field is not supported in Gemini platform."}
     :gcp.genai.types/FileSearch]
    [:functionDeclarations
     {:optional true,
-     :getter-doc
-       "Optional. Function tool type. One or more function declarations to be passed to the model along\nwith the current user query. Model may decide to call a subset of these functions by populating\nFunctionCall in the response. User should provide a FunctionResponse for each function call in\nthe next turn. Based on the function responses, Model will generate the final response back to\nthe user. Maximum 512 function declarations can be provided.",
-     :setter-doc
-       "Setter for functionDeclarations.\n\n<p>functionDeclarations: Optional. Function tool type. One or more function declarations to\nbe passed to the model along with the current user query. Model may decide to call a subset\nof these functions by populating FunctionCall in the response. User should provide a\nFunctionResponse for each function call in the next turn. Based on the function responses,\nModel will generate the final response back to the user. Maximum 512 function declarations\ncan be provided."}
+     :doc
+       "Setter for functionDeclarations.\n\nfunctionDeclarations: Optional. Function tool type. One or more function declarations to\nbe passed to the model along with the current user query. Model may decide to call a subset\nof these functions by populating FunctionCall in the response. User should provide a\nFunctionResponse for each function call in the next turn. Based on the function responses,\nModel will generate the final response back to the user. Maximum 512 function declarations\ncan be provided."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/FunctionDeclaration]]
    [:functionInstances
     {:optional true,
-     :getter-doc
-       "The java.lang.reflect.Method instance to target instance mapping. If provided, it will be used\nto invoke instance methods during automatic function calling.",
-     :setter-doc
-       "Setter for functionInstances.\n\n<p>functionInstances: The java.lang.reflect.Method instance to target instance mapping. If\nprovided, it will be used to invoke instance methods during automatic function calling."}
+     :doc
+       "Setter for functionInstances.\n\nfunctionInstances: The java.lang.reflect.Method instance to target instance mapping. If\nprovided, it will be used to invoke instance methods during automatic function calling."}
     [:map-of (gcp.global/instance-schema java.lang.reflect.Method) :any]]
    [:functions
     {:optional true,
-     :getter-doc
-       "The java.lang.reflect.Method instance. If provided, it will to be parsed into a list of\nFunctionDeclaration instances, and be assigned to the functionDeclarations field.",
-     :setter-doc
-       "Setter for functions.\n\n<p>functions: The java.lang.reflect.Method instance. If provided, it will to be parsed into a\nlist of FunctionDeclaration instances, and be assigned to the functionDeclarations field."}
+     :doc
+       "Setter for functions.\n\nfunctions: The java.lang.reflect.Method instance. If provided, it will to be parsed into a\nlist of FunctionDeclaration instances, and be assigned to the functionDeclarations field."}
     [:sequential {:min 1, :gen/max 2}
      (gcp.global/instance-schema java.lang.reflect.Method)]]
    [:googleMaps
     {:optional true,
-     :getter-doc
-       "Optional. Tool that allows grounding the model's response with geospatial context related to\nthe user's query.",
-     :setter-doc
-       "Setter for googleMaps.\n\n<p>googleMaps: Optional. Tool that allows grounding the model's response with geospatial\ncontext related to the user's query."}
+     :doc
+       "Setter for googleMaps.\n\ngoogleMaps: Optional. Tool that allows grounding the model's response with geospatial\ncontext related to the user's query."}
     :gcp.genai.types/GoogleMaps]
    [:googleSearch
     {:optional true,
-     :getter-doc
-       "Optional. GoogleSearch tool type. Tool to support Google Search in Model. Powered by Google.",
-     :setter-doc
-       "Setter for googleSearch.\n\n<p>googleSearch: Optional. GoogleSearch tool type. Tool to support Google Search in Model.\nPowered by Google."}
+     :doc
+       "Setter for googleSearch.\n\ngoogleSearch: Optional. GoogleSearch tool type. Tool to support Google Search in Model.\nPowered by Google."}
     :gcp.genai.types/GoogleSearch]
    [:googleSearchRetrieval
     {:optional true,
-     :getter-doc
-       "Optional. Specialized retrieval tool that is powered by Google Search.",
-     :setter-doc
-       "Setter for googleSearchRetrieval.\n\n<p>googleSearchRetrieval: Optional. Specialized retrieval tool that is powered by Google\nSearch."}
+     :doc
+       "Setter for googleSearchRetrieval.\n\ngoogleSearchRetrieval: Optional. Specialized retrieval tool that is powered by Google\nSearch."}
     :gcp.genai.types/GoogleSearchRetrieval]
    [:mcpServers
     {:optional true,
-     :getter-doc
-       "Optional. MCP Servers to connect to. This field is not supported in Gemini platform.",
-     :setter-doc
-       "Setter for mcpServers.\n\n<p>mcpServers: Optional. MCP Servers to connect to. This field is not supported in Gemini\nplatform."}
+     :doc
+       "Setter for mcpServers.\n\nmcpServers: Optional. MCP Servers to connect to. This field is not supported in Gemini\nplatform."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/McpServer]]
    [:parallelAiSearch
     {:optional true,
-     :getter-doc
-       "Optional. If specified, Vertex AI will use Parallel.ai to search for information to answer user\nqueries. The search results will be grounded on Parallel.ai and presented to the model for\nresponse generation. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for parallelAiSearch.\n\n<p>parallelAiSearch: Optional. If specified, Vertex AI will use Parallel.ai to search for\ninformation to answer user queries. The search results will be grounded on Parallel.ai and\npresented to the model for response generation. This field is not supported in Gemini API."}
+     :doc
+       "Setter for parallelAiSearch.\n\nparallelAiSearch: Optional. If specified, Vertex AI will use Parallel.ai to search for\ninformation to answer user queries. The search results will be grounded on Parallel.ai and\npresented to the model for response generation. This field is not supported in Gemini API."}
     :gcp.genai.types/ToolParallelAiSearch]
    [:retrieval
     {:optional true,
-     :getter-doc
-       "Optional. Retrieval tool type. System will always execute the provided retrieval tool(s) to get\nexternal knowledge to answer the prompt. Retrieval results are presented to the model for\ngeneration. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for retrieval.\n\n<p>retrieval: Optional. Retrieval tool type. System will always execute the provided\nretrieval tool(s) to get external knowledge to answer the prompt. Retrieval results are\npresented to the model for generation. This field is not supported in Gemini API."}
+     :doc
+       "Setter for retrieval.\n\nretrieval: Optional. Retrieval tool type. System will always execute the provided\nretrieval tool(s) to get external knowledge to answer the prompt. Retrieval results are\npresented to the model for generation. This field is not supported in Gemini API."}
     :gcp.genai.types/Retrieval]
    [:urlContext
     {:optional true,
-     :getter-doc "Optional. Tool to support URL context retrieval.",
-     :setter-doc
-       "Setter for urlContext.\n\n<p>urlContext: Optional. Tool to support URL context retrieval."}
+     :doc
+       "Setter for urlContext.\n\nurlContext: Optional. Tool to support URL context retrieval."}
     :gcp.genai.types/UrlContext]])
 
 (global/include-registry! "gcp.genai.types.Tool" {:gcp.genai.types/Tool schema})

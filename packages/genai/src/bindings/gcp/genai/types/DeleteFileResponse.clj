@@ -4,13 +4,13 @@
    :file-git-sha "9bd8ae3fdb974845710493a1f38d5eeef4f993c5"
    :fqcn "com.google.genai.types.DeleteFileResponse"
    :gcp.dev/certification
-     {:base-seed 1798637241083
+     {:base-seed 1798842862811
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637241083 :standard 1798637241084 :stress 1798637241085}
+        {:smoke 1798842862811 :standard 1798842862812 :stress 1798842862813}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:21.089288403Z"}}
+      :timestamp "2027-01-01T22:34:22.817966195Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.global :as global])
@@ -53,21 +53,16 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/DeleteFileResponse}
    [:id
-    {:optional true,
-     :getter-doc "The ID of the deleted file.",
-     :setter-doc "Setter for id.\n\n<p>id: The ID of the deleted file."}
+    {:optional true, :doc "Setter for id.\n\nid: The ID of the deleted file."}
     [:string {:min 1, :gen/max 1}]]
    [:sdkHttpResponse
     {:optional true,
-     :getter-doc "Used to retain the full HTTP response.",
-     :setter-doc
-       "Setter for sdkHttpResponse.\n\n<p>sdkHttpResponse: Used to retain the full HTTP response."}
+     :doc
+       "Setter for sdkHttpResponse.\n\nsdkHttpResponse: Used to retain the full HTTP response."}
     :gcp.genai.types/HttpResponse]
    [:type
     {:optional true,
-     :getter-doc "The object type. Always `file_deleted`.",
-     :setter-doc
-       "Setter for type.\n\n<p>type: The object type. Always `file_deleted`."}
+     :doc "Setter for type.\n\ntype: The object type. Always `file_deleted`."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.DeleteFileResponse"

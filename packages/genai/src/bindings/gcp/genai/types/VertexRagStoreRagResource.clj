@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.VertexRagStoreRagResource"
    :gcp.dev/certification
-     {:base-seed 1798637220040
+     {:base-seed 1798842837726
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220040 :standard 1798637220041 :stress 1798637220042}
+        {:smoke 1798842837726 :standard 1798842837727 :stress 1798842837728}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.044847721Z"}}
+      :timestamp "2027-01-01T22:33:57.731332384Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types VertexRagStoreRagResource
@@ -53,17 +53,13 @@
     :gcp/key :gcp.genai.types/VertexRagStoreRagResource}
    [:ragCorpus
     {:optional true,
-     :getter-doc
-       "Optional. RagCorpora resource name. Format:\n`projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`",
-     :setter-doc
-       "Setter for ragCorpus.\n\n<p>ragCorpus: Optional. RagCorpora resource name. Format:\n`projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`"}
+     :doc
+       "Setter for ragCorpus.\n\nragCorpus: Optional. RagCorpora resource name. Format:\n`projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`"}
     [:string {:min 1, :gen/max 1}]]
    [:ragFileIds
     {:optional true,
-     :getter-doc
-       "Optional. rag_file_id. The files should be in the same rag_corpus set in rag_corpus field.",
-     :setter-doc
-       "Setter for ragFileIds.\n\n<p>ragFileIds: Optional. rag_file_id. The files should be in the same rag_corpus set in\nrag_corpus field."}
+     :doc
+       "Setter for ragFileIds.\n\nragFileIds: Optional. rag_file_id. The files should be in the same rag_corpus set in\nrag_corpus field."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]])
 
 (global/include-registry! "gcp.genai.types.VertexRagStoreRagResource"

@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.CreateEmbeddingsBatchJobConfig"
    :gcp.dev/certification
-     {:base-seed 1798637243340
+     {:base-seed 1798842865680
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637243340 :standard 1798637243341 :stress 1798637243342}
+        {:smoke 1798842865680 :standard 1798842865681 :stress 1798842865682}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:23.350771326Z"}}
+      :timestamp "2027-01-01T22:34:25.693659417Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
@@ -54,15 +54,13 @@
     :gcp/key :gcp.genai.types/CreateEmbeddingsBatchJobConfig}
    [:displayName
     {:optional true,
-     :getter-doc "The user-defined name of this BatchJob.",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: The user-defined name of this BatchJob."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: The user-defined name of this BatchJob."}
     [:string {:min 1, :gen/max 1}]]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]])
 
 (global/include-registry! "gcp.genai.types.CreateEmbeddingsBatchJobConfig"

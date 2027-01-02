@@ -4,13 +4,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.HttpOptions"
    :gcp.dev/certification
-     {:base-seed 1798637219304
+     {:base-seed 1798842836744
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219304 :standard 1798637219305 :stress 1798637219306}
+        {:smoke 1798842836744 :standard 1798842836745 :stress 1798842836746}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.322454487Z"}}
+      :timestamp "2027-01-01T22:33:56.762826015Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let seq simple-keyword?
                    some? when])
@@ -85,48 +85,39 @@
     :gcp/key :gcp.genai.types/HttpOptions}
    [:apiVersion
     {:optional true,
-     :getter-doc "Specifies the version of the API to use.",
-     :setter-doc
-       "Setter for apiVersion.\n\n<p>apiVersion: Specifies the version of the API to use."}
+     :doc
+       "Setter for apiVersion.\n\napiVersion: Specifies the version of the API to use."}
     [:string {:min 1, :gen/max 1}]]
    [:baseUrl
     {:optional true,
-     :getter-doc "The base URL for the AI platform service endpoint.",
-     :setter-doc
-       "Setter for baseUrl.\n\n<p>baseUrl: The base URL for the AI platform service endpoint."}
+     :doc
+       "Setter for baseUrl.\n\nbaseUrl: The base URL for the AI platform service endpoint."}
     [:string {:min 1, :gen/max 1}]]
    [:baseUrlResourceScope
     {:optional true,
-     :getter-doc
-       "The resource scope used to constructing the resource name when base_url is set",
-     :setter-doc
-       "Setter for baseUrlResourceScope.\n\n<p>baseUrlResourceScope: The resource scope used to constructing the resource name when\nbase_url is set"}
+     :doc
+       "Setter for baseUrlResourceScope.\n\nbaseUrlResourceScope: The resource scope used to constructing the resource name when\nbase_url is set"}
     :gcp.genai.types/ResourceScope]
    [:extraBody
     {:optional true,
-     :getter-doc
-       "Extra parameters to add to the request body. The structure must match the backend API's request\nstructure. - Gemini platform backend API docs:\nhttps://cloud.google.com/vertex-ai/docs/reference/rest - GeminiAPI backend API docs:\nhttps://aistudio.google.com/api-reference",
-     :setter-doc
-       "Setter for extraBody.\n\n<p>extraBody: Extra parameters to add to the request body. The structure must match the\nbackend API's request structure. - Gemini platform backend API docs:\nhttps://cloud.google.com/vertex-ai/docs/reference/rest - GeminiAPI backend API docs:\nhttps://aistudio.google.com/api-reference"}
+     :doc
+       "Setter for extraBody.\n\nextraBody: Extra parameters to add to the request body. The structure must match the\nbackend API's request structure. - Gemini platform backend API docs:\nhttps://cloud.google.com/vertex-ai/docs/reference/rest - GeminiAPI backend API docs:\nhttps://aistudio.google.com/api-reference"}
     [:map-of [:or simple-keyword? [:string {:min 1}]] :any]]
    [:headers
     {:optional true,
-     :getter-doc "Additional HTTP headers to be sent with the request.",
-     :setter-doc
-       "Setter for headers.\n\n<p>headers: Additional HTTP headers to be sent with the request."}
+     :doc
+       "Setter for headers.\n\nheaders: Additional HTTP headers to be sent with the request."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:retryOptions
     {:optional true,
-     :getter-doc "HTTP retry options for the request.",
-     :setter-doc
-       "Setter for retryOptions.\n\n<p>retryOptions: HTTP retry options for the request."}
+     :doc
+       "Setter for retryOptions.\n\nretryOptions: HTTP retry options for the request."}
     :gcp.genai.types/HttpRetryOptions]
    [:timeout
     {:optional true,
-     :getter-doc "Timeout for the request in milliseconds.",
-     :setter-doc
-       "Setter for timeout.\n\n<p>timeout: Timeout for the request in milliseconds."}
+     :doc
+       "Setter for timeout.\n\ntimeout: Timeout for the request in milliseconds."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.HttpOptions"

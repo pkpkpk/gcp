@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.GetFolderRequest
   {:doc
-     "<pre>\nRequest message for GetFolder. This operation is only applicable to a\nhierarchical namespace enabled bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.GetFolderRequest}"
+     "Request message for GetFolder. This operation is only applicable to a\nhierarchical namespace enabled bucket.\n\nProtobuf type `google.storage.control.v2.GetFolderRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.GetFolderRequest"
    :gcp.dev/certification
-     {:base-seed 1798637269222
+     {:base-seed 1798842900058
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637269222 :standard 1798637269223 :stress 1798637269224}
+        {:smoke 1798842900058 :standard 1798842900059 :stress 1798842900060}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:49.226635575Z"}}
+      :timestamp "2027-01-01T22:35:00.062279813Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long not= some->> some?
                    when])
@@ -55,35 +55,27 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for GetFolder. This operation is only applicable to a\nhierarchical namespace enabled bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.GetFolderRequest}",
+      "Request message for GetFolder. This operation is only applicable to a\nhierarchical namespace enabled bucket.\n\nProtobuf type `google.storage.control.v2.GetFolderRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/GetFolderRequest}
    [:ifMetagenerationMatch
     {:optional true,
-     :getter-doc
-       "<pre>\nMakes the operation only succeed conditional on whether the folder's\ncurrent metageneration matches the given value.\n</pre>\n\n<code>optional int64 if_metageneration_match = 3;</code>\n\n@return The ifMetagenerationMatch.",
-     :setter-doc
-       "<pre>\nMakes the operation only succeed conditional on whether the folder's\ncurrent metageneration matches the given value.\n</pre>\n\n<code>optional int64 if_metageneration_match = 3;</code>\n\n@param value The ifMetagenerationMatch to set.\n@return This builder for chaining."}
+     :doc
+       "Makes the operation only succeed conditional on whether the folder's\ncurrent metageneration matches the given value.\n\n`optional int64 if_metageneration_match = 3;`"}
     :i64]
    [:ifMetagenerationNotMatch
     {:optional true,
-     :getter-doc
-       "<pre>\nMakes the operation only succeed conditional on whether the folder's\ncurrent metageneration does not match the given value.\n</pre>\n\n<code>optional int64 if_metageneration_not_match = 4;</code>\n\n@return The ifMetagenerationNotMatch.",
-     :setter-doc
-       "<pre>\nMakes the operation only succeed conditional on whether the folder's\ncurrent metageneration does not match the given value.\n</pre>\n\n<code>optional int64 if_metageneration_not_match = 4;</code>\n\n@param value The ifMetagenerationNotMatch to set.\n@return This builder for chaining."}
+     :doc
+       "Makes the operation only succeed conditional on whether the folder's\ncurrent metageneration does not match the given value.\n\n`optional int64 if_metageneration_not_match = 4;`"}
     :i64]
    [:name
-    {:getter-doc
-       "<pre>\nRequired. Name of the folder.\nFormat: `projects/{project}/buckets/{bucket}/folders/{folder}`\n</pre>\n\n<code>\nstring name = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nRequired. Name of the folder.\nFormat: `projects/{project}/buckets/{bucket}/folders/{folder}`\n</pre>\n\n<code>\nstring name = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. Name of the folder.\nFormat: `projects/{project}/buckets/{bucket}/folders/{folder}`\n\n`string name = 6 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:requestId
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 5 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@return The requestId.",
-     :setter-doc
-       "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 5 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@param value The requestId to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n\n`string request_id = 5 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.storage.control.v2.GetFolderRequest"

@@ -11,7 +11,7 @@
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :client
       :skipped true
-      :timestamp "2026-12-30T13:26:24.965129421Z"}}
+      :timestamp "2027-01-01T22:33:27.099882995Z"}}
   (:refer-clojure :only [])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.bigquery Connection]))

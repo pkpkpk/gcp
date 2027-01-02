@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.SandboxTemplate
   {:doc
-     "<pre>\nTemplate for a single sandbox.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.SandboxTemplate}"
+     "Template for a single sandbox.\n\nProtobuf type `google.cloud.run.v2.SandboxTemplate`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.SandboxTemplate"
    :gcp.dev/certification
-     {:base-seed 1798637207151
+     {:base-seed 1798842881659
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637207151 :standard 1798637207152 :stress 1798637207153}
+        {:smoke 1798842881659 :standard 1798842881660 :stress 1798842881661}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:47.188167177Z"}}
+      :timestamp "2027-01-01T22:34:41.701992056Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -67,55 +67,41 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nTemplate for a single sandbox.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.SandboxTemplate}",
+      "Template for a single sandbox.\n\nProtobuf type `google.cloud.run.v2.SandboxTemplate`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/SandboxTemplate}
    [:args
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Arguments to the entrypoint.\nThe docker image's CMD is used if this is not provided.\n</pre>\n\n<code>repeated string args = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return A list containing the args.",
-     :setter-doc
-       "<pre>\nOptional. Arguments to the entrypoint.\nThe docker image's CMD is used if this is not provided.\n</pre>\n\n<code>repeated string args = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param values The args to add.\n@return This builder for chaining."}
+     :doc
+       "Optional. Arguments to the entrypoint.\nThe docker image's CMD is used if this is not provided.\n\n`repeated string args = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:command
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Entrypoint array. Not executed within a shell.\nThe docker image's ENTRYPOINT is used if this is not provided.\n</pre>\n\n<code>repeated string command = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return A list containing the command.",
-     :setter-doc
-       "<pre>\nOptional. Entrypoint array. Not executed within a shell.\nThe docker image's ENTRYPOINT is used if this is not provided.\n</pre>\n\n<code>repeated string command = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param values The command to add.\n@return This builder for chaining."}
+     :doc
+       "Optional. Entrypoint array. Not executed within a shell.\nThe docker image's ENTRYPOINT is used if this is not provided.\n\n`repeated string command = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:env
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. List of environment variables to set in the sandbox.\n</pre>\n\n<code>repeated .google.cloud.run.v2.EnvVar env = 5 [(.google.api.field_behavior) = OPTIONAL];\n</code>",
-     :setter-doc
-       "<pre>\nOptional. List of environment variables to set in the sandbox.\n</pre>\n\n<code>repeated .google.cloud.run.v2.EnvVar env = 5 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. List of environment variables to set in the sandbox.\n\n`repeated .google.cloud.run.v2.EnvVar env = 5 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/EnvVar]]
    [:image
-    {:getter-doc
-       "<pre>\nRequired. Name of the container image in Dockerhub or Artifact Registry. If\nthe host is not provided, Dockerhub is assumed.\n</pre>\n\n<code>string image = 2 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The image.",
-     :setter-doc
-       "<pre>\nRequired. Name of the container image in Dockerhub or Artifact Registry. If\nthe host is not provided, Dockerhub is assumed.\n</pre>\n\n<code>string image = 2 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The image to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. Name of the container image in Dockerhub or Artifact Registry. If\nthe host is not provided, Dockerhub is assumed.\n\n`string image = 2 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:name
-    {:getter-doc
-       "<pre>\nRequired. Name of the sandbox specified as a DNS_LABEL (RFC 1123).\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nRequired. Name of the sandbox specified as a DNS_LABEL (RFC 1123).\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. Name of the sandbox specified as a DNS_LABEL (RFC 1123).\n\n`string name = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:volumeMounts
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Volume to mount into the container's filesystem.\n</pre>\n\n<code>\nrepeated .google.cloud.run.v2.VolumeMount volume_mounts = 7 [(.google.api.field_behavior) = OPTIONAL];\n</code>",
-     :setter-doc
-       "<pre>\nOptional. Volume to mount into the container's filesystem.\n</pre>\n\n<code>\nrepeated .google.cloud.run.v2.VolumeMount volume_mounts = 7 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. Volume to mount into the container's filesystem.\n\n`repeated .google.cloud.run.v2.VolumeMount volume_mounts = 7 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/VolumeMount]]
    [:workingDir
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Container's working directory.\nIf not specified, the container runtime's default will be used, which\nmight be configured in the container image.\n</pre>\n\n<code>string working_dir = 8 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The workingDir.",
-     :setter-doc
-       "<pre>\nOptional. Container's working directory.\nIf not specified, the container runtime's default will be used, which\nmight be configured in the container image.\n</pre>\n\n<code>string working_dir = 8 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The workingDir to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Container's working directory.\nIf not specified, the container runtime's default will be used, which\nmight be configured in the container image.\n\n`string working_dir = 8 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.run.v2.SandboxTemplate"

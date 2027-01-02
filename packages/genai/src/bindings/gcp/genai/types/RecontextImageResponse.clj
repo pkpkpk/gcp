@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RecontextImageResponse"
    :gcp.dev/certification
-     {:base-seed 1798637243244
+     {:base-seed 1798842865568
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637243244 :standard 1798637243245 :stress 1798637243246}
+        {:smoke 1798842865568 :standard 1798842865569 :stress 1798842865570}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:23.277215215Z"}}
+      :timestamp "2027-01-01T22:34:25.599000766Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.GeneratedImage :as GeneratedImage]
             [gcp.global :as global])
@@ -49,9 +49,8 @@
     :gcp/key :gcp.genai.types/RecontextImageResponse}
    [:generatedImages
     {:optional true,
-     :getter-doc "List of generated images.",
-     :setter-doc
-       "Setter for generatedImages.\n\n<p>generatedImages: List of generated images."}
+     :doc
+       "Setter for generatedImages.\n\ngeneratedImages: List of generated images."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/GeneratedImage]]])
 
 (global/include-registry! "gcp.genai.types.RecontextImageResponse"

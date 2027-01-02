@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.VideoGenerationReferenceImage"
    :gcp.dev/certification
-     {:base-seed 1798637240639
+     {:base-seed 1798842862209
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637240639 :standard 1798637240640 :stress 1798637240641}
+        {:smoke 1798842862209 :standard 1798842862210 :stress 1798842862211}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:20.657610219Z"}}
+      :timestamp "2027-01-01T22:34:22.226837449Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Image :as Image]
             [gcp.genai.types.VideoGenerationReferenceType :as
@@ -58,16 +58,12 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/VideoGenerationReferenceImage}
    [:image
-    {:optional true,
-     :getter-doc "The reference image.",
-     :setter-doc "Setter for image.\n\n<p>image: The reference image."}
+    {:optional true, :doc "Setter for image.\n\nimage: The reference image."}
     :gcp.genai.types/Image]
    [:referenceType
     {:optional true,
-     :getter-doc
-       "The type of the reference image, which defines how the reference image will be used to generate\nthe video.",
-     :setter-doc
-       "Setter for referenceType.\n\n<p>referenceType: The type of the reference image, which defines how the reference image will\nbe used to generate the video."}
+     :doc
+       "Setter for referenceType.\n\nreferenceType: The type of the reference image, which defines how the reference image will\nbe used to generate the video."}
     :gcp.genai.types/VideoGenerationReferenceType]])
 
 (global/include-registry! "gcp.genai.types.VideoGenerationReferenceImage"

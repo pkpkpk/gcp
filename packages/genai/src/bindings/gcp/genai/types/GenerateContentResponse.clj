@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GenerateContentResponse"
    :gcp.dev/certification
-     {:base-seed 1798637231428
+     {:base-seed 1798842852021
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637231428 :standard 1798637231429 :stress 1798637231430}
+        {:smoke 1798842852021 :standard 1798842852022 :stress 1798842852023}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:12.226068545Z"}}
+      :timestamp "2027-01-01T22:34:12.838926525Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get instance? let mapv not= seq
                    some->> some? when])
@@ -139,103 +139,89 @@
     :gcp/key :gcp.genai.types/GenerateContentResponse}
    [:automaticFunctionCallingHistory
     {:optional true,
-     :getter-doc "The history of automatic function calling.",
-     :setter-doc
-       "Setter for automaticFunctionCallingHistory.\n\n<p>automaticFunctionCallingHistory: The history of automatic function calling."}
+     :doc
+       "Setter for automaticFunctionCallingHistory.\n\nautomaticFunctionCallingHistory: The history of automatic function calling."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/Content]]
    [:candidates
     {:optional true,
-     :getter-doc "Response variations returned by the model.",
-     :setter-doc
-       "Setter for candidates.\n\n<p>candidates: Response variations returned by the model."}
+     :doc
+       "Setter for candidates.\n\ncandidates: Response variations returned by the model."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/Candidate]]
    [:codeExecutionResult
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the code execution result in the response.\n\n<p>Returns null if there is no candidate, no content in the first candidate, or no parts in the\ncontent, or no code execution result in the parts."}
+     :doc
+       "Returns the code execution result in the response.\n\nReturns null if there is no candidate, no content in the first candidate, or no parts in the\ncontent, or no code execution result in the parts."}
     [:string {:min 1, :gen/max 1}]]
    [:createTime
     {:optional true,
-     :getter-doc
-       "Output only. Timestamp when the request is made to the server. This field is not supported in\nGemini API.",
-     :setter-doc
-       "Setter for createTime.\n\n<p>createTime: Output only. Timestamp when the request is made to the server. This field is\nnot supported in Gemini API."}
+     :doc
+       "Setter for createTime.\n\ncreateTime: Output only. Timestamp when the request is made to the server. This field is\nnot supported in Gemini API."}
     :inst]
    [:executableCode
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the executable code in the response.\n\n<p>Returns null if there is no candidate, no content in the first candidate, or no parts in the\ncontent, or no executable code in the parts."}
+     :doc
+       "Returns the executable code in the response.\n\nReturns null if there is no candidate, no content in the first candidate, or no parts in the\ncontent, or no executable code in the parts."}
     [:string {:min 1, :gen/max 1}]]
    [:functionCalls
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the list of function calls in the response.\n\n<p>Returns null if there is no candidate, no content in the first candidate, or no parts in the\ncontent."}
+     :doc
+       "Returns the list of function calls in the response.\n\nReturns null if there is no candidate, no content in the first candidate, or no parts in the\ncontent."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/FunctionCall]]
    [:initialPromptTokenCount
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns the prompt token count from the initial request prior to any continuation hops."}
     :i32]
    [:logger
     {:optional true,
      :read-only? true,
-     :getter-doc "Gets the finish reason in a GenerateContentResponse."}
+     :doc "Gets the finish reason in a GenerateContentResponse."}
     :gcp.genai.types/FinishReason]
    [:modelStatus
     {:optional true,
-     :getter-doc
-       "Output only. The current model status of this model. This field is not supported in Gemini\nplatform.",
-     :setter-doc
-       "Setter for modelStatus.\n\n<p>modelStatus: Output only. The current model status of this model. This field is not\nsupported in Gemini platform."}
+     :doc
+       "Setter for modelStatus.\n\nmodelStatus: Output only. The current model status of this model. This field is not\nsupported in Gemini platform."}
     :gcp.genai.types/ModelStatus]
    [:modelVersion
     {:optional true,
-     :getter-doc
-       "Output only. The model version used to generate the response.",
-     :setter-doc
-       "Setter for modelVersion.\n\n<p>modelVersion: Output only. The model version used to generate the response."}
+     :doc
+       "Setter for modelVersion.\n\nmodelVersion: Output only. The model version used to generate the response."}
     [:string {:min 1, :gen/max 1}]]
    [:parts
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the list of parts in the first candidate of the response.\n\n<p>Returns null if there is no candidate or no content in the first candidate"}
+     :doc
+       "Returns the list of parts in the first candidate of the response.\n\nReturns null if there is no candidate or no content in the first candidate"}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/Part]]
    [:promptFeedback
     {:optional true,
-     :getter-doc
-       "Output only. Content filter results for a prompt sent in the request. Note: Sent only in the\nfirst stream chunk. Only happens when no candidates were generated due to content violations.",
-     :setter-doc
-       "Setter for promptFeedback.\n\n<p>promptFeedback: Output only. Content filter results for a prompt sent in the request.\nNote: Sent only in the first stream chunk. Only happens when no candidates were generated due\nto content violations."}
+     :doc
+       "Setter for promptFeedback.\n\npromptFeedback: Output only. Content filter results for a prompt sent in the request.\nNote: Sent only in the first stream chunk. Only happens when no candidates were generated due\nto content violations."}
     :gcp.genai.types/GenerateContentResponsePromptFeedback]
    [:responseId
     {:optional true,
-     :getter-doc
-       "Output only. response_id is used to identify each response. It is the encoding of the event_id.",
-     :setter-doc
-       "Setter for responseId.\n\n<p>responseId: Output only. response_id is used to identify each response. It is the encoding\nof the event_id."}
+     :doc
+       "Setter for responseId.\n\nresponseId: Output only. response_id is used to identify each response. It is the encoding\nof the event_id."}
     [:string {:min 1, :gen/max 1}]]
    [:sdkHttpResponse
     {:optional true,
-     :getter-doc "Used to retain the full HTTP response.",
-     :setter-doc
-       "Setter for sdkHttpResponse.\n\n<p>sdkHttpResponse: Used to retain the full HTTP response."}
+     :doc
+       "Setter for sdkHttpResponse.\n\nsdkHttpResponse: Used to retain the full HTTP response."}
     :gcp.genai.types/HttpResponse]
    [:text
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the concatenation of all text parts in the first candidate of the response.\n\n<p>Returns null if there is no candidate, no content in the first candidate, or no parts in the\ncontent."}
+     :doc
+       "Returns the concatenation of all text parts in the first candidate of the response.\n\nReturns null if there is no candidate, no content in the first candidate, or no parts in the\ncontent."}
     [:string {:min 1, :gen/max 1}]]
    [:usageMetadata
     {:optional true,
-     :getter-doc "Usage metadata about the response(s).",
-     :setter-doc
-       "Setter for usageMetadata.\n\n<p>usageMetadata: Usage metadata about the response(s)."}
+     :doc
+       "Setter for usageMetadata.\n\nusageMetadata: Usage metadata about the response(s)."}
     :gcp.genai.types/GenerateContentResponseUsageMetadata]])
 
 (global/include-registry! "gcp.genai.types.GenerateContentResponse"

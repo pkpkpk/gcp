@@ -5,13 +5,13 @@
    :file-git-sha "322c61ae47058e3f1747474e5461c0d61ab9a4cd"
    :fqcn "com.google.cloud.bigquery.FieldList"
    :gcp.dev/certification
-     {:base-seed 1798637182285
+     {:base-seed 1798842804002
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637182285 :standard 1798637182286 :stress 1798637182287}
+        {:smoke 1798842804002 :standard 1798842804003 :stress 1798842804004}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:22.483265106Z"}}
+      :timestamp "2027-01-01T22:33:24.269860540Z"}}
   (:refer-clojure :only [declare defn let mapv when])
   (:require [gcp.bigquery.custom :as custom]
             [gcp.global :as global])

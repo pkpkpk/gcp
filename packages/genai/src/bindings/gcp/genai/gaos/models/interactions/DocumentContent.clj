@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.DocumentContent
-  {:doc "DocumentContent\n\n<p>A document content block."
+  {:doc "DocumentContent\n\nA document content block."
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.DocumentContent"
    :gcp.dev/certification
-     {:base-seed 1798637238991
+     {:base-seed 1798842860275
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238991 :standard 1798637238992 :stress 1798637238993}
+        {:smoke 1798842860275 :standard 1798842860276 :stress 1798842860277}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:19.008773465Z"}}
+      :timestamp "2027-01-01T22:34:20.296011132Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.genai.gaos.models.interactions.DocumentContentMimeType :as
@@ -74,30 +74,22 @@
 (def schema
   [:map
    {:closed true,
-    :doc "DocumentContent\n\n<p>A document content block.",
+    :doc "DocumentContent\n\nA document content block.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/DocumentContent}
-   [:data
-    {:optional true,
-     :getter-doc "The document content.",
-     :setter-doc "The document content."} [:string {:min 1, :gen/max 1}]]
-   [:mimeType
-    {:optional true,
-     :getter-doc "The mime type of the document.",
-     :setter-doc "The mime type of the document."}
+   [:data {:optional true, :doc "The document content."}
+    [:string {:min 1, :gen/max 1}]]
+   [:mimeType {:optional true, :doc "The mime type of the document."}
     :gcp.genai.gaos.models.interactions/DocumentContentMimeType]
    [:processing
     {:optional true,
-     :getter-doc "How the model processes this document for understanding.",
-     :setter-doc "How the model processes this document for understanding."}
+     :doc "How the model processes this document for understanding."}
     :gcp.genai.gaos.models.interactions/DocumentProcessing]
-   [:resolution {:optional true, :setter-doc nil}
+   [:resolution {:optional true}
     :gcp.genai.gaos.models.interactions/MediaResolution]
    [:type {:read-only? true} [:= "document"]]
-   [:uri
-    {:optional true,
-     :getter-doc "The URI of the document.",
-     :setter-doc "The URI of the document."} [:string {:min 1, :gen/max 1}]]])
+   [:uri {:optional true, :doc "The URI of the document."}
+    [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.gaos.models.interactions.DocumentContent"
                           {:gcp.genai.gaos.models.interactions/DocumentContent

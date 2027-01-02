@@ -1,17 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.StandardTableDefinition
   {:doc
-     "A Google BigQuery default table definition. This definition is used for standard, two-dimensional\ntables with individual records organized in rows, and a data type assigned to each column (also\ncalled a field). Individual fields within a record may contain nested and repeated children\nfields. Every table is described by a schema that describes field names, types, and other\ninformation.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/tables\">Managing Tables</a>"
+     "A Google BigQuery default table definition. This definition is used for standard, two-dimensional\ntables with individual records organized in rows, and a data type assigned to each column (also\ncalled a field). Individual fields within a record may contain nested and repeated children\nfields. Every table is described by a schema that describes field names, types, and other\ninformation."
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.StandardTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1798637185880
+     {:base-seed 1798842808199
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637185880 :standard 1798637185881 :stress 1798637185882}
+        {:smoke 1798842808199 :standard 1798842808200 :stress 1798842808201}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:26.262989643Z"}}
+      :timestamp "2027-01-01T22:33:28.564259677Z"}
+   :gcp/see ["https://docs.cloud.google.com/bigquery/docs/tables"]}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long not= some->> some?
                    when])
@@ -66,7 +67,7 @@
     {:read-only? true,
      :optional true,
      :doc
-       "Returns the timestamp of the oldest entry in the streaming buffer, in milliseconds since\nepoch. Returns {@code null} if the streaming buffer is empty."}
+       "Returns the timestamp of the oldest entry in the streaming buffer, in milliseconds since\nepoch. Returns `null` if the streaming buffer is empty."}
     :i64]])
 
 (defn ^StandardTableDefinition from-edn
@@ -182,103 +183,105 @@
   [:map
    {:closed true,
     :doc
-      "A Google BigQuery default table definition. This definition is used for standard, two-dimensional\ntables with individual records organized in rows, and a data type assigned to each column (also\ncalled a field). Individual fields within a record may contain nested and repeated children\nfields. Every table is described by a schema that describes field names, types, and other\ninformation.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/tables\">Managing Tables</a>",
+      "A Google BigQuery default table definition. This definition is used for standard, two-dimensional\ntables with individual records organized in rows, and a data type assigned to each column (also\ncalled a field). Individual fields within a record may contain nested and repeated children\nfields. Every table is described by a schema that describes field names, types, and other\ninformation.",
     :gcp/category :variant-accessor,
-    :gcp/key :gcp.bigquery/StandardTableDefinition} [:type [:= "TABLE"]]
+    :gcp/key :gcp.bigquery/StandardTableDefinition,
+    :gcp/see ["https://docs.cloud.google.com/bigquery/docs/tables"]}
+   [:type [:= "TABLE"]]
    [:bigLakeConfiguration
     {:optional true,
-     :getter-doc
-       "[Optional] Specifies the configuration of a BigLake managed table. The value may be {@code\nnull}.",
+     :doc
+       "[Optional] Specifies the configuration of a BigLake managed table. The value may be `null`.",
      :setter-doc
        "Set the configuration of a BigLake managed table. If not set, the table is not a BigLake\nmanaged table."}
     :gcp.bigquery/BigLakeConfiguration]
    [:clustering
     {:optional true,
-     :getter-doc
-       "Returns the clustering configuration for this table. If {@code null}, the table is not\nclustered.",
+     :doc
+       "Returns the clustering configuration for this table. If `null`, the table is not\nclustered.",
      :setter-doc
        "Set the clustering configuration for the table. If not set, the table is not clustered.\nBigQuery supports clustering for both partitioned and non-partitioned tables."}
     :gcp.bigquery/Clustering]
    [:location
     {:optional true,
-     :getter-doc
-       "Returns the geographic location where the table should reside. This value is inherited from the\ndataset.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/locations\">Dataset Location</a>"}
+     :doc
+       "Returns the geographic location where the table should reside. This value is inherited from the\ndataset.",
+     :gcp/see ["https://docs.cloud.google.com/bigquery/docs/locations"]}
     [:string {:min 1, :gen/max 1}]]
    [:numActiveLogicalBytes
     {:optional true,
-     :getter-doc
-       "Returns the number of active logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
+     :doc "Returns the number of active logical bytes.",
+     :gcp/see ["https://cloud.google.com/bigquery/pricing#storage-pricing"]}
     :i64]
    [:numActivePhysicalBytes
     {:optional true,
-     :getter-doc
-       "Returns the number of active physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
+     :doc "Returns the number of active physical bytes.",
+     :gcp/see ["https://cloud.google.com/bigquery/pricing#storage-pricing"]}
     :i64]
    [:numBytes
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the size of this table in bytes, excluding any data in the streaming buffer."}
     :i64]
    [:numLongTermBytes
     {:optional true,
-     :getter-doc
-       "Returns the number of bytes considered \"long-term storage\" for reduced billing purposes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Long Term Storage\n    Pricing</a>"}
+     :doc
+       "Returns the number of bytes considered \"long-term storage\" for reduced billing purposes.",
+     :gcp/see ["https://cloud.google.com/bigquery/pricing#storage-pricing"]}
     :i64]
    [:numLongTermLogicalBytes
     {:optional true,
-     :getter-doc
-       "Returns the number of long term logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
+     :doc "Returns the number of long term logical bytes.",
+     :gcp/see ["https://cloud.google.com/bigquery/pricing#storage-pricing"]}
     :i64]
    [:numLongTermPhysicalBytes
     {:optional true,
-     :getter-doc
-       "Returns the number of long term physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
+     :doc "Returns the number of long term physical bytes.",
+     :gcp/see ["https://cloud.google.com/bigquery/pricing#storage-pricing"]}
     :i64]
    [:numRows
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the number of rows in this table, excluding any data in the streaming buffer."}
     :i64]
    [:numTimeTravelPhysicalBytes
     {:optional true,
-     :getter-doc
-       "Returns the number of time travel physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
+     :doc "Returns the number of time travel physical bytes.",
+     :gcp/see ["https://cloud.google.com/bigquery/pricing#storage-pricing"]}
     :i64]
    [:numTotalLogicalBytes
     {:optional true,
-     :getter-doc
-       "Returns the number of total logical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
+     :doc "Returns the number of total logical bytes.",
+     :gcp/see ["https://cloud.google.com/bigquery/pricing#storage-pricing"]}
     :i64]
    [:numTotalPhysicalBytes
     {:optional true,
-     :getter-doc
-       "Returns the number of total physical bytes.\n\n@see <a href=\"https://cloud.google.com/bigquery/pricing#storage-pricing\">Storage Pricing</a>"}
+     :doc "Returns the number of total physical bytes.",
+     :gcp/see ["https://cloud.google.com/bigquery/pricing#storage-pricing"]}
     :i64]
    [:rangePartitioning
     {:optional true,
-     :getter-doc
-       "Returns the range partitioning configuration for this table. If {@code null}, the table is not\nrange-partitioned.",
+     :doc
+       "Returns the range partitioning configuration for this table. If `null`, the table is not\nrange-partitioned.",
      :setter-doc
        "Sets the range partitioning configuration for the table. Only one of timePartitioning and\nrangePartitioning should be specified."}
     :gcp.bigquery/RangePartitioning]
-   [:schema
-    {:optional true,
-     :getter-doc "Returns the table's schema.",
-     :setter-doc "Sets the table schema."} :gcp.bigquery/Schema]
+   [:schema {:optional true, :doc "Returns the table's schema."}
+    :gcp.bigquery/Schema]
    [:streamingBuffer
     {:optional true,
-     :getter-doc
-       "Returns information on the table's streaming buffer if any exists. Returns {@code null} if no\nstreaming buffer exists."}
+     :doc
+       "Returns information on the table's streaming buffer if any exists. Returns `null` if no\nstreaming buffer exists."}
     [:ref :gcp.bigquery/StandardTableDefinition.StreamingBuffer]]
    [:tableConstraints
     {:optional true,
-     :getter-doc
-       "Returns the table constraints for this table. Returns {@code null} if no table constraints are\nset for this table."}
+     :doc
+       "Returns the table constraints for this table. Returns `null` if no table constraints are\nset for this table."}
     :gcp.bigquery/TableConstraints]
    [:timePartitioning
     {:optional true,
-     :getter-doc
-       "Returns the time partitioning configuration for this table. If {@code null}, the table is not\ntime-partitioned.",
+     :doc
+       "Returns the time partitioning configuration for this table. If `null`, the table is not\ntime-partitioned.",
      :setter-doc
        "Sets the time partitioning configuration for the table. If not set, the table is not\ntime-partitioned."}
     :gcp.bigquery/TimePartitioning]])

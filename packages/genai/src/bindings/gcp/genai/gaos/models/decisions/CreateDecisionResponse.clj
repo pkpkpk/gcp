@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.decisions.CreateDecisionResponse
-  {:doc "CreateDecisionResponse\n\n<p>Response message for `CreateDecision`."
+  {:doc "CreateDecisionResponse\n\nResponse message for `CreateDecision`."
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.decisions.CreateDecisionResponse"
    :gcp.dev/certification
-     {:base-seed 1798637246322
+     {:base-seed 1798842868855
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637246322 :standard 1798637246323 :stress 1798637246324}
+        {:smoke 1798842868855 :standard 1798842868856 :stress 1798842868857}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:26.349288615Z"}}
+      :timestamp "2027-01-01T22:34:28.884533716Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? some?
                    when])
@@ -64,26 +64,21 @@
 (def schema
   [:map
    {:closed true,
-    :doc "CreateDecisionResponse\n\n<p>Response message for `CreateDecision`.",
+    :doc "CreateDecisionResponse\n\nResponse message for `CreateDecision`.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.decisions/CreateDecisionResponse}
    [:answers
     {:optional true,
-     :getter-doc
-       "Output only. Decision answers keyed by the question identifiers from\n`CreateDecisionRequest.questions`.",
-     :setter-doc
+     :doc
        "Output only. Decision answers keyed by the question identifiers from\n`CreateDecisionRequest.questions`."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      :gcp.genai.gaos.models.decisions/Answer]]
    [:promptFeedback
-    {:optional true,
-     :getter-doc "Feedback from input content filters.",
-     :setter-doc "Feedback from input content filters."}
+    {:optional true, :doc "Feedback from input content filters."}
     :gcp.genai.gaos.models.decisions/PromptFeedback]
    [:usage
     {:optional true,
-     :getter-doc "Statistics on the interaction request's token usage.",
-     :setter-doc "Statistics on the interaction request's token usage."}
+     :doc "Statistics on the interaction request's token usage."}
     :gcp.genai.gaos.models.interactions/Usage]])
 
 (global/include-registry!

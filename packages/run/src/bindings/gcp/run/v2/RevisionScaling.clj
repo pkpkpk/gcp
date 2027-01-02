@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.RevisionScaling
   {:doc
-     "<pre>\nSettings for revision-level scaling settings.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.RevisionScaling}"
+     "Settings for revision-level scaling settings.\n\nProtobuf type `google.cloud.run.v2.RevisionScaling`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.RevisionScaling"
    :gcp.dev/certification
-     {:base-seed 1798637207096
+     {:base-seed 1798842881594
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637207096 :standard 1798637207097 :stress 1798637207098}
+        {:smoke 1798842881594 :standard 1798842881595 :stress 1798842881596}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:47.121099748Z"}}
+      :timestamp "2027-01-01T22:34:41.619434099Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn float get int let some? when])
   (:require [gcp.global :as global])
@@ -54,36 +54,28 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nSettings for revision-level scaling settings.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.RevisionScaling}",
+      "Settings for revision-level scaling settings.\n\nProtobuf type `google.cloud.run.v2.RevisionScaling`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/RevisionScaling}
    [:concurrencyUtilization
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Determines a threshold for concurrency utilization before scaling\nbegins. Accepted values are between `0.1` and `0.95` (inclusive) or `0.0`\nto disable concurrency utilization as threshold for scaling. CPU and\nconcurrency scaling cannot both be disabled.\n</pre>\n\n<code>optional float concurrency_utilization = 5 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The concurrencyUtilization.",
-     :setter-doc
-       "<pre>\nOptional. Determines a threshold for concurrency utilization before scaling\nbegins. Accepted values are between `0.1` and `0.95` (inclusive) or `0.0`\nto disable concurrency utilization as threshold for scaling. CPU and\nconcurrency scaling cannot both be disabled.\n</pre>\n\n<code>optional float concurrency_utilization = 5 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The concurrencyUtilization to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Determines a threshold for concurrency utilization before scaling\nbegins. Accepted values are between `0.1` and `0.95` (inclusive) or `0.0`\nto disable concurrency utilization as threshold for scaling. CPU and\nconcurrency scaling cannot both be disabled.\n\n`optional float concurrency_utilization = 5 [(.google.api.field_behavior) = OPTIONAL];`"}
     :f32]
    [:cpuUtilization
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Determines a threshold for CPU utilization before scaling begins.\nAccepted values are between `0.1` and `0.90` (inclusive) or `0.0` to\ndisable CPU utilization as threshold for scaling. CPU and concurrency\nscaling cannot both be disabled.\n</pre>\n\n<code>optional float cpu_utilization = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The cpuUtilization.",
-     :setter-doc
-       "<pre>\nOptional. Determines a threshold for CPU utilization before scaling begins.\nAccepted values are between `0.1` and `0.90` (inclusive) or `0.0` to\ndisable CPU utilization as threshold for scaling. CPU and concurrency\nscaling cannot both be disabled.\n</pre>\n\n<code>optional float cpu_utilization = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The cpuUtilization to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Determines a threshold for CPU utilization before scaling begins.\nAccepted values are between `0.1` and `0.90` (inclusive) or `0.0` to\ndisable CPU utilization as threshold for scaling. CPU and concurrency\nscaling cannot both be disabled.\n\n`optional float cpu_utilization = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
     :f32]
    [:maxInstanceCount
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Maximum number of serving instances that this resource should\nhave. When unspecified, the field is set to the server default value of\n100. For more information see\nhttps://cloud.google.com/run/docs/configuring/max-instances\n</pre>\n\n<code>int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The maxInstanceCount.",
-     :setter-doc
-       "<pre>\nOptional. Maximum number of serving instances that this resource should\nhave. When unspecified, the field is set to the server default value of\n100. For more information see\nhttps://cloud.google.com/run/docs/configuring/max-instances\n</pre>\n\n<code>int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The maxInstanceCount to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Maximum number of serving instances that this resource should\nhave. When unspecified, the field is set to the server default value of\n100. For more information see\nhttps://cloud.google.com/run/docs/configuring/max-instances\n\n`int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     :i32]
    [:minInstanceCount
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Minimum number of serving instances that this resource should\nhave.\n</pre>\n\n<code>int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The minInstanceCount.",
-     :setter-doc
-       "<pre>\nOptional. Minimum number of serving instances that this resource should\nhave.\n</pre>\n\n<code>int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The minInstanceCount to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Minimum number of serving instances that this resource should\nhave.\n\n`int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :i32]])
 
 (global/include-registry! "gcp.run.v2.RevisionScaling"

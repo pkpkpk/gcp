@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.Quota
-  {:doc
-     "<pre>\nA quotas entry.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.Quota}"
+  {:doc "A quotas entry.\n\nProtobuf type `google.cloud.compute.v1.Quota`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.Quota"
    :gcp.dev/certification
-     {:base-seed 1798810104120
+     {:base-seed 1798842830823
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810104120 :standard 1798810104121 :stress 1798810104122}
+        {:smoke 1798842830823 :standard 1798842830824 :stress 1798842830825}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:24.125028317Z"}}
+      :timestamp "2027-01-01T22:33:50.827419198Z"}}
   (:refer-clojure :only [assoc cond-> declare defn double get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 Quota Quota$Builder Quota$Metric]))
@@ -22,7 +21,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\n[Output Only] Name of the quota metric.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.Quota.Metric}",
+      "[Output Only] Name of the quota metric.\n\nProtobuf enum `google.cloud.compute.v1.Quota.Metric`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/Quota.Metric} "UNDEFINED_METRIC" "A2_CPUS"
    "AFFINITY_GROUPS" "AUTOSCALERS" "BACKEND_BUCKETS" "BACKEND_SERVICES"
@@ -114,37 +113,28 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "<pre>\nA quotas entry.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.Quota}",
+    :doc "A quotas entry.\n\nProtobuf type `google.cloud.compute.v1.Quota`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/Quota}
    [:limit
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Quota limit for this metric.\n</pre>\n\n<code>optional double limit = 102976443;</code>\n\n@return The limit.",
-     :setter-doc
-       "<pre>\n[Output Only] Quota limit for this metric.\n</pre>\n\n<code>optional double limit = 102976443;</code>\n\n@param value The limit to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] Quota limit for this metric.\n\n`optional double limit = 102976443;`"}
     :f64]
    [:metric
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Name of the quota metric.\nCheck the Metric enum for the list of possible values.\n</pre>\n\n<code>optional string metric = 533067184;</code>\n\n@return The metric.",
-     :setter-doc
-       "<pre>\n[Output Only] Name of the quota metric.\nCheck the Metric enum for the list of possible values.\n</pre>\n\n<code>optional string metric = 533067184;</code>\n\n@param value The metric to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] Name of the quota metric.\nCheck the Metric enum for the list of possible values.\n\n`optional string metric = 533067184;`"}
     [:string {:gen/max 1}]]
    [:owner
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Owning resource. This is the resource on which this quota\nis applied.\n</pre>\n\n<code>optional string owner = 106164915;</code>\n\n@return The owner.",
-     :setter-doc
-       "<pre>\n[Output Only] Owning resource. This is the resource on which this quota\nis applied.\n</pre>\n\n<code>optional string owner = 106164915;</code>\n\n@param value The owner to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] Owning resource. This is the resource on which this quota\nis applied.\n\n`optional string owner = 106164915;`"}
     [:string {:gen/max 1}]]
    [:usage
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Current usage of this metric.\n</pre>\n\n<code>optional double usage = 111574433;</code>\n\n@return The usage.",
-     :setter-doc
-       "<pre>\n[Output Only] Current usage of this metric.\n</pre>\n\n<code>optional double usage = 111574433;</code>\n\n@param value The usage to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] Current usage of this metric.\n\n`optional double usage = 111574433;`"}
     :f64]])
 
 (global/include-registry! "gcp.compute.v1.Quota"

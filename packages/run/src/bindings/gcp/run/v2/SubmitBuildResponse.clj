@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.SubmitBuildResponse
   {:doc
-     "<pre>\nResponse message for submitting a Build.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.SubmitBuildResponse}"
+     "Response message for submitting a Build.\n\nProtobuf type `google.cloud.run.v2.SubmitBuildResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.SubmitBuildResponse"
    :gcp.dev/certification
-     {:base-seed 1798637217353
+     {:base-seed 1798842892762
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637217353 :standard 1798637217354 :stress 1798637217355}
+        {:smoke 1798842892762 :standard 1798842892763 :stress 1798842892764}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:57.372799886Z"}}
+      :timestamp "2027-01-01T22:34:52.783822729Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.longrunning :as longrunning]
@@ -56,29 +56,23 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nResponse message for submitting a Build.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.SubmitBuildResponse}",
+      "Response message for submitting a Build.\n\nProtobuf type `google.cloud.run.v2.SubmitBuildResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/SubmitBuildResponse}
    [:baseImageUri
     {:optional true,
-     :getter-doc
-       "<pre>\nURI of the base builder image in Artifact Registry being used in the build.\nUsed to opt into automatic base image updates.\n</pre>\n\n<code>string base_image_uri = 2;</code>\n\n@return The baseImageUri.",
-     :setter-doc
-       "<pre>\nURI of the base builder image in Artifact Registry being used in the build.\nUsed to opt into automatic base image updates.\n</pre>\n\n<code>string base_image_uri = 2;</code>\n\n@param value The baseImageUri to set.\n@return This builder for chaining."}
+     :doc
+       "URI of the base builder image in Artifact Registry being used in the build.\nUsed to opt into automatic base image updates.\n\n`string base_image_uri = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:baseImageWarning
     {:optional true,
-     :getter-doc
-       "<pre>\nWarning message for the base image.\n</pre>\n\n<code>string base_image_warning = 3;</code>\n\n@return The baseImageWarning.",
-     :setter-doc
-       "<pre>\nWarning message for the base image.\n</pre>\n\n<code>string base_image_warning = 3;</code>\n\n@param value The baseImageWarning to set.\n@return This builder for chaining."}
+     :doc
+       "Warning message for the base image.\n\n`string base_image_warning = 3;`"}
     [:string {:min 1, :gen/max 1}]]
    [:buildOperation
     {:optional true,
-     :getter-doc
-       "<pre>\nCloud Build operation to be polled via CloudBuild API.\n</pre>\n\n<code>.google.longrunning.Operation build_operation = 1;</code>\n\n@return The buildOperation.",
-     :setter-doc
-       "<pre>\nCloud Build operation to be polled via CloudBuild API.\n</pre>\n\n<code>.google.longrunning.Operation build_operation = 1;</code>"}
+     :doc
+       "Cloud Build operation to be polled via CloudBuild API.\n\n`.google.longrunning.Operation build_operation = 1;`"}
     :gcp.foreign.com.google.longrunning/Operation]])
 
 (global/include-registry! "gcp.run.v2.SubmitBuildResponse"

@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagRetrievalConfigFilter"
    :gcp.dev/certification
-     {:base-seed 1798637219836
+     {:base-seed 1798842837458
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219836 :standard 1798637219837 :stress 1798637219838}
+        {:smoke 1798842837458 :standard 1798842837459 :stress 1798842837460}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.839824835Z"}}
+      :timestamp "2027-01-01T22:33:57.462795454Z"}}
   (:refer-clojure :only [assoc cond-> declare defn double get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types RagRetrievalConfigFilter
@@ -60,23 +60,18 @@
     :gcp/key :gcp.genai.types/RagRetrievalConfigFilter}
    [:metadataFilter
     {:optional true,
-     :getter-doc "Optional. String for metadata filtering.",
-     :setter-doc
-       "Setter for metadataFilter.\n\n<p>metadataFilter: Optional. String for metadata filtering."}
+     :doc
+       "Setter for metadataFilter.\n\nmetadataFilter: Optional. String for metadata filtering."}
     [:string {:min 1, :gen/max 1}]]
    [:vectorDistanceThreshold
     {:optional true,
-     :getter-doc
-       "Optional. Only returns contexts with vector distance smaller than the threshold.",
-     :setter-doc
-       "Setter for vectorDistanceThreshold.\n\n<p>vectorDistanceThreshold: Optional. Only returns contexts with vector distance smaller than\nthe threshold."}
+     :doc
+       "Setter for vectorDistanceThreshold.\n\nvectorDistanceThreshold: Optional. Only returns contexts with vector distance smaller than\nthe threshold."}
     :f64]
    [:vectorSimilarityThreshold
     {:optional true,
-     :getter-doc
-       "Optional. Only returns contexts with vector similarity larger than the threshold.",
-     :setter-doc
-       "Setter for vectorSimilarityThreshold.\n\n<p>vectorSimilarityThreshold: Optional. Only returns contexts with vector similarity larger\nthan the threshold."}
+     :doc
+       "Setter for vectorSimilarityThreshold.\n\nvectorSimilarityThreshold: Optional. Only returns contexts with vector similarity larger\nthan the threshold."}
     :f64]])
 
 (global/include-registry! "gcp.genai.types.RagRetrievalConfigFilter"

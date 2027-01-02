@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.GuestOsFeature
   {:doc
-     "<pre>\nGuest OS features.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.GuestOsFeature}"
+     "Guest OS features.\n\nProtobuf type `google.cloud.compute.v1.GuestOsFeature`"
    :file-git-sha "6233cd66e4239405c36d2f1812ae7322f9c12be7"
    :fqcn "com.google.cloud.compute.v1.GuestOsFeature"
    :gcp.dev/certification
-     {:base-seed 1798810096368
+     {:base-seed 1798842822526
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810096368 :standard 1798810096369 :stress 1798810096370}
+        {:smoke 1798842822526 :standard 1798842822527 :stress 1798842822528}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:16.371876665Z"}}
+      :timestamp "2027-01-01T22:33:42.529289217Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 GuestOsFeature GuestOsFeature$Builder
@@ -23,7 +23,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe ID of a supported feature. To add multiple values, use commas to\nseparate values. Set to one or more of the following values:\n\n- VIRTIO_SCSI_MULTIQUEUE\n- WINDOWS\n- MULTI_IP_SUBNET\n- UEFI_COMPATIBLE\n- GVNIC\n- SEV_CAPABLE\n- SUSPEND_RESUME_COMPATIBLE\n- SEV_LIVE_MIGRATABLE_V2\n- SEV_SNP_CAPABLE\n- TDX_CAPABLE\n- IDPF\n- SNP_SVSM_CAPABLE\n- CCA_CAPABLE\n- SUSPEND_SAFE_FPR\n\n\nFor more information, see\nEnabling guest operating system features.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.GuestOsFeature.Type}",
+      "The ID of a supported feature. To add multiple values, use commas to\nseparate values. Set to one or more of the following values:\n\n- VIRTIO_SCSI_MULTIQUEUE\n- WINDOWS\n- MULTI_IP_SUBNET\n- UEFI_COMPATIBLE\n- GVNIC\n- SEV_CAPABLE\n- SUSPEND_RESUME_COMPATIBLE\n- SEV_LIVE_MIGRATABLE_V2\n- SEV_SNP_CAPABLE\n- TDX_CAPABLE\n- IDPF\n- SNP_SVSM_CAPABLE\n- CCA_CAPABLE\n- SUSPEND_SAFE_FPR\n\nFor more information, see\nEnabling guest operating system features.\n\nProtobuf enum `google.cloud.compute.v1.GuestOsFeature.Type`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/GuestOsFeature.Type} "UNDEFINED_TYPE"
    "BARE_METAL_LINUX_COMPATIBLE" "BMSAI_CAPABLE" "CCA_CAPABLE"
@@ -50,15 +50,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nGuest OS features.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.GuestOsFeature}",
+      "Guest OS features.\n\nProtobuf type `google.cloud.compute.v1.GuestOsFeature`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/GuestOsFeature}
    [:type
     {:optional true,
-     :getter-doc
-       "<pre>\nThe ID of a supported feature. To add multiple values, use commas to\nseparate values. Set to one or more of the following values:\n\n- VIRTIO_SCSI_MULTIQUEUE\n- WINDOWS\n- MULTI_IP_SUBNET\n- UEFI_COMPATIBLE\n- GVNIC\n- SEV_CAPABLE\n- SUSPEND_RESUME_COMPATIBLE\n- SEV_LIVE_MIGRATABLE_V2\n- SEV_SNP_CAPABLE\n- TDX_CAPABLE\n- IDPF\n- SNP_SVSM_CAPABLE\n- CCA_CAPABLE\n- SUSPEND_SAFE_FPR\n\n\nFor more information, see\nEnabling guest operating system features.\nCheck the Type enum for the list of possible values.\n</pre>\n\n<code>optional string type = 3575610;</code>\n\n@return The type.",
-     :setter-doc
-       "<pre>\nThe ID of a supported feature. To add multiple values, use commas to\nseparate values. Set to one or more of the following values:\n\n- VIRTIO_SCSI_MULTIQUEUE\n- WINDOWS\n- MULTI_IP_SUBNET\n- UEFI_COMPATIBLE\n- GVNIC\n- SEV_CAPABLE\n- SUSPEND_RESUME_COMPATIBLE\n- SEV_LIVE_MIGRATABLE_V2\n- SEV_SNP_CAPABLE\n- TDX_CAPABLE\n- IDPF\n- SNP_SVSM_CAPABLE\n- CCA_CAPABLE\n- SUSPEND_SAFE_FPR\n\n\nFor more information, see\nEnabling guest operating system features.\nCheck the Type enum for the list of possible values.\n</pre>\n\n<code>optional string type = 3575610;</code>\n\n@param value The type to set.\n@return This builder for chaining."}
+     :doc
+       "The ID of a supported feature. To add multiple values, use commas to\nseparate values. Set to one or more of the following values:\n\n- VIRTIO_SCSI_MULTIQUEUE\n- WINDOWS\n- MULTI_IP_SUBNET\n- UEFI_COMPATIBLE\n- GVNIC\n- SEV_CAPABLE\n- SUSPEND_RESUME_COMPATIBLE\n- SEV_LIVE_MIGRATABLE_V2\n- SEV_SNP_CAPABLE\n- TDX_CAPABLE\n- IDPF\n- SNP_SVSM_CAPABLE\n- CCA_CAPABLE\n- SUSPEND_SAFE_FPR\n\nFor more information, see\nEnabling guest operating system features.\nCheck the Type enum for the list of possible values.\n\n`optional string type = 3575610;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry! "gcp.compute.v1.GuestOsFeature"

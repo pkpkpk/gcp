@@ -4,13 +4,13 @@
    :file-git-sha "b0712f63d8d91427e5c92c50162265757bff4b33"
    :fqcn "com.google.genai.types.LanguageHints"
    :gcp.dev/certification
-     {:base-seed 1798637225324
+     {:base-seed 1798842844523
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225324 :standard 1798637225325 :stress 1798637225326}
+        {:smoke 1798842844523 :standard 1798842844524 :stress 1798842844525}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.329095209Z"}}
+      :timestamp "2027-01-01T22:34:04.527391757Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types LanguageHints LanguageHints$Builder]))
@@ -44,9 +44,8 @@
     :gcp/key :gcp.genai.types/LanguageHints}
    [:languageCodes
     {:optional true,
-     :getter-doc "Deprecated. BCP-47 language codes.",
-     :setter-doc
-       "Setter for languageCodes.\n\n<p>languageCodes: Deprecated. BCP-47 language codes."}
+     :doc
+       "Setter for languageCodes.\n\nlanguageCodes: Deprecated. BCP-47 language codes."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]])
 
 (global/include-registry! "gcp.genai.types.LanguageHints"

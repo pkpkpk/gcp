@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.CachedContent"
    :gcp.dev/certification
-     {:base-seed 1798637246427
+     {:base-seed 1798842868985
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637246427 :standard 1798637246428 :stress 1798637246429}
+        {:smoke 1798842868985 :standard 1798842868986 :stress 1798842868987}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:26.435304392Z"}}
+      :timestamp "2027-01-01T22:34:28.993831327Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get instance? let some? when])
   (:require [gcp.genai.types.CachedContentUsageMetadata :as
@@ -93,46 +93,38 @@
     :gcp/key :gcp.genai.types/CachedContent}
    [:createTime
     {:optional true,
-     :getter-doc "Creation time of the cache entry.",
-     :setter-doc
-       "Setter for createTime.\n\n<p>createTime: Creation time of the cache entry."}
+     :doc
+       "Setter for createTime.\n\ncreateTime: Creation time of the cache entry."}
     :inst]
    [:displayName
     {:optional true,
-     :getter-doc
-       "The user-generated meaningful display name of the cached content.",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: The user-generated meaningful display name of the cached content."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: The user-generated meaningful display name of the cached content."}
     [:string {:min 1, :gen/max 1}]]
    [:expireTime
     {:optional true,
-     :getter-doc "Expiration time of the cached content.",
-     :setter-doc
-       "Setter for expireTime.\n\n<p>expireTime: Expiration time of the cached content."}
+     :doc
+       "Setter for expireTime.\n\nexpireTime: Expiration time of the cached content."}
     :inst]
    [:model
     {:optional true,
-     :getter-doc "The name of the publisher model to use for cached content.",
-     :setter-doc
-       "Setter for model.\n\n<p>model: The name of the publisher model to use for cached content."}
+     :doc
+       "Setter for model.\n\nmodel: The name of the publisher model to use for cached content."}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc "The server-generated resource name of the cached content.",
-     :setter-doc
-       "Setter for name.\n\n<p>name: The server-generated resource name of the cached content."}
+     :doc
+       "Setter for name.\n\nname: The server-generated resource name of the cached content."}
     [:string {:min 1, :gen/max 1}]]
    [:updateTime
     {:optional true,
-     :getter-doc "When the cache entry was last updated in UTC time.",
-     :setter-doc
-       "Setter for updateTime.\n\n<p>updateTime: When the cache entry was last updated in UTC time."}
+     :doc
+       "Setter for updateTime.\n\nupdateTime: When the cache entry was last updated in UTC time."}
     :inst]
    [:usageMetadata
     {:optional true,
-     :getter-doc "Metadata on the usage of the cached content.",
-     :setter-doc
-       "Setter for usageMetadata.\n\n<p>usageMetadata: Metadata on the usage of the cached content."}
+     :doc
+       "Setter for usageMetadata.\n\nusageMetadata: Metadata on the usage of the cached content."}
     :gcp.genai.types/CachedContentUsageMetadata]])
 
 (global/include-registry! "gcp.genai.types.CachedContent"

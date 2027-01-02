@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.DisksAddResourcePoliciesRequest
-  {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.DisksAddResourcePoliciesRequest}"
+  {:doc "Protobuf type `google.cloud.compute.v1.DisksAddResourcePoliciesRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.DisksAddResourcePoliciesRequest"
    :gcp.dev/certification
-     {:base-seed 1798810099049
+     {:base-seed 1798842825385
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810099049 :standard 1798810099050 :stress 1798810099051}
+        {:smoke 1798842825385 :standard 1798842825386 :stress 1798842825387}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:19.056770429Z"}}
+      :timestamp "2027-01-01T22:33:45.392734776Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
@@ -46,15 +45,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.DisksAddResourcePoliciesRequest}",
+      "Protobuf type `google.cloud.compute.v1.DisksAddResourcePoliciesRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/DisksAddResourcePoliciesRequest}
    [:resourcePolicies
     {:optional true,
-     :getter-doc
-       "<pre>\nFull or relative path to the resource policy to be added to this disk. You\ncan only specify one resource policy.\n</pre>\n\n<code>repeated string resource_policies = 22220385;</code>\n\n@return A list containing the resourcePolicies.",
-     :setter-doc
-       "<pre>\nFull or relative path to the resource policy to be added to this disk. You\ncan only specify one resource policy.\n</pre>\n\n<code>repeated string resource_policies = 22220385;</code>\n\n@param values The resourcePolicies to add.\n@return This builder for chaining."}
+     :doc
+       "Full or relative path to the resource policy to be added to this disk. You\ncan only specify one resource policy.\n\n`repeated string resource_policies = 22220385;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (global/include-registry! "gcp.compute.v1.DisksAddResourcePoliciesRequest"

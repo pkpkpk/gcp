@@ -4,13 +4,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.TuningDataset"
    :gcp.dev/certification
-     {:base-seed 1798637241861
+     {:base-seed 1798842863852
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637241861 :standard 1798637241862 :stress 1798637241863}
+        {:smoke 1798842863852 :standard 1798842863853 :stress 1798842863854}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:21.866865412Z"}}
+      :timestamp "2027-01-01T22:34:23.859599289Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.TuningExample :as TuningExample]
             [gcp.global :as global])
@@ -55,23 +55,18 @@
     :gcp/key :gcp.genai.types/TuningDataset}
    [:examples
     {:optional true,
-     :getter-doc "Inline examples with simple input/output text.",
-     :setter-doc
-       "Setter for examples.\n\n<p>examples: Inline examples with simple input/output text."}
+     :doc
+       "Setter for examples.\n\nexamples: Inline examples with simple input/output text."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/TuningExample]]
    [:gcsUri
     {:optional true,
-     :getter-doc
-       "GCS URI of the file containing training dataset in JSONL format.",
-     :setter-doc
-       "Setter for gcsUri.\n\n<p>gcsUri: GCS URI of the file containing training dataset in JSONL format."}
+     :doc
+       "Setter for gcsUri.\n\ngcsUri: GCS URI of the file containing training dataset in JSONL format."}
     [:string {:min 1, :gen/max 1}]]
    [:vertexDatasetResource
     {:optional true,
-     :getter-doc
-       "The resource name of the Gemini platform (previously known as Vertex AI) Multimodal Dataset\nthat is used as training dataset. Example:\n'projects/my-project-id-or-number/locations/my-location/datasets/my-dataset-id'.",
-     :setter-doc
-       "Setter for vertexDatasetResource.\n\n<p>vertexDatasetResource: The resource name of the Gemini platform (previously known as\nVertex AI) Multimodal Dataset that is used as training dataset. Example:\n'projects/my-project-id-or-number/locations/my-location/datasets/my-dataset-id'."}
+     :doc
+       "Setter for vertexDatasetResource.\n\nvertexDatasetResource: The resource name of the Gemini platform (previously known as\nVertex AI) Multimodal Dataset that is used as training dataset. Example:\n'projects/my-project-id-or-number/locations/my-location/datasets/my-dataset-id'."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.TuningDataset"

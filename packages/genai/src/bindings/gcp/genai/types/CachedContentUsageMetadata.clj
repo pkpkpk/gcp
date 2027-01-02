@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.CachedContentUsageMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637236238
+     {:base-seed 1798842856951
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637236238 :standard 1798637236239 :stress 1798637236240}
+        {:smoke 1798842856951 :standard 1798842856952 :stress 1798842856953}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:16.243404273Z"}}
+      :timestamp "2027-01-01T22:34:16.956800838Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types CachedContentUsageMetadata
@@ -69,36 +69,28 @@
     :gcp/key :gcp.genai.types/CachedContentUsageMetadata}
    [:audioDurationSeconds
     {:optional true,
-     :getter-doc
-       "Duration of audio in seconds. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for audioDurationSeconds.\n\n<p>audioDurationSeconds: Duration of audio in seconds. This field is not supported in Gemini\nAPI."}
+     :doc
+       "Setter for audioDurationSeconds.\n\naudioDurationSeconds: Duration of audio in seconds. This field is not supported in Gemini\nAPI."}
     :i32]
    [:imageCount
     {:optional true,
-     :getter-doc "Number of images. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for imageCount.\n\n<p>imageCount: Number of images. This field is not supported in Gemini API."}
+     :doc
+       "Setter for imageCount.\n\nimageCount: Number of images. This field is not supported in Gemini API."}
     :i32]
    [:textCount
     {:optional true,
-     :getter-doc
-       "Number of text characters. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for textCount.\n\n<p>textCount: Number of text characters. This field is not supported in Gemini API."}
+     :doc
+       "Setter for textCount.\n\ntextCount: Number of text characters. This field is not supported in Gemini API."}
     :i32]
    [:totalTokenCount
     {:optional true,
-     :getter-doc "Total number of tokens that the cached content consumes.",
-     :setter-doc
-       "Setter for totalTokenCount.\n\n<p>totalTokenCount: Total number of tokens that the cached content consumes."}
+     :doc
+       "Setter for totalTokenCount.\n\ntotalTokenCount: Total number of tokens that the cached content consumes."}
     :i32]
    [:videoDurationSeconds
     {:optional true,
-     :getter-doc
-       "Duration of video in seconds. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for videoDurationSeconds.\n\n<p>videoDurationSeconds: Duration of video in seconds. This field is not supported in Gemini\nAPI."}
+     :doc
+       "Setter for videoDurationSeconds.\n\nvideoDurationSeconds: Duration of video in seconds. This field is not supported in Gemini\nAPI."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.CachedContentUsageMetadata"

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.LiveServerToolCallCancellation
   {:doc
-     "Notification for the client that a previously issued `ToolCallMessage` with the specified `id`s\nshould have been not executed and should be cancelled.\n\n<p>If there were side-effects to those tool calls, clients may attempt to undo the tool calls.\nThis message occurs only in cases where the clients interrupt server turns."
+     "Notification for the client that a previously issued `ToolCallMessage` with the specified `id`s\nshould have been not executed and should be cancelled.\n\nIf there were side-effects to those tool calls, clients may attempt to undo the tool calls.\nThis message occurs only in cases where the clients interrupt server turns."
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.LiveServerToolCallCancellation"
    :gcp.dev/certification
-     {:base-seed 1798637242178
+     {:base-seed 1798842864205
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637242178 :standard 1798637242179 :stress 1798637242180}
+        {:smoke 1798842864205 :standard 1798842864206 :stress 1798842864207}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:22.183595309Z"}}
+      :timestamp "2027-01-01T22:34:24.209025385Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types LiveServerToolCallCancellation
@@ -42,14 +42,12 @@
   [:map
    {:closed true,
     :doc
-      "Notification for the client that a previously issued `ToolCallMessage` with the specified `id`s\nshould have been not executed and should be cancelled.\n\n<p>If there were side-effects to those tool calls, clients may attempt to undo the tool calls.\nThis message occurs only in cases where the clients interrupt server turns.",
+      "Notification for the client that a previously issued `ToolCallMessage` with the specified `id`s\nshould have been not executed and should be cancelled.\n\nIf there were side-effects to those tool calls, clients may attempt to undo the tool calls.\nThis message occurs only in cases where the clients interrupt server turns.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/LiveServerToolCallCancellation}
    [:ids
     {:optional true,
-     :getter-doc "The ids of the tool calls to be cancelled.",
-     :setter-doc
-       "Setter for ids.\n\n<p>ids: The ids of the tool calls to be cancelled."}
+     :doc "Setter for ids.\n\nids: The ids of the tool calls to be cancelled."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]])
 
 (global/include-registry! "gcp.genai.types.LiveServerToolCallCancellation"

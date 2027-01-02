@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.EditMode"
    :gcp.dev/certification
-     {:base-seed 1798637242766
+     {:base-seed 1798842864931
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637242766 :standard 1798637242767 :stress 1798637242768}
+        {:smoke 1798842864931 :standard 1798842864932 :stress 1798842864933}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:22.768811731Z"}}
+      :timestamp "2027-01-01T22:34:24.933730395Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types EditMode EditMode$Known]))

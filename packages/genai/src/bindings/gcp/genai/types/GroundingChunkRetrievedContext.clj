@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.GroundingChunkRetrievedContext"
    :gcp.dev/certification
-     {:base-seed 1798637228252
+     {:base-seed 1798842848151
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637228252 :standard 1798637228253 :stress 1798637228254}
+        {:smoke 1798842848151 :standard 1798842848152 :stress 1798842848153}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:08.278039129Z"}}
+      :timestamp "2027-01-01T22:34:08.180032014Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let mapv seq some? when])
   (:require [gcp.genai.types.GroundingChunkCustomMetadata :as
@@ -95,64 +95,46 @@
     :gcp/key :gcp.genai.types/GroundingChunkRetrievedContext}
    [:customMetadata
     {:optional true,
-     :getter-doc
-       "Optional. User-provided metadata about the retrieved context. This field is not supported in\nGemini platform.",
-     :setter-doc
-       "Setter for customMetadata.\n\n<p>customMetadata: Optional. User-provided metadata about the retrieved context. This field\nis not supported in Gemini platform."}
+     :doc
+       "Setter for customMetadata.\n\ncustomMetadata: Optional. User-provided metadata about the retrieved context. This field\nis not supported in Gemini platform."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.types/GroundingChunkCustomMetadata]]
    [:documentName
     {:optional true,
-     :getter-doc
-       "Output only. The full resource name of the referenced Vertex AI Search document. This is used\nto identify the specific document that was retrieved. The format is\n`projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}/documents/{document}`.\nThis field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for documentName.\n\n<p>documentName: Output only. The full resource name of the referenced Vertex AI Search\ndocument. This is used to identify the specific document that was retrieved. The format is\n`projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}/documents/{document}`.\nThis field is not supported in Gemini API."}
+     :doc
+       "Setter for documentName.\n\ndocumentName: Output only. The full resource name of the referenced Vertex AI Search\ndocument. This is used to identify the specific document that was retrieved. The format is\n`projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}/documents/{document}`.\nThis field is not supported in Gemini API."}
     [:string {:min 1, :gen/max 1}]]
    [:fileSearchStore
     {:optional true,
-     :getter-doc
-       "Optional. Name of the `FileSearchStore` containing the document. Example:\n`fileSearchStores/123`. This field is not supported in Gemini platform.",
-     :setter-doc
-       "Setter for fileSearchStore.\n\n<p>fileSearchStore: Optional. Name of the `FileSearchStore` containing the document. Example:\n`fileSearchStores/123`. This field is not supported in Gemini platform."}
+     :doc
+       "Setter for fileSearchStore.\n\nfileSearchStore: Optional. Name of the `FileSearchStore` containing the document. Example:\n`fileSearchStores/123`. This field is not supported in Gemini platform."}
     [:string {:min 1, :gen/max 1}]]
    [:mediaId
     {:optional true,
-     :getter-doc
-       "Optional. The media blob resource name for multimodal file search results. Format:\nfileSearchStores/{file_search_store_id}/media/{blob_id}. This field is not supported in Gemini\nplatform.",
-     :setter-doc
-       "Setter for mediaId.\n\n<p>mediaId: Optional. The media blob resource name for multimodal file search results.\nFormat: fileSearchStores/{file_search_store_id}/media/{blob_id}. This field is not supported\nin Gemini platform."}
+     :doc
+       "Setter for mediaId.\n\nmediaId: Optional. The media blob resource name for multimodal file search results.\nFormat: fileSearchStores/{file_search_store_id}/media/{blob_id}. This field is not supported\nin Gemini platform."}
     [:string {:min 1, :gen/max 1}]]
    [:pageNumber
     {:optional true,
-     :getter-doc
-       "Optional. Page number of the retrieved context, if applicable. This field is not supported in\nGemini platform.",
-     :setter-doc
-       "Setter for pageNumber.\n\n<p>pageNumber: Optional. Page number of the retrieved context, if applicable. This field is\nnot supported in Gemini platform."}
+     :doc
+       "Setter for pageNumber.\n\npageNumber: Optional. Page number of the retrieved context, if applicable. This field is\nnot supported in Gemini platform."}
     :i32]
    [:ragChunk
     {:optional true,
-     :getter-doc
-       "Additional context for a Retrieval-Augmented Generation (RAG) retrieval result. This is\npopulated only when the RAG retrieval tool is used. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for ragChunk.\n\n<p>ragChunk: Additional context for a Retrieval-Augmented Generation (RAG) retrieval result.\nThis is populated only when the RAG retrieval tool is used. This field is not supported in\nGemini API."}
+     :doc
+       "Setter for ragChunk.\n\nragChunk: Additional context for a Retrieval-Augmented Generation (RAG) retrieval result.\nThis is populated only when the RAG retrieval tool is used. This field is not supported in\nGemini API."}
     :gcp.genai.types/RagChunk]
    [:text
     {:optional true,
-     :getter-doc "The content of the retrieved data source.",
-     :setter-doc
-       "Setter for text.\n\n<p>text: The content of the retrieved data source."}
+     :doc "Setter for text.\n\ntext: The content of the retrieved data source."}
     [:string {:min 1, :gen/max 1}]]
    [:title
     {:optional true,
-     :getter-doc "The title of the retrieved data source.",
-     :setter-doc
-       "Setter for title.\n\n<p>title: The title of the retrieved data source."}
+     :doc "Setter for title.\n\ntitle: The title of the retrieved data source."}
     [:string {:min 1, :gen/max 1}]]
    [:uri
     {:optional true,
-     :getter-doc "The URI of the retrieved data source.",
-     :setter-doc
-       "Setter for uri.\n\n<p>uri: The URI of the retrieved data source."}
+     :doc "Setter for uri.\n\nuri: The URI of the retrieved data source."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.GroundingChunkRetrievedContext"

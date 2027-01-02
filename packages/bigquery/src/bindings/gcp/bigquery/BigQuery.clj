@@ -1,7 +1,7 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.BigQuery
   {:doc
-     "An interface for Google Cloud BigQuery.\n\n<p>Provides synchronous operations to manage BigQuery resources ({@link Dataset}, {@link Table},\n{@link Model}, {@link Routine}), run SQL queries ({@link #query}), submit and monitor\nasynchronous {@link Job}s, and ingest data ({@link #writer}, {@link #insertAll}).\n\n<p>Typically, create one {@code BigQuery} instance per application via {@link\nBigQueryOptions#getService()} and reuse it across threads. Call {@link #close()} on application\nshutdown to release cached background resources (such as Storage Read API clients used for query\nstreaming). Operations on {@code BigQuery} are thread-safe, except for stateful helpers returned\nby this client such as {@link Connection} and {@link TableDataWriteChannel}.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/introduction\">Google Cloud BigQuery</a>"
+     "An interface for Google Cloud BigQuery.\n\nProvides synchronous operations to manage BigQuery resources (`Dataset`, `Table`,\n`Model`, `Routine`), run SQL queries (`#query`), submit and monitor\nasynchronous `Job`s, and ingest data (`#writer`, `#insertAll`).\n\nTypically, create one `BigQuery` instance per application via `BigQueryOptions#getService()` and reuse it across threads. Call `#close()` on application\nshutdown to release cached background resources (such as Storage Read API clients used for query\nstreaming). Operations on `BigQuery` are thread-safe, except for stateful helpers returned\nby this client such as `Connection` and `TableDataWriteChannel`."
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.BigQuery"
    :gcp.dev/certification
@@ -11,7 +11,8 @@
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :client
       :skipped true
-      :timestamp "2026-12-30T13:26:35.784358806Z"}}
+      :timestamp "2027-01-01T22:33:39.552608798Z"}
+   :gcp/see ["https://docs.cloud.google.com/bigquery/docs/introduction"]}
   (:refer-clojure :only
                   [case conj defn fn int into-array long mapv reduce-kv
                    reduced])
@@ -33,17 +34,18 @@
 (def DatasetField-schema
   [:enum
    {:closed true,
-    :doc
-      "Fields of a BigQuery Dataset resource.\n\n@see <a href=\n    \"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets#resource:-dataset\">Dataset\n    Resource</a>",
+    :doc "Fields of a BigQuery Dataset resource.",
     :gcp/category :nested/enum,
-    :gcp/key :gcp.bigquery/BigQuery.DatasetField} "ACCESS" "CREATION_TIME"
-   "DATASET_REFERENCE" "DEFAULT_TABLE_EXPIRATION_MS" "DESCRIPTION" "ETAG"
-   "FRIENDLY_NAME" "ID" "LABELS" "LAST_MODIFIED_TIME" "LOCATION" "SELF_LINK"])
+    :gcp/key :gcp.bigquery/BigQuery.DatasetField,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets#resource:-dataset"]}
+   "ACCESS" "CREATION_TIME" "DATASET_REFERENCE" "DEFAULT_TABLE_EXPIRATION_MS"
+   "DESCRIPTION" "ETAG" "FRIENDLY_NAME" "ID" "LABELS" "LAST_MODIFIED_TIME"
+   "LOCATION" "SELF_LINK"])
 
 (def DatasetView-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.bigquery/BigQuery.DatasetView} "DATASET_VIEW_UNSPECIFIED"
    "FULL" "METADATA" "ACL"])
@@ -51,7 +53,6 @@
 (def DatasetUpdateMode-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.bigquery/BigQuery.DatasetUpdateMode} "UPDATE_MODE_UNSPECIFIED"
    "UPDATE_FULL" "UPDATE_METADATA" "UPDATE_ACL"])
@@ -59,53 +60,61 @@
 (def TableField-schema
   [:enum
    {:closed true,
-    :doc
-      "Fields of a BigQuery Table resource.\n\n@see <a href=\n    \"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#resource:-table\">Table\n    Resource</a>",
+    :doc "Fields of a BigQuery Table resource.",
     :gcp/category :nested/enum,
-    :gcp/key :gcp.bigquery/BigQuery.TableField} "CREATION_TIME" "DESCRIPTION"
-   "ETAG" "EXPIRATION_TIME" "EXTERNAL_DATA_CONFIGURATION" "FRIENDLY_NAME" "ID"
-   "LABELS" "LAST_MODIFIED_TIME" "LOCATION" "NUM_BYTES" "NUM_LONG_TERM_BYTES"
-   "NUM_ROWS" "SCHEMA" "SELF_LINK" "STREAMING_BUFFER" "TABLE_REFERENCE"
-   "TIME_PARTITIONING" "RANGE_PARTITIONING" "TYPE" "VIEW"])
+    :gcp/key :gcp.bigquery/BigQuery.TableField,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#resource:-table"]}
+   "CREATION_TIME" "DESCRIPTION" "ETAG" "EXPIRATION_TIME"
+   "EXTERNAL_DATA_CONFIGURATION" "FRIENDLY_NAME" "ID" "LABELS"
+   "LAST_MODIFIED_TIME" "LOCATION" "NUM_BYTES" "NUM_LONG_TERM_BYTES" "NUM_ROWS"
+   "SCHEMA" "SELF_LINK" "STREAMING_BUFFER" "TABLE_REFERENCE" "TIME_PARTITIONING"
+   "RANGE_PARTITIONING" "TYPE" "VIEW"])
 
 (def TableMetadataView-schema
   [:enum
    {:closed true,
-    :doc
-      "Metadata of a BigQuery Table.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get#tablemetadataview\">TableMetadataView</a>",
+    :doc "Metadata of a BigQuery Table.",
     :gcp/category :nested/enum,
-    :gcp/key :gcp.bigquery/BigQuery.TableMetadataView} "BASIC" "FULL"
-   "STORAGE_STATS" "TABLE_METADATA_VIEW_UNSPECIFIED"])
+    :gcp/key :gcp.bigquery/BigQuery.TableMetadataView,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get#tablemetadataview"]}
+   "BASIC" "FULL" "STORAGE_STATS" "TABLE_METADATA_VIEW_UNSPECIFIED"])
 
 (def ModelField-schema
   [:enum
    {:closed true,
-    :doc
-      "Fields of a BigQuery Model resource.\n\n@see <a href=\n    \"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models#Model\">Model\n    Resource</a>",
+    :doc "Fields of a BigQuery Model resource.",
     :gcp/category :nested/enum,
-    :gcp/key :gcp.bigquery/BigQuery.ModelField} "CREATION_TIME" "DESCRIPTION"
-   "ETAG" "EXPIRATION_TIME" "FRIENDLY_NAME" "LABELS" "LAST_MODIFIED_TIME"
-   "LOCATION" "MODEL_REFERENCE" "TRAINING_RUNS" "LABEL_COLUMNS"
-   "FEATURE_COLUMNS" "TYPE"])
+    :gcp/key :gcp.bigquery/BigQuery.ModelField,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models#Model"]}
+   "CREATION_TIME" "DESCRIPTION" "ETAG" "EXPIRATION_TIME" "FRIENDLY_NAME"
+   "LABELS" "LAST_MODIFIED_TIME" "LOCATION" "MODEL_REFERENCE" "TRAINING_RUNS"
+   "LABEL_COLUMNS" "FEATURE_COLUMNS" "TYPE"])
 
 (def RoutineField-schema
   [:enum
    {:closed true,
-    :doc
-      "Fields of a BigQuery Routine resource.\n\n@see <a href=\n    \"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#resource:-routine\">Routine\n    Resource</a>",
+    :doc "Fields of a BigQuery Routine resource.",
     :gcp/category :nested/enum,
-    :gcp/key :gcp.bigquery/BigQuery.RoutineField} "ARGUMENTS" "CREATION_TIME"
-   "DEFINITION_BODY" "ETAG" "IMPORTED_LIBRARIES" "LANGUAGE" "LAST_MODIFIED_TIME"
-   "RETURN_TYPE" "ROUTINE_REFERENCE" "ROUTINE_TYPE"])
+    :gcp/key :gcp.bigquery/BigQuery.RoutineField,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#resource:-routine"]}
+   "ARGUMENTS" "CREATION_TIME" "DEFINITION_BODY" "ETAG" "IMPORTED_LIBRARIES"
+   "LANGUAGE" "LAST_MODIFIED_TIME" "RETURN_TYPE" "ROUTINE_REFERENCE"
+   "ROUTINE_TYPE"])
 
 (def JobField-schema
   [:enum
    {:closed true,
-    :doc
-      "Fields of a BigQuery Job resource.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job\">Job\n    Resource</a>",
+    :doc "Fields of a BigQuery Job resource.",
     :gcp/category :nested/enum,
-    :gcp/key :gcp.bigquery/BigQuery.JobField} "CONFIGURATION" "ETAG" "ID"
-   "JOB_REFERENCE" "SELF_LINK" "STATISTICS" "STATUS" "USER_EMAIL"])
+    :gcp/key :gcp.bigquery/BigQuery.JobField,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job"]}
+   "CONFIGURATION" "ETAG" "ID" "JOB_REFERENCE" "SELF_LINK" "STATISTICS" "STATUS"
+   "USER_EMAIL"])
 
 (do (defn ^BigQuery$DatasetListOption/1 DatasetListOption-Array-from-edn
       [arg]
@@ -149,7 +158,7 @@
     [:labelFilter
      {:optional true,
       :doc
-        "Returns an option to specify a label filter. @see <a href=\n\"https://docs.cloud.google.com/bigquery/docs/filtering-labels#filtering_datasets_using_labels\">Filtering\nusing labels</a>\n\n@param labelFilter In the form \"labels.key:value\""}
+        "Returns an option to specify a label filter. @see Filtering using labels (https://docs.cloud.google.com/bigquery/docs/filtering-labels#filtering_datasets_using_labels)"}
      [:string {:min 1, :gen/max 1}]]
     [:pageSize
      {:optional true,
@@ -256,7 +265,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the dataset's fields to be returned by the RPC call. If this\noption is not provided all dataset's fields are returned. {@code DatasetOption.fields} can be\nused to specify only the fields of interest. {@link DatasetInfo#getDatasetId()} is always\nreturned, even if not specified."}
+        "Returns an option to specify the dataset's fields to be returned by the RPC call. If this\noption is not provided all dataset's fields are returned. `DatasetOption.fields` can be\nused to specify only the fields of interest. `DatasetInfo#getDatasetId()` is always\nreturned, even if not specified."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ACCESS" "CREATION_TIME" "DATASET_REFERENCE"
        "DEFAULT_TABLE_EXPIRATION_MS" "DESCRIPTION" "ETAG" "FRIENDLY_NAME" "ID"
@@ -264,7 +273,7 @@
     [:accessPolicyVersion
      {:optional true,
       :doc
-        "Returns an option to specify the dataset's access policy version for conditional access. If\nthis option is not provided the field remains unset and conditional access cannot be used.\nValid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests\nfor conditional access policy binding in datasets must specify version 3. Datasets with no\nconditional role bindings in access policy may specify any valid value or leave the field\nunset. This field will be mapped to <a\nhref=\"https://docs.cloud.google.com/iam/docs/allow-policies#versions\">IAM Policy version</a>\nand will be used to fetch the policy from IAM. If unset or if 0 or 1 the value is used for a\ndataset with conditional bindings, access entry with condition will have role string appended\nby 'withcond' string followed by a hash value. Please refer to <a\nhref=\"https://docs.cloud.google.com/iam/docs/troubleshooting-withcond\">Troubleshooting\nwithcond</a> for more details."}
+        "Returns an option to specify the dataset's access policy version for conditional access. If\nthis option is not provided the field remains unset and conditional access cannot be used.\nValid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests\nfor conditional access policy binding in datasets must specify version 3. Datasets with no\nconditional role bindings in access policy may specify any valid value or leave the field\nunset. This field will be mapped to IAM Policy version (https://docs.cloud.google.com/iam/docs/allow-policies#versions)\nand will be used to fetch the policy from IAM. If unset or if 0 or 1 the value is used for a\ndataset with conditional bindings, access entry with condition will have role string appended\nby 'withcond' string followed by a hash value. Please refer to Troubleshooting withcond (https://docs.cloud.google.com/iam/docs/troubleshooting-withcond) for more details."}
      :i32]
     [:datasetView
      {:optional true,
@@ -317,7 +326,7 @@
     [:deleteContents
      {:optional true,
       :doc
-        "Returns an option to delete a dataset even if non-empty. If not provided, attempting to\ndelete a non-empty dataset will result in a {@link BigQueryException} being thrown."}
+        "Returns an option to delete a dataset even if non-empty. If not provided, attempting to\ndelete a non-empty dataset will result in a `BigQueryException` being thrown."}
      :boolean]]])
 
 (do (defn ^BigQuery$ModelListOption/1 ModelListOption-Array-from-edn
@@ -497,7 +506,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the table's fields to be returned by the RPC call. If this\noption is not provided all table's fields are returned. {@code TableOption.fields} can be\nused to specify only the fields of interest. {@link TableInfo#getTableId()} and type (which\nis part of {@link com.google.cloud.bigquery.TableInfo#getDefinition()\nTableInfo#getDefinition()}) are always returned, even if not specified."}
+        "Returns an option to specify the table's fields to be returned by the RPC call. If this\noption is not provided all table's fields are returned. `TableOption.fields` can be\nused to specify only the fields of interest. `TableInfo#getTableId()` and type (which\nis part of `com.google.cloud.bigquery.TableInfo#getDefinition() TableInfo#getDefinition()`) are always returned, even if not specified."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "CREATION_TIME" "DESCRIPTION" "ETAG"
        "EXPIRATION_TIME" "EXTERNAL_DATA_CONFIGURATION" "FRIENDLY_NAME" "ID"
@@ -544,7 +553,6 @@
 (def IAMOption-schema
   [:maybe
    {:closed true,
-    :doc nil,
     :gcp/category :nested/client-options,
     :gcp/key :gcp.bigquery/BigQuery.IAMOption}
    [:map {:closed true} [:requestedPolicyVersion {:optional true} :i64]]])
@@ -588,7 +596,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the model's fields to be returned by the RPC call. If this\noption is not provided all model's fields are returned. {@code ModelOption.fields} can be\nused to specify only the fields of interest."}
+        "Returns an option to specify the model's fields to be returned by the RPC call. If this\noption is not provided all model's fields are returned. `ModelOption.fields` can be\nused to specify only the fields of interest."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "CREATION_TIME" "DESCRIPTION" "ETAG"
        "EXPIRATION_TIME" "FRIENDLY_NAME" "LABELS" "LAST_MODIFIED_TIME"
@@ -635,7 +643,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the routine's fields to be returned by the RPC call. If this\noption is not provided all routine's fields are returned. {@code RoutineOption.fields} can be\nused to specify only the fields of interest."}
+        "Returns an option to specify the routine's fields to be returned by the RPC call. If this\noption is not provided all routine's fields are returned. `RoutineOption.fields` can be\nused to specify only the fields of interest."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "ARGUMENTS" "CREATION_TIME" "DEFINITION_BODY" "ETAG"
        "IMPORTED_LIBRARIES" "LANGUAGE" "LAST_MODIFIED_TIME" "RETURN_TYPE"
@@ -797,7 +805,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the job's fields to be returned by the RPC call. If this option\nis not provided all job's fields are returned. {@code JobListOption.fields()} can be used to\nspecify only the fields of interest. {@link JobInfo#getJobId()}, {@link\nJobStatus#getState()}, {@link JobStatus#getError()} as well as type-specific configuration\n(e.g. {@link QueryJobConfiguration#getQuery()} for Query Jobs) are always returned, even if\nnot specified. {@link JobField#SELF_LINK} and {@link JobField#ETAG} can not be selected when\nlisting jobs."}
+        "Returns an option to specify the job's fields to be returned by the RPC call. If this option\nis not provided all job's fields are returned. `JobListOption.fields()` can be used to\nspecify only the fields of interest. `JobInfo#getJobId()`, `JobStatus#getState()`, `JobStatus#getError()` as well as type-specific configuration\n(e.g. `QueryJobConfiguration#getQuery()` for Query Jobs) are always returned, even if\nnot specified. `JobField#SELF_LINK` and `JobField#ETAG` can not be selected when\nlisting jobs."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "CONFIGURATION" "ETAG" "ID" "JOB_REFERENCE"
        "SELF_LINK" "STATISTICS" "STATUS" "USER_EMAIL"]]]]])
@@ -855,7 +863,7 @@
     [:fields
      {:optional true,
       :doc
-        "Returns an option to specify the job's fields to be returned by the RPC call. If this option\nis not provided all job's fields are returned. {@code JobOption.fields()} can be used to\nspecify only the fields of interest. {@link JobInfo#getJobId()} as well as type-specific\nconfiguration (e.g. {@link QueryJobConfiguration#getQuery()} for Query Jobs) are always\nreturned, even if not specified."}
+        "Returns an option to specify the job's fields to be returned by the RPC call. If this option\nis not provided all job's fields are returned. `JobOption.fields()` can be used to\nspecify only the fields of interest. `JobInfo#getJobId()` as well as type-specific\nconfiguration (e.g. `QueryJobConfiguration#getQuery()` for Query Jobs) are always\nreturned, even if not specified."}
      [:sequential {:min 1, :gen/max 2}
       [:enum {:closed true} "CONFIGURATION" "ETAG" "ID" "JOB_REFERENCE"
        "SELF_LINK" "STATISTICS" "STATUS" "USER_EMAIL"]]]
@@ -964,7 +972,6 @@
 (def QueryOption-schema
   [:maybe
    {:closed true,
-    :doc nil,
     :gcp/category :nested/client-options,
     :gcp/key :gcp.bigquery/BigQuery.QueryOption}
    [:map {:closed true}

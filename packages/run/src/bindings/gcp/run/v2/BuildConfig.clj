@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.BuildConfig
   {:doc
-     "<pre>\nDescribes the Build step of the function that builds a container from the\ngiven source.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.BuildConfig}"
+     "Describes the Build step of the function that builds a container from the\ngiven source.\n\nProtobuf type `google.cloud.run.v2.BuildConfig`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.BuildConfig"
    :gcp.dev/certification
-     {:base-seed 1798637206224
+     {:base-seed 1798842880617
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637206224 :standard 1798637206225 :stress 1798637206226}
+        {:smoke 1798842880617 :standard 1798842880618 :stress 1798842880619}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:46.239128919Z"}}
+      :timestamp "2027-01-01T22:34:40.629563403Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= seq simple-keyword?
                    some->> some? when])
@@ -83,71 +83,55 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nDescribes the Build step of the function that builds a container from the\ngiven source.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.BuildConfig}",
+      "Describes the Build step of the function that builds a container from the\ngiven source.\n\nProtobuf type `google.cloud.run.v2.BuildConfig`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/BuildConfig}
    [:baseImage
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The base image used to build the function.\n</pre>\n\n<code>string base_image = 5 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The baseImage.",
-     :setter-doc
-       "<pre>\nOptional. The base image used to build the function.\n</pre>\n\n<code>string base_image = 5 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The baseImage to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The base image used to build the function.\n\n`string base_image = 5 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:enableAutomaticUpdates
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Sets whether the function will receive automatic base image\nupdates.\n</pre>\n\n<code>bool enable_automatic_updates = 6 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The enableAutomaticUpdates.",
-     :setter-doc
-       "<pre>\nOptional. Sets whether the function will receive automatic base image\nupdates.\n</pre>\n\n<code>bool enable_automatic_updates = 6 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The enableAutomaticUpdates to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Sets whether the function will receive automatic base image\nupdates.\n\n`bool enable_automatic_updates = 6 [(.google.api.field_behavior) = OPTIONAL];`"}
     :boolean]
    [:environmentVariables
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. User-provided build-time environment variables for the function\n</pre>\n\n<code>\nmap&lt;string, string&gt; environment_variables = 8 [(.google.api.field_behavior) = OPTIONAL];\n</code>",
-     :setter-doc
-       "<pre>\nOptional. User-provided build-time environment variables for the function\n</pre>\n\n<code>\nmap&lt;string, string&gt; environment_variables = 8 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. User-provided build-time environment variables for the function\n\n`map<string, string> environment_variables = 8 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:functionTarget
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The name of the function (as defined in source code) that will be\nexecuted. Defaults to the resource name suffix, if not specified. For\nbackward compatibility, if function with given name is not found, then the\nsystem will try to use function named \"function\".\n</pre>\n\n<code>string function_target = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The functionTarget.",
-     :setter-doc
-       "<pre>\nOptional. The name of the function (as defined in source code) that will be\nexecuted. Defaults to the resource name suffix, if not specified. For\nbackward compatibility, if function with given name is not found, then the\nsystem will try to use function named \"function\".\n</pre>\n\n<code>string function_target = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The functionTarget to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The name of the function (as defined in source code) that will be\nexecuted. Defaults to the resource name suffix, if not specified. For\nbackward compatibility, if function with given name is not found, then the\nsystem will try to use function named \"function\".\n\n`string function_target = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:imageUri
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Artifact Registry URI to store the built image.\n</pre>\n\n<code>string image_uri = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The imageUri.",
-     :setter-doc
-       "<pre>\nOptional. Artifact Registry URI to store the built image.\n</pre>\n\n<code>string image_uri = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The imageUri to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Artifact Registry URI to store the built image.\n\n`string image_uri = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The Cloud Build name of the latest successful deployment of\nthe function.\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The name."}
+     :doc
+       "Output only. The Cloud Build name of the latest successful deployment of\nthe function.\n\n`string name = 1 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:serviceAccount
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Service account to be used for building the container. The format\nof this field is\n`projects/{projectId}/serviceAccounts/{serviceAccountEmail}`.\n</pre>\n\n<code>string service_account = 9 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The serviceAccount.",
-     :setter-doc
-       "<pre>\nOptional. Service account to be used for building the container. The format\nof this field is\n`projects/{projectId}/serviceAccounts/{serviceAccountEmail}`.\n</pre>\n\n<code>string service_account = 9 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The serviceAccount to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Service account to be used for building the container. The format\nof this field is\n`projects/{projectId}/serviceAccounts/{serviceAccountEmail}`.\n\n`string service_account = 9 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:sourceLocation
     {:optional true,
-     :getter-doc
-       "<pre>\nThe Cloud Storage bucket URI where the function source code is located.\n</pre>\n\n<code>string source_location = 2;</code>\n\n@return The sourceLocation.",
-     :setter-doc
-       "<pre>\nThe Cloud Storage bucket URI where the function source code is located.\n</pre>\n\n<code>string source_location = 2;</code>\n\n@param value The sourceLocation to set.\n@return This builder for chaining."}
+     :doc
+       "The Cloud Storage bucket URI where the function source code is located.\n\n`string source_location = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:workerPool
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Name of the Cloud Build private pool that should be used to build\nthe Cloud Run function. The format of this field is\n`projects/{project}/locations/{region}/workerPools/{workerPool}` where\n`{project}` and `{region}` are the project id and region respectively where\nthe worker pool is defined and `{workerPool}` is the short name of the\nworker pool.\n</pre>\n\n<code>\nstring worker_pool = 7 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The workerPool.",
-     :setter-doc
-       "<pre>\nOptional. Name of the Cloud Build private pool that should be used to build\nthe Cloud Run function. The format of this field is\n`projects/{project}/locations/{region}/workerPools/{workerPool}` where\n`{project}` and `{region}` are the project id and region respectively where\nthe worker pool is defined and `{workerPool}` is the short name of the\nworker pool.\n</pre>\n\n<code>\nstring worker_pool = 7 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The workerPool to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Name of the Cloud Build private pool that should be used to build\nthe Cloud Run function. The format of this field is\n`projects/{project}/locations/{region}/workerPools/{workerPool}` where\n`{project}` and `{region}` are the project id and region respectively where\nthe worker pool is defined and `{workerPool}` is the short name of the\nworker pool.\n\n`string worker_pool = 7 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.run.v2.BuildConfig"

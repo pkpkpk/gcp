@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.ListIntelligenceFindingsResponse
   {:doc
-     "<pre>\nResponse message to list the `IntelligenceFinding` resources associated with\na project.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.ListIntelligenceFindingsResponse}"
+     "Response message to list the `IntelligenceFinding` resources associated with\na project.\n\nProtobuf type `google.storage.control.v2.ListIntelligenceFindingsResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.ListIntelligenceFindingsResponse"
    :gcp.dev/certification
-     {:base-seed 1798637271301
+     {:base-seed 1798842902799
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637271301 :standard 1798637271302 :stress 1798637271303}
+        {:smoke 1798842902799 :standard 1798842902800 :stress 1798842902801}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:51.374528809Z"}}
+      :timestamp "2027-01-01T22:35:02.856989192Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -57,23 +57,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nResponse message to list the `IntelligenceFinding` resources associated with\na project.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.ListIntelligenceFindingsResponse}",
+      "Response message to list the `IntelligenceFinding` resources associated with\na project.\n\nProtobuf type `google.storage.control.v2.ListIntelligenceFindingsResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/ListIntelligenceFindingsResponse}
    [:intelligenceFindings
     {:optional true,
-     :getter-doc
-       "<pre>\nThe `IntelligenceFinding` resources from the specified project.\n</pre>\n\n<code>repeated .google.storage.control.v2.IntelligenceFinding intelligence_findings = 1;</code>",
-     :setter-doc
-       "<pre>\nThe `IntelligenceFinding` resources from the specified project.\n</pre>\n\n<code>repeated .google.storage.control.v2.IntelligenceFinding intelligence_findings = 1;\n</code>"}
+     :doc
+       "The `IntelligenceFinding` resources from the specified project.\n\n`repeated .google.storage.control.v2.IntelligenceFinding intelligence_findings = 1;`"}
     [:sequential {:min 1, :gen/max 2}
      :gcp.storage.control.v2/IntelligenceFinding]]
    [:nextPageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nA token to retrieve the next page of results.\nPass this value in the `page_token` field in the subsequent call.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@return The nextPageToken.",
-     :setter-doc
-       "<pre>\nA token to retrieve the next page of results.\nPass this value in the `page_token` field in the subsequent call.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@param value The nextPageToken to set.\n@return This builder for chaining."}
+     :doc
+       "A token to retrieve the next page of results.\nPass this value in the `page_token` field in the subsequent call.\n\n`string next_page_token = 2;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry!

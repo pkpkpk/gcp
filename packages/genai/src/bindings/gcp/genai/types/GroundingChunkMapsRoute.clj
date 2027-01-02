@@ -5,13 +5,13 @@
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.GroundingChunkMapsRoute"
    :gcp.dev/certification
-     {:base-seed 1798637228006
+     {:base-seed 1798842847818
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637228006 :standard 1798637228007 :stress 1798637228008}
+        {:smoke 1798842847818 :standard 1798842847819 :stress 1798842847820}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:08.022919382Z"}}
+      :timestamp "2027-01-01T22:34:07.837255316Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types GroundingChunkMapsRoute
@@ -57,22 +57,17 @@
     :gcp/key :gcp.genai.types/GroundingChunkMapsRoute}
    [:distanceMeters
     {:optional true,
-     :getter-doc "The total distance of the route, in meters.",
-     :setter-doc
-       "Setter for distanceMeters.\n\n<p>distanceMeters: The total distance of the route, in meters."}
+     :doc
+       "Setter for distanceMeters.\n\ndistanceMeters: The total distance of the route, in meters."}
     :i32]
    [:duration
     {:optional true,
-     :getter-doc "The total duration of the route.",
-     :setter-doc
-       "Setter for duration.\n\n<p>duration: The total duration of the route."}
+     :doc "Setter for duration.\n\nduration: The total duration of the route."}
     :Duration]
    [:encodedPolyline
     {:optional true,
-     :getter-doc
-       "An encoded polyline of the route. See\nhttps://developers.google.com/maps/documentation/utilities/polylinealgorithm",
-     :setter-doc
-       "Setter for encodedPolyline.\n\n<p>encodedPolyline: An encoded polyline of the route. See\nhttps://developers.google.com/maps/documentation/utilities/polylinealgorithm"}
+     :doc
+       "Setter for encodedPolyline.\n\nencodedPolyline: An encoded polyline of the route. See\nhttps://developers.google.com/maps/documentation/utilities/polylinealgorithm"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.GroundingChunkMapsRoute"

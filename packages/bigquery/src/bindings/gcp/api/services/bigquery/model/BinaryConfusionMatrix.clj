@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.api.services.bigquery.model.BinaryConfusionMatrix
   {:doc
-     "Confusion matrix for binary classification models.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc."
+     "Confusion matrix for binary classification models.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc."
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.BinaryConfusionMatrix"
    :gcp.dev/certification
-     {:base-seed 1798637194279
+     {:base-seed 1798842817442
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798637194279 :standard 1798637194280 :stress 1798637194281}
+        {:smoke 1798842817442 :standard 1798842817443 :stress 1798842817444}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:34.284059405Z"}}
+      :timestamp "2027-01-01T22:33:37.447089583Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn double get let long some? when])
   (:require [gcp.global :as global])
@@ -72,63 +72,37 @@
   [:map
    {:closed true,
     :doc
-      "Confusion matrix for binary classification models.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc.",
+      "Confusion matrix for binary classification models.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc.",
     :gcp/category :mutable-pojo,
     :gcp/key :gcp.api.services.bigquery.model/BinaryConfusionMatrix}
    [:accuracy
-    {:getter-doc
-       "The fraction of predictions given the correct label.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The fraction of predictions given the correct label.\n\n@param accuracy accuracy or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc "The fraction of predictions given the correct label."} :f64]
    [:f1Score
-    {:getter-doc
-       "The equally weighted average of recall and precision.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The equally weighted average of recall and precision.\n\n@param f1Score f1Score or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc "The equally weighted average of recall and precision."} :f64]
    [:falseNegatives
-    {:getter-doc
-       "Number of false samples predicted as false.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Number of false samples predicted as false.\n\n@param falseNegatives falseNegatives or {@code null} for none",
-     :optional true} :i64]
+    {:optional true, :doc "Number of false samples predicted as false."} :i64]
    [:falsePositives
-    {:getter-doc
-       "Number of false samples predicted as true.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Number of false samples predicted as true.\n\n@param falsePositives falsePositives or {@code null} for none",
-     :optional true} :i64]
+    {:optional true, :doc "Number of false samples predicted as true."} :i64]
    [:positiveClassThreshold
-    {:getter-doc
-       "Threshold value used when computing each of the following metric.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Threshold value used when computing each of the following metric.\n\n@param positiveClassThreshold positiveClassThreshold or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc "Threshold value used when computing each of the following metric."}
+    :f64]
    [:precision
-    {:getter-doc
-       "The fraction of actual positive predictions that had positive actual labels.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The fraction of actual positive predictions that had positive actual labels.\n\n@param precision precision or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "The fraction of actual positive predictions that had positive actual labels."}
+    :f64]
    [:recall
-    {:getter-doc
-       "The fraction of actual positive labels that were given a positive prediction.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The fraction of actual positive labels that were given a positive prediction.\n\n@param recall recall or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "The fraction of actual positive labels that were given a positive prediction."}
+    :f64]
    [:trueNegatives
-    {:getter-doc
-       "Number of true samples predicted as false.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Number of true samples predicted as false.\n\n@param trueNegatives trueNegatives or {@code null} for none",
-     :optional true} :i64]
+    {:optional true, :doc "Number of true samples predicted as false."} :i64]
    [:truePositives
-    {:getter-doc
-       "Number of true samples predicted as true.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Number of true samples predicted as true.\n\n@param truePositives truePositives or {@code null} for none",
-     :optional true} :i64]])
+    {:optional true, :doc "Number of true samples predicted as true."} :i64]])
 
 (global/include-registry!
   "gcp.api.services.bigquery.model.BinaryConfusionMatrix"

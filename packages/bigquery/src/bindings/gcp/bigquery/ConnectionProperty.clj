@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.ConnectionProperty
-  {:doc nil
-   :file-git-sha "5410f6bbd78031621045db8ac9f56dc8ab6bb837"
+  {:file-git-sha "5410f6bbd78031621045db8ac9f56dc8ab6bb837"
    :fqcn "com.google.cloud.bigquery.ConnectionProperty"
    :gcp.dev/certification
-     {:base-seed 1798637181847
+     {:base-seed 1798842803447
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637181847 :standard 1798637181848 :stress 1798637181849}
+        {:smoke 1798842803447 :standard 1798842803448 :stress 1798842803449}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:21.850080801Z"}}
+      :timestamp "2027-01-01T22:33:23.450730576Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -43,17 +42,16 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.bigquery/ConnectionProperty}
    [:key
     {:optional true,
-     :getter-doc "Return the key of property.",
+     :doc "Return the key of property.",
      :setter-doc "[Required] Name of the connection property to set."}
     [:string {:min 1, :gen/max 1}]]
    [:value
     {:optional true,
-     :getter-doc "Return the value of property.",
+     :doc "Return the value of property.",
      :setter-doc "[Required] Value of the connection property."}
     [:string {:min 1, :gen/max 1}]]])
 

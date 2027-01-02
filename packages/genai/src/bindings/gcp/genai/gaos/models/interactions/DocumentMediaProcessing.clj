@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.DocumentMediaProcessing
-  {:doc nil
-   :file-git-sha "80058fb2628f9767221b35433aff585e2a98685e"
+  {:file-git-sha "80058fb2628f9767221b35433aff585e2a98685e"
    :fqcn "com.google.genai.gaos.models.interactions.DocumentMediaProcessing"
    :gcp.dev/certification
-     {:base-seed 1798637238892
+     {:base-seed 1798842860139
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238892 :standard 1798637238893 :stress 1798637238894}
+        {:smoke 1798842860139 :standard 1798842860140 :stress 1798842860141}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.902020225Z"}}
+      :timestamp "2027-01-01T22:34:20.151442048Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let when])
   (:require [gcp.genai.gaos.models.interactions.DocumentStaticMediaProcessing
              :as DocumentStaticMediaProcessing]
@@ -49,7 +48,6 @@
 (def schema
   [:or
    {:closed true,
-    :doc nil,
     :gcp/category :static-factory,
     :gcp/key :gcp.genai.gaos.models.interactions/DocumentMediaProcessing}
    :gcp.genai.gaos.models.interactions/DocumentStaticMediaProcessing

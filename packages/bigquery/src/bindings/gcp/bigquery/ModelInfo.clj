@@ -1,17 +1,19 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.ModelInfo
   {:doc
-     "Google BigQuery ML model information. Models are not created directly via the API, but by issuing\na CREATE MODEL query.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create\">CREATE\n    MODEL statement</a>"
+     "Google BigQuery ML model information. Models are not created directly via the API, but by issuing\na CREATE MODEL query."
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ModelInfo"
    :gcp.dev/certification
-     {:base-seed 1798637195160
+     {:base-seed 1798842818474
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637195160 :standard 1798637195161 :stress 1798637195162}
+        {:smoke 1798842818474 :standard 1798842818475 :stress 1798842818476}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:35.238988510Z"}}
+      :timestamp "2027-01-01T22:33:38.563341279Z"}
+   :gcp/see
+     ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create"]}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long mapv not= seq
                    simple-keyword? some->> some? when])
@@ -91,30 +93,32 @@
   [:map
    {:closed true,
     :doc
-      "Google BigQuery ML model information. Models are not created directly via the API, but by issuing\na CREATE MODEL query.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create\">CREATE\n    MODEL statement</a>",
+      "Google BigQuery ML model information. Models are not created directly via the API, but by issuing\na CREATE MODEL query.",
     :gcp/category :accessor-with-builder,
-    :gcp/key :gcp.bigquery/ModelInfo}
+    :gcp/key :gcp.bigquery/ModelInfo,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create"]}
    [:creationTime
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns the time when this model was created, in milliseconds since the epoch."}
     :i64]
    [:description
     {:optional true,
-     :getter-doc "Returns the user description of the model.",
+     :doc "Returns the user description of the model.",
      :setter-doc "Sets the user description for this model."}
     [:string {:min 1, :gen/max 1}]]
-   [:encryptionConfiguration {:optional true, :setter-doc nil}
+   [:encryptionConfiguration {:optional true}
     :gcp.bigquery/EncryptionConfiguration]
    [:etag
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns the hash of the model resource."}
+     :doc "Returns the hash of the model resource."}
     [:string {:min 1, :gen/max 1}]]
    [:expirationTime
     {:optional true,
-     :getter-doc
+     :doc
        "Returns this this model expires, in milliseconds since the epoch. If not present, the model\nwill persist indefinitely. Expired models will be deleted.",
      :setter-doc
        "Set the time when this model expires, in milliseconds since the epoch. If not present, the\nmodel persists indefinitely. Expired models will be deleted."}
@@ -122,47 +126,41 @@
    [:featureColumnList
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns information about the feature columns for this model."}
+     :doc "Returns information about the feature columns for this model."}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/StandardSQLField]]
    [:friendlyName
     {:optional true,
-     :getter-doc "Returns the user-friendly name for the model.",
+     :doc "Returns the user-friendly name for the model.",
      :setter-doc "Sets the user-friendly name for this model."}
     [:string {:min 1, :gen/max 1}]]
    [:labelColumnList
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns information about the label columns for this model."}
+     :doc "Returns information about the label columns for this model."}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/StandardSQLField]]
    [:labels
     {:optional true,
-     :getter-doc "Returns a map for labels applied to the model.",
-     :setter-doc
-       "Set the labels applied to this model.\n\n<p>When used with {@link BigQuery#update(ModelInfo, BigQuery.ModelOption[])}, setting {@code\nlabels} to {@code null} removes all labels; otherwise all keys that are mapped to {@code\nnull} values are removed and other keys are updated to their respective values."}
+     :doc
+       "Set the labels applied to this model.\n\nWhen used with `BigQuery#update(ModelInfo, BigQuery.ModelOption[])`, setting `labels` to `null` removes all labels; otherwise all keys that are mapped to `null` values are removed and other keys are updated to their respective values."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:lastModifiedTime
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns the time when this table was last modified, in milliseconds since the epoch."}
     :i64]
    [:location
-    {:optional true,
-     :read-only? true,
-     :getter-doc "Returns a location of the model."}
+    {:optional true, :read-only? true, :doc "Returns a location of the model."}
     [:string {:min 1, :gen/max 1}]]
-   [:modelId {:getter-doc "Returns the model identity."} :gcp.bigquery/ModelId]
+   [:modelId {:doc "Returns the model identity."} :gcp.bigquery/ModelId]
    [:modelType
-    {:optional true,
-     :read-only? true,
-     :getter-doc "Returns the type of the ML model."}
+    {:optional true, :read-only? true, :doc "Returns the type of the ML model."}
     [:string {:min 1, :gen/max 1}]]
    [:trainingRunList
     {:optional true,
      :read-only? true,
-     :getter-doc "Returns metadata about each training run iteration."}
+     :doc "Returns metadata about each training run iteration."}
     [:sequential :gcp.api.services.bigquery.model/TrainingRun]]])
 
 (global/include-registry! "gcp.bigquery.ModelInfo"

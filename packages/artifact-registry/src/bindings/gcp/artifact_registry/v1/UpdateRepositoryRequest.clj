@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.UpdateRepositoryRequest
   {:doc
-     "<pre>\nThe request to update a repository.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.UpdateRepositoryRequest}"
+     "The request to update a repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.UpdateRepositoryRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.UpdateRepositoryRequest"
    :gcp.dev/certification
-     {:base-seed 1798637250639
+     {:base-seed 1798842799057
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637250639 :standard 1798637250640 :stress 1798637250641}
+        {:smoke 1798842799057 :standard 1798842799058 :stress 1798842799059}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:30.735785435Z"}}
+      :timestamp "2027-01-01T22:33:19.162733365Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.artifact-registry.v1.Repository :as Repository]
             [gcp.foreign.com.google.protobuf :as protobuf]
@@ -53,22 +53,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe request to update a repository.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.UpdateRepositoryRequest}",
+      "The request to update a repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.UpdateRepositoryRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/UpdateRepositoryRequest}
    [:repository
     {:optional true,
-     :getter-doc
-       "<pre>\nThe repository that replaces the resource on the server.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.Repository repository = 1;</code>\n\n@return The repository.",
-     :setter-doc
-       "<pre>\nThe repository that replaces the resource on the server.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.Repository repository = 1;</code>"}
+     :doc
+       "The repository that replaces the resource on the server.\n\n`.google.devtools.artifactregistry.v1.Repository repository = 1;`"}
     :gcp.artifact-registry.v1/Repository]
    [:updateMask
     {:optional true,
-     :getter-doc
-       "<pre>\nThe update mask applies to the resource. For the `FieldMask` definition,\nsee\nhttps://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 2;</code>\n\n@return The updateMask.",
-     :setter-doc
-       "<pre>\nThe update mask applies to the resource. For the `FieldMask` definition,\nsee\nhttps://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 2;</code>"}
+     :doc
+       "The update mask applies to the resource. For the `FieldMask` definition,\nsee\nhttps://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask\n\n`.google.protobuf.FieldMask update_mask = 2;`"}
     :gcp.foreign.com.google.protobuf/FieldMask]])
 
 (global/include-registry! "gcp.artifact-registry.v1.UpdateRepositoryRequest"

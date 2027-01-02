@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.DeleteDocumentConfig"
    :gcp.dev/certification
-     {:base-seed 1798637240357
+     {:base-seed 1798842861843
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637240357 :standard 1798637240358 :stress 1798637240359}
+        {:smoke 1798842861843 :standard 1798842861844 :stress 1798842861845}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:20.367193930Z"}}
+      :timestamp "2027-01-01T22:34:21.853949802Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
@@ -50,16 +50,13 @@
     :gcp/key :gcp.genai.types/DeleteDocumentConfig}
    [:force
     {:optional true,
-     :getter-doc
-       "If set to true, any `Chunk`s and objects related to this `Document` will also be deleted.",
-     :setter-doc
-       "Setter for force.\n\n<p>force: If set to true, any `Chunk`s and objects related to this `Document` will also be\ndeleted."}
+     :doc
+       "Setter for force.\n\nforce: If set to true, any `Chunk`s and objects related to this `Document` will also be\ndeleted."}
     :boolean]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]])
 
 (global/include-registry! "gcp.genai.types.DeleteDocumentConfig"

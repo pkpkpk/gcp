@@ -5,13 +5,13 @@
    :file-git-sha "bf99a9215fe6035a702091263ab89bdea204f77e"
    :fqcn "com.google.genai.types.FunctionCall"
    :gcp.dev/certification
-     {:base-seed 1798637221021
+     {:base-seed 1798842839166
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637221021 :standard 1798637221022 :stress 1798637221023}
+        {:smoke 1798842839166 :standard 1798842839167 :stress 1798842839168}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:01.035555900Z"}}
+      :timestamp "2027-01-01T22:33:59.185329128Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv seq simple-keyword?
                    some? when])
@@ -68,38 +68,28 @@
     :gcp/key :gcp.genai.types/FunctionCall}
    [:args
     {:optional true,
-     :getter-doc
-       "Optional. The function parameters and values in JSON object format. See\nFunctionDeclaration.parameters for parameter details.",
-     :setter-doc
-       "Setter for args.\n\n<p>args: Optional. The function parameters and values in JSON object format. See\nFunctionDeclaration.parameters for parameter details."}
+     :doc
+       "Setter for args.\n\nargs: Optional. The function parameters and values in JSON object format. See\nFunctionDeclaration.parameters for parameter details."}
     [:map-of [:or simple-keyword? [:string {:min 1}]] :any]]
    [:id
     {:optional true,
-     :getter-doc
-       "Optional. The unique id of the function call. If populated, the client to execute the\n`function_call` and return the response with the matching `id`.",
-     :setter-doc
-       "Setter for id.\n\n<p>id: Optional. The unique id of the function call. If populated, the client to execute the\n`function_call` and return the response with the matching `id`."}
+     :doc
+       "Setter for id.\n\nid: Optional. The unique id of the function call. If populated, the client to execute the\n`function_call` and return the response with the matching `id`."}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc
-       "Optional. The name of the function to call. Matches FunctionDeclaration.name.",
-     :setter-doc
-       "Setter for name.\n\n<p>name: Optional. The name of the function to call. Matches FunctionDeclaration.name."}
+     :doc
+       "Setter for name.\n\nname: Optional. The name of the function to call. Matches FunctionDeclaration.name."}
     [:string {:min 1, :gen/max 1}]]
    [:partialArgs
     {:optional true,
-     :getter-doc
-       "Optional. The partial argument value of the function call. If provided, represents the\narguments/fields that are streamed incrementally. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for partialArgs.\n\n<p>partialArgs: Optional. The partial argument value of the function call. If provided,\nrepresents the arguments/fields that are streamed incrementally. This field is not supported\nin Gemini API."}
+     :doc
+       "Setter for partialArgs.\n\npartialArgs: Optional. The partial argument value of the function call. If provided,\nrepresents the arguments/fields that are streamed incrementally. This field is not supported\nin Gemini API."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/PartialArg]]
    [:willContinue
     {:optional true,
-     :getter-doc
-       "Optional. Whether this is the last part of the FunctionCall. If true, another partial message\nfor the current FunctionCall is expected to follow. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for willContinue.\n\n<p>willContinue: Optional. Whether this is the last part of the FunctionCall. If true,\nanother partial message for the current FunctionCall is expected to follow. This field is not\nsupported in Gemini API."}
+     :doc
+       "Setter for willContinue.\n\nwillContinue: Optional. Whether this is the last part of the FunctionCall. If true,\nanother partial message for the current FunctionCall is expected to follow. This field is not\nsupported in Gemini API."}
     :boolean]])
 
 (global/include-registry! "gcp.genai.types.FunctionCall"

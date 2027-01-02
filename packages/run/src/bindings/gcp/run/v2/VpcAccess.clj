@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.VpcAccess
   {:doc
-     "<pre>\nVPC Access settings. For more information on sending traffic to a VPC\nnetwork, visit https://cloud.google.com/run/docs/configuring/connecting-vpc.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.VpcAccess}"
+     "VPC Access settings. For more information on sending traffic to a VPC\nnetwork, visit https://cloud.google.com/run/docs/configuring/connecting-vpc.\n\nProtobuf type `google.cloud.run.v2.VpcAccess`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.VpcAccess"
    :gcp.dev/certification
-     {:base-seed 1798637207570
+     {:base-seed 1798842882188
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637207570 :standard 1798637207571 :stress 1798637207572}
+        {:smoke 1798842882188 :standard 1798842882189 :stress 1798842882190}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:47.582037425Z"}}
+      :timestamp "2027-01-01T22:34:42.201453968Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -33,7 +33,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nEgress options for VPC access.\n</pre>\n\nProtobuf enum {@code google.cloud.run.v2.VpcAccess.VpcEgress}",
+      "Egress options for VPC access.\n\nProtobuf enum `google.cloud.run.v2.VpcAccess.VpcEgress`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.run.v2/VpcAccess.VpcEgress} "VPC_EGRESS_UNSPECIFIED"
    "ALL_TRAFFIC" "PRIVATE_RANGES_ONLY"])
@@ -64,29 +64,23 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nDirect VPC egress settings.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.VpcAccess.NetworkInterface}",
+      "Direct VPC egress settings.\n\nProtobuf type `google.cloud.run.v2.VpcAccess.NetworkInterface`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.run.v2/VpcAccess.NetworkInterface}
    [:network
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The VPC network that the Cloud Run resource will be able to\nsend traffic to. At least one of network or subnetwork must be specified.\nIf both network and subnetwork are specified, the given VPC subnetwork\nmust belong to the given VPC network. If network is not specified, it\nwill be looked up from the subnetwork.\n</pre>\n\n<code>string network = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The network.",
-     :setter-doc
-       "<pre>\nOptional. The VPC network that the Cloud Run resource will be able to\nsend traffic to. At least one of network or subnetwork must be specified.\nIf both network and subnetwork are specified, the given VPC subnetwork\nmust belong to the given VPC network. If network is not specified, it\nwill be looked up from the subnetwork.\n</pre>\n\n<code>string network = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The network to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The VPC network that the Cloud Run resource will be able to\nsend traffic to. At least one of network or subnetwork must be specified.\nIf both network and subnetwork are specified, the given VPC subnetwork\nmust belong to the given VPC network. If network is not specified, it\nwill be looked up from the subnetwork.\n\n`string network = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:subnetwork
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The VPC subnetwork that the Cloud Run resource will get IPs\nfrom. At least one of network or subnetwork must be specified. If both\nnetwork and subnetwork are specified, the given VPC subnetwork must\nbelong to the given VPC network. If subnetwork is not specified, the\nsubnetwork with the same name with the network will be used.\n</pre>\n\n<code>string subnetwork = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The subnetwork.",
-     :setter-doc
-       "<pre>\nOptional. The VPC subnetwork that the Cloud Run resource will get IPs\nfrom. At least one of network or subnetwork must be specified. If both\nnetwork and subnetwork are specified, the given VPC subnetwork must\nbelong to the given VPC network. If subnetwork is not specified, the\nsubnetwork with the same name with the network will be used.\n</pre>\n\n<code>string subnetwork = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The subnetwork to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The VPC subnetwork that the Cloud Run resource will get IPs\nfrom. At least one of network or subnetwork must be specified. If both\nnetwork and subnetwork are specified, the given VPC subnetwork must\nbelong to the given VPC network. If subnetwork is not specified, the\nsubnetwork with the same name with the network will be used.\n\n`string subnetwork = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:tags
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Network tags applied to this Cloud Run resource.\n</pre>\n\n<code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return A list containing the tags.",
-     :setter-doc
-       "<pre>\nOptional. Network tags applied to this Cloud Run resource.\n</pre>\n\n<code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param values The tags to add.\n@return This builder for chaining."}
+     :doc
+       "Optional. Network tags applied to this Cloud Run resource.\n\n`repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (defn ^VpcAccess from-edn
@@ -122,30 +116,24 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nVPC Access settings. For more information on sending traffic to a VPC\nnetwork, visit https://cloud.google.com/run/docs/configuring/connecting-vpc.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.VpcAccess}",
+      "VPC Access settings. For more information on sending traffic to a VPC\nnetwork, visit https://cloud.google.com/run/docs/configuring/connecting-vpc.\n\nProtobuf type `google.cloud.run.v2.VpcAccess`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/VpcAccess}
    [:connector
     {:optional true,
-     :getter-doc
-       "<pre>\nVPC Access connector name.\nFormat: `projects/{project}/locations/{location}/connectors/{connector}`,\nwhere `{project}` can be project id or number.\nFor more information on sending traffic to a VPC network via a connector,\nvisit https://cloud.google.com/run/docs/configuring/vpc-connectors.\n</pre>\n\n<code>string connector = 1 [(.google.api.resource_reference) = { ... }</code>\n\n@return The connector.",
-     :setter-doc
-       "<pre>\nVPC Access connector name.\nFormat: `projects/{project}/locations/{location}/connectors/{connector}`,\nwhere `{project}` can be project id or number.\nFor more information on sending traffic to a VPC network via a connector,\nvisit https://cloud.google.com/run/docs/configuring/vpc-connectors.\n</pre>\n\n<code>string connector = 1 [(.google.api.resource_reference) = { ... }</code>\n\n@param value The connector to set.\n@return This builder for chaining."}
+     :doc
+       "VPC Access connector name.\nFormat: `projects/{project}/locations/{location}/connectors/{connector}`,\nwhere `{project}` can be project id or number.\nFor more information on sending traffic to a VPC network via a connector,\nvisit https://cloud.google.com/run/docs/configuring/vpc-connectors.\n\n`string connector = 1 [(.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:egress
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Traffic VPC egress settings. If not provided, it defaults to\nPRIVATE_RANGES_ONLY.\n</pre>\n\n<code>\n.google.cloud.run.v2.VpcAccess.VpcEgress egress = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The egress.",
-     :setter-doc
-       "<pre>\nOptional. Traffic VPC egress settings. If not provided, it defaults to\nPRIVATE_RANGES_ONLY.\n</pre>\n\n<code>\n.google.cloud.run.v2.VpcAccess.VpcEgress egress = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The egress to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Traffic VPC egress settings. If not provided, it defaults to\nPRIVATE_RANGES_ONLY.\n\n`.google.cloud.run.v2.VpcAccess.VpcEgress egress = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:enum {:closed true} "VPC_EGRESS_UNSPECIFIED" "ALL_TRAFFIC"
      "PRIVATE_RANGES_ONLY"]]
    [:networkInterfaces
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Direct VPC egress settings. Currently only single network\ninterface is supported.\n</pre>\n\n<code>\nrepeated .google.cloud.run.v2.VpcAccess.NetworkInterface network_interfaces = 3 [(.google.api.field_behavior) = OPTIONAL];\n</code>",
-     :setter-doc
-       "<pre>\nOptional. Direct VPC egress settings. Currently only single network\ninterface is supported.\n</pre>\n\n<code>\nrepeated .google.cloud.run.v2.VpcAccess.NetworkInterface network_interfaces = 3 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. Direct VPC egress settings. Currently only single network\ninterface is supported.\n\n`repeated .google.cloud.run.v2.VpcAccess.NetworkInterface network_interfaces = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref :gcp.run.v2/VpcAccess.NetworkInterface]]]])
 

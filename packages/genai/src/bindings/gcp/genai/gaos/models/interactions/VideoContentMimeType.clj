@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.VideoContentMimeType
-  {:doc "VideoContentMimeType\n\n<p>The mime type of the video."
+  {:doc "VideoContentMimeType\n\nThe mime type of the video."
    :file-git-sha "513953fe71832d80b4738afd59cf541e56fd10d2"
    :fqcn "com.google.genai.gaos.models.interactions.VideoContentMimeType"
    :gcp.dev/certification
-     {:base-seed 1798637230052
+     {:base-seed 1798842850351
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637230052 :standard 1798637230053 :stress 1798637230054}
+        {:smoke 1798842850351 :standard 1798842850352 :stress 1798842850353}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:10.054028452Z"}}
+      :timestamp "2027-01-01T22:34:10.353405240Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions VideoContentMimeType
@@ -24,7 +24,6 @@
 (def VideoContentMimeTypeEnum-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.genai.gaos.models.interactions/VideoContentMimeType.VideoContentMimeTypeEnum}
@@ -50,7 +49,7 @@
 (def schema
   [:enum
    {:closed true,
-    :doc "VideoContentMimeType\n\n<p>The mime type of the video.",
+    :doc "VideoContentMimeType\n\nThe mime type of the video.",
     :gcp/category :string-enum,
     :gcp/key :gcp.genai.gaos.models.interactions/VideoContentMimeType}
    "video/mp4" "video/mpeg" "video/mpg" "video/mov" "video/avi" "video/x-flv"

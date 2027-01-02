@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub.v1.ValidateMessageRequest
   {:doc
-     "<pre>\nRequest for the `ValidateMessage` method.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.ValidateMessageRequest}"
+     "Request for the `ValidateMessage` method.\n\nProtobuf type `google.pubsub.v1.ValidateMessageRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.ValidateMessageRequest"
    :gcp.dev/certification
-     {:base-seed 1798637203760
+     {:base-seed 1798842879259
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798637203760 :standard 1798637203761 :stress 1798637203762}
+        {:smoke 1798842879259 :standard 1798842879260 :stress 1798842879261}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:43.819173392Z"}}
+      :timestamp "2027-01-01T22:34:39.323372149Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let some?
                    when])
@@ -28,7 +28,6 @@
 (def SchemaSpecCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.pubsub.v1/ValidateMessageRequest.SchemaSpecCase} "NAME"
    "SCHEMA" "SCHEMASPEC_NOT_SET"])
@@ -69,43 +68,33 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nRequest for the `ValidateMessage` method.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.ValidateMessageRequest}",
+      "Request for the `ValidateMessage` method.\n\nProtobuf type `google.pubsub.v1.ValidateMessageRequest`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.pubsub.v1/ValidateMessageRequest}
    [:map {:closed true}
     [:encoding
      {:optional true,
-      :getter-doc
-        "<pre>\nThe encoding expected for messages\n</pre>\n\n<code>.google.pubsub.v1.Encoding encoding = 5;</code>\n\n@return The encoding.",
-      :setter-doc
-        "<pre>\nThe encoding expected for messages\n</pre>\n\n<code>.google.pubsub.v1.Encoding encoding = 5;</code>\n\n@param value The encoding to set.\n@return This builder for chaining."}
+      :doc
+        "The encoding expected for messages\n\n`.google.pubsub.v1.Encoding encoding = 5;`"}
      [:enum {:closed true} "ENCODING_UNSPECIFIED" "JSON" "BINARY"]]
     [:message
      {:optional true,
-      :getter-doc
-        "<pre>\nMessage to validate against the provided `schema_spec`.\n</pre>\n\n<code>bytes message = 4;</code>\n\n@return The message.",
-      :setter-doc
-        "<pre>\nMessage to validate against the provided `schema_spec`.\n</pre>\n\n<code>bytes message = 4;</code>\n\n@param value The message to set.\n@return This builder for chaining."}
+      :doc
+        "Message to validate against the provided `schema_spec`.\n\n`bytes message = 4;`"}
      :gcp.foreign.com.google.protobuf/ByteString]
     [:name
      {:optional true,
-      :getter-doc
-        "<pre>\nName of the schema against which to validate.\n\nFormat is `projects/{project}/schemas/{schema}`.\n</pre>\n\n<code>string name = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@return The name.",
-      :setter-doc
-        "<pre>\nName of the schema against which to validate.\n\nFormat is `projects/{project}/schemas/{schema}`.\n</pre>\n\n<code>string name = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+      :doc
+        "Name of the schema against which to validate.\n\nFormat is `projects/{project}/schemas/{schema}`.\n\n`string name = 2 [(.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]
     [:parent
-     {:getter-doc
-        "<pre>\nRequired. The name of the project in which to validate schemas.\nFormat is `projects/{project-id}`.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The parent.",
-      :setter-doc
-        "<pre>\nRequired. The name of the project in which to validate schemas.\nFormat is `projects/{project-id}`.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+     {:doc
+        "Required. The name of the project in which to validate schemas.\nFormat is `projects/{project-id}`.\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]
     [:schema
      {:optional true,
-      :getter-doc
-        "<pre>\nAd-hoc schema against which to validate\n</pre>\n\n<code>.google.pubsub.v1.Schema schema = 3;</code>\n\n@return The schema.",
-      :setter-doc
-        "<pre>\nAd-hoc schema against which to validate\n</pre>\n\n<code>.google.pubsub.v1.Schema schema = 3;</code>"}
+      :doc
+        "Ad-hoc schema against which to validate\n\n`.google.pubsub.v1.Schema schema = 3;`"}
      :gcp.pubsub.v1/Schema]]
    [:fn
     {:error/message "Only one of these keys may be present: #{:schema :name}"}

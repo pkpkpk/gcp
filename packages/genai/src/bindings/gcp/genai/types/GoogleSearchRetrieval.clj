@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GoogleSearchRetrieval"
    :gcp.dev/certification
-     {:base-seed 1798637223570
+     {:base-seed 1798842842348
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637223570 :standard 1798637223571 :stress 1798637223572}
+        {:smoke 1798842842348 :standard 1798842842349 :stress 1798842842350}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:03.599967771Z"}}
+      :timestamp "2027-01-01T22:34:02.365963232Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.DynamicRetrievalConfig :as DynamicRetrievalConfig]
             [gcp.global :as global])
@@ -49,10 +49,8 @@
     :gcp/key :gcp.genai.types/GoogleSearchRetrieval}
    [:dynamicRetrievalConfig
     {:optional true,
-     :getter-doc
-       "Specifies the dynamic retrieval configuration for the given source.",
-     :setter-doc
-       "Setter for dynamicRetrievalConfig.\n\n<p>dynamicRetrievalConfig: Specifies the dynamic retrieval configuration for the given\nsource."}
+     :doc
+       "Setter for dynamicRetrievalConfig.\n\ndynamicRetrievalConfig: Specifies the dynamic retrieval configuration for the given\nsource."}
     :gcp.genai.types/DynamicRetrievalConfig]])
 
 (global/include-registry! "gcp.genai.types.GoogleSearchRetrieval"

@@ -5,13 +5,13 @@
    :file-git-sha "abcf4bb55883c6a7cb26c488c6a737c22aa40a71"
    :fqcn "com.google.genai.types.LiveServerSetupComplete"
    :gcp.dev/certification
-     {:base-seed 1798637240737
+     {:base-seed 1798842862339
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637240737 :standard 1798637240738 :stress 1798637240739}
+        {:smoke 1798842862339 :standard 1798842862340 :stress 1798842862341}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:20.741457890Z"}}
+      :timestamp "2027-01-01T22:34:22.344559001Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.VoiceConsentSignature :as VoiceConsentSignature]
             [gcp.global :as global])
@@ -57,16 +57,13 @@
     :gcp/key :gcp.genai.types/LiveServerSetupComplete}
    [:sessionId
     {:optional true,
-     :getter-doc "The session id of the live session.",
-     :setter-doc
-       "Setter for sessionId.\n\n<p>sessionId: The session id of the live session."}
+     :doc
+       "Setter for sessionId.\n\nsessionId: The session id of the live session."}
     [:string {:min 1, :gen/max 1}]]
    [:voiceConsentSignature
     {:optional true,
-     :getter-doc
-       "Signature of the verified consent audio. This is populated when the request has a\nReplicatedVoiceConfig with consent_audio set, if the consent verification was successful. This\nmay be used in a subsequent request instead of the consent_audio to verify the same consent.",
-     :setter-doc
-       "Setter for voiceConsentSignature.\n\n<p>voiceConsentSignature: Signature of the verified consent audio. This is populated when the\nrequest has a ReplicatedVoiceConfig with consent_audio set, if the consent verification was\nsuccessful. This may be used in a subsequent request instead of the consent_audio to verify\nthe same consent."}
+     :doc
+       "Setter for voiceConsentSignature.\n\nvoiceConsentSignature: Signature of the verified consent audio. This is populated when the\nrequest has a ReplicatedVoiceConfig with consent_audio set, if the consent verification was\nsuccessful. This may be used in a subsequent request instead of the consent_audio to verify\nthe same consent."}
     :gcp.genai.types/VoiceConsentSignature]])
 
 (global/include-registry! "gcp.genai.types.LiveServerSetupComplete"

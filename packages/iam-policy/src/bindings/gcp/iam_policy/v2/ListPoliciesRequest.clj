@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.v2.ListPoliciesRequest
   {:doc
-     "<pre>\nRequest message for `ListPolicies`.\n</pre>\n\nProtobuf type {@code google.iam.v2.ListPoliciesRequest}"
+     "Request message for `ListPolicies`.\n\nProtobuf type `google.iam.v2.ListPoliciesRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v2.ListPoliciesRequest"
    :gcp.dev/certification
-     {:base-seed 1798637262524
+     {:base-seed 1798842875573
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798637262524 :standard 1798637262525 :stress 1798637262526}
+        {:smoke 1798842875573 :standard 1798842875574 :stress 1798842875575}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:42.528200933Z"}}
+      :timestamp "2027-01-01T22:34:35.576755248Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -46,28 +46,22 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for `ListPolicies`.\n</pre>\n\nProtobuf type {@code google.iam.v2.ListPoliciesRequest}",
+      "Request message for `ListPolicies`.\n\nProtobuf type `google.iam.v2.ListPoliciesRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.iam-policy.v2/ListPoliciesRequest}
    [:pageSize
     {:optional true,
-     :getter-doc
-       "<pre>\nThe maximum number of policies to return. IAM ignores this value and uses\nthe value 1000.\n</pre>\n\n<code>int32 page_size = 2;</code>\n\n@return The pageSize.",
-     :setter-doc
-       "<pre>\nThe maximum number of policies to return. IAM ignores this value and uses\nthe value 1000.\n</pre>\n\n<code>int32 page_size = 2;</code>\n\n@param value The pageSize to set.\n@return This builder for chaining."}
+     :doc
+       "The maximum number of policies to return. IAM ignores this value and uses\nthe value 1000.\n\n`int32 page_size = 2;`"}
     :i32]
    [:pageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nA page token received in a [ListPoliciesResponse][google.iam.v2.ListPoliciesResponse]. Provide this token to\nretrieve the next page.\n</pre>\n\n<code>string page_token = 3;</code>\n\n@return The pageToken.",
-     :setter-doc
-       "<pre>\nA page token received in a [ListPoliciesResponse][google.iam.v2.ListPoliciesResponse]. Provide this token to\nretrieve the next page.\n</pre>\n\n<code>string page_token = 3;</code>\n\n@param value The pageToken to set.\n@return This builder for chaining."}
+     :doc
+       "A page token received in a [ListPoliciesResponse][google.iam.v2.ListPoliciesResponse]. Provide this token to\nretrieve the next page.\n\n`string page_token = 3;`"}
     [:string {:min 1, :gen/max 1}]]
    [:parent
-    {:getter-doc
-       "<pre>\nRequired. The resource that the policy is attached to, along with the kind of policy\nto list. Format:\n`policies/{attachment_point}/denypolicies`\n\n\nThe attachment point is identified by its URL-encoded full resource name,\nwhich means that the forward-slash character, `/`, must be written as\n`%2F`. For example,\n`policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`.\n\nFor organizations and folders, use the numeric ID in the full resource\nname. For projects, you can use the alphanumeric or the numeric ID.\n</pre>\n\n<code>string parent = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The parent.",
-     :setter-doc
-       "<pre>\nRequired. The resource that the policy is attached to, along with the kind of policy\nto list. Format:\n`policies/{attachment_point}/denypolicies`\n\n\nThe attachment point is identified by its URL-encoded full resource name,\nwhich means that the forward-slash character, `/`, must be written as\n`%2F`. For example,\n`policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`.\n\nFor organizations and folders, use the numeric ID in the full resource\nname. For projects, you can use the alphanumeric or the numeric ID.\n</pre>\n\n<code>string parent = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The resource that the policy is attached to, along with the kind of policy\nto list. Format:\n`policies/{attachment_point}/denypolicies`\n\nThe attachment point is identified by its URL-encoded full resource name,\nwhich means that the forward-slash character, `/`, must be written as\n`%2F`. For example,\n`policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies`.\n\nFor organizations and folders, use the numeric ID in the full resource\nname. For projects, you can use the alphanumeric or the numeric ID.\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.iam-policy.v2.ListPoliciesRequest"

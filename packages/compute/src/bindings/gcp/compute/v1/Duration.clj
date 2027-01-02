@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.Duration
   {:doc
-     "<pre>\nA Duration represents a fixed-length span of time represented\nas a count of seconds and fractions of seconds at nanosecond\nresolution. It is independent of any calendar and concepts like \"day\"\nor \"month\". Range is approximately 10,000 years.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.Duration}"
+     "A Duration represents a fixed-length span of time represented\nas a count of seconds and fractions of seconds at nanosecond\nresolution. It is independent of any calendar and concepts like \"day\"\nor \"month\". Range is approximately 10,000 years.\n\nProtobuf type `google.cloud.compute.v1.Duration`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.Duration"
    :gcp.dev/certification
-     {:base-seed 1798810097012
+     {:base-seed 1798842823189
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810097012 :standard 1798810097013 :stress 1798810097014}
+        {:smoke 1798842823189 :standard 1798842823190 :stress 1798842823191}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:17.015815173Z"}}
+      :timestamp "2027-01-01T22:33:43.194745931Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let long some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 Duration Duration$Builder]))
@@ -40,22 +40,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA Duration represents a fixed-length span of time represented\nas a count of seconds and fractions of seconds at nanosecond\nresolution. It is independent of any calendar and concepts like \"day\"\nor \"month\". Range is approximately 10,000 years.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.Duration}",
+      "A Duration represents a fixed-length span of time represented\nas a count of seconds and fractions of seconds at nanosecond\nresolution. It is independent of any calendar and concepts like \"day\"\nor \"month\". Range is approximately 10,000 years.\n\nProtobuf type `google.cloud.compute.v1.Duration`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/Duration}
    [:nanos
     {:optional true,
-     :getter-doc
-       "<pre>\nSpan of time that's a fraction of a second at nanosecond resolution.\nDurations less than one second are represented with a 0\n`seconds` field and a positive `nanos` field. Must be from 0\nto 999,999,999 inclusive.\n</pre>\n\n<code>optional int32 nanos = 104586303;</code>\n\n@return The nanos.",
-     :setter-doc
-       "<pre>\nSpan of time that's a fraction of a second at nanosecond resolution.\nDurations less than one second are represented with a 0\n`seconds` field and a positive `nanos` field. Must be from 0\nto 999,999,999 inclusive.\n</pre>\n\n<code>optional int32 nanos = 104586303;</code>\n\n@param value The nanos to set.\n@return This builder for chaining."}
+     :doc
+       "Span of time that's a fraction of a second at nanosecond resolution.\nDurations less than one second are represented with a 0\n`seconds` field and a positive `nanos` field. Must be from 0\nto 999,999,999 inclusive.\n\n`optional int32 nanos = 104586303;`"}
     :i32]
    [:seconds
     {:optional true,
-     :getter-doc
-       "<pre>\nSpan of time at a resolution of a second. Must be from 0\nto 315,576,000,000 inclusive. Note: these bounds are computed from:\n60 sec/min * 60 min/hr * 24 hr/day * 365.25 days/year * 10000 years\n</pre>\n\n<code>optional int64 seconds = 359484031;</code>\n\n@return The seconds.",
-     :setter-doc
-       "<pre>\nSpan of time at a resolution of a second. Must be from 0\nto 315,576,000,000 inclusive. Note: these bounds are computed from:\n60 sec/min * 60 min/hr * 24 hr/day * 365.25 days/year * 10000 years\n</pre>\n\n<code>optional int64 seconds = 359484031;</code>\n\n@param value The seconds to set.\n@return This builder for chaining."}
+     :doc
+       "Span of time at a resolution of a second. Must be from 0\nto 315,576,000,000 inclusive. Note: these bounds are computed from:\n60 sec/min * 60 min/hr * 24 hr/day * 365.25 days/year * 10000 years\n\n`optional int64 seconds = 359484031;`"}
     :i64]])
 
 (global/include-registry! "gcp.compute.v1.Duration"

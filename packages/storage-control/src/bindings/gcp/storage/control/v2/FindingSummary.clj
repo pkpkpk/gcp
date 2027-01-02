@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.FindingSummary
   {:doc
-     "<pre>\nA summary of findings generated for an organization, a folder, or a project.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.FindingSummary}"
+     "A summary of findings generated for an organization, a folder, or a project.\n\nProtobuf type `google.storage.control.v2.FindingSummary`"
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.FindingSummary"
    :gcp.dev/certification
-     {:base-seed 1798637269310
+     {:base-seed 1798842900174
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637269310 :standard 1798637269311 :stress 1798637269312}
+        {:smoke 1798842900174 :standard 1798842900175 :stress 1798842900176}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:49.339439890Z"}}
+      :timestamp "2027-01-01T22:35:00.202735021Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn float get let
                    long mapv not= seq some->> some? when])
@@ -37,7 +37,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe list of resource types.\n</pre>\n\nProtobuf enum {@code google.storage.control.v2.FindingSummary.SummaryDetails.ResourceType}",
+      "The list of resource types.\n\nProtobuf enum `google.storage.control.v2.FindingSummary.SummaryDetails.ResourceType`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage.control.v2/FindingSummary.SummaryDetails.ResourceType}
    "RESOURCE_TYPE_UNSPECIFIED" "PROJECT" "BUCKET"])
@@ -45,7 +45,6 @@
 (def SummaryDetails$MagnitudeCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/FindingSummary.SummaryDetails.MagnitudeCase}
@@ -84,35 +83,28 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nDetails about the `FindingSummary` resource.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.FindingSummary.SummaryDetails}",
+      "Details about the `FindingSummary` resource.\n\nProtobuf type `google.storage.control.v2.FindingSummary.SummaryDetails`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key :gcp.storage.control.v2/FindingSummary.SummaryDetails}
    [:map {:closed true}
     [:count
      {:optional true,
-      :getter-doc
-        "<pre>\nThe count of impacted resources.\n</pre>\n\n<code>int64 count = 1;</code>\n\n@return The count.",
-      :setter-doc
-        "<pre>\nThe count of impacted resources.\n</pre>\n\n<code>int64 count = 1;</code>\n\n@param value The count to set.\n@return This builder for chaining."}
-     :i64]
+      :doc "The count of impacted resources.\n\n`int64 count = 1;`"} :i64]
     [:description
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. A short description about the FindingSummary\n</pre>\n\n<code>string description = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The description."}
+      :doc
+        "Output only. A short description about the FindingSummary\n\n`string description = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:string {:min 1, :gen/max 1}]]
     [:percentage
      {:optional true,
-      :getter-doc
-        "<pre>\nThe percentage of impacted resources.\n</pre>\n\n<code>float percentage = 2;</code>\n\n@return The percentage.",
-      :setter-doc
-        "<pre>\nThe percentage of impacted resources.\n</pre>\n\n<code>float percentage = 2;</code>\n\n@param value The percentage to set.\n@return This builder for chaining."}
+      :doc "The percentage of impacted resources.\n\n`float percentage = 2;`"}
      :f32]
     [:resourceType
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. The type of Cloud resource this summary detail applies to.\n</pre>\n\n<code>\n.google.storage.control.v2.FindingSummary.SummaryDetails.ResourceType resource_type = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The resourceType."}
+      :doc
+        "Output only. The type of Cloud resource this summary detail applies to.\n\n`.google.storage.control.v2.FindingSummary.SummaryDetails.ResourceType resource_type = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:enum {:closed true} "RESOURCE_TYPE_UNSPECIFIED" "PROJECT" "BUCKET"]]]
    [:fn
     {:error/message
@@ -170,48 +162,46 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA summary of findings generated for an organization, a folder, or a project.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.FindingSummary}",
+      "A summary of findings generated for an organization, a folder, or a project.\n\nProtobuf type `google.storage.control.v2.FindingSummary`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/FindingSummary}
    [:category
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The category of finding.\n</pre>\n\n<code>\n.google.storage.control.v2.FindingCategory category = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The category."}
+     :doc
+       "Output only. The category of finding.\n\n`.google.storage.control.v2.FindingCategory category = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:enum {:closed true} "FINDING_CATEGORY_UNSPECIFIED"
      "FINDING_CATEGORY_DATA_MANAGEMENT" "FINDING_CATEGORY_PERFORMANCE"]]
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The creation time of the earliest finding that this summary is\nbased on.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. The creation time of the earliest finding that this summary is\nbased on.\n\n`.google.protobuf.Timestamp create_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:severity
     {:optional true,
-     :getter-doc
-       "<pre>\nSeverity of the finding.\n</pre>\n\n<code>.google.storage.control.v2.FindingSeverity severity = 7;</code>\n\n@return The severity.",
-     :setter-doc
-       "<pre>\nSeverity of the finding.\n</pre>\n\n<code>.google.storage.control.v2.FindingSeverity severity = 7;</code>\n\n@param value The severity to set.\n@return This builder for chaining."}
+     :doc
+       "Severity of the finding.\n\n`.google.storage.control.v2.FindingSeverity severity = 7;`"}
     [:enum {:closed true} "FINDING_SEVERITY_UNSPECIFIED"
      "FINDING_SEVERITY_CRITICAL"]]
    [:summaryDetails
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. List of `SummaryDetails`.\n</pre>\n\n<code>\nrepeated .google.storage.control.v2.FindingSummary.SummaryDetails summary_details = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. List of `SummaryDetails`.\n\n`repeated .google.storage.control.v2.FindingSummary.SummaryDetails summary_details = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref :gcp.storage.control.v2/FindingSummary.SummaryDetails]]]
    [:targetResource
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The fully qualified Cloud resource name for which this\nsummary was generated.\neg: `//cloudresourcemanager.googleapis.com/projects/p1`\n</pre>\n\n<code>string target_resource = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The targetResource."}
+     :doc
+       "Output only. The fully qualified Cloud resource name for which this\nsummary was generated.\neg: `//cloudresourcemanager.googleapis.com/projects/p1`\n\n`string target_resource = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:type
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The type of the finding.\n</pre>\n\n<code>\n.google.storage.control.v2.FindingType type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The type."}
+     :doc
+       "Output only. The type of the finding.\n\n`.google.storage.control.v2.FindingType type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:enum {:closed true} "FINDING_TYPE_UNSPECIFIED"
      "FINDING_TYPE_COLDLINE_AND_ARCHIVAL_STORAGE_OPERATIONS_SPIKE"
      "FINDING_TYPE_THROTTLED_REQUEST_SPIKE"
@@ -220,8 +210,8 @@
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time of the most recent update among all the findings that\nthis summary is based on.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The time of the most recent update among all the findings that\nthis summary is based on.\n\n`.google.protobuf.Timestamp update_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (global/include-registry!

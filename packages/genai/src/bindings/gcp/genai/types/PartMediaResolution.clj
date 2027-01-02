@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.PartMediaResolution"
    :gcp.dev/certification
-     {:base-seed 1798637221191
+     {:base-seed 1798842839368
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637221191 :standard 1798637221192 :stress 1798637221193}
+        {:smoke 1798842839368 :standard 1798842839369 :stress 1798842839370}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:01.194871159Z"}}
+      :timestamp "2027-01-01T22:33:59.373678452Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.PartMediaResolutionLevel :as
              PartMediaResolutionLevel]
@@ -53,16 +53,13 @@
     :gcp/key :gcp.genai.types/PartMediaResolution}
    [:level
     {:optional true,
-     :getter-doc "The tokenization quality used for given media.",
-     :setter-doc
-       "Setter for level.\n\n<p>level: The tokenization quality used for given media."}
+     :doc
+       "Setter for level.\n\nlevel: The tokenization quality used for given media."}
     :gcp.genai.types/PartMediaResolutionLevel]
    [:numTokens
     {:optional true,
-     :getter-doc
-       "Specifies the required sequence length for media tokenization.",
-     :setter-doc
-       "Setter for numTokens.\n\n<p>numTokens: Specifies the required sequence length for media tokenization."}
+     :doc
+       "Setter for numTokens.\n\nnumTokens: Specifies the required sequence length for media tokenization."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.PartMediaResolution"

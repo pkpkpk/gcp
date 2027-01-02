@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.CleanupPolicyMostRecentVersions
   {:doc
-     "<pre>\nCleanupPolicyMostRecentVersions is an alternate condition of a CleanupPolicy\nfor retaining a minimum number of versions.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.CleanupPolicyMostRecentVersions}"
+     "CleanupPolicyMostRecentVersions is an alternate condition of a CleanupPolicy\nfor retaining a minimum number of versions.\n\nProtobuf type `google.devtools.artifactregistry.v1.CleanupPolicyMostRecentVersions`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.CleanupPolicyMostRecentVersions"
    :gcp.dev/certification
-     {:base-seed 1798637249067
+     {:base-seed 1798842796828
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637249067 :standard 1798637249068 :stress 1798637249069}
+        {:smoke 1798842796828 :standard 1798842796829 :stress 1798842796830}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:29.075837319Z"}}
+      :timestamp "2027-01-01T22:33:16.841099821Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
@@ -52,22 +52,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nCleanupPolicyMostRecentVersions is an alternate condition of a CleanupPolicy\nfor retaining a minimum number of versions.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.CleanupPolicyMostRecentVersions}",
+      "CleanupPolicyMostRecentVersions is an alternate condition of a CleanupPolicy\nfor retaining a minimum number of versions.\n\nProtobuf type `google.devtools.artifactregistry.v1.CleanupPolicyMostRecentVersions`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/CleanupPolicyMostRecentVersions}
    [:keepCount
     {:optional true,
-     :getter-doc
-       "<pre>\nMinimum number of versions to keep.\n</pre>\n\n<code>optional int32 keep_count = 2;</code>\n\n@return The keepCount.",
-     :setter-doc
-       "<pre>\nMinimum number of versions to keep.\n</pre>\n\n<code>optional int32 keep_count = 2;</code>\n\n@param value The keepCount to set.\n@return This builder for chaining."}
+     :doc
+       "Minimum number of versions to keep.\n\n`optional int32 keep_count = 2;`"}
     :i32]
    [:packageNamePrefixes
     {:optional true,
-     :getter-doc
-       "<pre>\nList of package name prefixes that will apply this rule.\n</pre>\n\n<code>repeated string package_name_prefixes = 1;</code>\n\n@return A list containing the packageNamePrefixes.",
-     :setter-doc
-       "<pre>\nList of package name prefixes that will apply this rule.\n</pre>\n\n<code>repeated string package_name_prefixes = 1;</code>\n\n@param values The packageNamePrefixes to add.\n@return This builder for chaining."}
+     :doc
+       "List of package name prefixes that will apply this rule.\n\n`repeated string package_name_prefixes = 1;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (global/include-registry!

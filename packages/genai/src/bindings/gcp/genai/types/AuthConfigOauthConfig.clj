@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.AuthConfigOauthConfig"
    :gcp.dev/certification
-     {:base-seed 1798637219568
+     {:base-seed 1798842837107
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219568 :standard 1798637219569 :stress 1798637219570}
+        {:smoke 1798842837107 :standard 1798842837108 :stress 1798842837109}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.572224988Z"}}
+      :timestamp "2027-01-01T22:33:57.111996321Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AuthConfigOauthConfig
@@ -52,17 +52,13 @@
     :gcp/key :gcp.genai.types/AuthConfigOauthConfig}
    [:accessToken
     {:optional true,
-     :getter-doc
-       "Access token for extension endpoint. Only used to propagate token from\n[[ExecuteExtensionRequest.runtime_auth_config]] at request time.",
-     :setter-doc
-       "Setter for accessToken.\n\n<p>accessToken: Access token for extension endpoint. Only used to propagate token from\n[[ExecuteExtensionRequest.runtime_auth_config]] at request time."}
+     :doc
+       "Setter for accessToken.\n\naccessToken: Access token for extension endpoint. Only used to propagate token from\n[[ExecuteExtensionRequest.runtime_auth_config]] at request time."}
     [:string {:min 1, :gen/max 1}]]
    [:serviceAccount
     {:optional true,
-     :getter-doc
-       "The service account used to generate access tokens for executing the Extension. - If the\nservice account is specified, the `iam.serviceAccounts.getAccessToken` permission should be\ngranted to Vertex AI Extension Service Agent\n(https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) on the provided\nservice account.",
-     :setter-doc
-       "Setter for serviceAccount.\n\n<p>serviceAccount: The service account used to generate access tokens for executing the\nExtension. - If the service account is specified, the `iam.serviceAccounts.getAccessToken`\npermission should be granted to Vertex AI Extension Service Agent\n(https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) on the\nprovided service account."}
+     :doc
+       "Setter for serviceAccount.\n\nserviceAccount: The service account used to generate access tokens for executing the\nExtension. - If the service account is specified, the `iam.serviceAccounts.getAccessToken`\npermission should be granted to Vertex AI Extension Service Agent\n(https://cloud.google.com/vertex-ai/docs/general/access-control#service-agents) on the\nprovided service account."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.AuthConfigOauthConfig"

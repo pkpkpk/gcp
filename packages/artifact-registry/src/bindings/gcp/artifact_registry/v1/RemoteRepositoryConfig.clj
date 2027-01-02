@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.RemoteRepositoryConfig
   {:doc
-     "<pre>\nRemote repository configuration.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.RemoteRepositoryConfig}"
+     "Remote repository configuration.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.RemoteRepositoryConfig"
    :gcp.dev/certification
-     {:base-seed 1798637249402
+     {:base-seed 1798842797404
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637249402 :standard 1798637249403 :stress 1798637249404}
+        {:smoke 1798842797404 :standard 1798842797405 :stress 1798842797406}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:29.470627450Z"}}
+      :timestamp "2027-01-01T22:33:17.488592749Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let not=
                    some->> some? when])
@@ -162,29 +162,24 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nUsername and password credentials.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials.UsernamePasswordCredentials}",
+      "Username and password credentials.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials.UsernamePasswordCredentials`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.UpstreamCredentials.UsernamePasswordCredentials}
    [:passwordSecretVersion
     {:optional true,
-     :getter-doc
-       "<pre>\nThe Secret Manager key version that holds the password to access the\nremote repository. Must be in the format of\n`projects/{project}/secrets/{secret}/versions/{version}`.\n</pre>\n\n<code>string password_secret_version = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@return The passwordSecretVersion.",
-     :setter-doc
-       "<pre>\nThe Secret Manager key version that holds the password to access the\nremote repository. Must be in the format of\n`projects/{project}/secrets/{secret}/versions/{version}`.\n</pre>\n\n<code>string password_secret_version = 2 [(.google.api.resource_reference) = { ... }\n</code>\n\n@param value The passwordSecretVersion to set.\n@return This builder for chaining."}
+     :doc
+       "The Secret Manager key version that holds the password to access the\nremote repository. Must be in the format of\n`projects/{project}/secrets/{secret}/versions/{version}`.\n\n`string password_secret_version = 2 [(.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:username
     {:optional true,
-     :getter-doc
-       "<pre>\nThe username to access the remote repository.\n</pre>\n\n<code>string username = 1;</code>\n\n@return The username.",
-     :setter-doc
-       "<pre>\nThe username to access the remote repository.\n</pre>\n\n<code>string username = 1;</code>\n\n@param value The username to set.\n@return This builder for chaining."}
+     :doc
+       "The username to access the remote repository.\n\n`string username = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (def UpstreamCredentials$CredentialsCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.UpstreamCredentials.CredentialsCase}
@@ -219,17 +214,15 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nThe credentials to access the remote repository.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials}",
+      "The credentials to access the remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.UpstreamCredentials}
    [:map {:closed true}
     [:usernamePasswordCredentials
      {:optional true,
-      :getter-doc
-        "<pre>\nUse username and password to access the remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials.UsernamePasswordCredentials username_password_credentials = 1;\n</code>\n\n@return The usernamePasswordCredentials.",
-      :setter-doc
-        "<pre>\nUse username and password to access the remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials.UsernamePasswordCredentials username_password_credentials = 1;\n</code>"}
+      :doc
+        "Use username and password to access the remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials.UsernamePasswordCredentials username_password_credentials = 1;`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.UpstreamCredentials.UsernamePasswordCredentials]]]
    [:fn
@@ -243,7 +236,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nPredefined list of publicly available Docker repositories like Docker\nHub.\n</pre>\n\nProtobuf enum {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.PublicRepository}",
+      "Predefined list of publicly available Docker repositories like Docker\nHub.\n\nProtobuf enum `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.PublicRepository`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.DockerRepository.PublicRepository}
@@ -270,22 +263,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nCustomer-specified publicly available remote repository.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.CustomRepository}",
+      "Customer-specified publicly available remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.CustomRepository`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.DockerRepository.CustomRepository}
    [:uri
     {:optional true,
-     :getter-doc
-       "<pre>\nAn http/https uri reference to the custom remote repository, for ex:\n\"https://registry-1.docker.io\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@return The uri.",
-     :setter-doc
-       "<pre>\nAn http/https uri reference to the custom remote repository, for ex:\n\"https://registry-1.docker.io\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@param value The uri to set.\n@return This builder for chaining."}
+     :doc
+       "An http/https uri reference to the custom remote repository, for ex:\n\"https://registry-1.docker.io\".\n\n`string uri = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (def DockerRepository$UpstreamCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.DockerRepository.UpstreamCase}
@@ -324,24 +314,20 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nConfiguration for a Docker remote repository.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository}",
+      "Configuration for a Docker remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/RemoteRepositoryConfig.DockerRepository}
    [:map {:closed true}
     [:customRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.CustomRepository custom_repository = 3;\n</code>\n\n@return The customRepository.",
-      :setter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.CustomRepository custom_repository = 3;\n</code>"}
+      :doc
+        "Customer-specified remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.CustomRepository custom_repository = 3;`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.DockerRepository.CustomRepository]]
     [:publicRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nOne of the publicly available Docker repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.PublicRepository public_repository = 1;\n</code>\n\n@return The publicRepository.",
-      :setter-doc
-        "<pre>\nOne of the publicly available Docker repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.PublicRepository public_repository = 1;\n</code>\n\n@param value The publicRepository to set.\n@return This builder for chaining."}
+      :doc
+        "One of the publicly available Docker repositories supported by Artifact\nRegistry.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository.PublicRepository public_repository = 1;`"}
      [:enum {:closed true} "PUBLIC_REPOSITORY_UNSPECIFIED" "DOCKER_HUB"]]]
    [:fn
     {:error/message
@@ -355,7 +341,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nPredefined list of publicly available Maven repositories like Maven\nCentral.\n</pre>\n\nProtobuf enum {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.PublicRepository}",
+      "Predefined list of publicly available Maven repositories like Maven\nCentral.\n\nProtobuf enum `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.PublicRepository`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.MavenRepository.PublicRepository}
@@ -382,22 +368,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nCustomer-specified publicly available remote repository.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.CustomRepository}",
+      "Customer-specified publicly available remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.CustomRepository`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.MavenRepository.CustomRepository}
    [:uri
     {:optional true,
-     :getter-doc
-       "<pre>\nAn http/https uri reference to the upstream remote repository, for ex:\n\"https://my.maven.registry/\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@return The uri.",
-     :setter-doc
-       "<pre>\nAn http/https uri reference to the upstream remote repository, for ex:\n\"https://my.maven.registry/\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@param value The uri to set.\n@return This builder for chaining."}
+     :doc
+       "An http/https uri reference to the upstream remote repository, for ex:\n\"https://my.maven.registry/\".\n\n`string uri = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (def MavenRepository$UpstreamCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.MavenRepository.UpstreamCase}
@@ -436,24 +419,20 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nConfiguration for a Maven remote repository.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository}",
+      "Configuration for a Maven remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/RemoteRepositoryConfig.MavenRepository}
    [:map {:closed true}
     [:customRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.CustomRepository custom_repository = 3;\n</code>\n\n@return The customRepository.",
-      :setter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.CustomRepository custom_repository = 3;\n</code>"}
+      :doc
+        "Customer-specified remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.CustomRepository custom_repository = 3;`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.MavenRepository.CustomRepository]]
     [:publicRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nOne of the publicly available Maven repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.PublicRepository public_repository = 1;\n</code>\n\n@return The publicRepository.",
-      :setter-doc
-        "<pre>\nOne of the publicly available Maven repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.PublicRepository public_repository = 1;\n</code>\n\n@param value The publicRepository to set.\n@return This builder for chaining."}
+      :doc
+        "One of the publicly available Maven repositories supported by Artifact\nRegistry.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository.PublicRepository public_repository = 1;`"}
      [:enum {:closed true} "PUBLIC_REPOSITORY_UNSPECIFIED" "MAVEN_CENTRAL"]]]
    [:fn
     {:error/message
@@ -467,7 +446,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nPredefined list of publicly available NPM repositories like npmjs.\n</pre>\n\nProtobuf enum {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.PublicRepository}",
+      "Predefined list of publicly available NPM repositories like npmjs.\n\nProtobuf enum `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.PublicRepository`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.NpmRepository.PublicRepository}
@@ -494,22 +473,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nCustomer-specified publicly available remote repository.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.CustomRepository}",
+      "Customer-specified publicly available remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.CustomRepository`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.NpmRepository.CustomRepository}
    [:uri
     {:optional true,
-     :getter-doc
-       "<pre>\nAn http/https uri reference to the upstream remote repository, for ex:\n\"https://my.npm.registry/\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@return The uri.",
-     :setter-doc
-       "<pre>\nAn http/https uri reference to the upstream remote repository, for ex:\n\"https://my.npm.registry/\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@param value The uri to set.\n@return This builder for chaining."}
+     :doc
+       "An http/https uri reference to the upstream remote repository, for ex:\n\"https://my.npm.registry/\".\n\n`string uri = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (def NpmRepository$UpstreamCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.NpmRepository.UpstreamCase}
@@ -548,24 +524,20 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nConfiguration for a Npm remote repository.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository}",
+      "Configuration for a Npm remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/RemoteRepositoryConfig.NpmRepository}
    [:map {:closed true}
     [:customRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.CustomRepository custom_repository = 3;\n</code>\n\n@return The customRepository.",
-      :setter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.CustomRepository custom_repository = 3;\n</code>"}
+      :doc
+        "Customer-specified remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.CustomRepository custom_repository = 3;`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.NpmRepository.CustomRepository]]
     [:publicRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nOne of the publicly available Npm repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.PublicRepository public_repository = 1;\n</code>\n\n@return The publicRepository.",
-      :setter-doc
-        "<pre>\nOne of the publicly available Npm repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.PublicRepository public_repository = 1;\n</code>\n\n@param value The publicRepository to set.\n@return This builder for chaining."}
+      :doc
+        "One of the publicly available Npm repositories supported by Artifact\nRegistry.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository.PublicRepository public_repository = 1;`"}
      [:enum {:closed true} "PUBLIC_REPOSITORY_UNSPECIFIED" "NPMJS"]]]
    [:fn
     {:error/message
@@ -579,7 +551,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nPredefined list of publicly available Python repositories like PyPI.org.\n</pre>\n\nProtobuf enum {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.PublicRepository}",
+      "Predefined list of publicly available Python repositories like PyPI.org.\n\nProtobuf enum `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.PublicRepository`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.PythonRepository.PublicRepository}
@@ -606,22 +578,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nCustomer-specified publicly available remote repository.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.CustomRepository}",
+      "Customer-specified publicly available remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.CustomRepository`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.PythonRepository.CustomRepository}
    [:uri
     {:optional true,
-     :getter-doc
-       "<pre>\nAn http/https uri reference to the upstream remote repository, for ex:\n\"https://my.python.registry/\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@return The uri.",
-     :setter-doc
-       "<pre>\nAn http/https uri reference to the upstream remote repository, for ex:\n\"https://my.python.registry/\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@param value The uri to set.\n@return This builder for chaining."}
+     :doc
+       "An http/https uri reference to the upstream remote repository, for ex:\n\"https://my.python.registry/\".\n\n`string uri = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (def PythonRepository$UpstreamCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.PythonRepository.UpstreamCase}
@@ -660,24 +629,20 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nConfiguration for a Python remote repository.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository}",
+      "Configuration for a Python remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/RemoteRepositoryConfig.PythonRepository}
    [:map {:closed true}
     [:customRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.CustomRepository custom_repository = 3;\n</code>\n\n@return The customRepository.",
-      :setter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.CustomRepository custom_repository = 3;\n</code>"}
+      :doc
+        "Customer-specified remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.CustomRepository custom_repository = 3;`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.PythonRepository.CustomRepository]]
     [:publicRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nOne of the publicly available Python repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.PublicRepository public_repository = 1;\n</code>\n\n@return The publicRepository.",
-      :setter-doc
-        "<pre>\nOne of the publicly available Python repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.PublicRepository public_repository = 1;\n</code>\n\n@param value The publicRepository to set.\n@return This builder for chaining."}
+      :doc
+        "One of the publicly available Python repositories supported by Artifact\nRegistry.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository.PublicRepository public_repository = 1;`"}
      [:enum {:closed true} "PUBLIC_REPOSITORY_UNSPECIFIED" "PYPI"]]]
    [:fn
     {:error/message
@@ -691,7 +656,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nPredefined list of publicly available repository bases for Apt.\n</pre>\n\nProtobuf enum {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository.RepositoryBase}",
+      "Predefined list of publicly available repository bases for Apt.\n\nProtobuf enum `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository.RepositoryBase`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.AptRepository.PublicRepository.RepositoryBase}
@@ -726,24 +691,20 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nPublicly available Apt repositories constructed from a common repository\nbase and a custom repository path.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository}",
+      "Publicly available Apt repositories constructed from a common repository\nbase and a custom repository path.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.AptRepository.PublicRepository}
    [:repositoryBase
     {:optional true,
-     :getter-doc
-       "<pre>\nA common public repository base for Apt.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository.RepositoryBase repository_base = 1;\n</code>\n\n@return The repositoryBase.",
-     :setter-doc
-       "<pre>\nA common public repository base for Apt.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository.RepositoryBase repository_base = 1;\n</code>\n\n@param value The repositoryBase to set.\n@return This builder for chaining."}
+     :doc
+       "A common public repository base for Apt.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository.RepositoryBase repository_base = 1;`"}
     [:enum {:closed true} "REPOSITORY_BASE_UNSPECIFIED" "DEBIAN" "UBUNTU"
      "DEBIAN_SNAPSHOT"]]
    [:repositoryPath
     {:optional true,
-     :getter-doc
-       "<pre>\nA custom field to define a path to a specific repository from the base.\n</pre>\n\n<code>string repository_path = 2;</code>\n\n@return The repositoryPath.",
-     :setter-doc
-       "<pre>\nA custom field to define a path to a specific repository from the base.\n</pre>\n\n<code>string repository_path = 2;</code>\n\n@param value The repositoryPath to set.\n@return This builder for chaining."}
+     :doc
+       "A custom field to define a path to a specific repository from the base.\n\n`string repository_path = 2;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn
@@ -767,22 +728,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nCustomer-specified publicly available remote repository.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.CustomRepository}",
+      "Customer-specified publicly available remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.CustomRepository`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.AptRepository.CustomRepository}
    [:uri
     {:optional true,
-     :getter-doc
-       "<pre>\nAn http/https uri reference to the upstream remote repository, for ex:\n\"https://my.apt.registry/\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@return The uri.",
-     :setter-doc
-       "<pre>\nAn http/https uri reference to the upstream remote repository, for ex:\n\"https://my.apt.registry/\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@param value The uri to set.\n@return This builder for chaining."}
+     :doc
+       "An http/https uri reference to the upstream remote repository, for ex:\n\"https://my.apt.registry/\".\n\n`string uri = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (def AptRepository$UpstreamCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.AptRepository.UpstreamCase}
@@ -821,24 +779,20 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nConfiguration for an Apt remote repository.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository}",
+      "Configuration for an Apt remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/RemoteRepositoryConfig.AptRepository}
    [:map {:closed true}
     [:customRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.CustomRepository custom_repository = 3;\n</code>\n\n@return The customRepository.",
-      :setter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.CustomRepository custom_repository = 3;\n</code>"}
+      :doc
+        "Customer-specified remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.CustomRepository custom_repository = 3;`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.AptRepository.CustomRepository]]
     [:publicRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nOne of the publicly available Apt repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository public_repository = 1;\n</code>\n\n@return The publicRepository.",
-      :setter-doc
-        "<pre>\nOne of the publicly available Apt repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository public_repository = 1;\n</code>"}
+      :doc
+        "One of the publicly available Apt repositories supported by Artifact\nRegistry.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository.PublicRepository public_repository = 1;`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.AptRepository.PublicRepository]]]
    [:fn
@@ -853,7 +807,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nPredefined list of publicly available repository bases for Yum.\n</pre>\n\nProtobuf enum {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository.RepositoryBase}",
+      "Predefined list of publicly available repository bases for Yum.\n\nProtobuf enum `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository.RepositoryBase`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.YumRepository.PublicRepository.RepositoryBase}
@@ -889,24 +843,20 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nPublicly available Yum repositories constructed from a common repository\nbase and a custom repository path.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository}",
+      "Publicly available Yum repositories constructed from a common repository\nbase and a custom repository path.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.YumRepository.PublicRepository}
    [:repositoryBase
     {:optional true,
-     :getter-doc
-       "<pre>\nA common public repository base for Yum.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository.RepositoryBase repository_base = 1;\n</code>\n\n@return The repositoryBase.",
-     :setter-doc
-       "<pre>\nA common public repository base for Yum.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository.RepositoryBase repository_base = 1;\n</code>\n\n@param value The repositoryBase to set.\n@return This builder for chaining."}
+     :doc
+       "A common public repository base for Yum.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository.RepositoryBase repository_base = 1;`"}
     [:enum {:closed true} "REPOSITORY_BASE_UNSPECIFIED" "CENTOS" "CENTOS_DEBUG"
      "CENTOS_VAULT" "CENTOS_STREAM" "ROCKY" "EPEL"]]
    [:repositoryPath
     {:optional true,
-     :getter-doc
-       "<pre>\nA custom field to define a path to a specific repository from the base.\n</pre>\n\n<code>string repository_path = 2;</code>\n\n@return The repositoryPath.",
-     :setter-doc
-       "<pre>\nA custom field to define a path to a specific repository from the base.\n</pre>\n\n<code>string repository_path = 2;</code>\n\n@param value The repositoryPath to set.\n@return This builder for chaining."}
+     :doc
+       "A custom field to define a path to a specific repository from the base.\n\n`string repository_path = 2;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn
@@ -930,22 +880,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nCustomer-specified publicly available remote repository.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.CustomRepository}",
+      "Customer-specified publicly available remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.CustomRepository`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.YumRepository.CustomRepository}
    [:uri
     {:optional true,
-     :getter-doc
-       "<pre>\nAn http/https uri reference to the upstream remote repository, for ex:\n\"https://my.yum.registry/\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@return The uri.",
-     :setter-doc
-       "<pre>\nAn http/https uri reference to the upstream remote repository, for ex:\n\"https://my.yum.registry/\".\n</pre>\n\n<code>string uri = 1;</code>\n\n@param value The uri to set.\n@return This builder for chaining."}
+     :doc
+       "An http/https uri reference to the upstream remote repository, for ex:\n\"https://my.yum.registry/\".\n\n`string uri = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (def YumRepository$UpstreamCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.YumRepository.UpstreamCase}
@@ -984,24 +931,20 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nConfiguration for a Yum remote repository.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository}",
+      "Configuration for a Yum remote repository.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/RemoteRepositoryConfig.YumRepository}
    [:map {:closed true}
     [:customRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.CustomRepository custom_repository = 3;\n</code>\n\n@return The customRepository.",
-      :setter-doc
-        "<pre>\nCustomer-specified remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.CustomRepository custom_repository = 3;\n</code>"}
+      :doc
+        "Customer-specified remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.CustomRepository custom_repository = 3;`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.YumRepository.CustomRepository]]
     [:publicRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nOne of the publicly available Yum repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository public_repository = 1;\n</code>\n\n@return The publicRepository.",
-      :setter-doc
-        "<pre>\nOne of the publicly available Yum repositories supported by Artifact\nRegistry.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository public_repository = 1;\n</code>"}
+      :doc
+        "One of the publicly available Yum repositories supported by Artifact\nRegistry.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository.PublicRepository public_repository = 1;`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.YumRepository.PublicRepository]]]
    [:fn
@@ -1028,21 +971,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nCommon remote repository settings type.\n</pre>\n\nProtobuf type {@code\ngoogle.devtools.artifactregistry.v1.RemoteRepositoryConfig.CommonRemoteRepository}",
+      "Common remote repository settings type.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig.CommonRemoteRepository`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.CommonRemoteRepository}
    [:uri
-    {:getter-doc
-       "<pre>\nRequired. A common public repository base for remote repository.\n</pre>\n\n<code>string uri = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The uri.",
-     :setter-doc
-       "<pre>\nRequired. A common public repository base for remote repository.\n</pre>\n\n<code>string uri = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The uri to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. A common public repository base for remote repository.\n\n`string uri = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (def RemoteSourceCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/RemoteRepositoryConfig.RemoteSourceCase}
    "DOCKER_REPOSITORY" "MAVEN_REPOSITORY" "NPM_REPOSITORY" "PYTHON_REPOSITORY"
@@ -1146,81 +1086,60 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nRemote repository configuration.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.RemoteRepositoryConfig}",
+      "Remote repository configuration.\n\nProtobuf type `google.devtools.artifactregistry.v1.RemoteRepositoryConfig`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/RemoteRepositoryConfig}
    [:map {:closed true}
     [:aptRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nSpecific settings for an Apt remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository apt_repository = 6;\n</code>\n\n@return The aptRepository.",
-      :setter-doc
-        "<pre>\nSpecific settings for an Apt remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository apt_repository = 6;\n</code>"}
+      :doc
+        "Specific settings for an Apt remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.AptRepository apt_repository = 6;`"}
      [:ref :gcp.artifact-registry.v1/RemoteRepositoryConfig.AptRepository]]
     [:commonRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nCommon remote repository settings.\nUsed as the remote repository upstream URL.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.CommonRemoteRepository common_repository = 14;\n</code>\n\n@return The commonRepository.",
-      :setter-doc
-        "<pre>\nCommon remote repository settings.\nUsed as the remote repository upstream URL.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.CommonRemoteRepository common_repository = 14;\n</code>"}
+      :doc
+        "Common remote repository settings.\nUsed as the remote repository upstream URL.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.CommonRemoteRepository common_repository = 14;`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.CommonRemoteRepository]]
     [:description
      {:optional true,
-      :getter-doc
-        "<pre>\nThe description of the remote source.\n</pre>\n\n<code>string description = 1;</code>\n\n@return The description.",
-      :setter-doc
-        "<pre>\nThe description of the remote source.\n</pre>\n\n<code>string description = 1;</code>\n\n@param value The description to set.\n@return This builder for chaining."}
+      :doc "The description of the remote source.\n\n`string description = 1;`"}
      [:string {:min 1, :gen/max 1}]]
     [:disableUpstreamValidation
      {:optional true,
-      :getter-doc
-        "<pre>\nInput only. A create/update remote repo option to avoid making a HEAD/GET\nrequest to validate a remote repo and any supplied upstream credentials.\n</pre>\n\n<code>bool disable_upstream_validation = 12 [(.google.api.field_behavior) = INPUT_ONLY];</code>\n\n@return The disableUpstreamValidation.",
-      :setter-doc
-        "<pre>\nInput only. A create/update remote repo option to avoid making a HEAD/GET\nrequest to validate a remote repo and any supplied upstream credentials.\n</pre>\n\n<code>bool disable_upstream_validation = 12 [(.google.api.field_behavior) = INPUT_ONLY];\n</code>\n\n@param value The disableUpstreamValidation to set.\n@return This builder for chaining."}
+      :doc
+        "Input only. A create/update remote repo option to avoid making a HEAD/GET\nrequest to validate a remote repo and any supplied upstream credentials.\n\n`bool disable_upstream_validation = 12 [(.google.api.field_behavior) = INPUT_ONLY];`"}
      :boolean]
     [:dockerRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nSpecific settings for a Docker remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository docker_repository = 2;\n</code>\n\n@return The dockerRepository.",
-      :setter-doc
-        "<pre>\nSpecific settings for a Docker remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository docker_repository = 2;\n</code>"}
+      :doc
+        "Specific settings for a Docker remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.DockerRepository docker_repository = 2;`"}
      [:ref :gcp.artifact-registry.v1/RemoteRepositoryConfig.DockerRepository]]
     [:mavenRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nSpecific settings for a Maven remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository maven_repository = 3;\n</code>\n\n@return The mavenRepository.",
-      :setter-doc
-        "<pre>\nSpecific settings for a Maven remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository maven_repository = 3;\n</code>"}
+      :doc
+        "Specific settings for a Maven remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.MavenRepository maven_repository = 3;`"}
      [:ref :gcp.artifact-registry.v1/RemoteRepositoryConfig.MavenRepository]]
     [:npmRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nSpecific settings for an Npm remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository npm_repository = 4;\n</code>\n\n@return The npmRepository.",
-      :setter-doc
-        "<pre>\nSpecific settings for an Npm remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository npm_repository = 4;\n</code>"}
+      :doc
+        "Specific settings for an Npm remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.NpmRepository npm_repository = 4;`"}
      [:ref :gcp.artifact-registry.v1/RemoteRepositoryConfig.NpmRepository]]
     [:pythonRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nSpecific settings for a Python remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository python_repository = 5;\n</code>\n\n@return The pythonRepository.",
-      :setter-doc
-        "<pre>\nSpecific settings for a Python remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository python_repository = 5;\n</code>"}
+      :doc
+        "Specific settings for a Python remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.PythonRepository python_repository = 5;`"}
      [:ref :gcp.artifact-registry.v1/RemoteRepositoryConfig.PythonRepository]]
     [:upstreamCredentials
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. The credentials used to access the remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials upstream_credentials = 9 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The upstreamCredentials.",
-      :setter-doc
-        "<pre>\nOptional. The credentials used to access the remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials upstream_credentials = 9 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. The credentials used to access the remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.UpstreamCredentials upstream_credentials = 9 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:ref
       :gcp.artifact-registry.v1/RemoteRepositoryConfig.UpstreamCredentials]]
     [:yumRepository
      {:optional true,
-      :getter-doc
-        "<pre>\nSpecific settings for a Yum remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository yum_repository = 7;\n</code>\n\n@return The yumRepository.",
-      :setter-doc
-        "<pre>\nSpecific settings for a Yum remote repository.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository yum_repository = 7;\n</code>"}
+      :doc
+        "Specific settings for a Yum remote repository.\n\n`.google.devtools.artifactregistry.v1.RemoteRepositoryConfig.YumRepository yum_repository = 7;`"}
      [:ref :gcp.artifact-registry.v1/RemoteRepositoryConfig.YumRepository]]]
    [:fn
     {:error/message

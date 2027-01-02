@@ -5,13 +5,13 @@
    :file-git-sha "bf99a9215fe6035a702091263ab89bdea204f77e"
    :fqcn "com.google.genai.types.LatLng"
    :gcp.dev/certification
-     {:base-seed 1798637220351
+     {:base-seed 1798842838173
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220351 :standard 1798637220352 :stress 1798637220353}
+        {:smoke 1798842838173 :standard 1798842838174 :stress 1798842838175}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.354447279Z"}}
+      :timestamp "2027-01-01T22:33:58.177357139Z"}}
   (:refer-clojure :only [assoc cond-> declare defn double get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types LatLng LatLng$Builder]))
@@ -51,17 +51,13 @@
     :gcp/key :gcp.genai.types/LatLng}
    [:latitude
     {:optional true,
-     :getter-doc
-       "The latitude in degrees. It must be in the range [-90.0, +90.0].",
-     :setter-doc
-       "Setter for latitude.\n\n<p>latitude: The latitude in degrees. It must be in the range [-90.0, +90.0]."}
+     :doc
+       "Setter for latitude.\n\nlatitude: The latitude in degrees. It must be in the range [-90.0, +90.0]."}
     :f64]
    [:longitude
     {:optional true,
-     :getter-doc
-       "The longitude in degrees. It must be in the range [-180.0, +180.0].",
-     :setter-doc
-       "Setter for longitude.\n\n<p>longitude: The longitude in degrees. It must be in the range [-180.0, +180.0]."}
+     :doc
+       "Setter for longitude.\n\nlongitude: The longitude in degrees. It must be in the range [-180.0, +180.0]."}
     :f64]])
 
 (global/include-registry! "gcp.genai.types.LatLng"

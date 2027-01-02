@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.LiveSendRealtimeInputParameters"
    :gcp.dev/certification
-     {:base-seed 1798637240549
+     {:base-seed 1798842862086
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637240549 :standard 1798637240550 :stress 1798637240551}
+        {:smoke 1798842862086 :standard 1798842862087 :stress 1798842862088}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:20.590888963Z"}}
+      :timestamp "2027-01-01T22:34:22.128089402Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ActivityEnd :as ActivityEnd]
             [gcp.genai.types.ActivityStart :as ActivityStart]
@@ -85,45 +85,34 @@
     :gcp/key :gcp.genai.types/LiveSendRealtimeInputParameters}
    [:activityEnd
     {:optional true,
-     :getter-doc "Marks the end of user activity.",
-     :setter-doc
-       "Setter for activityEnd.\n\n<p>activityEnd: Marks the end of user activity."}
+     :doc
+       "Setter for activityEnd.\n\nactivityEnd: Marks the end of user activity."}
     :gcp.genai.types/ActivityEnd]
    [:activityStart
     {:optional true,
-     :getter-doc "Marks the start of user activity.",
-     :setter-doc
-       "Setter for activityStart.\n\n<p>activityStart: Marks the start of user activity."}
+     :doc
+       "Setter for activityStart.\n\nactivityStart: Marks the start of user activity."}
     :gcp.genai.types/ActivityStart]
    [:audio
     {:optional true,
-     :getter-doc "The realtime audio input stream.",
-     :setter-doc
-       "Setter for audio.\n\n<p>audio: The realtime audio input stream."}
+     :doc "Setter for audio.\n\naudio: The realtime audio input stream."}
     :gcp.genai.types/Blob]
    [:audioStreamEnd
     {:optional true,
-     :getter-doc
-       "Indicates that the audio stream has ended, e.g. because the microphone was turned off.\n\n<p>This should only be sent when automatic activity detection is enabled (which is the\ndefault).\n\n<p>The client can reopen the stream by sending an audio message.",
-     :setter-doc
-       "Setter for audioStreamEnd.\n\n<p>audioStreamEnd: Indicates that the audio stream has ended, e.g. because the microphone was\nturned off.\n\n<p>This should only be sent when automatic activity detection is enabled (which is the\ndefault).\n\n<p>The client can reopen the stream by sending an audio message."}
+     :doc
+       "Setter for audioStreamEnd.\n\naudioStreamEnd: Indicates that the audio stream has ended, e.g. because the microphone was\nturned off.\n\nThis should only be sent when automatic activity detection is enabled (which is the\ndefault).\n\nThe client can reopen the stream by sending an audio message."}
     :boolean]
    [:media
     {:optional true,
-     :getter-doc "Realtime input to send to the session.",
-     :setter-doc
-       "Setter for media.\n\n<p>media: Realtime input to send to the session."}
+     :doc "Setter for media.\n\nmedia: Realtime input to send to the session."}
     :gcp.genai.types/Blob]
    [:text
     {:optional true,
-     :getter-doc "The realtime text input stream.",
-     :setter-doc "Setter for text.\n\n<p>text: The realtime text input stream."}
+     :doc "Setter for text.\n\ntext: The realtime text input stream."}
     [:string {:min 1, :gen/max 1}]]
    [:video
     {:optional true,
-     :getter-doc "The realtime video input stream.",
-     :setter-doc
-       "Setter for video.\n\n<p>video: The realtime video input stream."}
+     :doc "Setter for video.\n\nvideo: The realtime video input stream."}
     :gcp.genai.types/Blob]])
 
 (global/include-registry! "gcp.genai.types.LiveSendRealtimeInputParameters"

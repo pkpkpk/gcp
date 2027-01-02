@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.ModelStatus"
    :gcp.dev/certification
-     {:base-seed 1798637231332
+     {:base-seed 1798842851902
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637231332 :standard 1798637231333 :stress 1798637231334}
+        {:smoke 1798842851902 :standard 1798842851903 :stress 1798842851904}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:11.337399524Z"}}
+      :timestamp "2027-01-01T22:34:11.907635365Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get instance? let some? when])
   (:require [gcp.genai.types.ModelStage :as ModelStage]
@@ -62,21 +62,18 @@
     :gcp/key :gcp.genai.types/ModelStatus}
    [:message
     {:optional true,
-     :getter-doc "A message explaining the model status.",
-     :setter-doc
-       "Setter for message.\n\n<p>message: A message explaining the model status."}
+     :doc
+       "Setter for message.\n\nmessage: A message explaining the model status."}
     [:string {:min 1, :gen/max 1}]]
    [:modelStage
     {:optional true,
-     :getter-doc "The stage of the underlying model.",
-     :setter-doc
-       "Setter for modelStage.\n\n<p>modelStage: The stage of the underlying model."}
+     :doc
+       "Setter for modelStage.\n\nmodelStage: The stage of the underlying model."}
     :gcp.genai.types/ModelStage]
    [:retirementTime
     {:optional true,
-     :getter-doc "The time at which the model will be retired.",
-     :setter-doc
-       "Setter for retirementTime.\n\n<p>retirementTime: The time at which the model will be retired."}
+     :doc
+       "Setter for retirementTime.\n\nretirementTime: The time at which the model will be retired."}
     :inst]])
 
 (global/include-registry! "gcp.genai.types.ModelStatus"

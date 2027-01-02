@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.GetGlobalOperationRequest
   {:doc
-     "<pre>\nA request message for GlobalOperations.Get. See the method description for details.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.GetGlobalOperationRequest}"
+     "A request message for GlobalOperations.Get. See the method description for details.\n\nProtobuf type `google.cloud.compute.v1.GetGlobalOperationRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.GetGlobalOperationRequest"
    :gcp.dev/certification
-     {:base-seed 1798810102687
+     {:base-seed 1798842829246
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810102687 :standard 1798810102688 :stress 1798810102689}
+        {:smoke 1798842829246 :standard 1798842829247 :stress 1798842829248}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:22.689800967Z"}}
+      :timestamp "2027-01-01T22:33:49.249385372Z"}}
   (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 GetGlobalOperationRequest
@@ -40,20 +40,16 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA request message for GlobalOperations.Get. See the method description for details.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.GetGlobalOperationRequest}",
+      "A request message for GlobalOperations.Get. See the method description for details.\n\nProtobuf type `google.cloud.compute.v1.GetGlobalOperationRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/GetGlobalOperationRequest}
    [:operation
-    {:getter-doc
-       "<pre>\nName of the Operations resource to return, or its unique numeric\nidentifier.\n</pre>\n\n<code>\nstring operation = 52090215 [(.google.api.field_behavior) = REQUIRED, (.google.cloud.operation_response_field) = \"name\"];\n</code>\n\n@return The operation.",
-     :setter-doc
-       "<pre>\nName of the Operations resource to return, or its unique numeric\nidentifier.\n</pre>\n\n<code>\nstring operation = 52090215 [(.google.api.field_behavior) = REQUIRED, (.google.cloud.operation_response_field) = \"name\"];\n</code>\n\n@param value The operation to set.\n@return This builder for chaining."}
+    {:doc
+       "Name of the Operations resource to return, or its unique numeric\nidentifier.\n\n`string operation = 52090215 [(.google.api.field_behavior) = REQUIRED, (.google.cloud.operation_response_field) = \"name\"];`"}
     [:string {:min 1, :gen/max 1}]]
    [:project
-    {:getter-doc
-       "<pre>\nProject ID for this request.\n</pre>\n\n<code>string project = 227560217 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The project.",
-     :setter-doc
-       "<pre>\nProject ID for this request.\n</pre>\n\n<code>string project = 227560217 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The project to set.\n@return This builder for chaining."}
+    {:doc
+       "Project ID for this request.\n\n`string project = 227560217 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.compute.v1.GetGlobalOperationRequest"

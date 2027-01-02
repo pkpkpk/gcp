@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.Folder
   {:doc
-     "<pre>\nA folder resource. This resource can only exist in a hierarchical namespace\nenabled bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.Folder}"
+     "A folder resource. This resource can only exist in a hierarchical namespace\nenabled bucket.\n\nProtobuf type `google.storage.control.v2.Folder`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.Folder"
    :gcp.dev/certification
-     {:base-seed 1798637270671
+     {:base-seed 1798842901991
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637270671 :standard 1798637270672 :stress 1798637270673}
+        {:smoke 1798842901991 :standard 1798842901992 :stress 1798842901993}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:50.677272796Z"}}
+      :timestamp "2027-01-01T22:35:01.997028673Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long not= some->> some?
                    when])
@@ -67,39 +67,37 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA folder resource. This resource can only exist in a hierarchical namespace\nenabled bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.Folder}",
+      "A folder resource. This resource can only exist in a hierarchical namespace\nenabled bucket.\n\nProtobuf type `google.storage.control.v2.Folder`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/Folder}
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The creation time of the folder.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. The creation time of the folder.\n\n`.google.protobuf.Timestamp create_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:metageneration
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The version of the metadata for this folder. Used for\npreconditions and for detecting changes in metadata.\n</pre>\n\n<code>int64 metageneration = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The metageneration."}
+     :doc
+       "Output only. The version of the metadata for this folder. Used for\npreconditions and for detecting changes in metadata.\n\n`int64 metageneration = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nIdentifier. The name of this folder.\nFormat: `projects/{project}/buckets/{bucket}/folders/{folder}`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nIdentifier. The name of this folder.\nFormat: `projects/{project}/buckets/{bucket}/folders/{folder}`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc
+       "Identifier. The name of this folder.\nFormat: `projects/{project}/buckets/{bucket}/folders/{folder}`\n\n`string name = 1 [(.google.api.field_behavior) = IDENTIFIER];`"}
     [:string {:min 1, :gen/max 1}]]
    [:pendingRenameInfo
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Only present if the folder is part of an ongoing RenameFolder\noperation. Contains information which can be used to query the operation\nstatus. The presence of this field also indicates all write operations are\nblocked for this folder, including folder, managed folder, and object\noperations.\n</pre>\n\n<code>\n.google.storage.control.v2.PendingRenameInfo pending_rename_info = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The pendingRenameInfo."}
+     :doc
+       "Output only. Only present if the folder is part of an ongoing RenameFolder\noperation. Contains information which can be used to query the operation\nstatus. The presence of this field also indicates all write operations are\nblocked for this folder, including folder, managed folder, and object\noperations.\n\n`.google.storage.control.v2.PendingRenameInfo pending_rename_info = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.storage.control.v2/PendingRenameInfo]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The modification time of the folder.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The modification time of the folder.\n\n`.google.protobuf.Timestamp update_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (global/include-registry! "gcp.storage.control.v2.Folder"

@@ -4,13 +4,13 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.FunctionResponseFileData"
    :gcp.dev/certification
-     {:base-seed 1798637221125
+     {:base-seed 1798842839279
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637221125 :standard 1798637221126 :stress 1798637221127}
+        {:smoke 1798842839279 :standard 1798842839280 :stress 1798842839281}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:01.129250517Z"}}
+      :timestamp "2027-01-01T22:33:59.284404227Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types FunctionResponseFileData
@@ -54,21 +54,16 @@
     :gcp/key :gcp.genai.types/FunctionResponseFileData}
    [:displayName
     {:optional true,
-     :getter-doc
-       "Optional. Display name of the file. Used to provide a label or filename to distinguish file\ndata, and to reference the file from `FunctionResponse.response` (for example, via `{\"$ref\":\n\"\"}`).",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: Optional. Display name of the file. Used to provide a label or filename to\ndistinguish file data, and to reference the file from `FunctionResponse.response` (for\nexample, via `{\"$ref\": \"\"}`)."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: Optional. Display name of the file. Used to provide a label or filename to\ndistinguish file data, and to reference the file from `FunctionResponse.response` (for\nexample, via `{\"$ref\": \"\"}`)."}
     [:string {:min 1, :gen/max 1}]]
    [:fileUri
-    {:optional true,
-     :getter-doc "Required. URI.",
-     :setter-doc "Setter for fileUri.\n\n<p>fileUri: Required. URI."}
+    {:optional true, :doc "Setter for fileUri.\n\nfileUri: Required. URI."}
     [:string {:min 1, :gen/max 1}]]
    [:mimeType
     {:optional true,
-     :getter-doc "Required. The IANA standard MIME type of the source data.",
-     :setter-doc
-       "Setter for mimeType.\n\n<p>mimeType: Required. The IANA standard MIME type of the source data."}
+     :doc
+       "Setter for mimeType.\n\nmimeType: Required. The IANA standard MIME type of the source data."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.FunctionResponseFileData"

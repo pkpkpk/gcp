@@ -4,13 +4,13 @@
    :file-git-sha "2347e267945652b473a9c04e3935000944a630b1"
    :fqcn "com.google.genai.types.Transcription"
    :gcp.dev/certification
-     {:base-seed 1798637221818
+     {:base-seed 1798842840183
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637221818 :standard 1798637221819 :stress 1798637221820}
+        {:smoke 1798842840183 :standard 1798842840184 :stress 1798842840185}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:01.848800387Z"}}
+      :timestamp "2027-01-01T22:34:00.214052641Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.WordInfo :as WordInfo]
             [gcp.global :as global])
@@ -76,47 +76,37 @@
     :gcp/key :gcp.genai.types/Transcription}
    [:endOffset
     {:optional true,
-     :getter-doc
-       "End offset in time of the transcription relative to the start of the audio.",
-     :setter-doc
-       "Setter for endOffset.\n\n<p>endOffset: End offset in time of the transcription relative to the start of the audio."}
+     :doc
+       "Setter for endOffset.\n\nendOffset: End offset in time of the transcription relative to the start of the audio."}
     :Duration]
    [:finished
     {:optional true,
-     :getter-doc "Optional. The bool indicates the end of the transcription.",
-     :setter-doc
-       "Setter for finished.\n\n<p>finished: Optional. The bool indicates the end of the transcription."}
+     :doc
+       "Setter for finished.\n\nfinished: Optional. The bool indicates the end of the transcription."}
     :boolean]
    [:languageCode
     {:optional true,
-     :getter-doc "The BCP-47 language code of the transcription.",
-     :setter-doc
-       "Setter for languageCode.\n\n<p>languageCode: The BCP-47 language code of the transcription."}
+     :doc
+       "Setter for languageCode.\n\nlanguageCode: The BCP-47 language code of the transcription."}
     [:string {:min 1, :gen/max 1}]]
    [:speakerLabel
     {:optional true,
-     :getter-doc
-       "A label identifying the speaker of this audio segment (e.g. \"spk_1\", \"spk_2\").",
-     :setter-doc
-       "Setter for speakerLabel.\n\n<p>speakerLabel: A label identifying the speaker of this audio segment (e.g. \"spk_1\",\n\"spk_2\")."}
+     :doc
+       "Setter for speakerLabel.\n\nspeakerLabel: A label identifying the speaker of this audio segment (e.g. \"spk_1\",\n\"spk_2\")."}
     [:string {:min 1, :gen/max 1}]]
    [:startOffset
     {:optional true,
-     :getter-doc
-       "Start offset in time of the transcription relative to the start of the audio.",
-     :setter-doc
-       "Setter for startOffset.\n\n<p>startOffset: Start offset in time of the transcription relative to the start of the audio."}
+     :doc
+       "Setter for startOffset.\n\nstartOffset: Start offset in time of the transcription relative to the start of the audio."}
     :Duration]
    [:text
     {:optional true,
-     :getter-doc "Optional. Transcription text.",
-     :setter-doc "Setter for text.\n\n<p>text: Optional. Transcription text."}
+     :doc "Setter for text.\n\ntext: Optional. Transcription text."}
     [:string {:min 1, :gen/max 1}]]
    [:words
     {:optional true,
-     :getter-doc "Detailed word-level transcriptions and timing details.",
-     :setter-doc
-       "Setter for words.\n\n<p>words: Detailed word-level transcriptions and timing details."}
+     :doc
+       "Setter for words.\n\nwords: Detailed word-level transcriptions and timing details."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/WordInfo]]])
 
 (global/include-registry! "gcp.genai.types.Transcription"

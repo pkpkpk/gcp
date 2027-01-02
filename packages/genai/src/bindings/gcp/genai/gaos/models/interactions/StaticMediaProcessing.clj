@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.StaticMediaProcessing
-  {:doc nil
-   :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
+  {:file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.StaticMediaProcessing"
    :gcp.dev/certification
-     {:base-seed 1798637229917
+     {:base-seed 1798842850182
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637229917 :standard 1798637229918 :stress 1798637229919}
+        {:smoke 1798842850182 :standard 1798842850183 :stress 1798842850184}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:09.923386870Z"}}
+      :timestamp "2027-01-01T22:34:10.189289499Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn double get let mapv seq some?
                    when])
@@ -70,31 +69,22 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/StaticMediaProcessing}
    [:contentLayers
-    {:optional true,
-     :getter-doc "Optional. Content layers to extract from the video.",
-     :setter-doc "Optional. Content layers to extract from the video."}
+    {:optional true, :doc "Optional. Content layers to extract from the video."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.gaos.models.interactions/StaticMediaProcessingContentLayer]]
    [:endOffset
     {:optional true,
-     :getter-doc
-       "Optional. Segment end time. Specified as a decimal number of seconds followed\nby an 's' suffix, e.g., \"30s\". Must be non-negative and greater than\n`start_offset` if `start_offset` is set.",
-     :setter-doc
+     :doc
        "Optional. Segment end time. Specified as a decimal number of seconds followed\nby an 's' suffix, e.g., \"30s\". Must be non-negative and greater than\n`start_offset` if `start_offset` is set."}
     [:string {:min 1, :gen/max 1}]]
-   [:fps
-    {:optional true,
-     :getter-doc "Optional. Video frame-rate sampling density.",
-     :setter-doc "Optional. Video frame-rate sampling density."} :f64]
+   [:fps {:optional true, :doc "Optional. Video frame-rate sampling density."}
+    :f64]
    [:startOffset
     {:optional true,
-     :getter-doc
-       "Optional. Segment start time. Specified as a decimal number of seconds followed\nby an 's' suffix, e.g., \"10.5s\". Must be non-negative.",
-     :setter-doc
+     :doc
        "Optional. Segment start time. Specified as a decimal number of seconds followed\nby an 's' suffix, e.g., \"10.5s\". Must be non-negative."}
     [:string {:min 1, :gen/max 1}]]
    [:type {:optional true, :read-only? true} [:string {:min 1, :gen/max 1}]]])

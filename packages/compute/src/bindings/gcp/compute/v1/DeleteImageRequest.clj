@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.DeleteImageRequest
   {:doc
-     "<pre>\nA request message for Images.Delete. See the method description for details.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.DeleteImageRequest}"
+     "A request message for Images.Delete. See the method description for details.\n\nProtobuf type `google.cloud.compute.v1.DeleteImageRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.DeleteImageRequest"
    :gcp.dev/certification
-     {:base-seed 1798810108171
+     {:base-seed 1798842835416
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810108171 :standard 1798810108172 :stress 1798810108173}
+        {:smoke 1798842835416 :standard 1798842835417 :stress 1798842835418}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:28.175253830Z"}}
+      :timestamp "2027-01-01T22:33:55.420361983Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 DeleteImageRequest
@@ -41,27 +41,21 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA request message for Images.Delete. See the method description for details.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.DeleteImageRequest}",
+      "A request message for Images.Delete. See the method description for details.\n\nProtobuf type `google.cloud.compute.v1.DeleteImageRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/DeleteImageRequest}
    [:image
-    {:getter-doc
-       "<pre>\nName of the image resource to delete.\n</pre>\n\n<code>string image = 100313435 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The image.",
-     :setter-doc
-       "<pre>\nName of the image resource to delete.\n</pre>\n\n<code>string image = 100313435 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The image to set.\n@return This builder for chaining."}
+    {:doc
+       "Name of the image resource to delete.\n\n`string image = 100313435 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:project
-    {:getter-doc
-       "<pre>\nProject ID for this request.\n</pre>\n\n<code>\nstring project = 227560217 [(.google.api.field_behavior) = REQUIRED, (.google.cloud.operation_request_field) = \"project\"];\n</code>\n\n@return The project.",
-     :setter-doc
-       "<pre>\nProject ID for this request.\n</pre>\n\n<code>\nstring project = 227560217 [(.google.api.field_behavior) = REQUIRED, (.google.cloud.operation_request_field) = \"project\"];\n</code>\n\n@param value The project to set.\n@return This builder for chaining."}
+    {:doc
+       "Project ID for this request.\n\n`string project = 227560217 [(.google.api.field_behavior) = REQUIRED, (.google.cloud.operation_request_field) = \"project\"];`"}
     [:string {:min 1, :gen/max 1}]]
    [:requestId
     {:optional true,
-     :getter-doc
-       "<pre>\nAn optional request ID to identify requests. Specify a unique request ID so\nthat if you must retry your request, the server will know to ignore the\nrequest if it has already been completed.\n\nFor example, consider a situation where you make an initial request and\nthe request times out. If you make the request again with the same\nrequest ID, the server can check if original operation with the same\nrequest ID was received, and if so, will ignore the second request. This\nprevents clients from accidentally creating duplicate commitments.\n\nThe request ID must be\na valid UUID with the exception that zero UUID is not supported\n(00000000-0000-0000-0000-000000000000).\n</pre>\n\n<code>optional string request_id = 37109963;</code>\n\n@return The requestId.",
-     :setter-doc
-       "<pre>\nAn optional request ID to identify requests. Specify a unique request ID so\nthat if you must retry your request, the server will know to ignore the\nrequest if it has already been completed.\n\nFor example, consider a situation where you make an initial request and\nthe request times out. If you make the request again with the same\nrequest ID, the server can check if original operation with the same\nrequest ID was received, and if so, will ignore the second request. This\nprevents clients from accidentally creating duplicate commitments.\n\nThe request ID must be\na valid UUID with the exception that zero UUID is not supported\n(00000000-0000-0000-0000-000000000000).\n</pre>\n\n<code>optional string request_id = 37109963;</code>\n\n@param value The requestId to set.\n@return This builder for chaining."}
+     :doc
+       "An optional request ID to identify requests. Specify a unique request ID so\nthat if you must retry your request, the server will know to ignore the\nrequest if it has already been completed.\n\nFor example, consider a situation where you make an initial request and\nthe request times out. If you make the request again with the same\nrequest ID, the server can check if original operation with the same\nrequest ID was received, and if so, will ignore the second request. This\nprevents clients from accidentally creating duplicate commitments.\n\nThe request ID must be\na valid UUID with the exception that zero UUID is not supported\n(00000000-0000-0000-0000-000000000000).\n\n`optional string request_id = 37109963;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry! "gcp.compute.v1.DeleteImageRequest"

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.Schema
   {:doc
-     "Schema is used to define the format of input/output data.\n\n<p>Represents a select subset of an [OpenAPI 3.0 schema\nobject](https://spec.openapis.org/oas/v3.0.3#schema-object). More fields may be added in the\nfuture as needed."
+     "Schema is used to define the format of input/output data.\n\nRepresents a select subset of an [OpenAPI 3.0 schema\nobject](https://spec.openapis.org/oas/v3.0.3#schema-object). More fields may be added in the\nfuture as needed."
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.Schema"
    :gcp.dev/certification
-     {:base-seed 1798637222854
+     {:base-seed 1798842841439
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637222854 :standard 1798637222855 :stress 1798637222856}
+        {:smoke 1798842841439 :standard 1798842841440 :stress 1798842841441}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:03.097806228Z"}}
+      :timestamp "2027-01-01T22:34:01.695045250Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn double get let long mapv seq
                    simple-keyword? some? when])
@@ -147,159 +147,117 @@
   [:map
    {:closed true,
     :doc
-      "Schema is used to define the format of input/output data.\n\n<p>Represents a select subset of an [OpenAPI 3.0 schema\nobject](https://spec.openapis.org/oas/v3.0.3#schema-object). More fields may be added in the\nfuture as needed.",
+      "Schema is used to define the format of input/output data.\n\nRepresents a select subset of an [OpenAPI 3.0 schema\nobject](https://spec.openapis.org/oas/v3.0.3#schema-object). More fields may be added in the\nfuture as needed.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/Schema}
    [:anyOf
     {:optional true,
-     :getter-doc
-       "Optional. The instance must be valid against any (one or more) of the subschemas listed in\n`any_of`.",
-     :setter-doc
-       "Setter for anyOf.\n\n<p>anyOf: Optional. The instance must be valid against any (one or more) of the subschemas\nlisted in `any_of`."}
+     :doc
+       "Setter for anyOf.\n\nanyOf: Optional. The instance must be valid against any (one or more) of the subschemas\nlisted in `any_of`."}
     [:sequential {:min 1, :gen/max 2} [:ref :gcp.genai.types/Schema]]]
    [:default
     {:optional true,
-     :getter-doc
-       "Optional. Default value to use if the field is not specified.",
-     :setter-doc
-       "Setter for default_.\n\n<p>default_: Optional. Default value to use if the field is not specified."}
+     :doc
+       "Setter for default_.\n\ndefault_: Optional. Default value to use if the field is not specified."}
     :any]
    [:description
     {:optional true,
-     :getter-doc
-       "Optional. Describes the data. The model uses this field to understand the purpose of the schema\nand how to use it. It is a best practice to provide a clear and descriptive explanation for the\nschema and its properties here, rather than in the prompt.",
-     :setter-doc
-       "Setter for description.\n\n<p>description: Optional. Describes the data. The model uses this field to understand the\npurpose of the schema and how to use it. It is a best practice to provide a clear and\ndescriptive explanation for the schema and its properties here, rather than in the prompt."}
+     :doc
+       "Setter for description.\n\ndescription: Optional. Describes the data. The model uses this field to understand the\npurpose of the schema and how to use it. It is a best practice to provide a clear and\ndescriptive explanation for the schema and its properties here, rather than in the prompt."}
     [:string {:min 1, :gen/max 1}]]
    [:enum
     {:optional true,
-     :getter-doc
-       "Optional. Possible values of the field. This field can be used to restrict a value to a fixed\nset of values. To mark a field as an enum, set `format` to `enum` and provide the list of\npossible values in `enum`. For example: 1. To define directions: `{type:STRING, format:enum,\nenum:[\"EAST\", \"NORTH\", \"SOUTH\", \"WEST\"]}` 2. To define apartment numbers: `{type:INTEGER,\nformat:enum, enum:[\"101\", \"201\", \"301\"]}`",
-     :setter-doc
-       "Setter for enum_.\n\n<p>enum_: Optional. Possible values of the field. This field can be used to restrict a value\nto a fixed set of values. To mark a field as an enum, set `format` to `enum` and provide the\nlist of possible values in `enum`. For example: 1. To define directions: `{type:STRING,\nformat:enum, enum:[\"EAST\", \"NORTH\", \"SOUTH\", \"WEST\"]}` 2. To define apartment numbers:\n`{type:INTEGER, format:enum, enum:[\"101\", \"201\", \"301\"]}`"}
+     :doc
+       "Setter for enum_.\n\nenum_: Optional. Possible values of the field. This field can be used to restrict a value\nto a fixed set of values. To mark a field as an enum, set `format` to `enum` and provide the\nlist of possible values in `enum`. For example: 1. To define directions: `{type:STRING,\nformat:enum, enum:[\"EAST\", \"NORTH\", \"SOUTH\", \"WEST\"]}` 2. To define apartment numbers:\n`{type:INTEGER, format:enum, enum:[\"101\", \"201\", \"301\"]}`"}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:example
     {:optional true,
-     :getter-doc "Optional. Example of an instance of this schema.",
-     :setter-doc
-       "Setter for example.\n\n<p>example: Optional. Example of an instance of this schema."}
+     :doc
+       "Setter for example.\n\nexample: Optional. Example of an instance of this schema."}
     :any]
    [:format
     {:optional true,
-     :getter-doc
-       "Optional. The format of the data. For `NUMBER` type, format can be `float` or `double`. For\n`INTEGER` type, format can be `int32` or `int64`. For `STRING` type, format can be `email`,\n`byte`, `date`, `date-time`, `password`, and other formats to further refine the data type.",
-     :setter-doc
-       "Setter for format.\n\n<p>format: Optional. The format of the data. For `NUMBER` type, format can be `float` or\n`double`. For `INTEGER` type, format can be `int32` or `int64`. For `STRING` type, format can\nbe `email`, `byte`, `date`, `date-time`, `password`, and other formats to further refine the\ndata type."}
+     :doc
+       "Setter for format.\n\nformat: Optional. The format of the data. For `NUMBER` type, format can be `float` or\n`double`. For `INTEGER` type, format can be `int32` or `int64`. For `STRING` type, format can\nbe `email`, `byte`, `date`, `date-time`, `password`, and other formats to further refine the\ndata type."}
     [:string {:min 1, :gen/max 1}]]
    [:items
     {:optional true,
-     :getter-doc
-       "Optional. If type is `ARRAY`, `items` specifies the schema of elements in the array.",
-     :setter-doc
-       "Setter for items.\n\n<p>items: Optional. If type is `ARRAY`, `items` specifies the schema of elements in the\narray."}
+     :doc
+       "Setter for items.\n\nitems: Optional. If type is `ARRAY`, `items` specifies the schema of elements in the\narray."}
     [:ref :gcp.genai.types/Schema]]
    [:maxItems
     {:optional true,
-     :getter-doc
-       "Optional. If type is `ARRAY`, `max_items` specifies the maximum number of items in an array.",
-     :setter-doc
-       "Setter for maxItems.\n\n<p>maxItems: Optional. If type is `ARRAY`, `max_items` specifies the maximum number of items\nin an array."}
+     :doc
+       "Setter for maxItems.\n\nmaxItems: Optional. If type is `ARRAY`, `max_items` specifies the maximum number of items\nin an array."}
     :i64]
    [:maxLength
     {:optional true,
-     :getter-doc
-       "Optional. If type is `STRING`, `max_length` specifies the maximum length of the string.",
-     :setter-doc
-       "Setter for maxLength.\n\n<p>maxLength: Optional. If type is `STRING`, `max_length` specifies the maximum length of the\nstring."}
+     :doc
+       "Setter for maxLength.\n\nmaxLength: Optional. If type is `STRING`, `max_length` specifies the maximum length of the\nstring."}
     :i64]
    [:maxProperties
     {:optional true,
-     :getter-doc
-       "Optional. If type is `OBJECT`, `max_properties` specifies the maximum number of properties that\ncan be provided.",
-     :setter-doc
-       "Setter for maxProperties.\n\n<p>maxProperties: Optional. If type is `OBJECT`, `max_properties` specifies the maximum\nnumber of properties that can be provided."}
+     :doc
+       "Setter for maxProperties.\n\nmaxProperties: Optional. If type is `OBJECT`, `max_properties` specifies the maximum\nnumber of properties that can be provided."}
     :i64]
    [:maximum
     {:optional true,
-     :getter-doc
-       "Optional. If type is `INTEGER` or `NUMBER`, `maximum` specifies the maximum allowed value.",
-     :setter-doc
-       "Setter for maximum.\n\n<p>maximum: Optional. If type is `INTEGER` or `NUMBER`, `maximum` specifies the maximum\nallowed value."}
+     :doc
+       "Setter for maximum.\n\nmaximum: Optional. If type is `INTEGER` or `NUMBER`, `maximum` specifies the maximum\nallowed value."}
     :f64]
    [:minItems
     {:optional true,
-     :getter-doc
-       "Optional. If type is `ARRAY`, `min_items` specifies the minimum number of items in an array.",
-     :setter-doc
-       "Setter for minItems.\n\n<p>minItems: Optional. If type is `ARRAY`, `min_items` specifies the minimum number of items\nin an array."}
+     :doc
+       "Setter for minItems.\n\nminItems: Optional. If type is `ARRAY`, `min_items` specifies the minimum number of items\nin an array."}
     :i64]
    [:minLength
     {:optional true,
-     :getter-doc
-       "Optional. If type is `STRING`, `min_length` specifies the minimum length of the string.",
-     :setter-doc
-       "Setter for minLength.\n\n<p>minLength: Optional. If type is `STRING`, `min_length` specifies the minimum length of the\nstring."}
+     :doc
+       "Setter for minLength.\n\nminLength: Optional. If type is `STRING`, `min_length` specifies the minimum length of the\nstring."}
     :i64]
    [:minProperties
     {:optional true,
-     :getter-doc
-       "Optional. If type is `OBJECT`, `min_properties` specifies the minimum number of properties that\ncan be provided.",
-     :setter-doc
-       "Setter for minProperties.\n\n<p>minProperties: Optional. If type is `OBJECT`, `min_properties` specifies the minimum\nnumber of properties that can be provided."}
+     :doc
+       "Setter for minProperties.\n\nminProperties: Optional. If type is `OBJECT`, `min_properties` specifies the minimum\nnumber of properties that can be provided."}
     :i64]
    [:minimum
     {:optional true,
-     :getter-doc
-       "Optional. If type is `INTEGER` or `NUMBER`, `minimum` specifies the minimum allowed value.",
-     :setter-doc
-       "Setter for minimum.\n\n<p>minimum: Optional. If type is `INTEGER` or `NUMBER`, `minimum` specifies the minimum\nallowed value."}
+     :doc
+       "Setter for minimum.\n\nminimum: Optional. If type is `INTEGER` or `NUMBER`, `minimum` specifies the minimum\nallowed value."}
     :f64]
    [:nullable
     {:optional true,
-     :getter-doc "Optional. Indicates if the value of this field can be null.",
-     :setter-doc
-       "Setter for nullable.\n\n<p>nullable: Optional. Indicates if the value of this field can be null."}
+     :doc
+       "Setter for nullable.\n\nnullable: Optional. Indicates if the value of this field can be null."}
     :boolean]
    [:pattern
     {:optional true,
-     :getter-doc
-       "Optional. If type is `STRING`, `pattern` specifies a regular expression that the string must\nmatch.",
-     :setter-doc
-       "Setter for pattern.\n\n<p>pattern: Optional. If type is `STRING`, `pattern` specifies a regular expression that the\nstring must match."}
+     :doc
+       "Setter for pattern.\n\npattern: Optional. If type is `STRING`, `pattern` specifies a regular expression that the\nstring must match."}
     [:string {:min 1, :gen/max 1}]]
    [:properties
     {:optional true,
-     :getter-doc
-       "Optional. If type is `OBJECT`, `properties` is a map of property names to schema definitions\nfor each property of the object.",
-     :setter-doc
-       "Setter for properties.\n\n<p>properties: Optional. If type is `OBJECT`, `properties` is a map of property names to\nschema definitions for each property of the object."}
+     :doc
+       "Setter for properties.\n\nproperties: Optional. If type is `OBJECT`, `properties` is a map of property names to\nschema definitions for each property of the object."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:ref :gcp.genai.types/Schema]]]
    [:propertyOrdering
     {:optional true,
-     :getter-doc
-       "Optional. Order of properties displayed or used where order matters. This is not a standard\nfield in OpenAPI specification, but can be used to control the order of properties.",
-     :setter-doc
-       "Setter for propertyOrdering.\n\n<p>propertyOrdering: Optional. Order of properties displayed or used where order matters.\nThis is not a standard field in OpenAPI specification, but can be used to control the order\nof properties."}
+     :doc
+       "Setter for propertyOrdering.\n\npropertyOrdering: Optional. Order of properties displayed or used where order matters.\nThis is not a standard field in OpenAPI specification, but can be used to control the order\nof properties."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:required
     {:optional true,
-     :getter-doc
-       "Optional. If type is `OBJECT`, `required` lists the names of properties that must be present.",
-     :setter-doc
-       "Setter for required.\n\n<p>required: Optional. If type is `OBJECT`, `required` lists the names of properties that\nmust be present."}
+     :doc
+       "Setter for required.\n\nrequired: Optional. If type is `OBJECT`, `required` lists the names of properties that\nmust be present."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:title
     {:optional true,
-     :getter-doc "Optional. Title for the schema.",
-     :setter-doc
-       "Setter for title.\n\n<p>title: Optional. Title for the schema."}
+     :doc "Setter for title.\n\ntitle: Optional. Title for the schema."}
     [:string {:min 1, :gen/max 1}]]
    [:type
     {:optional true,
-     :getter-doc "Optional. Data type of the schema field.",
-     :setter-doc
-       "Setter for type.\n\n<p>type: Optional. Data type of the schema field."}
+     :doc "Setter for type.\n\ntype: Optional. Data type of the schema field."}
     :gcp.genai.types/Type]])
 
 (global/include-registry! "gcp.genai.types.Schema"

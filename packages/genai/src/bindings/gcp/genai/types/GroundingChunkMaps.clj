@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.GroundingChunkMaps
   {:doc
-     "A `Maps` chunk is a piece of evidence that comes from Google Maps.\n\n<p>It contains information about a place, such as its name, address, and reviews. This is used to\nprovide the user with rich, location-based information."
+     "A `Maps` chunk is a piece of evidence that comes from Google Maps.\n\nIt contains information about a place, such as its name, address, and reviews. This is used to\nprovide the user with rich, location-based information."
    :file-git-sha "6c352493d503fb98e7738af3ea88ad7556b19a10"
    :fqcn "com.google.genai.types.GroundingChunkMaps"
    :gcp.dev/certification
-     {:base-seed 1798637228054
+     {:base-seed 1798842847884
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637228054 :standard 1798637228055 :stress 1798637228056}
+        {:smoke 1798842847884 :standard 1798842847885 :stress 1798842847886}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:08.079292638Z"}}
+      :timestamp "2027-01-01T22:34:07.915367710Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.GroundingChunkMapsPlaceAnswerSources :as
              GroundingChunkMapsPlaceAnswerSources]
@@ -70,43 +70,31 @@
   [:map
    {:closed true,
     :doc
-      "A `Maps` chunk is a piece of evidence that comes from Google Maps.\n\n<p>It contains information about a place, such as its name, address, and reviews. This is used to\nprovide the user with rich, location-based information.",
+      "A `Maps` chunk is a piece of evidence that comes from Google Maps.\n\nIt contains information about a place, such as its name, address, and reviews. This is used to\nprovide the user with rich, location-based information.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/GroundingChunkMaps}
    [:placeAnswerSources
     {:optional true,
-     :getter-doc
-       "The sources that were used to generate the place answer.\n\n<p>This includes review snippets and photos that were used to generate the answer, as well as\nURIs to flag content.",
-     :setter-doc
-       "Setter for placeAnswerSources.\n\n<p>placeAnswerSources: The sources that were used to generate the place answer.\n\n<p>This includes review snippets and photos that were used to generate the answer, as well as\nURIs to flag content."}
+     :doc
+       "Setter for placeAnswerSources.\n\nplaceAnswerSources: The sources that were used to generate the place answer.\n\nThis includes review snippets and photos that were used to generate the answer, as well as\nURIs to flag content."}
     :gcp.genai.types/GroundingChunkMapsPlaceAnswerSources]
    [:placeId
     {:optional true,
-     :getter-doc
-       "This Place's resource name, in `places/{place_id}` format.\n\n<p>This can be used to look up the place in the Google Maps API.",
-     :setter-doc
-       "Setter for placeId.\n\n<p>placeId: This Place's resource name, in `places/{place_id}` format.\n\n<p>This can be used to look up the place in the Google Maps API."}
+     :doc
+       "Setter for placeId.\n\nplaceId: This Place's resource name, in `places/{place_id}` format.\n\nThis can be used to look up the place in the Google Maps API."}
     [:string {:min 1, :gen/max 1}]]
    [:route
     {:optional true,
-     :getter-doc "Output only. Route information.",
-     :setter-doc
-       "Setter for route.\n\n<p>route: Output only. Route information."}
+     :doc "Setter for route.\n\nroute: Output only. Route information."}
     :gcp.genai.types/GroundingChunkMapsRoute]
    [:text
     {:optional true,
-     :getter-doc "The text of the place answer.",
-     :setter-doc "Setter for text.\n\n<p>text: The text of the place answer."}
+     :doc "Setter for text.\n\ntext: The text of the place answer."}
     [:string {:min 1, :gen/max 1}]]
    [:title
-    {:optional true,
-     :getter-doc "The title of the place.",
-     :setter-doc "Setter for title.\n\n<p>title: The title of the place."}
+    {:optional true, :doc "Setter for title.\n\ntitle: The title of the place."}
     [:string {:min 1, :gen/max 1}]]
-   [:uri
-    {:optional true,
-     :getter-doc "The URI of the place.",
-     :setter-doc "Setter for uri.\n\n<p>uri: The URI of the place."}
+   [:uri {:optional true, :doc "Setter for uri.\n\nuri: The URI of the place."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.GroundingChunkMaps"

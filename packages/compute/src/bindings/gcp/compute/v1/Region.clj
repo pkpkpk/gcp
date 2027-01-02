@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.Region
   {:doc
-     "<pre>\nRepresents a Region resource.\n\nA region is a geographical area where a resource is located. For more\ninformation, readRegions\nand Zones.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.Region}"
+     "Represents a Region resource.\n\nA region is a geographical area where a resource is located. For more\ninformation, readRegions\nand Zones.\n\nProtobuf type `google.cloud.compute.v1.Region`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.Region"
    :gcp.dev/certification
-     {:base-seed 1798810107554
+     {:base-seed 1798842834729
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810107554 :standard 1798810107555 :stress 1798810107556}
+        {:smoke 1798842834729 :standard 1798842834730 :stress 1798842834731}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:27.573857708Z"}}
+      :timestamp "2027-01-01T22:33:54.750308427Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long mapv seq some? when])
   (:require [gcp.compute.v1.DeprecationStatus :as DeprecationStatus]
@@ -28,7 +28,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\n[Output Only] Status of the region, either UP orDOWN.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.Region.Status}",
+      "[Output Only] Status of the region, either UP orDOWN.\n\nProtobuf enum `google.cloud.compute.v1.Region.Status`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/Region.Status} "UNDEFINED_STATUS" "DOWN" "UP"])
 
@@ -91,89 +91,71 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents a Region resource.\n\nA region is a geographical area where a resource is located. For more\ninformation, readRegions\nand Zones.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.Region}",
+      "Represents a Region resource.\n\nA region is a geographical area where a resource is located. For more\ninformation, readRegions\nand Zones.\n\nProtobuf type `google.cloud.compute.v1.Region`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/Region}
    [:creationTimestamp
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Creation timestamp inRFC3339\ntext format.\n</pre>\n\n<code>optional string creation_timestamp = 30525366;</code>\n\n@return The creationTimestamp.",
-     :setter-doc
-       "<pre>\n[Output Only] Creation timestamp inRFC3339\ntext format.\n</pre>\n\n<code>optional string creation_timestamp = 30525366;</code>\n\n@param value The creationTimestamp to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] Creation timestamp inRFC3339\ntext format.\n\n`optional string creation_timestamp = 30525366;`"}
     [:string {:gen/max 1}]]
    [:deprecated
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] The deprecation status associated with this region.\n</pre>\n\n<code>optional .google.cloud.compute.v1.DeprecationStatus deprecated = 515138995;</code>\n\n@return The deprecated.",
-     :setter-doc
-       "<pre>\n[Output Only] The deprecation status associated with this region.\n</pre>\n\n<code>optional .google.cloud.compute.v1.DeprecationStatus deprecated = 515138995;</code>"}
+     :doc
+       "[Output Only] The deprecation status associated with this region.\n\n`optional .google.cloud.compute.v1.DeprecationStatus deprecated = 515138995;`"}
     :gcp.compute.v1/DeprecationStatus]
    [:description
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Textual description of the resource.\n</pre>\n\n<code>optional string description = 422937596;</code>\n\n@return The description.",
-     :setter-doc
-       "<pre>\n[Output Only] Textual description of the resource.\n</pre>\n\n<code>optional string description = 422937596;</code>\n\n@param value The description to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] Textual description of the resource.\n\n`optional string description = 422937596;`"}
     [:string {:gen/max 1}]]
    [:id
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] The unique identifier for the resource. This identifier is\ndefined by the server.\n</pre>\n\n<code>optional uint64 id = 3355;</code>\n\n@return The id.",
-     :setter-doc
-       "<pre>\n[Output Only] The unique identifier for the resource. This identifier is\ndefined by the server.\n</pre>\n\n<code>optional uint64 id = 3355;</code>\n\n@param value The id to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] The unique identifier for the resource. This identifier is\ndefined by the server.\n\n`optional uint64 id = 3355;`"}
     :i64]
    [:kind
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Type of the resource. Always compute#region for\nregions.\n</pre>\n\n<code>optional string kind = 3292052;</code>\n\n@return The kind."}
+     :doc
+       "Output only. [Output Only] Type of the resource. Always compute#region for\nregions.\n\n`optional string kind = 3292052;`"}
     [:string {:gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Name of the resource.\n</pre>\n\n<code>optional string name = 3373707;</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\n[Output Only] Name of the resource.\n</pre>\n\n<code>optional string name = 3373707;</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] Name of the resource.\n\n`optional string name = 3373707;`"}
     [:string {:gen/max 1}]]
    [:quotaStatusWarning
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Warning of fetching the `quotas` field for this region. This\nfield is populated only if fetching of the `quotas` field fails.\n</pre>\n\n<code>optional .google.cloud.compute.v1.QuotaStatusWarning quota_status_warning = 302941430;\n</code>\n\n@return The quotaStatusWarning."}
+     :doc
+       "Output only. [Output Only] Warning of fetching the `quotas` field for this region. This\nfield is populated only if fetching of the `quotas` field fails.\n\n`optional .google.cloud.compute.v1.QuotaStatusWarning quota_status_warning = 302941430;`"}
     :gcp.compute.v1/QuotaStatusWarning]
    [:quotas
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Quotas assigned to this region.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.Quota quotas = 125341947;</code>",
-     :setter-doc
-       "<pre>\n[Output Only] Quotas assigned to this region.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.Quota quotas = 125341947;</code>"}
+     :doc
+       "[Output Only] Quotas assigned to this region.\n\n`repeated .google.cloud.compute.v1.Quota quotas = 125341947;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/Quota]]
    [:selfLink
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Server-defined URL for the resource.\n</pre>\n\n<code>optional string self_link = 456214797;</code>\n\n@return The selfLink.",
-     :setter-doc
-       "<pre>\n[Output Only] Server-defined URL for the resource.\n</pre>\n\n<code>optional string self_link = 456214797;</code>\n\n@param value The selfLink to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] Server-defined URL for the resource.\n\n`optional string self_link = 456214797;`"}
     [:string {:gen/max 1}]]
    [:status
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Status of the region, either UP orDOWN.\nCheck the Status enum for the list of possible values.\n</pre>\n\n<code>optional string status = 181260274;</code>\n\n@return The status.",
-     :setter-doc
-       "<pre>\n[Output Only] Status of the region, either UP orDOWN.\nCheck the Status enum for the list of possible values.\n</pre>\n\n<code>optional string status = 181260274;</code>\n\n@param value The status to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] Status of the region, either UP orDOWN.\nCheck the Status enum for the list of possible values.\n\n`optional string status = 181260274;`"}
     [:string {:gen/max 1}]]
    [:supportsPzs
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Reserved for future use.\n</pre>\n\n<code>optional bool supports_pzs = 83983214;</code>\n\n@return The supportsPzs."}
+     :doc
+       "Output only. [Output Only] Reserved for future use.\n\n`optional bool supports_pzs = 83983214;`"}
     :boolean]
    [:zones
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] A list of zones available in this region, in the form of\nresource URLs.\n</pre>\n\n<code>repeated string zones = 116085319;</code>\n\n@return A list containing the zones.",
-     :setter-doc
-       "<pre>\n[Output Only] A list of zones available in this region, in the form of\nresource URLs.\n</pre>\n\n<code>repeated string zones = 116085319;</code>\n\n@param values The zones to add.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] A list of zones available in this region, in the form of\nresource URLs.\n\n`repeated string zones = 116085319;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (global/include-registry! "gcp.compute.v1.Region"

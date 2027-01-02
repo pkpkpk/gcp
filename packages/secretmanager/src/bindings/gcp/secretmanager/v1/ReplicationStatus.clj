@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager.v1.ReplicationStatus
   {:doc
-     "<pre>\nThe replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion].\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.ReplicationStatus}"
+     "The replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion].\n\nProtobuf type `google.cloud.secretmanager.v1.ReplicationStatus`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.secretmanager.v1.ReplicationStatus"
    :gcp.dev/certification
-     {:base-seed 1798637266757
+     {:base-seed 1798842895576
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798637266757 :standard 1798637266758 :stress 1798637266759}
+        {:smoke 1798842895576 :standard 1798842895577 :stress 1798842895578}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:46.783677008Z"}}
+      :timestamp "2027-01-01T22:34:55.601779807Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let mapv
                    not= seq some->> some? when])
@@ -60,14 +60,14 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] using\nautomatic replication.\n\nOnly populated if the parent [Secret][google.cloud.secretmanager.v1.Secret]\nhas an automatic replication policy.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.ReplicationStatus.AutomaticStatus}",
+      "The replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] using\nautomatic replication.\n\nOnly populated if the parent [Secret][google.cloud.secretmanager.v1.Secret]\nhas an automatic replication policy.\n\nProtobuf type `google.cloud.secretmanager.v1.ReplicationStatus.AutomaticStatus`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.secretmanager.v1/ReplicationStatus.AutomaticStatus}
    [:customerManagedEncryption
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The customer-managed encryption status of the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion]. Only\npopulated if customer-managed encryption is used.\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.CustomerManagedEncryptionStatus customer_managed_encryption = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The customerManagedEncryption."}
+     :doc
+       "Output only. The customer-managed encryption status of the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion]. Only\npopulated if customer-managed encryption is used.\n\n`.google.cloud.secretmanager.v1.CustomerManagedEncryptionStatus customer_managed_encryption = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.secretmanager.v1/CustomerManagedEncryptionStatus]])
 
 (defn
@@ -99,21 +99,21 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nDescribes the status of a user-managed replica for the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion].\n</pre>\n\nProtobuf type {@code\ngoogle.cloud.secretmanager.v1.ReplicationStatus.UserManagedStatus.ReplicaStatus}",
+      "Describes the status of a user-managed replica for the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion].\n\nProtobuf type `google.cloud.secretmanager.v1.ReplicationStatus.UserManagedStatus.ReplicaStatus`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.secretmanager.v1/ReplicationStatus.UserManagedStatus.ReplicaStatus}
    [:customerManagedEncryption
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The customer-managed encryption status of the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion]. Only\npopulated if customer-managed encryption is used.\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.CustomerManagedEncryptionStatus customer_managed_encryption = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The customerManagedEncryption."}
+     :doc
+       "Output only. The customer-managed encryption status of the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion]. Only\npopulated if customer-managed encryption is used.\n\n`.google.cloud.secretmanager.v1.CustomerManagedEncryptionStatus customer_managed_encryption = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.secretmanager.v1/CustomerManagedEncryptionStatus]
    [:location
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The canonical ID of the replica location.\nFor example: `\"us-east1\"`.\n</pre>\n\n<code>string location = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The location."}
+     :doc
+       "Output only. The canonical ID of the replica location.\nFor example: `\"us-east1\"`.\n\n`string location = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn ^ReplicationStatus$UserManagedStatus UserManagedStatus-from-edn
@@ -138,14 +138,14 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] using\nuser-managed replication.\n\nOnly populated if the parent [Secret][google.cloud.secretmanager.v1.Secret]\nhas a user-managed replication policy.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.ReplicationStatus.UserManagedStatus}",
+      "The replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] using\nuser-managed replication.\n\nOnly populated if the parent [Secret][google.cloud.secretmanager.v1.Secret]\nhas a user-managed replication policy.\n\nProtobuf type `google.cloud.secretmanager.v1.ReplicationStatus.UserManagedStatus`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.secretmanager.v1/ReplicationStatus.UserManagedStatus}
    [:replicas
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The list of replica statuses for the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion].\n</pre>\n\n<code>\nrepeated .google.cloud.secretmanager.v1.ReplicationStatus.UserManagedStatus.ReplicaStatus replicas = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. The list of replica statuses for the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion].\n\n`repeated .google.cloud.secretmanager.v1.ReplicationStatus.UserManagedStatus.ReplicaStatus replicas = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref
       :gcp.secretmanager.v1/ReplicationStatus.UserManagedStatus.ReplicaStatus]]]])
@@ -153,7 +153,6 @@
 (def ReplicationStatusCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.secretmanager.v1/ReplicationStatus.ReplicationStatusCase}
    "AUTOMATIC" "USER_MANAGED" "REPLICATIONSTATUS_NOT_SET"])
@@ -192,23 +191,19 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nThe replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion].\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.ReplicationStatus}",
+      "The replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion].\n\nProtobuf type `google.cloud.secretmanager.v1.ReplicationStatus`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.secretmanager.v1/ReplicationStatus}
    [:map {:closed true}
     [:automatic
      {:optional true,
-      :getter-doc
-        "<pre>\nDescribes the replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] with\nautomatic replication.\n\nOnly populated if the parent\n[Secret][google.cloud.secretmanager.v1.Secret] has an automatic\nreplication policy.\n</pre>\n\n<code>.google.cloud.secretmanager.v1.ReplicationStatus.AutomaticStatus automatic = 1;</code>\n\n@return The automatic.",
-      :setter-doc
-        "<pre>\nDescribes the replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] with\nautomatic replication.\n\nOnly populated if the parent\n[Secret][google.cloud.secretmanager.v1.Secret] has an automatic\nreplication policy.\n</pre>\n\n<code>.google.cloud.secretmanager.v1.ReplicationStatus.AutomaticStatus automatic = 1;</code>"}
+      :doc
+        "Describes the replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] with\nautomatic replication.\n\nOnly populated if the parent\n[Secret][google.cloud.secretmanager.v1.Secret] has an automatic\nreplication policy.\n\n`.google.cloud.secretmanager.v1.ReplicationStatus.AutomaticStatus automatic = 1;`"}
      [:ref :gcp.secretmanager.v1/ReplicationStatus.AutomaticStatus]]
     [:userManaged
      {:optional true,
-      :getter-doc
-        "<pre>\nDescribes the replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] with\nuser-managed replication.\n\nOnly populated if the parent\n[Secret][google.cloud.secretmanager.v1.Secret] has a user-managed\nreplication policy.\n</pre>\n\n<code>.google.cloud.secretmanager.v1.ReplicationStatus.UserManagedStatus user_managed = 2;\n</code>\n\n@return The userManaged.",
-      :setter-doc
-        "<pre>\nDescribes the replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] with\nuser-managed replication.\n\nOnly populated if the parent\n[Secret][google.cloud.secretmanager.v1.Secret] has a user-managed\nreplication policy.\n</pre>\n\n<code>.google.cloud.secretmanager.v1.ReplicationStatus.UserManagedStatus user_managed = 2;\n</code>"}
+      :doc
+        "Describes the replication status of a\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] with\nuser-managed replication.\n\nOnly populated if the parent\n[Secret][google.cloud.secretmanager.v1.Secret] has a user-managed\nreplication policy.\n\n`.google.cloud.secretmanager.v1.ReplicationStatus.UserManagedStatus user_managed = 2;`"}
      [:ref :gcp.secretmanager.v1/ReplicationStatus.UserManagedStatus]]]
    [:fn
     {:error/message

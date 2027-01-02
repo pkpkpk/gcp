@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.TokensInfo"
    :gcp.dev/certification
-     {:base-seed 1798637245808
+     {:base-seed 1798842868340
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637245808 :standard 1798637245809 :stress 1798637245810}
+        {:smoke 1798842868340 :standard 1798842868341 :stress 1798842868342}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:25.827640455Z"}}
+      :timestamp "2027-01-01T22:34:28.362221715Z"}}
   (:refer-clojure :only
                   [assoc byte-array cond-> declare defn get let mapv seq some?
                    when])
@@ -56,21 +56,17 @@
     :gcp/key :gcp.genai.types/TokensInfo}
    [:role
     {:optional true,
-     :getter-doc "Optional fields for the role from the corresponding Content.",
-     :setter-doc
-       "Setter for role.\n\n<p>role: Optional fields for the role from the corresponding Content."}
+     :doc
+       "Setter for role.\n\nrole: Optional fields for the role from the corresponding Content."}
     [:string {:min 1, :gen/max 1}]]
    [:tokenIds
     {:optional true,
-     :getter-doc "A list of token ids from the input.",
-     :setter-doc
-       "Setter for tokenIds.\n\n<p>tokenIds: A list of token ids from the input."}
+     :doc
+       "Setter for tokenIds.\n\ntokenIds: A list of token ids from the input."}
     [:sequential {:min 1, :gen/max 2} :i64]]
    [:tokens
     {:optional true,
-     :getter-doc "A list of tokens from the input.",
-     :setter-doc
-       "Setter for tokens.\n\n<p>tokens: A list of tokens from the input."}
+     :doc "Setter for tokens.\n\ntokens: A list of tokens from the input."}
     [:sequential {:min 1, :gen/max 2}
      [:sequential {:min 1, :gen/max 2} :byte]]]])
 

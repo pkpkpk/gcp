@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.ManagedFolder
   {:doc
-     "<pre>\nA managed folder.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.ManagedFolder}"
+     "A managed folder.\n\nProtobuf type `google.storage.control.v2.ManagedFolder`"
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.ManagedFolder"
    :gcp.dev/certification
-     {:base-seed 1798637268948
+     {:base-seed 1798842899707
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637268948 :standard 1798637268949 :stress 1798637268950}
+        {:smoke 1798842899707 :standard 1798842899708 :stress 1798842899709}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:48.967355033Z"}}
+      :timestamp "2027-01-01T22:34:59.723722753Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long not= seq
                    simple-keyword? some->> some? when])
@@ -38,7 +38,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe behavior of the rapid cache when an object is written.\n</pre>\n\nProtobuf enum {@code\ngoogle.storage.control.v2.ManagedFolder.RapidCacheConfig.RapidCachePolicy.IngestOnWrite}",
+      "The behavior of the rapid cache when an object is written.\n\nProtobuf enum `google.storage.control.v2.ManagedFolder.RapidCacheConfig.RapidCachePolicy.IngestOnWrite`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/ManagedFolder.RapidCacheConfig.RapidCachePolicy.IngestOnWrite}
@@ -68,22 +68,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRapid Cache policy for a managed folder.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.ManagedFolder.RapidCacheConfig.RapidCachePolicy}",
+      "Rapid Cache policy for a managed folder.\n\nProtobuf type `google.storage.control.v2.ManagedFolder.RapidCacheConfig.RapidCachePolicy`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/ManagedFolder.RapidCacheConfig.RapidCachePolicy}
    [:ingestOnWrite
-    {:getter-doc
-       "<pre>\nRequired. If enabled, objects in the Managed Folder will be ingested\ninto the cache when they are written.\n</pre>\n\n<code>\n.google.storage.control.v2.ManagedFolder.RapidCacheConfig.RapidCachePolicy.IngestOnWrite ingest_on_write = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The ingestOnWrite.",
-     :setter-doc
-       "<pre>\nRequired. If enabled, objects in the Managed Folder will be ingested\ninto the cache when they are written.\n</pre>\n\n<code>\n.google.storage.control.v2.ManagedFolder.RapidCacheConfig.RapidCachePolicy.IngestOnWrite ingest_on_write = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@param value The ingestOnWrite to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. If enabled, objects in the Managed Folder will be ingested\ninto the cache when they are written.\n\n`.google.storage.control.v2.ManagedFolder.RapidCacheConfig.RapidCachePolicy.IngestOnWrite ingest_on_write = 2 [(.google.api.field_behavior) = REQUIRED];`"}
     [:enum {:closed true} "INGEST_ON_WRITE_UNSPECIFIED"
      "INGEST_ON_WRITE_ENABLED"]]
    [:rapidCacheId
-    {:getter-doc
-       "<pre>\nRequired. The identifier for the rapid cache.\n</pre>\n\n<code>string rapid_cache_id = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The rapidCacheId.",
-     :setter-doc
-       "<pre>\nRequired. The identifier for the rapid cache.\n</pre>\n\n<code>string rapid_cache_id = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The rapidCacheId to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The identifier for the rapid cache.\n\n`string rapid_cache_id = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn ^ManagedFolder$RapidCacheConfig RapidCacheConfig-from-edn
@@ -109,15 +105,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRapid Cache configuration for a managed prefix. This configuration is used\nto determine how the rapid cache behaves for objects under the managed\nfolder.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.ManagedFolder.RapidCacheConfig}",
+      "Rapid Cache configuration for a managed prefix. This configuration is used\nto determine how the rapid cache behaves for objects under the managed\nfolder.\n\nProtobuf type `google.storage.control.v2.ManagedFolder.RapidCacheConfig`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.storage.control.v2/ManagedFolder.RapidCacheConfig}
    [:policies
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. A map of rapid_cache_id to RapidCachePolicy for this prefix.\nCurrently, the key rapid_cache_id is the zone. However, the\nfield is generalized as rapid_cache_id to align the policy lifetime\nwith the cache instance lifetime. This allows for a future transition\nfrom zone to a cache id if required.\n</pre>\n\n<code>\nmap&lt;string, .google.storage.control.v2.ManagedFolder.RapidCacheConfig.RapidCachePolicy&gt; policies = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>",
-     :setter-doc
-       "<pre>\nOptional. A map of rapid_cache_id to RapidCachePolicy for this prefix.\nCurrently, the key rapid_cache_id is the zone. However, the\nfield is generalized as rapid_cache_id to align the policy lifetime\nwith the cache instance lifetime. This allows for a future transition\nfrom zone to a cache id if required.\n</pre>\n\n<code>\nmap&lt;string, .google.storage.control.v2.ManagedFolder.RapidCacheConfig.RapidCachePolicy&gt; policies = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. A map of rapid_cache_id to RapidCachePolicy for this prefix.\nCurrently, the key rapid_cache_id is the zone. However, the\nfield is generalized as rapid_cache_id to align the policy lifetime\nwith the cache instance lifetime. This allows for a future transition\nfrom zone to a cache id if required.\n\n`map<string, .google.storage.control.v2.ManagedFolder.RapidCacheConfig.RapidCachePolicy> policies = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      :gcp.storage.control.v2/ManagedFolder.RapidCacheConfig.RapidCachePolicy]]])
 
@@ -165,40 +159,36 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA managed folder.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.ManagedFolder}",
+      "A managed folder.\n\nProtobuf type `google.storage.control.v2.ManagedFolder`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/ManagedFolder}
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The creation time of the managed folder.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. The creation time of the managed folder.\n\n`.google.protobuf.Timestamp create_time = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:metageneration
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The metadata version of this managed folder. It increases\nwhenever the metadata is updated. Used for preconditions and for detecting\nchanges in metadata. Managed folders don't have a generation number.\n</pre>\n\n<code>int64 metageneration = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The metageneration."}
+     :doc
+       "Output only. The metadata version of this managed folder. It increases\nwhenever the metadata is updated. Used for preconditions and for detecting\nchanges in metadata. Managed folders don't have a generation number.\n\n`int64 metageneration = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nIdentifier. The name of this managed folder.\nFormat:\n`projects/{project}/buckets/{bucket}/managedFolders/{managedFolder}`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nIdentifier. The name of this managed folder.\nFormat:\n`projects/{project}/buckets/{bucket}/managedFolders/{managedFolder}`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc
+       "Identifier. The name of this managed folder.\nFormat:\n`projects/{project}/buckets/{bucket}/managedFolders/{managedFolder}`\n\n`string name = 1 [(.google.api.field_behavior) = IDENTIFIER];`"}
     [:string {:min 1, :gen/max 1}]]
    [:rapidCacheConfig
     {:optional true,
-     :getter-doc
-       "<pre>\nRapid Cache configuration for a managed prefix.\n</pre>\n\n<code>\noptional .google.storage.control.v2.ManagedFolder.RapidCacheConfig rapid_cache_config = 6;\n</code>\n\n@return The rapidCacheConfig.",
-     :setter-doc
-       "<pre>\nRapid Cache configuration for a managed prefix.\n</pre>\n\n<code>\noptional .google.storage.control.v2.ManagedFolder.RapidCacheConfig rapid_cache_config = 6;\n</code>"}
+     :doc
+       "Rapid Cache configuration for a managed prefix.\n\n`optional .google.storage.control.v2.ManagedFolder.RapidCacheConfig rapid_cache_config = 6;`"}
     [:ref :gcp.storage.control.v2/ManagedFolder.RapidCacheConfig]]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The modification time of the managed folder.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The modification time of the managed folder.\n\n`.google.protobuf.Timestamp update_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (global/include-registry!

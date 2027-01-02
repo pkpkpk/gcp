@@ -4,13 +4,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.BatchJob"
    :gcp.dev/certification
-     {:base-seed 1798637234892
+     {:base-seed 1798842855587
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637234892 :standard 1798637234893 :stress 1798637234894}
+        {:smoke 1798842855587 :standard 1798842855588 :stress 1798842855589}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:16.185594761Z"}}
+      :timestamp "2027-01-01T22:34:16.884534818Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get instance? let some? when])
   (:require [gcp.genai.types.BatchJobDestination :as BatchJobDestination]
@@ -130,87 +130,66 @@
     :gcp/key :gcp.genai.types/BatchJob}
    [:completionStats
     {:optional true,
-     :getter-doc
-       "Statistics on completed and failed prediction instances. This field is for Gemini platform\nonly.",
-     :setter-doc
-       "Setter for completionStats.\n\n<p>completionStats: Statistics on completed and failed prediction instances. This field is\nfor Gemini platform only."}
+     :doc
+       "Setter for completionStats.\n\ncompletionStats: Statistics on completed and failed prediction instances. This field is\nfor Gemini platform only."}
     :gcp.genai.types/CompletionStats]
    [:createTime
     {:optional true,
-     :getter-doc "The time when the BatchJob was created.",
-     :setter-doc
-       "Setter for createTime.\n\n<p>createTime: The time when the BatchJob was created."}
+     :doc
+       "Setter for createTime.\n\ncreateTime: The time when the BatchJob was created."}
     :inst]
    [:dest
     {:optional true,
-     :getter-doc "Configuration for the output data.",
-     :setter-doc
-       "Setter for dest.\n\n<p>dest: Configuration for the output data."}
+     :doc "Setter for dest.\n\ndest: Configuration for the output data."}
     :gcp.genai.types/BatchJobDestination]
    [:displayName
     {:optional true,
-     :getter-doc "The display name of the BatchJob.",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: The display name of the BatchJob."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: The display name of the BatchJob."}
     [:string {:min 1, :gen/max 1}]]
    [:endTime
     {:optional true,
-     :getter-doc
-       "The time when the BatchJob was completed. This field is for Gemini platform only.",
-     :setter-doc
-       "Setter for endTime.\n\n<p>endTime: The time when the BatchJob was completed. This field is for Gemini platform only."}
+     :doc
+       "Setter for endTime.\n\nendTime: The time when the BatchJob was completed. This field is for Gemini platform only."}
     :inst]
    [:error
     {:optional true,
-     :getter-doc
-       "Output only. Only populated when the job's state is JOB_STATE_FAILED or JOB_STATE_CANCELLED.",
-     :setter-doc
-       "Setter for error.\n\n<p>error: Output only. Only populated when the job's state is JOB_STATE_FAILED or\nJOB_STATE_CANCELLED."}
+     :doc
+       "Setter for error.\n\nerror: Output only. Only populated when the job's state is JOB_STATE_FAILED or\nJOB_STATE_CANCELLED."}
     :gcp.genai.types/JobError]
    [:model
     {:optional true,
-     :getter-doc
-       "The name of the model that produces the predictions via the BatchJob.",
-     :setter-doc
-       "Setter for model.\n\n<p>model: The name of the model that produces the predictions via the BatchJob."}
+     :doc
+       "Setter for model.\n\nmodel: The name of the model that produces the predictions via the BatchJob."}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc "The resource name of the BatchJob. Output only.\".",
-     :setter-doc
-       "Setter for name.\n\n<p>name: The resource name of the BatchJob. Output only.\"."}
+     :doc
+       "Setter for name.\n\nname: The resource name of the BatchJob. Output only.\"."}
     [:string {:min 1, :gen/max 1}]]
    [:outputInfo
     {:optional true,
-     :getter-doc
-       "Information further describing the output of this job. Output only.",
-     :setter-doc
-       "Setter for outputInfo.\n\n<p>outputInfo: Information further describing the output of this job. Output only."}
+     :doc
+       "Setter for outputInfo.\n\noutputInfo: Information further describing the output of this job. Output only."}
     :gcp.genai.types/BatchJobOutputInfo]
    [:src
     {:optional true,
-     :getter-doc
-       "Configuration for the input data. This field is for Gemini platform only.",
-     :setter-doc
-       "Setter for src.\n\n<p>src: Configuration for the input data. This field is for Gemini platform only."}
+     :doc
+       "Setter for src.\n\nsrc: Configuration for the input data. This field is for Gemini platform only."}
     :gcp.genai.types/BatchJobSource]
    [:startTime
     {:optional true,
-     :getter-doc
-       "Output only. Time when the Job for the first time entered the `JOB_STATE_RUNNING` state.",
-     :setter-doc
-       "Setter for startTime.\n\n<p>startTime: Output only. Time when the Job for the first time entered the\n`JOB_STATE_RUNNING` state."}
+     :doc
+       "Setter for startTime.\n\nstartTime: Output only. Time when the Job for the first time entered the\n`JOB_STATE_RUNNING` state."}
     :inst]
    [:state
     {:optional true,
-     :getter-doc "The state of the BatchJob.",
-     :setter-doc "Setter for state.\n\n<p>state: The state of the BatchJob."}
+     :doc "Setter for state.\n\nstate: The state of the BatchJob."}
     :gcp.genai.types/JobState]
    [:updateTime
     {:optional true,
-     :getter-doc "The time when the BatchJob was last updated.",
-     :setter-doc
-       "Setter for updateTime.\n\n<p>updateTime: The time when the BatchJob was last updated."}
+     :doc
+       "Setter for updateTime.\n\nupdateTime: The time when the BatchJob was last updated."}
     :inst]])
 
 (global/include-registry! "gcp.genai.types.BatchJob"

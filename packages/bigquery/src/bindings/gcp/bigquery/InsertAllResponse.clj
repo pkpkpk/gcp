@@ -1,7 +1,7 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.InsertAllResponse
   {:doc
-     "Google Cloud BigQuery insert all response. Objects of this class possibly contain errors for an\n{@link InsertAllRequest}. If a row failed to be inserted, the non-empty list of errors associated\nto that row's index can be obtained with {@link InsertAllResponse#getErrorsFor(long)}. {@link\nInsertAllResponse#getInsertErrors()} can be used to return all errors caused by a {@link\nInsertAllRequest} as a map."
+     "Google Cloud BigQuery insert all response. Objects of this class possibly contain errors for an\n`InsertAllRequest`. If a row failed to be inserted, the non-empty list of errors associated\nto that row's index can be obtained with `InsertAllResponse#getErrorsFor(long)`. `InsertAllResponse#getInsertErrors()` can be used to return all errors caused by a `InsertAllRequest` as a map."
    :file-git-sha "7fca6aa100d4ff89a98206852e7789f3d154fbc1"
    :fqcn "com.google.cloud.bigquery.InsertAllResponse"
    :gcp.dev/certification
@@ -11,7 +11,7 @@
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :read-only
       :skipped true
-      :timestamp "2026-12-30T13:26:36.474640262Z"}}
+      :timestamp "2027-01-01T22:33:40.354170720Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn fn into let map mapv seq when])
   (:require [gcp.bigquery.BigQueryError :as BigQueryError]
@@ -41,14 +41,14 @@
   [:map
    {:closed true,
     :doc
-      "Google Cloud BigQuery insert all response. Objects of this class possibly contain errors for an\n{@link InsertAllRequest}. If a row failed to be inserted, the non-empty list of errors associated\nto that row's index can be obtained with {@link InsertAllResponse#getErrorsFor(long)}. {@link\nInsertAllResponse#getInsertErrors()} can be used to return all errors caused by a {@link\nInsertAllRequest} as a map.",
+      "Google Cloud BigQuery insert all response. Objects of this class possibly contain errors for an\n`InsertAllRequest`. If a row failed to be inserted, the non-empty list of errors associated\nto that row's index can be obtained with `InsertAllResponse#getErrorsFor(long)`. `InsertAllResponse#getInsertErrors()` can be used to return all errors caused by a `InsertAllRequest` as a map.",
     :gcp/category :read-only,
     :gcp/key :gcp.bigquery/InsertAllResponse}
    [:insertErrors
     {:read-only? true,
      :optional true,
      :doc
-       "Returns all insertion errors as a map whose keys are indexes of rows that failed to insert.\nEach failed row index is associated with a non-empty list of {@link BigQueryError}."}
+       "Returns all insertion errors as a map whose keys are indexes of rows that failed to insert.\nEach failed row index is associated with a non-empty list of `BigQueryError`."}
     [:map-of :i64
      [:sequential {:min 1, :gen/max 2} :gcp.bigquery/BigQueryError]]]])
 

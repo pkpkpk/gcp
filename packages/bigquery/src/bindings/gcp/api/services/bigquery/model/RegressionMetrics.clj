@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.api.services.bigquery.model.RegressionMetrics
   {:doc
-     "Evaluation metrics for regression and explicit feedback type matrix factorization models.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc."
+     "Evaluation metrics for regression and explicit feedback type matrix factorization models.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc."
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.RegressionMetrics"
    :gcp.dev/certification
-     {:base-seed 1798637194663
+     {:base-seed 1798842817924
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798637194663 :standard 1798637194664 :stress 1798637194665}
+        {:smoke 1798842817924 :standard 1798842817925 :stress 1798842817926}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:34.666675861Z"}}
+      :timestamp "2027-01-01T22:33:37.928881424Z"}}
   (:refer-clojure :only [assoc cond-> declare defn double get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.api.services.bigquery.model RegressionMetrics]))
@@ -58,39 +58,16 @@
   [:map
    {:closed true,
     :doc
-      "Evaluation metrics for regression and explicit feedback type matrix factorization models.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc.",
+      "Evaluation metrics for regression and explicit feedback type matrix factorization models.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc.",
     :gcp/category :mutable-pojo,
     :gcp/key :gcp.api.services.bigquery.model/RegressionMetrics}
-   [:meanAbsoluteError
-    {:getter-doc
-       "Mean absolute error.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Mean absolute error.\n\n@param meanAbsoluteError meanAbsoluteError or {@code null} for none",
-     :optional true} :f64]
-   [:meanSquaredError
-    {:getter-doc
-       "Mean squared error.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Mean squared error.\n\n@param meanSquaredError meanSquaredError or {@code null} for none",
-     :optional true} :f64]
-   [:meanSquaredLogError
-    {:getter-doc
-       "Mean squared log error.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Mean squared log error.\n\n@param meanSquaredLogError meanSquaredLogError or {@code null} for none",
-     :optional true} :f64]
-   [:medianAbsoluteError
-    {:getter-doc
-       "Median absolute error.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Median absolute error.\n\n@param medianAbsoluteError medianAbsoluteError or {@code null} for none",
-     :optional true} :f64]
+   [:meanAbsoluteError {:optional true, :doc "Mean absolute error."} :f64]
+   [:meanSquaredError {:optional true, :doc "Mean squared error."} :f64]
+   [:meanSquaredLogError {:optional true, :doc "Mean squared log error."} :f64]
+   [:medianAbsoluteError {:optional true, :doc "Median absolute error."} :f64]
    [:rSquared
-    {:getter-doc
-       "R^2 score. This corresponds to r2_score in ML.EVALUATE.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "R^2 score. This corresponds to r2_score in ML.EVALUATE.\n\n@param rSquared rSquared or {@code null} for none",
-     :optional true} :f64]])
+    {:optional true,
+     :doc "R^2 score. This corresponds to r2_score in ML.EVALUATE."} :f64]])
 
 (global/include-registry! "gcp.api.services.bigquery.model.RegressionMetrics"
                           {:gcp.api.services.bigquery.model/RegressionMetrics

@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.FileStatus"
    :gcp.dev/certification
-     {:base-seed 1798637229372
+     {:base-seed 1798842849483
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637229372 :standard 1798637229373 :stress 1798637229374}
+        {:smoke 1798842849483 :standard 1798842849484 :stress 1798842849485}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:09.386411799Z"}}
+      :timestamp "2027-01-01T22:34:09.497857527Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let mapv seq
                    simple-keyword? some? when])
@@ -54,24 +54,19 @@
     :gcp/key :gcp.genai.types/FileStatus}
    [:code
     {:optional true,
-     :getter-doc "The status code. 0 for OK, 1 for CANCELLED",
-     :setter-doc
-       "Setter for code.\n\n<p>code: The status code. 0 for OK, 1 for CANCELLED"}
+     :doc
+       "Setter for code.\n\ncode: The status code. 0 for OK, 1 for CANCELLED"}
     :i32]
    [:details
     {:optional true,
-     :getter-doc
-       "A list of messages that carry the error details. There is a common set of message types for\nAPIs to use.",
-     :setter-doc
-       "Setter for details.\n\n<p>details: A list of messages that carry the error details. There is a common set of message\ntypes for APIs to use."}
+     :doc
+       "Setter for details.\n\ndetails: A list of messages that carry the error details. There is a common set of message\ntypes for APIs to use."}
     [:sequential {:min 1, :gen/max 2}
      [:map-of [:or simple-keyword? [:string {:min 1}]] :any]]]
    [:message
     {:optional true,
-     :getter-doc
-       "A list of messages that carry the error details. There is a common set of message types for\nAPIs to use.",
-     :setter-doc
-       "Setter for message.\n\n<p>message: A list of messages that carry the error details. There is a common set of message\ntypes for APIs to use."}
+     :doc
+       "Setter for message.\n\nmessage: A list of messages that carry the error details. There is a common set of message\ntypes for APIs to use."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.FileStatus"

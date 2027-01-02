@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.BiEngineReason
-  {:doc nil
-   :file-git-sha "f4502aa716b19dd5836c19ac14e3167601e7f8a3"
+  {:file-git-sha "f4502aa716b19dd5836c19ac14e3167601e7f8a3"
    :fqcn "com.google.cloud.bigquery.BiEngineReason"
    :gcp.dev/certification
-     {:base-seed 1798637191089
+     {:base-seed 1798842813918
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637191089 :standard 1798637191090 :stress 1798637191091}
+        {:smoke 1798842813918 :standard 1798842813919 :stress 1798842813920}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:31.094098392Z"}}
+      :timestamp "2027-01-01T22:33:33.923010880Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -42,22 +41,16 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.bigquery/BiEngineReason}
    [:code
     {:optional true,
-     :getter-doc
-       "High-level BI Engine reason for partial or disabled acceleration.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "High-level BI Engine reason for partial or disabled acceleration.\n\n@param code code or {@code null} for none"}
+     :doc "High-level BI Engine reason for partial or disabled acceleration."}
     [:string {:min 1, :gen/max 1}]]
    [:message
     {:optional true,
-     :getter-doc
-       "Free form human-readable reason for partial or disabled acceleration.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Free form human-readable reason for partial or disabled acceleration.\n\n@param message message or {@code null} for none"}
+     :doc
+       "Free form human-readable reason for partial or disabled acceleration."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.bigquery.BiEngineReason"

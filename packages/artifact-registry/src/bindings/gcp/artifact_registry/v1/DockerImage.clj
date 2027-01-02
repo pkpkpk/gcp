@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.DockerImage
   {:doc
-     "<pre>\nDockerImage represents a docker artifact.\nThe following fields are returned as untyped metadata in the Version\nresource, using camelcase keys (i.e. metadata.imageSizeBytes):\n* imageSizeBytes\n* mediaType\n* buildTime\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.DockerImage}"
+     "DockerImage represents a docker artifact.\nThe following fields are returned as untyped metadata in the Version\nresource, using camelcase keys (i.e. metadata.imageSizeBytes):\n* imageSizeBytes\n* mediaType\n* buildTime\n\nProtobuf type `google.devtools.artifactregistry.v1.DockerImage`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.DockerImage"
    :gcp.dev/certification
-     {:base-seed 1798637249830
+     {:base-seed 1798842797986
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637249830 :standard 1798637249831 :stress 1798637249832}
+        {:smoke 1798842797986 :standard 1798842797987 :stress 1798842797988}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:29.850463805Z"}}
+      :timestamp "2027-01-01T22:33:18.010698686Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long mapv not= seq some->>
                    some? when])
@@ -86,75 +86,56 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nDockerImage represents a docker artifact.\nThe following fields are returned as untyped metadata in the Version\nresource, using camelcase keys (i.e. metadata.imageSizeBytes):\n* imageSizeBytes\n* mediaType\n* buildTime\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.DockerImage}",
+      "DockerImage represents a docker artifact.\nThe following fields are returned as untyped metadata in the Version\nresource, using camelcase keys (i.e. metadata.imageSizeBytes):\n* imageSizeBytes\n* mediaType\n* buildTime\n\nProtobuf type `google.devtools.artifactregistry.v1.DockerImage`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/DockerImage}
    [:artifactType
     {:optional true,
-     :getter-doc
-       "<pre>\nArtifactType of this image, e.g. \"application/vnd.example+type\".\nIf the `subject_digest` is set and no `artifact_type` is given, the\n`media_type` will be considered as the `artifact_type`. This field is\nreturned as the `metadata.artifactType` field in the Version resource.\n</pre>\n\n<code>string artifact_type = 9;</code>\n\n@return The artifactType.",
-     :setter-doc
-       "<pre>\nArtifactType of this image, e.g. \"application/vnd.example+type\".\nIf the `subject_digest` is set and no `artifact_type` is given, the\n`media_type` will be considered as the `artifact_type`. This field is\nreturned as the `metadata.artifactType` field in the Version resource.\n</pre>\n\n<code>string artifact_type = 9;</code>\n\n@param value The artifactType to set.\n@return This builder for chaining."}
+     :doc
+       "ArtifactType of this image, e.g. \"application/vnd.example+type\".\nIf the `subject_digest` is set and no `artifact_type` is given, the\n`media_type` will be considered as the `artifact_type`. This field is\nreturned as the `metadata.artifactType` field in the Version resource.\n\n`string artifact_type = 9;`"}
     [:string {:min 1, :gen/max 1}]]
    [:buildTime
     {:optional true,
-     :getter-doc
-       "<pre>\nThe time this image was built.\nThis field is returned as the 'metadata.buildTime' field in the\nVersion resource.\nThe build time is returned to the client as an RFC 3339 string, which can\nbe easily used with the JavaScript Date constructor.\n</pre>\n\n<code>.google.protobuf.Timestamp build_time = 7;</code>\n\n@return The buildTime.",
-     :setter-doc
-       "<pre>\nThe time this image was built.\nThis field is returned as the 'metadata.buildTime' field in the\nVersion resource.\nThe build time is returned to the client as an RFC 3339 string, which can\nbe easily used with the JavaScript Date constructor.\n</pre>\n\n<code>.google.protobuf.Timestamp build_time = 7;</code>"}
+     :doc
+       "The time this image was built.\nThis field is returned as the 'metadata.buildTime' field in the\nVersion resource.\nThe build time is returned to the client as an RFC 3339 string, which can\nbe easily used with the JavaScript Date constructor.\n\n`.google.protobuf.Timestamp build_time = 7;`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:imageManifests
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. For multi-arch images (manifest lists), this field contains the\nlist of image manifests.\n</pre>\n\n<code>\nrepeated .google.devtools.artifactregistry.v1.ImageManifest image_manifests = 11 [(.google.api.field_behavior) = OPTIONAL];\n</code>",
-     :setter-doc
-       "<pre>\nOptional. For multi-arch images (manifest lists), this field contains the\nlist of image manifests.\n</pre>\n\n<code>\nrepeated .google.devtools.artifactregistry.v1.ImageManifest image_manifests = 11 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. For multi-arch images (manifest lists), this field contains the\nlist of image manifests.\n\n`repeated .google.devtools.artifactregistry.v1.ImageManifest image_manifests = 11 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:sequential {:min 1, :gen/max 2} :gcp.artifact-registry.v1/ImageManifest]]
    [:imageSizeBytes
     {:optional true,
-     :getter-doc
-       "<pre>\nCalculated size of the image.\nThis field is returned as the 'metadata.imageSizeBytes' field in the\nVersion resource.\n</pre>\n\n<code>int64 image_size_bytes = 4;</code>\n\n@return The imageSizeBytes.",
-     :setter-doc
-       "<pre>\nCalculated size of the image.\nThis field is returned as the 'metadata.imageSizeBytes' field in the\nVersion resource.\n</pre>\n\n<code>int64 image_size_bytes = 4;</code>\n\n@param value The imageSizeBytes to set.\n@return This builder for chaining."}
+     :doc
+       "Calculated size of the image.\nThis field is returned as the 'metadata.imageSizeBytes' field in the\nVersion resource.\n\n`int64 image_size_bytes = 4;`"}
     :i64]
    [:mediaType
     {:optional true,
-     :getter-doc
-       "<pre>\nMedia type of this image, e.g.\n\"application/vnd.docker.distribution.manifest.v2+json\".\nThis field is returned as the 'metadata.mediaType' field in the\nVersion resource.\n</pre>\n\n<code>string media_type = 6;</code>\n\n@return The mediaType.",
-     :setter-doc
-       "<pre>\nMedia type of this image, e.g.\n\"application/vnd.docker.distribution.manifest.v2+json\".\nThis field is returned as the 'metadata.mediaType' field in the\nVersion resource.\n</pre>\n\n<code>string media_type = 6;</code>\n\n@param value The mediaType to set.\n@return This builder for chaining."}
+     :doc
+       "Media type of this image, e.g.\n\"application/vnd.docker.distribution.manifest.v2+json\".\nThis field is returned as the 'metadata.mediaType' field in the\nVersion resource.\n\n`string media_type = 6;`"}
     [:string {:min 1, :gen/max 1}]]
    [:name
-    {:getter-doc
-       "<pre>\nRequired. registry_location, project_id, repository_name and image id forms\na unique image\nname:`projects/&lt;project_id&gt;/locations/&lt;location&gt;/repositories/&lt;repository_name&gt;/dockerImages/&lt;docker_image&gt;`.\nFor example,\n\"projects/test-project/locations/us-west4/repositories/test-repo/dockerImages/\nnginx&#64;sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\",\nwhere \"us-west4\" is the registry_location, \"test-project\" is the\nproject_id, \"test-repo\" is the repository_name and\n\"nginx&#64;sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\"\nis the image's digest.\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nRequired. registry_location, project_id, repository_name and image id forms\na unique image\nname:`projects/&lt;project_id&gt;/locations/&lt;location&gt;/repositories/&lt;repository_name&gt;/dockerImages/&lt;docker_image&gt;`.\nFor example,\n\"projects/test-project/locations/us-west4/repositories/test-repo/dockerImages/\nnginx&#64;sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\",\nwhere \"us-west4\" is the registry_location, \"test-project\" is the\nproject_id, \"test-repo\" is the repository_name and\n\"nginx&#64;sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\"\nis the image's digest.\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. registry_location, project_id, repository_name and image id forms\na unique image\nname:`projects/<project_id>/locations/<location>/repositories/<repository_name>/dockerImages/<docker_image>`.\nFor example,\n\"projects/test-project/locations/us-west4/repositories/test-repo/dockerImages/\nnginx&#64;sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\",\nwhere \"us-west4\" is the registry_location, \"test-project\" is the\nproject_id, \"test-repo\" is the repository_name and\n\"nginx&#64;sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\"\nis the image's digest.\n\n`string name = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:tags
     {:optional true,
-     :getter-doc
-       "<pre>\nTags attached to this image.\n</pre>\n\n<code>repeated string tags = 3;</code>\n\n@return A list containing the tags.",
-     :setter-doc
-       "<pre>\nTags attached to this image.\n</pre>\n\n<code>repeated string tags = 3;</code>\n\n@param values The tags to add.\n@return This builder for chaining."}
+     :doc "Tags attached to this image.\n\n`repeated string tags = 3;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time when the docker image was last updated.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The time when the docker image was last updated.\n\n`.google.protobuf.Timestamp update_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:uploadTime
     {:optional true,
-     :getter-doc
-       "<pre>\nTime the image was uploaded.\n</pre>\n\n<code>.google.protobuf.Timestamp upload_time = 5;</code>\n\n@return The uploadTime.",
-     :setter-doc
-       "<pre>\nTime the image was uploaded.\n</pre>\n\n<code>.google.protobuf.Timestamp upload_time = 5;</code>"}
+     :doc
+       "Time the image was uploaded.\n\n`.google.protobuf.Timestamp upload_time = 5;`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:uri
-    {:getter-doc
-       "<pre>\nRequired. URL to access the image.\nExample:\nus-west4-docker.pkg.dev/test-project/test-repo/nginx&#64;sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\n</pre>\n\n<code>string uri = 2 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The uri.",
-     :setter-doc
-       "<pre>\nRequired. URL to access the image.\nExample:\nus-west4-docker.pkg.dev/test-project/test-repo/nginx&#64;sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\n</pre>\n\n<code>string uri = 2 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The uri to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. URL to access the image.\nExample:\nus-west4-docker.pkg.dev/test-project/test-repo/nginx&#64;sha256:e9954c1fc875017be1c3e36eca16be2d9e9bccc4bf072163515467d6a823c7cf\n\n`string uri = 2 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.artifact-registry.v1.DockerImage"

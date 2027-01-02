@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.GetOperationConfig
-  {:doc ""
-   :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
+  {:file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.GetOperationConfig"
    :gcp.dev/certification
-     {:base-seed 1798637241133
+     {:base-seed 1798842862882
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637241133 :standard 1798637241134 :stress 1798637241135}
+        {:smoke 1798842862882 :standard 1798842862883 :stress 1798842862884}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:21.144039433Z"}}
+      :timestamp "2027-01-01T22:34:22.894657674Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.HttpOptions :as HttpOptions]
             [gcp.global :as global])
@@ -41,14 +40,12 @@
 (def schema
   [:map
    {:closed true,
-    :doc "",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/GetOperationConfig}
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]])
 
 (global/include-registry! "gcp.genai.types.GetOperationConfig"

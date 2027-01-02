@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.ImageURLCitation
-  {:doc "ImageURLCitation\n\n<p>A URL citation annotation."
+  {:doc "ImageURLCitation\n\nA URL citation annotation."
    :file-git-sha "8c3cca49e8cc23466f8cecb59fd8b52cbdfa1877"
    :fqcn "com.google.genai.gaos.models.interactions.ImageURLCitation"
    :gcp.dev/certification
-     {:base-seed 1798637219070
+     {:base-seed 1798842836422
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219070 :standard 1798637219071 :stress 1798637219072}
+        {:smoke 1798842836422 :standard 1798842836423 :stress 1798842836424}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.075278666Z"}}
+      :timestamp "2027-01-01T22:33:56.428448050Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -54,21 +54,17 @@
 (def schema
   [:map
    {:closed true,
-    :doc "ImageURLCitation\n\n<p>A URL citation annotation.",
+    :doc "ImageURLCitation\n\nA URL citation annotation.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/ImageURLCitation}
    [:imageUrl
     {:optional true,
-     :getter-doc "The URL of the image from the source used for grounding.",
-     :setter-doc "The URL of the image from the source used for grounding."}
+     :doc "The URL of the image from the source used for grounding."}
     [:string {:min 1, :gen/max 1}]]
-   [:title
-    {:optional true,
-     :getter-doc "The title of the URL.",
-     :setter-doc "The title of the URL."} [:string {:min 1, :gen/max 1}]]
+   [:title {:optional true, :doc "The title of the URL."}
+    [:string {:min 1, :gen/max 1}]]
    [:type {:read-only? true} [:= "url_citation"]]
-   [:url {:optional true, :getter-doc "The URL.", :setter-doc "The URL."}
-    [:string {:min 1, :gen/max 1}]]])
+   [:url {:optional true, :doc "The URL."} [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.gaos.models.interactions.ImageURLCitation"
                           {:gcp.genai.gaos.models.interactions/ImageURLCitation

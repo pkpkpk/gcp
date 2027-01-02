@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.ModelStage"
    :gcp.dev/certification
-     {:base-seed 1798637231292
+     {:base-seed 1798842851851
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637231292 :standard 1798637231293 :stress 1798637231294}
+        {:smoke 1798842851851 :standard 1798842851852 :stress 1798842851853}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:11.294575216Z"}}
+      :timestamp "2027-01-01T22:34:11.854924116Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ModelStage ModelStage$Known]))

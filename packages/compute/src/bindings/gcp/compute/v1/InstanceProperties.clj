@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.InstanceProperties
-  {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstanceProperties}"
+  {:doc "Protobuf type `google.cloud.compute.v1.InstanceProperties`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.InstanceProperties"
    :gcp.dev/certification
-     {:base-seed 1798810098754
+     {:base-seed 1798842825102
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810098754 :standard 1798810098755 :stress 1798810098756}
+        {:smoke 1798842825102 :standard 1798842825103 :stress 1798842825104}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:18.894006521Z"}}
+      :timestamp "2027-01-01T22:33:45.217510457Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv seq simple-keyword?
                    some? when])
@@ -51,7 +50,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nKeyRevocationActionType of the instance. Supported options are \"STOP\" and\n\"NONE\". The default value is \"NONE\" if it is not specified.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.InstanceProperties.KeyRevocationActionType}",
+      "KeyRevocationActionType of the instance. Supported options are \"STOP\" and\n\"NONE\". The default value is \"NONE\" if it is not specified.\n\nProtobuf enum `google.cloud.compute.v1.InstanceProperties.KeyRevocationActionType`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/InstanceProperties.KeyRevocationActionType}
    "UNDEFINED_KEY_REVOCATION_ACTION_TYPE"
@@ -61,7 +60,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nSpecifies which method should be used for encrypting the\nLocal SSDs attached to the VM.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.InstanceProperties.LocalSsdEncryptionMode}",
+      "Specifies which method should be used for encrypting the\nLocal SSDs attached to the VM.\n\nProtobuf enum `google.cloud.compute.v1.InstanceProperties.LocalSsdEncryptionMode`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/InstanceProperties.LocalSsdEncryptionMode}
    "UNDEFINED_LOCAL_SSD_ENCRYPTION_MODE" "EPHEMERAL_KEY_ENCRYPTION"
@@ -71,7 +70,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe private IPv6 google access type for VMs.\nIf not specified, use  INHERIT_FROM_SUBNETWORK as default.\nNote that for MachineImage, this is not supported yet.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.InstanceProperties.PrivateIpv6GoogleAccess}",
+      "The private IPv6 google access type for VMs.\nIf not specified, use  INHERIT_FROM_SUBNETWORK as default.\nNote that for MachineImage, this is not supported yet.\n\nProtobuf enum `google.cloud.compute.v1.InstanceProperties.PrivateIpv6GoogleAccess`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/InstanceProperties.PrivateIpv6GoogleAccess}
    "UNDEFINED_PRIVATE_IPV6_GOOGLE_ACCESS"
@@ -225,172 +224,125 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstanceProperties}",
+    :doc "Protobuf type `google.cloud.compute.v1.InstanceProperties`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/InstanceProperties}
    [:advancedMachineFeatures
     {:optional true,
-     :getter-doc
-       "<pre>\nControls for advanced machine-related behavior features.\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.AdvancedMachineFeatures advanced_machine_features = 409646002;\n</code>\n\n@return The advancedMachineFeatures.",
-     :setter-doc
-       "<pre>\nControls for advanced machine-related behavior features.\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.AdvancedMachineFeatures advanced_machine_features = 409646002;\n</code>"}
+     :doc
+       "Controls for advanced machine-related behavior features.\nNote that for MachineImage, this is not supported yet.\n\n`optional .google.cloud.compute.v1.AdvancedMachineFeatures advanced_machine_features = 409646002;`"}
     :gcp.compute.v1/AdvancedMachineFeatures]
    [:canIpForward
     {:optional true,
-     :getter-doc
-       "<pre>\nEnables instances created based on these properties to send packets with\nsource IP addresses other than their own and receive packets with\ndestination IP addresses other than their own. If these instances will be\nused as an IP gateway or it will be set as the next-hop in a Route\nresource, specify true. If unsure, leave this set tofalse. See theEnable IP forwarding\ndocumentation for more information.\n</pre>\n\n<code>optional bool can_ip_forward = 467731324;</code>\n\n@return The canIpForward.",
-     :setter-doc
-       "<pre>\nEnables instances created based on these properties to send packets with\nsource IP addresses other than their own and receive packets with\ndestination IP addresses other than their own. If these instances will be\nused as an IP gateway or it will be set as the next-hop in a Route\nresource, specify true. If unsure, leave this set tofalse. See theEnable IP forwarding\ndocumentation for more information.\n</pre>\n\n<code>optional bool can_ip_forward = 467731324;</code>\n\n@param value The canIpForward to set.\n@return This builder for chaining."}
+     :doc
+       "Enables instances created based on these properties to send packets with\nsource IP addresses other than their own and receive packets with\ndestination IP addresses other than their own. If these instances will be\nused as an IP gateway or it will be set as the next-hop in a Route\nresource, specify true. If unsure, leave this set tofalse. See theEnable IP forwarding\ndocumentation for more information.\n\n`optional bool can_ip_forward = 467731324;`"}
     :boolean]
    [:confidentialInstanceConfig
     {:optional true,
-     :getter-doc
-       "<pre>\nSpecifies the Confidential Instance options.\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.ConfidentialInstanceConfig confidential_instance_config = 490637685;\n</code>\n\n@return The confidentialInstanceConfig.",
-     :setter-doc
-       "<pre>\nSpecifies the Confidential Instance options.\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.ConfidentialInstanceConfig confidential_instance_config = 490637685;\n</code>"}
+     :doc
+       "Specifies the Confidential Instance options.\nNote that for MachineImage, this is not supported yet.\n\n`optional .google.cloud.compute.v1.ConfidentialInstanceConfig confidential_instance_config = 490637685;`"}
     :gcp.compute.v1/ConfidentialInstanceConfig]
    [:description
     {:optional true,
-     :getter-doc
-       "<pre>\nAn optional text description for the instances that are created from these\nproperties.\n</pre>\n\n<code>optional string description = 422937596;</code>\n\n@return The description.",
-     :setter-doc
-       "<pre>\nAn optional text description for the instances that are created from these\nproperties.\n</pre>\n\n<code>optional string description = 422937596;</code>\n\n@param value The description to set.\n@return This builder for chaining."}
+     :doc
+       "An optional text description for the instances that are created from these\nproperties.\n\n`optional string description = 422937596;`"}
     [:string {:gen/max 1}]]
    [:disks
     {:optional true,
-     :getter-doc
-       "<pre>\nAn array of disks that are associated with the instances that are created\nfrom these properties.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.AttachedDisk disks = 95594102;</code>",
-     :setter-doc
-       "<pre>\nAn array of disks that are associated with the instances that are created\nfrom these properties.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.AttachedDisk disks = 95594102;</code>"}
+     :doc
+       "An array of disks that are associated with the instances that are created\nfrom these properties.\n\n`repeated .google.cloud.compute.v1.AttachedDisk disks = 95594102;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/AttachedDisk]]
    [:guestAccelerators
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of guest accelerator cards' type and count to use for instances\ncreated from these properties.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.AcceleratorConfig guest_accelerators = 463595119;\n</code>",
-     :setter-doc
-       "<pre>\nA list of guest accelerator cards' type and count to use for instances\ncreated from these properties.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.AcceleratorConfig guest_accelerators = 463595119;\n</code>"}
+     :doc
+       "A list of guest accelerator cards' type and count to use for instances\ncreated from these properties.\n\n`repeated .google.cloud.compute.v1.AcceleratorConfig guest_accelerators = 463595119;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/AcceleratorConfig]]
    [:keyRevocationActionType
     {:optional true,
-     :getter-doc
-       "<pre>\nKeyRevocationActionType of the instance. Supported options are \"STOP\" and\n\"NONE\". The default value is \"NONE\" if it is not specified.\nCheck the KeyRevocationActionType enum for the list of possible values.\n</pre>\n\n<code>optional string key_revocation_action_type = 235941474;</code>\n\n@return The keyRevocationActionType.",
-     :setter-doc
-       "<pre>\nKeyRevocationActionType of the instance. Supported options are \"STOP\" and\n\"NONE\". The default value is \"NONE\" if it is not specified.\nCheck the KeyRevocationActionType enum for the list of possible values.\n</pre>\n\n<code>optional string key_revocation_action_type = 235941474;</code>\n\n@param value The keyRevocationActionType to set.\n@return This builder for chaining."}
+     :doc
+       "KeyRevocationActionType of the instance. Supported options are \"STOP\" and\n\"NONE\". The default value is \"NONE\" if it is not specified.\nCheck the KeyRevocationActionType enum for the list of possible values.\n\n`optional string key_revocation_action_type = 235941474;`"}
     [:string {:gen/max 1}]]
    [:labels
     {:optional true,
-     :getter-doc
-       "<pre>\nLabels to apply to instances that are created from these properties.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 500195327;</code>",
-     :setter-doc
-       "<pre>\nLabels to apply to instances that are created from these properties.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 500195327;</code>"}
+     :doc
+       "Labels to apply to instances that are created from these properties.\n\n`map<string, string> labels = 500195327;`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:localSsdEncryptionMode
     {:optional true,
-     :getter-doc
-       "<pre>\nSpecifies which method should be used for encrypting the\nLocal SSDs attached to the VM.\nCheck the LocalSsdEncryptionMode enum for the list of possible values.\n</pre>\n\n<code>optional string local_ssd_encryption_mode = 121582032;</code>\n\n@return The localSsdEncryptionMode.",
-     :setter-doc
-       "<pre>\nSpecifies which method should be used for encrypting the\nLocal SSDs attached to the VM.\nCheck the LocalSsdEncryptionMode enum for the list of possible values.\n</pre>\n\n<code>optional string local_ssd_encryption_mode = 121582032;</code>\n\n@param value The localSsdEncryptionMode to set.\n@return This builder for chaining."}
+     :doc
+       "Specifies which method should be used for encrypting the\nLocal SSDs attached to the VM.\nCheck the LocalSsdEncryptionMode enum for the list of possible values.\n\n`optional string local_ssd_encryption_mode = 121582032;`"}
     [:string {:gen/max 1}]]
    [:machineType
     {:optional true,
-     :getter-doc
-       "<pre>\nThe machine type to use for instances that are created from these\nproperties.\nThis field only accepts a machine type name, for example `n2-standard-4`.\nIf you use the machine type full or partial URL, for example\n`projects/my-l7ilb-project/zones/us-central1-a/machineTypes/n2-standard-4`,\nthe request will result in an `INTERNAL_ERROR`.\n</pre>\n\n<code>optional string machine_type = 227711026;</code>\n\n@return The machineType.",
-     :setter-doc
-       "<pre>\nThe machine type to use for instances that are created from these\nproperties.\nThis field only accepts a machine type name, for example `n2-standard-4`.\nIf you use the machine type full or partial URL, for example\n`projects/my-l7ilb-project/zones/us-central1-a/machineTypes/n2-standard-4`,\nthe request will result in an `INTERNAL_ERROR`.\n</pre>\n\n<code>optional string machine_type = 227711026;</code>\n\n@param value The machineType to set.\n@return This builder for chaining."}
+     :doc
+       "The machine type to use for instances that are created from these\nproperties.\nThis field only accepts a machine type name, for example `n2-standard-4`.\nIf you use the machine type full or partial URL, for example\n`projects/my-l7ilb-project/zones/us-central1-a/machineTypes/n2-standard-4`,\nthe request will result in an `INTERNAL_ERROR`.\n\n`optional string machine_type = 227711026;`"}
     [:string {:gen/max 1}]]
    [:metadata
     {:optional true,
-     :getter-doc
-       "<pre>\nThe metadata key/value pairs to assign to instances that are created from\nthese properties. These pairs can consist of custom metadata or predefined\nkeys. SeeProject and\ninstance metadata for more information.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Metadata metadata = 86866735;</code>\n\n@return The metadata.",
-     :setter-doc
-       "<pre>\nThe metadata key/value pairs to assign to instances that are created from\nthese properties. These pairs can consist of custom metadata or predefined\nkeys. SeeProject and\ninstance metadata for more information.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Metadata metadata = 86866735;</code>"}
+     :doc
+       "The metadata key/value pairs to assign to instances that are created from\nthese properties. These pairs can consist of custom metadata or predefined\nkeys. SeeProject and\ninstance metadata for more information.\n\n`optional .google.cloud.compute.v1.Metadata metadata = 86866735;`"}
     :gcp.compute.v1/Metadata]
    [:minCpuPlatform
     {:optional true,
-     :getter-doc
-       "<pre>\nMinimum cpu/platform to be used by instances. The instance may be\nscheduled on the specified or newer cpu/platform. Applicable values are the\nfriendly names of CPU platforms, such asminCpuPlatform: \"Intel Haswell\" orminCpuPlatform: \"Intel Sandy Bridge\". For more\ninformation, read Specifying a\nMinimum CPU Platform.\n</pre>\n\n<code>optional string min_cpu_platform = 242912759;</code>\n\n@return The minCpuPlatform.",
-     :setter-doc
-       "<pre>\nMinimum cpu/platform to be used by instances. The instance may be\nscheduled on the specified or newer cpu/platform. Applicable values are the\nfriendly names of CPU platforms, such asminCpuPlatform: \"Intel Haswell\" orminCpuPlatform: \"Intel Sandy Bridge\". For more\ninformation, read Specifying a\nMinimum CPU Platform.\n</pre>\n\n<code>optional string min_cpu_platform = 242912759;</code>\n\n@param value The minCpuPlatform to set.\n@return This builder for chaining."}
+     :doc
+       "Minimum cpu/platform to be used by instances. The instance may be\nscheduled on the specified or newer cpu/platform. Applicable values are the\nfriendly names of CPU platforms, such asminCpuPlatform: \"Intel Haswell\" orminCpuPlatform: \"Intel Sandy Bridge\". For more\ninformation, read Specifying a\nMinimum CPU Platform.\n\n`optional string min_cpu_platform = 242912759;`"}
     [:string {:gen/max 1}]]
    [:networkInterfaces
     {:optional true,
-     :getter-doc
-       "<pre>\nAn array of network access configurations for this interface.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.NetworkInterface network_interfaces = 52735243;</code>",
-     :setter-doc
-       "<pre>\nAn array of network access configurations for this interface.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.NetworkInterface network_interfaces = 52735243;\n</code>"}
+     :doc
+       "An array of network access configurations for this interface.\n\n`repeated .google.cloud.compute.v1.NetworkInterface network_interfaces = 52735243;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/NetworkInterface]]
    [:networkPerformanceConfig
     {:optional true,
-     :getter-doc
-       "<pre>\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.NetworkPerformanceConfig network_performance_config = 398330850;\n</code>\n\n@return The networkPerformanceConfig.",
-     :setter-doc
-       "<pre>\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.NetworkPerformanceConfig network_performance_config = 398330850;\n</code>"}
+     :doc
+       "Note that for MachineImage, this is not supported yet.\n\n`optional .google.cloud.compute.v1.NetworkPerformanceConfig network_performance_config = 398330850;`"}
     :gcp.compute.v1/NetworkPerformanceConfig]
    [:privateIpv6GoogleAccess
     {:optional true,
-     :getter-doc
-       "<pre>\nThe private IPv6 google access type for VMs.\nIf not specified, use  INHERIT_FROM_SUBNETWORK as default.\nNote that for MachineImage, this is not supported yet.\nCheck the PrivateIpv6GoogleAccess enum for the list of possible values.\n</pre>\n\n<code>optional string private_ipv6_google_access = 48277006;</code>\n\n@return The privateIpv6GoogleAccess.",
-     :setter-doc
-       "<pre>\nThe private IPv6 google access type for VMs.\nIf not specified, use  INHERIT_FROM_SUBNETWORK as default.\nNote that for MachineImage, this is not supported yet.\nCheck the PrivateIpv6GoogleAccess enum for the list of possible values.\n</pre>\n\n<code>optional string private_ipv6_google_access = 48277006;</code>\n\n@param value The privateIpv6GoogleAccess to set.\n@return This builder for chaining."}
+     :doc
+       "The private IPv6 google access type for VMs.\nIf not specified, use  INHERIT_FROM_SUBNETWORK as default.\nNote that for MachineImage, this is not supported yet.\nCheck the PrivateIpv6GoogleAccess enum for the list of possible values.\n\n`optional string private_ipv6_google_access = 48277006;`"}
     [:string {:gen/max 1}]]
    [:reservationAffinity
     {:optional true,
-     :getter-doc
-       "<pre>\nSpecifies the reservations that instances can consume from.\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>optional .google.cloud.compute.v1.ReservationAffinity reservation_affinity = 157850683;\n</code>\n\n@return The reservationAffinity.",
-     :setter-doc
-       "<pre>\nSpecifies the reservations that instances can consume from.\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>optional .google.cloud.compute.v1.ReservationAffinity reservation_affinity = 157850683;\n</code>"}
+     :doc
+       "Specifies the reservations that instances can consume from.\nNote that for MachineImage, this is not supported yet.\n\n`optional .google.cloud.compute.v1.ReservationAffinity reservation_affinity = 157850683;`"}
     :gcp.compute.v1/ReservationAffinity]
    [:resourceManagerTags
     {:optional true,
-     :getter-doc
-       "<pre>\nInput only. Resource manager tags to be bound to the instance. Tag keys and values\nhave the same definition as resource\nmanager tags. Keys and values can be either in numeric format,\nsuch as `tagKeys/{tag_key_id}` and `tagValues/{tag_value_id}` or in\nnamespaced format such as `{org_id|project_id}/{tag_key_short_name}` and\n`{tag_value_short_name}`. The field is ignored (both PUT &amp;\nPATCH) when empty.\n</pre>\n\n<code>map&lt;string, string&gt; resource_manager_tags = 377671164;</code>",
-     :setter-doc
-       "<pre>\nInput only. Resource manager tags to be bound to the instance. Tag keys and values\nhave the same definition as resource\nmanager tags. Keys and values can be either in numeric format,\nsuch as `tagKeys/{tag_key_id}` and `tagValues/{tag_value_id}` or in\nnamespaced format such as `{org_id|project_id}/{tag_key_short_name}` and\n`{tag_value_short_name}`. The field is ignored (both PUT &amp;\nPATCH) when empty.\n</pre>\n\n<code>map&lt;string, string&gt; resource_manager_tags = 377671164;</code>"}
+     :doc
+       "Input only. Resource manager tags to be bound to the instance. Tag keys and values\nhave the same definition as resource\nmanager tags. Keys and values can be either in numeric format,\nsuch as `tagKeys/{tag_key_id}` and `tagValues/{tag_value_id}` or in\nnamespaced format such as `{org_id|project_id}/{tag_key_short_name}` and\n`{tag_value_short_name}`. The field is ignored (both PUT &\nPATCH) when empty.\n\n`map<string, string> resource_manager_tags = 377671164;`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:resourcePolicies
     {:optional true,
-     :getter-doc
-       "<pre>\nResource policies (names, not URLs) applied to instances created from\nthese properties.\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>repeated string resource_policies = 22220385;</code>\n\n@return A list containing the resourcePolicies.",
-     :setter-doc
-       "<pre>\nResource policies (names, not URLs) applied to instances created from\nthese properties.\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>repeated string resource_policies = 22220385;</code>\n\n@param values The resourcePolicies to add.\n@return This builder for chaining."}
+     :doc
+       "Resource policies (names, not URLs) applied to instances created from\nthese properties.\nNote that for MachineImage, this is not supported yet.\n\n`repeated string resource_policies = 22220385;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:scheduling
     {:optional true,
-     :getter-doc
-       "<pre>\nSpecifies the scheduling options for the instances that are created from\nthese properties.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Scheduling scheduling = 386688404;</code>\n\n@return The scheduling.",
-     :setter-doc
-       "<pre>\nSpecifies the scheduling options for the instances that are created from\nthese properties.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Scheduling scheduling = 386688404;</code>"}
+     :doc
+       "Specifies the scheduling options for the instances that are created from\nthese properties.\n\n`optional .google.cloud.compute.v1.Scheduling scheduling = 386688404;`"}
     :gcp.compute.v1/Scheduling]
    [:serviceAccounts
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of service accounts with specified scopes. Access tokens for these\nservice accounts are available to the instances that are created from\nthese properties. Use metadata queries to obtain the access tokens for\nthese instances.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.ServiceAccount service_accounts = 277537328;</code>",
-     :setter-doc
-       "<pre>\nA list of service accounts with specified scopes. Access tokens for these\nservice accounts are available to the instances that are created from\nthese properties. Use metadata queries to obtain the access tokens for\nthese instances.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.ServiceAccount service_accounts = 277537328;</code>"}
+     :doc
+       "A list of service accounts with specified scopes. Access tokens for these\nservice accounts are available to the instances that are created from\nthese properties. Use metadata queries to obtain the access tokens for\nthese instances.\n\n`repeated .google.cloud.compute.v1.ServiceAccount service_accounts = 277537328;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/ServiceAccount]]
    [:shieldedInstanceConfig
     {:optional true,
-     :getter-doc
-       "<pre>\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.ShieldedInstanceConfig shielded_instance_config = 12862901;\n</code>\n\n@return The shieldedInstanceConfig.",
-     :setter-doc
-       "<pre>\nNote that for MachineImage, this is not supported yet.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.ShieldedInstanceConfig shielded_instance_config = 12862901;\n</code>"}
+     :doc
+       "Note that for MachineImage, this is not supported yet.\n\n`optional .google.cloud.compute.v1.ShieldedInstanceConfig shielded_instance_config = 12862901;`"}
     :gcp.compute.v1/ShieldedInstanceConfig]
    [:tags
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of tags to apply to the instances that are created from these\nproperties. The tags identify valid sources or targets for network\nfirewalls. The setTags method can modify this list of tags. Each tag within\nthe list must comply with RFC1035.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Tags tags = 3552281;</code>\n\n@return The tags.",
-     :setter-doc
-       "<pre>\nA list of tags to apply to the instances that are created from these\nproperties. The tags identify valid sources or targets for network\nfirewalls. The setTags method can modify this list of tags. Each tag within\nthe list must comply with RFC1035.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Tags tags = 3552281;</code>"}
+     :doc
+       "A list of tags to apply to the instances that are created from these\nproperties. The tags identify valid sources or targets for network\nfirewalls. The setTags method can modify this list of tags. Each tag within\nthe list must comply with RFC1035.\n\n`optional .google.cloud.compute.v1.Tags tags = 3552281;`"}
     :gcp.compute.v1/Tags]
    [:workloadIdentityConfig
     {:optional true,
-     :getter-doc
-       "<code>\noptional .google.cloud.compute.v1.WorkloadIdentityConfig workload_identity_config = 338198811;\n</code>\n\n@return The workloadIdentityConfig.",
-     :setter-doc
-       "<code>\noptional .google.cloud.compute.v1.WorkloadIdentityConfig workload_identity_config = 338198811;\n</code>"}
+     :doc
+       "`optional .google.cloud.compute.v1.WorkloadIdentityConfig workload_identity_config = 338198811;`"}
     :gcp.compute.v1/WorkloadIdentityConfig]])
 
 (global/include-registry!

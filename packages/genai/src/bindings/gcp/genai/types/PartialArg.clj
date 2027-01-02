@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.PartialArg"
    :gcp.dev/certification
-     {:base-seed 1798637220981
+     {:base-seed 1798842839110
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220981 :standard 1798637220982 :stress 1798637220983}
+        {:smoke 1798842839110 :standard 1798842839111 :stress 1798842839112}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.987208892Z"}}
+      :timestamp "2027-01-01T22:33:59.117224517Z"}}
   (:refer-clojure :only [assoc cond-> declare defn double get let some? when])
   (:require [gcp.genai.types.NullValue :as NullValue]
             [gcp.global :as global])
@@ -75,41 +75,33 @@
     :gcp/key :gcp.genai.types/PartialArg}
    [:boolValue
     {:optional true,
-     :getter-doc "Optional. Represents a boolean value.",
-     :setter-doc
-       "Setter for boolValue.\n\n<p>boolValue: Optional. Represents a boolean value."}
+     :doc
+       "Setter for boolValue.\n\nboolValue: Optional. Represents a boolean value."}
     :boolean]
    [:jsonPath
     {:optional true,
-     :getter-doc
-       "Required. A JSON Path (RFC 9535) to the argument being streamed.\nhttps://datatracker.ietf.org/doc/html/rfc9535. e.g. \"$.foo.bar[0].data\".",
-     :setter-doc
-       "Setter for jsonPath.\n\n<p>jsonPath: Required. A JSON Path (RFC 9535) to the argument being streamed.\nhttps://datatracker.ietf.org/doc/html/rfc9535. e.g. \"$.foo.bar[0].data\"."}
+     :doc
+       "Setter for jsonPath.\n\njsonPath: Required. A JSON Path (RFC 9535) to the argument being streamed.\nhttps://datatracker.ietf.org/doc/html/rfc9535. e.g. \"$.foo.bar[0].data\"."}
     [:string {:min 1, :gen/max 1}]]
    [:nullValue
     {:optional true,
-     :getter-doc "Optional. Represents a null value.",
-     :setter-doc
-       "Setter for nullValue.\n\n<p>nullValue: Optional. Represents a null value."}
+     :doc
+       "Setter for nullValue.\n\nnullValue: Optional. Represents a null value."}
     :gcp.genai.types/NullValue]
    [:numberValue
     {:optional true,
-     :getter-doc "Optional. Represents a double value.",
-     :setter-doc
-       "Setter for numberValue.\n\n<p>numberValue: Optional. Represents a double value."}
+     :doc
+       "Setter for numberValue.\n\nnumberValue: Optional. Represents a double value."}
     :f64]
    [:stringValue
     {:optional true,
-     :getter-doc "Optional. Represents a string value.",
-     :setter-doc
-       "Setter for stringValue.\n\n<p>stringValue: Optional. Represents a string value."}
+     :doc
+       "Setter for stringValue.\n\nstringValue: Optional. Represents a string value."}
     [:string {:min 1, :gen/max 1}]]
    [:willContinue
     {:optional true,
-     :getter-doc
-       "Optional. Whether this is not the last part of the same json_path. If true, another PartialArg\nmessage for the current json_path is expected to follow.",
-     :setter-doc
-       "Setter for willContinue.\n\n<p>willContinue: Optional. Whether this is not the last part of the same json_path. If true,\nanother PartialArg message for the current json_path is expected to follow."}
+     :doc
+       "Setter for willContinue.\n\nwillContinue: Optional. Whether this is not the last part of the same json_path. If true,\nanother PartialArg message for the current json_path is expected to follow."}
     :boolean]])
 
 (global/include-registry! "gcp.genai.types.PartialArg"

@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RecontextImageConfig"
    :gcp.dev/certification
-     {:base-seed 1798637246470
+     {:base-seed 1798842869038
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637246470 :standard 1798637246471 :stress 1798637246472}
+        {:smoke 1798842869038 :standard 1798842869039 :stress 1798842869040}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:26.487713004Z"}}
+      :timestamp "2027-01-01T22:34:29.056462665Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let seq simple-keyword?
                    some? when])
@@ -113,73 +113,58 @@
     :gcp/key :gcp.genai.types/RecontextImageConfig}
    [:baseSteps
     {:optional true,
-     :getter-doc
-       "The number of sampling steps. A higher value has better image quality, while a lower value has\nbetter latency.",
-     :setter-doc
-       "Setter for baseSteps.\n\n<p>baseSteps: The number of sampling steps. A higher value has better image quality, while a\nlower value has better latency."}
+     :doc
+       "Setter for baseSteps.\n\nbaseSteps: The number of sampling steps. A higher value has better image quality, while a\nlower value has better latency."}
     :i32]
    [:enhancePrompt
     {:optional true,
-     :getter-doc "Whether to use the prompt rewriting logic.",
-     :setter-doc
-       "Setter for enhancePrompt.\n\n<p>enhancePrompt: Whether to use the prompt rewriting logic."}
+     :doc
+       "Setter for enhancePrompt.\n\nenhancePrompt: Whether to use the prompt rewriting logic."}
     :boolean]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]
    [:labels
     {:optional true,
-     :getter-doc "User specified labels to track billing usage.",
-     :setter-doc
-       "Setter for labels.\n\n<p>labels: User specified labels to track billing usage."}
+     :doc
+       "Setter for labels.\n\nlabels: User specified labels to track billing usage."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:numberOfImages
     {:optional true,
-     :getter-doc "Number of images to generate.",
-     :setter-doc
-       "Setter for numberOfImages.\n\n<p>numberOfImages: Number of images to generate."}
+     :doc
+       "Setter for numberOfImages.\n\nnumberOfImages: Number of images to generate."}
     :i32]
    [:outputCompressionQuality
     {:optional true,
-     :getter-doc
-       "Compression quality of the generated image (for ``image/jpeg`` only).",
-     :setter-doc
-       "Setter for outputCompressionQuality.\n\n<p>outputCompressionQuality: Compression quality of the generated image (for ``image/jpeg``\nonly)."}
+     :doc
+       "Setter for outputCompressionQuality.\n\noutputCompressionQuality: Compression quality of the generated image (for ``image/jpeg``\nonly)."}
     :i32]
    [:outputGcsUri
     {:optional true,
-     :getter-doc "Cloud Storage URI used to store the generated images.",
-     :setter-doc
-       "Setter for outputGcsUri.\n\n<p>outputGcsUri: Cloud Storage URI used to store the generated images."}
+     :doc
+       "Setter for outputGcsUri.\n\noutputGcsUri: Cloud Storage URI used to store the generated images."}
     [:string {:min 1, :gen/max 1}]]
    [:outputMimeType
     {:optional true,
-     :getter-doc "MIME type of the generated image.",
-     :setter-doc
-       "Setter for outputMimeType.\n\n<p>outputMimeType: MIME type of the generated image."}
+     :doc
+       "Setter for outputMimeType.\n\noutputMimeType: MIME type of the generated image."}
     [:string {:min 1, :gen/max 1}]]
    [:personGeneration
     {:optional true,
-     :getter-doc
-       "Whether allow to generate person images, and restrict to specific ages.",
-     :setter-doc
-       "Setter for personGeneration.\n\n<p>personGeneration: Whether allow to generate person images, and restrict to specific ages."}
+     :doc
+       "Setter for personGeneration.\n\npersonGeneration: Whether allow to generate person images, and restrict to specific ages."}
     :gcp.genai.types/PersonGeneration]
    [:safetyFilterLevel
     {:optional true,
-     :getter-doc "Filter level for safety filtering.",
-     :setter-doc
-       "Setter for safetyFilterLevel.\n\n<p>safetyFilterLevel: Filter level for safety filtering."}
+     :doc
+       "Setter for safetyFilterLevel.\n\nsafetyFilterLevel: Filter level for safety filtering."}
     :gcp.genai.types/SafetyFilterLevel]
    [:seed
     {:optional true,
-     :getter-doc "Random seed for image generation.",
-     :setter-doc
-       "Setter for seed.\n\n<p>seed: Random seed for image generation."} :i32]])
+     :doc "Setter for seed.\n\nseed: Random seed for image generation."} :i32]])
 
 (global/include-registry! "gcp.genai.types.RecontextImageConfig"
                           {:gcp.genai.types/RecontextImageConfig schema})

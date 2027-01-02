@@ -5,13 +5,13 @@
    :file-git-sha "b0712f63d8d91427e5c92c50162265757bff4b33"
    :fqcn "com.google.genai.types.LanguageAuto"
    :gcp.dev/certification
-     {:base-seed 1798637220402
+     {:base-seed 1798842838259
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220402 :standard 1798637220403 :stress 1798637220404}
+        {:smoke 1798842838259 :standard 1798842838260 :stress 1798842838261}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.404927817Z"}}
+      :timestamp "2027-01-01T22:33:58.262675037Z"}}
   (:refer-clojure :only [cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types LanguageAuto LanguageAuto$Builder]))

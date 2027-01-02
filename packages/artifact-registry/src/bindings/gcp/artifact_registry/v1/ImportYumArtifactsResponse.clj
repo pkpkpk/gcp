@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.ImportYumArtifactsResponse
   {:doc
-     "<pre>\nThe response message from importing YUM artifacts.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ImportYumArtifactsResponse}"
+     "The response message from importing YUM artifacts.\n\nProtobuf type `google.devtools.artifactregistry.v1.ImportYumArtifactsResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ImportYumArtifactsResponse"
    :gcp.dev/certification
-     {:base-seed 1798637250916
+     {:base-seed 1798842799416
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637250916 :standard 1798637250917 :stress 1798637250918}
+        {:smoke 1798842799416 :standard 1798842799417 :stress 1798842799418}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:30.949961492Z"}}
+      :timestamp "2027-01-01T22:33:19.452289114Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.artifact-registry.v1.ImportYumArtifactsErrorInfo :as
              ImportYumArtifactsErrorInfo]
@@ -57,23 +57,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe response message from importing YUM artifacts.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ImportYumArtifactsResponse}",
+      "The response message from importing YUM artifacts.\n\nProtobuf type `google.devtools.artifactregistry.v1.ImportYumArtifactsResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/ImportYumArtifactsResponse}
    [:errors
     {:optional true,
-     :getter-doc
-       "<pre>\nDetailed error info for packages that were not imported.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.ImportYumArtifactsErrorInfo errors = 2;\n</code>",
-     :setter-doc
-       "<pre>\nDetailed error info for packages that were not imported.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.ImportYumArtifactsErrorInfo errors = 2;\n</code>"}
+     :doc
+       "Detailed error info for packages that were not imported.\n\n`repeated .google.devtools.artifactregistry.v1.ImportYumArtifactsErrorInfo errors = 2;`"}
     [:sequential {:min 1, :gen/max 2}
      :gcp.artifact-registry.v1/ImportYumArtifactsErrorInfo]]
    [:yumArtifacts
     {:optional true,
-     :getter-doc
-       "<pre>\nThe yum artifacts imported.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.YumArtifact yum_artifacts = 1;</code>",
-     :setter-doc
-       "<pre>\nThe yum artifacts imported.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.YumArtifact yum_artifacts = 1;</code>"}
+     :doc
+       "The yum artifacts imported.\n\n`repeated .google.devtools.artifactregistry.v1.YumArtifact yum_artifacts = 1;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.artifact-registry.v1/YumArtifact]]])
 
 (global/include-registry! "gcp.artifact-registry.v1.ImportYumArtifactsResponse"

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.CommonLongRunningOperationMetadata
   {:doc
-     "<pre>\nThe message contains metadata that is common to all Storage Control\nlong-running operations, present in its `google.longrunning.Operation`\nmessages, and accessible via `metadata.common_metadata`.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.CommonLongRunningOperationMetadata}"
+     "The message contains metadata that is common to all Storage Control\nlong-running operations, present in its `google.longrunning.Operation`\nmessages, and accessible via `metadata.common_metadata`.\n\nProtobuf type `google.storage.control.v2.CommonLongRunningOperationMetadata`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.CommonLongRunningOperationMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637268806
+     {:base-seed 1798842899514
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637268806 :standard 1798637268807 :stress 1798637268808}
+        {:smoke 1798842899514 :standard 1798842899515 :stress 1798842899516}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:48.811701812Z"}}
+      :timestamp "2027-01-01T22:34:59.520598125Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -72,44 +72,44 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe message contains metadata that is common to all Storage Control\nlong-running operations, present in its `google.longrunning.Operation`\nmessages, and accessible via `metadata.common_metadata`.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.CommonLongRunningOperationMetadata}",
+      "The message contains metadata that is common to all Storage Control\nlong-running operations, present in its `google.longrunning.Operation`\nmessages, and accessible via `metadata.common_metadata`.\n\nProtobuf type `google.storage.control.v2.CommonLongRunningOperationMetadata`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/CommonLongRunningOperationMetadata}
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time the operation was created.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. The time the operation was created.\n\n`.google.protobuf.Timestamp create_time = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:endTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time the operation finished running.\n</pre>\n\n<code>.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The endTime."}
+     :doc
+       "Output only. The time the operation finished running.\n\n`.google.protobuf.Timestamp end_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:progressPercent
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The estimated progress of the operation in percentage [0,\n100]. The value -1 means the progress is unknown.\n</pre>\n\n<code>int32 progress_percent = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The progressPercent."}
+     :doc
+       "Output only. The estimated progress of the operation in percentage [0,\n100]. The value -1 means the progress is unknown.\n\n`int32 progress_percent = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i32]
    [:requestedCancellation
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Identifies whether the user has requested cancellation.\n</pre>\n\n<code>bool requested_cancellation = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The requestedCancellation."}
+     :doc
+       "Output only. Identifies whether the user has requested cancellation.\n\n`bool requested_cancellation = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :boolean]
    [:type
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The type of operation invoked.\n</pre>\n\n<code>string type = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The type."}
+     :doc
+       "Output only. The type of operation invoked.\n\n`string type = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time the operation was last modified.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The time the operation was last modified.\n\n`.google.protobuf.Timestamp update_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (global/include-registry!

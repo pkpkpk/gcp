@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.scheduler.v1.PubsubTarget
   {:doc
-     "<pre>\nPub/Sub target. The job will be delivered by publishing a message to\nthe given Pub/Sub topic.\n</pre>\n\nProtobuf type {@code google.cloud.scheduler.v1.PubsubTarget}"
+     "Pub/Sub target. The job will be delivered by publishing a message to\nthe given Pub/Sub topic.\n\nProtobuf type `google.cloud.scheduler.v1.PubsubTarget`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.scheduler.v1.PubsubTarget"
    :gcp.dev/certification
-     {:base-seed 1798637263939
+     {:base-seed 1798842893160
       :manifest "1437b3c6-d027-566e-be0c-8d9f3459a3d0"
       :passed-stages
-        {:smoke 1798637263939 :standard 1798637263940 :stress 1798637263941}
+        {:smoke 1798842893160 :standard 1798842893161 :stress 1798842893162}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:43.962341457Z"}}
+      :timestamp "2027-01-01T22:34:53.182145962Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? some?
                    when])
@@ -50,29 +50,23 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nPub/Sub target. The job will be delivered by publishing a message to\nthe given Pub/Sub topic.\n</pre>\n\nProtobuf type {@code google.cloud.scheduler.v1.PubsubTarget}",
+      "Pub/Sub target. The job will be delivered by publishing a message to\nthe given Pub/Sub topic.\n\nProtobuf type `google.cloud.scheduler.v1.PubsubTarget`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.scheduler.v1/PubsubTarget}
    [:attributes
     {:optional true,
-     :getter-doc
-       "<pre>\nAttributes for PubsubMessage.\n\nPubsub message must contain either non-empty data, or at least one\nattribute.\n</pre>\n\n<code>map&lt;string, string&gt; attributes = 4;</code>",
-     :setter-doc
-       "<pre>\nAttributes for PubsubMessage.\n\nPubsub message must contain either non-empty data, or at least one\nattribute.\n</pre>\n\n<code>map&lt;string, string&gt; attributes = 4;</code>"}
+     :doc
+       "Attributes for PubsubMessage.\n\nPubsub message must contain either non-empty data, or at least one\nattribute.\n\n`map<string, string> attributes = 4;`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:data
     {:optional true,
-     :getter-doc
-       "<pre>\nThe message payload for PubsubMessage.\n\nPubsub message must contain either non-empty data, or at least one\nattribute.\n</pre>\n\n<code>bytes data = 3;</code>\n\n@return The data.",
-     :setter-doc
-       "<pre>\nThe message payload for PubsubMessage.\n\nPubsub message must contain either non-empty data, or at least one\nattribute.\n</pre>\n\n<code>bytes data = 3;</code>\n\n@param value The data to set.\n@return This builder for chaining."}
+     :doc
+       "The message payload for PubsubMessage.\n\nPubsub message must contain either non-empty data, or at least one\nattribute.\n\n`bytes data = 3;`"}
     :gcp.foreign.com.google.protobuf/ByteString]
    [:topicName
-    {:getter-doc
-       "<pre>\nRequired. The name of the Cloud Pub/Sub topic to which messages will\nbe published when a job is delivered. The topic name must be in the\nsame format as required by Pub/Sub's\n[PublishRequest.name](https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#publishrequest),\nfor example `projects/PROJECT_ID/topics/TOPIC_ID`.\n\nThe topic must be in the same project as the Cloud Scheduler job.\n</pre>\n\n<code>string topic_name = 1 [(.google.api.resource_reference) = { ... }</code>\n\n@return The topicName.",
-     :setter-doc
-       "<pre>\nRequired. The name of the Cloud Pub/Sub topic to which messages will\nbe published when a job is delivered. The topic name must be in the\nsame format as required by Pub/Sub's\n[PublishRequest.name](https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#publishrequest),\nfor example `projects/PROJECT_ID/topics/TOPIC_ID`.\n\nThe topic must be in the same project as the Cloud Scheduler job.\n</pre>\n\n<code>string topic_name = 1 [(.google.api.resource_reference) = { ... }</code>\n\n@param value The topicName to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The name of the Cloud Pub/Sub topic to which messages will\nbe published when a job is delivered. The topic name must be in the\nsame format as required by Pub/Sub's\n[PublishRequest.name](https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#publishrequest),\nfor example `projects/PROJECT_ID/topics/TOPIC_ID`.\n\nThe topic must be in the same project as the Cloud Scheduler job.\n\n`string topic_name = 1 [(.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.scheduler.v1.PubsubTarget"

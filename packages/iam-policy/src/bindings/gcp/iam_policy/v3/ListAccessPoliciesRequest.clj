@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.v3.ListAccessPoliciesRequest
   {:doc
-     "<pre>\nRequest message for ListAccessPolicies method.\n</pre>\n\nProtobuf type {@code google.iam.v3.ListAccessPoliciesRequest}"
+     "Request message for ListAccessPolicies method.\n\nProtobuf type `google.iam.v3.ListAccessPoliciesRequest`"
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.iam.v3.ListAccessPoliciesRequest"
    :gcp.dev/certification
-     {:base-seed 1798637261771
+     {:base-seed 1798842874723
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798637261771 :standard 1798637261772 :stress 1798637261773}
+        {:smoke 1798842874723 :standard 1798842874724 :stress 1798842874725}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:41.775331766Z"}}
+      :timestamp "2027-01-01T22:34:34.728960570Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -47,28 +47,22 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for ListAccessPolicies method.\n</pre>\n\nProtobuf type {@code google.iam.v3.ListAccessPoliciesRequest}",
+      "Request message for ListAccessPolicies method.\n\nProtobuf type `google.iam.v3.ListAccessPoliciesRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.iam-policy.v3/ListAccessPoliciesRequest}
    [:pageSize
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The maximum number of access policies to return. The\nservice may return fewer than this value.\n\nIf unspecified, at most 50 access policies will be returned. Valid value\nranges from 1 to 1000; values above 1000 will be coerced to 1000.\n</pre>\n\n<code>int32 page_size = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The pageSize.",
-     :setter-doc
-       "<pre>\nOptional. The maximum number of access policies to return. The\nservice may return fewer than this value.\n\nIf unspecified, at most 50 access policies will be returned. Valid value\nranges from 1 to 1000; values above 1000 will be coerced to 1000.\n</pre>\n\n<code>int32 page_size = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The pageSize to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The maximum number of access policies to return. The\nservice may return fewer than this value.\n\nIf unspecified, at most 50 access policies will be returned. Valid value\nranges from 1 to 1000; values above 1000 will be coerced to 1000.\n\n`int32 page_size = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     :i32]
    [:pageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. A page token, received from a previous\n`ListAccessPolicies` call. Provide this to retrieve the\nsubsequent page.\n\nWhen paginating, all other parameters provided to\n`ListAccessPolicies` must match the call that provided the\npage token.\n</pre>\n\n<code>string page_token = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The pageToken.",
-     :setter-doc
-       "<pre>\nOptional. A page token, received from a previous\n`ListAccessPolicies` call. Provide this to retrieve the\nsubsequent page.\n\nWhen paginating, all other parameters provided to\n`ListAccessPolicies` must match the call that provided the\npage token.\n</pre>\n\n<code>string page_token = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The pageToken to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. A page token, received from a previous\n`ListAccessPolicies` call. Provide this to retrieve the\nsubsequent page.\n\nWhen paginating, all other parameters provided to\n`ListAccessPolicies` must match the call that provided the\npage token.\n\n`string page_token = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:parent
-    {:getter-doc
-       "<pre>\nRequired. The parent resource, which owns the collection of access policy\nresources.\n\nFormat:\n`projects/{project_id}/locations/{location}`\n`projects/{project_number}/locations/{location}`\n`folders/{folder_id}/locations/{location}`\n`organizations/{organization_id}/locations/{location}`\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The parent.",
-     :setter-doc
-       "<pre>\nRequired. The parent resource, which owns the collection of access policy\nresources.\n\nFormat:\n`projects/{project_id}/locations/{location}`\n`projects/{project_number}/locations/{location}`\n`folders/{folder_id}/locations/{location}`\n`organizations/{organization_id}/locations/{location}`\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The parent resource, which owns the collection of access policy\nresources.\n\nFormat:\n`projects/{project_id}/locations/{location}`\n`projects/{project_number}/locations/{location}`\n`folders/{folder_id}/locations/{location}`\n`organizations/{organization_id}/locations/{location}`\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.iam-policy.v3.ListAccessPoliciesRequest"

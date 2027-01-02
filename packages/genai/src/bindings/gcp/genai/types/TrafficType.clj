@@ -5,13 +5,13 @@
    :file-git-sha "7af0777878476d8b84442583446c65d4c4ab1b57"
    :fqcn "com.google.genai.types.TrafficType"
    :gcp.dev/certification
-     {:base-seed 1798637220266
+     {:base-seed 1798842838044
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220266 :standard 1798637220267 :stress 1798637220268}
+        {:smoke 1798842838044 :standard 1798842838045 :stress 1798842838046}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.268398770Z"}}
+      :timestamp "2027-01-01T22:33:58.047234026Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types TrafficType TrafficType$Known]))

@@ -5,13 +5,13 @@
    :file-git-sha "ea37441dd1c3c9480288cc6af232c50967cc29e0"
    :fqcn "com.google.genai.types.RequestCacheControl"
    :gcp.dev/certification
-     {:base-seed 1798637225814
+     {:base-seed 1798842845201
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225814 :standard 1798637225815 :stress 1798637225816}
+        {:smoke 1798842845201 :standard 1798842845202 :stress 1798842845203}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.817439699Z"}}
+      :timestamp "2027-01-01T22:34:05.205926708Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.RequestCacheControlMode :as
              RequestCacheControlMode]
@@ -49,10 +49,8 @@
     :gcp/key :gcp.genai.types/RequestCacheControl}
    [:mode
     {:optional true,
-     :getter-doc
-       "Required. Request-level prefix caching mode. Omitting `cache_control` applies the project or\nplatform default.",
-     :setter-doc
-       "Setter for mode.\n\n<p>mode: Required. Request-level prefix caching mode. Omitting `cache_control` applies the\nproject or platform default."}
+     :doc
+       "Setter for mode.\n\nmode: Required. Request-level prefix caching mode. Omitting `cache_control` applies the\nproject or platform default."}
     :gcp.genai.types/RequestCacheControlMode]])
 
 (global/include-registry! "gcp.genai.types.RequestCacheControl"

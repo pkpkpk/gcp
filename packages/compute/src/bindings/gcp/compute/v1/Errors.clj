@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.Errors
   {:doc
-     "<pre>\nRepresents a single error encountered during the processing of an\noperation.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.Errors}"
+     "Represents a single error encountered during the processing of an\noperation.\n\nProtobuf type `google.cloud.compute.v1.Errors`"
    :file-git-sha "9337a93a7e9f73494d23fbc2fae05df2d4318f11"
    :fqcn "com.google.cloud.compute.v1.Errors"
    :gcp.dev/certification
-     {:base-seed 1798810101470
+     {:base-seed 1798842827932
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810101470 :standard 1798810101471 :stress 1798810101472}
+        {:smoke 1798842827932 :standard 1798842827933 :stress 1798842827934}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:21.485655511Z"}}
+      :timestamp "2027-01-01T22:33:47.952310246Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.compute.v1.ErrorDetails :as ErrorDetails]
             [gcp.global :as global])
@@ -50,36 +50,28 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents a single error encountered during the processing of an\noperation.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.Errors}",
+      "Represents a single error encountered during the processing of an\noperation.\n\nProtobuf type `google.cloud.compute.v1.Errors`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/Errors}
    [:code
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] The error type identifier for this error.\n</pre>\n\n<code>optional string code = 3059181;</code>\n\n@return The code.",
-     :setter-doc
-       "<pre>\n[Output Only] The error type identifier for this error.\n</pre>\n\n<code>optional string code = 3059181;</code>\n\n@param value The code to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] The error type identifier for this error.\n\n`optional string code = 3059181;`"}
     [:string {:gen/max 1}]]
    [:errorDetails
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] An optional list of messages that contain the error\ndetails. There is a set of defined message types to use for providing\ndetails.The syntax depends on the error code. For example,\nQuotaExceededInfo will have details when the error code is\nQUOTA_EXCEEDED.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.ErrorDetails error_details = 274653963;</code>",
-     :setter-doc
-       "<pre>\n[Output Only] An optional list of messages that contain the error\ndetails. There is a set of defined message types to use for providing\ndetails.The syntax depends on the error code. For example,\nQuotaExceededInfo will have details when the error code is\nQUOTA_EXCEEDED.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.ErrorDetails error_details = 274653963;</code>"}
+     :doc
+       "[Output Only] An optional list of messages that contain the error\ndetails. There is a set of defined message types to use for providing\ndetails.The syntax depends on the error code. For example,\nQuotaExceededInfo will have details when the error code is\nQUOTA_EXCEEDED.\n\n`repeated .google.cloud.compute.v1.ErrorDetails error_details = 274653963;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/ErrorDetails]]
    [:location
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Indicates the field in the request that caused the error.\nThis property is optional.\n</pre>\n\n<code>optional string location = 290430901;</code>\n\n@return The location.",
-     :setter-doc
-       "<pre>\n[Output Only] Indicates the field in the request that caused the error.\nThis property is optional.\n</pre>\n\n<code>optional string location = 290430901;</code>\n\n@param value The location to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] Indicates the field in the request that caused the error.\nThis property is optional.\n\n`optional string location = 290430901;`"}
     [:string {:gen/max 1}]]
    [:message
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] An optional, human-readable error message.\n</pre>\n\n<code>optional string message = 418054151;</code>\n\n@return The message.",
-     :setter-doc
-       "<pre>\n[Output Only] An optional, human-readable error message.\n</pre>\n\n<code>optional string message = 418054151;</code>\n\n@param value The message to set.\n@return This builder for chaining."}
+     :doc
+       "[Output Only] An optional, human-readable error message.\n\n`optional string message = 418054151;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry! "gcp.compute.v1.Errors"

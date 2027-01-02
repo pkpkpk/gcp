@@ -4,13 +4,13 @@
    :file-git-sha "486338fc73e62e318d13d1f2f476a3cc6a1b407a"
    :fqcn "com.google.cloud.bigquery.SearchStats"
    :gcp.dev/certification
-     {:base-seed 1798637191247
+     {:base-seed 1798842814143
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637191247 :standard 1798637191248 :stress 1798637191249}
+        {:smoke 1798842814143 :standard 1798842814144 :stress 1798842814145}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:31.254510641Z"}}
+      :timestamp "2027-01-01T22:33:34.151292973Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -54,13 +54,11 @@
     :gcp/key :gcp.bigquery/SearchStats}
    [:indexUnusedReasons
     {:optional true,
-     :setter-doc
-       "When index_usage_mode is UNUSED or PARTIALLY_USED, this field explains why index was not used\nin all or part of the search query. If index_usage_mode is FULLY_USED, this field is not\npopulated.\n\n@param indexUnusedReasons"}
+     :doc
+       "When index_usage_mode is UNUSED or PARTIALLY_USED, this field explains why index was not used\nin all or part of the search query. If index_usage_mode is FULLY_USED, this field is not\npopulated."}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/IndexUnusedReason]]
    [:indexUsageMode
-    {:optional true,
-     :setter-doc
-       "Specifies index usage mode for the query.\n\n@param indexUsageMode, has three modes UNUSED, PARTIALLY_USED, and FULLY_USED"}
+    {:optional true, :doc "Specifies index usage mode for the query."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.bigquery.SearchStats"

@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.ModalityTokens
-  {:doc "ModalityTokens\n\n<p>The token count for a single response modality."
+  {:doc "ModalityTokens\n\nThe token count for a single response modality."
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.ModalityTokens"
    :gcp.dev/certification
-     {:base-seed 1798637229556
+     {:base-seed 1798842849714
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637229556 :standard 1798637229557 :stress 1798637229558}
+        {:smoke 1798842849714 :standard 1798842849715 :stress 1798842849716}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:09.559295714Z"}}
+      :timestamp "2027-01-01T22:34:09.717857207Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.gaos.models.interactions.ResponseModality :as
              ResponseModality]
@@ -50,15 +50,12 @@
 (def schema
   [:map
    {:closed true,
-    :doc "ModalityTokens\n\n<p>The token count for a single response modality.",
+    :doc "ModalityTokens\n\nThe token count for a single response modality.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/ModalityTokens}
-   [:modality {:optional true, :setter-doc nil}
+   [:modality {:optional true}
     :gcp.genai.gaos.models.interactions/ResponseModality]
-   [:tokens
-    {:optional true,
-     :getter-doc "Number of tokens for the modality.",
-     :setter-doc "Number of tokens for the modality."} :i32]])
+   [:tokens {:optional true, :doc "Number of tokens for the modality."} :i32]])
 
 (global/include-registry! "gcp.genai.gaos.models.interactions.ModalityTokens"
                           {:gcp.genai.gaos.models.interactions/ModalityTokens

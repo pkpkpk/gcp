@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.GetVersionOperationMetadataSbomInfo
   {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.GetVersionOperationMetadataSbomInfo}"
+     "Protobuf type `google.cloud.compute.v1.GetVersionOperationMetadataSbomInfo`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.GetVersionOperationMetadataSbomInfo"
    :gcp.dev/certification
-     {:base-seed 1798810101622
+     {:base-seed 1798842828103
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810101622 :standard 1798810101623 :stress 1798810101624}
+        {:smoke 1798842828103 :standard 1798842828104 :stress 1798842828105}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:21.629667985Z"}}
+      :timestamp "2027-01-01T22:33:48.113213393Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? when])
   (:require [gcp.global :as global])
@@ -57,23 +57,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.GetVersionOperationMetadataSbomInfo}",
+      "Protobuf type `google.cloud.compute.v1.GetVersionOperationMetadataSbomInfo`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/GetVersionOperationMetadataSbomInfo}
    [:currentComponentVersions
     {:optional true,
-     :getter-doc
-       "<pre>\nA mapping of components to their currently-applied versions or other\nappropriate identifiers.\n</pre>\n\n<code>map&lt;string, string&gt; current_component_versions = 273325091;</code>",
-     :setter-doc
-       "<pre>\nA mapping of components to their currently-applied versions or other\nappropriate identifiers.\n</pre>\n\n<code>map&lt;string, string&gt; current_component_versions = 273325091;</code>"}
+     :doc
+       "A mapping of components to their currently-applied versions or other\nappropriate identifiers.\n\n`map<string, string> current_component_versions = 273325091;`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:targetComponentVersions
     {:optional true,
-     :getter-doc
-       "<pre>\nA mapping of components to their target versions or other appropriate\nidentifiers.\n</pre>\n\n<code>map&lt;string, string&gt; target_component_versions = 345997579;</code>",
-     :setter-doc
-       "<pre>\nA mapping of components to their target versions or other appropriate\nidentifiers.\n</pre>\n\n<code>map&lt;string, string&gt; target_component_versions = 345997579;</code>"}
+     :doc
+       "A mapping of components to their target versions or other appropriate\nidentifiers.\n\n`map<string, string> target_component_versions = 345997579;`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]])
 

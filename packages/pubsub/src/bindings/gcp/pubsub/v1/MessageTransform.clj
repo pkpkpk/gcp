@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub.v1.MessageTransform
   {:doc
-     "<pre>\nAll supported message transforms types.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.MessageTransform}"
+     "All supported message transforms types.\n\nProtobuf type `google.pubsub.v1.MessageTransform`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.pubsub.v1.MessageTransform"
    :gcp.dev/certification
-     {:base-seed 1798637202327
+     {:base-seed 1798842877643
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798637202327 :standard 1798637202328 :stress 1798637202329}
+        {:smoke 1798842877643 :standard 1798842877644 :stress 1798842877645}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:42.366569469Z"}}
+      :timestamp "2027-01-01T22:34:37.682688825Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let some?
                    when])
@@ -27,7 +27,6 @@
 (def TransformCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.pubsub.v1/MessageTransform.TransformCase} "JAVASCRIPT_UDF"
    "COMPRESSION" "AI_INFERENCE" "TRANSFORM_NOT_SET"])
@@ -74,37 +73,29 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nAll supported message transforms types.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.MessageTransform}",
+      "All supported message transforms types.\n\nProtobuf type `google.pubsub.v1.MessageTransform`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.pubsub.v1/MessageTransform}
    [:map {:closed true}
     [:aiInference
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. AI Inference. Specifies the Vertex AI endpoint that inference\nrequests built from the Pub/Sub message data and provided parameters will\nbe sent to.\n</pre>\n\n<code>.google.pubsub.v1.AIInference ai_inference = 6 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The aiInference.",
-      :setter-doc
-        "<pre>\nOptional. AI Inference. Specifies the Vertex AI endpoint that inference\nrequests built from the Pub/Sub message data and provided parameters will\nbe sent to.\n</pre>\n\n<code>\n.google.pubsub.v1.AIInference ai_inference = 6 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. AI Inference. Specifies the Vertex AI endpoint that inference\nrequests built from the Pub/Sub message data and provided parameters will\nbe sent to.\n\n`.google.pubsub.v1.AIInference ai_inference = 6 [(.google.api.field_behavior) = OPTIONAL];`"}
      :gcp.pubsub.v1/AIInference]
     [:compression
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. Compression/Decompression.\n</pre>\n\n<code>.google.pubsub.v1.Compression compression = 7 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The compression.",
-      :setter-doc
-        "<pre>\nOptional. Compression/Decompression.\n</pre>\n\n<code>\n.google.pubsub.v1.Compression compression = 7 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. Compression/Decompression.\n\n`.google.pubsub.v1.Compression compression = 7 [(.google.api.field_behavior) = OPTIONAL];`"}
      :gcp.pubsub.v1/Compression]
     [:disabled
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. If true, the transform is disabled and will not be applied to\nmessages. Defaults to `false`.\n</pre>\n\n<code>bool disabled = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The disabled.",
-      :setter-doc
-        "<pre>\nOptional. If true, the transform is disabled and will not be applied to\nmessages. Defaults to `false`.\n</pre>\n\n<code>bool disabled = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The disabled to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. If true, the transform is disabled and will not be applied to\nmessages. Defaults to `false`.\n\n`bool disabled = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
      :boolean]
     [:javascriptUdf
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. JavaScript User Defined Function. If multiple JavaScriptUDF's\nare specified on a resource, each must have a unique `function_name`.\n</pre>\n\n<code>\n.google.pubsub.v1.JavaScriptUDF javascript_udf = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The javascriptUdf.",
-      :setter-doc
-        "<pre>\nOptional. JavaScript User Defined Function. If multiple JavaScriptUDF's\nare specified on a resource, each must have a unique `function_name`.\n</pre>\n\n<code>\n.google.pubsub.v1.JavaScriptUDF javascript_udf = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. JavaScript User Defined Function. If multiple JavaScriptUDF's\nare specified on a resource, each must have a unique `function_name`.\n\n`.google.pubsub.v1.JavaScriptUDF javascript_udf = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
      :gcp.pubsub.v1/JavaScriptUDF]]
    [:fn
     {:error/message

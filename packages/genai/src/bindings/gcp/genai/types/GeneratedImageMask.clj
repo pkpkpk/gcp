@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GeneratedImageMask"
    :gcp.dev/certification
-     {:base-seed 1798637222540
+     {:base-seed 1798842841039
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637222540 :standard 1798637222541 :stress 1798637222542}
+        {:smoke 1798842841039 :standard 1798842841040 :stress 1798842841041}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:02.572799533Z"}}
+      :timestamp "2027-01-01T22:34:01.079951246Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.EntityLabel :as EntityLabel]
             [gcp.genai.types.Image :as Image]
@@ -53,14 +53,11 @@
     :gcp/key :gcp.genai.types/GeneratedImageMask}
    [:labels
     {:optional true,
-     :getter-doc "The detected entities on the segmented area.",
-     :setter-doc
-       "Setter for labels.\n\n<p>labels: The detected entities on the segmented area."}
+     :doc
+       "Setter for labels.\n\nlabels: The detected entities on the segmented area."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/EntityLabel]]
    [:mask
-    {:optional true,
-     :getter-doc "The generated image mask.",
-     :setter-doc "Setter for mask.\n\n<p>mask: The generated image mask."}
+    {:optional true, :doc "Setter for mask.\n\nmask: The generated image mask."}
     :gcp.genai.types/Image]])
 
 (global/include-registry! "gcp.genai.types.GeneratedImageMask"

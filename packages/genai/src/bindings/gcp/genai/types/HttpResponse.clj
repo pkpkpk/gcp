@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.HttpResponse"
    :gcp.dev/certification
-     {:base-seed 1798637219172
+     {:base-seed 1798842836568
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219172 :standard 1798637219173 :stress 1798637219174}
+        {:smoke 1798842836568 :standard 1798842836569 :stress 1798842836570}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.179041774Z"}}
+      :timestamp "2027-01-01T22:33:56.576443591Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? some?
                    when])
@@ -50,15 +50,13 @@
     :gcp/key :gcp.genai.types/HttpResponse}
    [:body
     {:optional true,
-     :getter-doc "The raw HTTP response body, in JSON format.",
-     :setter-doc
-       "Setter for body.\n\n<p>body: The raw HTTP response body, in JSON format."}
+     :doc
+       "Setter for body.\n\nbody: The raw HTTP response body, in JSON format."}
     [:string {:min 1, :gen/max 1}]]
    [:headers
     {:optional true,
-     :getter-doc "Used to retain the processed HTTP headers in the response.",
-     :setter-doc
-       "Setter for headers.\n\n<p>headers: Used to retain the processed HTTP headers in the response."}
+     :doc
+       "Setter for headers.\n\nheaders: Used to retain the processed HTTP headers in the response."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]])
 

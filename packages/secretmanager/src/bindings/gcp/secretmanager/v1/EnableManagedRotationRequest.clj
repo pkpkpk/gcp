@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager.v1.EnableManagedRotationRequest
   {:doc
-     "<pre>\nRequest message for\n[SecretManagerService.EnableManagedRotation][google.cloud.secretmanager.v1.SecretManagerService.EnableManagedRotation].\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.EnableManagedRotationRequest}"
+     "Request message for\n[SecretManagerService.EnableManagedRotation][google.cloud.secretmanager.v1.SecretManagerService.EnableManagedRotation].\n\nProtobuf type `google.cloud.secretmanager.v1.EnableManagedRotationRequest`"
    :file-git-sha "efb34974e8a6525d246ba6d83468498d57654404"
    :fqcn "com.google.cloud.secretmanager.v1.EnableManagedRotationRequest"
    :gcp.dev/certification
-     {:base-seed 1798637266997
+     {:base-seed 1798842895862
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798637266997 :standard 1798637266998 :stress 1798637266999}
+        {:smoke 1798842895862 :standard 1798842895863 :stress 1798842895864}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:47.019251815Z"}}
+      :timestamp "2027-01-01T22:34:55.885226238Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let some?
                    when])
@@ -27,7 +27,6 @@
 (def CredentialCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.secretmanager.v1/EnableManagedRotationRequest.CredentialCase}
    "CLOUD_SQL_SINGLE_USER_CREDENTIALS" "CREDENTIAL_NOT_SET"])
@@ -67,22 +66,18 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nRequest message for\n[SecretManagerService.EnableManagedRotation][google.cloud.secretmanager.v1.SecretManagerService.EnableManagedRotation].\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.EnableManagedRotationRequest}",
+      "Request message for\n[SecretManagerService.EnableManagedRotation][google.cloud.secretmanager.v1.SecretManagerService.EnableManagedRotation].\n\nProtobuf type `google.cloud.secretmanager.v1.EnableManagedRotationRequest`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.secretmanager.v1/EnableManagedRotationRequest}
    [:map {:closed true}
     [:cloudSqlSingleUserCredentials
      {:optional true,
-      :getter-doc
-        "<pre>\nCredentials required for Cloud SQL DB for Single user Managed Rotation.\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.CloudSqlSingleUserCredentials cloud_sql_single_user_credentials = 2;\n</code>\n\n@return The cloudSqlSingleUserCredentials.",
-      :setter-doc
-        "<pre>\nCredentials required for Cloud SQL DB for Single user Managed Rotation.\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.CloudSqlSingleUserCredentials cloud_sql_single_user_credentials = 2;\n</code>"}
+      :doc
+        "Credentials required for Cloud SQL DB for Single user Managed Rotation.\n\n`.google.cloud.secretmanager.v1.CloudSqlSingleUserCredentials cloud_sql_single_user_credentials = 2;`"}
      :gcp.secretmanager.v1/CloudSqlSingleUserCredentials]
     [:parent
-     {:getter-doc
-        "<pre>\nRequired. The resource name of the\n[Secret][google.cloud.secretmanager.v1.Secret] to associate with the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] in the format\n`projects/&#42;&#47;secrets/&#42;` or `projects/&#42;&#47;locations/&#42;&#47;secrets/&#42;`.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The parent.",
-      :setter-doc
-        "<pre>\nRequired. The resource name of the\n[Secret][google.cloud.secretmanager.v1.Secret] to associate with the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] in the format\n`projects/&#42;&#47;secrets/&#42;` or `projects/&#42;&#47;locations/&#42;&#47;secrets/&#42;`.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+     {:doc
+        "Required. The resource name of the\n[Secret][google.cloud.secretmanager.v1.Secret] to associate with the\n[SecretVersion][google.cloud.secretmanager.v1.SecretVersion] in the format\n`projects/*/secrets/*` or `projects/*/locations/*/secrets/*`.\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]]
    [:fn
     {:error/message

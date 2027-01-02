@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.api.services.bigquery.model.MultiClassClassificationMetrics
   {:doc
-     "Evaluation metrics for multi-class classification/classifier models.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc."
+     "Evaluation metrics for multi-class classification/classifier models.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc."
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.MultiClassClassificationMetrics"
    :gcp.dev/certification
-     {:base-seed 1798637194601
+     {:base-seed 1798842817848
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798637194601 :standard 1798637194602 :stress 1798637194603}
+        {:smoke 1798842817848 :standard 1798842817849 :stress 1798842817850}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:34.611564904Z"}}
+      :timestamp "2027-01-01T22:33:37.860465136Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.api.services.bigquery.model.AggregateClassificationMetrics :as
              AggregateClassificationMetrics]
@@ -63,22 +63,14 @@
   [:map
    {:closed true,
     :doc
-      "Evaluation metrics for multi-class classification/classifier models.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc.",
+      "Evaluation metrics for multi-class classification/classifier models.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc.",
     :gcp/category :mutable-pojo,
     :gcp/key :gcp.api.services.bigquery.model/MultiClassClassificationMetrics}
    [:aggregateClassificationMetrics
-    {:getter-doc
-       "Aggregate classification metrics.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Aggregate classification metrics.\n\n@param aggregateClassificationMetrics aggregateClassificationMetrics or {@code null} for none",
-     :optional true}
+    {:optional true, :doc "Aggregate classification metrics."}
     :gcp.api.services.bigquery.model/AggregateClassificationMetrics]
    [:confusionMatrixList
-    {:getter-doc
-       "Confusion matrix at different thresholds.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Confusion matrix at different thresholds.\n\n@param confusionMatrixList confusionMatrixList or {@code null} for none",
-     :optional true}
+    {:optional true, :doc "Confusion matrix at different thresholds."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.api.services.bigquery.model/ConfusionMatrix]]])
 

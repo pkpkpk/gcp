@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.File
   {:doc
-     "<pre>\nFiles store content that is potentially associated with Packages or Versions.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.File}"
+     "Files store content that is potentially associated with Packages or Versions.\n\nProtobuf type `google.devtools.artifactregistry.v1.File`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.File"
    :gcp.dev/certification
-     {:base-seed 1798637250248
+     {:base-seed 1798842798560
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637250248 :standard 1798637250249 :stress 1798637250250}
+        {:smoke 1798842798560 :standard 1798842798561 :stress 1798842798562}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:30.279251576Z"}}
+      :timestamp "2027-01-01T22:33:18.596796344Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long mapv not= seq
                    simple-keyword? some->> some? when])
@@ -79,62 +79,50 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nFiles store content that is potentially associated with Packages or Versions.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.File}",
+      "Files store content that is potentially associated with Packages or Versions.\n\nProtobuf type `google.devtools.artifactregistry.v1.File`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/File}
    [:annotations
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Client specified annotations.\n</pre>\n\n<code>map&lt;string, string&gt; annotations = 9 [(.google.api.field_behavior) = OPTIONAL];\n</code>",
-     :setter-doc
-       "<pre>\nOptional. Client specified annotations.\n</pre>\n\n<code>map&lt;string, string&gt; annotations = 9 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. Client specified annotations.\n\n`map<string, string> annotations = 9 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time when the File was created.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. The time when the File was created.\n\n`.google.protobuf.Timestamp create_time = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:fetchTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time when the last attempt to refresh the file's data was\nmade. Only set when the repository is remote.\n</pre>\n\n<code>.google.protobuf.Timestamp fetch_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The fetchTime."}
+     :doc
+       "Output only. The time when the last attempt to refresh the file's data was\nmade. Only set when the repository is remote.\n\n`.google.protobuf.Timestamp fetch_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:hashes
     {:optional true,
-     :getter-doc
-       "<pre>\nThe hashes of the file content.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.Hash hashes = 4;</code>",
-     :setter-doc
-       "<pre>\nThe hashes of the file content.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.Hash hashes = 4;</code>"}
+     :doc
+       "The hashes of the file content.\n\n`repeated .google.devtools.artifactregistry.v1.Hash hashes = 4;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.artifact-registry.v1/Hash]]
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nThe name of the file, for example:\n`projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt`.\nIf the file ID part contains slashes, they are escaped.\n</pre>\n\n<code>string name = 1;</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nThe name of the file, for example:\n`projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt`.\nIf the file ID part contains slashes, they are escaped.\n</pre>\n\n<code>string name = 1;</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc
+       "The name of the file, for example:\n`projects/p1/locations/us-central1/repositories/repo1/files/a%2Fb%2Fc.txt`.\nIf the file ID part contains slashes, they are escaped.\n\n`string name = 1;`"}
     [:string {:min 1, :gen/max 1}]]
    [:owner
     {:optional true,
-     :getter-doc
-       "<pre>\nThe name of the Package or Version that owns this file, if any.\n</pre>\n\n<code>string owner = 7;</code>\n\n@return The owner.",
-     :setter-doc
-       "<pre>\nThe name of the Package or Version that owns this file, if any.\n</pre>\n\n<code>string owner = 7;</code>\n\n@param value The owner to set.\n@return This builder for chaining."}
+     :doc
+       "The name of the Package or Version that owns this file, if any.\n\n`string owner = 7;`"}
     [:string {:min 1, :gen/max 1}]]
    [:sizeBytes
     {:optional true,
-     :getter-doc
-       "<pre>\nThe size of the File in bytes.\n</pre>\n\n<code>int64 size_bytes = 3;</code>\n\n@return The sizeBytes.",
-     :setter-doc
-       "<pre>\nThe size of the File in bytes.\n</pre>\n\n<code>int64 size_bytes = 3;</code>\n\n@param value The sizeBytes to set.\n@return This builder for chaining."}
-    :i64]
+     :doc "The size of the File in bytes.\n\n`int64 size_bytes = 3;`"} :i64]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time when the File was last updated.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The time when the File was last updated.\n\n`.google.protobuf.Timestamp update_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (global/include-registry! "gcp.artifact-registry.v1.File"

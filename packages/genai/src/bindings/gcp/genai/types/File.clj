@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.File"
    :gcp.dev/certification
-     {:base-seed 1798637229440
+     {:base-seed 1798842849561
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637229440 :standard 1798637229441 :stress 1798637229442}
+        {:smoke 1798842849561 :standard 1798842849562 :stress 1798842849563}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:09.459917824Z"}}
+      :timestamp "2027-01-01T22:34:09.584835863Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get instance? let long seq
                    simple-keyword? some? when])
@@ -129,93 +129,72 @@
     :gcp/key :gcp.genai.types/File}
    [:createTime
     {:optional true,
-     :getter-doc "Output only. The timestamp of when the `File` was created.",
-     :setter-doc
-       "Setter for createTime.\n\n<p>createTime: Output only. The timestamp of when the `File` was created."}
+     :doc
+       "Setter for createTime.\n\ncreateTime: Output only. The timestamp of when the `File` was created."}
     :inst]
    [:displayName
     {:optional true,
-     :getter-doc
-       "Optional. The human-readable display name for the `File`. The display name must be no more than\n512 characters in length, including spaces. Example: 'Welcome Image'",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: Optional. The human-readable display name for the `File`. The display name\nmust be no more than 512 characters in length, including spaces. Example: 'Welcome Image'"}
+     :doc
+       "Setter for displayName.\n\ndisplayName: Optional. The human-readable display name for the `File`. The display name\nmust be no more than 512 characters in length, including spaces. Example: 'Welcome Image'"}
     [:string {:min 1, :gen/max 1}]]
    [:downloadUri
     {:optional true,
-     :getter-doc
-       "Output only. The URI of the `File`, only set for downloadable (generated) files.",
-     :setter-doc
-       "Setter for downloadUri.\n\n<p>downloadUri: Output only. The URI of the `File`, only set for downloadable (generated)\nfiles."}
+     :doc
+       "Setter for downloadUri.\n\ndownloadUri: Output only. The URI of the `File`, only set for downloadable (generated)\nfiles."}
     [:string {:min 1, :gen/max 1}]]
    [:error
     {:optional true,
-     :getter-doc "Output only. Error status if File processing failed.",
-     :setter-doc
-       "Setter for error.\n\n<p>error: Output only. Error status if File processing failed."}
+     :doc
+       "Setter for error.\n\nerror: Output only. Error status if File processing failed."}
     :gcp.genai.types/FileStatus]
    [:expirationTime
     {:optional true,
-     :getter-doc
-       "Output only. The timestamp of when the `File` will be deleted. Only set if the `File` is\nscheduled to expire.",
-     :setter-doc
-       "Setter for expirationTime.\n\n<p>expirationTime: Output only. The timestamp of when the `File` will be deleted. Only set if\nthe `File` is scheduled to expire."}
+     :doc
+       "Setter for expirationTime.\n\nexpirationTime: Output only. The timestamp of when the `File` will be deleted. Only set if\nthe `File` is scheduled to expire."}
     :inst]
    [:mimeType
     {:optional true,
-     :getter-doc "Output only. MIME type of the file.",
-     :setter-doc
-       "Setter for mimeType.\n\n<p>mimeType: Output only. MIME type of the file."}
+     :doc
+       "Setter for mimeType.\n\nmimeType: Output only. MIME type of the file."}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc
-       "The `File` resource name. The ID (name excluding the \"files/\" prefix) can contain up to 40\ncharacters that are lowercase alphanumeric or dashes (-). The ID cannot start or end with a\ndash. If the name is empty on create, a unique name will be generated. Example: `files/123-456`",
-     :setter-doc
-       "Setter for name.\n\n<p>name: The `File` resource name. The ID (name excluding the \"files/\" prefix) can contain up\nto 40 characters that are lowercase alphanumeric or dashes (-). The ID cannot start or end\nwith a dash. If the name is empty on create, a unique name will be generated. Example:\n`files/123-456`"}
+     :doc
+       "Setter for name.\n\nname: The `File` resource name. The ID (name excluding the \"files/\" prefix) can contain up\nto 40 characters that are lowercase alphanumeric or dashes (-). The ID cannot start or end\nwith a dash. If the name is empty on create, a unique name will be generated. Example:\n`files/123-456`"}
     [:string {:min 1, :gen/max 1}]]
    [:sha256Hash
     {:optional true,
-     :getter-doc
-       "Output only. SHA-256 hash of the uploaded bytes. The hash value is encoded in base64 format.",
-     :setter-doc
-       "Setter for sha256Hash.\n\n<p>sha256Hash: Output only. SHA-256 hash of the uploaded bytes. The hash value is encoded in\nbase64 format."}
+     :doc
+       "Setter for sha256Hash.\n\nsha256Hash: Output only. SHA-256 hash of the uploaded bytes. The hash value is encoded in\nbase64 format."}
     [:string {:min 1, :gen/max 1}]]
    [:sizeBytes
     {:optional true,
-     :getter-doc "Output only. Size of the file in bytes.",
-     :setter-doc
-       "Setter for sizeBytes.\n\n<p>sizeBytes: Output only. Size of the file in bytes."}
+     :doc
+       "Setter for sizeBytes.\n\nsizeBytes: Output only. Size of the file in bytes."}
     :i64]
    [:source
     {:optional true,
-     :getter-doc "Output only. The source of the `File`.",
-     :setter-doc
-       "Setter for source.\n\n<p>source: Output only. The source of the `File`."}
+     :doc
+       "Setter for source.\n\nsource: Output only. The source of the `File`."}
     :gcp.genai.types/FileSource]
    [:state
     {:optional true,
-     :getter-doc "Output only. Processing state of the File.",
-     :setter-doc
-       "Setter for state.\n\n<p>state: Output only. Processing state of the File."}
+     :doc
+       "Setter for state.\n\nstate: Output only. Processing state of the File."}
     :gcp.genai.types/FileState]
    [:updateTime
     {:optional true,
-     :getter-doc
-       "Output only. The timestamp of when the `File` was last updated.",
-     :setter-doc
-       "Setter for updateTime.\n\n<p>updateTime: Output only. The timestamp of when the `File` was last updated."}
+     :doc
+       "Setter for updateTime.\n\nupdateTime: Output only. The timestamp of when the `File` was last updated."}
     :inst]
    [:uri
     {:optional true,
-     :getter-doc "Output only. The URI of the `File`.",
-     :setter-doc
-       "Setter for uri.\n\n<p>uri: Output only. The URI of the `File`."}
+     :doc "Setter for uri.\n\nuri: Output only. The URI of the `File`."}
     [:string {:min 1, :gen/max 1}]]
    [:videoMetadata
     {:optional true,
-     :getter-doc "Output only. Metadata for a video.",
-     :setter-doc
-       "Setter for videoMetadata.\n\n<p>videoMetadata: Output only. Metadata for a video."}
+     :doc
+       "Setter for videoMetadata.\n\nvideoMetadata: Output only. Metadata for a video."}
     [:map-of [:or simple-keyword? [:string {:min 1}]] :any]]])
 
 (global/include-registry! "gcp.genai.types.File" {:gcp.genai.types/File schema})

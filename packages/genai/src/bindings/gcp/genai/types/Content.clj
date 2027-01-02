@@ -4,13 +4,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.Content"
    :gcp.dev/certification
-     {:base-seed 1798637222143
+     {:base-seed 1798842840594
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637222143 :standard 1798637222144 :stress 1798637222145}
+        {:smoke 1798842840594 :standard 1798842840595 :stress 1798842840596}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:02.369494764Z"}}
+      :timestamp "2027-01-01T22:34:00.821965144Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -54,23 +54,19 @@
     :gcp/key :gcp.genai.types/Content}
    [:parts
     {:optional true,
-     :getter-doc
-       "List of parts that constitute a single message. Each part may have a different IANA MIME type.",
-     :setter-doc
-       "Setter for parts.\n\n<p>parts: List of parts that constitute a single message. Each part may have a different IANA\nMIME type."}
+     :doc
+       "Setter for parts.\n\nparts: List of parts that constitute a single message. Each part may have a different IANA\nMIME type."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/Part]]
    [:role
     {:optional true,
-     :getter-doc
-       "Optional. The producer of the content. Must be either 'user' or 'model'. If not set, the\nservice will default to 'user'.",
-     :setter-doc
-       "Setter for role.\n\n<p>role: Optional. The producer of the content. Must be either 'user' or 'model'. If not set,\nthe service will default to 'user'."}
+     :doc
+       "Setter for role.\n\nrole: Optional. The producer of the content. Must be either 'user' or 'model'. If not set,\nthe service will default to 'user'."}
     [:string {:min 1, :gen/max 1}]]
    [:text
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the concatenation of all text parts in this content.\n\n<p>Returns null if there are no parts in the content. Returns an empty string if parts exists\nbut none of the parts contain text."}
+     :doc
+       "Returns the concatenation of all text parts in this content.\n\nReturns null if there are no parts in the content. Returns an empty string if parts exists\nbut none of the parts contain text."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.Content"

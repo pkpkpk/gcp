@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.SetIamPolicyInstanceRequest
   {:doc
-     "<pre>\nA request message for Instances.SetIamPolicy. See the method description for details.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.SetIamPolicyInstanceRequest}"
+     "A request message for Instances.SetIamPolicy. See the method description for details.\n\nProtobuf type `google.cloud.compute.v1.SetIamPolicyInstanceRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.SetIamPolicyInstanceRequest"
    :gcp.dev/certification
-     {:base-seed 1798810102491
+     {:base-seed 1798842829034
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810102491 :standard 1798810102492 :stress 1798810102493}
+        {:smoke 1798842829034 :standard 1798842829035 :stress 1798842829036}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:22.510993294Z"}}
+      :timestamp "2027-01-01T22:33:49.055186472Z"}}
   (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.compute.v1.ZoneSetPolicyRequest :as ZoneSetPolicyRequest]
             [gcp.global :as global])
@@ -51,32 +51,24 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA request message for Instances.SetIamPolicy. See the method description for details.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.SetIamPolicyInstanceRequest}",
+      "A request message for Instances.SetIamPolicy. See the method description for details.\n\nProtobuf type `google.cloud.compute.v1.SetIamPolicyInstanceRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/SetIamPolicyInstanceRequest}
    [:project
-    {:getter-doc
-       "<pre>\nProject ID for this request.\n</pre>\n\n<code>string project = 227560217 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The project.",
-     :setter-doc
-       "<pre>\nProject ID for this request.\n</pre>\n\n<code>string project = 227560217 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The project to set.\n@return This builder for chaining."}
+    {:doc
+       "Project ID for this request.\n\n`string project = 227560217 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:resource
-    {:getter-doc
-       "<pre>\nName or id of the resource for this request.\n</pre>\n\n<code>string resource = 195806222 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The resource.",
-     :setter-doc
-       "<pre>\nName or id of the resource for this request.\n</pre>\n\n<code>string resource = 195806222 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The resource to set.\n@return This builder for chaining."}
+    {:doc
+       "Name or id of the resource for this request.\n\n`string resource = 195806222 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:zone
-    {:getter-doc
-       "<pre>\nThe name of the zone for this request.\n</pre>\n\n<code>string zone = 3744684 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The zone.",
-     :setter-doc
-       "<pre>\nThe name of the zone for this request.\n</pre>\n\n<code>string zone = 3744684 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The zone to set.\n@return This builder for chaining."}
+    {:doc
+       "The name of the zone for this request.\n\n`string zone = 3744684 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:zoneSetPolicyRequestResource
-    {:getter-doc
-       "<pre>\nThe body resource for this request\n</pre>\n\n<code>\n.google.cloud.compute.v1.ZoneSetPolicyRequest zone_set_policy_request_resource = 382082107 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The zoneSetPolicyRequestResource.",
-     :setter-doc
-       "<pre>\nThe body resource for this request\n</pre>\n\n<code>\n.google.cloud.compute.v1.ZoneSetPolicyRequest zone_set_policy_request_resource = 382082107 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    {:doc
+       "The body resource for this request\n\n`.google.cloud.compute.v1.ZoneSetPolicyRequest zone_set_policy_request_resource = 382082107 [(.google.api.field_behavior) = REQUIRED];`"}
     :gcp.compute.v1/ZoneSetPolicyRequest]])
 
 (global/include-registry! "gcp.compute.v1.SetIamPolicyInstanceRequest"

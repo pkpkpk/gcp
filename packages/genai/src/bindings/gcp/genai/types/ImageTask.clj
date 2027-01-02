@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.ImageTask
   {:doc
-     "Optional image task.\n\n<p>If not set, the model decides what to do from the prompt and input images."
+     "Optional image task.\n\nIf not set, the model decides what to do from the prompt and input images."
    :file-git-sha "4b4628c424710975db0422eeea18d21c10784c91"
    :fqcn "com.google.genai.types.ImageTask"
    :gcp.dev/certification
-     {:base-seed 1798637225611
+     {:base-seed 1798842844919
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225611 :standard 1798637225612 :stress 1798637225613}
+        {:smoke 1798842844919 :standard 1798842844920 :stress 1798842844921}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.613781606Z"}}
+      :timestamp "2027-01-01T22:34:04.922554630Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types ImageTask ImageTask$Known]))
@@ -42,7 +42,7 @@
   [:enum
    {:closed true,
     :doc
-      "Optional image task.\n\n<p>If not set, the model decides what to do from the prompt and input images.",
+      "Optional image task.\n\nIf not set, the model decides what to do from the prompt and input images.",
     :gcp/category :string-enum,
     :gcp/key :gcp.genai.types/ImageTask} "TASK_UNSPECIFIED" "UPSCALE"
    "SVG_LAYERING" "IMAGE_TASK_UNSPECIFIED"])

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.GetStorageLayoutRequest
   {:doc
-     "<pre>\nRequest message for GetStorageLayout.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.GetStorageLayoutRequest}"
+     "Request message for GetStorageLayout.\n\nProtobuf type `google.storage.control.v2.GetStorageLayoutRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.GetStorageLayoutRequest"
    :gcp.dev/certification
-     {:base-seed 1798637270133
+     {:base-seed 1798842901278
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637270133 :standard 1798637270134 :stress 1798637270135}
+        {:smoke 1798842901278 :standard 1798842901279 :stress 1798842901280}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:50.136980900Z"}}
+      :timestamp "2027-01-01T22:35:01.282510916Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -49,28 +49,22 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for GetStorageLayout.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.GetStorageLayoutRequest}",
+      "Request message for GetStorageLayout.\n\nProtobuf type `google.storage.control.v2.GetStorageLayoutRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/GetStorageLayoutRequest}
    [:name
-    {:getter-doc
-       "<pre>\nRequired. The name of the StorageLayout resource.\nFormat: `projects/{project}/buckets/{bucket}/storageLayout`\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nRequired. The name of the StorageLayout resource.\nFormat: `projects/{project}/buckets/{bucket}/storageLayout`\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The name of the StorageLayout resource.\nFormat: `projects/{project}/buckets/{bucket}/storageLayout`\n\n`string name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:prefix
     {:optional true,
-     :getter-doc
-       "<pre>\nAn optional prefix used for permission check. It is useful when the caller\nonly has limited permissions under a specific prefix.\n</pre>\n\n<code>string prefix = 2;</code>\n\n@return The prefix.",
-     :setter-doc
-       "<pre>\nAn optional prefix used for permission check. It is useful when the caller\nonly has limited permissions under a specific prefix.\n</pre>\n\n<code>string prefix = 2;</code>\n\n@param value The prefix to set.\n@return This builder for chaining."}
+     :doc
+       "An optional prefix used for permission check. It is useful when the caller\nonly has limited permissions under a specific prefix.\n\n`string prefix = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:requestId
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@return The requestId.",
-     :setter-doc
-       "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@param value The requestId to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n\n`string request_id = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.storage.control.v2.GetStorageLayoutRequest"

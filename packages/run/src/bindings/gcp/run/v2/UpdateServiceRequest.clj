@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.UpdateServiceRequest
   {:doc
-     "<pre>\nRequest message for updating a service.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.UpdateServiceRequest}"
+     "Request message for updating a service.\n\nProtobuf type `google.cloud.run.v2.UpdateServiceRequest`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.UpdateServiceRequest"
    :gcp.dev/certification
-     {:base-seed 1798637211707
+     {:base-seed 1798842886510
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637211707 :standard 1798637211708 :stress 1798637211709}
+        {:smoke 1798842886510 :standard 1798842886511 :stress 1798842886512}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:52.019884743Z"}}
+      :timestamp "2027-01-01T22:34:46.836135371Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
@@ -59,42 +59,32 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for updating a service.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.UpdateServiceRequest}",
+      "Request message for updating a service.\n\nProtobuf type `google.cloud.run.v2.UpdateServiceRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/UpdateServiceRequest}
    [:allowMissing
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. If set to true, and if the Service does not exist, it will create\na new one. The caller must have 'run.services.create' permissions if this\nis set to true and the Service does not exist.\n</pre>\n\n<code>bool allow_missing = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The allowMissing.",
-     :setter-doc
-       "<pre>\nOptional. If set to true, and if the Service does not exist, it will create\na new one. The caller must have 'run.services.create' permissions if this\nis set to true and the Service does not exist.\n</pre>\n\n<code>bool allow_missing = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The allowMissing to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. If set to true, and if the Service does not exist, it will create\na new one. The caller must have 'run.services.create' permissions if this\nis set to true and the Service does not exist.\n\n`bool allow_missing = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
     :boolean]
    [:forceNewRevision
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. If set to true, a new revision will be created from the template\neven if the system doesn't detect any changes from the previously deployed\nrevision.\n\nThis may be useful for cases where the underlying resources need to be\nrecreated or reinitialized. For example if the image is specified by label,\nbut the underlying image digest has changed) or if the container performs\ndeployment initialization work that needs to be performed again.\n</pre>\n\n<code>bool force_new_revision = 5 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The forceNewRevision.",
-     :setter-doc
-       "<pre>\nOptional. If set to true, a new revision will be created from the template\neven if the system doesn't detect any changes from the previously deployed\nrevision.\n\nThis may be useful for cases where the underlying resources need to be\nrecreated or reinitialized. For example if the image is specified by label,\nbut the underlying image digest has changed) or if the container performs\ndeployment initialization work that needs to be performed again.\n</pre>\n\n<code>bool force_new_revision = 5 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The forceNewRevision to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. If set to true, a new revision will be created from the template\neven if the system doesn't detect any changes from the previously deployed\nrevision.\n\nThis may be useful for cases where the underlying resources need to be\nrecreated or reinitialized. For example if the image is specified by label,\nbut the underlying image digest has changed) or if the container performs\ndeployment initialization work that needs to be performed again.\n\n`bool force_new_revision = 5 [(.google.api.field_behavior) = OPTIONAL];`"}
     :boolean]
    [:service
-    {:getter-doc
-       "<pre>\nRequired. The Service to be updated.\n</pre>\n\n<code>.google.cloud.run.v2.Service service = 1 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The service.",
-     :setter-doc
-       "<pre>\nRequired. The Service to be updated.\n</pre>\n\n<code>.google.cloud.run.v2.Service service = 1 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    {:doc
+       "Required. The Service to be updated.\n\n`.google.cloud.run.v2.Service service = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     :gcp.run.v2/Service]
    [:updateMask
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The list of fields to be updated.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The updateMask.",
-     :setter-doc
-       "<pre>\nOptional. The list of fields to be updated.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. The list of fields to be updated.\n\n`.google.protobuf.FieldMask update_mask = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/FieldMask]
    [:validateOnly
     {:optional true,
-     :getter-doc
-       "<pre>\nIndicates that the request should be validated and default values\npopulated, without persisting the request or updating any resources.\n</pre>\n\n<code>bool validate_only = 3;</code>\n\n@return The validateOnly.",
-     :setter-doc
-       "<pre>\nIndicates that the request should be validated and default values\npopulated, without persisting the request or updating any resources.\n</pre>\n\n<code>bool validate_only = 3;</code>\n\n@param value The validateOnly to set.\n@return This builder for chaining."}
+     :doc
+       "Indicates that the request should be validated and default values\npopulated, without persisting the request or updating any resources.\n\n`bool validate_only = 3;`"}
     :boolean]])
 
 (global/include-registry! "gcp.run.v2.UpdateServiceRequest"

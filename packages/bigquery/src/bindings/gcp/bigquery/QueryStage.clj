@@ -1,7 +1,7 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.QueryStage
   {:doc
-     "BigQuery provides diagnostic information about a completed query's execution plan (or query plan\nfor short). The query plan describes a query as a series of stages, with each stage comprising a\nnumber of steps that read from data sources, perform a series of transformations on the input,\nand emit an output to a future stage (or the final result). This class contains information on a\nquery stage.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/query-plan-explanation\">Query Plan</a>"
+     "BigQuery provides diagnostic information about a completed query's execution plan (or query plan\nfor short). The query plan describes a query as a series of stages, with each stage comprising a\nnumber of steps that read from data sources, perform a series of transformations on the input,\nand emit an output to a future stage (or the final result). This class contains information on a\nquery stage."
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.QueryStage"
    :gcp.dev/certification
@@ -11,7 +11,9 @@
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :read-only
       :skipped true
-      :timestamp "2026-12-30T13:26:31.221306400Z"}}
+      :timestamp "2027-01-01T22:33:34.105669910Z"}
+   :gcp/see
+     ["https://docs.cloud.google.com/bigquery/docs/query-plan-explanation"]}
   (:refer-clojure :only
                   [assoc cond-> declare defn let mapv not= seq some->> when])
   (:require [gcp.global :as global])
@@ -39,14 +41,17 @@
   [:map
    {:closed true,
     :doc
-      "Each query stage is made of a number of steps. This class contains information on a query step.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/query-plan-explanation#step_details\">Steps\n    Metadata</a>",
+      "Each query stage is made of a number of steps. This class contains information on a query step.",
     :gcp/category :nested/read-only,
-    :gcp/key :gcp.bigquery/QueryStage.QueryStep}
+    :gcp/key :gcp.bigquery/QueryStage.QueryStep,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/query-plan-explanation#step_details"]}
    [:name
     {:read-only? true,
      :optional true,
-     :doc
-       "Returns a machine-readable name for the operation.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/query-plan-explanation#step_details\">Steps\n    Metadata</a>"}
+     :doc "Returns a machine-readable name for the operation.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/query-plan-explanation#step_details"]}
     [:string {:min 1, :gen/max 1}]]
    [:substeps
     {:read-only? true,
@@ -123,9 +128,11 @@
   [:map
    {:closed true,
     :doc
-      "BigQuery provides diagnostic information about a completed query's execution plan (or query plan\nfor short). The query plan describes a query as a series of stages, with each stage comprising a\nnumber of steps that read from data sources, perform a series of transformations on the input,\nand emit an output to a future stage (or the final result). This class contains information on a\nquery stage.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/query-plan-explanation\">Query Plan</a>",
+      "BigQuery provides diagnostic information about a completed query's execution plan (or query plan\nfor short). The query plan describes a query as a series of stages, with each stage comprising a\nnumber of steps that read from data sources, perform a series of transformations on the input,\nand emit an output to a future stage (or the final result). This class contains information on a\nquery stage.",
     :gcp/category :read-only,
-    :gcp/key :gcp.bigquery/QueryStage}
+    :gcp/key :gcp.bigquery/QueryStage,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/query-plan-explanation"]}
    [:completedParallelInputs
     {:read-only? true,
      :optional true,

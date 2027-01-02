@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.HelpLink
   {:doc
-     "<pre>\nDescribes a URL link.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.HelpLink}"
+     "Describes a URL link.\n\nProtobuf type `google.cloud.compute.v1.HelpLink`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.HelpLink"
    :gcp.dev/certification
-     {:base-seed 1798810101288
+     {:base-seed 1798842827739
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810101288 :standard 1798810101289 :stress 1798810101290}
+        {:smoke 1798842827739 :standard 1798842827740 :stress 1798842827741}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:21.291560670Z"}}
+      :timestamp "2027-01-01T22:33:47.742636381Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 HelpLink HelpLink$Builder]))
@@ -40,22 +40,17 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nDescribes a URL link.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.HelpLink}",
+      "Describes a URL link.\n\nProtobuf type `google.cloud.compute.v1.HelpLink`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/HelpLink}
    [:description
     {:optional true,
-     :getter-doc
-       "<pre>\nDescribes what the link offers.\n</pre>\n\n<code>optional string description = 422937596;</code>\n\n@return The description.",
-     :setter-doc
-       "<pre>\nDescribes what the link offers.\n</pre>\n\n<code>optional string description = 422937596;</code>\n\n@param value The description to set.\n@return This builder for chaining."}
+     :doc
+       "Describes what the link offers.\n\n`optional string description = 422937596;`"}
     [:string {:gen/max 1}]]
    [:url
     {:optional true,
-     :getter-doc
-       "<pre>\nThe URL of the link.\n</pre>\n\n<code>optional string url = 116079;</code>\n\n@return The url.",
-     :setter-doc
-       "<pre>\nThe URL of the link.\n</pre>\n\n<code>optional string url = 116079;</code>\n\n@param value The url to set.\n@return This builder for chaining."}
+     :doc "The URL of the link.\n\n`optional string url = 116079;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry! "gcp.compute.v1.HelpLink"

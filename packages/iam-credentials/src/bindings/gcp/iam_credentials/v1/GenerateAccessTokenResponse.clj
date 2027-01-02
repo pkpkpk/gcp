@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-credentials.v1.GenerateAccessTokenResponse
-  {:doc
-     "Protobuf type {@code google.iam.credentials.v1.GenerateAccessTokenResponse}"
+  {:doc "Protobuf type `google.iam.credentials.v1.GenerateAccessTokenResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.iam.credentials.v1.GenerateAccessTokenResponse"
    :gcp.dev/certification
-     {:base-seed 1798637258882
+     {:base-seed 1798842872891
       :manifest "21899321-1b05-5410-81cc-6cf12d289606"
       :passed-stages
-        {:smoke 1798637258882 :standard 1798637258883 :stress 1798637258884}
+        {:smoke 1798842872891 :standard 1798842872892 :stress 1798842872893}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:38.886748489Z"}}
+      :timestamp "2027-01-01T22:34:32.896213959Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
@@ -54,22 +53,17 @@
   [:map
    {:closed true,
     :doc
-      "Protobuf type {@code google.iam.credentials.v1.GenerateAccessTokenResponse}",
+      "Protobuf type `google.iam.credentials.v1.GenerateAccessTokenResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.iam-credentials.v1/GenerateAccessTokenResponse}
    [:accessToken
     {:optional true,
-     :getter-doc
-       "<pre>\nThe OAuth 2.0 access token.\n</pre>\n\n<code>string access_token = 1;</code>\n\n@return The accessToken.",
-     :setter-doc
-       "<pre>\nThe OAuth 2.0 access token.\n</pre>\n\n<code>string access_token = 1;</code>\n\n@param value The accessToken to set.\n@return This builder for chaining."}
+     :doc "The OAuth 2.0 access token.\n\n`string access_token = 1;`"}
     [:string {:min 1, :gen/max 1}]]
    [:expireTime
     {:optional true,
-     :getter-doc
-       "<pre>\nToken expiration time.\nThe expiration time is always set.\n</pre>\n\n<code>.google.protobuf.Timestamp expire_time = 3;</code>\n\n@return The expireTime.",
-     :setter-doc
-       "<pre>\nToken expiration time.\nThe expiration time is always set.\n</pre>\n\n<code>.google.protobuf.Timestamp expire_time = 3;</code>"}
+     :doc
+       "Token expiration time.\nThe expiration time is always set.\n\n`.google.protobuf.Timestamp expire_time = 3;`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (global/include-registry! "gcp.iam-credentials.v1.GenerateAccessTokenResponse"

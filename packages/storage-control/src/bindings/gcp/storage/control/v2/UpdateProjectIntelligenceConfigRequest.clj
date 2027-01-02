@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.UpdateProjectIntelligenceConfigRequest
   {:doc
-     "<pre>\nRequest message to update the `IntelligenceConfig` resource associated with\nyour project.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.UpdateProjectIntelligenceConfigRequest}"
+     "Request message to update the `IntelligenceConfig` resource associated with\nyour project.\n\nProtobuf type `google.storage.control.v2.UpdateProjectIntelligenceConfigRequest`"
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.UpdateProjectIntelligenceConfigRequest"
    :gcp.dev/certification
-     {:base-seed 1798637269163
+     {:base-seed 1798842899988
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637269163 :standard 1798637269164 :stress 1798637269165}
+        {:smoke 1798842899988 :standard 1798842899989 :stress 1798842899990}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:49.196461929Z"}}
+      :timestamp "2027-01-01T22:35:00.022887983Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
@@ -60,27 +60,21 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message to update the `IntelligenceConfig` resource associated with\nyour project.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.UpdateProjectIntelligenceConfigRequest}",
+      "Request message to update the `IntelligenceConfig` resource associated with\nyour project.\n\nProtobuf type `google.storage.control.v2.UpdateProjectIntelligenceConfigRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/UpdateProjectIntelligenceConfigRequest}
    [:intelligenceConfig
-    {:getter-doc
-       "<pre>\nRequired. The `IntelligenceConfig` resource to be updated.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig intelligence_config = 1 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The intelligenceConfig.",
-     :setter-doc
-       "<pre>\nRequired. The `IntelligenceConfig` resource to be updated.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig intelligence_config = 1 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    {:doc
+       "Required. The `IntelligenceConfig` resource to be updated.\n\n`.google.storage.control.v2.IntelligenceConfig intelligence_config = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     :gcp.storage.control.v2/IntelligenceConfig]
    [:requestId
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The ID that uniquely identifies the request, preventing duplicate\nprocessing.\n</pre>\n\n<code>\nstring request_id = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@return The requestId.",
-     :setter-doc
-       "<pre>\nOptional. The ID that uniquely identifies the request, preventing duplicate\nprocessing.\n</pre>\n\n<code>\nstring request_id = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@param value The requestId to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The ID that uniquely identifies the request, preventing duplicate\nprocessing.\n\n`string request_id = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:updateMask
-    {:getter-doc
-       "<pre>\nRequired. The `update_mask` that specifies the fields within the\n`IntelligenceConfig` resource that should be modified by this update. Only\nthe listed fields are updated.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The updateMask.",
-     :setter-doc
-       "<pre>\nRequired. The `update_mask` that specifies the fields within the\n`IntelligenceConfig` resource that should be modified by this update. Only\nthe listed fields are updated.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    {:doc
+       "Required. The `update_mask` that specifies the fields within the\n`IntelligenceConfig` resource that should be modified by this update. Only\nthe listed fields are updated.\n\n`.google.protobuf.FieldMask update_mask = 2 [(.google.api.field_behavior) = REQUIRED];`"}
     :gcp.foreign.com.google.protobuf/FieldMask]])
 
 (global/include-registry!

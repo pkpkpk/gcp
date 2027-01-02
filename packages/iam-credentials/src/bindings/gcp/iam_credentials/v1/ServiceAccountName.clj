@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-credentials.v1.ServiceAccountName
-  {:doc nil
-   :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
+  {:file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.cloud.iam.credentials.v1.ServiceAccountName"
    :gcp.dev/certification
-     {:base-seed 1798637258953
+     {:base-seed 1798842872974
       :manifest "21899321-1b05-5410-81cc-6cf12d289606"
       :passed-stages
-        {:smoke 1798637258953 :standard 1798637258954 :stress 1798637258955}
+        {:smoke 1798842872974 :standard 1798842872975 :stress 1798842872976}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:38.959647489Z"}}
+      :timestamp "2027-01-01T22:34:32.981867298Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? some?
                    when])
@@ -43,15 +42,12 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.iam-credentials.v1/ServiceAccountName}
    [:fieldValuesMap {:optional true, :read-only? true}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
-     [:string {:min 1, :gen/max 1}]]]
-   [:project {:getter-doc nil, :setter-doc nil} [:string {:min 1, :gen/max 1}]]
-   [:serviceAccount {:getter-doc nil, :setter-doc nil}
-    [:string {:min 1, :gen/max 1}]]])
+     [:string {:min 1, :gen/max 1}]]] [:project [:string {:min 1, :gen/max 1}]]
+   [:serviceAccount [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.iam-credentials.v1.ServiceAccountName"
                           {:gcp.iam-credentials.v1/ServiceAccountName schema})

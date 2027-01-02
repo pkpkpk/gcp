@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.ContainerStatus
   {:doc
-     "<pre>\nContainerStatus holds the information of container name and image digest\nvalue.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.ContainerStatus}"
+     "ContainerStatus holds the information of container name and image digest\nvalue.\n\nProtobuf type `google.cloud.run.v2.ContainerStatus`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ContainerStatus"
    :gcp.dev/certification
-     {:base-seed 1798637209687
+     {:base-seed 1798842884220
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637209687 :standard 1798637209688 :stress 1798637209689}
+        {:smoke 1798842884220 :standard 1798842884221 :stress 1798842884222}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:49.690768565Z"}}
+      :timestamp "2027-01-01T22:34:44.223304523Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global])
@@ -45,22 +45,17 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nContainerStatus holds the information of container name and image digest\nvalue.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.ContainerStatus}",
+      "ContainerStatus holds the information of container name and image digest\nvalue.\n\nProtobuf type `google.cloud.run.v2.ContainerStatus`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/ContainerStatus}
    [:imageDigest
     {:optional true,
-     :getter-doc
-       "<pre>\nImageDigest holds the resolved digest for the image specified and resolved\nduring the creation of Revision. This field holds the digest value\nregardless of whether a tag or digest was originally specified in the\nContainer object.\n</pre>\n\n<code>string image_digest = 2;</code>\n\n@return The imageDigest.",
-     :setter-doc
-       "<pre>\nImageDigest holds the resolved digest for the image specified and resolved\nduring the creation of Revision. This field holds the digest value\nregardless of whether a tag or digest was originally specified in the\nContainer object.\n</pre>\n\n<code>string image_digest = 2;</code>\n\n@param value The imageDigest to set.\n@return This builder for chaining."}
+     :doc
+       "ImageDigest holds the resolved digest for the image specified and resolved\nduring the creation of Revision. This field holds the digest value\nregardless of whether a tag or digest was originally specified in the\nContainer object.\n\n`string image_digest = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nThe name of the container, if specified.\n</pre>\n\n<code>string name = 1;</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nThe name of the container, if specified.\n</pre>\n\n<code>string name = 1;</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc "The name of the container, if specified.\n\n`string name = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.run.v2.ContainerStatus"

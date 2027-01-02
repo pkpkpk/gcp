@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.TrafficTargetStatus
   {:doc
-     "<pre>\nRepresents the observed state of a single `TrafficTarget` entry.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.TrafficTargetStatus}"
+     "Represents the observed state of a single `TrafficTarget` entry.\n\nProtobuf type `google.cloud.run.v2.TrafficTargetStatus`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.TrafficTargetStatus"
    :gcp.dev/certification
-     {:base-seed 1798637207974
+     {:base-seed 1798842882672
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637207974 :standard 1798637207975 :stress 1798637207976}
+        {:smoke 1798842882672 :standard 1798842882673 :stress 1798842882674}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:47.979647860Z"}}
+      :timestamp "2027-01-01T22:34:42.678279024Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -57,45 +57,32 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents the observed state of a single `TrafficTarget` entry.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.TrafficTargetStatus}",
+      "Represents the observed state of a single `TrafficTarget` entry.\n\nProtobuf type `google.cloud.run.v2.TrafficTargetStatus`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/TrafficTargetStatus}
    [:percent
     {:optional true,
-     :getter-doc
-       "<pre>\nSpecifies percent of the traffic to this Revision.\n</pre>\n\n<code>int32 percent = 3;</code>\n\n@return The percent.",
-     :setter-doc
-       "<pre>\nSpecifies percent of the traffic to this Revision.\n</pre>\n\n<code>int32 percent = 3;</code>\n\n@param value The percent to set.\n@return This builder for chaining."}
+     :doc
+       "Specifies percent of the traffic to this Revision.\n\n`int32 percent = 3;`"}
     :i32]
    [:revision
     {:optional true,
-     :getter-doc
-       "<pre>\nRevision to which this traffic is sent.\n</pre>\n\n<code>string revision = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@return The revision.",
-     :setter-doc
-       "<pre>\nRevision to which this traffic is sent.\n</pre>\n\n<code>string revision = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@param value The revision to set.\n@return This builder for chaining."}
+     :doc
+       "Revision to which this traffic is sent.\n\n`string revision = 2 [(.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:tag
     {:optional true,
-     :getter-doc
-       "<pre>\nIndicates the string used in the URI to exclusively reference this target.\n</pre>\n\n<code>string tag = 4;</code>\n\n@return The tag.",
-     :setter-doc
-       "<pre>\nIndicates the string used in the URI to exclusively reference this target.\n</pre>\n\n<code>string tag = 4;</code>\n\n@param value The tag to set.\n@return This builder for chaining."}
+     :doc
+       "Indicates the string used in the URI to exclusively reference this target.\n\n`string tag = 4;`"}
     [:string {:min 1, :gen/max 1}]]
    [:type
     {:optional true,
-     :getter-doc
-       "<pre>\nThe allocation type for this traffic target.\n</pre>\n\n<code>.google.cloud.run.v2.TrafficTargetAllocationType type = 1;</code>\n\n@return The type.",
-     :setter-doc
-       "<pre>\nThe allocation type for this traffic target.\n</pre>\n\n<code>.google.cloud.run.v2.TrafficTargetAllocationType type = 1;</code>\n\n@param value The type to set.\n@return This builder for chaining."}
+     :doc
+       "The allocation type for this traffic target.\n\n`.google.cloud.run.v2.TrafficTargetAllocationType type = 1;`"}
     [:enum {:closed true} "TRAFFIC_TARGET_ALLOCATION_TYPE_UNSPECIFIED"
      "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST"
      "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION"]]
-   [:uri
-    {:optional true,
-     :getter-doc
-       "<pre>\nDisplays the target URI.\n</pre>\n\n<code>string uri = 5;</code>\n\n@return The uri.",
-     :setter-doc
-       "<pre>\nDisplays the target URI.\n</pre>\n\n<code>string uri = 5;</code>\n\n@param value The uri to set.\n@return This builder for chaining."}
+   [:uri {:optional true, :doc "Displays the target URI.\n\n`string uri = 5;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.run.v2.TrafficTargetStatus"

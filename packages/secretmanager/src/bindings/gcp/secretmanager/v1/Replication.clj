@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager.v1.Replication
   {:doc
-     "<pre>\nA policy that defines the replication and encryption configuration of data.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.Replication}"
+     "A policy that defines the replication and encryption configuration of data.\n\nProtobuf type `google.cloud.secretmanager.v1.Replication`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.secretmanager.v1.Replication"
    :gcp.dev/certification
-     {:base-seed 1798637265775
+     {:base-seed 1798842894266
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798637265775 :standard 1798637265776 :stress 1798637265777}
+        {:smoke 1798842894266 :standard 1798842894267 :stress 1798842894268}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:45.802449674Z"}}
+      :timestamp "2027-01-01T22:34:54.293115238Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let mapv
                    not= seq some->> some? when])
@@ -57,15 +57,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA replication policy that replicates the\n[Secret][google.cloud.secretmanager.v1.Secret] payload without any\nrestrictions.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.Replication.Automatic}",
+      "A replication policy that replicates the\n[Secret][google.cloud.secretmanager.v1.Secret] payload without any\nrestrictions.\n\nProtobuf type `google.cloud.secretmanager.v1.Replication.Automatic`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.secretmanager.v1/Replication.Automatic}
    [:customerManagedEncryption
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The customer-managed encryption configuration of the\n[Secret][google.cloud.secretmanager.v1.Secret]. If no configuration is\nprovided, Google-managed default encryption is used.\n\nUpdates to the [Secret][google.cloud.secretmanager.v1.Secret] encryption\nconfiguration only apply to\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion] added\nafterwards. They do not apply retroactively to existing\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion].\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.CustomerManagedEncryption customer_managed_encryption = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The customerManagedEncryption.",
-     :setter-doc
-       "<pre>\nOptional. The customer-managed encryption configuration of the\n[Secret][google.cloud.secretmanager.v1.Secret]. If no configuration is\nprovided, Google-managed default encryption is used.\n\nUpdates to the [Secret][google.cloud.secretmanager.v1.Secret] encryption\nconfiguration only apply to\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion] added\nafterwards. They do not apply retroactively to existing\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion].\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.CustomerManagedEncryption customer_managed_encryption = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. The customer-managed encryption configuration of the\n[Secret][google.cloud.secretmanager.v1.Secret]. If no configuration is\nprovided, Google-managed default encryption is used.\n\nUpdates to the [Secret][google.cloud.secretmanager.v1.Secret] encryption\nconfiguration only apply to\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion] added\nafterwards. They do not apply retroactively to existing\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion].\n\n`.google.cloud.secretmanager.v1.CustomerManagedEncryption customer_managed_encryption = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.secretmanager.v1/CustomerManagedEncryption]])
 
 (defn ^Replication$UserManaged$Replica UserManaged$Replica-from-edn
@@ -95,22 +93,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents a Replica for this\n[Secret][google.cloud.secretmanager.v1.Secret].\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.Replication.UserManaged.Replica}",
+      "Represents a Replica for this\n[Secret][google.cloud.secretmanager.v1.Secret].\n\nProtobuf type `google.cloud.secretmanager.v1.Replication.UserManaged.Replica`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.secretmanager.v1/Replication.UserManaged.Replica}
    [:customerManagedEncryption
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The customer-managed encryption configuration of the\n[User-Managed Replica][Replication.UserManaged.Replica]. If no\nconfiguration is provided, Google-managed default encryption is used.\n\nUpdates to the [Secret][google.cloud.secretmanager.v1.Secret]\nencryption configuration only apply to\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion] added\nafterwards. They do not apply retroactively to existing\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion].\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.CustomerManagedEncryption customer_managed_encryption = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The customerManagedEncryption.",
-     :setter-doc
-       "<pre>\nOptional. The customer-managed encryption configuration of the\n[User-Managed Replica][Replication.UserManaged.Replica]. If no\nconfiguration is provided, Google-managed default encryption is used.\n\nUpdates to the [Secret][google.cloud.secretmanager.v1.Secret]\nencryption configuration only apply to\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion] added\nafterwards. They do not apply retroactively to existing\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion].\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.CustomerManagedEncryption customer_managed_encryption = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. The customer-managed encryption configuration of the\n[User-Managed Replica][Replication.UserManaged.Replica]. If no\nconfiguration is provided, Google-managed default encryption is used.\n\nUpdates to the [Secret][google.cloud.secretmanager.v1.Secret]\nencryption configuration only apply to\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion] added\nafterwards. They do not apply retroactively to existing\n[SecretVersions][google.cloud.secretmanager.v1.SecretVersion].\n\n`.google.cloud.secretmanager.v1.CustomerManagedEncryption customer_managed_encryption = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.secretmanager.v1/CustomerManagedEncryption]
    [:location
     {:optional true,
-     :getter-doc
-       "<pre>\nThe canonical IDs of the location to replicate data.\nFor example: `\"us-east1\"`.\n</pre>\n\n<code>string location = 1;</code>\n\n@return The location.",
-     :setter-doc
-       "<pre>\nThe canonical IDs of the location to replicate data.\nFor example: `\"us-east1\"`.\n</pre>\n\n<code>string location = 1;</code>\n\n@param value The location to set.\n@return This builder for chaining."}
+     :doc
+       "The canonical IDs of the location to replicate data.\nFor example: `\"us-east1\"`.\n\n`string location = 1;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn ^Replication$UserManaged UserManaged-from-edn
@@ -131,21 +125,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA replication policy that replicates the\n[Secret][google.cloud.secretmanager.v1.Secret] payload into the locations\nspecified in\n[Replication.UserManaged.replicas][google.cloud.secretmanager.v1.Replication.UserManaged.replicas]\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.Replication.UserManaged}",
+      "A replication policy that replicates the\n[Secret][google.cloud.secretmanager.v1.Secret] payload into the locations\nspecified in\n[Replication.UserManaged.replicas][google.cloud.secretmanager.v1.Replication.UserManaged.replicas]\n\nProtobuf type `google.cloud.secretmanager.v1.Replication.UserManaged`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.secretmanager.v1/Replication.UserManaged}
    [:replicas
-    {:getter-doc
-       "<pre>\nRequired. The list of Replicas for this\n[Secret][google.cloud.secretmanager.v1.Secret].\n\nCannot be empty.\n</pre>\n\n<code>\nrepeated .google.cloud.secretmanager.v1.Replication.UserManaged.Replica replicas = 1 [(.google.api.field_behavior) = REQUIRED];\n</code>",
-     :setter-doc
-       "<pre>\nRequired. The list of Replicas for this\n[Secret][google.cloud.secretmanager.v1.Secret].\n\nCannot be empty.\n</pre>\n\n<code>\nrepeated .google.cloud.secretmanager.v1.Replication.UserManaged.Replica replicas = 1 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    {:doc
+       "Required. The list of Replicas for this\n[Secret][google.cloud.secretmanager.v1.Secret].\n\nCannot be empty.\n\n`repeated .google.cloud.secretmanager.v1.Replication.UserManaged.Replica replicas = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     [:sequential {:min 1, :gen/max 2}
      [:ref :gcp.secretmanager.v1/Replication.UserManaged.Replica]]]])
 
 (def ReplicationCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.secretmanager.v1/Replication.ReplicationCase} "AUTOMATIC"
    "USER_MANAGED" "REPLICATION_NOT_SET"])
@@ -182,23 +173,19 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nA policy that defines the replication and encryption configuration of data.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.Replication}",
+      "A policy that defines the replication and encryption configuration of data.\n\nProtobuf type `google.cloud.secretmanager.v1.Replication`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.secretmanager.v1/Replication}
    [:map {:closed true}
     [:automatic
      {:optional true,
-      :getter-doc
-        "<pre>\nThe [Secret][google.cloud.secretmanager.v1.Secret] will automatically be\nreplicated without any restrictions.\n</pre>\n\n<code>.google.cloud.secretmanager.v1.Replication.Automatic automatic = 1;</code>\n\n@return The automatic.",
-      :setter-doc
-        "<pre>\nThe [Secret][google.cloud.secretmanager.v1.Secret] will automatically be\nreplicated without any restrictions.\n</pre>\n\n<code>.google.cloud.secretmanager.v1.Replication.Automatic automatic = 1;</code>"}
+      :doc
+        "The [Secret][google.cloud.secretmanager.v1.Secret] will automatically be\nreplicated without any restrictions.\n\n`.google.cloud.secretmanager.v1.Replication.Automatic automatic = 1;`"}
      [:ref :gcp.secretmanager.v1/Replication.Automatic]]
     [:userManaged
      {:optional true,
-      :getter-doc
-        "<pre>\nThe [Secret][google.cloud.secretmanager.v1.Secret] will only be\nreplicated into the locations specified.\n</pre>\n\n<code>.google.cloud.secretmanager.v1.Replication.UserManaged user_managed = 2;</code>\n\n@return The userManaged.",
-      :setter-doc
-        "<pre>\nThe [Secret][google.cloud.secretmanager.v1.Secret] will only be\nreplicated into the locations specified.\n</pre>\n\n<code>.google.cloud.secretmanager.v1.Replication.UserManaged user_managed = 2;</code>"}
+      :doc
+        "The [Secret][google.cloud.secretmanager.v1.Secret] will only be\nreplicated into the locations specified.\n\n`.google.cloud.secretmanager.v1.Replication.UserManaged user_managed = 2;`"}
      [:ref :gcp.secretmanager.v1/Replication.UserManaged]]]
    [:fn
     {:error/message

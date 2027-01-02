@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.URLCitation
-  {:doc "URLCitation\n\n<p>A URL citation annotation."
+  {:doc "URLCitation\n\nA URL citation annotation."
    :file-git-sha "8c3cca49e8cc23466f8cecb59fd8b52cbdfa1877"
    :fqcn "com.google.genai.gaos.models.interactions.URLCitation"
    :gcp.dev/certification
-     {:base-seed 1798637220574
+     {:base-seed 1798842838538
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220574 :standard 1798637220575 :stress 1798637220576}
+        {:smoke 1798842838538 :standard 1798842838539 :stress 1798842838540}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.580202046Z"}}
+      :timestamp "2027-01-01T22:33:58.546600790Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -64,32 +64,24 @@
 (def schema
   [:map
    {:closed true,
-    :doc "URLCitation\n\n<p>A URL citation annotation.",
+    :doc "URLCitation\n\nA URL citation annotation.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/URLCitation}
-   [:endIndex
-    {:optional true,
-     :getter-doc "End of the attributed segment, exclusive.",
-     :setter-doc "End of the attributed segment, exclusive."} :i32]
+   [:endIndex {:optional true, :doc "End of the attributed segment, exclusive."}
+    :i32]
    [:imageUrl
     {:optional true,
-     :getter-doc "The URL of the image from the source used for grounding.",
-     :setter-doc "The URL of the image from the source used for grounding."}
+     :doc "The URL of the image from the source used for grounding."}
     [:string {:min 1, :gen/max 1}]]
    [:startIndex
     {:optional true,
-     :getter-doc
-       "Start of segment of the response that is attributed to this source.\n\n<p>Index indicates the start of the segment, measured in bytes.",
-     :setter-doc
-       "Start of segment of the response that is attributed to this source.\n\n<p>Index indicates the start of the segment, measured in bytes."}
+     :doc
+       "Start of segment of the response that is attributed to this source.\n\nIndex indicates the start of the segment, measured in bytes."}
     :i32]
-   [:title
-    {:optional true,
-     :getter-doc "The title of the URL.",
-     :setter-doc "The title of the URL."} [:string {:min 1, :gen/max 1}]]
+   [:title {:optional true, :doc "The title of the URL."}
+    [:string {:min 1, :gen/max 1}]]
    [:type {:read-only? true} [:= "url_citation"]]
-   [:url {:optional true, :getter-doc "The URL.", :setter-doc "The URL."}
-    [:string {:min 1, :gen/max 1}]]])
+   [:url {:optional true, :doc "The URL."} [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.gaos.models.interactions.URLCitation"
                           {:gcp.genai.gaos.models.interactions/URLCitation

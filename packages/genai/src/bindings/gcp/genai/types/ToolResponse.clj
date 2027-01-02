@@ -5,13 +5,13 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.ToolResponse"
    :gcp.dev/certification
-     {:base-seed 1798637221746
+     {:base-seed 1798842840082
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637221746 :standard 1798637221747 :stress 1798637221748}
+        {:smoke 1798842840082 :standard 1798842840083 :stress 1798842840084}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:01.755748713Z"}}
+      :timestamp "2027-01-01T22:34:00.093805628Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? some?
                    when])
@@ -58,23 +58,17 @@
     :gcp/key :gcp.genai.types/ToolResponse}
    [:id
     {:optional true,
-     :getter-doc
-       "Optional. The identifier of the tool call this response is for.",
-     :setter-doc
-       "Setter for id.\n\n<p>id: Optional. The identifier of the tool call this response is for."}
+     :doc
+       "Setter for id.\n\nid: Optional. The identifier of the tool call this response is for."}
     [:string {:min 1, :gen/max 1}]]
    [:response
     {:optional true,
-     :getter-doc "Optional. The tool response.",
-     :setter-doc
-       "Setter for response.\n\n<p>response: Optional. The tool response."}
+     :doc "Setter for response.\n\nresponse: Optional. The tool response."}
     [:map-of [:or simple-keyword? [:string {:min 1}]] :any]]
    [:toolType
     {:optional true,
-     :getter-doc
-       "Optional. The type of tool that was called, matching the `tool_type` in the corresponding\n`ToolCall`.",
-     :setter-doc
-       "Setter for toolType.\n\n<p>toolType: Optional. The type of tool that was called, matching the `tool_type` in the\ncorresponding `ToolCall`."}
+     :doc
+       "Setter for toolType.\n\ntoolType: Optional. The type of tool that was called, matching the `tool_type` in the\ncorresponding `ToolCall`."}
     :gcp.genai.types/ToolType]])
 
 (global/include-registry! "gcp.genai.types.ToolResponse"

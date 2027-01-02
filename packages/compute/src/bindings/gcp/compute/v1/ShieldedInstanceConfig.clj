@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.ShieldedInstanceConfig
   {:doc
-     "<pre>\nA set of Shielded Instance options.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ShieldedInstanceConfig}"
+     "A set of Shielded Instance options.\n\nProtobuf type `google.cloud.compute.v1.ShieldedInstanceConfig`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.ShieldedInstanceConfig"
    :gcp.dev/certification
-     {:base-seed 1798810098618
+     {:base-seed 1798842824958
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810098618 :standard 1798810098619 :stress 1798810098620}
+        {:smoke 1798842824958 :standard 1798842824959 :stress 1798842824960}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:18.622052372Z"}}
+      :timestamp "2027-01-01T22:33:44.962583603Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.compute.v1 ShieldedInstanceConfig
@@ -49,29 +49,23 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nA set of Shielded Instance options.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.ShieldedInstanceConfig}",
+      "A set of Shielded Instance options.\n\nProtobuf type `google.cloud.compute.v1.ShieldedInstanceConfig`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/ShieldedInstanceConfig}
    [:enableIntegrityMonitoring
     {:optional true,
-     :getter-doc
-       "<pre>\nDefines whether the instance has integrity monitoring enabled.Enabled by\ndefault.\n</pre>\n\n<code>optional bool enable_integrity_monitoring = 409071030;</code>\n\n@return The enableIntegrityMonitoring.",
-     :setter-doc
-       "<pre>\nDefines whether the instance has integrity monitoring enabled.Enabled by\ndefault.\n</pre>\n\n<code>optional bool enable_integrity_monitoring = 409071030;</code>\n\n@param value The enableIntegrityMonitoring to set.\n@return This builder for chaining."}
+     :doc
+       "Defines whether the instance has integrity monitoring enabled.Enabled by\ndefault.\n\n`optional bool enable_integrity_monitoring = 409071030;`"}
     :boolean]
    [:enableSecureBoot
     {:optional true,
-     :getter-doc
-       "<pre>\nDefines whether the instance has Secure Boot enabled.Disabled by\ndefault.\n</pre>\n\n<code>optional bool enable_secure_boot = 123568638;</code>\n\n@return The enableSecureBoot.",
-     :setter-doc
-       "<pre>\nDefines whether the instance has Secure Boot enabled.Disabled by\ndefault.\n</pre>\n\n<code>optional bool enable_secure_boot = 123568638;</code>\n\n@param value The enableSecureBoot to set.\n@return This builder for chaining."}
+     :doc
+       "Defines whether the instance has Secure Boot enabled.Disabled by\ndefault.\n\n`optional bool enable_secure_boot = 123568638;`"}
     :boolean]
    [:enableVtpm
     {:optional true,
-     :getter-doc
-       "<pre>\nDefines whether the instance has the vTPM enabled.Enabled by\ndefault.\n</pre>\n\n<code>optional bool enable_vtpm = 181858935;</code>\n\n@return The enableVtpm.",
-     :setter-doc
-       "<pre>\nDefines whether the instance has the vTPM enabled.Enabled by\ndefault.\n</pre>\n\n<code>optional bool enable_vtpm = 181858935;</code>\n\n@param value The enableVtpm to set.\n@return This builder for chaining."}
+     :doc
+       "Defines whether the instance has the vTPM enabled.Enabled by\ndefault.\n\n`optional bool enable_vtpm = 181858935;`"}
     :boolean]])
 
 (global/include-registry! "gcp.compute.v1.ShieldedInstanceConfig"

@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.EntityLabel"
    :gcp.dev/certification
-     {:base-seed 1798637222440
+     {:base-seed 1798842840917
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637222440 :standard 1798637222441 :stress 1798637222442}
+        {:smoke 1798842840917 :standard 1798842840918 :stress 1798842840919}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:02.456640874Z"}}
+      :timestamp "2027-01-01T22:34:00.934669988Z"}}
   (:refer-clojure :only [assoc cond-> declare defn float get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types EntityLabel EntityLabel$Builder]))
@@ -46,15 +46,12 @@
     :gcp/key :gcp.genai.types/EntityLabel}
    [:label
     {:optional true,
-     :getter-doc "The label of the segmented entity.",
-     :setter-doc
-       "Setter for label.\n\n<p>label: The label of the segmented entity."}
+     :doc "Setter for label.\n\nlabel: The label of the segmented entity."}
     [:string {:min 1, :gen/max 1}]]
    [:score
     {:optional true,
-     :getter-doc "The confidence score of the detected label.",
-     :setter-doc
-       "Setter for score.\n\n<p>score: The confidence score of the detected label."}
+     :doc
+       "Setter for score.\n\nscore: The confidence score of the detected label."}
     :f32]])
 
 (global/include-registry! "gcp.genai.types.EntityLabel"

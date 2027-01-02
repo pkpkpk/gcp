@@ -4,13 +4,13 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.InlinedRequest"
    :gcp.dev/certification
-     {:base-seed 1798637227121
+     {:base-seed 1798842846800
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637227121 :standard 1798637227122 :stress 1798637227123}
+        {:smoke 1798842846800 :standard 1798842846801 :stress 1798842846802}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:07.798732218Z"}}
+      :timestamp "2027-01-01T22:34:07.543106820Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv seq simple-keyword?
                    some? when])
@@ -64,28 +64,23 @@
     :gcp/key :gcp.genai.types/InlinedRequest}
    [:config
     {:optional true,
-     :getter-doc "Configuration that contains optional model parameters.",
-     :setter-doc
-       "Setter for config.\n\n<p>config: Configuration that contains optional model parameters."}
+     :doc
+       "Setter for config.\n\nconfig: Configuration that contains optional model parameters."}
     :gcp.genai.types/GenerateContentConfig]
    [:contents
     {:optional true,
-     :getter-doc "Content of the request.",
-     :setter-doc "Setter for contents.\n\n<p>contents: Content of the request."}
+     :doc "Setter for contents.\n\ncontents: Content of the request."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/Content]]
    [:metadata
     {:optional true,
-     :getter-doc "The metadata to be associated with the request.",
-     :setter-doc
-       "Setter for metadata.\n\n<p>metadata: The metadata to be associated with the request."}
+     :doc
+       "Setter for metadata.\n\nmetadata: The metadata to be associated with the request."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:model
     {:optional true,
-     :getter-doc
-       "ID of the model to use. For a list of models, see `Google models\n&lt;https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models&gt;`_.",
-     :setter-doc
-       "Setter for model.\n\n<p>model: ID of the model to use. For a list of models, see `Google models\n&lt;https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models&gt;`_."}
+     :doc
+       "Setter for model.\n\nmodel: ID of the model to use. For a list of models, see `Google models\n<https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models>`_."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.InlinedRequest"

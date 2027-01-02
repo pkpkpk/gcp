@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.IntelligenceConfig
   {:doc
-     "<pre>\nThe `IntelligenceConfig` resource associated with your organization, folder,\nor project.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceConfig}"
+     "The `IntelligenceConfig` resource associated with your organization, folder,\nor project.\n\nProtobuf type `google.storage.control.v2.IntelligenceConfig`"
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.IntelligenceConfig"
    :gcp.dev/certification
-     {:base-seed 1798637269095
+     {:base-seed 1798842899909
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637269095 :standard 1798637269096 :stress 1798637269097}
+        {:smoke 1798842899909 :standard 1798842899910 :stress 1798842899911}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:49.131436500Z"}}
+      :timestamp "2027-01-01T22:34:59.947371629Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let not=
                    seq some->> some? when])
@@ -58,7 +58,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe edition configuration of the `IntelligenceConfig` resource. This\nsignifies the edition used for configuring the `IntelligenceConfig`\nresource and can only take the following values:\n`EDITION_CONFIG_UNSPECIFIED`, `INHERIT`, `DISABLED`, `STANDARD` and\n`EVALUATE`.\n</pre>\n\nProtobuf enum {@code google.storage.control.v2.IntelligenceConfig.EditionConfig}",
+      "The edition configuration of the `IntelligenceConfig` resource. This\nsignifies the edition used for configuring the `IntelligenceConfig`\nresource and can only take the following values:\n`EDITION_CONFIG_UNSPECIFIED`, `INHERIT`, `DISABLED`, `STANDARD` and\n`EVALUATE`.\n\nProtobuf enum `google.storage.control.v2.IntelligenceConfig.EditionConfig`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.storage.control.v2/IntelligenceConfig.EditionConfig}
    "EDITION_CONFIG_UNSPECIFIED" "INHERIT" "DISABLED" "STANDARD" "TRIAL"
@@ -85,16 +85,14 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nCollection of bucket locations.\n</pre>\n\nProtobuf type {@code\ngoogle.storage.control.v2.IntelligenceConfig.Filter.CloudStorageLocations}",
+      "Collection of bucket locations.\n\nProtobuf type `google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageLocations`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceConfig.Filter.CloudStorageLocations}
    [:locations
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Bucket locations. Location can be any of the Cloud Storage\nregions specified in lower case format. For example, `us-east1`,\n`us-west1`.\n</pre>\n\n<code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return A list containing the locations.",
-     :setter-doc
-       "<pre>\nOptional. Bucket locations. Location can be any of the Cloud Storage\nregions specified in lower case format. For example, `us-east1`,\n`us-west1`.\n</pre>\n\n<code>repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param values The locations to add.\n@return This builder for chaining."}
+     :doc
+       "Optional. Bucket locations. Location can be any of the Cloud Storage\nregions specified in lower case format. For example, `us-east1`,\n`us-west1`.\n\n`repeated string locations = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (defn
@@ -118,22 +116,19 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nCollection of buckets.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageBuckets}",
+      "Collection of buckets.\n\nProtobuf type `google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageBuckets`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceConfig.Filter.CloudStorageBuckets}
    [:bucketIdRegexes
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. A regex pattern for matching bucket names. Regex should\nfollow the syntax specified in\n[google/re2](https://github.com/google/re2). For example,\n`^sample_.*` matches all buckets of the form\n`gs://sample_bucket-1`, `gs://sample_bucket-2`,\n`gs://sample_bucket-n` but not `gs://test_sample_bucket`.\nIf you want to match a single bucket, say `gs://sample_bucket`,\nuse `sample_bucket`.\n</pre>\n\n<code>repeated string bucket_id_regexes = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return A list containing the bucketIdRegexes.",
-     :setter-doc
-       "<pre>\nOptional. A regex pattern for matching bucket names. Regex should\nfollow the syntax specified in\n[google/re2](https://github.com/google/re2). For example,\n`^sample_.*` matches all buckets of the form\n`gs://sample_bucket-1`, `gs://sample_bucket-2`,\n`gs://sample_bucket-n` but not `gs://test_sample_bucket`.\nIf you want to match a single bucket, say `gs://sample_bucket`,\nuse `sample_bucket`.\n</pre>\n\n<code>repeated string bucket_id_regexes = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param values The bucketIdRegexes to add.\n@return This builder for chaining."}
+     :doc
+       "Optional. A regex pattern for matching bucket names. Regex should\nfollow the syntax specified in\n[google/re2](https://github.com/google/re2). For example,\n`^sample_.*` matches all buckets of the form\n`gs://sample_bucket-1`, `gs://sample_bucket-2`,\n`gs://sample_bucket-n` but not `gs://test_sample_bucket`.\nIf you want to match a single bucket, say `gs://sample_bucket`,\nuse `sample_bucket`.\n\n`repeated string bucket_id_regexes = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (def Filter$CloudStorageLocationsCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceConfig.Filter.CloudStorageLocationsCase}
@@ -143,7 +138,6 @@
 (def Filter$CloudStorageBucketsCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceConfig.Filter.CloudStorageBucketsCase}
@@ -209,40 +203,32 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nFilter over location and bucket using include or exclude semantics.\nResources that match the include or exclude filter are exclusively included\nor excluded from the Storage Intelligence plan.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceConfig.Filter}",
+      "Filter over location and bucket using include or exclude semantics.\nResources that match the include or exclude filter are exclusively included\nor excluded from the Storage Intelligence plan.\n\nProtobuf type `google.storage.control.v2.IntelligenceConfig.Filter`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key :gcp.storage.control.v2/IntelligenceConfig.Filter}
    [:map {:closed true}
     [:excludedCloudStorageBuckets
      {:optional true,
-      :getter-doc
-        "<pre>\nBuckets to exclude.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageBuckets excluded_cloud_storage_buckets = 4;\n</code>\n\n@return The excludedCloudStorageBuckets.",
-      :setter-doc
-        "<pre>\nBuckets to exclude.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageBuckets excluded_cloud_storage_buckets = 4;\n</code>"}
+      :doc
+        "Buckets to exclude.\n\n`.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageBuckets excluded_cloud_storage_buckets = 4;`"}
      [:ref
       :gcp.storage.control.v2/IntelligenceConfig.Filter.CloudStorageBuckets]]
     [:excludedCloudStorageLocations
      {:optional true,
-      :getter-doc
-        "<pre>\nBucket locations to exclude.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageLocations excluded_cloud_storage_locations = 2;\n</code>\n\n@return The excludedCloudStorageLocations.",
-      :setter-doc
-        "<pre>\nBucket locations to exclude.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageLocations excluded_cloud_storage_locations = 2;\n</code>"}
+      :doc
+        "Bucket locations to exclude.\n\n`.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageLocations excluded_cloud_storage_locations = 2;`"}
      [:ref
       :gcp.storage.control.v2/IntelligenceConfig.Filter.CloudStorageLocations]]
     [:includedCloudStorageBuckets
      {:optional true,
-      :getter-doc
-        "<pre>\nBuckets to include.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageBuckets included_cloud_storage_buckets = 3;\n</code>\n\n@return The includedCloudStorageBuckets.",
-      :setter-doc
-        "<pre>\nBuckets to include.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageBuckets included_cloud_storage_buckets = 3;\n</code>"}
+      :doc
+        "Buckets to include.\n\n`.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageBuckets included_cloud_storage_buckets = 3;`"}
      [:ref
       :gcp.storage.control.v2/IntelligenceConfig.Filter.CloudStorageBuckets]]
     [:includedCloudStorageLocations
      {:optional true,
-      :getter-doc
-        "<pre>\nBucket locations to include.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageLocations included_cloud_storage_locations = 1;\n</code>\n\n@return The includedCloudStorageLocations.",
-      :setter-doc
-        "<pre>\nBucket locations to include.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageLocations included_cloud_storage_locations = 1;\n</code>"}
+      :doc
+        "Bucket locations to include.\n\n`.google.storage.control.v2.IntelligenceConfig.Filter.CloudStorageLocations included_cloud_storage_locations = 1;`"}
      [:ref
       :gcp.storage.control.v2/IntelligenceConfig.Filter.CloudStorageLocations]]]
    [:fn
@@ -266,7 +252,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe effective edition of the `IntelligenceConfig` resource.\n</pre>\n\nProtobuf enum {@code\ngoogle.storage.control.v2.IntelligenceConfig.EffectiveIntelligenceConfig.EffectiveEdition}",
+      "The effective edition of the `IntelligenceConfig` resource.\n\nProtobuf enum `google.storage.control.v2.IntelligenceConfig.EffectiveIntelligenceConfig.EffectiveEdition`",
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceConfig.EffectiveIntelligenceConfig.EffectiveEdition}
@@ -300,21 +286,21 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe effective `IntelligenceConfig` for the resource.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceConfig.EffectiveIntelligenceConfig}",
+      "The effective `IntelligenceConfig` for the resource.\n\nProtobuf type `google.storage.control.v2.IntelligenceConfig.EffectiveIntelligenceConfig`",
     :gcp/category :nested/protobuf-message,
     :gcp/key
       :gcp.storage.control.v2/IntelligenceConfig.EffectiveIntelligenceConfig}
    [:effectiveEdition
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The `IntelligenceConfig` edition that is applicable for the\nresource.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.EffectiveIntelligenceConfig.EffectiveEdition effective_edition = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The effectiveEdition."}
+     :doc
+       "Output only. The `IntelligenceConfig` edition that is applicable for the\nresource.\n\n`.google.storage.control.v2.IntelligenceConfig.EffectiveIntelligenceConfig.EffectiveEdition effective_edition = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:enum {:closed true} "EFFECTIVE_EDITION_UNSPECIFIED" "NONE" "STANDARD"]]
    [:intelligenceConfig
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The `IntelligenceConfig` resource that is applied for the\ntarget resource. Format:\n`{organizations|folders|projects}/{id}/locations/{location}/intelligenceConfig`\n</pre>\n\n<code>string intelligence_config = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The intelligenceConfig."}
+     :doc
+       "Output only. The `IntelligenceConfig` resource that is applied for the\ntarget resource. Format:\n`{organizations|folders|projects}/{id}/locations/{location}/intelligenceConfig`\n\n`string intelligence_config = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn ^IntelligenceConfig$TrialConfig TrialConfig-from-edn
@@ -336,14 +322,14 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe trial configuration of the `IntelligenceConfig` resource.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceConfig.TrialConfig}",
+      "The trial configuration of the `IntelligenceConfig` resource.\n\nProtobuf type `google.storage.control.v2.IntelligenceConfig.TrialConfig`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.storage.control.v2/IntelligenceConfig.TrialConfig}
    [:expireTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time at which the trial expires.\n</pre>\n\n<code>\n.google.protobuf.Timestamp expire_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The expireTime."}
+     :doc
+       "Output only. The time at which the trial expires.\n\n`.google.protobuf.Timestamp expire_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (defn ^IntelligenceConfig from-edn
@@ -396,50 +382,42 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe `IntelligenceConfig` resource associated with your organization, folder,\nor project.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.IntelligenceConfig}",
+      "The `IntelligenceConfig` resource associated with your organization, folder,\nor project.\n\nProtobuf type `google.storage.control.v2.IntelligenceConfig`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/IntelligenceConfig}
    [:editionConfig
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The edition configuration of the `IntelligenceConfig` resource.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.EditionConfig edition_config = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The editionConfig.",
-     :setter-doc
-       "<pre>\nOptional. The edition configuration of the `IntelligenceConfig` resource.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.EditionConfig edition_config = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@param value The editionConfig to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. The edition configuration of the `IntelligenceConfig` resource.\n\n`.google.storage.control.v2.IntelligenceConfig.EditionConfig edition_config = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:enum {:closed true} "EDITION_CONFIG_UNSPECIFIED" "INHERIT" "DISABLED"
      "STANDARD" "TRIAL" "ESSENTIALS"]]
    [:effectiveIntelligenceConfig
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The `IntelligenceConfig` resource that is applicable for the\nresource.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.EffectiveIntelligenceConfig effective_intelligence_config = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The effectiveIntelligenceConfig."}
+     :doc
+       "Output only. The `IntelligenceConfig` resource that is applicable for the\nresource.\n\n`.google.storage.control.v2.IntelligenceConfig.EffectiveIntelligenceConfig effective_intelligence_config = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:ref
      :gcp.storage.control.v2/IntelligenceConfig.EffectiveIntelligenceConfig]]
    [:filter
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Filter over location and bucket.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.Filter filter = 4 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The filter.",
-     :setter-doc
-       "<pre>\nOptional. Filter over location and bucket.\n</pre>\n\n<code>\n.google.storage.control.v2.IntelligenceConfig.Filter filter = 4 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. Filter over location and bucket.\n\n`.google.storage.control.v2.IntelligenceConfig.Filter filter = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:ref :gcp.storage.control.v2/IntelligenceConfig.Filter]]
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nIdentifier. The name of the `IntelligenceConfig` resource associated with\nyour organization, folder, or project.\n\nThe name format varies based on the GCP resource hierarchy as follows:\n\n* For project:\n`projects/{project_number}/locations/global/intelligenceConfig`\n* For organization:\n`organizations/{org_id}/locations/global/intelligenceConfig`\n* For folder: `folders/{folder_id}/locations/global/intelligenceConfig`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nIdentifier. The name of the `IntelligenceConfig` resource associated with\nyour organization, folder, or project.\n\nThe name format varies based on the GCP resource hierarchy as follows:\n\n* For project:\n`projects/{project_number}/locations/global/intelligenceConfig`\n* For organization:\n`organizations/{org_id}/locations/global/intelligenceConfig`\n* For folder: `folders/{folder_id}/locations/global/intelligenceConfig`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc
+       "Identifier. The name of the `IntelligenceConfig` resource associated with\nyour organization, folder, or project.\n\nThe name format varies based on the GCP resource hierarchy as follows:\n\n* For project:\n`projects/{project_number}/locations/global/intelligenceConfig`\n* For organization:\n`organizations/{org_id}/locations/global/intelligenceConfig`\n* For folder: `folders/{folder_id}/locations/global/intelligenceConfig`\n\n`string name = 1 [(.google.api.field_behavior) = IDENTIFIER];`"}
     [:string {:min 1, :gen/max 1}]]
    [:trialConfig
     {:optional true,
-     :getter-doc
-       "<pre>\nThe trial configuration of the `IntelligenceConfig` resource.\n</pre>\n\n<code>.google.storage.control.v2.IntelligenceConfig.TrialConfig trial_config = 7;</code>\n\n@return The trialConfig.",
-     :setter-doc
-       "<pre>\nThe trial configuration of the `IntelligenceConfig` resource.\n</pre>\n\n<code>.google.storage.control.v2.IntelligenceConfig.TrialConfig trial_config = 7;</code>"}
+     :doc
+       "The trial configuration of the `IntelligenceConfig` resource.\n\n`.google.storage.control.v2.IntelligenceConfig.TrialConfig trial_config = 7;`"}
     [:ref :gcp.storage.control.v2/IntelligenceConfig.TrialConfig]]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time at which the `IntelligenceConfig` resource is last\nupdated.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The time at which the `IntelligenceConfig` resource is last\nupdated.\n\n`.google.protobuf.Timestamp update_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (global/include-registry!

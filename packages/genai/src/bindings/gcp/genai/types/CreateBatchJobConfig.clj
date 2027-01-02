@@ -4,13 +4,13 @@
    :file-git-sha "ac0e49e187ecbda2b58d10e60161b3ab6fd24667"
    :fqcn "com.google.genai.types.CreateBatchJobConfig"
    :gcp.dev/certification
-     {:base-seed 1798637243670
+     {:base-seed 1798842866037
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637243670 :standard 1798637243671 :stress 1798637243672}
+        {:smoke 1798842866037 :standard 1798842866038 :stress 1798842866039}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:24.362949265Z"}}
+      :timestamp "2027-01-01T22:34:26.678750246Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.BatchJobDestination :as BatchJobDestination]
             [gcp.genai.types.HttpOptions :as HttpOptions]
@@ -67,29 +67,23 @@
     :gcp/key :gcp.genai.types/CreateBatchJobConfig}
    [:dest
     {:optional true,
-     :getter-doc
-       "GCS or BigQuery URI prefix for the output predictions. Example: \"gs://path/to/output/data\" or\n\"bq://projectId.bqDatasetId.bqTableId\".",
-     :setter-doc
-       "Setter for dest.\n\n<p>dest: GCS or BigQuery URI prefix for the output predictions. Example:\n\"gs://path/to/output/data\" or \"bq://projectId.bqDatasetId.bqTableId\"."}
+     :doc
+       "Setter for dest.\n\ndest: GCS or BigQuery URI prefix for the output predictions. Example:\n\"gs://path/to/output/data\" or \"bq://projectId.bqDatasetId.bqTableId\"."}
     :gcp.genai.types/BatchJobDestination]
    [:displayName
     {:optional true,
-     :getter-doc "The user-defined name of this BatchJob.",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: The user-defined name of this BatchJob."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: The user-defined name of this BatchJob."}
     [:string {:min 1, :gen/max 1}]]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]
    [:webhookConfig
     {:optional true,
-     :getter-doc
-       "Webhook configuration for receiving notifications when the batch operation completes.",
-     :setter-doc
-       "Setter for webhookConfig.\n\n<p>webhookConfig: Webhook configuration for receiving notifications when the batch operation\ncompletes."}
+     :doc
+       "Setter for webhookConfig.\n\nwebhookConfig: Webhook configuration for receiving notifications when the batch operation\ncompletes."}
     :gcp.genai.types/WebhookConfig]])
 
 (global/include-registry! "gcp.genai.types.CreateBatchJobConfig"

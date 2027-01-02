@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.CleanupPolicy
   {:doc
-     "<pre>\nArtifact policy configuration for repository cleanup policies.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.CleanupPolicy}"
+     "Artifact policy configuration for repository cleanup policies.\n\nProtobuf type `google.devtools.artifactregistry.v1.CleanupPolicy`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.CleanupPolicy"
    :gcp.dev/certification
-     {:base-seed 1798637249120
+     {:base-seed 1798842796921
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637249120 :standard 1798637249121 :stress 1798637249122}
+        {:smoke 1798842796921 :standard 1798842796922 :stress 1798842796923}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:29.154346877Z"}}
+      :timestamp "2027-01-01T22:33:16.961639056Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let not=
                    some->> some? when])
@@ -35,7 +35,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nAction type for a cleanup policy.\n</pre>\n\nProtobuf enum {@code google.devtools.artifactregistry.v1.CleanupPolicy.Action}",
+      "Action type for a cleanup policy.\n\nProtobuf enum `google.devtools.artifactregistry.v1.CleanupPolicy.Action`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/CleanupPolicy.Action}
    "ACTION_UNSPECIFIED" "DELETE" "KEEP"])
@@ -43,7 +43,6 @@
 (def ConditionTypeCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/CleanupPolicy.ConditionTypeCase}
    "CONDITION" "MOST_RECENT_VERSIONS" "CONDITIONTYPE_NOT_SET"])
@@ -93,37 +92,28 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nArtifact policy configuration for repository cleanup policies.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.CleanupPolicy}",
+      "Artifact policy configuration for repository cleanup policies.\n\nProtobuf type `google.devtools.artifactregistry.v1.CleanupPolicy`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/CleanupPolicy}
    [:map {:closed true}
     [:action
      {:optional true,
-      :getter-doc
-        "<pre>\nPolicy action.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.CleanupPolicy.Action action = 3;</code>\n\n@return The action.",
-      :setter-doc
-        "<pre>\nPolicy action.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.CleanupPolicy.Action action = 3;</code>\n\n@param value The action to set.\n@return This builder for chaining."}
+      :doc
+        "Policy action.\n\n`.google.devtools.artifactregistry.v1.CleanupPolicy.Action action = 3;`"}
      [:enum {:closed true} "ACTION_UNSPECIFIED" "DELETE" "KEEP"]]
     [:condition
      {:optional true,
-      :getter-doc
-        "<pre>\nPolicy condition for matching versions.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.CleanupPolicyCondition condition = 2;</code>\n\n@return The condition.",
-      :setter-doc
-        "<pre>\nPolicy condition for matching versions.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.CleanupPolicyCondition condition = 2;</code>"}
+      :doc
+        "Policy condition for matching versions.\n\n`.google.devtools.artifactregistry.v1.CleanupPolicyCondition condition = 2;`"}
      :gcp.artifact-registry.v1/CleanupPolicyCondition]
     [:id
      {:optional true,
-      :getter-doc
-        "<pre>\nThe user-provided ID of the cleanup policy.\n</pre>\n\n<code>string id = 1;</code>\n\n@return The id.",
-      :setter-doc
-        "<pre>\nThe user-provided ID of the cleanup policy.\n</pre>\n\n<code>string id = 1;</code>\n\n@param value The id to set.\n@return This builder for chaining."}
+      :doc "The user-provided ID of the cleanup policy.\n\n`string id = 1;`"}
      [:string {:min 1, :gen/max 1}]]
     [:mostRecentVersions
      {:optional true,
-      :getter-doc
-        "<pre>\nPolicy condition for retaining a minimum number of versions. May only be\nspecified with a Keep action.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.CleanupPolicyMostRecentVersions most_recent_versions = 4;\n</code>\n\n@return The mostRecentVersions.",
-      :setter-doc
-        "<pre>\nPolicy condition for retaining a minimum number of versions. May only be\nspecified with a Keep action.\n</pre>\n\n<code>\n.google.devtools.artifactregistry.v1.CleanupPolicyMostRecentVersions most_recent_versions = 4;\n</code>"}
+      :doc
+        "Policy condition for retaining a minimum number of versions. May only be\nspecified with a Keep action.\n\n`.google.devtools.artifactregistry.v1.CleanupPolicyMostRecentVersions most_recent_versions = 4;`"}
      :gcp.artifact-registry.v1/CleanupPolicyMostRecentVersions]]
    [:fn
     {:error/message

@@ -4,13 +4,13 @@
    :file-git-sha "612601da1c5b26f7650bc148124cb568ee52af67"
    :fqcn "com.google.genai.types.BatchJobSource"
    :gcp.dev/certification
-     {:base-seed 1798637234014
+     {:base-seed 1798842854717
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637234014 :standard 1798637234015 :stress 1798637234016}
+        {:smoke 1798842854717 :standard 1798842854718 :stress 1798842854719}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:14.662306826Z"}}
+      :timestamp "2027-01-01T22:34:15.322366104Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.InlinedRequest :as InlinedRequest]
             [gcp.global :as global])
@@ -72,43 +72,33 @@
     :gcp/key :gcp.genai.types/BatchJobSource}
    [:bigqueryUri
     {:optional true,
-     :getter-doc "The BigQuery URI to input table.",
-     :setter-doc
-       "Setter for bigqueryUri.\n\n<p>bigqueryUri: The BigQuery URI to input table."}
+     :doc
+       "Setter for bigqueryUri.\n\nbigqueryUri: The BigQuery URI to input table."}
     [:string {:min 1, :gen/max 1}]]
    [:fileName
     {:optional true,
-     :getter-doc
-       "The Gemini Developer API's file resource name of the input data (e.g. \"files/12345\").",
-     :setter-doc
-       "Setter for fileName.\n\n<p>fileName: The Gemini Developer API's file resource name of the input data (e.g.\n\"files/12345\")."}
+     :doc
+       "Setter for fileName.\n\nfileName: The Gemini Developer API's file resource name of the input data (e.g.\n\"files/12345\")."}
     [:string {:min 1, :gen/max 1}]]
    [:format
     {:optional true,
-     :getter-doc
-       "Storage format of the input files. Must be one of: 'jsonl', 'bigquery', 'vertex-dataset'.",
-     :setter-doc
-       "Setter for format.\n\n<p>format: Storage format of the input files. Must be one of: 'jsonl', 'bigquery',\n'vertex-dataset'."}
+     :doc
+       "Setter for format.\n\nformat: Storage format of the input files. Must be one of: 'jsonl', 'bigquery',\n'vertex-dataset'."}
     [:string {:min 1, :gen/max 1}]]
    [:gcsUri
     {:optional true,
-     :getter-doc "The Google Cloud Storage URIs to input files.",
-     :setter-doc
-       "Setter for gcsUri.\n\n<p>gcsUri: The Google Cloud Storage URIs to input files."}
+     :doc
+       "Setter for gcsUri.\n\ngcsUri: The Google Cloud Storage URIs to input files."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:inlinedRequests
     {:optional true,
-     :getter-doc
-       "The Gemini Developer API's inlined input data to run batch job.",
-     :setter-doc
-       "Setter for inlinedRequests.\n\n<p>inlinedRequests: The Gemini Developer API's inlined input data to run batch job."}
+     :doc
+       "Setter for inlinedRequests.\n\ninlinedRequests: The Gemini Developer API's inlined input data to run batch job."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/InlinedRequest]]
    [:vertexDatasetName
     {:optional true,
-     :getter-doc
-       "This field is experimental and may change in future versions. The Vertex AI dataset resource\nname to use as input. Must be of type multimodal.",
-     :setter-doc
-       "Setter for vertexDatasetName.\n\n<p>vertexDatasetName: This field is experimental and may change in future versions. The\nVertex AI dataset resource name to use as input. Must be of type multimodal."}
+     :doc
+       "Setter for vertexDatasetName.\n\nvertexDatasetName: This field is experimental and may change in future versions. The\nVertex AI dataset resource name to use as input. Must be of type multimodal."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.BatchJobSource"

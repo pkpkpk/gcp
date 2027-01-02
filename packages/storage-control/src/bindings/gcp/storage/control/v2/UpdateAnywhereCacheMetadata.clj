@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.UpdateAnywhereCacheMetadata
   {:doc
-     "<pre>\nMessage returned in the metadata field of the Operation resource for\nUpdateAnywhereCache operation.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.UpdateAnywhereCacheMetadata}"
+     "Message returned in the metadata field of the Operation resource for\nUpdateAnywhereCache operation.\n\nProtobuf type `google.storage.control.v2.UpdateAnywhereCacheMetadata`"
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.UpdateAnywhereCacheMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637269255
+     {:base-seed 1798842900099
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637269255 :standard 1798637269256 :stress 1798637269257}
+        {:smoke 1798842900099 :standard 1798842900100 :stress 1798842900101}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:49.263465635Z"}}
+      :timestamp "2027-01-01T22:35:00.109225245Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global]
@@ -70,51 +70,38 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nMessage returned in the metadata field of the Operation resource for\nUpdateAnywhereCache operation.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.UpdateAnywhereCacheMetadata}",
+      "Message returned in the metadata field of the Operation resource for\nUpdateAnywhereCache operation.\n\nProtobuf type `google.storage.control.v2.UpdateAnywhereCacheMetadata`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/UpdateAnywhereCacheMetadata}
    [:admissionPolicy
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Anywhere Cache entry Admission Policy in kebab-case (e.g.,\n\"admit-on-first-miss\"). If `admission_policy` is pending\nupdate, this field equals to the new value specified in the Update request.\n</pre>\n\n<code>optional string admission_policy = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The admissionPolicy.",
-     :setter-doc
-       "<pre>\nOptional. Anywhere Cache entry Admission Policy in kebab-case (e.g.,\n\"admit-on-first-miss\"). If `admission_policy` is pending\nupdate, this field equals to the new value specified in the Update request.\n</pre>\n\n<code>optional string admission_policy = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The admissionPolicy to set.\n@return This builder for chaining."}
-    [:string {:min 1, :gen/max 1}]]
+     :doc
+       "Optional. Anywhere Cache entry Admission Policy in kebab-case (e.g.,\n\"admit-on-first-miss\"). If `admission_policy` is pending\nupdate, this field equals to the new value specified in the Update request.\n\n`optional string admission_policy = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
+    [:string {:gen/max 1}]]
    [:anywhereCacheId
     {:optional true,
-     :getter-doc
-       "<pre>\nAnywhere Cache ID.\n</pre>\n\n<code>optional string anywhere_cache_id = 2;</code>\n\n@return The anywhereCacheId.",
-     :setter-doc
-       "<pre>\nAnywhere Cache ID.\n</pre>\n\n<code>optional string anywhere_cache_id = 2;</code>\n\n@param value The anywhereCacheId to set.\n@return This builder for chaining."}
-    [:string {:min 1, :gen/max 1}]]
+     :doc "Anywhere Cache ID.\n\n`optional string anywhere_cache_id = 2;`"}
+    [:string {:gen/max 1}]]
    [:commonMetadata
     {:optional true,
-     :getter-doc
-       "<pre>\nGeneric metadata for the long running operation.\n</pre>\n\n<code>.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;</code>\n\n@return The commonMetadata.",
-     :setter-doc
-       "<pre>\nGeneric metadata for the long running operation.\n</pre>\n\n<code>.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;\n</code>"}
+     :doc
+       "Generic metadata for the long running operation.\n\n`.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;`"}
     :gcp.storage.control.v2/CommonLongRunningOperationMetadata]
    [:ingestOnWrite
     {:optional true,
-     :getter-doc
-       "<pre>\nSpecifies whether objects are ingested into the cache upon write. If not\nset, it defaults to false.\n</pre>\n\n<code>optional bool ingest_on_write = 6;</code>\n\n@return The ingestOnWrite.",
-     :setter-doc
-       "<pre>\nSpecifies whether objects are ingested into the cache upon write. If not\nset, it defaults to false.\n</pre>\n\n<code>optional bool ingest_on_write = 6;</code>\n\n@param value The ingestOnWrite to set.\n@return This builder for chaining."}
+     :doc
+       "Specifies whether objects are ingested into the cache upon write. If not\nset, it defaults to false.\n\n`optional bool ingest_on_write = 6;`"}
     :boolean]
    [:ttl
     {:optional true,
-     :getter-doc
-       "<pre>\nAnywhere Cache entry's TTL between 1h and 7days. A cache-level config that\nis applied to all new cache entries on admission. If `ttl` is pending\nupdate, this field equals to the new value specified in the Update request.\n</pre>\n\n<code>optional .google.protobuf.Duration ttl = 3;</code>\n\n@return The ttl.",
-     :setter-doc
-       "<pre>\nAnywhere Cache entry's TTL between 1h and 7days. A cache-level config that\nis applied to all new cache entries on admission. If `ttl` is pending\nupdate, this field equals to the new value specified in the Update request.\n</pre>\n\n<code>optional .google.protobuf.Duration ttl = 3;</code>"}
+     :doc
+       "Anywhere Cache entry's TTL between 1h and 7days. A cache-level config that\nis applied to all new cache entries on admission. If `ttl` is pending\nupdate, this field equals to the new value specified in the Update request.\n\n`optional .google.protobuf.Duration ttl = 3;`"}
     :gcp.foreign.com.google.protobuf/Duration]
    [:zone
     {:optional true,
-     :getter-doc
-       "<pre>\nThe zone in which the cache instance is running. For example,\nus-central1-a.\n</pre>\n\n<code>optional string zone = 5;</code>\n\n@return The zone.",
-     :setter-doc
-       "<pre>\nThe zone in which the cache instance is running. For example,\nus-central1-a.\n</pre>\n\n<code>optional string zone = 5;</code>\n\n@param value The zone to set.\n@return This builder for chaining."}
-    [:string {:min 1, :gen/max 1}]]])
+     :doc
+       "The zone in which the cache instance is running. For example,\nus-central1-a.\n\n`optional string zone = 5;`"}
+    [:string {:gen/max 1}]]])
 
 (global/include-registry! "gcp.storage.control.v2.UpdateAnywhereCacheMetadata"
                           {:gcp.storage.control.v2/UpdateAnywhereCacheMetadata

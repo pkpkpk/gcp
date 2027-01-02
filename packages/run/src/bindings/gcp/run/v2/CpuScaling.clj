@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.CpuScaling
   {:doc
-     "<pre>\nRepresents CPU-related scaling settings.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.CpuScaling}"
+     "Represents CPU-related scaling settings.\n\nProtobuf type `google.cloud.run.v2.CpuScaling`"
    :file-git-sha "3608a7545e1fa9b1094ae19c3397e292e4d43982"
    :fqcn "com.google.cloud.run.v2.CpuScaling"
    :gcp.dev/certification
-     {:base-seed 1798637210334
+     {:base-seed 1798842885013
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637210334 :standard 1798637210335 :stress 1798637210336}
+        {:smoke 1798842885013 :standard 1798842885014 :stress 1798842885015}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:50.347875347Z"}}
+      :timestamp "2027-01-01T22:34:45.027636249Z"}}
   (:refer-clojure :only [assoc cond-> declare defn float get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.run.v2 CpuScaling CpuScaling$Builder]))
@@ -39,15 +39,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents CPU-related scaling settings.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.CpuScaling}",
+      "Represents CPU-related scaling settings.\n\nProtobuf type `google.cloud.run.v2.CpuScaling`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/CpuScaling}
    [:cpuUtilization
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Determines a threshold for CPU utilization before scaling begins.\nAccepted values are between `0.1` and `0.90` (inclusive).\n</pre>\n\n<code>optional float cpu_utilization = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The cpuUtilization.",
-     :setter-doc
-       "<pre>\nOptional. Determines a threshold for CPU utilization before scaling begins.\nAccepted values are between `0.1` and `0.90` (inclusive).\n</pre>\n\n<code>optional float cpu_utilization = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The cpuUtilization to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Determines a threshold for CPU utilization before scaling begins.\nAccepted values are between `0.1` and `0.90` (inclusive).\n\n`optional float cpu_utilization = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :f32]])
 
 (global/include-registry! "gcp.run.v2.CpuScaling"

@@ -1,7 +1,6 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.transfermanager.BucketNameMismatchException
-  {:doc nil
-   :file-git-sha "4e9ecb0e2b929248d0ccb6c77719754f0c622ebb"
+  {:file-git-sha "4e9ecb0e2b929248d0ccb6c77719754f0c622ebb"
    :fqcn "com.google.cloud.storage.transfermanager.BucketNameMismatchException"
    :gcp.dev/certification
      {:base-seed 0
@@ -10,7 +9,7 @@
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
       :reason :read-only
       :skipped true
-      :timestamp "2026-12-30T13:25:20.485766701Z"}}
+      :timestamp "2027-01-01T22:34:58.862913268Z"}}
   (:refer-clojure :only [cond-> declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.storage.transfermanager
@@ -36,7 +35,6 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :read-only,
     :gcp/key :gcp.storage.transfermanager/BucketNameMismatchException}])
 

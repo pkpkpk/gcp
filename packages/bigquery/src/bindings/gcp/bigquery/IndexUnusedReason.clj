@@ -4,13 +4,13 @@
    :file-git-sha "17048eda00b935598f0454d66e5f3da8e1d0979c"
    :fqcn "com.google.cloud.bigquery.IndexUnusedReason"
    :gcp.dev/certification
-     {:base-seed 1798637184584
+     {:base-seed 1798842806711
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637184584 :standard 1798637184585 :stress 1798637184586}
+        {:smoke 1798842806711 :standard 1798842806712 :stress 1798842806713}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:24.589788612Z"}}
+      :timestamp "2027-01-01T22:33:26.718653499Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.bigquery.TableId :as TableId]
@@ -58,31 +58,22 @@
     :gcp/key :gcp.bigquery/IndexUnusedReason}
    [:baseTableId
     {:optional true,
-     :getter-doc
-       "Returns the base table involved in the reason that no search index was used.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Specifies the base table involved in the reason that no search index was used.\n\n@param baseTable baseTable or {@code null} for none"}
+     :doc
+       "Specifies the base table involved in the reason that no search index was used."}
     :gcp.bigquery/TableId]
    [:code
     {:optional true,
-     :getter-doc
-       "Returns the high-level reason for the scenario when no search index was used.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Specifies the high-level reason for the scenario when no search index was used.\n\n@param code code or {@code null} for none"}
+     :doc
+       "Specifies the high-level reason for the scenario when no search index was used."}
     [:string {:min 1, :gen/max 1}]]
    [:indexName
     {:optional true,
-     :getter-doc
-       "Returns the name of the unused search index, if available.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Specifies the name of the unused search index, if available.\n\n@param indexName indexName or {@code null} for none"}
+     :doc "Specifies the name of the unused search index, if available."}
     [:string {:min 1, :gen/max 1}]]
    [:message
     {:optional true,
-     :getter-doc
-       "Returns free form human-readable reason for the scenario when no search index was used.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Free form human-readable reason for the scenario when no search index was used.\n\n@param message message or {@code null} for none"}
+     :doc
+       "Returns free form human-readable reason for the scenario when no search index was used."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.bigquery.IndexUnusedReason"

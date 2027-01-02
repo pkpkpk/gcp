@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.ChunkingConfig"
    :gcp.dev/certification
-     {:base-seed 1798637229709
+     {:base-seed 1798842849913
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637229709 :standard 1798637229710 :stress 1798637229711}
+        {:smoke 1798842849913 :standard 1798842849914 :stress 1798842849915}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:09.712566579Z"}}
+      :timestamp "2027-01-01T22:34:09.918396358Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.WhiteSpaceConfig :as WhiteSpaceConfig]
             [gcp.global :as global])
@@ -48,9 +48,8 @@
     :gcp/key :gcp.genai.types/ChunkingConfig}
    [:whiteSpaceConfig
     {:optional true,
-     :getter-doc "White space chunking configuration.",
-     :setter-doc
-       "Setter for whiteSpaceConfig.\n\n<p>whiteSpaceConfig: White space chunking configuration."}
+     :doc
+       "Setter for whiteSpaceConfig.\n\nwhiteSpaceConfig: White space chunking configuration."}
     :gcp.genai.types/WhiteSpaceConfig]])
 
 (global/include-registry! "gcp.genai.types.ChunkingConfig"

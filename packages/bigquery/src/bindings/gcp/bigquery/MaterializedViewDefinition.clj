@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.MaterializedViewDefinition
-  {:doc nil
-   :file-git-sha "f9171e5e8fc559f5900cb7ce007945230911d8c4"
+  {:file-git-sha "f9171e5e8fc559f5900cb7ce007945230911d8c4"
    :fqcn "com.google.cloud.bigquery.MaterializedViewDefinition"
    :gcp.dev/certification
-     {:base-seed 1798637185049
+     {:base-seed 1798842807201
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637185049 :standard 1798637185050 :stress 1798637185051}
+        {:smoke 1798842807201 :standard 1798842807202 :stress 1798842807203}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:25.403917863Z"}}
+      :timestamp "2027-01-01T22:33:27.651715598Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.bigquery.Clustering :as Clustering]
             [gcp.bigquery.RangePartitioning :as RangePartitioning]
@@ -70,20 +69,19 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :variant-accessor,
     :gcp/key :gcp.bigquery/MaterializedViewDefinition}
    [:type [:= "MATERIALIZED_VIEW"]]
    [:clustering
     {:optional true,
-     :getter-doc
-       "Returns the clustering configuration for this table. If {@code null}, the table is not\nclustered.",
+     :doc
+       "Returns the clustering configuration for this table. If `null`, the table is not\nclustered.",
      :setter-doc
        "Set the clustering configuration for the materialized view. If not set, the materialized view\nis not clustered. BigQuery supports clustering for both partitioned and non-partitioned\nmaterialized views."}
     :gcp.bigquery/Clustering]
    [:enableRefresh
     {:optional true,
-     :getter-doc
+     :doc
        "Returns enable automatic refresh of the materialized view when the base table is updated. The\ndefault value is \"true\".",
      :setter-doc
        "Set enable automatic refresh of the materialized view when the base table is updated. The\ndefault value is \"true\"."}
@@ -91,33 +89,31 @@
    [:lastRefreshTime
     {:optional true,
      :read-only? true,
-     :getter-doc
+     :doc
        "Returns time when this materialized view was last modified, in milliseconds since the epoch."}
     :i64]
-   [:query {:getter-doc "Returns a query whose result is persisted."}
+   [:query {:doc "Returns a query whose result is persisted."}
     [:string {:min 1, :gen/max 1}]]
    [:rangePartitioning
     {:optional true,
-     :getter-doc
-       "Returns the range partitioning configuration for this table. If {@code null}, the table is not\nrange-partitioned.",
+     :doc
+       "Returns the range partitioning configuration for this table. If `null`, the table is not\nrange-partitioned.",
      :setter-doc
        "Sets the range partitioning configuration for the materialized view. Only one of\ntimePartitioning and rangePartitioning should be specified."}
     :gcp.bigquery/RangePartitioning]
    [:refreshIntervalMs
     {:optional true,
-     :getter-doc
+     :doc
        "Returns a maximum frequency at which this materialized view will be refreshed. The default\nvalue is \"1800000\" (30 minutes).",
      :setter-doc
        "Set a maximum frequency at which this materialized view will be refreshed. The default value\nis \"1800000\" (30 minutes)."}
     :i64]
-   [:schema
-    {:optional true,
-     :getter-doc "Returns the table's schema.",
-     :setter-doc "Sets the table schema."} :gcp.bigquery/Schema]
+   [:schema {:optional true, :doc "Returns the table's schema."}
+    :gcp.bigquery/Schema]
    [:timePartitioning
     {:optional true,
-     :getter-doc
-       "Returns the time partitioning configuration for this table. If {@code null}, the table is not\ntime-partitioned.",
+     :doc
+       "Returns the time partitioning configuration for this table. If `null`, the table is not\ntime-partitioned.",
      :setter-doc
        "Sets the time partitioning configuration for the materialized view. If not set, the\nmaterialized view is not time-partitioned."}
     :gcp.bigquery/TimePartitioning]])

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.BigQueryError
   {:doc
-     "Google Cloud BigQuery Error. Objects of this class represent errors encountered by the BigQuery\nservice while executing a request. A BigQuery Job that terminated with an error has a non-null\n{@link JobStatus#getError()}. A job can also encounter errors during its execution that do not\ncause the whole job to fail (see {@link JobStatus#getExecutionErrors()}). Similarly, queries and\ninsert all requests can cause BigQuery errors that do not mean the whole operation failed (see\n{@link JobStatus#getExecutionErrors()} and {@link InsertAllResponse#getInsertErrors()}). When a\n{@link BigQueryException} is thrown the BigQuery Error that caused it, if any, can be accessed\nwith {@link BigQueryException#getError()}."
+     "Google Cloud BigQuery Error. Objects of this class represent errors encountered by the BigQuery\nservice while executing a request. A BigQuery Job that terminated with an error has a non-null\n`JobStatus#getError()`. A job can also encounter errors during its execution that do not\ncause the whole job to fail (see `JobStatus#getExecutionErrors()`). Similarly, queries and\ninsert all requests can cause BigQuery errors that do not mean the whole operation failed (see\n`JobStatus#getExecutionErrors()` and `InsertAllResponse#getInsertErrors()`). When a\n`BigQueryException` is thrown the BigQuery Error that caused it, if any, can be accessed\nwith `BigQueryException#getError()`."
    :file-git-sha "c4d09b70dba7605d71ec8467c5446ca63e9b1ab1"
    :fqcn "com.google.cloud.bigquery.BigQueryError"
    :gcp.dev/certification
-     {:base-seed 1798637191311
+     {:base-seed 1798842814232
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637191311 :standard 1798637191312 :stress 1798637191313}
+        {:smoke 1798842814232 :standard 1798842814233 :stress 1798842814234}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:31.315705110Z"}}
+      :timestamp "2027-01-01T22:33:34.237254653Z"}}
   (:refer-clojure :only
                   [and assoc cond cond-> declare defn every? ex-info filter get
                    into keys let not= some->> when])
@@ -68,7 +68,7 @@
   [:map
    {:closed true,
     :doc
-      "Google Cloud BigQuery Error. Objects of this class represent errors encountered by the BigQuery\nservice while executing a request. A BigQuery Job that terminated with an error has a non-null\n{@link JobStatus#getError()}. A job can also encounter errors during its execution that do not\ncause the whole job to fail (see {@link JobStatus#getExecutionErrors()}). Similarly, queries and\ninsert all requests can cause BigQuery errors that do not mean the whole operation failed (see\n{@link JobStatus#getExecutionErrors()} and {@link InsertAllResponse#getInsertErrors()}). When a\n{@link BigQueryException} is thrown the BigQuery Error that caused it, if any, can be accessed\nwith {@link BigQueryException#getError()}.",
+      "Google Cloud BigQuery Error. Objects of this class represent errors encountered by the BigQuery\nservice while executing a request. A BigQuery Job that terminated with an error has a non-null\n`JobStatus#getError()`. A job can also encounter errors during its execution that do not\ncause the whole job to fail (see `JobStatus#getExecutionErrors()`). Similarly, queries and\ninsert all requests can cause BigQuery errors that do not mean the whole operation failed (see\n`JobStatus#getExecutionErrors()` and `InsertAllResponse#getInsertErrors()`). When a\n`BigQueryException` is thrown the BigQuery Error that caused it, if any, can be accessed\nwith `BigQueryException#getError()`.",
     :gcp/category :pojo,
     :gcp/key :gcp.bigquery/BigQueryError}
    [:debugInfo {:optional true} [:string {:min 1, :gen/max 1}]]
@@ -80,7 +80,8 @@
     [:string {:min 1, :gen/max 1}]]
    [:reason
     {:doc
-       "Returns a short error code that summarizes the error (for example, {@code rateLimitExceeded},\n{@code backendError}, or {@code notFound}).\n\n<p>Inspect this reason alongside the HTTP status code when classifying transient versus\npermanent failures, because distinct BigQuery errors can share an HTTP status code or occur\nasynchronously in job status without an HTTP status code.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/errors\">BigQuery API HTTP status and\n    error codes</a>",
+       "Returns a short error code that summarizes the error (for example, `rateLimitExceeded`,\n`backendError`, or `notFound`).\n\nInspect this reason alongside the HTTP status code when classifying transient versus\npermanent failures, because distinct BigQuery errors can share an HTTP status code or occur\nasynchronously in job status without an HTTP status code.",
+     :gcp/see ["https://docs.cloud.google.com/bigquery/docs/errors"],
      :optional true} [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.bigquery.BigQueryError"

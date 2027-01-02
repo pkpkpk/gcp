@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.ExportArtifactRequest
   {:doc
-     "<pre>\nThe request for exporting an artifact to a destination.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ExportArtifactRequest}"
+     "The request for exporting an artifact to a destination.\n\nProtobuf type `google.devtools.artifactregistry.v1.ExportArtifactRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ExportArtifactRequest"
    :gcp.dev/certification
-     {:base-seed 1798637253049
+     {:base-seed 1798842802255
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637253049 :standard 1798637253050 :stress 1798637253051}
+        {:smoke 1798842802255 :standard 1798842802256 :stress 1798842802257}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:33.081688374Z"}}
+      :timestamp "2027-01-01T22:33:22.287593045Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let some?
                    when])
@@ -30,7 +30,6 @@
 (def SourceArtifactCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/ExportArtifactRequest.SourceArtifactCase}
    "SOURCE_VERSION" "SOURCE_TAG" "SOURCEARTIFACT_NOT_SET"])
@@ -38,7 +37,6 @@
 (def DestinationCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/ExportArtifactRequest.DestinationCase}
    "GCS_PATH" "DESTINATION_NOT_SET"])
@@ -79,36 +77,28 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nThe request for exporting an artifact to a destination.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ExportArtifactRequest}",
+      "The request for exporting an artifact to a destination.\n\nProtobuf type `google.devtools.artifactregistry.v1.ExportArtifactRequest`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/ExportArtifactRequest}
    [:map {:closed true}
     [:gcsPath
      {:optional true,
-      :getter-doc
-        "<pre>\nThe Cloud Storage path to export the artifact to. Should start with the\nbucket name, and optionally have a directory path. Examples:\n`dst_bucket`, `dst_bucket/sub_dir`.\nExisting objects with the same path will be overwritten.\n</pre>\n\n<code>string gcs_path = 3;</code>\n\n@return The gcsPath.",
-      :setter-doc
-        "<pre>\nThe Cloud Storage path to export the artifact to. Should start with the\nbucket name, and optionally have a directory path. Examples:\n`dst_bucket`, `dst_bucket/sub_dir`.\nExisting objects with the same path will be overwritten.\n</pre>\n\n<code>string gcs_path = 3;</code>\n\n@param value The gcsPath to set.\n@return This builder for chaining."}
+      :doc
+        "The Cloud Storage path to export the artifact to. Should start with the\nbucket name, and optionally have a directory path. Examples:\n`dst_bucket`, `dst_bucket/sub_dir`.\nExisting objects with the same path will be overwritten.\n\n`string gcs_path = 3;`"}
      [:string {:min 1, :gen/max 1}]]
     [:repository
-     {:getter-doc
-        "<pre>\nRequired. The repository of the artifact to export.\nFormat: projects/{project}/locations/{location}/repositories/{repository}\n</pre>\n\n<code>\nstring repository = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The repository.",
-      :setter-doc
-        "<pre>\nRequired. The repository of the artifact to export.\nFormat: projects/{project}/locations/{location}/repositories/{repository}\n</pre>\n\n<code>\nstring repository = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The repository to set.\n@return This builder for chaining."}
+     {:doc
+        "Required. The repository of the artifact to export.\nFormat: projects/{project}/locations/{location}/repositories/{repository}\n\n`string repository = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]
     [:sourceTag
      {:optional true,
-      :getter-doc
-        "<pre>\nThe artifact tag to export.\nFormat:projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/tags/{tag}\n</pre>\n\n<code>string source_tag = 4 [(.google.api.resource_reference) = { ... }</code>\n\n@return The sourceTag.",
-      :setter-doc
-        "<pre>\nThe artifact tag to export.\nFormat:projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/tags/{tag}\n</pre>\n\n<code>string source_tag = 4 [(.google.api.resource_reference) = { ... }</code>\n\n@param value The sourceTag to set.\n@return This builder for chaining."}
+      :doc
+        "The artifact tag to export.\nFormat:projects/{project}/locations/{location}/repositories/{repository}/packages/{package}/tags/{tag}\n\n`string source_tag = 4 [(.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]
     [:sourceVersion
      {:optional true,
-      :getter-doc
-        "<pre>\nThe artifact version to export.\nFormat:\nprojects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version}\n</pre>\n\n<code>string source_version = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@return The sourceVersion.",
-      :setter-doc
-        "<pre>\nThe artifact version to export.\nFormat:\nprojects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version}\n</pre>\n\n<code>string source_version = 2 [(.google.api.resource_reference) = { ... }</code>\n\n@param value The sourceVersion to set.\n@return This builder for chaining."}
+      :doc
+        "The artifact version to export.\nFormat:\nprojects/{project}/locations/{location}/repositories/{repository}/packages/{package}/versions/{version}\n\n`string source_version = 2 [(.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]]
    [:fn {:error/message "Only one of these keys may be present: #{:gcsPath}"}
     (quote (fn [m] (<= (count (filter (set (keys m)) #{:gcsPath})) 1)))]

@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.RagChunkPageSpan"
    :gcp.dev/certification
-     {:base-seed 1798637228181
+     {:base-seed 1798842848057
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637228181 :standard 1798637228182 :stress 1798637228183}
+        {:smoke 1798842848057 :standard 1798842848058 :stress 1798842848059}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:08.184705995Z"}}
+      :timestamp "2027-01-01T22:34:08.060777993Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types RagChunkPageSpan RagChunkPageSpan$Builder]))
@@ -51,16 +51,13 @@
     :gcp/key :gcp.genai.types/RagChunkPageSpan}
    [:firstPage
     {:optional true,
-     :getter-doc
-       "Page where chunk starts in the document. Inclusive. 1-indexed.",
-     :setter-doc
-       "Setter for firstPage.\n\n<p>firstPage: Page where chunk starts in the document. Inclusive. 1-indexed."}
+     :doc
+       "Setter for firstPage.\n\nfirstPage: Page where chunk starts in the document. Inclusive. 1-indexed."}
     :i32]
    [:lastPage
     {:optional true,
-     :getter-doc "Page where chunk ends in the document. Inclusive. 1-indexed.",
-     :setter-doc
-       "Setter for lastPage.\n\n<p>lastPage: Page where chunk ends in the document. Inclusive. 1-indexed."}
+     :doc
+       "Setter for lastPage.\n\nlastPage: Page where chunk ends in the document. Inclusive. 1-indexed."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.RagChunkPageSpan"

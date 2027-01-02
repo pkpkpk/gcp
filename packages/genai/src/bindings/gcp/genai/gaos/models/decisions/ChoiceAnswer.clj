@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.decisions.ChoiceAnswer
-  {:doc "ChoiceAnswer\n\n<p>Calibrated result for a `ChoiceQuestion`."
+  {:doc "ChoiceAnswer\n\nCalibrated result for a `ChoiceQuestion`."
    :file-git-sha "f3f34812e99d678f9dfa3e54931fb7e760c195ba"
    :fqcn "com.google.genai.gaos.models.decisions.ChoiceAnswer"
    :gcp.dev/certification
-     {:base-seed 1798637236629
+     {:base-seed 1798842857404
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637236629 :standard 1798637236630 :stress 1798637236631}
+        {:smoke 1798842857404 :standard 1798842857405 :stress 1798842857406}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:16.640748178Z"}}
+      :timestamp "2027-01-01T22:34:17.417219459Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn double get let not= seq
                    simple-keyword? some->> some? when])
@@ -52,26 +52,19 @@
 (def schema
   [:map
    {:closed true,
-    :doc "ChoiceAnswer\n\n<p>Calibrated result for a `ChoiceQuestion`.",
+    :doc "ChoiceAnswer\n\nCalibrated result for a `ChoiceQuestion`.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.decisions/ChoiceAnswer}
    [:choice
-    {:getter-doc
-       "Required. Output only. The option ID with the highest probability.",
-     :setter-doc
-       "Required. Output only. The option ID with the highest probability."}
+    {:doc "Required. Output only. The option ID with the highest probability."}
     [:string {:min 1, :gen/max 1}]]
    [:confidence
     {:optional true,
-     :getter-doc
-       "Required. Output only. Closed-world confidence score in `[0, 1]`:\n- `NoulAnswer`: `max(noul, 1 - noul)`\n- `ChoiceAnswer`: `p_max` (the probability of `choice`)\n- `ScoreAnswer`: depending on the model, either how tightly predictions\ncluster around `score`, or `p_max` (the highest probability in\n`probabilities`).",
-     :setter-doc
+     :doc
        "Required. Output only. Closed-world confidence score in `[0, 1]`:\n- `NoulAnswer`: `max(noul, 1 - noul)`\n- `ChoiceAnswer`: `p_max` (the probability of `choice`)\n- `ScoreAnswer`: depending on the model, either how tightly predictions\ncluster around `score`, or `p_max` (the highest probability in\n`probabilities`)."}
     :f64]
    [:probabilities
-    {:getter-doc
-       "Required. Output only. Closed-world normalized probability in `[0, 1]` for each option ID.",
-     :setter-doc
+    {:doc
        "Required. Output only. Closed-world normalized probability in `[0, 1]` for each option ID."}
     [:map-of [:or simple-keyword? [:string {:min 1}]] :f64]]
    [:type {:read-only? true} [:= "choice"]]])

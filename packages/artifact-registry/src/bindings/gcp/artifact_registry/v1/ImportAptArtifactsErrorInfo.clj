@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.ImportAptArtifactsErrorInfo
   {:doc
-     "<pre>\nError information explaining why a package was not imported.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ImportAptArtifactsErrorInfo}"
+     "Error information explaining why a package was not imported.\n\nProtobuf type `google.devtools.artifactregistry.v1.ImportAptArtifactsErrorInfo`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ImportAptArtifactsErrorInfo"
    :gcp.dev/certification
-     {:base-seed 1798637251655
+     {:base-seed 1798842800432
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637251655 :standard 1798637251656 :stress 1798637251657}
+        {:smoke 1798842800432 :standard 1798842800433 :stress 1798842800434}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:31.686460318Z"}}
+      :timestamp "2027-01-01T22:33:20.464033827Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let some?
                    when])
@@ -29,7 +29,6 @@
 (def SourceCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.artifact-registry.v1/ImportAptArtifactsErrorInfo.SourceCase}
    "GCS_SOURCE" "SOURCE_NOT_SET"])
@@ -70,23 +69,18 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nError information explaining why a package was not imported.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ImportAptArtifactsErrorInfo}",
+      "Error information explaining why a package was not imported.\n\nProtobuf type `google.devtools.artifactregistry.v1.ImportAptArtifactsErrorInfo`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.artifact-registry.v1/ImportAptArtifactsErrorInfo}
    [:map {:closed true}
     [:error
      {:optional true,
-      :getter-doc
-        "<pre>\nThe detailed error status.\n</pre>\n\n<code>.google.rpc.Status error = 2;</code>\n\n@return The error.",
-      :setter-doc
-        "<pre>\nThe detailed error status.\n</pre>\n\n<code>.google.rpc.Status error = 2;</code>"}
+      :doc "The detailed error status.\n\n`.google.rpc.Status error = 2;`"}
      :gcp.foreign.com.google.rpc/Status]
     [:gcsSource
      {:optional true,
-      :getter-doc
-        "<pre>\nGoogle Cloud Storage location requested.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.ImportAptArtifactsGcsSource gcs_source = 1;</code>\n\n@return The gcsSource.",
-      :setter-doc
-        "<pre>\nGoogle Cloud Storage location requested.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.ImportAptArtifactsGcsSource gcs_source = 1;</code>"}
+      :doc
+        "Google Cloud Storage location requested.\n\n`.google.devtools.artifactregistry.v1.ImportAptArtifactsGcsSource gcs_source = 1;`"}
      :gcp.artifact-registry.v1/ImportAptArtifactsGcsSource]]
    [:fn {:error/message "Only one of these keys may be present: #{:gcsSource}"}
     (quote (fn [m] (<= (count (filter (set (keys m)) #{:gcsSource})) 1)))]])

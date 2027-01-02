@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.ListTasksRequest
   {:doc
-     "<pre>\nRequest message for retrieving a list of Tasks.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.ListTasksRequest}"
+     "Request message for retrieving a list of Tasks.\n\nProtobuf type `google.cloud.run.v2.ListTasksRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.ListTasksRequest"
    :gcp.dev/certification
-     {:base-seed 1798637213945
+     {:base-seed 1798842889043
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637213945 :standard 1798637213946 :stress 1798637213947}
+        {:smoke 1798842889043 :standard 1798842889044 :stress 1798842889045}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:53.949277029Z"}}
+      :timestamp "2027-01-01T22:34:49.046837629Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -50,35 +50,27 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for retrieving a list of Tasks.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.ListTasksRequest}",
+      "Request message for retrieving a list of Tasks.\n\nProtobuf type `google.cloud.run.v2.ListTasksRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/ListTasksRequest}
    [:pageSize
     {:optional true,
-     :getter-doc
-       "<pre>\nMaximum number of Tasks to return in this call.\n</pre>\n\n<code>int32 page_size = 2;</code>\n\n@return The pageSize.",
-     :setter-doc
-       "<pre>\nMaximum number of Tasks to return in this call.\n</pre>\n\n<code>int32 page_size = 2;</code>\n\n@param value The pageSize to set.\n@return This builder for chaining."}
+     :doc
+       "Maximum number of Tasks to return in this call.\n\n`int32 page_size = 2;`"}
     :i32]
    [:pageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nA page token received from a previous call to ListTasks.\nAll other parameters must match.\n</pre>\n\n<code>string page_token = 3;</code>\n\n@return The pageToken.",
-     :setter-doc
-       "<pre>\nA page token received from a previous call to ListTasks.\nAll other parameters must match.\n</pre>\n\n<code>string page_token = 3;</code>\n\n@param value The pageToken to set.\n@return This builder for chaining."}
+     :doc
+       "A page token received from a previous call to ListTasks.\nAll other parameters must match.\n\n`string page_token = 3;`"}
     [:string {:min 1, :gen/max 1}]]
    [:parent
-    {:getter-doc
-       "<pre>\nRequired. The Execution from which the Tasks should be listed.\nTo list all Tasks across Executions of a Job, use \"-\" instead of Execution\nname. To list all Tasks across Jobs, use \"-\" instead of Job name. Format:\nprojects/{project}/locations/{location}/jobs/{job}/executions/{execution}\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The parent.",
-     :setter-doc
-       "<pre>\nRequired. The Execution from which the Tasks should be listed.\nTo list all Tasks across Executions of a Job, use \"-\" instead of Execution\nname. To list all Tasks across Jobs, use \"-\" instead of Job name. Format:\nprojects/{project}/locations/{location}/jobs/{job}/executions/{execution}\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The Execution from which the Tasks should be listed.\nTo list all Tasks across Executions of a Job, use \"-\" instead of Execution\nname. To list all Tasks across Jobs, use \"-\" instead of Job name. Format:\nprojects/{project}/locations/{location}/jobs/{job}/executions/{execution}\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:showDeleted
     {:optional true,
-     :getter-doc
-       "<pre>\nIf true, returns deleted (but unexpired) resources along with active ones.\n</pre>\n\n<code>bool show_deleted = 4;</code>\n\n@return The showDeleted.",
-     :setter-doc
-       "<pre>\nIf true, returns deleted (but unexpired) resources along with active ones.\n</pre>\n\n<code>bool show_deleted = 4;</code>\n\n@param value The showDeleted to set.\n@return This builder for chaining."}
+     :doc
+       "If true, returns deleted (but unexpired) resources along with active ones.\n\n`bool show_deleted = 4;`"}
     :boolean]])
 
 (global/include-registry! "gcp.run.v2.ListTasksRequest"

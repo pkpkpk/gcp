@@ -5,13 +5,13 @@
    :file-git-sha "3b352c7a088e27d6f0df1976f663bce0185c40f8"
    :fqcn "com.google.cloud.logging.Exclusion"
    :gcp.dev/certification
-     {:base-seed 1798636931003
+     {:base-seed 1798842876254
       :manifest "1197a708-75f2-5541-8ac3-4fcaae3ae67f"
       :passed-stages
-        {:smoke 1798636931003 :standard 1798636931004 :stress 1798636931005}
+        {:smoke 1798842876254 :standard 1798842876255 :stress 1798842876256}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:22:11.011187905Z"}}
+      :timestamp "2027-01-01T22:34:36.261898240Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
@@ -63,32 +63,29 @@
     :gcp/key :gcp.logging/Exclusion}
    [:createTime
     {:optional true,
-     :getter-doc "Returns the creation timestamp of the exclusion.",
-     :setter-doc "[Output only] The creation timestamp of the exclusion."}
+     :doc "[Output only] The creation timestamp of the exclusion."}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:description
     {:optional true,
-     :getter-doc
+     :doc
        "Returns an optional description of an exclusion. Used for documentation purpose.",
      :setter-doc "[Optional] A description of this exclusion."}
     [:string {:min 1, :gen/max 1}]]
    [:disabled
     {:optional true,
-     :getter-doc
-       "If set to True, then this exclusion is disabled and it does not exclude any log entries.",
-     :setter-doc
+     :doc
        "[Optional] If set to True, then this exclusion is disabled and it does not exclude any log\nentries."}
     :boolean]
    [:filter
-    {:getter-doc
-       "Returns an advanced logs filter. Example: {@code resource.type=gcs_bucket severity<ERROR\nsample(insertId, 0.99)}.\n\n@see <a href=\"https://cloud.google.com/logging/docs/view/advanced-queries\">Advanced Log\n    Filters</a>"}
+    {:doc
+       "Returns an advanced logs filter. Example: `resource.type=gcs_bucket severity<ERROR sample(insertId, 0.99)`.",
+     :gcp/see ["https://cloud.google.com/logging/docs/view/advanced-queries"]}
     [:string {:min 1, :gen/max 1}]]
-   [:name {:getter-doc "Returns the name of log exclusion."}
+   [:name {:doc "Returns the name of log exclusion."}
     [:string {:min 1, :gen/max 1}]]
    [:updateTime
     {:optional true,
-     :getter-doc "Returns the last update timestamp of the exclusion.",
-     :setter-doc "[Output only] The last update timestamp of the exclusion."}
+     :doc "[Output only] The last update timestamp of the exclusion."}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (global/include-registry! "gcp.logging.Exclusion"

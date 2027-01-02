@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.UrlContextMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637228847
+     {:base-seed 1798842848896
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637228847 :standard 1798637228848 :stress 1798637228849}
+        {:smoke 1798842848896 :standard 1798842848897 :stress 1798842848898}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:08.853672500Z"}}
+      :timestamp "2027-01-01T22:34:08.905017464Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.genai.types.UrlMetadata :as UrlMetadata]
             [gcp.global :as global])
@@ -48,10 +48,8 @@
     :gcp/key :gcp.genai.types/UrlContextMetadata}
    [:urlMetadata
     {:optional true,
-     :getter-doc
-       "Output only. A list of URL metadata, with one entry for each URL retrieved by the tool.",
-     :setter-doc
-       "Setter for urlMetadata.\n\n<p>urlMetadata: Output only. A list of URL metadata, with one entry for each URL retrieved by\nthe tool."}
+     :doc
+       "Setter for urlMetadata.\n\nurlMetadata: Output only. A list of URL metadata, with one entry for each URL retrieved by\nthe tool."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/UrlMetadata]]])
 
 (global/include-registry! "gcp.genai.types.UrlContextMetadata"

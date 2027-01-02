@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager.v1.Rotation
   {:doc
-     "<pre>\nThe rotation time and period for a\n[Secret][google.cloud.secretmanager.v1.Secret]. At next_rotation_time, Secret\nManager will send a Pub/Sub notification to the topics configured on the\nSecret. [Secret.topics][google.cloud.secretmanager.v1.Secret.topics] must be\nset to configure rotation.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.Rotation}"
+     "The rotation time and period for a\n[Secret][google.cloud.secretmanager.v1.Secret]. At next_rotation_time, Secret\nManager will send a Pub/Sub notification to the topics configured on the\nSecret. [Secret.topics][google.cloud.secretmanager.v1.Secret.topics] must be\nset to configure rotation.\n\nProtobuf type `google.cloud.secretmanager.v1.Rotation`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.secretmanager.v1.Rotation"
    :gcp.dev/certification
-     {:base-seed 1798637265840
+     {:base-seed 1798842894345
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798637265840 :standard 1798637265841 :stress 1798637265842}
+        {:smoke 1798842894345 :standard 1798842894346 :stress 1798842894347}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:45.850761435Z"}}
+      :timestamp "2027-01-01T22:34:54.373250892Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.foreign.com.google.rpc :as rpc]
@@ -34,7 +34,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThis defines the various states in which the managed rotation can be.\n</pre>\n\nProtobuf enum {@code google.cloud.secretmanager.v1.Rotation.ManagedRotationStatus.State}",
+      "This defines the various states in which the managed rotation can be.\n\nProtobuf enum `google.cloud.secretmanager.v1.Rotation.ManagedRotationStatus.State`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.secretmanager.v1/Rotation.ManagedRotationStatus.State}
    "STATE_UNSPECIFIED" "ACTIVE" "INACTIVE"])
@@ -61,20 +61,20 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents the status of a managed rotation.\n\nThis is applicable only to Typed Secrets. It indicates whether the\nrotation is active and any errors that may have occurred during the\nasynchronous managed rotation.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.Rotation.ManagedRotationStatus}",
+      "Represents the status of a managed rotation.\n\nThis is applicable only to Typed Secrets. It indicates whether the\nrotation is active and any errors that may have occurred during the\nasynchronous managed rotation.\n\nProtobuf type `google.cloud.secretmanager.v1.Rotation.ManagedRotationStatus`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.secretmanager.v1/Rotation.ManagedRotationStatus}
    [:error
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Displays customer-facing issues that occurred during an\nasynchronous managed rotation. For example, if there are some permission\nerrors.\n</pre>\n\n<code>.google.rpc.Status error = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The error."}
+     :doc
+       "Output only. Displays customer-facing issues that occurred during an\nasynchronous managed rotation. For example, if there are some permission\nerrors.\n\n`.google.rpc.Status error = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.rpc/Status]
    [:state
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Indicates whether the Managed Rotation is active or not.\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.Rotation.ManagedRotationStatus.State state = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The state."}
+     :doc
+       "Output only. Indicates whether the Managed Rotation is active or not.\n\n`.google.cloud.secretmanager.v1.Rotation.ManagedRotationStatus.State state = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:enum {:closed true} "STATE_UNSPECIFIED" "ACTIVE" "INACTIVE"]]])
 
 (defn ^Rotation from-edn
@@ -116,28 +116,24 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe rotation time and period for a\n[Secret][google.cloud.secretmanager.v1.Secret]. At next_rotation_time, Secret\nManager will send a Pub/Sub notification to the topics configured on the\nSecret. [Secret.topics][google.cloud.secretmanager.v1.Secret.topics] must be\nset to configure rotation.\n</pre>\n\nProtobuf type {@code google.cloud.secretmanager.v1.Rotation}",
+      "The rotation time and period for a\n[Secret][google.cloud.secretmanager.v1.Secret]. At next_rotation_time, Secret\nManager will send a Pub/Sub notification to the topics configured on the\nSecret. [Secret.topics][google.cloud.secretmanager.v1.Secret.topics] must be\nset to configure rotation.\n\nProtobuf type `google.cloud.secretmanager.v1.Rotation`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.secretmanager.v1/Rotation}
    [:managedRotationStatus
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The current status of the managed rotation.\nThis field is only applicable to Typed Secrets.\nThis field is set by the service and cannot be set by the user.\n</pre>\n\n<code>\n.google.cloud.secretmanager.v1.Rotation.ManagedRotationStatus managed_rotation_status = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The managedRotationStatus."}
+     :doc
+       "Output only. The current status of the managed rotation.\nThis field is only applicable to Typed Secrets.\nThis field is set by the service and cannot be set by the user.\n\n`.google.cloud.secretmanager.v1.Rotation.ManagedRotationStatus managed_rotation_status = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:ref :gcp.secretmanager.v1/Rotation.ManagedRotationStatus]]
    [:nextRotationTime
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Timestamp in UTC at which the\n[Secret][google.cloud.secretmanager.v1.Secret] is scheduled to rotate.\nCannot be set to less than 300s (5 min) in the future and at most\n3153600000s (100 years).\n\n[next_rotation_time][google.cloud.secretmanager.v1.Rotation.next_rotation_time]\nMUST  be set if\n[rotation_period][google.cloud.secretmanager.v1.Rotation.rotation_period]\nis set.\n</pre>\n\n<code>\n.google.protobuf.Timestamp next_rotation_time = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The nextRotationTime.",
-     :setter-doc
-       "<pre>\nOptional. Timestamp in UTC at which the\n[Secret][google.cloud.secretmanager.v1.Secret] is scheduled to rotate.\nCannot be set to less than 300s (5 min) in the future and at most\n3153600000s (100 years).\n\n[next_rotation_time][google.cloud.secretmanager.v1.Rotation.next_rotation_time]\nMUST  be set if\n[rotation_period][google.cloud.secretmanager.v1.Rotation.rotation_period]\nis set.\n</pre>\n\n<code>\n.google.protobuf.Timestamp next_rotation_time = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. Timestamp in UTC at which the\n[Secret][google.cloud.secretmanager.v1.Secret] is scheduled to rotate.\nCannot be set to less than 300s (5 min) in the future and at most\n3153600000s (100 years).\n\n[next_rotation_time][google.cloud.secretmanager.v1.Rotation.next_rotation_time]\nMUST  be set if\n[rotation_period][google.cloud.secretmanager.v1.Rotation.rotation_period]\nis set.\n\n`.google.protobuf.Timestamp next_rotation_time = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:rotationPeriod
     {:optional true,
-     :getter-doc
-       "<pre>\nInput only. The Duration between rotation notifications. Must be in seconds\nand at least 3600s (1h) and at most 3153600000s (100 years).\n\nIf\n[rotation_period][google.cloud.secretmanager.v1.Rotation.rotation_period]\nis set,\n[next_rotation_time][google.cloud.secretmanager.v1.Rotation.next_rotation_time]\nmust be set.\n[next_rotation_time][google.cloud.secretmanager.v1.Rotation.next_rotation_time]\nwill be advanced by this period when the service automatically sends\nrotation notifications.\n</pre>\n\n<code>\n.google.protobuf.Duration rotation_period = 2 [(.google.api.field_behavior) = INPUT_ONLY];\n</code>\n\n@return The rotationPeriod.",
-     :setter-doc
-       "<pre>\nInput only. The Duration between rotation notifications. Must be in seconds\nand at least 3600s (1h) and at most 3153600000s (100 years).\n\nIf\n[rotation_period][google.cloud.secretmanager.v1.Rotation.rotation_period]\nis set,\n[next_rotation_time][google.cloud.secretmanager.v1.Rotation.next_rotation_time]\nmust be set.\n[next_rotation_time][google.cloud.secretmanager.v1.Rotation.next_rotation_time]\nwill be advanced by this period when the service automatically sends\nrotation notifications.\n</pre>\n\n<code>\n.google.protobuf.Duration rotation_period = 2 [(.google.api.field_behavior) = INPUT_ONLY];\n</code>"}
+     :doc
+       "Input only. The Duration between rotation notifications. Must be in seconds\nand at least 3600s (1h) and at most 3153600000s (100 years).\n\nIf\n[rotation_period][google.cloud.secretmanager.v1.Rotation.rotation_period]\nis set,\n[next_rotation_time][google.cloud.secretmanager.v1.Rotation.next_rotation_time]\nmust be set.\n[next_rotation_time][google.cloud.secretmanager.v1.Rotation.next_rotation_time]\nwill be advanced by this period when the service automatically sends\nrotation notifications.\n\n`.google.protobuf.Duration rotation_period = 2 [(.google.api.field_behavior) = INPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Duration]])
 
 (global/include-registry!

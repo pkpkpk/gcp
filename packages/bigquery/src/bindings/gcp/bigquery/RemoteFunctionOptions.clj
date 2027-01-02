@@ -5,13 +5,13 @@
    :file-git-sha "4c8b704dc49b7fdb0d61ac141575d46eba34d407"
    :fqcn "com.google.cloud.bigquery.RemoteFunctionOptions"
    :gcp.dev/certification
-     {:base-seed 1798637196249
+     {:base-seed 1798842820059
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637196249 :standard 1798637196250 :stress 1798637196251}
+        {:smoke 1798842820059 :standard 1798842820060 :stress 1798842820061}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:36.257868386Z"}}
+      :timestamp "2027-01-01T22:33:40.067475472Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long not= seq
                    simple-keyword? some->> some? when])
@@ -64,29 +64,22 @@
     :gcp/key :gcp.bigquery/RemoteFunctionOptions}
    [:connection
     {:optional true,
-     :getter-doc
-       "Returns the fully qualified name of the user-provided connection object.\n\n@return String",
-     :setter-doc
-       "Fully qualified name of the user-provided connection object which holds the authentication\ninformation to send requests to the remote service. Format: {@code\nprojects/{projectId}/locations/{locationId}/connections/{connectionId}}."}
+     :doc
+       "Fully qualified name of the user-provided connection object which holds the authentication\ninformation to send requests to the remote service. Format: `projects/{projectId`/locations/{locationId}/connections/{connectionId}}."}
     [:string {:min 1, :gen/max 1}]]
    [:endpoint
     {:optional true,
-     :getter-doc
-       "Returns the endpoint of the user-provided service.\n\n@return String",
-     :setter-doc
-       "Sets the endpoint of the user-provided remote service, for example {@code\nhttps://us-east1-my_gcf_project.cloudfunctions.net/remote_add}."}
+     :doc
+       "Sets the endpoint of the user-provided remote service, for example `https://us-east1-my_gcf_project.cloudfunctions.net/remote_add`."}
     [:string {:min 1, :gen/max 1}]]
    [:maxBatchingRows
     {:optional true,
-     :getter-doc
-       "Returns max number of rows in each batch sent to the remote service.\n\n@return Long",
-     :setter-doc
+     :doc
        "Max number of rows in each batch sent to the remote service. If absent or if 0, BigQuery\ndynamically decides the number of rows in a batch."}
     :i64]
    [:userDefinedContext
     {:optional true,
-     :getter-doc
-       "Returns the user-defined context as a set of key/value pairs.\n\n@return Map&lt;String, String&gt;",
+     :doc "Returns the user-defined context as a set of key/value pairs.",
      :setter-doc
        "User-defined context as a set of key/value pairs, which will be sent as function invocation\ncontext together with batched arguments in the requests to the remote service. The total\nnumber of bytes of keys and values must be less than 8KB."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]

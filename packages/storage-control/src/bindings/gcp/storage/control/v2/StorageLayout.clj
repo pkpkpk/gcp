@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.StorageLayout
   {:doc
-     "<pre>\nThe storage layout configuration of a bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.StorageLayout}"
+     "The storage layout configuration of a bucket.\n\nProtobuf type `google.storage.control.v2.StorageLayout`"
    :file-git-sha "6bf696fa2b83da2d7e006876286632b9079920d7"
    :fqcn "com.google.storage.control.v2.StorageLayout"
    :gcp.dev/certification
-     {:base-seed 1798637270036
+     {:base-seed 1798842901151
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637270036 :standard 1798637270037 :stress 1798637270038}
+        {:smoke 1798842901151 :standard 1798842901152 :stress 1798842901153}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:50.049884895Z"}}
+      :timestamp "2027-01-01T22:35:01.166728880Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= seq some->> some?
                    when])
@@ -53,15 +53,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nConfiguration for Custom Dual Regions.  It should specify precisely two\neligible regions within the same Multiregion. More information on regions\nmay be found [here](https://cloud.google.com/storage/docs/locations).\n</pre>\n\nProtobuf type {@code google.storage.control.v2.StorageLayout.CustomPlacementConfig}",
+      "Configuration for Custom Dual Regions.  It should specify precisely two\neligible regions within the same Multiregion. More information on regions\nmay be found [here](https://cloud.google.com/storage/docs/locations).\n\nProtobuf type `google.storage.control.v2.StorageLayout.CustomPlacementConfig`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.storage.control.v2/StorageLayout.CustomPlacementConfig}
    [:dataLocations
     {:optional true,
-     :getter-doc
-       "<pre>\nList of locations to use for data placement.\n</pre>\n\n<code>repeated string data_locations = 1;</code>\n\n@return A list containing the dataLocations.",
-     :setter-doc
-       "<pre>\nList of locations to use for data placement.\n</pre>\n\n<code>repeated string data_locations = 1;</code>\n\n@param values The dataLocations to add.\n@return This builder for chaining."}
+     :doc
+       "List of locations to use for data placement.\n\n`repeated string data_locations = 1;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (defn ^StorageLayout$HierarchicalNamespace HierarchicalNamespace-from-edn
@@ -78,15 +76,12 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nConfiguration for a bucket's hierarchical namespace feature.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.StorageLayout.HierarchicalNamespace}",
+      "Configuration for a bucket's hierarchical namespace feature.\n\nProtobuf type `google.storage.control.v2.StorageLayout.HierarchicalNamespace`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.storage.control.v2/StorageLayout.HierarchicalNamespace}
    [:enabled
     {:optional true,
-     :getter-doc
-       "<pre>\nEnables the hierarchical namespace feature.\n</pre>\n\n<code>bool enabled = 1;</code>\n\n@return The enabled.",
-     :setter-doc
-       "<pre>\nEnables the hierarchical namespace feature.\n</pre>\n\n<code>bool enabled = 1;</code>\n\n@param value The enabled to set.\n@return This builder for chaining."}
+     :doc "Enables the hierarchical namespace feature.\n\n`bool enabled = 1;`"}
     :boolean]])
 
 (defn ^StorageLayout$RapidCacheInfo RapidCacheInfo-from-edn
@@ -108,14 +103,14 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe Rapid Cache configuration for the bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.StorageLayout.RapidCacheInfo}",
+      "The Rapid Cache configuration for the bucket.\n\nProtobuf type `google.storage.control.v2.StorageLayout.RapidCacheInfo`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.storage.control.v2/StorageLayout.RapidCacheInfo}
    [:cacheType
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The type of cache in the bucket. Set to `rapid-cache` or\n`rapid-cache-ultra`, only if there is a cache present.\n</pre>\n\n<code>string cache_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The cacheType."}
+     :doc
+       "Output only. The type of cache in the bucket. Set to `rapid-cache` or\n`rapid-cache-ultra`, only if there is a cache present.\n\n`string cache_type = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn ^StorageLayout from-edn
@@ -171,44 +166,44 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe storage layout configuration of a bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.StorageLayout}",
+      "The storage layout configuration of a bucket.\n\nProtobuf type `google.storage.control.v2.StorageLayout`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/StorageLayout}
    [:customPlacementConfig
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The data placement configuration for custom dual region. If\nthere is no configuration, this is not a custom dual region bucket.\n</pre>\n\n<code>\n.google.storage.control.v2.StorageLayout.CustomPlacementConfig custom_placement_config = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The customPlacementConfig."}
+     :doc
+       "Output only. The data placement configuration for custom dual region. If\nthere is no configuration, this is not a custom dual region bucket.\n\n`.google.storage.control.v2.StorageLayout.CustomPlacementConfig custom_placement_config = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:ref :gcp.storage.control.v2/StorageLayout.CustomPlacementConfig]]
    [:hierarchicalNamespace
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The bucket's hierarchical namespace configuration. If there is\nno configuration, the hierarchical namespace is disabled.\n</pre>\n\n<code>\n.google.storage.control.v2.StorageLayout.HierarchicalNamespace hierarchical_namespace = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The hierarchicalNamespace."}
+     :doc
+       "Output only. The bucket's hierarchical namespace configuration. If there is\nno configuration, the hierarchical namespace is disabled.\n\n`.google.storage.control.v2.StorageLayout.HierarchicalNamespace hierarchical_namespace = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:ref :gcp.storage.control.v2/StorageLayout.HierarchicalNamespace]]
    [:location
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The location of the bucket.\n</pre>\n\n<code>string location = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The location."}
+     :doc
+       "Output only. The location of the bucket.\n\n`string location = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:locationType
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The location type of the bucket (region, dual-region,\nmulti-region, etc).\n</pre>\n\n<code>string location_type = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The locationType."}
+     :doc
+       "Output only. The location type of the bucket (region, dual-region,\nmulti-region, etc).\n\n`string location_type = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The name of the StorageLayout resource.\nFormat: `projects/{project}/buckets/{bucket}/storageLayout`\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The name."}
+     :doc
+       "Output only. The name of the StorageLayout resource.\nFormat: `projects/{project}/buckets/{bucket}/storageLayout`\n\n`string name = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:rapidCacheInfo
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The Rapid Cache configuration for the bucket.\n</pre>\n\n<code>\n.google.storage.control.v2.StorageLayout.RapidCacheInfo rapid_cache_info = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The rapidCacheInfo."}
+     :doc
+       "Output only. The Rapid Cache configuration for the bucket.\n\n`.google.storage.control.v2.StorageLayout.RapidCacheInfo rapid_cache_info = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:ref :gcp.storage.control.v2/StorageLayout.RapidCacheInfo]]])
 
 (global/include-registry!

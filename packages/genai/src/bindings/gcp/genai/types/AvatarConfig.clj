@@ -4,13 +4,13 @@
    :file-git-sha "8e8146a3a8d6d37e8fe691a6f96e7fd2b055d988"
    :fqcn "com.google.genai.types.AvatarConfig"
    :gcp.dev/certification
-     {:base-seed 1798637225114
+     {:base-seed 1798842844255
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225114 :standard 1798637225115 :stress 1798637225116}
+        {:smoke 1798842844255 :standard 1798842844256 :stress 1798842844257}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.131811584Z"}}
+      :timestamp "2027-01-01T22:34:04.272911563Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.CustomizedAvatar :as CustomizedAvatar]
             [gcp.global :as global])
@@ -65,27 +65,22 @@
     :gcp/key :gcp.genai.types/AvatarConfig}
    [:audioBitrateBps
     {:optional true,
-     :getter-doc "The bitrate of compressed audio.",
-     :setter-doc
-       "Setter for audioBitrateBps.\n\n<p>audioBitrateBps: The bitrate of compressed audio."}
+     :doc
+       "Setter for audioBitrateBps.\n\naudioBitrateBps: The bitrate of compressed audio."}
     :i32]
    [:avatarName
     {:optional true,
-     :getter-doc "Pre-built avatar id.",
-     :setter-doc
-       "Setter for avatarName.\n\n<p>avatarName: Pre-built avatar id."}
+     :doc "Setter for avatarName.\n\navatarName: Pre-built avatar id."}
     [:string {:min 1, :gen/max 1}]]
    [:customizedAvatar
     {:optional true,
-     :getter-doc "Customized avatar appearance with a reference image.",
-     :setter-doc
-       "Setter for customizedAvatar.\n\n<p>customizedAvatar: Customized avatar appearance with a reference image."}
+     :doc
+       "Setter for customizedAvatar.\n\ncustomizedAvatar: Customized avatar appearance with a reference image."}
     :gcp.genai.types/CustomizedAvatar]
    [:videoBitrateBps
     {:optional true,
-     :getter-doc "The bitrate of compressed video output.",
-     :setter-doc
-       "Setter for videoBitrateBps.\n\n<p>videoBitrateBps: The bitrate of compressed video output."}
+     :doc
+       "Setter for videoBitrateBps.\n\nvideoBitrateBps: The bitrate of compressed video output."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.AvatarConfig"

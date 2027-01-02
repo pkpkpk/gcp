@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.Checkpoint"
    :gcp.dev/certification
-     {:base-seed 1798637241593
+     {:base-seed 1798842863506
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637241593 :standard 1798637241594 :stress 1798637241595}
+        {:smoke 1798842863506 :standard 1798842863507 :stress 1798842863508}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:21.597619596Z"}}
+      :timestamp "2027-01-01T22:34:23.511028518Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let long some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types Checkpoint Checkpoint$Builder]))
@@ -54,20 +54,14 @@
     :gcp/key :gcp.genai.types/Checkpoint}
    [:checkpointId
     {:optional true,
-     :getter-doc "The ID of the checkpoint.",
-     :setter-doc
-       "Setter for checkpointId.\n\n<p>checkpointId: The ID of the checkpoint."}
+     :doc "Setter for checkpointId.\n\ncheckpointId: The ID of the checkpoint."}
     [:string {:min 1, :gen/max 1}]]
    [:epoch
     {:optional true,
-     :getter-doc "The epoch of the checkpoint.",
-     :setter-doc "Setter for epoch.\n\n<p>epoch: The epoch of the checkpoint."}
-    :i64]
+     :doc "Setter for epoch.\n\nepoch: The epoch of the checkpoint."} :i64]
    [:step
     {:optional true,
-     :getter-doc "The step of the checkpoint.",
-     :setter-doc "Setter for step.\n\n<p>step: The step of the checkpoint."}
-    :i64]])
+     :doc "Setter for step.\n\nstep: The step of the checkpoint."} :i64]])
 
 (global/include-registry! "gcp.genai.types.Checkpoint"
                           {:gcp.genai.types/Checkpoint schema})

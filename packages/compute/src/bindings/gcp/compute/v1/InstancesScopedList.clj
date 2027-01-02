@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.InstancesScopedList
-  {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstancesScopedList}"
+  {:doc "Protobuf type `google.cloud.compute.v1.InstancesScopedList`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.InstancesScopedList"
    :gcp.dev/certification
-     {:base-seed 1798810100771
+     {:base-seed 1798842827285
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810100771 :standard 1798810100772 :stress 1798810100773}
+        {:smoke 1798842827285 :standard 1798842827286 :stress 1798842827287}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:20.935235044Z"}}
+      :timestamp "2027-01-01T22:33:47.405037434Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.compute.v1.Instance :as Instance]
             [gcp.compute.v1.Warning :as Warning]
@@ -46,23 +45,18 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstancesScopedList}",
+    :doc "Protobuf type `google.cloud.compute.v1.InstancesScopedList`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/InstancesScopedList}
    [:instances
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] A list of instances contained in this scope.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.Instance instances = 29097598;</code>",
-     :setter-doc
-       "<pre>\n[Output Only] A list of instances contained in this scope.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.Instance instances = 29097598;</code>"}
+     :doc
+       "[Output Only] A list of instances contained in this scope.\n\n`repeated .google.cloud.compute.v1.Instance instances = 29097598;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/Instance]]
    [:warning
     {:optional true,
-     :getter-doc
-       "<pre>\n[Output Only] Informational warning which replaces the list of instances\nwhen the list is empty.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Warning warning = 50704284;</code>\n\n@return The warning.",
-     :setter-doc
-       "<pre>\n[Output Only] Informational warning which replaces the list of instances\nwhen the list is empty.\n</pre>\n\n<code>optional .google.cloud.compute.v1.Warning warning = 50704284;</code>"}
+     :doc
+       "[Output Only] Informational warning which replaces the list of instances\nwhen the list is empty.\n\n`optional .google.cloud.compute.v1.Warning warning = 50704284;`"}
     :gcp.compute.v1/Warning]])
 
 (global/include-registry! "gcp.compute.v1.InstancesScopedList"

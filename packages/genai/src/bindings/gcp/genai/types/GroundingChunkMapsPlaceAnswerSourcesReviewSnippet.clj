@@ -5,13 +5,13 @@
    :fqcn
      "com.google.genai.types.GroundingChunkMapsPlaceAnswerSourcesReviewSnippet"
    :gcp.dev/certification
-     {:base-seed 1798637227920
+     {:base-seed 1798842847691
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637227920 :standard 1798637227921 :stress 1798637227922}
+        {:smoke 1798842847691 :standard 1798842847692 :stress 1798842847693}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:07.927790393Z"}}
+      :timestamp "2027-01-01T22:34:07.700194806Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require
     [gcp.genai.types.GroundingChunkMapsPlaceAnswerSourcesAuthorAttribution :as
@@ -93,46 +93,36 @@
     :gcp/key :gcp.genai.types/GroundingChunkMapsPlaceAnswerSourcesReviewSnippet}
    [:authorAttribution
     {:optional true,
-     :getter-doc "This review's author.",
-     :setter-doc
-       "Setter for authorAttribution.\n\n<p>authorAttribution: This review's author."}
+     :doc
+       "Setter for authorAttribution.\n\nauthorAttribution: This review's author."}
     :gcp.genai.types/GroundingChunkMapsPlaceAnswerSourcesAuthorAttribution]
    [:flagContentUri
     {:optional true,
-     :getter-doc "A link where users can flag a problem with the review.",
-     :setter-doc
-       "Setter for flagContentUri.\n\n<p>flagContentUri: A link where users can flag a problem with the review."}
+     :doc
+       "Setter for flagContentUri.\n\nflagContentUri: A link where users can flag a problem with the review."}
     [:string {:min 1, :gen/max 1}]]
    [:googleMapsUri
     {:optional true,
-     :getter-doc "A link to show the review on Google Maps.",
-     :setter-doc
-       "Setter for googleMapsUri.\n\n<p>googleMapsUri: A link to show the review on Google Maps."}
+     :doc
+       "Setter for googleMapsUri.\n\ngoogleMapsUri: A link to show the review on Google Maps."}
     [:string {:min 1, :gen/max 1}]]
    [:relativePublishTimeDescription
     {:optional true,
-     :getter-doc
-       "A string of formatted recent time, expressing the review time relative to the current time in a\nform appropriate for the language and country.",
-     :setter-doc
-       "Setter for relativePublishTimeDescription.\n\n<p>relativePublishTimeDescription: A string of formatted recent time, expressing the review\ntime relative to the current time in a form appropriate for the language and country."}
+     :doc
+       "Setter for relativePublishTimeDescription.\n\nrelativePublishTimeDescription: A string of formatted recent time, expressing the review\ntime relative to the current time in a form appropriate for the language and country."}
     [:string {:min 1, :gen/max 1}]]
    [:review
     {:optional true,
-     :getter-doc
-       "A reference representing this place review which may be used to look up this place review\nagain.",
-     :setter-doc
-       "Setter for review.\n\n<p>review: A reference representing this place review which may be used to look up this place\nreview again."}
+     :doc
+       "Setter for review.\n\nreview: A reference representing this place review which may be used to look up this place\nreview again."}
     [:string {:min 1, :gen/max 1}]]
    [:reviewId
     {:optional true,
-     :getter-doc "Id of the review referencing the place.",
-     :setter-doc
-       "Setter for reviewId.\n\n<p>reviewId: Id of the review referencing the place."}
+     :doc
+       "Setter for reviewId.\n\nreviewId: Id of the review referencing the place."}
     [:string {:min 1, :gen/max 1}]]
    [:title
-    {:optional true,
-     :getter-doc "Title of the review.",
-     :setter-doc "Setter for title.\n\n<p>title: Title of the review."}
+    {:optional true, :doc "Setter for title.\n\ntitle: Title of the review."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry!

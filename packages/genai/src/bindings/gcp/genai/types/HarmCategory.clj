@@ -4,13 +4,13 @@
    :file-git-sha "5716305543f07985b191b54882156a8385f35ea0"
    :fqcn "com.google.genai.types.HarmCategory"
    :gcp.dev/certification
-     {:base-seed 1798637225869
+     {:base-seed 1798842845277
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225869 :standard 1798637225870 :stress 1798637225871}
+        {:smoke 1798842845277 :standard 1798842845278 :stress 1798842845279}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.871584931Z"}}
+      :timestamp "2027-01-01T22:34:05.280489165Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types HarmCategory HarmCategory$Known]))

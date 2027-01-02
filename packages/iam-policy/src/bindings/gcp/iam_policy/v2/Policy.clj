@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-policy.v2.Policy
-  {:doc
-     "<pre>\nData for an IAM policy.\n</pre>\n\nProtobuf type {@code google.iam.v2.Policy}"
+  {:doc "Data for an IAM policy.\n\nProtobuf type `google.iam.v2.Policy`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.v2.Policy"
    :gcp.dev/certification
-     {:base-seed 1798637261543
+     {:base-seed 1798842874478
       :manifest "23744e6c-0ed2-592f-a9b5-253bcdf2896f"
       :passed-stages
-        {:smoke 1798637261543 :standard 1798637261544 :stress 1798637261545}
+        {:smoke 1798842874478 :standard 1798842874479 :stress 1798842874480}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:41.591302234Z"}}
+      :timestamp "2027-01-01T22:34:34.524722999Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq
                    simple-keyword? some->> some? when])
@@ -93,83 +92,68 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "<pre>\nData for an IAM policy.\n</pre>\n\nProtobuf type {@code google.iam.v2.Policy}",
+    :doc "Data for an IAM policy.\n\nProtobuf type `google.iam.v2.Policy`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.iam-policy.v2/Policy}
    [:annotations
     {:optional true,
-     :getter-doc
-       "<pre>\nA key-value map to store arbitrary metadata for the `Policy`. Keys\ncan be up to 63 characters. Values can be up to 255 characters.\n</pre>\n\n<code>map&lt;string, string&gt; annotations = 5;</code>",
-     :setter-doc
-       "<pre>\nA key-value map to store arbitrary metadata for the `Policy`. Keys\ncan be up to 63 characters. Values can be up to 255 characters.\n</pre>\n\n<code>map&lt;string, string&gt; annotations = 5;</code>"}
+     :doc
+       "A key-value map to store arbitrary metadata for the `Policy`. Keys\ncan be up to 63 characters. Values can be up to 255 characters.\n\n`map<string, string> annotations = 5;`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time when the `Policy` was created.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. The time when the `Policy` was created.\n\n`.google.protobuf.Timestamp create_time = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:deleteTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time when the `Policy` was deleted. Empty if the policy is not deleted.\n</pre>\n\n<code>.google.protobuf.Timestamp delete_time = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The deleteTime."}
+     :doc
+       "Output only. The time when the `Policy` was deleted. Empty if the policy is not deleted.\n\n`.google.protobuf.Timestamp delete_time = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:displayName
     {:optional true,
-     :getter-doc
-       "<pre>\nA user-specified description of the `Policy`. This value can be up to 63\ncharacters.\n</pre>\n\n<code>string display_name = 4;</code>\n\n@return The displayName.",
-     :setter-doc
-       "<pre>\nA user-specified description of the `Policy`. This value can be up to 63\ncharacters.\n</pre>\n\n<code>string display_name = 4;</code>\n\n@param value The displayName to set.\n@return This builder for chaining."}
+     :doc
+       "A user-specified description of the `Policy`. This value can be up to 63\ncharacters.\n\n`string display_name = 4;`"}
     [:string {:min 1, :gen/max 1}]]
    [:etag
     {:optional true,
-     :getter-doc
-       "<pre>\nAn opaque tag that identifies the current version of the `Policy`. IAM uses\nthis value to help manage concurrent updates, so they do not cause one\nupdate to be overwritten by another.\n\nIf this field is present in a [CreatePolicy][] request, the value is\nignored.\n</pre>\n\n<code>string etag = 6;</code>\n\n@return The etag.",
-     :setter-doc
-       "<pre>\nAn opaque tag that identifies the current version of the `Policy`. IAM uses\nthis value to help manage concurrent updates, so they do not cause one\nupdate to be overwritten by another.\n\nIf this field is present in a [CreatePolicy][] request, the value is\nignored.\n</pre>\n\n<code>string etag = 6;</code>\n\n@param value The etag to set.\n@return This builder for chaining."}
+     :doc
+       "An opaque tag that identifies the current version of the `Policy`. IAM uses\nthis value to help manage concurrent updates, so they do not cause one\nupdate to be overwritten by another.\n\nIf this field is present in a [CreatePolicy][] request, the value is\nignored.\n\n`string etag = 6;`"}
     [:string {:min 1, :gen/max 1}]]
    [:kind
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The kind of the `Policy`. Always contains the value `DenyPolicy`.\n</pre>\n\n<code>string kind = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The kind."}
+     :doc
+       "Output only. The kind of the `Policy`. Always contains the value `DenyPolicy`.\n\n`string kind = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:managingAuthority
     {:optional true,
-     :getter-doc
-       "<pre>\nImmutable. Specifies that this policy is managed by an authority and can only be\nmodified by that authority. Usage is restricted.\n</pre>\n\n<code>string managing_authority = 11 [(.google.api.field_behavior) = IMMUTABLE];</code>\n\n@return The managingAuthority.",
-     :setter-doc
-       "<pre>\nImmutable. Specifies that this policy is managed by an authority and can only be\nmodified by that authority. Usage is restricted.\n</pre>\n\n<code>string managing_authority = 11 [(.google.api.field_behavior) = IMMUTABLE];</code>\n\n@param value The managingAuthority to set.\n@return This builder for chaining."}
+     :doc
+       "Immutable. Specifies that this policy is managed by an authority and can only be\nmodified by that authority. Usage is restricted.\n\n`string managing_authority = 11 [(.google.api.field_behavior) = IMMUTABLE];`"}
     [:string {:min 1, :gen/max 1}]]
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nImmutable. The resource name of the `Policy`, which must be unique. Format:\n`policies/{attachment_point}/denypolicies/{policy_id}`\n\n\nThe attachment point is identified by its URL-encoded full resource name,\nwhich means that the forward-slash character, `/`, must be written as\n`%2F`. For example,\n`policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy`.\n\nFor organizations and folders, use the numeric ID in the full resource\nname. For projects, requests can use the alphanumeric or the numeric ID.\nResponses always contain the numeric ID.\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IMMUTABLE];</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nImmutable. The resource name of the `Policy`, which must be unique. Format:\n`policies/{attachment_point}/denypolicies/{policy_id}`\n\n\nThe attachment point is identified by its URL-encoded full resource name,\nwhich means that the forward-slash character, `/`, must be written as\n`%2F`. For example,\n`policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy`.\n\nFor organizations and folders, use the numeric ID in the full resource\nname. For projects, requests can use the alphanumeric or the numeric ID.\nResponses always contain the numeric ID.\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = IMMUTABLE];</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc
+       "Immutable. The resource name of the `Policy`, which must be unique. Format:\n`policies/{attachment_point}/denypolicies/{policy_id}`\n\nThe attachment point is identified by its URL-encoded full resource name,\nwhich means that the forward-slash character, `/`, must be written as\n`%2F`. For example,\n`policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fmy-project/denypolicies/my-deny-policy`.\n\nFor organizations and folders, use the numeric ID in the full resource\nname. For projects, requests can use the alphanumeric or the numeric ID.\nResponses always contain the numeric ID.\n\n`string name = 1 [(.google.api.field_behavior) = IMMUTABLE];`"}
     [:string {:min 1, :gen/max 1}]]
    [:rules
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of rules that specify the behavior of the `Policy`. All of the rules\nshould be of the `kind` specified in the `Policy`.\n</pre>\n\n<code>repeated .google.iam.v2.PolicyRule rules = 10;</code>",
-     :setter-doc
-       "<pre>\nA list of rules that specify the behavior of the `Policy`. All of the rules\nshould be of the `kind` specified in the `Policy`.\n</pre>\n\n<code>repeated .google.iam.v2.PolicyRule rules = 10;</code>"}
+     :doc
+       "A list of rules that specify the behavior of the `Policy`. All of the rules\nshould be of the `kind` specified in the `Policy`.\n\n`repeated .google.iam.v2.PolicyRule rules = 10;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.iam-policy.v2/PolicyRule]]
    [:uid
     {:optional true,
-     :getter-doc
-       "<pre>\nImmutable. The globally unique ID of the `Policy`. Assigned automatically when the\n`Policy` is created.\n</pre>\n\n<code>string uid = 2 [(.google.api.field_behavior) = IMMUTABLE];</code>\n\n@return The uid.",
-     :setter-doc
-       "<pre>\nImmutable. The globally unique ID of the `Policy`. Assigned automatically when the\n`Policy` is created.\n</pre>\n\n<code>string uid = 2 [(.google.api.field_behavior) = IMMUTABLE];</code>\n\n@param value The uid to set.\n@return This builder for chaining."}
+     :doc
+       "Immutable. The globally unique ID of the `Policy`. Assigned automatically when the\n`Policy` is created.\n\n`string uid = 2 [(.google.api.field_behavior) = IMMUTABLE];`"}
     [:string {:min 1, :gen/max 1}]]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The time when the `Policy` was last updated.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The time when the `Policy` was last updated.\n\n`.google.protobuf.Timestamp update_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]])
 
 (global/include-registry! "gcp.iam-policy.v2.Policy"

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.InstancesSetSecurityPolicyRequest
   {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstancesSetSecurityPolicyRequest}"
+     "Protobuf type `google.cloud.compute.v1.InstancesSetSecurityPolicyRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.InstancesSetSecurityPolicyRequest"
    :gcp.dev/certification
-     {:base-seed 1798810103129
+     {:base-seed 1798842829724
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810103129 :standard 1798810103130 :stress 1798810103131}
+        {:smoke 1798842829724 :standard 1798842829725 :stress 1798842829726}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:23.137937030Z"}}
+      :timestamp "2027-01-01T22:33:49.734746194Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
@@ -52,22 +52,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstancesSetSecurityPolicyRequest}",
+      "Protobuf type `google.cloud.compute.v1.InstancesSetSecurityPolicyRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/InstancesSetSecurityPolicyRequest}
    [:networkInterfaces
     {:optional true,
-     :getter-doc
-       "<pre>\nThe network interfaces that the security policy will be applied to. Network\ninterfaces use the nicN naming format. You can only set a\nsecurity policy for network interfaces with an access config.\n</pre>\n\n<code>repeated string network_interfaces = 52735243;</code>\n\n@return A list containing the networkInterfaces.",
-     :setter-doc
-       "<pre>\nThe network interfaces that the security policy will be applied to. Network\ninterfaces use the nicN naming format. You can only set a\nsecurity policy for network interfaces with an access config.\n</pre>\n\n<code>repeated string network_interfaces = 52735243;</code>\n\n@param values The networkInterfaces to add.\n@return This builder for chaining."}
+     :doc
+       "The network interfaces that the security policy will be applied to. Network\ninterfaces use the nicN naming format. You can only set a\nsecurity policy for network interfaces with an access config.\n\n`repeated string network_interfaces = 52735243;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:securityPolicy
     {:optional true,
-     :getter-doc
-       "<pre>\nA full or partial URL to a security policy to add to this instance.\nIf this field is set to an empty string it will remove the associated\nsecurity policy.\n</pre>\n\n<code>optional string security_policy = 171082513;</code>\n\n@return The securityPolicy.",
-     :setter-doc
-       "<pre>\nA full or partial URL to a security policy to add to this instance.\nIf this field is set to an empty string it will remove the associated\nsecurity policy.\n</pre>\n\n<code>optional string security_policy = 171082513;</code>\n\n@param value The securityPolicy to set.\n@return This builder for chaining."}
+     :doc
+       "A full or partial URL to a security policy to add to this instance.\nIf this field is set to an empty string it will remove the associated\nsecurity policy.\n\n`optional string security_policy = 171082513;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry! "gcp.compute.v1.InstancesSetSecurityPolicyRequest"

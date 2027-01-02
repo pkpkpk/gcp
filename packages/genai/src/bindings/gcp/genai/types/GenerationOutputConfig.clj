@@ -4,13 +4,13 @@
    :file-git-sha "eabd2d18516ba0584986932fad433fd0fa1c08dd"
    :fqcn "com.google.genai.types.GenerationOutputConfig"
    :gcp.dev/certification
-     {:base-seed 1798637225543
+     {:base-seed 1798842844826
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225543 :standard 1798637225544 :stress 1798637225545}
+        {:smoke 1798842844826 :standard 1798842844827 :stress 1798842844828}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.546621557Z"}}
+      :timestamp "2027-01-01T22:34:04.829876022Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types GenerationOutputConfig
@@ -45,10 +45,8 @@
     :gcp/key :gcp.genai.types/GenerationOutputConfig}
    [:outputUriPrefix
     {:optional true,
-     :getter-doc
-       "Optional. The Cloud Storage URI prefix or directory where generated media assets should be\nwritten (e.g. \"gs://my-bucket/prefix/\"). Supported URI schemes: \"gs://\". When set, media bytes\nare written directly to this location and returned as FileData with a file_uri instead of raw\ninline bytes.",
-     :setter-doc
-       "Setter for outputUriPrefix.\n\n<p>outputUriPrefix: Optional. The Cloud Storage URI prefix or directory where generated media\nassets should be written (e.g. \"gs://my-bucket/prefix/\"). Supported URI schemes: \"gs://\".\nWhen set, media bytes are written directly to this location and returned as FileData with a\nfile_uri instead of raw inline bytes."}
+     :doc
+       "Setter for outputUriPrefix.\n\noutputUriPrefix: Optional. The Cloud Storage URI prefix or directory where generated media\nassets should be written (e.g. \"gs://my-bucket/prefix/\"). Supported URI schemes: \"gs://\".\nWhen set, media bytes are written directly to this location and returned as FileData with a\nfile_uri instead of raw inline bytes."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.GenerationOutputConfig"

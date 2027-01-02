@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.ApiAuth"
    :gcp.dev/certification
-     {:base-seed 1798637219413
+     {:base-seed 1798842836892
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219413 :standard 1798637219414 :stress 1798637219415}
+        {:smoke 1798842836892 :standard 1798842836893 :stress 1798842836894}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.416911610Z"}}
+      :timestamp "2027-01-01T22:33:56.896186973Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ApiAuthApiKeyConfig :as ApiAuthApiKeyConfig]
             [gcp.global :as global])
@@ -49,8 +49,7 @@
     :gcp/key :gcp.genai.types/ApiAuth}
    [:apiKeyConfig
     {:optional true,
-     :getter-doc "The API secret.",
-     :setter-doc "Setter for apiKeyConfig.\n\n<p>apiKeyConfig: The API secret."}
+     :doc "Setter for apiKeyConfig.\n\napiKeyConfig: The API secret."}
     :gcp.genai.types/ApiAuthApiKeyConfig]])
 
 (global/include-registry! "gcp.genai.types.ApiAuth"

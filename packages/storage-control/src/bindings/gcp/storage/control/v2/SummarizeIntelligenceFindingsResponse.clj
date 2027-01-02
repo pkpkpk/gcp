@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.SummarizeIntelligenceFindingsResponse
   {:doc
-     "<pre>\nResponse message to summarize the intelligence findings for a specified\nscope (organization, folder or project).\n</pre>\n\nProtobuf type {@code google.storage.control.v2.SummarizeIntelligenceFindingsResponse}"
+     "Response message to summarize the intelligence findings for a specified\nscope (organization, folder or project).\n\nProtobuf type `google.storage.control.v2.SummarizeIntelligenceFindingsResponse`"
    :file-git-sha "014650847f855a6810a3432d7e149fab2b5e3794"
    :fqcn "com.google.storage.control.v2.SummarizeIntelligenceFindingsResponse"
    :gcp.dev/certification
-     {:base-seed 1798637269367
+     {:base-seed 1798842900240
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637269367 :standard 1798637269368 :stress 1798637269369}
+        {:smoke 1798842900240 :standard 1798842900241 :stress 1798842900242}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:49.390685335Z"}}
+      :timestamp "2027-01-01T22:35:00.261613014Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -56,22 +56,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nResponse message to summarize the intelligence findings for a specified\nscope (organization, folder or project).\n</pre>\n\nProtobuf type {@code google.storage.control.v2.SummarizeIntelligenceFindingsResponse}",
+      "Response message to summarize the intelligence findings for a specified\nscope (organization, folder or project).\n\nProtobuf type `google.storage.control.v2.SummarizeIntelligenceFindingsResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/SummarizeIntelligenceFindingsResponse}
    [:findingSummaries
     {:optional true,
-     :getter-doc
-       "<pre>\nThe list of `FindingSummary` summaries.\n</pre>\n\n<code>repeated .google.storage.control.v2.FindingSummary finding_summaries = 1;</code>",
-     :setter-doc
-       "<pre>\nThe list of `FindingSummary` summaries.\n</pre>\n\n<code>repeated .google.storage.control.v2.FindingSummary finding_summaries = 1;</code>"}
+     :doc
+       "The list of `FindingSummary` summaries.\n\n`repeated .google.storage.control.v2.FindingSummary finding_summaries = 1;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.storage.control.v2/FindingSummary]]
    [:nextPageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nA token to retrieve the next page of results.\nPass this value in the `page_token` field in the subsequent call to\n`SummarizeIntelligenceFindings` to retrieve the next page of results.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@return The nextPageToken.",
-     :setter-doc
-       "<pre>\nA token to retrieve the next page of results.\nPass this value in the `page_token` field in the subsequent call to\n`SummarizeIntelligenceFindings` to retrieve the next page of results.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@param value The nextPageToken to set.\n@return This builder for chaining."}
+     :doc
+       "A token to retrieve the next page of results.\nPass this value in the `page_token` field in the subsequent call to\n`SummarizeIntelligenceFindings` to retrieve the next page of results.\n\n`string next_page_token = 2;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry!

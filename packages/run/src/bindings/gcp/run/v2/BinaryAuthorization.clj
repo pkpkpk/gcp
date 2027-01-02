@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.BinaryAuthorization
   {:doc
-     "<pre>\nSettings for Binary Authorization feature.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.BinaryAuthorization}"
+     "Settings for Binary Authorization feature.\n\nProtobuf type `google.cloud.run.v2.BinaryAuthorization`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.run.v2.BinaryAuthorization"
    :gcp.dev/certification
-     {:base-seed 1798637206173
+     {:base-seed 1798842880561
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637206173 :standard 1798637206174 :stress 1798637206175}
+        {:smoke 1798842880561 :standard 1798842880562 :stress 1798842880563}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:46.193123569Z"}}
+      :timestamp "2027-01-01T22:34:40.581188965Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let not=
                    some->> some? when])
@@ -25,7 +25,6 @@
 (def BinauthzMethodCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.run.v2/BinaryAuthorization.BinauthzMethodCase} "USE_DEFAULT"
    "POLICY" "BINAUTHZMETHOD_NOT_SET"])
@@ -62,30 +61,24 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nSettings for Binary Authorization feature.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.BinaryAuthorization}",
+      "Settings for Binary Authorization feature.\n\nProtobuf type `google.cloud.run.v2.BinaryAuthorization`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.run.v2/BinaryAuthorization}
    [:map {:closed true}
     [:breakglassJustification
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. If present, indicates to use Breakglass using this justification.\nIf use_default is False, then it must be empty.\nFor more information on breakglass, see\nhttps://cloud.google.com/binary-authorization/docs/using-breakglass\n</pre>\n\n<code>string breakglass_justification = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The breakglassJustification.",
-      :setter-doc
-        "<pre>\nOptional. If present, indicates to use Breakglass using this justification.\nIf use_default is False, then it must be empty.\nFor more information on breakglass, see\nhttps://cloud.google.com/binary-authorization/docs/using-breakglass\n</pre>\n\n<code>string breakglass_justification = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The breakglassJustification to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. If present, indicates to use Breakglass using this justification.\nIf use_default is False, then it must be empty.\nFor more information on breakglass, see\nhttps://cloud.google.com/binary-authorization/docs/using-breakglass\n\n`string breakglass_justification = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:string {:min 1, :gen/max 1}]]
     [:policy
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. The path to a binary authorization policy.\nFormat: `projects/{project}/platforms/cloudRun/{policy-name}`\n</pre>\n\n<code>\nstring policy = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The policy.",
-      :setter-doc
-        "<pre>\nOptional. The path to a binary authorization policy.\nFormat: `projects/{project}/platforms/cloudRun/{policy-name}`\n</pre>\n\n<code>\nstring policy = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The policy to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. The path to a binary authorization policy.\nFormat: `projects/{project}/platforms/cloudRun/{policy-name}`\n\n`string policy = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }`"}
      [:string {:min 1, :gen/max 1}]]
     [:useDefault
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. If True, indicates to use the default project's binary\nauthorization policy. If False, binary authorization will be disabled.\n</pre>\n\n<code>bool use_default = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The useDefault.",
-      :setter-doc
-        "<pre>\nOptional. If True, indicates to use the default project's binary\nauthorization policy. If False, binary authorization will be disabled.\n</pre>\n\n<code>bool use_default = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The useDefault to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. If True, indicates to use the default project's binary\nauthorization policy. If False, binary authorization will be disabled.\n\n`bool use_default = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
      :boolean]]
    [:fn
     {:error/message

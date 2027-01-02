@@ -4,13 +4,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.AuthConfig"
    :gcp.dev/certification
-     {:base-seed 1798637219625
+     {:base-seed 1798842837188
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637219625 :standard 1798637219626 :stress 1798637219627}
+        {:smoke 1798842837188 :standard 1798842837189 :stress 1798842837190}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:59.635636812Z"}}
+      :timestamp "2027-01-01T22:33:57.198808130Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ApiKeyConfig :as ApiKeyConfig]
             [gcp.genai.types.AuthConfigGoogleServiceAccountConfig :as
@@ -95,45 +95,34 @@
     :gcp/key :gcp.genai.types/AuthConfig}
    [:apiKey
     {:optional true,
-     :getter-doc
-       "The authentication config to access the API. Only API key is supported. This field is not\nsupported in Gemini API.",
-     :setter-doc
-       "Setter for apiKey.\n\n<p>apiKey: The authentication config to access the API. Only API key is supported. This field\nis not supported in Gemini API."}
+     :doc
+       "Setter for apiKey.\n\napiKey: The authentication config to access the API. Only API key is supported. This field\nis not supported in Gemini API."}
     [:string {:min 1, :gen/max 1}]]
    [:apiKeyConfig
     {:optional true,
-     :getter-doc "Config for API key auth.",
-     :setter-doc
-       "Setter for apiKeyConfig.\n\n<p>apiKeyConfig: Config for API key auth."}
+     :doc "Setter for apiKeyConfig.\n\napiKeyConfig: Config for API key auth."}
     :gcp.genai.types/ApiKeyConfig]
    [:authType
     {:optional true,
-     :getter-doc "Type of auth scheme.",
-     :setter-doc "Setter for authType.\n\n<p>authType: Type of auth scheme."}
+     :doc "Setter for authType.\n\nauthType: Type of auth scheme."}
     :gcp.genai.types/AuthType]
    [:googleServiceAccountConfig
     {:optional true,
-     :getter-doc "Config for Google Service Account auth.",
-     :setter-doc
-       "Setter for googleServiceAccountConfig.\n\n<p>googleServiceAccountConfig: Config for Google Service Account auth."}
+     :doc
+       "Setter for googleServiceAccountConfig.\n\ngoogleServiceAccountConfig: Config for Google Service Account auth."}
     :gcp.genai.types/AuthConfigGoogleServiceAccountConfig]
    [:httpBasicAuthConfig
     {:optional true,
-     :getter-doc "Config for HTTP Basic auth.",
-     :setter-doc
-       "Setter for httpBasicAuthConfig.\n\n<p>httpBasicAuthConfig: Config for HTTP Basic auth."}
+     :doc
+       "Setter for httpBasicAuthConfig.\n\nhttpBasicAuthConfig: Config for HTTP Basic auth."}
     :gcp.genai.types/AuthConfigHttpBasicAuthConfig]
    [:oauthConfig
     {:optional true,
-     :getter-doc "Config for user oauth.",
-     :setter-doc
-       "Setter for oauthConfig.\n\n<p>oauthConfig: Config for user oauth."}
+     :doc "Setter for oauthConfig.\n\noauthConfig: Config for user oauth."}
     :gcp.genai.types/AuthConfigOauthConfig]
    [:oidcConfig
     {:optional true,
-     :getter-doc "Config for user OIDC auth.",
-     :setter-doc
-       "Setter for oidcConfig.\n\n<p>oidcConfig: Config for user OIDC auth."}
+     :doc "Setter for oidcConfig.\n\noidcConfig: Config for user OIDC auth."}
     :gcp.genai.types/AuthConfigOidcConfig]])
 
 (global/include-registry! "gcp.genai.types.AuthConfig"

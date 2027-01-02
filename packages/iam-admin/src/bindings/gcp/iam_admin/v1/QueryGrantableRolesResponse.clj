@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-admin.v1.QueryGrantableRolesResponse
   {:doc
-     "<pre>\nThe grantable role query response.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.QueryGrantableRolesResponse}"
+     "The grantable role query response.\n\nProtobuf type `google.iam.admin.v1.QueryGrantableRolesResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.QueryGrantableRolesResponse"
    :gcp.dev/certification
-     {:base-seed 1798637257310
+     {:base-seed 1798842872023
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798637257310 :standard 1798637257311 :stress 1798637257312}
+        {:smoke 1798842872023 :standard 1798842872024 :stress 1798842872025}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:37.335943206Z"}}
+      :timestamp "2027-01-01T22:34:32.052485221Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -48,22 +48,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe grantable role query response.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.QueryGrantableRolesResponse}",
+      "The grantable role query response.\n\nProtobuf type `google.iam.admin.v1.QueryGrantableRolesResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.iam-admin.v1/QueryGrantableRolesResponse}
    [:nextPageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nTo retrieve the next page of results, set\n`QueryGrantableRolesRequest.page_token` to this value.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@return The nextPageToken.",
-     :setter-doc
-       "<pre>\nTo retrieve the next page of results, set\n`QueryGrantableRolesRequest.page_token` to this value.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@param value The nextPageToken to set.\n@return This builder for chaining."}
+     :doc
+       "To retrieve the next page of results, set\n`QueryGrantableRolesRequest.page_token` to this value.\n\n`string next_page_token = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:roles
     {:optional true,
-     :getter-doc
-       "<pre>\nThe list of matching roles.\n</pre>\n\n<code>repeated .google.iam.admin.v1.Role roles = 1;</code>",
-     :setter-doc
-       "<pre>\nThe list of matching roles.\n</pre>\n\n<code>repeated .google.iam.admin.v1.Role roles = 1;</code>"}
+     :doc
+       "The list of matching roles.\n\n`repeated .google.iam.admin.v1.Role roles = 1;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.iam-admin.v1/Role]]])
 
 (global/include-registry! "gcp.iam-admin.v1.QueryGrantableRolesResponse"

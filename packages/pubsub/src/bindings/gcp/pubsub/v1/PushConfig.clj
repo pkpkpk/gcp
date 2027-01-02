@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub.v1.PushConfig
   {:doc
-     "<pre>\nConfiguration for a push delivery endpoint.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.PushConfig}"
+     "Configuration for a push delivery endpoint.\n\nProtobuf type `google.pubsub.v1.PushConfig`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.PushConfig"
    :gcp.dev/certification
-     {:base-seed 1798637201825
+     {:base-seed 1798842877055
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798637201825 :standard 1798637201826 :stress 1798637201827}
+        {:smoke 1798842877055 :standard 1798842877056 :stress 1798842877057}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:41.874751904Z"}}
+      :timestamp "2027-01-01T22:34:37.094788990Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let not=
                    seq simple-keyword? some->> some? when])
@@ -59,22 +59,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nContains information needed for generating an\n[OpenID Connect\ntoken](https://developers.google.com/identity/protocols/OpenIDConnect).\n</pre>\n\nProtobuf type {@code google.pubsub.v1.PushConfig.OidcToken}",
+      "Contains information needed for generating an\n[OpenID Connect\ntoken](https://developers.google.com/identity/protocols/OpenIDConnect).\n\nProtobuf type `google.pubsub.v1.PushConfig.OidcToken`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.pubsub.v1/PushConfig.OidcToken}
    [:audience
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Audience to be used when generating OIDC token. The audience\nclaim identifies the recipients that the JWT is intended for. The\naudience value is a single case-sensitive string. Having multiple values\n(array) for the audience field is not supported. More info about the OIDC\nJWT token audience here:\nhttps://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not specified,\nthe Push endpoint URL will be used.\n</pre>\n\n<code>string audience = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The audience.",
-     :setter-doc
-       "<pre>\nOptional. Audience to be used when generating OIDC token. The audience\nclaim identifies the recipients that the JWT is intended for. The\naudience value is a single case-sensitive string. Having multiple values\n(array) for the audience field is not supported. More info about the OIDC\nJWT token audience here:\nhttps://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not specified,\nthe Push endpoint URL will be used.\n</pre>\n\n<code>string audience = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The audience to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Audience to be used when generating OIDC token. The audience\nclaim identifies the recipients that the JWT is intended for. The\naudience value is a single case-sensitive string. Having multiple values\n(array) for the audience field is not supported. More info about the OIDC\nJWT token audience here:\nhttps://tools.ietf.org/html/rfc7519#section-4.1.3 Note: if not specified,\nthe Push endpoint URL will be used.\n\n`string audience = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]
    [:serviceAccountEmail
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. [Service account\nemail](https://cloud.google.com/iam/docs/service-accounts)\nused for generating the OIDC token. For more information\non setting up authentication, see\n[Push subscriptions](https://cloud.google.com/pubsub/docs/push).\n</pre>\n\n<code>string service_account_email = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The serviceAccountEmail.",
-     :setter-doc
-       "<pre>\nOptional. [Service account\nemail](https://cloud.google.com/iam/docs/service-accounts)\nused for generating the OIDC token. For more information\non setting up authentication, see\n[Push subscriptions](https://cloud.google.com/pubsub/docs/push).\n</pre>\n\n<code>string service_account_email = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The serviceAccountEmail to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. [Service account\nemail](https://cloud.google.com/iam/docs/service-accounts)\nused for generating the OIDC token. For more information\non setting up authentication, see\n[Push subscriptions](https://cloud.google.com/pubsub/docs/push).\n\n`string service_account_email = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (defn ^PushConfig$PubsubWrapper PubsubWrapper-from-edn
@@ -89,7 +85,7 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe payload to the push endpoint is in the form of the JSON representation\nof a PubsubMessage\n(https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage).\n</pre>\n\nProtobuf type {@code google.pubsub.v1.PushConfig.PubsubWrapper}",
+      "The payload to the push endpoint is in the form of the JSON representation\nof a PubsubMessage\n(https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage).\n\nProtobuf type `google.pubsub.v1.PushConfig.PubsubWrapper`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.pubsub.v1/PushConfig.PubsubWrapper}])
 
@@ -110,21 +106,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nSets the `data` field as the HTTP body for delivery.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.PushConfig.NoWrapper}",
+      "Sets the `data` field as the HTTP body for delivery.\n\nProtobuf type `google.pubsub.v1.PushConfig.NoWrapper`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.pubsub.v1/PushConfig.NoWrapper}
    [:writeMetadata
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. When true, writes the Pub/Sub message metadata to\n`x-goog-pubsub-&lt;KEY&gt;:&lt;VAL&gt;` headers of the HTTP request. Writes the\nPub/Sub message attributes to `&lt;KEY&gt;:&lt;VAL&gt;` headers of the HTTP request.\n</pre>\n\n<code>bool write_metadata = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The writeMetadata.",
-     :setter-doc
-       "<pre>\nOptional. When true, writes the Pub/Sub message metadata to\n`x-goog-pubsub-&lt;KEY&gt;:&lt;VAL&gt;` headers of the HTTP request. Writes the\nPub/Sub message attributes to `&lt;KEY&gt;:&lt;VAL&gt;` headers of the HTTP request.\n</pre>\n\n<code>bool write_metadata = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The writeMetadata to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. When true, writes the Pub/Sub message metadata to\n`x-goog-pubsub-<KEY>:<VAL>` headers of the HTTP request. Writes the\nPub/Sub message attributes to `<KEY>:<VAL>` headers of the HTTP request.\n\n`bool write_metadata = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
     :boolean]])
 
 (def AuthenticationMethodCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.pubsub.v1/PushConfig.AuthenticationMethodCase} "OIDC_TOKEN"
    "AUTHENTICATIONMETHOD_NOT_SET"])
@@ -132,7 +125,6 @@
 (def WrapperCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.pubsub.v1/PushConfig.WrapperCase} "PUBSUB_WRAPPER"
    "NO_WRAPPER" "WRAPPER_NOT_SET"])
@@ -187,45 +179,35 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nConfiguration for a push delivery endpoint.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.PushConfig}",
+      "Configuration for a push delivery endpoint.\n\nProtobuf type `google.pubsub.v1.PushConfig`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.pubsub.v1/PushConfig}
    [:map {:closed true}
     [:attributes
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. Endpoint configuration attributes that can be used to control\ndifferent aspects of the message delivery.\n\nThe only currently supported attribute is `x-goog-version`, which you can\nuse to change the format of the pushed message. This attribute\nindicates the version of the data expected by the endpoint. This\ncontrols the shape of the pushed message (i.e., its fields and metadata).\n\nIf not present during the `CreateSubscription` call, it will default to\nthe version of the Pub/Sub API used to make such call. If not present in a\n`ModifyPushConfig` call, its value will not be changed. `GetSubscription`\ncalls will always return a valid version, even if the subscription was\ncreated without this attribute.\n\nThe only supported values for the `x-goog-version` attribute are:\n\n* `v1beta1`: uses the push format defined in the v1beta1 Pub/Sub API.\n* `v1` or `v1beta2`: uses the push format defined in the v1 Pub/Sub API.\n\nFor example:\n`attributes { \"x-goog-version\": \"v1\" }`\n</pre>\n\n<code>map&lt;string, string&gt; attributes = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>",
-      :setter-doc
-        "<pre>\nOptional. Endpoint configuration attributes that can be used to control\ndifferent aspects of the message delivery.\n\nThe only currently supported attribute is `x-goog-version`, which you can\nuse to change the format of the pushed message. This attribute\nindicates the version of the data expected by the endpoint. This\ncontrols the shape of the pushed message (i.e., its fields and metadata).\n\nIf not present during the `CreateSubscription` call, it will default to\nthe version of the Pub/Sub API used to make such call. If not present in a\n`ModifyPushConfig` call, its value will not be changed. `GetSubscription`\ncalls will always return a valid version, even if the subscription was\ncreated without this attribute.\n\nThe only supported values for the `x-goog-version` attribute are:\n\n* `v1beta1`: uses the push format defined in the v1beta1 Pub/Sub API.\n* `v1` or `v1beta2`: uses the push format defined in the v1 Pub/Sub API.\n\nFor example:\n`attributes { \"x-goog-version\": \"v1\" }`\n</pre>\n\n<code>map&lt;string, string&gt; attributes = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. Endpoint configuration attributes that can be used to control\ndifferent aspects of the message delivery.\n\nThe only currently supported attribute is `x-goog-version`, which you can\nuse to change the format of the pushed message. This attribute\nindicates the version of the data expected by the endpoint. This\ncontrols the shape of the pushed message (i.e., its fields and metadata).\n\nIf not present during the `CreateSubscription` call, it will default to\nthe version of the Pub/Sub API used to make such call. If not present in a\n`ModifyPushConfig` call, its value will not be changed. `GetSubscription`\ncalls will always return a valid version, even if the subscription was\ncreated without this attribute.\n\nThe only supported values for the `x-goog-version` attribute are:\n\n* `v1beta1`: uses the push format defined in the v1beta1 Pub/Sub API.\n* `v1` or `v1beta2`: uses the push format defined in the v1 Pub/Sub API.\n\nFor example:\n`attributes { \"x-goog-version\": \"v1\" }`\n\n`map<string, string> attributes = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:map-of [:or simple-keyword? [:string {:min 1}]]
       [:string {:min 1, :gen/max 1}]]]
     [:noWrapper
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. When set, the payload to the push endpoint is not wrapped.\n</pre>\n\n<code>\n.google.pubsub.v1.PushConfig.NoWrapper no_wrapper = 5 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The noWrapper.",
-      :setter-doc
-        "<pre>\nOptional. When set, the payload to the push endpoint is not wrapped.\n</pre>\n\n<code>\n.google.pubsub.v1.PushConfig.NoWrapper no_wrapper = 5 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. When set, the payload to the push endpoint is not wrapped.\n\n`.google.pubsub.v1.PushConfig.NoWrapper no_wrapper = 5 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:ref :gcp.pubsub.v1/PushConfig.NoWrapper]]
     [:oidcToken
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. If specified, Pub/Sub will generate and attach an OIDC JWT\ntoken as an `Authorization` header in the HTTP request for every pushed\nmessage.\n</pre>\n\n<code>\n.google.pubsub.v1.PushConfig.OidcToken oidc_token = 3 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The oidcToken.",
-      :setter-doc
-        "<pre>\nOptional. If specified, Pub/Sub will generate and attach an OIDC JWT\ntoken as an `Authorization` header in the HTTP request for every pushed\nmessage.\n</pre>\n\n<code>\n.google.pubsub.v1.PushConfig.OidcToken oidc_token = 3 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. If specified, Pub/Sub will generate and attach an OIDC JWT\ntoken as an `Authorization` header in the HTTP request for every pushed\nmessage.\n\n`.google.pubsub.v1.PushConfig.OidcToken oidc_token = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:ref :gcp.pubsub.v1/PushConfig.OidcToken]]
     [:pubsubWrapper
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. When set, the payload to the push endpoint is in the form of\nthe JSON representation of a PubsubMessage\n(https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage).\n</pre>\n\n<code>\n.google.pubsub.v1.PushConfig.PubsubWrapper pubsub_wrapper = 4 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The pubsubWrapper.",
-      :setter-doc
-        "<pre>\nOptional. When set, the payload to the push endpoint is in the form of\nthe JSON representation of a PubsubMessage\n(https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage).\n</pre>\n\n<code>\n.google.pubsub.v1.PushConfig.PubsubWrapper pubsub_wrapper = 4 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. When set, the payload to the push endpoint is in the form of\nthe JSON representation of a PubsubMessage\n(https://cloud.google.com/pubsub/docs/reference/rpc/google.pubsub.v1#pubsubmessage).\n\n`.google.pubsub.v1.PushConfig.PubsubWrapper pubsub_wrapper = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:ref :gcp.pubsub.v1/PushConfig.PubsubWrapper]]
     [:pushEndpoint
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. A URL locating the endpoint to which messages should be pushed.\nFor example, a Webhook endpoint might use `https://example.com/push`.\n</pre>\n\n<code>string push_endpoint = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The pushEndpoint.",
-      :setter-doc
-        "<pre>\nOptional. A URL locating the endpoint to which messages should be pushed.\nFor example, a Webhook endpoint might use `https://example.com/push`.\n</pre>\n\n<code>string push_endpoint = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The pushEndpoint to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. A URL locating the endpoint to which messages should be pushed.\nFor example, a Webhook endpoint might use `https://example.com/push`.\n\n`string push_endpoint = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:string {:min 1, :gen/max 1}]]]
    [:fn {:error/message "Only one of these keys may be present: #{:oidcToken}"}
     (quote (fn [m] (<= (count (filter (set (keys m)) #{:oidcToken})) 1)))]

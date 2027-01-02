@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.LiveServerGoAway"
    :gcp.dev/certification
-     {:base-seed 1798637243029
+     {:base-seed 1798842865285
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637243029 :standard 1798637243030 :stress 1798637243031}
+        {:smoke 1798842865285 :standard 1798842865286 :stress 1798842865287}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:23.043506505Z"}}
+      :timestamp "2027-01-01T22:34:25.299214168Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types LiveServerGoAway LiveServerGoAway$Builder]))
@@ -43,10 +43,8 @@
     :gcp/key :gcp.genai.types/LiveServerGoAway}
    [:timeLeft
     {:optional true,
-     :getter-doc
-       "The remaining time before the connection will be terminated as ABORTED. The minimal time\nreturned here is specified differently together with the rate limits for a given model.",
-     :setter-doc
-       "Setter for timeLeft.\n\n<p>timeLeft: The remaining time before the connection will be terminated as ABORTED. The\nminimal time returned here is specified differently together with the rate limits for a given\nmodel."}
+     :doc
+       "Setter for timeLeft.\n\ntimeLeft: The remaining time before the connection will be terminated as ABORTED. The\nminimal time returned here is specified differently together with the rate limits for a given\nmodel."}
     :Duration]])
 
 (global/include-registry! "gcp.genai.types.LiveServerGoAway"

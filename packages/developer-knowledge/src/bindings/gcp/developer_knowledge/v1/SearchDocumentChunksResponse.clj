@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.developer-knowledge.v1.SearchDocumentChunksResponse
   {:doc
-     "<pre>\nResponse message for\n[DeveloperKnowledge.SearchDocumentChunks][google.developers.knowledge.v1.DeveloperKnowledge.SearchDocumentChunks].\n</pre>\n\nProtobuf type {@code google.developers.knowledge.v1.SearchDocumentChunksResponse}"
+     "Response message for\n[DeveloperKnowledge.SearchDocumentChunks][google.developers.knowledge.v1.DeveloperKnowledge.SearchDocumentChunks].\n\nProtobuf type `google.developers.knowledge.v1.SearchDocumentChunksResponse`"
    :file-git-sha "f07e1a4f8e35c9d4b91a7b08dfa57c8d42f09fde"
    :fqcn "com.google.developers.knowledge.v1.SearchDocumentChunksResponse"
    :gcp.dev/certification
-     {:base-seed 1798637255471
+     {:base-seed 1798842836187
       :manifest "048ee4b0-fd83-5119-bc12-9fa0ae8c6ef5"
       :passed-stages
-        {:smoke 1798637255471 :standard 1798637255472 :stress 1798637255473}
+        {:smoke 1798842836187 :standard 1798842836188 :stress 1798842836189}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:35.481913380Z"}}
+      :timestamp "2027-01-01T22:33:56.196917294Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -53,22 +53,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nResponse message for\n[DeveloperKnowledge.SearchDocumentChunks][google.developers.knowledge.v1.DeveloperKnowledge.SearchDocumentChunks].\n</pre>\n\nProtobuf type {@code google.developers.knowledge.v1.SearchDocumentChunksResponse}",
+      "Response message for\n[DeveloperKnowledge.SearchDocumentChunks][google.developers.knowledge.v1.DeveloperKnowledge.SearchDocumentChunks].\n\nProtobuf type `google.developers.knowledge.v1.SearchDocumentChunksResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.developer-knowledge.v1/SearchDocumentChunksResponse}
    [:nextPageToken
     {:optional true,
-     :getter-doc
-       "<pre>\nProvides a token that can be sent as `page_token` to retrieve the next\npage.\nIf this field is omitted, there are no subsequent pages.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@return The nextPageToken.",
-     :setter-doc
-       "<pre>\nProvides a token that can be sent as `page_token` to retrieve the next\npage.\nIf this field is omitted, there are no subsequent pages.\n</pre>\n\n<code>string next_page_token = 2;</code>\n\n@param value The nextPageToken to set.\n@return This builder for chaining."}
+     :doc
+       "Provides a token that can be sent as `page_token` to retrieve the next\npage.\nIf this field is omitted, there are no subsequent pages.\n\n`string next_page_token = 2;`"}
     [:string {:min 1, :gen/max 1}]]
    [:results
     {:optional true,
-     :getter-doc
-       "<pre>\nContains the search results for the given query. Each\n[DocumentChunk][google.developers.knowledge.v1.DocumentChunk] in this list\ncontains a snippet of content relevant to the search query. Use the\n[DocumentChunk.parent][google.developers.knowledge.v1.DocumentChunk.parent]\nfield of each result with\n[DeveloperKnowledge.GetDocument][google.developers.knowledge.v1.DeveloperKnowledge.GetDocument]\nor\n[DeveloperKnowledge.BatchGetDocuments][google.developers.knowledge.v1.DeveloperKnowledge.BatchGetDocuments]\nto retrieve the full document content.\n</pre>\n\n<code>repeated .google.developers.knowledge.v1.DocumentChunk results = 1;</code>",
-     :setter-doc
-       "<pre>\nContains the search results for the given query. Each\n[DocumentChunk][google.developers.knowledge.v1.DocumentChunk] in this list\ncontains a snippet of content relevant to the search query. Use the\n[DocumentChunk.parent][google.developers.knowledge.v1.DocumentChunk.parent]\nfield of each result with\n[DeveloperKnowledge.GetDocument][google.developers.knowledge.v1.DeveloperKnowledge.GetDocument]\nor\n[DeveloperKnowledge.BatchGetDocuments][google.developers.knowledge.v1.DeveloperKnowledge.BatchGetDocuments]\nto retrieve the full document content.\n</pre>\n\n<code>repeated .google.developers.knowledge.v1.DocumentChunk results = 1;</code>"}
+     :doc
+       "Contains the search results for the given query. Each\n[DocumentChunk][google.developers.knowledge.v1.DocumentChunk] in this list\ncontains a snippet of content relevant to the search query. Use the\n[DocumentChunk.parent][google.developers.knowledge.v1.DocumentChunk.parent]\nfield of each result with\n[DeveloperKnowledge.GetDocument][google.developers.knowledge.v1.DeveloperKnowledge.GetDocument]\nor\n[DeveloperKnowledge.BatchGetDocuments][google.developers.knowledge.v1.DeveloperKnowledge.BatchGetDocuments]\nto retrieve the full document content.\n\n`repeated .google.developers.knowledge.v1.DocumentChunk results = 1;`"}
     [:sequential {:min 1, :gen/max 2}
      :gcp.developer-knowledge.v1/DocumentChunk]]])
 

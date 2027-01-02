@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.EditImageResponse"
    :gcp.dev/certification
-     {:base-seed 1798637246069
+     {:base-seed 1798842868675
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637246069 :standard 1798637246070 :stress 1798637246071}
+        {:smoke 1798842868675 :standard 1798842868676 :stress 1798842868677}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:26.180554051Z"}}
+      :timestamp "2027-01-01T22:34:28.709365290Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.GeneratedImage :as GeneratedImage]
             [gcp.genai.types.HttpResponse :as HttpResponse]
@@ -57,15 +57,12 @@
     :gcp/key :gcp.genai.types/EditImageResponse}
    [:generatedImages
     {:optional true,
-     :getter-doc "Generated images.",
-     :setter-doc
-       "Setter for generatedImages.\n\n<p>generatedImages: Generated images."}
+     :doc "Setter for generatedImages.\n\ngeneratedImages: Generated images."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/GeneratedImage]]
    [:sdkHttpResponse
     {:optional true,
-     :getter-doc "Used to retain the full HTTP response.",
-     :setter-doc
-       "Setter for sdkHttpResponse.\n\n<p>sdkHttpResponse: Used to retain the full HTTP response."}
+     :doc
+       "Setter for sdkHttpResponse.\n\nsdkHttpResponse: Used to retain the full HTTP response."}
     :gcp.genai.types/HttpResponse]])
 
 (global/include-registry! "gcp.genai.types.EditImageResponse"

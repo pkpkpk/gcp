@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.UpdateProjectSettingsRequest
   {:doc
-     "<pre>\nSets the settings of the project.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.UpdateProjectSettingsRequest}"
+     "Sets the settings of the project.\n\nProtobuf type `google.devtools.artifactregistry.v1.UpdateProjectSettingsRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.UpdateProjectSettingsRequest"
    :gcp.dev/certification
-     {:base-seed 1798637250170
+     {:base-seed 1798842798453
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637250170 :standard 1798637250171 :stress 1798637250172}
+        {:smoke 1798842798453 :standard 1798842798454 :stress 1798842798455}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:30.175684476Z"}}
+      :timestamp "2027-01-01T22:33:18.461784678Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.artifact-registry.v1.ProjectSettings :as ProjectSettings]
             [gcp.foreign.com.google.protobuf :as protobuf]
@@ -56,22 +56,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nSets the settings of the project.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.UpdateProjectSettingsRequest}",
+      "Sets the settings of the project.\n\nProtobuf type `google.devtools.artifactregistry.v1.UpdateProjectSettingsRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/UpdateProjectSettingsRequest}
    [:projectSettings
     {:optional true,
-     :getter-doc
-       "<pre>\nThe project settings.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.ProjectSettings project_settings = 2;</code>\n\n@return The projectSettings.",
-     :setter-doc
-       "<pre>\nThe project settings.\n</pre>\n\n<code>.google.devtools.artifactregistry.v1.ProjectSettings project_settings = 2;</code>"}
+     :doc
+       "The project settings.\n\n`.google.devtools.artifactregistry.v1.ProjectSettings project_settings = 2;`"}
     :gcp.artifact-registry.v1/ProjectSettings]
    [:updateMask
     {:optional true,
-     :getter-doc
-       "<pre>\nField mask to support partial updates.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 3;</code>\n\n@return The updateMask.",
-     :setter-doc
-       "<pre>\nField mask to support partial updates.\n</pre>\n\n<code>.google.protobuf.FieldMask update_mask = 3;</code>"}
+     :doc
+       "Field mask to support partial updates.\n\n`.google.protobuf.FieldMask update_mask = 3;`"}
     :gcp.foreign.com.google.protobuf/FieldMask]])
 
 (global/include-registry!

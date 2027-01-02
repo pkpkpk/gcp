@@ -1,17 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.TestPermissionsRequest
-  {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.TestPermissionsRequest}"
+  {:doc "Protobuf type `google.cloud.compute.v1.TestPermissionsRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.TestPermissionsRequest"
    :gcp.dev/certification
-     {:base-seed 1798810106023
+     {:base-seed 1798842833070
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810106023 :standard 1798810106024 :stress 1798810106025}
+        {:smoke 1798842833070 :standard 1798842833071 :stress 1798842833072}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:26.030769963Z"}}
+      :timestamp "2027-01-01T22:33:53.077969596Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
@@ -43,16 +42,13 @@
 (def schema
   [:map
    {:closed true,
-    :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.TestPermissionsRequest}",
+    :doc "Protobuf type `google.cloud.compute.v1.TestPermissionsRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/TestPermissionsRequest}
    [:permissions
     {:optional true,
-     :getter-doc
-       "<pre>\nThe set of permissions to check for the 'resource'. Permissions with\nwildcards (such as '*' or 'storage.*') are not allowed.\n</pre>\n\n<code>repeated string permissions = 59962500;</code>\n\n@return A list containing the permissions.",
-     :setter-doc
-       "<pre>\nThe set of permissions to check for the 'resource'. Permissions with\nwildcards (such as '*' or 'storage.*') are not allowed.\n</pre>\n\n<code>repeated string permissions = 59962500;</code>\n\n@param values The permissions to add.\n@return This builder for chaining."}
+     :doc
+       "The set of permissions to check for the 'resource'. Permissions with\nwildcards (such as '*' or 'storage.*') are not allowed.\n\n`repeated string permissions = 59962500;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (global/include-registry! "gcp.compute.v1.TestPermissionsRequest"

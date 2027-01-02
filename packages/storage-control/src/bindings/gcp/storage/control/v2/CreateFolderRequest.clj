@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.CreateFolderRequest
   {:doc
-     "<pre>\nRequest message for CreateFolder. This operation is only applicable to a\nhierarchical namespace enabled bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.CreateFolderRequest}"
+     "Request message for CreateFolder. This operation is only applicable to a\nhierarchical namespace enabled bucket.\n\nProtobuf type `google.storage.control.v2.CreateFolderRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.CreateFolderRequest"
    :gcp.dev/certification
-     {:base-seed 1798637270973
+     {:base-seed 1798842902384
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637270973 :standard 1798637270974 :stress 1798637270975}
+        {:smoke 1798842902384 :standard 1798842902385 :stress 1798842902386}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:50.981590185Z"}}
+      :timestamp "2027-01-01T22:35:02.394316116Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
@@ -53,40 +53,30 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for CreateFolder. This operation is only applicable to a\nhierarchical namespace enabled bucket.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.CreateFolderRequest}",
+      "Request message for CreateFolder. This operation is only applicable to a\nhierarchical namespace enabled bucket.\n\nProtobuf type `google.storage.control.v2.CreateFolderRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/CreateFolderRequest}
    [:folder
-    {:getter-doc
-       "<pre>\nRequired. Properties of the new folder being created.\nThe bucket and name of the folder are specified in the parent and folder_id\nfields, respectively. Populating those fields in `folder` will result in an\nerror.\n</pre>\n\n<code>.google.storage.control.v2.Folder folder = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>\n\n@return The folder.",
-     :setter-doc
-       "<pre>\nRequired. Properties of the new folder being created.\nThe bucket and name of the folder are specified in the parent and folder_id\nfields, respectively. Populating those fields in `folder` will result in an\nerror.\n</pre>\n\n<code>.google.storage.control.v2.Folder folder = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    {:doc
+       "Required. Properties of the new folder being created.\nThe bucket and name of the folder are specified in the parent and folder_id\nfields, respectively. Populating those fields in `folder` will result in an\nerror.\n\n`.google.storage.control.v2.Folder folder = 2 [(.google.api.field_behavior) = REQUIRED];`"}
     :gcp.storage.control.v2/Folder]
    [:folderId
-    {:getter-doc
-       "<pre>\nRequired. The full name of a folder, including all its parent folders.\nFolders use single '/' characters as a delimiter.\nThe folder_id must end with a slash.\nFor example, the folder_id of \"books/biographies/\" would create a new\n\"biographies/\" folder under the \"books/\" folder.\n</pre>\n\n<code>string folder_id = 3 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return The folderId.",
-     :setter-doc
-       "<pre>\nRequired. The full name of a folder, including all its parent folders.\nFolders use single '/' characters as a delimiter.\nThe folder_id must end with a slash.\nFor example, the folder_id of \"books/biographies/\" would create a new\n\"biographies/\" folder under the \"books/\" folder.\n</pre>\n\n<code>string folder_id = 3 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param value The folderId to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The full name of a folder, including all its parent folders.\nFolders use single '/' characters as a delimiter.\nThe folder_id must end with a slash.\nFor example, the folder_id of \"books/biographies/\" would create a new\n\"biographies/\" folder under the \"books/\" folder.\n\n`string folder_id = 3 [(.google.api.field_behavior) = REQUIRED];`"}
     [:string {:min 1, :gen/max 1}]]
    [:parent
-    {:getter-doc
-       "<pre>\nRequired. Name of the bucket in which the folder will reside. The bucket\nmust be a hierarchical namespace enabled bucket.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The parent.",
-     :setter-doc
-       "<pre>\nRequired. Name of the bucket in which the folder will reside. The bucket\nmust be a hierarchical namespace enabled bucket.\n</pre>\n\n<code>\nstring parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The parent to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. Name of the bucket in which the folder will reside. The bucket\nmust be a hierarchical namespace enabled bucket.\n\n`string parent = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:recursive
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. If true, parent folder doesn't have to be present and all missing\nancestor folders will be created atomically.\n</pre>\n\n<code>bool recursive = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The recursive.",
-     :setter-doc
-       "<pre>\nOptional. If true, parent folder doesn't have to be present and all missing\nancestor folders will be created atomically.\n</pre>\n\n<code>bool recursive = 4 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The recursive to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. If true, parent folder doesn't have to be present and all missing\nancestor folders will be created atomically.\n\n`bool recursive = 4 [(.google.api.field_behavior) = OPTIONAL];`"}
     :boolean]
    [:requestId
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 5 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@return The requestId.",
-     :setter-doc
-       "<pre>\nOptional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n</pre>\n\n<code>\nstring request_id = 5 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }\n</code>\n\n@param value The requestId to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. A unique identifier for this request. UUID is the recommended\nformat, but other formats are still accepted.\n\n`string request_id = 5 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_info) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.storage.control.v2.CreateFolderRequest"

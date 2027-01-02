@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GenerateVideosOperation"
    :gcp.dev/certification
-     {:base-seed 1798637238483
+     {:base-seed 1798842859585
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238483 :standard 1798637238484 :stress 1798637238485}
+        {:smoke 1798842859585 :standard 1798842859586 :stress 1798842859587}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.502046712Z"}}
+      :timestamp "2027-01-01T22:34:19.604256153Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.genai.types.GenerateVideosResponse :as GenerateVideosResponse]
             [gcp.global :as global])
@@ -52,8 +52,7 @@
     :gcp/key :gcp.genai.types/GenerateVideosOperation}
    [:response
     {:optional true,
-     :getter-doc "The generated videos.",
-     :setter-doc "Setter for response.\n\n<p>response: The generated videos."}
+     :doc "Setter for response.\n\nresponse: The generated videos."}
     :gcp.genai.types/GenerateVideosResponse]])
 
 (global/include-registry! "gcp.genai.types.GenerateVideosOperation"

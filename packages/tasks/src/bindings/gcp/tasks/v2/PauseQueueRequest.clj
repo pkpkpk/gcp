@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.tasks.v2.PauseQueueRequest
   {:doc
-     "<pre>\nRequest message for\n[PauseQueue][google.cloud.tasks.v2.CloudTasks.PauseQueue].\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.PauseQueueRequest}"
+     "Request message for\n[PauseQueue][google.cloud.tasks.v2.CloudTasks.PauseQueue].\n\nProtobuf type `google.cloud.tasks.v2.PauseQueueRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.tasks.v2.PauseQueueRequest"
    :gcp.dev/certification
-     {:base-seed 1798637274334
+     {:base-seed 1798842905378
       :manifest "245524ab-e3d3-55c1-aafe-0b9f4447f1c9"
       :passed-stages
-        {:smoke 1798637274334 :standard 1798637274335 :stress 1798637274336}
+        {:smoke 1798842905378 :standard 1798842905379 :stress 1798842905380}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:54.337603566Z"}}
+      :timestamp "2027-01-01T22:35:05.381913419Z"}}
   (:refer-clojure :only [cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.cloud.tasks.v2 PauseQueueRequest
@@ -37,14 +37,12 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest message for\n[PauseQueue][google.cloud.tasks.v2.CloudTasks.PauseQueue].\n</pre>\n\nProtobuf type {@code google.cloud.tasks.v2.PauseQueueRequest}",
+      "Request message for\n[PauseQueue][google.cloud.tasks.v2.CloudTasks.PauseQueue].\n\nProtobuf type `google.cloud.tasks.v2.PauseQueueRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.tasks.v2/PauseQueueRequest}
    [:name
-    {:getter-doc
-       "<pre>\nRequired. The queue name. For example:\n`projects/PROJECT_ID/location/LOCATION_ID/queues/QUEUE_ID`\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nRequired. The queue name. For example:\n`projects/PROJECT_ID/location/LOCATION_ID/queues/QUEUE_ID`\n</pre>\n\n<code>\nstring name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The queue name. For example:\n`projects/PROJECT_ID/location/LOCATION_ID/queues/QUEUE_ID`\n\n`string name = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.tasks.v2.PauseQueueRequest"

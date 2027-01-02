@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.api.services.bigquery.model.TrainingRun
   {:doc
-     "Information about a single training query run for the model.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc."
+     "Information about a single training query run for the model.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc."
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.TrainingRun"
    :gcp.dev/certification
-     {:base-seed 1798637195026
+     {:base-seed 1798842818337
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798637195026 :standard 1798637195027 :stress 1798637195028}
+        {:smoke 1798842818337 :standard 1798842818338 :stress 1798842818339}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:35.124537880Z"}}
+      :timestamp "2027-01-01T22:33:38.427579327Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long mapv not= seq some->>
                    some? when])
@@ -104,73 +104,59 @@
   [:map
    {:closed true,
     :doc
-      "Information about a single training query run for the model.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc.",
+      "Information about a single training query run for the model.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc.",
     :gcp/category :mutable-pojo,
     :gcp/key :gcp.api.services.bigquery.model/TrainingRun}
    [:classLevelGlobalExplanations
-    {:getter-doc
-       "Output only. Global explanation contains the explanation of top features on the class level.\nApplies to classification models only.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Output only. Global explanation contains the explanation of top features on the class level.\nApplies to classification models only.\n\n@param classLevelGlobalExplanations classLevelGlobalExplanations or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "Output only. Global explanation contains the explanation of top features on the class level.\nApplies to classification models only."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.api.services.bigquery.model/GlobalExplanation]]
    [:dataSplitResult
-    {:getter-doc
-       "Output only. Data split result of the training run. Only set when the input data is actually\nsplit.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Output only. Data split result of the training run. Only set when the input data is actually\nsplit.\n\n@param dataSplitResult dataSplitResult or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/DataSplitResult]
+    {:optional true,
+     :doc
+       "Output only. Data split result of the training run. Only set when the input data is actually\nsplit."}
+    :gcp.api.services.bigquery.model/DataSplitResult]
    [:evaluationMetrics
-    {:getter-doc
-       "Output only. The evaluation metrics over training/eval data that were computed at the end of\ntraining.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Output only. The evaluation metrics over training/eval data that were computed at the end of\ntraining.\n\n@param evaluationMetrics evaluationMetrics or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/EvaluationMetrics]
+    {:optional true,
+     :doc
+       "Output only. The evaluation metrics over training/eval data that were computed at the end of\ntraining."}
+    :gcp.api.services.bigquery.model/EvaluationMetrics]
    [:modelLevelGlobalExplanation
-    {:getter-doc
-       "Output only. Global explanation contains the explanation of top features on the model level.\nApplies to both regression and classification models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Output only. Global explanation contains the explanation of top features on the model level.\nApplies to both regression and classification models.\n\n@param modelLevelGlobalExplanation modelLevelGlobalExplanation or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/GlobalExplanation]
+    {:optional true,
+     :doc
+       "Output only. Global explanation contains the explanation of top features on the model level.\nApplies to both regression and classification models."}
+    :gcp.api.services.bigquery.model/GlobalExplanation]
    [:results
-    {:getter-doc
-       "Output only. Output of each iteration run, results.size() <= max_iterations.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Output only. Output of each iteration run, results.size() <= max_iterations.\n\n@param results results or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "Output only. Output of each iteration run, results.size() <= max_iterations."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.api.services.bigquery.model/IterationResult]]
    [:startTime
-    {:getter-doc
-       "Output only. The start time of this training run.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Output only. The start time of this training run.\n\n@param startTime startTime or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true, :doc "Output only. The start time of this training run."}
+    [:string {:min 1, :gen/max 1}]]
    [:trainingOptions
-    {:getter-doc
-       "Output only. Options that were used for this training run, includes user specified and default\noptions that were used.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Output only. Options that were used for this training run, includes user specified and default\noptions that were used.\n\n@param trainingOptions trainingOptions or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/TrainingOptions]
+    {:optional true,
+     :doc
+       "Output only. Options that were used for this training run, includes user specified and default\noptions that were used."}
+    :gcp.api.services.bigquery.model/TrainingOptions]
    [:trainingStartTime
-    {:getter-doc
-       "Output only. The start time of this training run, in milliseconds since epoch.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Output only. The start time of this training run, in milliseconds since epoch.\n\n@param trainingStartTime trainingStartTime or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "Output only. The start time of this training run, in milliseconds since epoch."}
+    :i64]
    [:vertexAiModelId
-    {:getter-doc
-       "The model id in the [Vertex AI Model Registry](https://cloud.google.com/vertex-ai/docs/model-\nregistry/introduction) for this training run.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The model id in the [Vertex AI Model Registry](https://cloud.google.com/vertex-ai/docs/model-\nregistry/introduction) for this training run.\n\n@param vertexAiModelId vertexAiModelId or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The model id in the [Vertex AI Model Registry](https://cloud.google.com/vertex-ai/docs/model-\nregistry/introduction) for this training run."}
+    [:string {:min 1, :gen/max 1}]]
    [:vertexAiModelVersion
-    {:getter-doc
-       "Output only. The model version in the [Vertex AI Model\nRegistry](https://cloud.google.com/vertex-ai/docs/model-registry/introduction) for this\ntraining run.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Output only. The model version in the [Vertex AI Model\nRegistry](https://cloud.google.com/vertex-ai/docs/model-registry/introduction) for this\ntraining run.\n\n@param vertexAiModelVersion vertexAiModelVersion or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]])
+    {:optional true,
+     :doc
+       "Output only. The model version in the [Vertex AI Model\nRegistry](https://cloud.google.com/vertex-ai/docs/model-registry/introduction) for this\ntraining run."}
+    [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.api.services.bigquery.model.TrainingRun"
                           {:gcp.api.services.bigquery.model/TrainingRun schema})

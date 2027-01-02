@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.GroundingMetadataSourceFlaggingUri"
    :gcp.dev/certification
-     {:base-seed 1798637228411
+     {:base-seed 1798842848356
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637228411 :standard 1798637228412 :stress 1798637228413}
+        {:smoke 1798842848356 :standard 1798842848357 :stress 1798842848358}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:08.415306390Z"}}
+      :timestamp "2027-01-01T22:34:08.361652936Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types GroundingMetadataSourceFlaggingUri
@@ -56,15 +56,12 @@
     :gcp/key :gcp.genai.types/GroundingMetadataSourceFlaggingUri}
    [:flagContentUri
     {:optional true,
-     :getter-doc "The URI that can be used to flag the content.",
-     :setter-doc
-       "Setter for flagContentUri.\n\n<p>flagContentUri: The URI that can be used to flag the content."}
+     :doc
+       "Setter for flagContentUri.\n\nflagContentUri: The URI that can be used to flag the content."}
     [:string {:min 1, :gen/max 1}]]
    [:sourceId
     {:optional true,
-     :getter-doc "The ID of the place or review.",
-     :setter-doc
-       "Setter for sourceId.\n\n<p>sourceId: The ID of the place or review."}
+     :doc "Setter for sourceId.\n\nsourceId: The ID of the place or review."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.GroundingMetadataSourceFlaggingUri"

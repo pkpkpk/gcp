@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.types.UpscaleImageConfig
   {:doc
-     "Configuration for upscaling an image.\n\n<p>For more information on this configuration, refer to the `Imagen API reference documentation\n&lt;https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/imagen-api&gt;`_."
+     "Configuration for upscaling an image.\n\nFor more information on this configuration, refer to the `Imagen API reference documentation\n<https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/imagen-api>`_."
    :file-git-sha "55a92c6e817e7b63911fca009580922a0888d4de"
    :fqcn "com.google.genai.types.UpscaleImageConfig"
    :gcp.dev/certification
-     {:base-seed 1798637224843
+     {:base-seed 1798842843912
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637224843 :standard 1798637224844 :stress 1798637224845}
+        {:smoke 1798842843912 :standard 1798842843913 :stress 1798842843914}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:04.879820171Z"}}
+      :timestamp "2027-01-01T22:34:03.950457993Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn float get int let seq
                    simple-keyword? some? when])
@@ -108,73 +108,59 @@
   [:map
    {:closed true,
     :doc
-      "Configuration for upscaling an image.\n\n<p>For more information on this configuration, refer to the `Imagen API reference documentation\n&lt;https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/imagen-api&gt;`_.",
+      "Configuration for upscaling an image.\n\nFor more information on this configuration, refer to the `Imagen API reference documentation\n<https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/imagen-api>`_.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/UpscaleImageConfig}
    [:enhanceInputImage
     {:optional true,
-     :getter-doc
-       "Whether to add an image enhancing step before upscaling. It is expected to suppress the noise\nand JPEG compression artifacts from the input image.",
-     :setter-doc
-       "Setter for enhanceInputImage.\n\n<p>enhanceInputImage: Whether to add an image enhancing step before upscaling. It is expected\nto suppress the noise and JPEG compression artifacts from the input image."}
+     :doc
+       "Setter for enhanceInputImage.\n\nenhanceInputImage: Whether to add an image enhancing step before upscaling. It is expected\nto suppress the noise and JPEG compression artifacts from the input image."}
     :boolean]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]
    [:imagePreservationFactor
     {:optional true,
-     :getter-doc
-       "With a higher image preservation factor, the original image pixels are more respected. With a\nlower image preservation factor, the output image will have be more different from the input\nimage, but with finer details and less noise.",
-     :setter-doc
-       "Setter for imagePreservationFactor.\n\n<p>imagePreservationFactor: With a higher image preservation factor, the original image\npixels are more respected. With a lower image preservation factor, the output image will have\nbe more different from the input image, but with finer details and less noise."}
+     :doc
+       "Setter for imagePreservationFactor.\n\nimagePreservationFactor: With a higher image preservation factor, the original image\npixels are more respected. With a lower image preservation factor, the output image will have\nbe more different from the input image, but with finer details and less noise."}
     :f32]
    [:includeRaiReason
     {:optional true,
-     :getter-doc
-       "Whether to include a reason for filtered-out images in the response.",
-     :setter-doc
-       "Setter for includeRaiReason.\n\n<p>includeRaiReason: Whether to include a reason for filtered-out images in the response."}
+     :doc
+       "Setter for includeRaiReason.\n\nincludeRaiReason: Whether to include a reason for filtered-out images in the response."}
     :boolean]
    [:labels
     {:optional true,
-     :getter-doc "User specified labels to track billing usage.",
-     :setter-doc
-       "Setter for labels.\n\n<p>labels: User specified labels to track billing usage."}
+     :doc
+       "Setter for labels.\n\nlabels: User specified labels to track billing usage."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:outputCompressionQuality
     {:optional true,
-     :getter-doc
-       "The level of compression. Only applicable if the ``output_mime_type`` is ``image/jpeg``.",
-     :setter-doc
-       "Setter for outputCompressionQuality.\n\n<p>outputCompressionQuality: The level of compression. Only applicable if the\n``output_mime_type`` is ``image/jpeg``."}
+     :doc
+       "Setter for outputCompressionQuality.\n\noutputCompressionQuality: The level of compression. Only applicable if the\n``output_mime_type`` is ``image/jpeg``."}
     :i32]
    [:outputGcsUri
     {:optional true,
-     :getter-doc "Cloud Storage URI used to store the generated images.",
-     :setter-doc
-       "Setter for outputGcsUri.\n\n<p>outputGcsUri: Cloud Storage URI used to store the generated images."}
+     :doc
+       "Setter for outputGcsUri.\n\noutputGcsUri: Cloud Storage URI used to store the generated images."}
     [:string {:min 1, :gen/max 1}]]
    [:outputMimeType
     {:optional true,
-     :getter-doc "The image format that the output should be saved as.",
-     :setter-doc
-       "Setter for outputMimeType.\n\n<p>outputMimeType: The image format that the output should be saved as."}
+     :doc
+       "Setter for outputMimeType.\n\noutputMimeType: The image format that the output should be saved as."}
     [:string {:min 1, :gen/max 1}]]
    [:personGeneration
     {:optional true,
-     :getter-doc "Allows generation of people by the model.",
-     :setter-doc
-       "Setter for personGeneration.\n\n<p>personGeneration: Allows generation of people by the model."}
+     :doc
+       "Setter for personGeneration.\n\npersonGeneration: Allows generation of people by the model."}
     :gcp.genai.types/PersonGeneration]
    [:safetyFilterLevel
     {:optional true,
-     :getter-doc "Filter level for safety filtering.",
-     :setter-doc
-       "Setter for safetyFilterLevel.\n\n<p>safetyFilterLevel: Filter level for safety filtering."}
+     :doc
+       "Setter for safetyFilterLevel.\n\nsafetyFilterLevel: Filter level for safety filtering."}
     :gcp.genai.types/SafetyFilterLevel]])
 
 (global/include-registry! "gcp.genai.types.UpscaleImageConfig"

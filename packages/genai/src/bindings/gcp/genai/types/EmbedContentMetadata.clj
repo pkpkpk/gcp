@@ -4,13 +4,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.EmbedContentMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637241989
+     {:base-seed 1798842863996
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637241989 :standard 1798637241990 :stress 1798637241991}
+        {:smoke 1798842863996 :standard 1798842863997 :stress 1798842863998}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:21.991989052Z"}}
+      :timestamp "2027-01-01T22:34:24.000083504Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types EmbedContentMetadata
@@ -45,10 +45,8 @@
     :gcp/key :gcp.genai.types/EmbedContentMetadata}
    [:billableCharacterCount
     {:optional true,
-     :getter-doc
-       "Gemini platform only. The total number of billable characters included in the request.",
-     :setter-doc
-       "Setter for billableCharacterCount.\n\n<p>billableCharacterCount: Gemini platform only. The total number of billable characters\nincluded in the request."}
+     :doc
+       "Setter for billableCharacterCount.\n\nbillableCharacterCount: Gemini platform only. The total number of billable characters\nincluded in the request."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.EmbedContentMetadata"

@@ -5,13 +5,13 @@
    :file-git-sha "7af0777878476d8b84442583446c65d4c4ab1b57"
    :fqcn "com.google.genai.types.VideoResponseFormat"
    :gcp.dev/certification
-     {:base-seed 1798637238251
+     {:base-seed 1798842859293
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238251 :standard 1798637238252 :stress 1798637238253}
+        {:smoke 1798842859293 :standard 1798842859294 :stress 1798842859295}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.269552244Z"}}
+      :timestamp "2027-01-01T22:34:19.312956972Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.AspectRatio :as AspectRatio]
             [gcp.genai.types.Delivery :as Delivery]
@@ -69,35 +69,28 @@
     :gcp/key :gcp.genai.types/VideoResponseFormat}
    [:aspectRatio
     {:optional true,
-     :getter-doc "The aspect ratio for the video output.",
-     :setter-doc
-       "Setter for aspectRatio.\n\n<p>aspectRatio: The aspect ratio for the video output."}
+     :doc
+       "Setter for aspectRatio.\n\naspectRatio: The aspect ratio for the video output."}
     :gcp.genai.types/AspectRatio]
    [:delivery
     {:optional true,
-     :getter-doc "Optional. Delivery mode for the generated content.",
-     :setter-doc
-       "Setter for delivery.\n\n<p>delivery: Optional. Delivery mode for the generated content."}
+     :doc
+       "Setter for delivery.\n\ndelivery: Optional. Delivery mode for the generated content."}
     :gcp.genai.types/Delivery]
    [:duration
     {:optional true,
-     :getter-doc "Optional. The duration for the video output.",
-     :setter-doc
-       "Setter for duration.\n\n<p>duration: Optional. The duration for the video output."}
+     :doc
+       "Setter for duration.\n\nduration: Optional. The duration for the video output."}
     :Duration]
    [:gcsUri
     {:optional true,
-     :getter-doc
-       "Optional. The Google Cloud Storage URI to store the video output. Required for Vertex if\ndelivery is URI.",
-     :setter-doc
-       "Setter for gcsUri.\n\n<p>gcsUri: Optional. The Google Cloud Storage URI to store the video output. Required for\nVertex if delivery is URI."}
+     :doc
+       "Setter for gcsUri.\n\ngcsUri: Optional. The Google Cloud Storage URI to store the video output. Required for\nVertex if delivery is URI."}
     [:string {:min 1, :gen/max 1}]]
    [:resolution
     {:optional true,
-     :getter-doc
-       "Optional. The video output resolution. Supported values: \"360p\", \"720p\", \"1080p\", \"4k\".",
-     :setter-doc
-       "Setter for resolution.\n\n<p>resolution: Optional. The video output resolution. Supported values: \"360p\", \"720p\",\n\"1080p\", \"4k\"."}
+     :doc
+       "Setter for resolution.\n\nresolution: Optional. The video output resolution. Supported values: \"360p\", \"720p\",\n\"1080p\", \"4k\"."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.VideoResponseFormat"

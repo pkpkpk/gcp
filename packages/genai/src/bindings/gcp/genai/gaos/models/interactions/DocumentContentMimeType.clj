@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.DocumentContentMimeType
-  {:doc "DocumentContentMimeType\n\n<p>The mime type of the document."
+  {:doc "DocumentContentMimeType\n\nThe mime type of the document."
    :file-git-sha "e8448b2de3b7f4929b2228b1d014d9385ded0c7a"
    :fqcn "com.google.genai.gaos.models.interactions.DocumentContentMimeType"
    :gcp.dev/certification
-     {:base-seed 1798637238730
+     {:base-seed 1798842859920
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238730 :standard 1798637238731 :stress 1798637238732}
+        {:smoke 1798842859920 :standard 1798842859921 :stress 1798842859922}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.732205814Z"}}
+      :timestamp "2027-01-01T22:34:19.922961196Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.gaos.models.interactions DocumentContentMimeType
@@ -24,7 +24,6 @@
 (def DocumentContentMimeTypeEnum-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.genai.gaos.models.interactions/DocumentContentMimeType.DocumentContentMimeTypeEnum}
@@ -59,7 +58,7 @@
 (def schema
   [:enum
    {:closed true,
-    :doc "DocumentContentMimeType\n\n<p>The mime type of the document.",
+    :doc "DocumentContentMimeType\n\nThe mime type of the document.",
     :gcp/category :string-enum,
     :gcp/key :gcp.genai.gaos.models.interactions/DocumentContentMimeType}
    "application/pdf" "text/csv"

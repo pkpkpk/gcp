@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.Retrieval"
    :gcp.dev/certification
-     {:base-seed 1798637220142
+     {:base-seed 1798842837870
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220142 :standard 1798637220143 :stress 1798637220144}
+        {:smoke 1798842837870 :standard 1798842837871 :stress 1798842837872}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.179621978Z"}}
+      :timestamp "2027-01-01T22:33:57.921086866Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.ExternalApi :as ExternalApi]
             [gcp.genai.types.VertexAISearch :as VertexAISearch]
@@ -69,28 +69,23 @@
     :gcp/key :gcp.genai.types/Retrieval}
    [:disableAttribution
     {:optional true,
-     :getter-doc "Optional. Deprecated. This option is no longer supported.",
-     :setter-doc
-       "Setter for disableAttribution.\n\n<p>disableAttribution: Optional. Deprecated. This option is no longer supported."}
+     :doc
+       "Setter for disableAttribution.\n\ndisableAttribution: Optional. Deprecated. This option is no longer supported."}
     :boolean]
    [:externalApi
     {:optional true,
-     :getter-doc "Use data source powered by external API for grounding.",
-     :setter-doc
-       "Setter for externalApi.\n\n<p>externalApi: Use data source powered by external API for grounding."}
+     :doc
+       "Setter for externalApi.\n\nexternalApi: Use data source powered by external API for grounding."}
     :gcp.genai.types/ExternalApi]
    [:vertexAiSearch
     {:optional true,
-     :getter-doc "Set to use data source powered by Vertex AI Search.",
-     :setter-doc
-       "Setter for vertexAiSearch.\n\n<p>vertexAiSearch: Set to use data source powered by Vertex AI Search."}
+     :doc
+       "Setter for vertexAiSearch.\n\nvertexAiSearch: Set to use data source powered by Vertex AI Search."}
     :gcp.genai.types/VertexAISearch]
    [:vertexRagStore
     {:optional true,
-     :getter-doc
-       "Set to use data source powered by Vertex RAG store. User data is uploaded via the\nVertexRagDataService.",
-     :setter-doc
-       "Setter for vertexRagStore.\n\n<p>vertexRagStore: Set to use data source powered by Vertex RAG store. User data is uploaded\nvia the VertexRagDataService."}
+     :doc
+       "Setter for vertexRagStore.\n\nvertexRagStore: Set to use data source powered by Vertex RAG store. User data is uploaded\nvia the VertexRagDataService."}
     :gcp.genai.types/VertexRagStore]])
 
 (global/include-registry! "gcp.genai.types.Retrieval"

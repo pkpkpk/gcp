@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.TextContent
-  {:doc "TextContent\n\n<p>A text content block."
+  {:doc "TextContent\n\nA text content block."
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.TextContent"
    :gcp.dev/certification
-     {:base-seed 1798637237236
+     {:base-seed 1798842858053
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637237236 :standard 1798637237237 :stress 1798637237238}
+        {:smoke 1798842858053 :standard 1798842858054 :stress 1798842858055}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:17.252808672Z"}}
+      :timestamp "2027-01-01T22:34:18.070227548Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -49,18 +49,14 @@
 (def schema
   [:map
    {:closed true,
-    :doc "TextContent\n\n<p>A text content block.",
+    :doc "TextContent\n\nA text content block.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/TextContent}
    [:annotations
-    {:optional true,
-     :getter-doc "Citation information for model-generated content.",
-     :setter-doc "Citation information for model-generated content."}
+    {:optional true, :doc "Citation information for model-generated content."}
     [:sequential {:min 1, :gen/max 2}
      :gcp.genai.gaos.models.interactions/Annotation]]
-   [:text
-    {:getter-doc "Required. The text content.",
-     :setter-doc "Required. The text content."} [:string {:min 1, :gen/max 1}]]
+   [:text {:doc "Required. The text content."} [:string {:min 1, :gen/max 1}]]
    [:type {:read-only? true} [:= "text"]]])
 
 (global/include-registry! "gcp.genai.gaos.models.interactions.TextContent"

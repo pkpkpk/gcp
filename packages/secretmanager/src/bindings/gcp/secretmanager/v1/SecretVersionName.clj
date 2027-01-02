@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.secretmanager.v1.SecretVersionName
-  {:doc nil
-   :file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
+  {:file-git-sha "e3e9d0bc11bcd7cf8659c2da4051dada7606c2e8"
    :fqcn "com.google.cloud.secretmanager.v1.SecretVersionName"
    :gcp.dev/certification
-     {:base-seed 1798637267149
+     {:base-seed 1798842896048
       :manifest "00d0783a-b182-587c-89df-22dc52210344"
       :passed-stages
-        {:smoke 1798637267149 :standard 1798637267150 :stress 1798637267151}
+        {:smoke 1798842896048 :standard 1798842896049 :stress 1798842896050}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:47.156270988Z"}}
+      :timestamp "2027-01-01T22:34:56.055682438Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= seq simple-keyword?
                    some->> some? when])
@@ -49,17 +48,15 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.secretmanager.v1/SecretVersionName}
    [:fieldValuesMap {:optional true, :read-only? true}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:location {:optional true, :read-only? true} [:string {:min 1, :gen/max 1}]]
-   [:project {:getter-doc nil, :setter-doc nil} [:string {:min 1, :gen/max 1}]]
-   [:secret {:getter-doc nil, :setter-doc nil} [:string {:min 1, :gen/max 1}]]
-   [:secretVersion {:getter-doc nil, :setter-doc nil}
-    [:string {:min 1, :gen/max 1}]]])
+   [:project [:string {:min 1, :gen/max 1}]]
+   [:secret [:string {:min 1, :gen/max 1}]]
+   [:secretVersion [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.secretmanager.v1.SecretVersionName"
                           {:gcp.secretmanager.v1/SecretVersionName schema})

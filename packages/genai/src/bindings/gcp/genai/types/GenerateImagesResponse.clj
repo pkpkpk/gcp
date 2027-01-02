@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GenerateImagesResponse"
    :gcp.dev/certification
-     {:base-seed 1798637240410
+     {:base-seed 1798842861912
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637240410 :standard 1798637240411 :stress 1798637240412}
+        {:smoke 1798842861912 :standard 1798842861913 :stress 1798842861914}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:20.475125156Z"}}
+      :timestamp "2027-01-01T22:34:21.991318626Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.GeneratedImage :as GeneratedImage]
             [gcp.genai.types.HttpResponse :as HttpResponse]
@@ -70,28 +70,24 @@
     :gcp/key :gcp.genai.types/GenerateImagesResponse}
    [:generatedImages
     {:optional true,
-     :getter-doc "List of generated images.",
-     :setter-doc
-       "Setter for generatedImages.\n\n<p>generatedImages: List of generated images."}
+     :doc
+       "Setter for generatedImages.\n\ngeneratedImages: List of generated images."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/GeneratedImage]]
    [:images
     {:optional true,
      :read-only? true,
-     :getter-doc
-       "Returns the list of images from the response.\n\n<p>Returns null if there are no generated images in the response."}
+     :doc
+       "Returns the list of images from the response.\n\nReturns null if there are no generated images in the response."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/Image]]
    [:positivePromptSafetyAttributes
     {:optional true,
-     :getter-doc
-       "Safety attributes of the positive prompt. Only populated if ``include_safety_attributes`` is\nset to True.",
-     :setter-doc
-       "Setter for positivePromptSafetyAttributes.\n\n<p>positivePromptSafetyAttributes: Safety attributes of the positive prompt. Only populated\nif ``include_safety_attributes`` is set to True."}
+     :doc
+       "Setter for positivePromptSafetyAttributes.\n\npositivePromptSafetyAttributes: Safety attributes of the positive prompt. Only populated\nif ``include_safety_attributes`` is set to True."}
     :gcp.genai.types/SafetyAttributes]
    [:sdkHttpResponse
     {:optional true,
-     :getter-doc "Used to retain the full HTTP response.",
-     :setter-doc
-       "Setter for sdkHttpResponse.\n\n<p>sdkHttpResponse: Used to retain the full HTTP response."}
+     :doc
+       "Setter for sdkHttpResponse.\n\nsdkHttpResponse: Used to retain the full HTTP response."}
     :gcp.genai.types/HttpResponse]])
 
 (global/include-registry! "gcp.genai.types.GenerateImagesResponse"

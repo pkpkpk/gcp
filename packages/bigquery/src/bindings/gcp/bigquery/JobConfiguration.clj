@@ -4,13 +4,13 @@
    :file-git-sha "36af39e222ccf992d15ddbf82148b98e377b40f3"
    :fqcn "com.google.cloud.bigquery.JobConfiguration"
    :gcp.dev/certification
-     {:base-seed 1798637189244
+     {:base-seed 1798842811723
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637189244 :standard 1798637189245 :stress 1798637189246}
+        {:smoke 1798842811723 :standard 1798842811724 :stress 1798842811725}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:30.870148838Z"}}
+      :timestamp "2027-01-01T22:33:33.610828720Z"}}
   (:refer-clojure :only [case declare defn get let when])
   (:require [gcp.bigquery.CopyJobConfiguration :as CopyJobConfiguration]
             [gcp.bigquery.ExtractJobConfiguration :as ExtractJobConfiguration]

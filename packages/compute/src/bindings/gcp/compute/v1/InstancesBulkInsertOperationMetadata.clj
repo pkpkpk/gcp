@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.InstancesBulkInsertOperationMetadata
   {:doc
-     "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstancesBulkInsertOperationMetadata}"
+     "Protobuf type `google.cloud.compute.v1.InstancesBulkInsertOperationMetadata`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.InstancesBulkInsertOperationMetadata"
    :gcp.dev/certification
-     {:base-seed 1798810101693
+     {:base-seed 1798842828180
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810101693 :standard 1798810101694 :stress 1798810101695}
+        {:smoke 1798842828180 :standard 1798842828181 :stress 1798842828182}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:21.701766368Z"}}
+      :timestamp "2027-01-01T22:33:48.188244162Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? when])
   (:require [gcp.compute.v1.BulkInsertOperationStatus :as
@@ -52,15 +52,13 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.InstancesBulkInsertOperationMetadata}",
+      "Protobuf type `google.cloud.compute.v1.InstancesBulkInsertOperationMetadata`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/InstancesBulkInsertOperationMetadata}
    [:perLocationStatus
     {:optional true,
-     :getter-doc
-       "<pre>\nStatus information per location (location name is key).\nExample key: zones/us-central1-a\n</pre>\n\n<code>\nmap&lt;string, .google.cloud.compute.v1.BulkInsertOperationStatus&gt; per_location_status = 167851162;\n</code>",
-     :setter-doc
-       "<pre>\nStatus information per location (location name is key).\nExample key: zones/us-central1-a\n</pre>\n\n<code>\nmap&lt;string, .google.cloud.compute.v1.BulkInsertOperationStatus&gt; per_location_status = 167851162;\n</code>"}
+     :doc
+       "Status information per location (location name is key).\nExample key: zones/us-central1-a\n\n`map<string, .google.cloud.compute.v1.BulkInsertOperationStatus> per_location_status = 167851162;`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      :gcp.compute.v1/BulkInsertOperationStatus]]])
 

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.artifact-registry.v1.ImportAptArtifactsResponse
   {:doc
-     "<pre>\nThe response message from importing APT artifacts.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ImportAptArtifactsResponse}"
+     "The response message from importing APT artifacts.\n\nProtobuf type `google.devtools.artifactregistry.v1.ImportAptArtifactsResponse`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.devtools.artifactregistry.v1.ImportAptArtifactsResponse"
    :gcp.dev/certification
-     {:base-seed 1798637252202
+     {:base-seed 1798842801255
       :manifest "159006f9-b2a1-53b5-af87-366b296b520f"
       :passed-stages
-        {:smoke 1798637252202 :standard 1798637252203 :stress 1798637252204}
+        {:smoke 1798842801255 :standard 1798842801256 :stress 1798842801257}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:32.247111970Z"}}
+      :timestamp "2027-01-01T22:33:21.310600423Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq when])
   (:require [gcp.artifact-registry.v1.AptArtifact :as AptArtifact]
             [gcp.artifact-registry.v1.ImportAptArtifactsErrorInfo :as
@@ -57,22 +57,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nThe response message from importing APT artifacts.\n</pre>\n\nProtobuf type {@code google.devtools.artifactregistry.v1.ImportAptArtifactsResponse}",
+      "The response message from importing APT artifacts.\n\nProtobuf type `google.devtools.artifactregistry.v1.ImportAptArtifactsResponse`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.artifact-registry.v1/ImportAptArtifactsResponse}
    [:aptArtifacts
     {:optional true,
-     :getter-doc
-       "<pre>\nThe Apt artifacts imported.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.AptArtifact apt_artifacts = 1;</code>",
-     :setter-doc
-       "<pre>\nThe Apt artifacts imported.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.AptArtifact apt_artifacts = 1;</code>"}
+     :doc
+       "The Apt artifacts imported.\n\n`repeated .google.devtools.artifactregistry.v1.AptArtifact apt_artifacts = 1;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.artifact-registry.v1/AptArtifact]]
    [:errors
     {:optional true,
-     :getter-doc
-       "<pre>\nDetailed error info for packages that were not imported.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.ImportAptArtifactsErrorInfo errors = 2;\n</code>",
-     :setter-doc
-       "<pre>\nDetailed error info for packages that were not imported.\n</pre>\n\n<code>repeated .google.devtools.artifactregistry.v1.ImportAptArtifactsErrorInfo errors = 2;\n</code>"}
+     :doc
+       "Detailed error info for packages that were not imported.\n\n`repeated .google.devtools.artifactregistry.v1.ImportAptArtifactsErrorInfo errors = 2;`"}
     [:sequential {:min 1, :gen/max 2}
      :gcp.artifact-registry.v1/ImportAptArtifactsErrorInfo]]])
 

@@ -1,17 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.ModelTableDefinition
   {:doc
-     "A Google BigQuery Model table definition. This definition is used to represent a BigQuery ML\nmodel.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/bqml-introduction\">BigQuery ML\n    Model</a>"
+     "A Google BigQuery Model table definition. This definition is used to represent a BigQuery ML\nmodel."
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.ModelTableDefinition"
    :gcp.dev/certification
-     {:base-seed 1798637185449
+     {:base-seed 1798842807710
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637185449 :standard 1798637185450 :stress 1798637185451}
+        {:smoke 1798842807710 :standard 1798842807711 :stress 1798842807712}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:25.700979221Z"}}
+      :timestamp "2027-01-01T22:33:27.963768293Z"}
+   :gcp/see ["https://docs.cloud.google.com/bigquery/docs/bqml-introduction"]}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long not= some->> some?
                    when])
@@ -49,23 +50,25 @@
   [:map
    {:closed true,
     :doc
-      "A Google BigQuery Model table definition. This definition is used to represent a BigQuery ML\nmodel.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/bqml-introduction\">BigQuery ML\n    Model</a>",
+      "A Google BigQuery Model table definition. This definition is used to represent a BigQuery ML\nmodel.",
     :gcp/category :variant-accessor,
-    :gcp/key :gcp.bigquery/ModelTableDefinition} [:type [:= "MODEL"]]
+    :gcp/key :gcp.bigquery/ModelTableDefinition,
+    :gcp/see ["https://docs.cloud.google.com/bigquery/docs/bqml-introduction"]}
+   [:type [:= "MODEL"]]
    [:location
     {:optional true,
-     :getter-doc
-       "Returns the geographic location where the table should reside. This value is inherited from the\ndataset.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/locations\">Dataset Location</a>"}
+     :doc
+       "Returns the geographic location where the table should reside. This value is inherited from the\ndataset.",
+     :gcp/see ["https://docs.cloud.google.com/bigquery/docs/locations"]}
     [:string {:min 1, :gen/max 1}]]
    [:numBytes
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the size of this table in bytes, excluding any data in the streaming buffer."}
     :i64]
    [:schema
-    {:optional true,
-     :read-only? true,
-     :getter-doc "Returns the table's schema."} :gcp.bigquery/Schema]])
+    {:optional true, :read-only? true, :doc "Returns the table's schema."}
+    :gcp.bigquery/Schema]])
 
 (global/include-registry! "gcp.bigquery.ModelTableDefinition"
                           {:gcp.bigquery/ModelTableDefinition schema})

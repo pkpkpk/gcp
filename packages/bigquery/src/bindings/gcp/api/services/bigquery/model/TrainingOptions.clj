@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.api.services.bigquery.model.TrainingOptions
   {:doc
-     "Options used in model training.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc."
+     "Options used in model training.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc."
    :file-git-sha "71853cb52ee53d1c4f9de7baa4b49fe406c6735c"
    :fqcn "com.google.api.services.bigquery.model.TrainingOptions"
    :gcp.dev/certification
-     {:base-seed 1798637194941
+     {:base-seed 1798842818236
       :manifest "083c8c9d-e38c-57d2-8a9a-9a89304d350d"
       :passed-stages
-        {:smoke 1798637194941 :standard 1798637194942 :stress 1798637194943}
+        {:smoke 1798842818236 :standard 1798842818237 :stress 1798842818238}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:34.983976543Z"}}
+      :timestamp "2027-01-01T22:33:38.285351128Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn double get let long not= seq
                    simple-keyword? some->> some? when])
@@ -494,622 +494,416 @@
   [:map
    {:closed true,
     :doc
-      "Options used in model training.\n\n<p> This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\n<a href=\"https://developers.google.com/api-client-library/java/google-http-java-client/json\">https://developers.google.com/api-client-library/java/google-http-java-client/json</a>\n</p>\n\n@author Google, Inc.",
+      "Options used in model training.\n\n This is the Java data model class that specifies how to parse/serialize into the JSON that is\ntransmitted over HTTP when working with the BigQuery API. For a detailed explanation see:\nhttps://developers.google.com/api-client-library/java/google-http-java-client/json\n\n@author Google, Inc.",
     :gcp/category :mutable-pojo,
     :gcp/key :gcp.api.services.bigquery.model/TrainingOptions}
    [:activationFn
-    {:getter-doc
-       "Activation function of the neural nets.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Activation function of the neural nets.\n\n@param activationFn activationFn or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true, :doc "Activation function of the neural nets."}
+    [:string {:min 1, :gen/max 1}]]
    [:adjustStepChanges
-    {:getter-doc
-       "If true, detect step changes and make data adjustment in the input time series.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "If true, detect step changes and make data adjustment in the input time series.\n\n@param adjustStepChanges adjustStepChanges or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc
+       "If true, detect step changes and make data adjustment in the input time series."}
+    :boolean]
    [:approxGlobalFeatureContrib
-    {:getter-doc
-       "Whether to use approximate feature contribution method in XGBoost model explanation for global\nexplain.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Whether to use approximate feature contribution method in XGBoost model explanation for global\nexplain.\n\n@param approxGlobalFeatureContrib approxGlobalFeatureContrib or {@code null} for none",
-     :optional true} :boolean]
-   [:autoArima
-    {:getter-doc
-       "Whether to enable auto ARIMA or not.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Whether to enable auto ARIMA or not.\n\n@param autoArima autoArima or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc
+       "Whether to use approximate feature contribution method in XGBoost model explanation for global\nexplain."}
+    :boolean]
+   [:autoArima {:optional true, :doc "Whether to enable auto ARIMA or not."}
+    :boolean]
    [:autoArimaMaxOrder
-    {:getter-doc
-       "The max value of the sum of non-seasonal p and q.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The max value of the sum of non-seasonal p and q.\n\n@param autoArimaMaxOrder autoArimaMaxOrder or {@code null} for none",
-     :optional true} :i64]
+    {:optional true, :doc "The max value of the sum of non-seasonal p and q."}
+    :i64]
    [:autoArimaMinOrder
-    {:getter-doc
-       "The min value of the sum of non-seasonal p and q.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The min value of the sum of non-seasonal p and q.\n\n@param autoArimaMinOrder autoArimaMinOrder or {@code null} for none",
-     :optional true} :i64]
+    {:optional true, :doc "The min value of the sum of non-seasonal p and q."}
+    :i64]
    [:autoClassWeights
-    {:getter-doc
-       "Whether to calculate class weights automatically based on the popularity of each label.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Whether to calculate class weights automatically based on the popularity of each label.\n\n@param autoClassWeights autoClassWeights or {@code null} for none",
-     :optional true} :boolean]
-   [:batchSize
-    {:getter-doc
-       "Batch size for dnn models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Batch size for dnn models.\n\n@param batchSize batchSize or {@code null} for none",
-     :optional true} :i64]
-   [:boosterType
-    {:getter-doc
-       "Booster type for boosted tree models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Booster type for boosted tree models.\n\n@param boosterType boosterType or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
-   [:budgetHours
-    {:getter-doc
-       "Budget in hours for AutoML training.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Budget in hours for AutoML training.\n\n@param budgetHours budgetHours or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "Whether to calculate class weights automatically based on the popularity of each label."}
+    :boolean]
+   [:batchSize {:optional true, :doc "Batch size for dnn models."} :i64]
+   [:boosterType {:optional true, :doc "Booster type for boosted tree models."}
+    [:string {:min 1, :gen/max 1}]]
+   [:budgetHours {:optional true, :doc "Budget in hours for AutoML training."}
+    :f64]
    [:calculatePValues
-    {:getter-doc
-       "Whether or not p-value test should be computed for this model. Only available for linear and\nlogistic regression models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Whether or not p-value test should be computed for this model. Only available for linear and\nlogistic regression models.\n\n@param calculatePValues calculatePValues or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc
+       "Whether or not p-value test should be computed for this model. Only available for linear and\nlogistic regression models."}
+    :boolean]
    [:categoryEncodingMethod
-    {:getter-doc
-       "Categorical feature encoding method.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Categorical feature encoding method.\n\n@param categoryEncodingMethod categoryEncodingMethod or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true, :doc "Categorical feature encoding method."}
+    [:string {:min 1, :gen/max 1}]]
    [:cleanSpikesAndDips
-    {:getter-doc
-       "If true, clean spikes and dips in the input time series.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "If true, clean spikes and dips in the input time series.\n\n@param cleanSpikesAndDips cleanSpikesAndDips or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc "If true, clean spikes and dips in the input time series."} :boolean]
    [:colorSpace
-    {:getter-doc
-       "Enums for color space, used for processing images in Object Table. See more details at\nhttps://www.tensorflow.org/io/tutorials/colorspace.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Enums for color space, used for processing images in Object Table. See more details at\nhttps://www.tensorflow.org/io/tutorials/colorspace.\n\n@param colorSpace colorSpace or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "Enums for color space, used for processing images in Object Table. See more details at\nhttps://www.tensorflow.org/io/tutorials/colorspace."}
+    [:string {:min 1, :gen/max 1}]]
    [:colsampleBylevel
-    {:getter-doc
-       "Subsample ratio of columns for each level for boosted tree models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Subsample ratio of columns for each level for boosted tree models.\n\n@param colsampleBylevel colsampleBylevel or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc "Subsample ratio of columns for each level for boosted tree models."}
+    :f64]
    [:colsampleBynode
-    {:getter-doc
-       "Subsample ratio of columns for each node(split) for boosted tree models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Subsample ratio of columns for each node(split) for boosted tree models.\n\n@param colsampleBynode colsampleBynode or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "Subsample ratio of columns for each node(split) for boosted tree models."}
+    :f64]
    [:colsampleBytree
-    {:getter-doc
-       "Subsample ratio of columns when constructing each tree for boosted tree models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Subsample ratio of columns when constructing each tree for boosted tree models.\n\n@param colsampleBytree colsampleBytree or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "Subsample ratio of columns when constructing each tree for boosted tree models."}
+    :f64]
    [:contributionMetric
-    {:getter-doc
-       "The contribution metric. Applies to contribution analysis models. Allowed formats supported are\nfor summable and summable ratio contribution metrics. These include expressions such as\n`SUM(x)` or `SUM(x)/SUM(y)`, where x and y are column names from the base table.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The contribution metric. Applies to contribution analysis models. Allowed formats supported are\nfor summable and summable ratio contribution metrics. These include expressions such as\n`SUM(x)` or `SUM(x)/SUM(y)`, where x and y are column names from the base table.\n\n@param contributionMetric contributionMetric or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The contribution metric. Applies to contribution analysis models. Allowed formats supported are\nfor summable and summable ratio contribution metrics. These include expressions such as\n`SUM(x)` or `SUM(x)/SUM(y)`, where x and y are column names from the base table."}
+    [:string {:min 1, :gen/max 1}]]
    [:dartNormalizeType
-    {:getter-doc
-       "Type of normalization algorithm for boosted tree models using dart booster.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Type of normalization algorithm for boosted tree models using dart booster.\n\n@param dartNormalizeType dartNormalizeType or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
-   [:dataFrequency
-    {:getter-doc
-       "The data frequency of a time series.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The data frequency of a time series.\n\n@param dataFrequency dataFrequency or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "Type of normalization algorithm for boosted tree models using dart booster."}
+    [:string {:min 1, :gen/max 1}]]
+   [:dataFrequency {:optional true, :doc "The data frequency of a time series."}
+    [:string {:min 1, :gen/max 1}]]
    [:dataSplitColumn
-    {:getter-doc
-       "The column to split data with. This column won't be used as a feature. 1. When\ndata_split_method is CUSTOM, the corresponding column should be boolean. The rows with true\nvalue tag are eval data, and the false are training data. 2. When data_split_method is SEQ, the\nfirst DATA_SPLIT_EVAL_FRACTION rows (from smallest to largest) in the corresponding column are\nused as training data, and the rest are eval data. It respects the order in Orderable data\ntypes: https://cloud.google.com/bigquery/docs/reference/standard-sql/data-\ntypes#data_type_properties\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The column to split data with. This column won't be used as a feature. 1. When\ndata_split_method is CUSTOM, the corresponding column should be boolean. The rows with true\nvalue tag are eval data, and the false are training data. 2. When data_split_method is SEQ, the\nfirst DATA_SPLIT_EVAL_FRACTION rows (from smallest to largest) in the corresponding column are\nused as training data, and the rest are eval data. It respects the order in Orderable data\ntypes: https://cloud.google.com/bigquery/docs/reference/standard-sql/data-\ntypes#data_type_properties\n\n@param dataSplitColumn dataSplitColumn or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The column to split data with. This column won't be used as a feature. 1. When\ndata_split_method is CUSTOM, the corresponding column should be boolean. The rows with true\nvalue tag are eval data, and the false are training data. 2. When data_split_method is SEQ, the\nfirst DATA_SPLIT_EVAL_FRACTION rows (from smallest to largest) in the corresponding column are\nused as training data, and the rest are eval data. It respects the order in Orderable data\ntypes: https://cloud.google.com/bigquery/docs/reference/standard-sql/data-\ntypes#data_type_properties"}
+    [:string {:min 1, :gen/max 1}]]
    [:dataSplitEvalFraction
-    {:getter-doc
-       "The fraction of evaluation data over the whole input data. The rest of data will be used as\ntraining data. The format should be double. Accurate to two decimal places. Default value is\n0.2.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The fraction of evaluation data over the whole input data. The rest of data will be used as\ntraining data. The format should be double. Accurate to two decimal places. Default value is\n0.2.\n\n@param dataSplitEvalFraction dataSplitEvalFraction or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "The fraction of evaluation data over the whole input data. The rest of data will be used as\ntraining data. The format should be double. Accurate to two decimal places. Default value is\n0.2."}
+    :f64]
    [:dataSplitMethod
-    {:getter-doc
-       "The data split type for training and evaluation, e.g. RANDOM.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The data split type for training and evaluation, e.g. RANDOM.\n\n@param dataSplitMethod dataSplitMethod or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc "The data split type for training and evaluation, e.g. RANDOM."}
+    [:string {:min 1, :gen/max 1}]]
    [:decomposeTimeSeries
-    {:getter-doc
-       "If true, perform decompose time series and save the results.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "If true, perform decompose time series and save the results.\n\n@param decomposeTimeSeries decomposeTimeSeries or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc "If true, perform decompose time series and save the results."}
+    :boolean]
    [:dimensionIdColumns
-    {:getter-doc
-       "Optional. Names of the columns to slice on. Applies to contribution analysis models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Optional. Names of the columns to slice on. Applies to contribution analysis models.\n\n@param dimensionIdColumns dimensionIdColumns or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "Optional. Names of the columns to slice on. Applies to contribution analysis models."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
-   [:distanceType
-    {:getter-doc
-       "Distance type for clustering models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Distance type for clustering models.\n\n@param distanceType distanceType or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
-   [:dropout
-    {:getter-doc
-       "Dropout probability for dnn models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Dropout probability for dnn models.\n\n@param dropout dropout or {@code null} for none",
-     :optional true} :f64]
+   [:distanceType {:optional true, :doc "Distance type for clustering models."}
+    [:string {:min 1, :gen/max 1}]]
+   [:dropout {:optional true, :doc "Dropout probability for dnn models."} :f64]
    [:earlyStop
-    {:getter-doc
-       "Whether to stop early when the loss doesn't improve significantly any more (compared to\nmin_relative_progress). Used only for iterative training algorithms.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Whether to stop early when the loss doesn't improve significantly any more (compared to\nmin_relative_progress). Used only for iterative training algorithms.\n\n@param earlyStop earlyStop or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc
+       "Whether to stop early when the loss doesn't improve significantly any more (compared to\nmin_relative_progress). Used only for iterative training algorithms."}
+    :boolean]
    [:enableGlobalExplain
-    {:getter-doc
-       "If true, enable global explanation during training.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "If true, enable global explanation during training.\n\n@param enableGlobalExplain enableGlobalExplain or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true, :doc "If true, enable global explanation during training."}
+    :boolean]
    [:endpointIdleTtl
-    {:getter-doc
-       "The idle TTL of the endpoint before the resources get destroyed. The default value is 6.5\nhours.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The idle TTL of the endpoint before the resources get destroyed. The default value is 6.5\nhours.\n\n@param endpointIdleTtl endpointIdleTtl or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The idle TTL of the endpoint before the resources get destroyed. The default value is 6.5\nhours."}
+    [:string {:min 1, :gen/max 1}]]
    [:feedbackType
-    {:getter-doc
-       "Feedback type that specifies which algorithm to run for matrix factorization.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Feedback type that specifies which algorithm to run for matrix factorization.\n\n@param feedbackType feedbackType or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "Feedback type that specifies which algorithm to run for matrix factorization."}
+    [:string {:min 1, :gen/max 1}]]
    [:fitIntercept
-    {:getter-doc
-       "Whether the model should include intercept during model training.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Whether the model should include intercept during model training.\n\n@param fitIntercept fitIntercept or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc "Whether the model should include intercept during model training."}
+    :boolean]
    [:forecastLimitLowerBound
-    {:getter-doc
-       "The forecast limit lower bound that was used during ARIMA model training with limits. To see\nmore details of the algorithm: https://otexts.com/fpp2/limits.html\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The forecast limit lower bound that was used during ARIMA model training with limits. To see\nmore details of the algorithm: https://otexts.com/fpp2/limits.html\n\n@param forecastLimitLowerBound forecastLimitLowerBound or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "The forecast limit lower bound that was used during ARIMA model training with limits. To see\nmore details of the algorithm: https://otexts.com/fpp2/limits.html"}
+    :f64]
    [:forecastLimitUpperBound
-    {:getter-doc
-       "The forecast limit upper bound that was used during ARIMA model training with limits.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The forecast limit upper bound that was used during ARIMA model training with limits.\n\n@param forecastLimitUpperBound forecastLimitUpperBound or {@code null} for none",
-     :optional true} :f64]
-   [:hiddenUnits
-    {:getter-doc
-       "Hidden units for dnn models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Hidden units for dnn models.\n\n@param hiddenUnits hiddenUnits or {@code null} for none",
-     :optional true} [:sequential {:min 1, :gen/max 2} :i64]]
+    {:optional true,
+     :doc
+       "The forecast limit upper bound that was used during ARIMA model training with limits."}
+    :f64]
+   [:hiddenUnits {:optional true, :doc "Hidden units for dnn models."}
+    [:sequential {:min 1, :gen/max 2} :i64]]
    [:holidayRegion
-    {:getter-doc
-       "The geographical region based on which the holidays are considered in time series modeling. If\na valid value is specified, then holiday effects modeling is enabled.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The geographical region based on which the holidays are considered in time series modeling. If\na valid value is specified, then holiday effects modeling is enabled.\n\n@param holidayRegion holidayRegion or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The geographical region based on which the holidays are considered in time series modeling. If\na valid value is specified, then holiday effects modeling is enabled."}
+    [:string {:min 1, :gen/max 1}]]
    [:holidayRegions
-    {:getter-doc
-       "A list of geographical regions that are used for time series modeling.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "A list of geographical regions that are used for time series modeling.\n\n@param holidayRegions holidayRegions or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "A list of geographical regions that are used for time series modeling."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:horizon
-    {:getter-doc
-       "The number of periods ahead that need to be forecasted.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The number of periods ahead that need to be forecasted.\n\n@param horizon horizon or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc "The number of periods ahead that need to be forecasted."} :i64]
    [:hparamTuningObjectives
-    {:getter-doc
-       "The target evaluation metrics to optimize the hyperparameters for.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The target evaluation metrics to optimize the hyperparameters for.\n\n@param hparamTuningObjectives hparamTuningObjectives or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc "The target evaluation metrics to optimize the hyperparameters for."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:huggingFaceModelId
-    {:getter-doc
-       "The id of a Hugging Face model. For example, `google/gemma-2-2b-it`.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The id of a Hugging Face model. For example, `google/gemma-2-2b-it`.\n\n@param huggingFaceModelId huggingFaceModelId or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The id of a Hugging Face model. For example, `google/gemma-2-2b-it`."}
+    [:string {:min 1, :gen/max 1}]]
    [:includeDrift
-    {:getter-doc
-       "Include drift when fitting an ARIMA model.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Include drift when fitting an ARIMA model.\n\n@param includeDrift includeDrift or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true, :doc "Include drift when fitting an ARIMA model."}
+    :boolean]
    [:initialLearnRate
-    {:getter-doc
-       "Specifies the initial learning rate for the line search learn rate strategy.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Specifies the initial learning rate for the line search learn rate strategy.\n\n@param initialLearnRate initialLearnRate or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "Specifies the initial learning rate for the line search learn rate strategy."}
+    :f64]
    [:inputLabelColumns
-    {:getter-doc
-       "Name of input label columns in training data.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Name of input label columns in training data.\n\n@param inputLabelColumns inputLabelColumns or {@code null} for none",
-     :optional true}
+    {:optional true, :doc "Name of input label columns in training data."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:instanceWeightColumn
-    {:getter-doc
-       "Name of the instance weight column for training data. This column isn't be used as a feature.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Name of the instance weight column for training data. This column isn't be used as a feature.\n\n@param instanceWeightColumn instanceWeightColumn or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "Name of the instance weight column for training data. This column isn't be used as a feature."}
+    [:string {:min 1, :gen/max 1}]]
    [:integratedGradientsNumSteps
-    {:getter-doc
-       "Number of integral steps for the integrated gradients explain method.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Number of integral steps for the integrated gradients explain method.\n\n@param integratedGradientsNumSteps integratedGradientsNumSteps or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "Number of integral steps for the integrated gradients explain method."}
+    :i64]
    [:itemColumn
-    {:getter-doc
-       "Item column specified for matrix factorization models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Item column specified for matrix factorization models.\n\n@param itemColumn itemColumn or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc "Item column specified for matrix factorization models."}
+    [:string {:min 1, :gen/max 1}]]
    [:kmeansInitializationColumn
-    {:getter-doc
-       "The column used to provide the initial centroids for kmeans algorithm when\nkmeans_initialization_method is CUSTOM.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The column used to provide the initial centroids for kmeans algorithm when\nkmeans_initialization_method is CUSTOM.\n\n@param kmeansInitializationColumn kmeansInitializationColumn or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The column used to provide the initial centroids for kmeans algorithm when\nkmeans_initialization_method is CUSTOM."}
+    [:string {:min 1, :gen/max 1}]]
    [:kmeansInitializationMethod
-    {:getter-doc
-       "The method used to initialize the centroids for kmeans algorithm.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The method used to initialize the centroids for kmeans algorithm.\n\n@param kmeansInitializationMethod kmeansInitializationMethod or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc "The method used to initialize the centroids for kmeans algorithm."}
+    [:string {:min 1, :gen/max 1}]]
    [:l1RegActivation
-    {:getter-doc
-       "L1 regularization coefficient to activations.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "L1 regularization coefficient to activations.\n\n@param l1RegActivation l1RegActivation or {@code null} for none",
-     :optional true} :f64]
-   [:l1Regularization
-    {:getter-doc
-       "L1 regularization coefficient.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "L1 regularization coefficient.\n\n@param l1Regularization l1Regularization or {@code null} for none",
-     :optional true} :f64]
-   [:l2Regularization
-    {:getter-doc
-       "L2 regularization coefficient.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "L2 regularization coefficient.\n\n@param l2Regularization l2Regularization or {@code null} for none",
-     :optional true} :f64]
+    {:optional true, :doc "L1 regularization coefficient to activations."} :f64]
+   [:l1Regularization {:optional true, :doc "L1 regularization coefficient."}
+    :f64]
+   [:l2Regularization {:optional true, :doc "L2 regularization coefficient."}
+    :f64]
    [:labelClassWeights
-    {:getter-doc
-       "Weights associated with each label class, for rebalancing the training data. Only applicable\nfor classification models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Weights associated with each label class, for rebalancing the training data. Only applicable\nfor classification models.\n\n@param labelClassWeights labelClassWeights or {@code null} for none",
-     :optional true} [:map-of [:or simple-keyword? [:string {:min 1}]] :f64]]
+    {:optional true,
+     :doc
+       "Weights associated with each label class, for rebalancing the training data. Only applicable\nfor classification models."}
+    [:map-of [:or simple-keyword? [:string {:min 1}]] :f64]]
    [:learnRate
-    {:getter-doc
-       "Learning rate in training. Used only for iterative training algorithms.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Learning rate in training. Used only for iterative training algorithms.\n\n@param learnRate learnRate or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "Learning rate in training. Used only for iterative training algorithms."}
+    :f64]
    [:learnRateStrategy
-    {:getter-doc
-       "The strategy to determine learn rate for the current iteration.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The strategy to determine learn rate for the current iteration.\n\n@param learnRateStrategy learnRateStrategy or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc "The strategy to determine learn rate for the current iteration."}
+    [:string {:min 1, :gen/max 1}]]
    [:lossType
-    {:getter-doc
-       "Type of loss function used during training run.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Type of loss function used during training run.\n\n@param lossType lossType or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true, :doc "Type of loss function used during training run."}
+    [:string {:min 1, :gen/max 1}]]
    [:machineType
-    {:getter-doc
-       "The type of the machine used to deploy and serve the model.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The type of the machine used to deploy and serve the model.\n\n@param machineType machineType or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc "The type of the machine used to deploy and serve the model."}
+    [:string {:min 1, :gen/max 1}]]
    [:maxIterations
-    {:getter-doc
-       "The maximum number of iterations in training. Used only for iterative training algorithms.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The maximum number of iterations in training. Used only for iterative training algorithms.\n\n@param maxIterations maxIterations or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "The maximum number of iterations in training. Used only for iterative training algorithms."}
+    :i64]
    [:maxParallelTrials
-    {:getter-doc
-       "Maximum number of trials to run in parallel.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Maximum number of trials to run in parallel.\n\n@param maxParallelTrials maxParallelTrials or {@code null} for none",
-     :optional true} :i64]
+    {:optional true, :doc "Maximum number of trials to run in parallel."} :i64]
    [:maxReplicaCount
-    {:getter-doc
-       "The maximum number of machine replicas that will be deployed on an endpoint. The default value\nis equal to min_replica_count.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The maximum number of machine replicas that will be deployed on an endpoint. The default value\nis equal to min_replica_count.\n\n@param maxReplicaCount maxReplicaCount or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "The maximum number of machine replicas that will be deployed on an endpoint. The default value\nis equal to min_replica_count."}
+    :i64]
    [:maxTimeSeriesLength
-    {:getter-doc
-       "The maximum number of time points in a time series that can be used in modeling the trend\ncomponent of the time series. Don't use this option with the `timeSeriesLengthFraction` or\n`minTimeSeriesLength` options.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The maximum number of time points in a time series that can be used in modeling the trend\ncomponent of the time series. Don't use this option with the `timeSeriesLengthFraction` or\n`minTimeSeriesLength` options.\n\n@param maxTimeSeriesLength maxTimeSeriesLength or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "The maximum number of time points in a time series that can be used in modeling the trend\ncomponent of the time series. Don't use this option with the `timeSeriesLengthFraction` or\n`minTimeSeriesLength` options."}
+    :i64]
    [:maxTreeDepth
-    {:getter-doc
-       "Maximum depth of a tree for boosted tree models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Maximum depth of a tree for boosted tree models.\n\n@param maxTreeDepth maxTreeDepth or {@code null} for none",
-     :optional true} :i64]
+    {:optional true, :doc "Maximum depth of a tree for boosted tree models."}
+    :i64]
    [:minAprioriSupport
-    {:getter-doc
-       "The apriori support minimum. Applies to contribution analysis models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The apriori support minimum. Applies to contribution analysis models.\n\n@param minAprioriSupport minAprioriSupport or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "The apriori support minimum. Applies to contribution analysis models."}
+    :f64]
    [:minRelativeProgress
-    {:getter-doc
-       "When early_stop is true, stops training when accuracy improvement is less than\n'min_relative_progress'. Used only for iterative training algorithms.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "When early_stop is true, stops training when accuracy improvement is less than\n'min_relative_progress'. Used only for iterative training algorithms.\n\n@param minRelativeProgress minRelativeProgress or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "When early_stop is true, stops training when accuracy improvement is less than\n'min_relative_progress'. Used only for iterative training algorithms."}
+    :f64]
    [:minReplicaCount
-    {:getter-doc
-       "The minimum number of machine replicas that will be always deployed on an endpoint. This value\nmust be greater than or equal to 1. The default value is 1.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The minimum number of machine replicas that will be always deployed on an endpoint. This value\nmust be greater than or equal to 1. The default value is 1.\n\n@param minReplicaCount minReplicaCount or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "The minimum number of machine replicas that will be always deployed on an endpoint. This value\nmust be greater than or equal to 1. The default value is 1."}
+    :i64]
    [:minSplitLoss
-    {:getter-doc
-       "Minimum split loss for boosted tree models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Minimum split loss for boosted tree models.\n\n@param minSplitLoss minSplitLoss or {@code null} for none",
-     :optional true} :f64]
+    {:optional true, :doc "Minimum split loss for boosted tree models."} :f64]
    [:minTimeSeriesLength
-    {:getter-doc
-       "The minimum number of time points in a time series that are used in modeling the trend\ncomponent of the time series. If you use this option you must also set the\n`timeSeriesLengthFraction` option. This training option ensures that enough time points are\navailable when you use `timeSeriesLengthFraction` in trend modeling. This is particularly\nimportant when forecasting multiple time series in a single query using `timeSeriesIdColumn`.\nIf the total number of time points is less than the `minTimeSeriesLength` value, then the query\nuses all available time points.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The minimum number of time points in a time series that are used in modeling the trend\ncomponent of the time series. If you use this option you must also set the\n`timeSeriesLengthFraction` option. This training option ensures that enough time points are\navailable when you use `timeSeriesLengthFraction` in trend modeling. This is particularly\nimportant when forecasting multiple time series in a single query using `timeSeriesIdColumn`.\nIf the total number of time points is less than the `minTimeSeriesLength` value, then the query\nuses all available time points.\n\n@param minTimeSeriesLength minTimeSeriesLength or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "The minimum number of time points in a time series that are used in modeling the trend\ncomponent of the time series. If you use this option you must also set the\n`timeSeriesLengthFraction` option. This training option ensures that enough time points are\navailable when you use `timeSeriesLengthFraction` in trend modeling. This is particularly\nimportant when forecasting multiple time series in a single query using `timeSeriesIdColumn`.\nIf the total number of time points is less than the `minTimeSeriesLength` value, then the query\nuses all available time points."}
+    :i64]
    [:minTreeChildWeight
-    {:getter-doc
-       "Minimum sum of instance weight needed in a child for boosted tree models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Minimum sum of instance weight needed in a child for boosted tree models.\n\n@param minTreeChildWeight minTreeChildWeight or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "Minimum sum of instance weight needed in a child for boosted tree models."}
+    :i64]
    [:modelGardenModelName
-    {:getter-doc
-       "The name of a Vertex model garden publisher model. Format is\n`publishers/{publisher}/models/{model}@{optional_version_id}`.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The name of a Vertex model garden publisher model. Format is\n`publishers/{publisher}/models/{model}@{optional_version_id}`.\n\n@param modelGardenModelName modelGardenModelName or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
-   [:modelRegistry
-    {:getter-doc
-       "The model registry.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The model registry.\n\n@param modelRegistry modelRegistry or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The name of a Vertex model garden publisher model. Format is\n`publishers/{publisher}/models/{model}@{optional_version_id}`."}
+    [:string {:min 1, :gen/max 1}]]
+   [:modelRegistry {:optional true, :doc "The model registry."}
+    [:string {:min 1, :gen/max 1}]]
    [:modelUri
-    {:getter-doc
-       "Google Cloud Storage URI from which the model was imported. Only applicable for imported\nmodels.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Google Cloud Storage URI from which the model was imported. Only applicable for imported\nmodels.\n\n@param modelUri modelUri or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "Google Cloud Storage URI from which the model was imported. Only applicable for imported\nmodels."}
+    [:string {:min 1, :gen/max 1}]]
    [:nonSeasonalOrder
-    {:getter-doc
-       "A specification of the non-seasonal part of the ARIMA model: the three components (p, d, q) are\nthe AR order, the degree of differencing, and the MA order.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "A specification of the non-seasonal part of the ARIMA model: the three components (p, d, q) are\nthe AR order, the degree of differencing, and the MA order.\n\n@param nonSeasonalOrder nonSeasonalOrder or {@code null} for none",
-     :optional true} :gcp.api.services.bigquery.model/ArimaOrder]
+    {:optional true,
+     :doc
+       "A specification of the non-seasonal part of the ARIMA model: the three components (p, d, q) are\nthe AR order, the degree of differencing, and the MA order."}
+    :gcp.api.services.bigquery.model/ArimaOrder]
    [:numClusters
-    {:getter-doc
-       "Number of clusters for clustering models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Number of clusters for clustering models.\n\n@param numClusters numClusters or {@code null} for none",
-     :optional true} :i64]
+    {:optional true, :doc "Number of clusters for clustering models."} :i64]
    [:numFactors
-    {:getter-doc
-       "Num factors specified for matrix factorization models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Num factors specified for matrix factorization models.\n\n@param numFactors numFactors or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc "Num factors specified for matrix factorization models."} :i64]
    [:numParallelTree
-    {:getter-doc
-       "Number of parallel trees constructed during each iteration for boosted tree models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Number of parallel trees constructed during each iteration for boosted tree models.\n\n@param numParallelTree numParallelTree or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "Number of parallel trees constructed during each iteration for boosted tree models."}
+    :i64]
    [:numPrincipalComponents
-    {:getter-doc
-       "Number of principal components to keep in the PCA model. Must be <= the number of features.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Number of principal components to keep in the PCA model. Must be <= the number of features.\n\n@param numPrincipalComponents numPrincipalComponents or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "Number of principal components to keep in the PCA model. Must be <= the number of features."}
+    :i64]
    [:numTrials
-    {:getter-doc
-       "Number of trials to run this hyperparameter tuning job.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Number of trials to run this hyperparameter tuning job.\n\n@param numTrials numTrials or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc "Number of trials to run this hyperparameter tuning job."} :i64]
    [:optimizationStrategy
-    {:getter-doc
-       "Optimization strategy for training linear regression models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Optimization strategy for training linear regression models.\n\n@param optimizationStrategy optimizationStrategy or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc "Optimization strategy for training linear regression models."}
+    [:string {:min 1, :gen/max 1}]]
    [:optimizer
-    {:getter-doc
-       "Optimizer used for training the neural nets.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Optimizer used for training the neural nets.\n\n@param optimizer optimizer or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true, :doc "Optimizer used for training the neural nets."}
+    [:string {:min 1, :gen/max 1}]]
    [:pcaExplainedVarianceRatio
-    {:getter-doc
-       "The minimum ratio of cumulative explained variance that needs to be given by the PCA model.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The minimum ratio of cumulative explained variance that needs to be given by the PCA model.\n\n@param pcaExplainedVarianceRatio pcaExplainedVarianceRatio or {@code null} for none",
-     :optional true} :f64]
-   [:pcaSolver
-    {:getter-doc
-       "The solver for PCA.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The solver for PCA.\n\n@param pcaSolver pcaSolver or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The minimum ratio of cumulative explained variance that needs to be given by the PCA model."}
+    :f64]
+   [:pcaSolver {:optional true, :doc "The solver for PCA."}
+    [:string {:min 1, :gen/max 1}]]
    [:reservationAffinityKey
-    {:getter-doc
-       "Corresponds to the label key of a reservation resource used by Vertex AI. To target a\nSPECIFIC_RESERVATION by name, use `compute.googleapis.com/reservation-name` as the key and\nspecify the name of your reservation as its value.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Corresponds to the label key of a reservation resource used by Vertex AI. To target a\nSPECIFIC_RESERVATION by name, use `compute.googleapis.com/reservation-name` as the key and\nspecify the name of your reservation as its value.\n\n@param reservationAffinityKey reservationAffinityKey or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "Corresponds to the label key of a reservation resource used by Vertex AI. To target a\nSPECIFIC_RESERVATION by name, use `compute.googleapis.com/reservation-name` as the key and\nspecify the name of your reservation as its value."}
+    [:string {:min 1, :gen/max 1}]]
    [:reservationAffinityType
-    {:getter-doc
-       "Specifies the reservation affinity type used to configure a Vertex AI resource. The default\nvalue is `NO_RESERVATION`.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Specifies the reservation affinity type used to configure a Vertex AI resource. The default\nvalue is `NO_RESERVATION`.\n\n@param reservationAffinityType reservationAffinityType or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "Specifies the reservation affinity type used to configure a Vertex AI resource. The default\nvalue is `NO_RESERVATION`."}
+    [:string {:min 1, :gen/max 1}]]
    [:reservationAffinityValues
-    {:getter-doc
-       "Corresponds to the label values of a reservation resource used by Vertex AI. This must be the\nfull resource name of the reservation or reservation block.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Corresponds to the label values of a reservation resource used by Vertex AI. This must be the\nfull resource name of the reservation or reservation block.\n\n@param reservationAffinityValues reservationAffinityValues or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "Corresponds to the label values of a reservation resource used by Vertex AI. This must be the\nfull resource name of the reservation or reservation block."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:sampledShapleyNumPaths
-    {:getter-doc
-       "Number of paths for the sampled Shapley explain method.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Number of paths for the sampled Shapley explain method.\n\n@param sampledShapleyNumPaths sampledShapleyNumPaths or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc "Number of paths for the sampled Shapley explain method."} :i64]
    [:scaleFeatures
-    {:getter-doc
-       "If true, scale the feature values by dividing the feature standard deviation. Currently only\napply to PCA.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "If true, scale the feature values by dividing the feature standard deviation. Currently only\napply to PCA.\n\n@param scaleFeatures scaleFeatures or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc
+       "If true, scale the feature values by dividing the feature standard deviation. Currently only\napply to PCA."}
+    :boolean]
    [:standardizeFeatures
-    {:getter-doc
-       "Whether to standardize numerical features. Default to true.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Whether to standardize numerical features. Default to true.\n\n@param standardizeFeatures standardizeFeatures or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true,
+     :doc "Whether to standardize numerical features. Default to true."}
+    :boolean]
    [:subsample
-    {:getter-doc
-       "Subsample fraction of the training data to grow tree to prevent overfitting for boosted tree\nmodels.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Subsample fraction of the training data to grow tree to prevent overfitting for boosted tree\nmodels.\n\n@param subsample subsample or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "Subsample fraction of the training data to grow tree to prevent overfitting for boosted tree\nmodels."}
+    :f64]
    [:testColumn
-    {:getter-doc
-       "Name of the column used to determine the rows corresponding to control and test. Applies to\ncontribution analysis models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Name of the column used to determine the rows corresponding to control and test. Applies to\ncontribution analysis models.\n\n@param isTestColumn isTestColumn or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "Name of the column used to determine the rows corresponding to control and test. Applies to\ncontribution analysis models."}
+    [:string {:min 1, :gen/max 1}]]
    [:tfVersion
-    {:getter-doc
-       "Based on the selected TF version, the corresponding docker image is used to train external\nmodels.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Based on the selected TF version, the corresponding docker image is used to train external\nmodels.\n\n@param tfVersion tfVersion or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "Based on the selected TF version, the corresponding docker image is used to train external\nmodels."}
+    [:string {:min 1, :gen/max 1}]]
    [:timeSeriesDataColumn
-    {:getter-doc
-       "Column to be designated as time series data for ARIMA model.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Column to be designated as time series data for ARIMA model.\n\n@param timeSeriesDataColumn timeSeriesDataColumn or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc "Column to be designated as time series data for ARIMA model."}
+    [:string {:min 1, :gen/max 1}]]
    [:timeSeriesIdColumn
-    {:getter-doc
-       "The time series id column that was used during ARIMA model training.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The time series id column that was used during ARIMA model training.\n\n@param timeSeriesIdColumn timeSeriesIdColumn or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc
+       "The time series id column that was used during ARIMA model training."}
+    [:string {:min 1, :gen/max 1}]]
    [:timeSeriesIdColumns
-    {:getter-doc
-       "The time series id columns that were used during ARIMA model training.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The time series id columns that were used during ARIMA model training.\n\n@param timeSeriesIdColumns timeSeriesIdColumns or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "The time series id columns that were used during ARIMA model training."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:timeSeriesLengthFraction
-    {:getter-doc
-       "The fraction of the interpolated length of the time series that's used to model the time series\ntrend component. All of the time points of the time series are used to model the non-trend\ncomponent. This training option accelerates modeling training without sacrificing much\nforecasting accuracy. You can use this option with `minTimeSeriesLength` but not with\n`maxTimeSeriesLength`.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The fraction of the interpolated length of the time series that's used to model the time series\ntrend component. All of the time points of the time series are used to model the non-trend\ncomponent. This training option accelerates modeling training without sacrificing much\nforecasting accuracy. You can use this option with `minTimeSeriesLength` but not with\n`maxTimeSeriesLength`.\n\n@param timeSeriesLengthFraction timeSeriesLengthFraction or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "The fraction of the interpolated length of the time series that's used to model the time series\ntrend component. All of the time points of the time series are used to model the non-trend\ncomponent. This training option accelerates modeling training without sacrificing much\nforecasting accuracy. You can use this option with `minTimeSeriesLength` but not with\n`maxTimeSeriesLength`."}
+    :f64]
    [:timeSeriesTimestampColumn
-    {:getter-doc
-       "Column to be designated as time series timestamp for ARIMA model.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Column to be designated as time series timestamp for ARIMA model.\n\n@param timeSeriesTimestampColumn timeSeriesTimestampColumn or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc "Column to be designated as time series timestamp for ARIMA model."}
+    [:string {:min 1, :gen/max 1}]]
    [:treeMethod
-    {:getter-doc
-       "Tree construction algorithm for boosted tree models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Tree construction algorithm for boosted tree models.\n\n@param treeMethod treeMethod or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc "Tree construction algorithm for boosted tree models."}
+    [:string {:min 1, :gen/max 1}]]
    [:trendSmoothingWindowSize
-    {:getter-doc
-       "Smoothing window size for the trend component. When a positive value is specified, a center\nmoving average smoothing is applied on the history trend. When the smoothing window is out of\nthe boundary at the beginning or the end of the trend, the first element or the last element is\npadded to fill the smoothing window before the average is applied.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Smoothing window size for the trend component. When a positive value is specified, a center\nmoving average smoothing is applied on the history trend. When the smoothing window is out of\nthe boundary at the beginning or the end of the trend, the first element or the last element is\npadded to fill the smoothing window before the average is applied.\n\n@param trendSmoothingWindowSize trendSmoothingWindowSize or {@code null} for none",
-     :optional true} :i64]
+    {:optional true,
+     :doc
+       "Smoothing window size for the trend component. When a positive value is specified, a center\nmoving average smoothing is applied on the history trend. When the smoothing window is out of\nthe boundary at the beginning or the end of the trend, the first element or the last element is\npadded to fill the smoothing window before the average is applied."}
+    :i64]
    [:userColumn
-    {:getter-doc
-       "User column specified for matrix factorization models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "User column specified for matrix factorization models.\n\n@param userColumn userColumn or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]
+    {:optional true,
+     :doc "User column specified for matrix factorization models."}
+    [:string {:min 1, :gen/max 1}]]
    [:vertexAiModelVersionAliases
-    {:getter-doc
-       "The version aliases to apply in Vertex AI model registry. Always overwrite if the version\naliases exists in a existing model.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "The version aliases to apply in Vertex AI model registry. Always overwrite if the version\naliases exists in a existing model.\n\n@param vertexAiModelVersionAliases vertexAiModelVersionAliases or {@code null} for none",
-     :optional true}
+    {:optional true,
+     :doc
+       "The version aliases to apply in Vertex AI model registry. Always overwrite if the version\naliases exists in a existing model."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:walsAlpha
-    {:getter-doc
-       "Hyperparameter for matrix factoration when implicit feedback type is specified.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Hyperparameter for matrix factoration when implicit feedback type is specified.\n\n@param walsAlpha walsAlpha or {@code null} for none",
-     :optional true} :f64]
+    {:optional true,
+     :doc
+       "Hyperparameter for matrix factoration when implicit feedback type is specified."}
+    :f64]
    [:warmStart
-    {:getter-doc
-       "Whether to train a model from the last checkpoint.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Whether to train a model from the last checkpoint.\n\n@param warmStart warmStart or {@code null} for none",
-     :optional true} :boolean]
+    {:optional true, :doc "Whether to train a model from the last checkpoint."}
+    :boolean]
    [:xgboostVersion
-    {:getter-doc
-       "User-selected XGBoost versions for training of XGBoost models.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "User-selected XGBoost versions for training of XGBoost models.\n\n@param xgboostVersion xgboostVersion or {@code null} for none",
-     :optional true} [:string {:min 1, :gen/max 1}]]])
+    {:optional true,
+     :doc "User-selected XGBoost versions for training of XGBoost models."}
+    [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.api.services.bigquery.model.TrainingOptions"
                           {:gcp.api.services.bigquery.model/TrainingOptions

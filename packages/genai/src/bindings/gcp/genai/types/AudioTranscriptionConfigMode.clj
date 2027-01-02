@@ -4,13 +4,13 @@
    :file-git-sha "3344fa132e307d14b2078a8931096974db2c638c"
    :fqcn "com.google.genai.types.AudioTranscriptionConfigMode"
    :gcp.dev/certification
-     {:base-seed 1798637225297
+     {:base-seed 1798842844482
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225297 :standard 1798637225298 :stress 1798637225299}
+        {:smoke 1798842844482 :standard 1798842844483 :stress 1798842844484}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.300105217Z"}}
+      :timestamp "2027-01-01T22:34:04.485805670Z"}}
   (:refer-clojure :only [declare defn let when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AudioTranscriptionConfigMode

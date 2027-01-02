@@ -4,13 +4,13 @@
    :file-git-sha "e8471bfa0ce73328e0c3beb748d7335657814547"
    :fqcn "com.google.genai.types.ImageResponseFormat"
    :gcp.dev/certification
-     {:base-seed 1798637238188
+     {:base-seed 1798842859205
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238188 :standard 1798637238189 :stress 1798637238190}
+        {:smoke 1798842859205 :standard 1798842859206 :stress 1798842859207}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.194624138Z"}}
+      :timestamp "2027-01-01T22:34:19.212241668Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.AspectRatio :as AspectRatio]
             [gcp.genai.types.Delivery :as Delivery]
@@ -65,27 +65,23 @@
     :gcp/key :gcp.genai.types/ImageResponseFormat}
    [:aspectRatio
     {:optional true,
-     :getter-doc "Optional. The aspect ratio for the image output.",
-     :setter-doc
-       "Setter for aspectRatio.\n\n<p>aspectRatio: Optional. The aspect ratio for the image output."}
+     :doc
+       "Setter for aspectRatio.\n\naspectRatio: Optional. The aspect ratio for the image output."}
     :gcp.genai.types/AspectRatio]
    [:delivery
     {:optional true,
-     :getter-doc "Optional. Delivery mode for the generated content.",
-     :setter-doc
-       "Setter for delivery.\n\n<p>delivery: Optional. Delivery mode for the generated content."}
+     :doc
+       "Setter for delivery.\n\ndelivery: Optional. Delivery mode for the generated content."}
     :gcp.genai.types/Delivery]
    [:imageSize
     {:optional true,
-     :getter-doc "Optional. The size of the image output.",
-     :setter-doc
-       "Setter for imageSize.\n\n<p>imageSize: Optional. The size of the image output."}
+     :doc
+       "Setter for imageSize.\n\nimageSize: Optional. The size of the image output."}
     :gcp.genai.types/ImageSize]
    [:mimeType
     {:optional true,
-     :getter-doc "Optional. The MIME type of the image output.",
-     :setter-doc
-       "Setter for mimeType.\n\n<p>mimeType: Optional. The MIME type of the image output."}
+     :doc
+       "Setter for mimeType.\n\nmimeType: Optional. The MIME type of the image output."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.ImageResponseFormat"

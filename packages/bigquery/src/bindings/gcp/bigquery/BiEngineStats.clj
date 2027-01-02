@@ -5,13 +5,13 @@
    :file-git-sha "f4502aa716b19dd5836c19ac14e3167601e7f8a3"
    :fqcn "com.google.cloud.bigquery.BiEngineStats"
    :gcp.dev/certification
-     {:base-seed 1798637191118
+     {:base-seed 1798842813963
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637191118 :standard 1798637191119 :stress 1798637191120}
+        {:smoke 1798842813963 :standard 1798842813964 :stress 1798842813965}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:31.125040599Z"}}
+      :timestamp "2027-01-01T22:33:33.969902766Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let mapv not= seq some->> some?
                    when])
@@ -55,17 +55,13 @@
     :gcp/key :gcp.bigquery/BiEngineStats}
    [:biEngineMode
     {:optional true,
-     :getter-doc
-       "Specifies which mode of BI Engine acceleration was performed (if any).\n\n@return value or {@code null} for none",
-     :setter-doc
-       "Specifies which mode of BI Engine acceleration was performed (if any).\n\n@param biEngineMode biEngineMode or {@code null} for none"}
+     :doc
+       "Specifies which mode of BI Engine acceleration was performed (if any)."}
     [:string {:min 1, :gen/max 1}]]
    [:biEngineReasons
     {:optional true,
-     :getter-doc
-       "In case of DISABLED or PARTIAL bi_engine_mode, these contain the explanatory reasons as to why\nBI Engine could not accelerate. In case the full query was accelerated, this field is not\npopulated.\n\n@return value or {@code null} for none",
-     :setter-doc
-       "In case of DISABLED or PARTIAL bi_engine_mode, these contain the explanatory reasons as to\nwhy BI Engine could not accelerate. In case the full query was accelerated, this field is not\npopulated.\n\n@param biEngineReasons biEngineReasons or {@code null} for none"}
+     :doc
+       "In case of DISABLED or PARTIAL bi_engine_mode, these contain the explanatory reasons as to why\nBI Engine could not accelerate. In case the full query was accelerated, this field is not\npopulated."}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/BiEngineReason]]])
 
 (global/include-registry! "gcp.bigquery.BiEngineStats"

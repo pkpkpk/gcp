@@ -4,13 +4,13 @@
    :file-git-sha "c8eba8d58e3c973f67345c2eb31563b5c5a87f0c"
    :fqcn "com.google.genai.types.LiveConnectConfig"
    :gcp.dev/certification
-     {:base-seed 1798637239439
+     {:base-seed 1798842860834
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637239439 :standard 1798637239440 :stress 1798637239441}
+        {:smoke 1798842860834 :standard 1798842860835 :stress 1798842860836}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:19.873114281Z"}}
+      :timestamp "2027-01-01T22:34:21.322550877Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn float fn get int let mapv seq
                    simple-keyword? some? when])
@@ -227,167 +227,124 @@
     :gcp/key :gcp.genai.types/LiveConnectConfig}
    [:avatarConfig
     {:optional true,
-     :getter-doc "Configures the avatar model behavior.",
-     :setter-doc
-       "Setter for avatarConfig.\n\n<p>avatarConfig: Configures the avatar model behavior."}
+     :doc
+       "Setter for avatarConfig.\n\navatarConfig: Configures the avatar model behavior."}
     :gcp.genai.types/AvatarConfig]
    [:contextWindowCompression
     {:optional true,
-     :getter-doc
-       "Configures context window compression mechanism.\n\n<p>If included, server will compress context window to fit into given length.",
-     :setter-doc
-       "Setter for contextWindowCompression.\n\n<p>contextWindowCompression: Configures context window compression mechanism.\n\n<p>If included, server will compress context window to fit into given length."}
+     :doc
+       "Setter for contextWindowCompression.\n\ncontextWindowCompression: Configures context window compression mechanism.\n\nIf included, server will compress context window to fit into given length."}
     :gcp.genai.types/ContextWindowCompressionConfig]
    [:enableAffectiveDialog
     {:optional true,
-     :getter-doc
-       "If enabled, the model will detect emotions and adapt its responses accordingly.",
-     :setter-doc
-       "Setter for enableAffectiveDialog.\n\n<p>enableAffectiveDialog: If enabled, the model will detect emotions and adapt its responses\naccordingly."}
+     :doc
+       "Setter for enableAffectiveDialog.\n\nenableAffectiveDialog: If enabled, the model will detect emotions and adapt its responses\naccordingly."}
     :boolean]
    [:explicitVadSignal
     {:optional true,
-     :getter-doc
-       "Configures the explicit VAD signal. If enabled, the client will send vad_signal to indicate the\nstart and end of speech. This allows the server to process the audio more efficiently.",
-     :setter-doc
-       "Setter for explicitVadSignal.\n\n<p>explicitVadSignal: Configures the explicit VAD signal. If enabled, the client will send\nvad_signal to indicate the start and end of speech. This allows the server to process the\naudio more efficiently."}
+     :doc
+       "Setter for explicitVadSignal.\n\nexplicitVadSignal: Configures the explicit VAD signal. If enabled, the client will send\nvad_signal to indicate the start and end of speech. This allows the server to process the\naudio more efficiently."}
     :boolean]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]
    [:inputAudioTranscription
     {:optional true,
-     :getter-doc
-       "The transcription of the input aligns with the input audio language.",
-     :setter-doc
-       "Setter for inputAudioTranscription.\n\n<p>inputAudioTranscription: The transcription of the input aligns with the input audio\nlanguage."}
+     :doc
+       "Setter for inputAudioTranscription.\n\ninputAudioTranscription: The transcription of the input aligns with the input audio\nlanguage."}
     :gcp.genai.types/AudioTranscriptionConfig]
    [:labels
     {:optional true,
-     :getter-doc
-       "Labels with user-defined metadata for the session. In Gemini platform, they are used for\nbilling and reporting.",
-     :setter-doc
-       "Setter for labels.\n\n<p>labels: Labels with user-defined metadata for the session. In Gemini platform, they are\nused for billing and reporting."}
+     :doc
+       "Setter for labels.\n\nlabels: Labels with user-defined metadata for the session. In Gemini platform, they are\nused for billing and reporting."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:maxOutputTokens
     {:optional true,
-     :getter-doc
-       "Maximum number of tokens that can be generated in the response.",
-     :setter-doc
-       "Setter for maxOutputTokens.\n\n<p>maxOutputTokens: Maximum number of tokens that can be generated in the response."}
+     :doc
+       "Setter for maxOutputTokens.\n\nmaxOutputTokens: Maximum number of tokens that can be generated in the response."}
     :i32]
    [:mediaResolution
     {:optional true,
-     :getter-doc "If specified, the media resolution specified will be used.",
-     :setter-doc
-       "Setter for mediaResolution.\n\n<p>mediaResolution: If specified, the media resolution specified will be used."}
+     :doc
+       "Setter for mediaResolution.\n\nmediaResolution: If specified, the media resolution specified will be used."}
     :gcp.genai.types/MediaResolution]
    [:outputAudioTranscription
     {:optional true,
-     :getter-doc
-       "The transcription of the output aligns with the language code specified for the output audio.",
-     :setter-doc
-       "Setter for outputAudioTranscription.\n\n<p>outputAudioTranscription: The transcription of the output aligns with the language code\nspecified for the output audio."}
+     :doc
+       "Setter for outputAudioTranscription.\n\noutputAudioTranscription: The transcription of the output aligns with the language code\nspecified for the output audio."}
     :gcp.genai.types/AudioTranscriptionConfig]
    [:proactivity
     {:optional true,
-     :getter-doc
-       "Configures the proactivity of the model. This allows the model to respond proactively to the\ninput and to ignore irrelevant input.",
-     :setter-doc
-       "Setter for proactivity.\n\n<p>proactivity: Configures the proactivity of the model. This allows the model to respond\nproactively to the input and to ignore irrelevant input."}
+     :doc
+       "Setter for proactivity.\n\nproactivity: Configures the proactivity of the model. This allows the model to respond\nproactively to the input and to ignore irrelevant input."}
     :gcp.genai.types/ProactivityConfig]
    [:realtimeInputConfig
     {:optional true,
-     :getter-doc
-       "Configures the realtime input behavior in BidiGenerateContent.",
-     :setter-doc
-       "Setter for realtimeInputConfig.\n\n<p>realtimeInputConfig: Configures the realtime input behavior in BidiGenerateContent."}
+     :doc
+       "Setter for realtimeInputConfig.\n\nrealtimeInputConfig: Configures the realtime input behavior in BidiGenerateContent."}
     :gcp.genai.types/RealtimeInputConfig]
    [:responseModalities
     {:optional true,
-     :getter-doc
-       "The requested modalities of the response. Represents the set of modalities that the model can\nreturn. Defaults to AUDIO if not specified.",
-     :setter-doc
-       "Setter for responseModalities.\n\n<p>responseModalities: The requested modalities of the response. Represents the set of\nmodalities that the model can return. Defaults to AUDIO if not specified."}
+     :doc
+       "Setter for responseModalities.\n\nresponseModalities: The requested modalities of the response. Represents the set of\nmodalities that the model can return. Defaults to AUDIO if not specified."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/Modality]]
    [:safetySettings
     {:optional true,
-     :getter-doc
-       "Safety settings in the request to block unsafe content in the response.",
-     :setter-doc
-       "Setter for safetySettings.\n\n<p>safetySettings: Safety settings in the request to block unsafe content in the response."}
+     :doc
+       "Setter for safetySettings.\n\nsafetySettings: Safety settings in the request to block unsafe content in the response."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/SafetySetting]]
    [:seed
     {:optional true,
-     :getter-doc
-       "When ``seed`` is fixed to a specific number, the model makes a best effort to provide the same\nresponse for repeated requests. By default, a random number is used.",
-     :setter-doc
-       "Setter for seed.\n\n<p>seed: When ``seed`` is fixed to a specific number, the model makes a best effort to\nprovide the same response for repeated requests. By default, a random number is used."}
+     :doc
+       "Setter for seed.\n\nseed: When ``seed`` is fixed to a specific number, the model makes a best effort to\nprovide the same response for repeated requests. By default, a random number is used."}
     :i32]
    [:sessionResumption
     {:optional true,
-     :getter-doc
-       "Configures session resumption mechanism.\n\n<p>If included the server will send SessionResumptionUpdate messages.",
-     :setter-doc
-       "Setter for sessionResumption.\n\n<p>sessionResumption: Configures session resumption mechanism.\n\n<p>If included the server will send SessionResumptionUpdate messages."}
+     :doc
+       "Setter for sessionResumption.\n\nsessionResumption: Configures session resumption mechanism.\n\nIf included the server will send SessionResumptionUpdate messages."}
     :gcp.genai.types/SessionResumptionConfig]
    [:speechConfig
     {:optional true,
-     :getter-doc "The speech generation configuration.",
-     :setter-doc
-       "Setter for speechConfig.\n\n<p>speechConfig: The speech generation configuration."}
+     :doc
+       "Setter for speechConfig.\n\nspeechConfig: The speech generation configuration."}
     :gcp.genai.types/SpeechConfig]
    [:systemInstruction
     {:optional true,
-     :getter-doc
-       "The user provided system instructions for the model. Note: only text should be used in parts\nand content in each part will be in a separate paragraph.",
-     :setter-doc
-       "Setter for systemInstruction.\n\n<p>systemInstruction: The user provided system instructions for the model. Note: only text\nshould be used in parts and content in each part will be in a separate paragraph."}
+     :doc
+       "Setter for systemInstruction.\n\nsystemInstruction: The user provided system instructions for the model. Note: only text\nshould be used in parts and content in each part will be in a separate paragraph."}
     :gcp.genai.types/Content]
    [:temperature
     {:optional true,
-     :getter-doc
-       "Value that controls the degree of randomness in token selection. Lower temperatures are good\nfor prompts that require a less open-ended or creative response, while higher temperatures can\nlead to more diverse or creative results.",
-     :setter-doc
-       "Setter for temperature.\n\n<p>temperature: Value that controls the degree of randomness in token selection. Lower\ntemperatures are good for prompts that require a less open-ended or creative response, while\nhigher temperatures can lead to more diverse or creative results."}
+     :doc
+       "Setter for temperature.\n\ntemperature: Value that controls the degree of randomness in token selection. Lower\ntemperatures are good for prompts that require a less open-ended or creative response, while\nhigher temperatures can lead to more diverse or creative results."}
     :f32]
    [:thinkingConfig
     {:optional true,
-     :getter-doc
-       "Config for thinking features. An error will be returned if this field is set for models that\ndon't support thinking.",
-     :setter-doc
-       "Setter for thinkingConfig.\n\n<p>thinkingConfig: Config for thinking features. An error will be returned if this field is\nset for models that don't support thinking."}
+     :doc
+       "Setter for thinkingConfig.\n\nthinkingConfig: Config for thinking features. An error will be returned if this field is\nset for models that don't support thinking."}
     :gcp.genai.types/ThinkingConfig]
    [:tools
     {:optional true,
-     :getter-doc
-       "A list of `Tools` the model may use to generate the next response.\n\n<p>A `Tool` is a piece of code that enables the system to interact with external systems to\nperform an action, or set of actions, outside of knowledge and scope of the model.",
-     :setter-doc
-       "Setter for tools.\n\n<p>tools: A list of `Tools` the model may use to generate the next response.\n\n<p>A `Tool` is a piece of code that enables the system to interact with external systems to\nperform an action, or set of actions, outside of knowledge and scope of the model."}
+     :doc
+       "Setter for tools.\n\ntools: A list of `Tools` the model may use to generate the next response.\n\nA `Tool` is a piece of code that enables the system to interact with external systems to\nperform an action, or set of actions, outside of knowledge and scope of the model."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/Tool]]
    [:topK
     {:optional true,
-     :getter-doc
-       "For each token selection step, the ``top_k`` tokens with the highest probabilities are sampled.\nThen tokens are further filtered based on ``top_p`` with the final token selected using\ntemperature sampling. Use a lower number for less random responses and a higher number for more\nrandom responses.",
-     :setter-doc
-       "Setter for topK.\n\n<p>topK: For each token selection step, the ``top_k`` tokens with the highest probabilities\nare sampled. Then tokens are further filtered based on ``top_p`` with the final token\nselected using temperature sampling. Use a lower number for less random responses and a\nhigher number for more random responses."}
+     :doc
+       "Setter for topK.\n\ntopK: For each token selection step, the ``top_k`` tokens with the highest probabilities\nare sampled. Then tokens are further filtered based on ``top_p`` with the final token\nselected using temperature sampling. Use a lower number for less random responses and a\nhigher number for more random responses."}
     :f32]
    [:topP
     {:optional true,
-     :getter-doc
-       "Tokens are selected from the most to least probable until the sum of their probabilities equals\nthis value. Use a lower value for less random responses and a higher value for more random\nresponses.",
-     :setter-doc
-       "Setter for topP.\n\n<p>topP: Tokens are selected from the most to least probable until the sum of their\nprobabilities equals this value. Use a lower value for less random responses and a higher\nvalue for more random responses."}
+     :doc
+       "Setter for topP.\n\ntopP: Tokens are selected from the most to least probable until the sum of their\nprobabilities equals this value. Use a lower value for less random responses and a higher\nvalue for more random responses."}
     :f32]
    [:translationConfig
     {:optional true,
-     :getter-doc "Config for translation.",
-     :setter-doc
-       "Setter for translationConfig.\n\n<p>translationConfig: Config for translation."}
+     :doc
+       "Setter for translationConfig.\n\ntranslationConfig: Config for translation."}
     :gcp.genai.types/TranslationConfig]])
 
 (global/include-registry! "gcp.genai.types.LiveConnectConfig"

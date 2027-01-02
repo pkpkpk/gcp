@@ -4,13 +4,13 @@
    :file-git-sha "d4b0867de323902cad5e8c7e4085a937f6c4aa25"
    :fqcn "com.google.genai.types.FunctionCallingConfig"
    :gcp.dev/certification
-     {:base-seed 1798637224026
+     {:base-seed 1798842842900
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637224026 :standard 1798637224027 :stress 1798637224028}
+        {:smoke 1798842842900 :standard 1798842842901 :stress 1798842842902}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:04.032508330Z"}}
+      :timestamp "2027-01-01T22:34:02.907742757Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.genai.types.FunctionCallingConfigMode :as
              FunctionCallingConfigMode]
@@ -60,23 +60,17 @@
     :gcp/key :gcp.genai.types/FunctionCallingConfig}
    [:allowedFunctionNames
     {:optional true,
-     :getter-doc
-       "Optional. Function names to call. Only set when the Mode is ANY. Function names should match\nFunctionDeclaration.name. With mode set to ANY, model will predict a function call from the set\nof function names provided.",
-     :setter-doc
-       "Setter for allowedFunctionNames.\n\n<p>allowedFunctionNames: Optional. Function names to call. Only set when the Mode is ANY.\nFunction names should match FunctionDeclaration.name. With mode set to ANY, model will\npredict a function call from the set of function names provided."}
+     :doc
+       "Setter for allowedFunctionNames.\n\nallowedFunctionNames: Optional. Function names to call. Only set when the Mode is ANY.\nFunction names should match FunctionDeclaration.name. With mode set to ANY, model will\npredict a function call from the set of function names provided."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:mode
     {:optional true,
-     :getter-doc "Optional. Function calling mode.",
-     :setter-doc
-       "Setter for mode.\n\n<p>mode: Optional. Function calling mode."}
+     :doc "Setter for mode.\n\nmode: Optional. Function calling mode."}
     :gcp.genai.types/FunctionCallingConfigMode]
    [:streamFunctionCallArguments
     {:optional true,
-     :getter-doc
-       "Optional. When set to true, arguments of a single function call will be streamed out in\nmultiple parts/contents/responses. Partial parameter results will be returned in the\n`FunctionCall.partial_args` field. This field is not supported in Gemini API.",
-     :setter-doc
-       "Setter for streamFunctionCallArguments.\n\n<p>streamFunctionCallArguments: Optional. When set to true, arguments of a single function\ncall will be streamed out in multiple parts/contents/responses. Partial parameter results\nwill be returned in the `FunctionCall.partial_args` field. This field is not supported in\nGemini API."}
+     :doc
+       "Setter for streamFunctionCallArguments.\n\nstreamFunctionCallArguments: Optional. When set to true, arguments of a single function\ncall will be streamed out in multiple parts/contents/responses. Partial parameter results\nwill be returned in the `FunctionCall.partial_args` field. This field is not supported in\nGemini API."}
     :boolean]])
 
 (global/include-registry! "gcp.genai.types.FunctionCallingConfig"

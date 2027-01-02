@@ -5,13 +5,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.AudioMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637220726
+     {:base-seed 1798842838755
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637220726 :standard 1798637220727 :stress 1798637220728}
+        {:smoke 1798842838755 :standard 1798842838756 :stress 1798842838757}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:00.750575353Z"}}
+      :timestamp "2027-01-01T22:33:58.782827236Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.global :as global])
   (:import [com.google.genai.types AudioMetadata AudioMetadata$Builder]))
@@ -52,17 +52,13 @@
     :gcp/key :gcp.genai.types/AudioMetadata}
    [:endOffset
     {:optional true,
-     :getter-doc
-       "Optional. The end offset of the audio, relative to the start of the audio stream.",
-     :setter-doc
-       "Setter for endOffset.\n\n<p>endOffset: Optional. The end offset of the audio, relative to the start of the audio\nstream."}
+     :doc
+       "Setter for endOffset.\n\nendOffset: Optional. The end offset of the audio, relative to the start of the audio\nstream."}
     :Duration]
    [:startOffset
     {:optional true,
-     :getter-doc
-       "Optional. The start offset of the audio, relative to the start of the audio stream.",
-     :setter-doc
-       "Setter for startOffset.\n\n<p>startOffset: Optional. The start offset of the audio, relative to the start of the audio\nstream."}
+     :doc
+       "Setter for startOffset.\n\nstartOffset: Optional. The start offset of the audio, relative to the start of the audio\nstream."}
     :Duration]])
 
 (global/include-registry! "gcp.genai.types.AudioMetadata"

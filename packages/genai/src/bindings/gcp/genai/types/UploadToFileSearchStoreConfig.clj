@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.UploadToFileSearchStoreConfig"
    :gcp.dev/certification
-     {:base-seed 1798637247075
+     {:base-seed 1798842869673
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637247075 :standard 1798637247076 :stress 1798637247077}
+        {:smoke 1798842869673 :standard 1798842869674 :stress 1798842869675}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:27.108551695Z"}}
+      :timestamp "2027-01-01T22:34:29.709849724Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.ChunkingConfig :as ChunkingConfig]
             [gcp.genai.types.CustomMetadata :as CustomMetadata]
@@ -82,42 +82,33 @@
     :gcp/key :gcp.genai.types/UploadToFileSearchStoreConfig}
    [:chunkingConfig
     {:optional true,
-     :getter-doc "Config for telling the service how to chunk the file.",
-     :setter-doc
-       "Setter for chunkingConfig.\n\n<p>chunkingConfig: Config for telling the service how to chunk the file."}
+     :doc
+       "Setter for chunkingConfig.\n\nchunkingConfig: Config for telling the service how to chunk the file."}
     :gcp.genai.types/ChunkingConfig]
    [:customMetadata
     {:optional true,
-     :getter-doc
-       "User provided custom metadata stored as key-value pairs used for querying.",
-     :setter-doc
-       "Setter for customMetadata.\n\n<p>customMetadata: User provided custom metadata stored as key-value pairs used for querying."}
+     :doc
+       "Setter for customMetadata.\n\ncustomMetadata: User provided custom metadata stored as key-value pairs used for querying."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/CustomMetadata]]
    [:displayName
     {:optional true,
-     :getter-doc "Display name of the created document.",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: Display name of the created document."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: Display name of the created document."}
     [:string {:min 1, :gen/max 1}]]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]
    [:mimeType
     {:optional true,
-     :getter-doc
-       "MIME type of the file to be uploaded. If not provided, it will be inferred from the file\nextension.",
-     :setter-doc
-       "Setter for mimeType.\n\n<p>mimeType: MIME type of the file to be uploaded. If not provided, it will be inferred from\nthe file extension."}
+     :doc
+       "Setter for mimeType.\n\nmimeType: MIME type of the file to be uploaded. If not provided, it will be inferred from\nthe file extension."}
     [:string {:min 1, :gen/max 1}]]
    [:shouldReturnHttpResponse
     {:optional true,
-     :getter-doc
-       "If true, the raw HTTP response will be returned in the 'sdk_http_response' field.",
-     :setter-doc
-       "Setter for shouldReturnHttpResponse.\n\n<p>shouldReturnHttpResponse: If true, the raw HTTP response will be returned in the\n'sdk_http_response' field."}
+     :doc
+       "Setter for shouldReturnHttpResponse.\n\nshouldReturnHttpResponse: If true, the raw HTTP response will be returned in the\n'sdk_http_response' field."}
     :boolean]])
 
 (global/include-registry! "gcp.genai.types.UploadToFileSearchStoreConfig"

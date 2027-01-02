@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub.v1.PublishRequest
   {:doc
-     "<pre>\nRequest for the Publish method.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.PublishRequest}"
+     "Request for the Publish method.\n\nProtobuf type `google.pubsub.v1.PublishRequest`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.pubsub.v1.PublishRequest"
    :gcp.dev/certification
-     {:base-seed 1798637204046
+     {:base-seed 1798842879609
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798637204046 :standard 1798637204047 :stress 1798637204048}
+        {:smoke 1798842879609 :standard 1798842879610 :stress 1798842879611}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:44.076446368Z"}}
+      :timestamp "2027-01-01T22:34:39.638818817Z"}}
   (:refer-clojure :only [cond-> declare defn get let mapv seq some? when])
   (:require [gcp.global :as global]
             [gcp.pubsub.v1.PubsubMessage :as PubsubMessage])
@@ -42,20 +42,16 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRequest for the Publish method.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.PublishRequest}",
+      "Request for the Publish method.\n\nProtobuf type `google.pubsub.v1.PublishRequest`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.pubsub.v1/PublishRequest}
    [:messages
-    {:getter-doc
-       "<pre>\nRequired. The messages to publish.\n</pre>\n\n<code>\nrepeated .google.pubsub.v1.PubsubMessage messages = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>",
-     :setter-doc
-       "<pre>\nRequired. The messages to publish.\n</pre>\n\n<code>\nrepeated .google.pubsub.v1.PubsubMessage messages = 2 [(.google.api.field_behavior) = REQUIRED];\n</code>"}
+    {:doc
+       "Required. The messages to publish.\n\n`repeated .google.pubsub.v1.PubsubMessage messages = 2 [(.google.api.field_behavior) = REQUIRED];`"}
     [:sequential {:min 1, :gen/max 2} :gcp.pubsub.v1/PubsubMessage]]
    [:topic
-    {:getter-doc
-       "<pre>\nRequired. The messages in the request will be published on this topic.\nFormat is `projects/{project}/topics/{topic}`.\n</pre>\n\n<code>\nstring topic = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The topic.",
-     :setter-doc
-       "<pre>\nRequired. The messages in the request will be published on this topic.\nFormat is `projects/{project}/topics/{topic}`.\n</pre>\n\n<code>\nstring topic = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }\n</code>\n\n@param value The topic to set.\n@return This builder for chaining."}
+    {:doc
+       "Required. The messages in the request will be published on this topic.\nFormat is `projects/{project}/topics/{topic}`.\n\n`string topic = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.pubsub.v1.PublishRequest"

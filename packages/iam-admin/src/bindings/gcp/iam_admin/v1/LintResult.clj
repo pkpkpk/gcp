@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.iam-admin.v1.LintResult
   {:doc
-     "<pre>\nStructured response of a single validation unit.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.LintResult}"
+     "Structured response of a single validation unit.\n\nProtobuf type `google.iam.admin.v1.LintResult`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.iam.admin.v1.LintResult"
    :gcp.dev/certification
-     {:base-seed 1798637256305
+     {:base-seed 1798842870660
       :manifest "2a9bb576-5efb-5b55-adde-8f7adcc93a2f"
       :passed-stages
-        {:smoke 1798637256305 :standard 1798637256306 :stress 1798637256307}
+        {:smoke 1798842870660 :standard 1798842870661 :stress 1798842870662}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:36.311596079Z"}}
+      :timestamp "2027-01-01T22:34:30.667064725Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let not= some->> some?
                    when])
@@ -30,7 +30,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nPossible Level values of a validation unit corresponding to its domain\nof discourse.\n</pre>\n\nProtobuf enum {@code google.iam.admin.v1.LintResult.Level}",
+      "Possible Level values of a validation unit corresponding to its domain\nof discourse.\n\nProtobuf enum `google.iam.admin.v1.LintResult.Level`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.iam-admin.v1/LintResult.Level} "LEVEL_UNSPECIFIED"
    "CONDITION"])
@@ -39,7 +39,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nPossible Severity values of an issued result.\n</pre>\n\nProtobuf enum {@code google.iam.admin.v1.LintResult.Severity}",
+      "Possible Severity values of an issued result.\n\nProtobuf enum `google.iam.admin.v1.LintResult.Severity`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.iam-admin.v1/LintResult.Severity} "SEVERITY_UNSPECIFIED"
    "ERROR" "WARNING" "NOTICE" "INFO" "DEPRECATED"])
@@ -86,51 +86,39 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nStructured response of a single validation unit.\n</pre>\n\nProtobuf type {@code google.iam.admin.v1.LintResult}",
+      "Structured response of a single validation unit.\n\nProtobuf type `google.iam.admin.v1.LintResult`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.iam-admin.v1/LintResult}
    [:debugMessage
     {:optional true,
-     :getter-doc
-       "<pre>\nHuman readable debug message associated with the issue.\n</pre>\n\n<code>string debug_message = 7;</code>\n\n@return The debugMessage.",
-     :setter-doc
-       "<pre>\nHuman readable debug message associated with the issue.\n</pre>\n\n<code>string debug_message = 7;</code>\n\n@param value The debugMessage to set.\n@return This builder for chaining."}
+     :doc
+       "Human readable debug message associated with the issue.\n\n`string debug_message = 7;`"}
     [:string {:min 1, :gen/max 1}]]
    [:fieldName
     {:optional true,
-     :getter-doc
-       "<pre>\nThe name of the field for which this lint result is about.\n\nFor nested messages `field_name` consists of names of the embedded fields\nseparated by period character. The top-level qualifier is the input object\nto lint in the request. For example, the `field_name` value\n`condition.expression` identifies a lint result for the `expression` field\nof the provided condition.\n</pre>\n\n<code>string field_name = 5;</code>\n\n@return The fieldName.",
-     :setter-doc
-       "<pre>\nThe name of the field for which this lint result is about.\n\nFor nested messages `field_name` consists of names of the embedded fields\nseparated by period character. The top-level qualifier is the input object\nto lint in the request. For example, the `field_name` value\n`condition.expression` identifies a lint result for the `expression` field\nof the provided condition.\n</pre>\n\n<code>string field_name = 5;</code>\n\n@param value The fieldName to set.\n@return This builder for chaining."}
+     :doc
+       "The name of the field for which this lint result is about.\n\nFor nested messages `field_name` consists of names of the embedded fields\nseparated by period character. The top-level qualifier is the input object\nto lint in the request. For example, the `field_name` value\n`condition.expression` identifies a lint result for the `expression` field\nof the provided condition.\n\n`string field_name = 5;`"}
     [:string {:min 1, :gen/max 1}]]
    [:level
     {:optional true,
-     :getter-doc
-       "<pre>\nThe validation unit level.\n</pre>\n\n<code>.google.iam.admin.v1.LintResult.Level level = 1;</code>\n\n@return The level.",
-     :setter-doc
-       "<pre>\nThe validation unit level.\n</pre>\n\n<code>.google.iam.admin.v1.LintResult.Level level = 1;</code>\n\n@param value The level to set.\n@return This builder for chaining."}
+     :doc
+       "The validation unit level.\n\n`.google.iam.admin.v1.LintResult.Level level = 1;`"}
     [:enum {:closed true} "LEVEL_UNSPECIFIED" "CONDITION"]]
    [:locationOffset
     {:optional true,
-     :getter-doc
-       "<pre>\n0-based character position of problematic construct within the object\nidentified by `field_name`. Currently, this is populated only for condition\nexpression.\n</pre>\n\n<code>int32 location_offset = 6;</code>\n\n@return The locationOffset.",
-     :setter-doc
-       "<pre>\n0-based character position of problematic construct within the object\nidentified by `field_name`. Currently, this is populated only for condition\nexpression.\n</pre>\n\n<code>int32 location_offset = 6;</code>\n\n@param value The locationOffset to set.\n@return This builder for chaining."}
+     :doc
+       "0-based character position of problematic construct within the object\nidentified by `field_name`. Currently, this is populated only for condition\nexpression.\n\n`int32 location_offset = 6;`"}
     :i32]
    [:severity
     {:optional true,
-     :getter-doc
-       "<pre>\nThe validation unit severity.\n</pre>\n\n<code>.google.iam.admin.v1.LintResult.Severity severity = 3;</code>\n\n@return The severity.",
-     :setter-doc
-       "<pre>\nThe validation unit severity.\n</pre>\n\n<code>.google.iam.admin.v1.LintResult.Severity severity = 3;</code>\n\n@param value The severity to set.\n@return This builder for chaining."}
+     :doc
+       "The validation unit severity.\n\n`.google.iam.admin.v1.LintResult.Severity severity = 3;`"}
     [:enum {:closed true} "SEVERITY_UNSPECIFIED" "ERROR" "WARNING" "NOTICE"
      "INFO" "DEPRECATED"]]
    [:validationUnitName
     {:optional true,
-     :getter-doc
-       "<pre>\nThe validation unit name, for instance\n\"lintValidationUnits/ConditionComplexityCheck\".\n</pre>\n\n<code>string validation_unit_name = 2;</code>\n\n@return The validationUnitName.",
-     :setter-doc
-       "<pre>\nThe validation unit name, for instance\n\"lintValidationUnits/ConditionComplexityCheck\".\n</pre>\n\n<code>string validation_unit_name = 2;</code>\n\n@param value The validationUnitName to set.\n@return This builder for chaining."}
+     :doc
+       "The validation unit name, for instance\n\"lintValidationUnits/ConditionComplexityCheck\".\n\n`string validation_unit_name = 2;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.iam-admin.v1.LintResult"

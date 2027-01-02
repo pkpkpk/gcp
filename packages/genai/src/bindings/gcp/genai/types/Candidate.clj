@@ -4,13 +4,13 @@
    :file-git-sha "f06f3711abbc755371efb10e2e0801dd675b8e28"
    :fqcn "com.google.genai.types.Candidate"
    :gcp.dev/certification
-     {:base-seed 1798637230808
+     {:base-seed 1798842851338
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637230808 :standard 1798637230809 :stress 1798637230810}
+        {:smoke 1798842851338 :standard 1798842851339 :stress 1798842851340}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:11.164225980Z"}}
+      :timestamp "2027-01-01T22:34:11.708811038Z"}}
   (:refer-clojure :only
                   [assoc byte-array cond-> declare defn double get int let mapv
                    seq some? when])
@@ -127,85 +127,63 @@
     :gcp/key :gcp.genai.types/Candidate}
    [:avgLogprobs
     {:optional true,
-     :getter-doc
-       "Output only. The average log probability of the tokens in this candidate. This is a\nlength-normalized score that can be used to compare the quality of candidates of different\nlengths. A higher average log probability suggests a more confident and coherent response.",
-     :setter-doc
-       "Setter for avgLogprobs.\n\n<p>avgLogprobs: Output only. The average log probability of the tokens in this candidate.\nThis is a length-normalized score that can be used to compare the quality of candidates of\ndifferent lengths. A higher average log probability suggests a more confident and coherent\nresponse."}
+     :doc
+       "Setter for avgLogprobs.\n\navgLogprobs: Output only. The average log probability of the tokens in this candidate.\nThis is a length-normalized score that can be used to compare the quality of candidates of\ndifferent lengths. A higher average log probability suggests a more confident and coherent\nresponse."}
     :f64]
    [:citationMetadata
     {:optional true,
-     :getter-doc "Source attribution of the generated content.",
-     :setter-doc
-       "Setter for citationMetadata.\n\n<p>citationMetadata: Source attribution of the generated content."}
+     :doc
+       "Setter for citationMetadata.\n\ncitationMetadata: Source attribution of the generated content."}
     :gcp.genai.types/CitationMetadata]
    [:content
     {:optional true,
-     :getter-doc "Contains the multi-part content of the response.",
-     :setter-doc
-       "Setter for content.\n\n<p>content: Contains the multi-part content of the response."}
+     :doc
+       "Setter for content.\n\ncontent: Contains the multi-part content of the response."}
     :gcp.genai.types/Content]
    [:continuationToken
     {:optional true,
-     :getter-doc
-       "Output only. An optional opaque continuation token returned when `finish_reason` is\n`CONTINUATION`. Clients can pass this token in a subsequent `GenerateContentRequest` to\ncontinue generation.",
-     :setter-doc
-       "Setter for continuationToken.\n\n<p>continuationToken: Output only. An optional opaque continuation token returned when\n`finish_reason` is `CONTINUATION`. Clients can pass this token in a subsequent\n`GenerateContentRequest` to continue generation."}
+     :doc
+       "Setter for continuationToken.\n\ncontinuationToken: Output only. An optional opaque continuation token returned when\n`finish_reason` is `CONTINUATION`. Clients can pass this token in a subsequent\n`GenerateContentRequest` to continue generation."}
     [:sequential {:min 1, :gen/max 2} :byte]]
    [:finishMessage
     {:optional true,
-     :getter-doc
-       "Output only. Describes the reason the model stopped generating tokens in more detail. This\nfield is returned only when `finish_reason` is set.",
-     :setter-doc
-       "Setter for finishMessage.\n\n<p>finishMessage: Output only. Describes the reason the model stopped generating tokens in\nmore detail. This field is returned only when `finish_reason` is set."}
+     :doc
+       "Setter for finishMessage.\n\nfinishMessage: Output only. Describes the reason the model stopped generating tokens in\nmore detail. This field is returned only when `finish_reason` is set."}
     [:string {:min 1, :gen/max 1}]]
    [:finishReason
     {:optional true,
-     :getter-doc
-       "Output only. The reason why the model stopped generating tokens. If empty, the model has not\nstopped generating.",
-     :setter-doc
-       "Setter for finishReason.\n\n<p>finishReason: Output only. The reason why the model stopped generating tokens. If empty,\nthe model has not stopped generating."}
+     :doc
+       "Setter for finishReason.\n\nfinishReason: Output only. The reason why the model stopped generating tokens. If empty,\nthe model has not stopped generating."}
     :gcp.genai.types/FinishReason]
    [:groundingMetadata
     {:optional true,
-     :getter-doc
-       "Output only. Metadata returned when grounding is enabled. It contains the sources used to\nground the generated content.",
-     :setter-doc
-       "Setter for groundingMetadata.\n\n<p>groundingMetadata: Output only. Metadata returned when grounding is enabled. It contains\nthe sources used to ground the generated content."}
+     :doc
+       "Setter for groundingMetadata.\n\ngroundingMetadata: Output only. Metadata returned when grounding is enabled. It contains\nthe sources used to ground the generated content."}
     :gcp.genai.types/GroundingMetadata]
    [:index
     {:optional true,
-     :getter-doc
-       "Output only. The 0-based index of this candidate in the list of generated responses. This is\nuseful for distinguishing between multiple candidates when `candidate_count` &gt; 1.",
-     :setter-doc
-       "Setter for index.\n\n<p>index: Output only. The 0-based index of this candidate in the list of generated\nresponses. This is useful for distinguishing between multiple candidates when\n`candidate_count` &gt; 1."}
+     :doc
+       "Setter for index.\n\nindex: Output only. The 0-based index of this candidate in the list of generated\nresponses. This is useful for distinguishing between multiple candidates when\n`candidate_count` > 1."}
     :i32]
    [:logprobsResult
     {:optional true,
-     :getter-doc
-       "Output only. The detailed log probability information for the tokens in this candidate. This is\nuseful for debugging, understanding model uncertainty, and identifying potential\n\"hallucinations\".",
-     :setter-doc
-       "Setter for logprobsResult.\n\n<p>logprobsResult: Output only. The detailed log probability information for the tokens in\nthis candidate. This is useful for debugging, understanding model uncertainty, and\nidentifying potential \"hallucinations\"."}
+     :doc
+       "Setter for logprobsResult.\n\nlogprobsResult: Output only. The detailed log probability information for the tokens in\nthis candidate. This is useful for debugging, understanding model uncertainty, and\nidentifying potential \"hallucinations\"."}
     :gcp.genai.types/LogprobsResult]
    [:safetyRatings
     {:optional true,
-     :getter-doc
-       "Output only. A list of ratings for the safety of a response candidate. There is at most one\nrating per category.",
-     :setter-doc
-       "Setter for safetyRatings.\n\n<p>safetyRatings: Output only. A list of ratings for the safety of a response candidate.\nThere is at most one rating per category."}
+     :doc
+       "Setter for safetyRatings.\n\nsafetyRatings: Output only. A list of ratings for the safety of a response candidate.\nThere is at most one rating per category."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/SafetyRating]]
    [:tokenCount
     {:optional true,
-     :getter-doc
-       "Output only. Token count for this candidate. This field is not supported in Gemini platform.",
-     :setter-doc
-       "Setter for tokenCount.\n\n<p>tokenCount: Output only. Token count for this candidate. This field is not supported in\nGemini platform."}
+     :doc
+       "Setter for tokenCount.\n\ntokenCount: Output only. Token count for this candidate. This field is not supported in\nGemini platform."}
     :i32]
    [:urlContextMetadata
     {:optional true,
-     :getter-doc
-       "Output only. Metadata returned when the model uses the `url_context` tool to get information\nfrom a user-provided URL.",
-     :setter-doc
-       "Setter for urlContextMetadata.\n\n<p>urlContextMetadata: Output only. Metadata returned when the model uses the `url_context`\ntool to get information from a user-provided URL."}
+     :doc
+       "Setter for urlContextMetadata.\n\nurlContextMetadata: Output only. Metadata returned when the model uses the `url_context`\ntool to get information from a user-provided URL."}
     :gcp.genai.types/UrlContextMetadata]])
 
 (global/include-registry! "gcp.genai.types.Candidate"

@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.decisions.DecisionInputContent
-  {:doc nil
-   :file-git-sha "237e9a307db588cbf40d4051fdc717970b6165be"
+  {:file-git-sha "237e9a307db588cbf40d4051fdc717970b6165be"
    :fqcn "com.google.genai.gaos.models.decisions.DecisionInputContent"
    :gcp.dev/certification
-     {:base-seed 1798637239072
+     {:base-seed 1798842860372
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637239072 :standard 1798637239073 :stress 1798637239074}
+        {:smoke 1798842860372 :standard 1798842860373 :stress 1798842860374}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:19.104365221Z"}}
+      :timestamp "2027-01-01T22:34:20.410573889Z"}}
   (:refer-clojure :only [case declare defn get let when])
   (:require [gcp.genai.gaos.models.interactions.AudioContent :as AudioContent]
             [gcp.genai.gaos.models.interactions.DocumentContent :as
@@ -52,7 +51,6 @@
 (def schema
   [:or
    {:closed true,
-    :doc nil,
     :gcp/category :union-abstract,
     :gcp/key :gcp.genai.gaos.models.decisions/DecisionInputContent}
    :gcp.genai.gaos.models.interactions/VideoContent

@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.run.v2.Task
   {:doc
-     "<pre>\nTask represents a single run of a container to completion.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.Task}"
+     "Task represents a single run of a container to completion.\n\nProtobuf type `google.cloud.run.v2.Task`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.run.v2.Task"
    :gcp.dev/certification
-     {:base-seed 1798637214141
+     {:base-seed 1798842889267
       :manifest "2ad371e3-8fca-5274-85f8-56b6923093d1"
       :passed-stages
-        {:smoke 1798637214141 :standard 1798637214142 :stress 1798637214143}
+        {:smoke 1798842889267 :standard 1798842889268 :stress 1798842889269}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:54.348971227Z"}}
+      :timestamp "2027-01-01T22:34:49.493721137Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get int let long mapv not= seq
                    simple-keyword? some->> some? when])
@@ -222,229 +222,213 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nTask represents a single run of a container to completion.\n</pre>\n\nProtobuf type {@code google.cloud.run.v2.Task}",
+      "Task represents a single run of a container to completion.\n\nProtobuf type `google.cloud.run.v2.Task`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.run.v2/Task}
    [:annotations
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Unstructured key value map that may\nbe set by external tools to store and arbitrary metadata.\nThey are not queryable and should be preserved\nwhen modifying objects.\n</pre>\n\n<code>map&lt;string, string&gt; annotations = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. Unstructured key value map that may\nbe set by external tools to store and arbitrary metadata.\nThey are not queryable and should be preserved\nwhen modifying objects.\n\n`map<string, string> annotations = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:completionTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Represents time when the Task was completed. It is not\nguaranteed to be set in happens-before order across separate operations.\n</pre>\n\n<code>\n.google.protobuf.Timestamp completion_time = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The completionTime."}
+     :doc
+       "Output only. Represents time when the Task was completed. It is not\nguaranteed to be set in happens-before order across separate operations.\n\n`.google.protobuf.Timestamp completion_time = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:conditions
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The Condition of this Task, containing its readiness status,\nand detailed error information in case it did not reach the desired state.\n</pre>\n\n<code>\nrepeated .google.cloud.run.v2.Condition conditions = 22 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>"}
+     :doc
+       "Output only. The Condition of this Task, containing its readiness status,\nand detailed error information in case it did not reach the desired state.\n\n`repeated .google.cloud.run.v2.Condition conditions = 22 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/Condition]]
    [:containers
     {:optional true,
-     :getter-doc
-       "<pre>\nHolds the single container that defines the unit of execution for this\ntask.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Container containers = 14;</code>",
-     :setter-doc
-       "<pre>\nHolds the single container that defines the unit of execution for this\ntask.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Container containers = 14;</code>"}
+     :doc
+       "Holds the single container that defines the unit of execution for this\ntask.\n\n`repeated .google.cloud.run.v2.Container containers = 14;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/Container]]
    [:createTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Represents time when the task was created by the system.\nIt is not guaranteed to be set in happens-before order across separate\noperations.\n</pre>\n\n<code>.google.protobuf.Timestamp create_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The createTime."}
+     :doc
+       "Output only. Represents time when the task was created by the system.\nIt is not guaranteed to be set in happens-before order across separate\noperations.\n\n`.google.protobuf.Timestamp create_time = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:deleteTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. For a deleted resource, the deletion time. It is only\npopulated as a response to a Delete request.\n</pre>\n\n<code>.google.protobuf.Timestamp delete_time = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The deleteTime."}
+     :doc
+       "Output only. For a deleted resource, the deletion time. It is only\npopulated as a response to a Delete request.\n\n`.google.protobuf.Timestamp delete_time = 9 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:encryptionKey
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A reference to a customer managed encryption key (CMEK) to use\nto encrypt this container image. For more information, go to\nhttps://cloud.google.com/run/docs/securing/using-cmek\n</pre>\n\n<code>\nstring encryption_key = 28 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The encryptionKey."}
+     :doc
+       "Output only. A reference to a customer managed encryption key (CMEK) to use\nto encrypt this container image. For more information, go to\nhttps://cloud.google.com/run/docs/securing/using-cmek\n\n`string encryption_key = 28 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:etag
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A system-generated fingerprint for this version of the\nresource. May be used to detect modification conflict during updates.\n</pre>\n\n<code>string etag = 99 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The etag."}
+     :doc
+       "Output only. A system-generated fingerprint for this version of the\nresource. May be used to detect modification conflict during updates.\n\n`string etag = 99 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:execution
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The name of the parent Execution.\n</pre>\n\n<code>\nstring execution = 13 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The execution."}
+     :doc
+       "Output only. The name of the parent Execution.\n\n`string execution = 13 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:executionEnvironment
     {:optional true,
-     :getter-doc
-       "<pre>\nThe execution environment being used to host this Task.\n</pre>\n\n<code>.google.cloud.run.v2.ExecutionEnvironment execution_environment = 20;</code>\n\n@return The executionEnvironment.",
-     :setter-doc
-       "<pre>\nThe execution environment being used to host this Task.\n</pre>\n\n<code>.google.cloud.run.v2.ExecutionEnvironment execution_environment = 20;</code>\n\n@param value The executionEnvironment to set.\n@return This builder for chaining."}
+     :doc
+       "The execution environment being used to host this Task.\n\n`.google.cloud.run.v2.ExecutionEnvironment execution_environment = 20;`"}
     [:enum {:closed true} "EXECUTION_ENVIRONMENT_UNSPECIFIED"
      "EXECUTION_ENVIRONMENT_GEN1" "EXECUTION_ENVIRONMENT_GEN2"]]
    [:expireTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. For a deleted resource, the time after which it will be\npermamently deleted. It is only populated as a response to a Delete\nrequest.\n</pre>\n\n<code>.google.protobuf.Timestamp expire_time = 10 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The expireTime."}
+     :doc
+       "Output only. For a deleted resource, the time after which it will be\npermamently deleted. It is only populated as a response to a Delete\nrequest.\n\n`.google.protobuf.Timestamp expire_time = 10 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:generation
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. A number that monotonically increases every time the user\nmodifies the desired state.\n</pre>\n\n<code>int64 generation = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The generation."}
+     :doc
+       "Output only. A number that monotonically increases every time the user\nmodifies the desired state.\n\n`int64 generation = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]
    [:gpuZonalRedundancyDisabled
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOptional. Output only. True if GPU zonal redundancy is disabled on this\ntask.\n</pre>\n\n<code>\noptional bool gpu_zonal_redundancy_disabled = 37 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The gpuZonalRedundancyDisabled."}
+     :doc
+       "Optional. Output only. True if GPU zonal redundancy is disabled on this\ntask.\n\n`optional bool gpu_zonal_redundancy_disabled = 37 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :boolean]
    [:index
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Index of the Task, unique per execution, and beginning at 0.\n</pre>\n\n<code>int32 index = 24 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The index."}
+     :doc
+       "Output only. Index of the Task, unique per execution, and beginning at 0.\n\n`int32 index = 24 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i32]
    [:job
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The name of the parent Job.\n</pre>\n\n<code>\nstring job = 12 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }\n</code>\n\n@return The job."}
+     :doc
+       "Output only. The name of the parent Job.\n\n`string job = 12 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }`"}
     [:string {:min 1, :gen/max 1}]]
    [:labels
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Unstructured key value map that can be used to organize and\ncategorize objects. User-provided labels are shared with Google's billing\nsystem, so they can be used to filter, or break down billing charges by\nteam, component, environment, state, etc. For more information, visit\nhttps://cloud.google.com/resource-manager/docs/creating-managing-labels or\nhttps://cloud.google.com/run/docs/configuring/labels\n</pre>\n\n<code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>"}
+     :doc
+       "Output only. Unstructured key value map that can be used to organize and\ncategorize objects. User-provided labels are shared with Google's billing\nsystem, so they can be used to filter, or break down billing charges by\nteam, component, environment, state, etc. For more information, visit\nhttps://cloud.google.com/resource-manager/docs/creating-managing-labels or\nhttps://cloud.google.com/run/docs/configuring/labels\n\n`map<string, string> labels = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:lastAttemptResult
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Result of the last attempt of this Task.\n</pre>\n\n<code>\n.google.cloud.run.v2.TaskAttemptResult last_attempt_result = 26 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The lastAttemptResult."}
+     :doc
+       "Output only. Result of the last attempt of this Task.\n\n`.google.cloud.run.v2.TaskAttemptResult last_attempt_result = 26 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.run.v2/TaskAttemptResult]
    [:logUri
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. URI where logs for this execution can be found in Cloud\nConsole.\n</pre>\n\n<code>string log_uri = 32 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The logUri."}
+     :doc
+       "Output only. URI where logs for this execution can be found in Cloud\nConsole.\n\n`string log_uri = 32 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:maxRetries
     {:optional true,
-     :getter-doc
-       "<pre>\nNumber of retries allowed per Task, before marking this Task failed.\n</pre>\n\n<code>int32 max_retries = 16;</code>\n\n@return The maxRetries.",
-     :setter-doc
-       "<pre>\nNumber of retries allowed per Task, before marking this Task failed.\n</pre>\n\n<code>int32 max_retries = 16;</code>\n\n@param value The maxRetries to set.\n@return This builder for chaining."}
+     :doc
+       "Number of retries allowed per Task, before marking this Task failed.\n\n`int32 max_retries = 16;`"}
     :i32]
    [:name
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The unique name of this Task.\n</pre>\n\n<code>string name = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The name."}
+     :doc
+       "Output only. The unique name of this Task.\n\n`string name = 1 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:nodeSelector
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The node selector for the task.\n</pre>\n\n<code>\n.google.cloud.run.v2.NodeSelector node_selector = 36 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The nodeSelector."}
+     :doc
+       "Output only. The node selector for the task.\n\n`.google.cloud.run.v2.NodeSelector node_selector = 36 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.run.v2/NodeSelector]
    [:observedGeneration
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The generation of this Task. See comments in `Job.reconciling`\nfor additional information on reconciliation process in Cloud Run.\n</pre>\n\n<code>int64 observed_generation = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The observedGeneration."}
+     :doc
+       "Output only. The generation of this Task. See comments in `Job.reconciling`\nfor additional information on reconciliation process in Cloud Run.\n\n`int64 observed_generation = 23 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i64]
    [:reconciling
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Indicates whether the resource's reconciliation is still in\nprogress. See comments in `Job.reconciling` for additional information on\nreconciliation process in Cloud Run.\n</pre>\n\n<code>bool reconciling = 21 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The reconciling."}
+     :doc
+       "Output only. Indicates whether the resource's reconciliation is still in\nprogress. See comments in `Job.reconciling` for additional information on\nreconciliation process in Cloud Run.\n\n`bool reconciling = 21 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :boolean]
    [:retried
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The number of times this Task was retried.\nTasks are retried when they fail up to the maxRetries limit.\n</pre>\n\n<code>int32 retried = 25 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The retried."}
+     :doc
+       "Output only. The number of times this Task was retried.\nTasks are retried when they fail up to the maxRetries limit.\n\n`int32 retried = 25 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :i32]
    [:sandboxes
     {:optional true,
-     :getter-doc
-       "<pre>\nConfiguration for sandboxes.\n</pre>\n\n<code>.google.cloud.run.v2.SandboxConfiguration sandboxes = 40;</code>\n\n@return The sandboxes.",
-     :setter-doc
-       "<pre>\nConfiguration for sandboxes.\n</pre>\n\n<code>.google.cloud.run.v2.SandboxConfiguration sandboxes = 40;</code>"}
+     :doc
+       "Configuration for sandboxes.\n\n`.google.cloud.run.v2.SandboxConfiguration sandboxes = 40;`"}
     :gcp.run.v2/SandboxConfiguration]
    [:satisfiesPzs
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Reserved for future use.\n</pre>\n\n<code>bool satisfies_pzs = 33 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The satisfiesPzs."}
+     :doc
+       "Output only. Reserved for future use.\n\n`bool satisfies_pzs = 33 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :boolean]
    [:scheduledTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Represents time when the task was scheduled to run by the\nsystem. It is not guaranteed to be set in happens-before order across\nseparate operations.\n</pre>\n\n<code>\n.google.protobuf.Timestamp scheduled_time = 34 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The scheduledTime."}
+     :doc
+       "Output only. Represents time when the task was scheduled to run by the\nsystem. It is not guaranteed to be set in happens-before order across\nseparate operations.\n\n`.google.protobuf.Timestamp scheduled_time = 34 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:serviceAccount
     {:optional true,
-     :getter-doc
-       "<pre>\nEmail address of the IAM service account associated with the Task of a\nJob. The service account represents the identity of the\nrunning task, and determines what permissions the task has. If\nnot provided, the task will use the project's default service account.\n</pre>\n\n<code>string service_account = 18;</code>\n\n@return The serviceAccount.",
-     :setter-doc
-       "<pre>\nEmail address of the IAM service account associated with the Task of a\nJob. The service account represents the identity of the\nrunning task, and determines what permissions the task has. If\nnot provided, the task will use the project's default service account.\n</pre>\n\n<code>string service_account = 18;</code>\n\n@param value The serviceAccount to set.\n@return This builder for chaining."}
+     :doc
+       "Email address of the IAM service account associated with the Task of a\nJob. The service account represents the identity of the\nrunning task, and determines what permissions the task has. If\nnot provided, the task will use the project's default service account.\n\n`string service_account = 18;`"}
     [:string {:min 1, :gen/max 1}]]
    [:startTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Represents time when the task started to run.\nIt is not guaranteed to be set in happens-before order across separate\noperations.\n</pre>\n\n<code>.google.protobuf.Timestamp start_time = 27 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The startTime."}
+     :doc
+       "Output only. Represents time when the task started to run.\nIt is not guaranteed to be set in happens-before order across separate\noperations.\n\n`.google.protobuf.Timestamp start_time = 27 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:timeout
     {:optional true,
-     :getter-doc
-       "<pre>\nMax allowed time duration the Task may be active before the system will\nactively try to mark it failed and kill associated containers. This applies\nper attempt of a task, meaning each retry can run for the full timeout.\n</pre>\n\n<code>.google.protobuf.Duration timeout = 17;</code>\n\n@return The timeout.",
-     :setter-doc
-       "<pre>\nMax allowed time duration the Task may be active before the system will\nactively try to mark it failed and kill associated containers. This applies\nper attempt of a task, meaning each retry can run for the full timeout.\n</pre>\n\n<code>.google.protobuf.Duration timeout = 17;</code>"}
+     :doc
+       "Max allowed time duration the Task may be active before the system will\nactively try to mark it failed and kill associated containers. This applies\nper attempt of a task, meaning each retry can run for the full timeout.\n\n`.google.protobuf.Duration timeout = 17;`"}
     :gcp.foreign.com.google.protobuf/Duration]
    [:uid
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Server assigned unique identifier for the Task. The value is a\nUUID4 string and guaranteed to remain unchanged until the resource is\ndeleted.\n</pre>\n\n<code>string uid = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>\n\n@return The uid."}
+     :doc
+       "Output only. Server assigned unique identifier for the Task. The value is a\nUUID4 string and guaranteed to remain unchanged until the resource is\ndeleted.\n\n`string uid = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     [:string {:min 1, :gen/max 1}]]
    [:updateTime
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The last-modified time.\n</pre>\n\n<code>.google.protobuf.Timestamp update_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The updateTime."}
+     :doc
+       "Output only. The last-modified time.\n\n`.google.protobuf.Timestamp update_time = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.foreign.com.google.protobuf/Timestamp]
    [:volumes
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of Volumes to make available to containers.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Volume volumes = 15;</code>",
-     :setter-doc
-       "<pre>\nA list of Volumes to make available to containers.\n</pre>\n\n<code>repeated .google.cloud.run.v2.Volume volumes = 15;</code>"}
+     :doc
+       "A list of Volumes to make available to containers.\n\n`repeated .google.cloud.run.v2.Volume volumes = 15;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.run.v2/Volume]]
    [:vpcAccess
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. VPC Access configuration to use for this Task. For more\ninformation, visit\nhttps://cloud.google.com/run/docs/configuring/connecting-vpc.\n</pre>\n\n<code>\n.google.cloud.run.v2.VpcAccess vpc_access = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The vpcAccess."}
+     :doc
+       "Output only. VPC Access configuration to use for this Task. For more\ninformation, visit\nhttps://cloud.google.com/run/docs/configuring/connecting-vpc.\n\n`.google.cloud.run.v2.VpcAccess vpc_access = 29 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
     :gcp.run.v2/VpcAccess]
    [:workloadIdentityConfig
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. The Task's workload identity settings.\n</pre>\n\n<code>\n.google.cloud.run.v2.WorkloadIdentityConfig workload_identity_config = 38 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The workloadIdentityConfig.",
-     :setter-doc
-       "<pre>\nOptional. The Task's workload identity settings.\n</pre>\n\n<code>\n.google.cloud.run.v2.WorkloadIdentityConfig workload_identity_config = 38 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+     :doc
+       "Optional. The Task's workload identity settings.\n\n`.google.cloud.run.v2.WorkloadIdentityConfig workload_identity_config = 38 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.run.v2/WorkloadIdentityConfig]])
 
 (global/include-registry! "gcp.run.v2.Task" {:gcp.run.v2/Task schema})

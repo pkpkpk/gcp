@@ -1,17 +1,18 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.bigquery.Acl
   {:doc
-     "Access Control for a BigQuery Dataset. BigQuery uses ACLs to manage permissions on datasets. ACLs\nare not directly supported on tables. A table inherits its ACL from the dataset that contains it.\nProject roles affect your ability to run jobs or manage the project, while dataset roles affect\nhow you can access or modify the data inside a project.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/access-control\">Access Control</a>"
+     "Access Control for a BigQuery Dataset. BigQuery uses ACLs to manage permissions on datasets. ACLs\nare not directly supported on tables. A table inherits its ACL from the dataset that contains it.\nProject roles affect your ability to run jobs or manage the project, while dataset roles affect\nhow you can access or modify the data inside a project."
    :file-git-sha "e62879504b96a68b77f3dbb0796001fe2a89d122"
    :fqcn "com.google.cloud.bigquery.Acl"
    :gcp.dev/certification
-     {:base-seed 1798637195356
+     {:base-seed 1798842818740
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637195356 :standard 1798637195357 :stress 1798637195358}
+        {:smoke 1798842818740 :standard 1798842818741 :stress 1798842818742}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:35.374979058Z"}}
+      :timestamp "2027-01-01T22:33:38.763834014Z"}
+   :gcp/see ["https://docs.cloud.google.com/bigquery/docs/access-control"]}
   (:refer-clojure :only
                   [and case cond contains? declare defn ex-info get instance?
                    let map? seq when])
@@ -51,10 +52,12 @@
 (def Role-schema
   [:enum
    {:closed true,
-    :doc
-      "Dataset roles supported by BigQuery.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/access-control-basic-roles#dataset-basic-roles\">Dataset\n    Roles</a>",
+    :doc "Dataset roles supported by BigQuery.",
     :gcp/category :nested/string-enum,
-    :gcp/key :gcp.bigquery/Acl.Role} "READER" "WRITER" "OWNER"])
+    :gcp/key :gcp.bigquery/Acl.Role,
+    :gcp/see
+      ["https://docs.cloud.google.com/bigquery/docs/access-control-basic-roles#dataset-basic-roles"]}
+   "READER" "WRITER" "OWNER"])
 
 (def Entity$Type-schema
   [:enum
@@ -125,9 +128,8 @@
       "Class for a BigQuery DatasetAclEntity ACL entity. Objects of this class represent a\nDatasetAclEntity from a different DatasetAclEntity to grant access to. Only views are supported\nfor now. The role field is not required when this field is set. If that DatasetAclEntity is\ndeleted and re-created, its access needs to be granted again via an update operation.",
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.bigquery/Acl.DatasetAclEntity} [:type [:= "DATASET"]]
-   [:id {:doc "@return Returns DatasetAclEntity's identity."}
-    :gcp.bigquery/DatasetId]
-   [:targetTypes {}
+   [:id :gcp.bigquery/DatasetId]
+   [:targetTypes
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]])
 
 (defn ^Acl$Domain Domain-from-edn
@@ -151,8 +153,7 @@
       "Class for a BigQuery Domain entity. Objects of this class represent a domain to grant access\nto. Any users signed in with the domain specified will be granted the specified access.",
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.bigquery/Acl.Domain} [:type [:= "DOMAIN"]]
-   [:domain {:doc "@return Returns the domain name."}
-    [:string {:min 1, :gen/max 1}]]])
+   [:domain [:string {:min 1, :gen/max 1}]]])
 
 (defn ^Acl$Group Group-from-edn
   [arg]
@@ -172,13 +173,10 @@
   [:map
    {:closed true,
     :doc
-      "Class for a BigQuery Group entity. Objects of this class represent a group to granted access\nto. A Group entity can be created given the group's email or can be a special group: {@link\n#ofProjectOwners()}, {@link #ofProjectReaders()}, {@link #ofProjectWriters()} or {@link\n#ofAllAuthenticatedUsers()}.",
+      "Class for a BigQuery Group entity. Objects of this class represent a group to granted access\nto. A Group entity can be created given the group's email or can be a special group: `#ofProjectOwners()`, `#ofProjectReaders()`, `#ofProjectWriters()` or `#ofAllAuthenticatedUsers()`.",
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.bigquery/Acl.Group} [:type [:= "GROUP"]]
-   [:identifier
-    {:doc
-       "@return Returns group's identifier, can be either a <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets#Dataset.FIELDS.access\">\n    special group identifier</a> or a group email."}
-    [:string {:min 1, :gen/max 1}]]])
+   [:identifier [:string {:min 1, :gen/max 1}]]])
 
 (defn ^Acl$User User-from-edn
   [arg]
@@ -201,8 +199,7 @@
       "Class for a BigQuery User entity. Objects of this class represent a user to grant access to\ngiven the email address.",
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.bigquery/Acl.User} [:type [:= "USER"]]
-   [:email {:doc "@return Returns user's email."}
-    [:string {:min 1, :gen/max 1}]]])
+   [:email [:string {:min 1, :gen/max 1}]]])
 
 (defn ^Acl$View View-from-edn
   [arg]
@@ -225,7 +222,7 @@
       "Class for a BigQuery View entity. Objects of this class represent a view from a different\ndatasetAclEntity to grant access to. Queries executed against that view will have read access\nto tables in this datasetAclEntity. The role field is not required when this field is set. If\nthat view is updated by any user, access to the view needs to be granted again via an update\noperation.",
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.bigquery/Acl.View} [:type [:= "VIEW"]]
-   [:id {:doc "@return Returns table's identity."} :gcp.bigquery/TableId]])
+   [:id :gcp.bigquery/TableId]])
 
 (defn ^Acl$Routine Routine-from-edn
   [arg]
@@ -248,7 +245,7 @@
       "Class for a BigQuery Routine entity. Objects of this class represent a routine from a different\ndatasetAclEntity to grant access to. Queries executed against that routine will have read\naccess to views/tables/routines in this datasetAclEntity. Only UDF is supported for now. The\nrole field is not required when this field is set. If that routine is updated by any user,\naccess to the routine needs to be granted again via an update operation.",
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.bigquery/Acl.Routine} [:type [:= "ROUTINE"]]
-   [:id {:doc "@return Returns routine's identity."} :gcp.bigquery/RoutineId]])
+   [:id :gcp.bigquery/RoutineId]])
 
 (defn ^Acl$IamMember IamMember-from-edn
   [arg]
@@ -271,8 +268,7 @@
       "Class for a BigQuery IamMember entity. Objects of this class represent a iamMember to grant\naccess to given the IAM Policy.",
     :gcp/category :nested/variant-pojo,
     :gcp/key :gcp.bigquery/Acl.IamMember} [:type [:= "IAM_MEMBER"]]
-   [:iamMember {:doc "@return Returns iamMember."}
-    [:string {:min 1, :gen/max 1}]]])
+   [:iamMember [:string {:min 1, :gen/max 1}]]])
 
 (defn ^Acl$Expr Expr-from-edn
   [arg]
@@ -376,38 +372,22 @@
   [:or
    {:closed true,
     :doc
-      "Access Control for a BigQuery Dataset. BigQuery uses ACLs to manage permissions on datasets. ACLs\nare not directly supported on tables. A table inherits its ACL from the dataset that contains it.\nProject roles affect your ability to run jobs or manage the project, while dataset roles affect\nhow you can access or modify the data inside a project.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/access-control\">Access Control</a>",
+      "Access Control for a BigQuery Dataset. BigQuery uses ACLs to manage permissions on datasets. ACLs\nare not directly supported on tables. A table inherits its ACL from the dataset that contains it.\nProject roles affect your ability to run jobs or manage the project, while dataset roles affect\nhow you can access or modify the data inside a project.",
     :gcp/category :static-factory,
-    :gcp/key :gcp.bigquery/Acl} [:ref :gcp.bigquery/Acl.DatasetAclEntity]
-   [:map
-    {:closed true,
-     :doc
-       "@param datasetAclEntity\n@return Returns an Acl object for a datasetAclEntity."}
+    :gcp/key :gcp.bigquery/Acl,
+    :gcp/see ["https://docs.cloud.google.com/bigquery/docs/access-control"]}
+   [:ref :gcp.bigquery/Acl.DatasetAclEntity]
+   [:map {:closed true}
     [:datasetAclEntity [:ref :gcp.bigquery/Acl.DatasetAclEntity]]]
    [:ref :gcp.bigquery/Acl.View]
-   [:map
-    {:closed true,
-     :doc "@param view\n@return Returns an Acl object for a view entity."}
-    [:view [:ref :gcp.bigquery/Acl.View]]] [:ref :gcp.bigquery/Acl.Routine]
-   [:map
-    {:closed true,
-     :doc "@param routine\n@return Returns an Acl object for a routine entity."}
-    [:routine [:ref :gcp.bigquery/Acl.Routine]]]
-   [:map
-    {:closed true,
-     :doc
-       "@return Returns an Acl object.\n@param entity the entity for this ACL object\n@param role the role to associate to the {@code entity} object"}
-    [:entity {:doc "@return Returns the entity for this ACL."}
-     [:ref :gcp.bigquery/Acl.Entity]]
-    [:role {:doc "@return Returns the role specified by this ACL."}
-     [:enum {:closed true} "READER" "WRITER" "OWNER"]]]
-   [:map {:closed true}
-    [:entity {:doc "@return Returns the entity for this ACL."}
-     [:ref :gcp.bigquery/Acl.Entity]]
-    [:role {:doc "@return Returns the role specified by this ACL."}
-     [:enum {:closed true} "READER" "WRITER" "OWNER"]]
-    [:condition {:doc "@return Returns the condition specified by this ACL."}
-     [:ref :gcp.bigquery/Acl.Expr]]]])
+   [:map {:closed true} [:view [:ref :gcp.bigquery/Acl.View]]]
+   [:ref :gcp.bigquery/Acl.Routine]
+   [:map {:closed true} [:routine [:ref :gcp.bigquery/Acl.Routine]]]
+   [:map {:closed true} [:entity [:ref :gcp.bigquery/Acl.Entity]]
+    [:role [:enum {:closed true} "READER" "WRITER" "OWNER"]]]
+   [:map {:closed true} [:entity [:ref :gcp.bigquery/Acl.Entity]]
+    [:role [:enum {:closed true} "READER" "WRITER" "OWNER"]]
+    [:condition [:ref :gcp.bigquery/Acl.Expr]]]])
 
 (global/include-registry! "gcp.bigquery.Acl"
                           {:gcp.bigquery/Acl schema,

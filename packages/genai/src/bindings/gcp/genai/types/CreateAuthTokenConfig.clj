@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.CreateAuthTokenConfig"
    :gcp.dev/certification
-     {:base-seed 1798637246660
+     {:base-seed 1798842869256
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637246660 :standard 1798637246661 :stress 1798637246662}
+        {:smoke 1798842869256 :standard 1798842869257 :stress 1798842869258}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:27.037868783Z"}}
+      :timestamp "2027-01-01T22:34:29.624165025Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get instance? int let seq some?
                    when])
@@ -87,44 +87,33 @@
     :gcp/key :gcp.genai.types/CreateAuthTokenConfig}
    [:expireTime
     {:optional true,
-     :getter-doc
-       "An optional time after which, when using the resulting token, messages in Live API sessions\nwill be rejected. (Gemini may preemptively close the session after this time.)\n\n<p>If not set then this defaults to 30 minutes in the future. If set, this value must be less\nthan 20 hours in the future.",
-     :setter-doc
-       "Setter for expireTime.\n\n<p>expireTime: An optional time after which, when using the resulting token, messages in Live\nAPI sessions will be rejected. (Gemini may preemptively close the session after this time.)\n\n<p>If not set then this defaults to 30 minutes in the future. If set, this value must be less\nthan 20 hours in the future."}
+     :doc
+       "Setter for expireTime.\n\nexpireTime: An optional time after which, when using the resulting token, messages in Live\nAPI sessions will be rejected. (Gemini may preemptively close the session after this time.)\n\nIf not set then this defaults to 30 minutes in the future. If set, this value must be less\nthan 20 hours in the future."}
     :inst]
    [:httpOptions
     {:optional true,
-     :getter-doc "Used to override HTTP request options.",
-     :setter-doc
-       "Setter for httpOptions.\n\n<p>httpOptions: Used to override HTTP request options."}
+     :doc
+       "Setter for httpOptions.\n\nhttpOptions: Used to override HTTP request options."}
     :gcp.genai.types/HttpOptions]
    [:liveConnectConstraints
     {:optional true,
-     :getter-doc
-       "Configuration specific to Live API connections created using this token.",
-     :setter-doc
-       "Setter for liveConnectConstraints.\n\n<p>liveConnectConstraints: Configuration specific to Live API connections created using this\ntoken."}
+     :doc
+       "Setter for liveConnectConstraints.\n\nliveConnectConstraints: Configuration specific to Live API connections created using this\ntoken."}
     :gcp.genai.types/LiveConnectConstraints]
    [:lockAdditionalFields
     {:optional true,
-     :getter-doc
-       "Additional fields to lock in the effective LiveConnectParameters.",
-     :setter-doc
-       "Setter for lockAdditionalFields.\n\n<p>lockAdditionalFields: Additional fields to lock in the effective LiveConnectParameters."}
+     :doc
+       "Setter for lockAdditionalFields.\n\nlockAdditionalFields: Additional fields to lock in the effective LiveConnectParameters."}
     [:sequential {:min 1, :gen/max 2} [:string {:min 1, :gen/max 1}]]]
    [:newSessionExpireTime
     {:optional true,
-     :getter-doc
-       "The time after which new Live API sessions using the token resulting from this request will be\nrejected.\n\n<p>If not set this defaults to 60 seconds in the future. If set, this value must be less than\n20 hours in the future.",
-     :setter-doc
-       "Setter for newSessionExpireTime.\n\n<p>newSessionExpireTime: The time after which new Live API sessions using the token resulting\nfrom this request will be rejected.\n\n<p>If not set this defaults to 60 seconds in the future. If set, this value must be less than\n20 hours in the future."}
+     :doc
+       "Setter for newSessionExpireTime.\n\nnewSessionExpireTime: The time after which new Live API sessions using the token resulting\nfrom this request will be rejected.\n\nIf not set this defaults to 60 seconds in the future. If set, this value must be less than\n20 hours in the future."}
     :inst]
    [:uses
     {:optional true,
-     :getter-doc
-       "The number of times the token can be used. If this value is zero then no limit is applied.\nDefault is 1. Resuming a Live API session does not count as a use.",
-     :setter-doc
-       "Setter for uses.\n\n<p>uses: The number of times the token can be used. If this value is zero then no limit is\napplied. Default is 1. Resuming a Live API session does not count as a use."}
+     :doc
+       "Setter for uses.\n\nuses: The number of times the token can be used. If this value is zero then no limit is\napplied. Default is 1. Resuming a Live API session does not count as a use."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.CreateAuthTokenConfig"

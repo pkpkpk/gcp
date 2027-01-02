@@ -1,16 +1,15 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.ObjectName
-  {:doc nil
-   :file-git-sha "6bf696fa2b83da2d7e006876286632b9079920d7"
+  {:file-git-sha "6bf696fa2b83da2d7e006876286632b9079920d7"
    :fqcn "com.google.storage.control.v2.ObjectName"
    :gcp.dev/certification
-     {:base-seed 1798637269923
+     {:base-seed 1798842900982
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637269923 :standard 1798637269924 :stress 1798637269925}
+        {:smoke 1798842900982 :standard 1798842900983 :stress 1798842900984}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:49.928579004Z"}}
+      :timestamp "2027-01-01T22:35:01.008468677Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let seq simple-keyword? some?
                    when])
@@ -43,16 +42,13 @@
 (def schema
   [:map
    {:closed true,
-    :doc nil,
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.storage.control.v2/ObjectName}
-   [:bucket {:getter-doc nil, :setter-doc nil} [:string {:min 1, :gen/max 1}]]
+   [:bucket [:string {:min 1, :gen/max 1}]]
    [:fieldValuesMap {:optional true, :read-only? true}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
-     [:string {:min 1, :gen/max 1}]]]
-   [:object {:getter-doc nil, :setter-doc nil} [:string {:min 1, :gen/max 1}]]
-   [:project {:getter-doc nil, :setter-doc nil}
-    [:string {:min 1, :gen/max 1}]]])
+     [:string {:min 1, :gen/max 1}]]] [:object [:string {:min 1, :gen/max 1}]]
+   [:project [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.storage.control.v2.ObjectName"
                           {:gcp.storage.control.v2/ObjectName schema})

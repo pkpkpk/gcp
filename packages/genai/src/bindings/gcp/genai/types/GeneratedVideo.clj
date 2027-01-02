@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GeneratedVideo"
    :gcp.dev/certification
-     {:base-seed 1798637238391
+     {:base-seed 1798842859472
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637238391 :standard 1798637238392 :stress 1798637238393}
+        {:smoke 1798842859472 :standard 1798842859473 :stress 1798842859474}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:18.407852167Z"}}
+      :timestamp "2027-01-01T22:34:19.488346780Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.Video :as Video]
             [gcp.global :as global])
@@ -43,10 +43,7 @@
     :doc "A generated video.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/GeneratedVideo}
-   [:video
-    {:optional true,
-     :getter-doc "The output video",
-     :setter-doc "Setter for video.\n\n<p>video: The output video"}
+   [:video {:optional true, :doc "Setter for video.\n\nvideo: The output video"}
     :gcp.genai.types/Video]])
 
 (global/include-registry! "gcp.genai.types.GeneratedVideo"

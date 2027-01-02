@@ -5,13 +5,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.GenerateContentResponsePromptFeedback"
    :gcp.dev/certification
-     {:base-seed 1798637231218
+     {:base-seed 1798842851790
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637231218 :standard 1798637231219 :stress 1798637231220}
+        {:smoke 1798842851790 :standard 1798842851791 :stress 1798842851792}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:11.271487156Z"}}
+      :timestamp "2027-01-01T22:34:11.827597200Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let mapv seq some? when])
   (:require [gcp.genai.types.BlockedReason :as BlockedReason]
             [gcp.genai.types.SafetyRating :as SafetyRating]
@@ -66,23 +66,18 @@
     :gcp/key :gcp.genai.types/GenerateContentResponsePromptFeedback}
    [:blockReason
     {:optional true,
-     :getter-doc "Output only. The reason why the prompt was blocked.",
-     :setter-doc
-       "Setter for blockReason.\n\n<p>blockReason: Output only. The reason why the prompt was blocked."}
+     :doc
+       "Setter for blockReason.\n\nblockReason: Output only. The reason why the prompt was blocked."}
     :gcp.genai.types/BlockedReason]
    [:blockReasonMessage
     {:optional true,
-     :getter-doc
-       "Output only. A readable message that explains the reason why the prompt was blocked. This field\nis not supported in Gemini API.",
-     :setter-doc
-       "Setter for blockReasonMessage.\n\n<p>blockReasonMessage: Output only. A readable message that explains the reason why the\nprompt was blocked. This field is not supported in Gemini API."}
+     :doc
+       "Setter for blockReasonMessage.\n\nblockReasonMessage: Output only. A readable message that explains the reason why the\nprompt was blocked. This field is not supported in Gemini API."}
     [:string {:min 1, :gen/max 1}]]
    [:safetyRatings
     {:optional true,
-     :getter-doc
-       "Output only. A list of safety ratings for the prompt. There is one rating per category.",
-     :setter-doc
-       "Setter for safetyRatings.\n\n<p>safetyRatings: Output only. A list of safety ratings for the prompt. There is one rating\nper category."}
+     :doc
+       "Setter for safetyRatings.\n\nsafetyRatings: Output only. A list of safety ratings for the prompt. There is one rating\nper category."}
     [:sequential {:min 1, :gen/max 2} :gcp.genai.types/SafetyRating]]])
 
 (global/include-registry!

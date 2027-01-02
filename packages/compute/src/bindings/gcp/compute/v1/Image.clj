@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.Image
   {:doc
-     "<pre>\nRepresents an Image resource.\n\nYou can use images to create boot disks for your VM instances.\nFor more information, read Images.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.Image}"
+     "Represents an Image resource.\n\nYou can use images to create boot disks for your VM instances.\nFor more information, read Images.\n\nProtobuf type `google.cloud.compute.v1.Image`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.cloud.compute.v1.Image"
    :gcp.dev/certification
-     {:base-seed 1798810096600
+     {:base-seed 1798842822750
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810096600 :standard 1798810096601 :stress 1798810096602}
+        {:smoke 1798842822750 :standard 1798842822751 :stress 1798842822752}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:16.650408259Z"}}
+      :timestamp "2027-01-01T22:33:42.806458722Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let long mapv seq
                    simple-keyword? some? when])
@@ -40,7 +40,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe architecture of the image. Valid values are\nARM64 or X86_64.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.Image.Architecture}",
+      "The architecture of the image. Valid values are\nARM64 or X86_64.\n\nProtobuf enum `google.cloud.compute.v1.Image.Architecture`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/Image.Architecture} "UNDEFINED_ARCHITECTURE"
    "ARCHITECTURE_UNSPECIFIED" "ARM64" "X86_64"])
@@ -49,7 +49,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nThe type of the image used to create this disk. The\ndefault and only valid value is RAW.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.Image.SourceType}",
+      "The type of the image used to create this disk. The\ndefault and only valid value is RAW.\n\nProtobuf enum `google.cloud.compute.v1.Image.SourceType`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/Image.SourceType} "UNDEFINED_SOURCE_TYPE" "RAW"])
 
@@ -57,7 +57,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nOutput only. [Output Only] The status of the image. An image can be used to create other\nresources, such as instances, only after the image has been successfully\ncreated and the status is set to READY. Possible\nvalues are FAILED, PENDING, orREADY.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.Image.Status}",
+      "Output only. [Output Only] The status of the image. An image can be used to create other\nresources, such as instances, only after the image has been successfully\ncreated and the status is set to READY. Possible\nvalues are FAILED, PENDING, orREADY.\n\nProtobuf enum `google.cloud.compute.v1.Image.Status`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/Image.Status} "UNDEFINED_STATUS" "DELETING"
    "FAILED" "PENDING" "READY"])
@@ -233,242 +233,196 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRepresents an Image resource.\n\nYou can use images to create boot disks for your VM instances.\nFor more information, read Images.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.Image}",
+      "Represents an Image resource.\n\nYou can use images to create boot disks for your VM instances.\nFor more information, read Images.\n\nProtobuf type `google.cloud.compute.v1.Image`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/Image}
    [:architecture
     {:optional true,
-     :getter-doc
-       "<pre>\nThe architecture of the image. Valid values are\nARM64 or X86_64.\nCheck the Architecture enum for the list of possible values.\n</pre>\n\n<code>optional string architecture = 302803283;</code>\n\n@return The architecture.",
-     :setter-doc
-       "<pre>\nThe architecture of the image. Valid values are\nARM64 or X86_64.\nCheck the Architecture enum for the list of possible values.\n</pre>\n\n<code>optional string architecture = 302803283;</code>\n\n@param value The architecture to set.\n@return This builder for chaining."}
+     :doc
+       "The architecture of the image. Valid values are\nARM64 or X86_64.\nCheck the Architecture enum for the list of possible values.\n\n`optional string architecture = 302803283;`"}
     [:string {:gen/max 1}]]
    [:archiveSizeBytes
     {:optional true,
-     :getter-doc
-       "<pre>\nSize of the image tar.gz archive stored in Google Cloud\nStorage (in bytes).\n</pre>\n\n<code>optional int64 archive_size_bytes = 381093450;</code>\n\n@return The archiveSizeBytes.",
-     :setter-doc
-       "<pre>\nSize of the image tar.gz archive stored in Google Cloud\nStorage (in bytes).\n</pre>\n\n<code>optional int64 archive_size_bytes = 381093450;</code>\n\n@param value The archiveSizeBytes to set.\n@return This builder for chaining."}
+     :doc
+       "Size of the image tar.gz archive stored in Google Cloud\nStorage (in bytes).\n\n`optional int64 archive_size_bytes = 381093450;`"}
     :i64]
    [:creationTimestamp
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Creation timestamp inRFC3339\ntext format.\n</pre>\n\n<code>optional string creation_timestamp = 30525366;</code>\n\n@return The creationTimestamp."}
+     :doc
+       "Output only. [Output Only] Creation timestamp inRFC3339\ntext format.\n\n`optional string creation_timestamp = 30525366;`"}
     [:string {:gen/max 1}]]
    [:deprecated
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. The deprecation status associated with this image.\n</pre>\n\n<code>optional .google.cloud.compute.v1.DeprecationStatus deprecated = 515138995;</code>\n\n@return The deprecated."}
+     :doc
+       "Output only. The deprecation status associated with this image.\n\n`optional .google.cloud.compute.v1.DeprecationStatus deprecated = 515138995;`"}
     :gcp.compute.v1/DeprecationStatus]
    [:description
     {:optional true,
-     :getter-doc
-       "<pre>\nAn optional description of this resource. Provide this property when you\ncreate the resource.\n</pre>\n\n<code>optional string description = 422937596;</code>\n\n@return The description.",
-     :setter-doc
-       "<pre>\nAn optional description of this resource. Provide this property when you\ncreate the resource.\n</pre>\n\n<code>optional string description = 422937596;</code>\n\n@param value The description to set.\n@return This builder for chaining."}
+     :doc
+       "An optional description of this resource. Provide this property when you\ncreate the resource.\n\n`optional string description = 422937596;`"}
     [:string {:gen/max 1}]]
    [:diskSizeGb
     {:optional true,
-     :getter-doc
-       "<pre>\nSize of the image when restored onto a persistent disk (in GB).\n</pre>\n\n<code>optional int64 disk_size_gb = 316263735;</code>\n\n@return The diskSizeGb.",
-     :setter-doc
-       "<pre>\nSize of the image when restored onto a persistent disk (in GB).\n</pre>\n\n<code>optional int64 disk_size_gb = 316263735;</code>\n\n@param value The diskSizeGb to set.\n@return This builder for chaining."}
+     :doc
+       "Size of the image when restored onto a persistent disk (in GB).\n\n`optional int64 disk_size_gb = 316263735;`"}
     :i64]
    [:enableConfidentialCompute
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Whether this image is created from a confidential compute mode disk.\n[Output Only]: This field is not set by user, but from source disk.\n</pre>\n\n<code>optional bool enable_confidential_compute = 102135228;</code>\n\n@return The enableConfidentialCompute."}
+     :doc
+       "Output only. Whether this image is created from a confidential compute mode disk.\n[Output Only]: This field is not set by user, but from source disk.\n\n`optional bool enable_confidential_compute = 102135228;`"}
     :boolean]
    [:family
     {:optional true,
-     :getter-doc
-       "<pre>\nThe name of the image family to which this image belongs. The image\nfamily name can be from a publicly managed image family provided by\nCompute Engine, or from a custom image family you create. For example,centos-stream-9 is a publicly available image family.\nFor more information, see Image\nfamily best practices.\n\nWhen creating disks, you can specify an image family instead of a specific\nimage name. The image family always returns its latest image that is not\ndeprecated. The name of the image family must comply with RFC1035.\n</pre>\n\n<code>optional string family = 328751972;</code>\n\n@return The family.",
-     :setter-doc
-       "<pre>\nThe name of the image family to which this image belongs. The image\nfamily name can be from a publicly managed image family provided by\nCompute Engine, or from a custom image family you create. For example,centos-stream-9 is a publicly available image family.\nFor more information, see Image\nfamily best practices.\n\nWhen creating disks, you can specify an image family instead of a specific\nimage name. The image family always returns its latest image that is not\ndeprecated. The name of the image family must comply with RFC1035.\n</pre>\n\n<code>optional string family = 328751972;</code>\n\n@param value The family to set.\n@return This builder for chaining."}
+     :doc
+       "The name of the image family to which this image belongs. The image\nfamily name can be from a publicly managed image family provided by\nCompute Engine, or from a custom image family you create. For example,centos-stream-9 is a publicly available image family.\nFor more information, see Image\nfamily best practices.\n\nWhen creating disks, you can specify an image family instead of a specific\nimage name. The image family always returns its latest image that is not\ndeprecated. The name of the image family must comply with RFC1035.\n\n`optional string family = 328751972;`"}
     [:string {:gen/max 1}]]
    [:guestOsFeatures
     {:optional true,
-     :getter-doc
-       "<pre>\nA list of features to enable on the guest operating system. Applicable\nonly for bootable images. To see a list of available options, see theguestOSfeatures[].type parameter.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.GuestOsFeature guest_os_features = 79294545;</code>",
-     :setter-doc
-       "<pre>\nA list of features to enable on the guest operating system. Applicable\nonly for bootable images. To see a list of available options, see theguestOSfeatures[].type parameter.\n</pre>\n\n<code>repeated .google.cloud.compute.v1.GuestOsFeature guest_os_features = 79294545;</code>"}
+     :doc
+       "A list of features to enable on the guest operating system. Applicable\nonly for bootable images. To see a list of available options, see theguestOSfeatures[].type parameter.\n\n`repeated .google.cloud.compute.v1.GuestOsFeature guest_os_features = 79294545;`"}
     [:sequential {:min 1, :gen/max 2} :gcp.compute.v1/GuestOsFeature]]
    [:id
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] The unique identifier for the resource. This identifier is\ndefined by the server.\n</pre>\n\n<code>optional uint64 id = 3355;</code>\n\n@return The id."}
+     :doc
+       "Output only. [Output Only] The unique identifier for the resource. This identifier is\ndefined by the server.\n\n`optional uint64 id = 3355;`"}
     :i64]
    [:imageEncryptionKey
     {:optional true,
-     :getter-doc
-       "<pre>\nEncrypts the image using acustomer-supplied\nencryption key.\n\nAfter you encrypt an image with a customer-supplied key, you must provide\nthe same key if you use the image later (e.g. to create a disk from\nthe image).\n\nCustomer-supplied encryption keys do not protect access to metadata\nof the disk.\n\nIf you do not provide an encryption key when creating the image, then the\ndisk will be encrypted using an automatically generated key and you do not\nneed to provide a key to use the image later.\n</pre>\n\n<code>optional .google.cloud.compute.v1.CustomerEncryptionKey image_encryption_key = 379512583;\n</code>\n\n@return The imageEncryptionKey.",
-     :setter-doc
-       "<pre>\nEncrypts the image using acustomer-supplied\nencryption key.\n\nAfter you encrypt an image with a customer-supplied key, you must provide\nthe same key if you use the image later (e.g. to create a disk from\nthe image).\n\nCustomer-supplied encryption keys do not protect access to metadata\nof the disk.\n\nIf you do not provide an encryption key when creating the image, then the\ndisk will be encrypted using an automatically generated key and you do not\nneed to provide a key to use the image later.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.CustomerEncryptionKey image_encryption_key = 379512583;\n</code>"}
+     :doc
+       "Encrypts the image using acustomer-supplied\nencryption key.\n\nAfter you encrypt an image with a customer-supplied key, you must provide\nthe same key if you use the image later (e.g. to create a disk from\nthe image).\n\nCustomer-supplied encryption keys do not protect access to metadata\nof the disk.\n\nIf you do not provide an encryption key when creating the image, then the\ndisk will be encrypted using an automatically generated key and you do not\nneed to provide a key to use the image later.\n\n`optional .google.cloud.compute.v1.CustomerEncryptionKey image_encryption_key = 379512583;`"}
     :gcp.compute.v1/CustomerEncryptionKey]
    [:kind
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Type of the resource. Always compute#image for\nimages.\n</pre>\n\n<code>optional string kind = 3292052;</code>\n\n@return The kind."}
+     :doc
+       "Output only. [Output Only] Type of the resource. Always compute#image for\nimages.\n\n`optional string kind = 3292052;`"}
     [:string {:gen/max 1}]]
    [:labelFingerprint
     {:optional true,
-     :getter-doc
-       "<pre>\nA fingerprint for the labels being applied to this image, which is\nessentially a hash of the labels used for optimistic locking. The\nfingerprint is initially generated by Compute Engine and changes after\nevery request to modify or update labels. You must always provide an\nup-to-date fingerprint hash in order to update or change labels,\notherwise the request will fail with error412 conditionNotMet.\n\nTo see the latest fingerprint, make a get() request to\nretrieve an image.\n</pre>\n\n<code>optional string label_fingerprint = 178124825;</code>\n\n@return The labelFingerprint.",
-     :setter-doc
-       "<pre>\nA fingerprint for the labels being applied to this image, which is\nessentially a hash of the labels used for optimistic locking. The\nfingerprint is initially generated by Compute Engine and changes after\nevery request to modify or update labels. You must always provide an\nup-to-date fingerprint hash in order to update or change labels,\notherwise the request will fail with error412 conditionNotMet.\n\nTo see the latest fingerprint, make a get() request to\nretrieve an image.\n</pre>\n\n<code>optional string label_fingerprint = 178124825;</code>\n\n@param value The labelFingerprint to set.\n@return This builder for chaining."}
+     :doc
+       "A fingerprint for the labels being applied to this image, which is\nessentially a hash of the labels used for optimistic locking. The\nfingerprint is initially generated by Compute Engine and changes after\nevery request to modify or update labels. You must always provide an\nup-to-date fingerprint hash in order to update or change labels,\notherwise the request will fail with error412 conditionNotMet.\n\nTo see the latest fingerprint, make a get() request to\nretrieve an image.\n\n`optional string label_fingerprint = 178124825;`"}
     [:string {:gen/max 1}]]
    [:labels
     {:optional true,
-     :getter-doc
-       "<pre>\nLabels to apply to this image. These can be later modified by\nthe setLabels method.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 500195327;</code>",
-     :setter-doc
-       "<pre>\nLabels to apply to this image. These can be later modified by\nthe setLabels method.\n</pre>\n\n<code>map&lt;string, string&gt; labels = 500195327;</code>"}
+     :doc
+       "Labels to apply to this image. These can be later modified by\nthe setLabels method.\n\n`map<string, string> labels = 500195327;`"}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      [:string {:min 1, :gen/max 1}]]]
    [:licenseCodes
     {:optional true,
-     :getter-doc
-       "<pre>\nInteger license codes indicating which licenses are attached to this image.\n</pre>\n\n<code>repeated int64 license_codes = 45482664;</code>\n\n@return A list containing the licenseCodes.",
-     :setter-doc
-       "<pre>\nInteger license codes indicating which licenses are attached to this image.\n</pre>\n\n<code>repeated int64 license_codes = 45482664;</code>\n\n@param values The licenseCodes to add.\n@return This builder for chaining."}
+     :doc
+       "Integer license codes indicating which licenses are attached to this image.\n\n`repeated int64 license_codes = 45482664;`"}
     [:sequential {:min 1, :gen/max 2} :i64]]
    [:licenses
     {:optional true,
-     :getter-doc
-       "<pre>\nAny applicable license URI.\n</pre>\n\n<code>repeated string licenses = 337642578;</code>\n\n@return A list containing the licenses.",
-     :setter-doc
-       "<pre>\nAny applicable license URI.\n</pre>\n\n<code>repeated string licenses = 337642578;</code>\n\n@param values The licenses to add.\n@return This builder for chaining."}
+     :doc
+       "Any applicable license URI.\n\n`repeated string licenses = 337642578;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:name
     {:optional true,
-     :getter-doc
-       "<pre>\nName of the resource; provided by the client when the resource is created.\nThe name must be 1-63 characters long, and comply withRFC1035.\nSpecifically, the name must be 1-63 characters long and match the regular\nexpression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first\ncharacter must be a lowercase letter, and all following characters must be\na dash, lowercase letter, or digit, except the last character, which cannot\nbe a dash.\n</pre>\n\n<code>optional string name = 3373707;</code>\n\n@return The name.",
-     :setter-doc
-       "<pre>\nName of the resource; provided by the client when the resource is created.\nThe name must be 1-63 characters long, and comply withRFC1035.\nSpecifically, the name must be 1-63 characters long and match the regular\nexpression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first\ncharacter must be a lowercase letter, and all following characters must be\na dash, lowercase letter, or digit, except the last character, which cannot\nbe a dash.\n</pre>\n\n<code>optional string name = 3373707;</code>\n\n@param value The name to set.\n@return This builder for chaining."}
+     :doc
+       "Name of the resource; provided by the client when the resource is created.\nThe name must be 1-63 characters long, and comply withRFC1035.\nSpecifically, the name must be 1-63 characters long and match the regular\nexpression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first\ncharacter must be a lowercase letter, and all following characters must be\na dash, lowercase letter, or digit, except the last character, which cannot\nbe a dash.\n\n`optional string name = 3373707;`"}
     [:string {:gen/max 1}]]
    [:params
     {:optional true,
-     :getter-doc
-       "<pre>\nInput only. [Input Only] Additional params passed with the request, but not persisted\nas part of resource payload.\n</pre>\n\n<code>optional .google.cloud.compute.v1.ImageParams params = 78313862;</code>\n\n@return The params.",
-     :setter-doc
-       "<pre>\nInput only. [Input Only] Additional params passed with the request, but not persisted\nas part of resource payload.\n</pre>\n\n<code>optional .google.cloud.compute.v1.ImageParams params = 78313862;</code>"}
+     :doc
+       "Input only. [Input Only] Additional params passed with the request, but not persisted\nas part of resource payload.\n\n`optional .google.cloud.compute.v1.ImageParams params = 78313862;`"}
     :gcp.compute.v1/ImageParams]
    [:rawDisk
     {:optional true,
-     :getter-doc
-       "<pre>\nThe parameters of the raw disk image.\n</pre>\n\n<code>optional .google.cloud.compute.v1.RawDisk raw_disk = 503113556;</code>\n\n@return The rawDisk.",
-     :setter-doc
-       "<pre>\nThe parameters of the raw disk image.\n</pre>\n\n<code>optional .google.cloud.compute.v1.RawDisk raw_disk = 503113556;</code>"}
+     :doc
+       "The parameters of the raw disk image.\n\n`optional .google.cloud.compute.v1.RawDisk raw_disk = 503113556;`"}
     :gcp.compute.v1/RawDisk]
    [:satisfiesPzi
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. Reserved for future use.\n</pre>\n\n<code>optional bool satisfies_pzi = 480964257;</code>\n\n@return The satisfiesPzi."}
+     :doc
+       "Output only. Reserved for future use.\n\n`optional bool satisfies_pzi = 480964257;`"}
     :boolean]
    [:satisfiesPzs
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Reserved for future use.\n</pre>\n\n<code>optional bool satisfies_pzs = 480964267;</code>\n\n@return The satisfiesPzs."}
+     :doc
+       "Output only. [Output Only] Reserved for future use.\n\n`optional bool satisfies_pzs = 480964267;`"}
     :boolean]
    [:selfLink
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] Server-defined URL for the resource.\n</pre>\n\n<code>optional string self_link = 456214797;</code>\n\n@return The selfLink."}
+     :doc
+       "Output only. [Output Only] Server-defined URL for the resource.\n\n`optional string self_link = 456214797;`"}
     [:string {:gen/max 1}]]
    [:shieldedInstanceInitialState
     {:optional true,
-     :getter-doc
-       "<pre>\nSet the secure boot keys of shielded instance.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.InitialStateConfig shielded_instance_initial_state = 192356867;\n</code>\n\n@return The shieldedInstanceInitialState.",
-     :setter-doc
-       "<pre>\nSet the secure boot keys of shielded instance.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.InitialStateConfig shielded_instance_initial_state = 192356867;\n</code>"}
+     :doc
+       "Set the secure boot keys of shielded instance.\n\n`optional .google.cloud.compute.v1.InitialStateConfig shielded_instance_initial_state = 192356867;`"}
     :gcp.compute.v1/InitialStateConfig]
    [:sourceDisk
     {:optional true,
-     :getter-doc
-       "<pre>\nURL of the source disk used to create this image.\nFor example, the following are valid values:\n\n- https://www.googleapis.com/compute/v1/projects/project/zones/zone/disks/disk\n- projects/project/zones/zone/disks/disk\n- zones/zone/disks/disk\n\n\n\nIn order to create an image, you must provide the full or partial URL of\none of the following:\n\n- The rawDisk.source URL\n- The sourceDisk URL\n- The sourceImage URL\n- The sourceSnapshot URL\n</pre>\n\n<code>optional string source_disk = 451753793;</code>\n\n@return The sourceDisk.",
-     :setter-doc
-       "<pre>\nURL of the source disk used to create this image.\nFor example, the following are valid values:\n\n- https://www.googleapis.com/compute/v1/projects/project/zones/zone/disks/disk\n- projects/project/zones/zone/disks/disk\n- zones/zone/disks/disk\n\n\n\nIn order to create an image, you must provide the full or partial URL of\none of the following:\n\n- The rawDisk.source URL\n- The sourceDisk URL\n- The sourceImage URL\n- The sourceSnapshot URL\n</pre>\n\n<code>optional string source_disk = 451753793;</code>\n\n@param value The sourceDisk to set.\n@return This builder for chaining."}
+     :doc
+       "URL of the source disk used to create this image.\nFor example, the following are valid values:\n\n- https://www.googleapis.com/compute/v1/projects/project/zones/zone/disks/disk\n- projects/project/zones/zone/disks/disk\n- zones/zone/disks/disk\n\nIn order to create an image, you must provide the full or partial URL of\none of the following:\n\n- The rawDisk.source URL\n- The sourceDisk URL\n- The sourceImage URL\n- The sourceSnapshot URL\n\n`optional string source_disk = 451753793;`"}
     [:string {:gen/max 1}]]
    [:sourceDiskEncryptionKey
     {:optional true,
-     :getter-doc
-       "<pre>\nThecustomer-supplied\nencryption key of the source disk. Required if the source disk is\nprotected by a customer-supplied encryption key.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.CustomerEncryptionKey source_disk_encryption_key = 531501153;\n</code>\n\n@return The sourceDiskEncryptionKey.",
-     :setter-doc
-       "<pre>\nThecustomer-supplied\nencryption key of the source disk. Required if the source disk is\nprotected by a customer-supplied encryption key.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.CustomerEncryptionKey source_disk_encryption_key = 531501153;\n</code>"}
+     :doc
+       "Thecustomer-supplied\nencryption key of the source disk. Required if the source disk is\nprotected by a customer-supplied encryption key.\n\n`optional .google.cloud.compute.v1.CustomerEncryptionKey source_disk_encryption_key = 531501153;`"}
     :gcp.compute.v1/CustomerEncryptionKey]
    [:sourceDiskId
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only]\nThe ID value of the disk used to create this image. This value may be used\nto determine whether the image was taken from the current or a previous\ninstance of a given disk name.\n</pre>\n\n<code>optional string source_disk_id = 454190809;</code>\n\n@return The sourceDiskId."}
+     :doc
+       "Output only. [Output Only]\nThe ID value of the disk used to create this image. This value may be used\nto determine whether the image was taken from the current or a previous\ninstance of a given disk name.\n\n`optional string source_disk_id = 454190809;`"}
     [:string {:gen/max 1}]]
    [:sourceImage
     {:optional true,
-     :getter-doc
-       "<pre>\nURL of the source image used to create this image.\nThe following are valid formats for the URL:\n\n- https://www.googleapis.com/compute/v1/projects/project_id/global/\nimages/image_name\n- projects/project_id/global/images/image_name\n\n\n\nIn order to create an image, you must provide the full or partial URL of\none of the following:\n\n- The rawDisk.source URL\n- The sourceDisk URL\n- The sourceImage URL\n- The sourceSnapshot URL\n</pre>\n\n<code>optional string source_image = 50443319;</code>\n\n@return The sourceImage.",
-     :setter-doc
-       "<pre>\nURL of the source image used to create this image.\nThe following are valid formats for the URL:\n\n- https://www.googleapis.com/compute/v1/projects/project_id/global/\nimages/image_name\n- projects/project_id/global/images/image_name\n\n\n\nIn order to create an image, you must provide the full or partial URL of\none of the following:\n\n- The rawDisk.source URL\n- The sourceDisk URL\n- The sourceImage URL\n- The sourceSnapshot URL\n</pre>\n\n<code>optional string source_image = 50443319;</code>\n\n@param value The sourceImage to set.\n@return This builder for chaining."}
+     :doc
+       "URL of the source image used to create this image.\nThe following are valid formats for the URL:\n\n- https://www.googleapis.com/compute/v1/projects/project_id/global/\nimages/image_name\n- projects/project_id/global/images/image_name\n\nIn order to create an image, you must provide the full or partial URL of\none of the following:\n\n- The rawDisk.source URL\n- The sourceDisk URL\n- The sourceImage URL\n- The sourceSnapshot URL\n\n`optional string source_image = 50443319;`"}
     [:string {:gen/max 1}]]
    [:sourceImageEncryptionKey
     {:optional true,
-     :getter-doc
-       "<pre>\nThe customer-supplied encryption key of the source image. Required if the\nsource image is protected by a customer-supplied encryption key.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.CustomerEncryptionKey source_image_encryption_key = 381503659;\n</code>\n\n@return The sourceImageEncryptionKey.",
-     :setter-doc
-       "<pre>\nThe customer-supplied encryption key of the source image. Required if the\nsource image is protected by a customer-supplied encryption key.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.CustomerEncryptionKey source_image_encryption_key = 381503659;\n</code>"}
+     :doc
+       "The customer-supplied encryption key of the source image. Required if the\nsource image is protected by a customer-supplied encryption key.\n\n`optional .google.cloud.compute.v1.CustomerEncryptionKey source_image_encryption_key = 381503659;`"}
     :gcp.compute.v1/CustomerEncryptionKey]
    [:sourceImageId
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only]\nThe ID value of the image used to create this image. This value may be used\nto determine whether the image was taken from the current or a previous\ninstance of a given image name.\n</pre>\n\n<code>optional string source_image_id = 55328291;</code>\n\n@return The sourceImageId."}
+     :doc
+       "Output only. [Output Only]\nThe ID value of the image used to create this image. This value may be used\nto determine whether the image was taken from the current or a previous\ninstance of a given image name.\n\n`optional string source_image_id = 55328291;`"}
     [:string {:gen/max 1}]]
    [:sourceSnapshot
     {:optional true,
-     :getter-doc
-       "<pre>\nURL of the source snapshot used to create this image.\nThe following are valid formats for the URL:\n\n- https://www.googleapis.com/compute/v1/projects/project_id/global/\nsnapshots/snapshot_name\n- projects/project_id/global/snapshots/snapshot_name\n\n\n\nIn order to create an image, you must provide the full or partial URL of\none of the following:\n\n- The rawDisk.source URL\n- The sourceDisk URL\n- The sourceImage URL\n- The sourceSnapshot URL\n</pre>\n\n<code>optional string source_snapshot = 126061928;</code>\n\n@return The sourceSnapshot.",
-     :setter-doc
-       "<pre>\nURL of the source snapshot used to create this image.\nThe following are valid formats for the URL:\n\n- https://www.googleapis.com/compute/v1/projects/project_id/global/\nsnapshots/snapshot_name\n- projects/project_id/global/snapshots/snapshot_name\n\n\n\nIn order to create an image, you must provide the full or partial URL of\none of the following:\n\n- The rawDisk.source URL\n- The sourceDisk URL\n- The sourceImage URL\n- The sourceSnapshot URL\n</pre>\n\n<code>optional string source_snapshot = 126061928;</code>\n\n@param value The sourceSnapshot to set.\n@return This builder for chaining."}
+     :doc
+       "URL of the source snapshot used to create this image.\nThe following are valid formats for the URL:\n\n- https://www.googleapis.com/compute/v1/projects/project_id/global/\nsnapshots/snapshot_name\n- projects/project_id/global/snapshots/snapshot_name\n\nIn order to create an image, you must provide the full or partial URL of\none of the following:\n\n- The rawDisk.source URL\n- The sourceDisk URL\n- The sourceImage URL\n- The sourceSnapshot URL\n\n`optional string source_snapshot = 126061928;`"}
     [:string {:gen/max 1}]]
    [:sourceSnapshotEncryptionKey
     {:optional true,
-     :getter-doc
-       "<pre>\nThe customer-supplied encryption key of the source snapshot. Required if\nthe source snapshot is protected by a customer-supplied encryption key.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.CustomerEncryptionKey source_snapshot_encryption_key = 303679322;\n</code>\n\n@return The sourceSnapshotEncryptionKey.",
-     :setter-doc
-       "<pre>\nThe customer-supplied encryption key of the source snapshot. Required if\nthe source snapshot is protected by a customer-supplied encryption key.\n</pre>\n\n<code>\noptional .google.cloud.compute.v1.CustomerEncryptionKey source_snapshot_encryption_key = 303679322;\n</code>"}
+     :doc
+       "The customer-supplied encryption key of the source snapshot. Required if\nthe source snapshot is protected by a customer-supplied encryption key.\n\n`optional .google.cloud.compute.v1.CustomerEncryptionKey source_snapshot_encryption_key = 303679322;`"}
     :gcp.compute.v1/CustomerEncryptionKey]
    [:sourceSnapshotId
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only]\nThe ID value of the snapshot used to create this image. This value may be\nused to determine whether the snapshot was taken from the current or a\nprevious instance of a given snapshot name.\n</pre>\n\n<code>optional string source_snapshot_id = 98962258;</code>\n\n@return The sourceSnapshotId."}
+     :doc
+       "Output only. [Output Only]\nThe ID value of the snapshot used to create this image. This value may be\nused to determine whether the snapshot was taken from the current or a\nprevious instance of a given snapshot name.\n\n`optional string source_snapshot_id = 98962258;`"}
     [:string {:gen/max 1}]]
    [:sourceType
     {:optional true,
-     :getter-doc
-       "<pre>\nThe type of the image used to create this disk. The\ndefault and only valid value is RAW.\nCheck the SourceType enum for the list of possible values.\n</pre>\n\n<code>optional string source_type = 452245726;</code>\n\n@return The sourceType.",
-     :setter-doc
-       "<pre>\nThe type of the image used to create this disk. The\ndefault and only valid value is RAW.\nCheck the SourceType enum for the list of possible values.\n</pre>\n\n<code>optional string source_type = 452245726;</code>\n\n@param value The sourceType to set.\n@return This builder for chaining."}
+     :doc
+       "The type of the image used to create this disk. The\ndefault and only valid value is RAW.\nCheck the SourceType enum for the list of possible values.\n\n`optional string source_type = 452245726;`"}
     [:string {:gen/max 1}]]
    [:status
     {:optional true,
      :read-only true,
-     :getter-doc
-       "<pre>\nOutput only. [Output Only] The status of the image. An image can be used to create other\nresources, such as instances, only after the image has been successfully\ncreated and the status is set to READY. Possible\nvalues are FAILED, PENDING, orREADY.\nCheck the Status enum for the list of possible values.\n</pre>\n\n<code>optional string status = 181260274;</code>\n\n@return The status."}
+     :doc
+       "Output only. [Output Only] The status of the image. An image can be used to create other\nresources, such as instances, only after the image has been successfully\ncreated and the status is set to READY. Possible\nvalues are FAILED, PENDING, orREADY.\nCheck the Status enum for the list of possible values.\n\n`optional string status = 181260274;`"}
     [:string {:gen/max 1}]]
    [:storageLocations
     {:optional true,
-     :getter-doc
-       "<pre>\nCloud Storage bucket storage location of the image (regional or\nmulti-regional).\n</pre>\n\n<code>repeated string storage_locations = 328005274;</code>\n\n@return A list containing the storageLocations.",
-     :setter-doc
-       "<pre>\nCloud Storage bucket storage location of the image (regional or\nmulti-regional).\n</pre>\n\n<code>repeated string storage_locations = 328005274;</code>\n\n@param values The storageLocations to add.\n@return This builder for chaining."}
+     :doc
+       "Cloud Storage bucket storage location of the image (regional or\nmulti-regional).\n\n`repeated string storage_locations = 328005274;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (global/include-registry! "gcp.compute.v1.Image"

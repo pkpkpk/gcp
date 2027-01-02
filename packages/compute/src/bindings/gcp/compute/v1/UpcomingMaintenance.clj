@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.compute.v1.UpcomingMaintenance
   {:doc
-     "<pre>\nUpcoming Maintenance notification information.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.UpcomingMaintenance}"
+     "Upcoming Maintenance notification information.\n\nProtobuf type `google.cloud.compute.v1.UpcomingMaintenance`"
    :file-git-sha "75944f3ef3597403f76da765f8eb1091b0401537"
    :fqcn "com.google.cloud.compute.v1.UpcomingMaintenance"
    :gcp.dev/certification
-     {:base-seed 1798810100362
+     {:base-seed 1798842826822
       :manifest "0d7d1630-c692-5ac3-a86c-a90a31a782c7"
       :passed-stages
-        {:smoke 1798810100362 :standard 1798810100363 :stress 1798810100364}
+        {:smoke 1798842826822 :standard 1798842826823 :stress 1798842826824}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2027-01-01T13:28:20.373943171Z"}}
+      :timestamp "2027-01-01T22:33:46.832701583Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let seq some? when])
   (:require [gcp.foreign.com.google.protobuf :as protobuf]
             [gcp.global :as global])
@@ -33,7 +33,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.UpcomingMaintenance.MaintenanceReasons}",
+      "Protobuf enum `google.cloud.compute.v1.UpcomingMaintenance.MaintenanceReasons`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/UpcomingMaintenance.MaintenanceReasons}
    "UNDEFINED_MAINTENANCE_REASONS" "FAILURE_CUSTOMER_REPORTED" "FAILURE_DISK"
@@ -48,7 +48,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.UpcomingMaintenance.MaintenanceStatus}",
+      "Protobuf enum `google.cloud.compute.v1.UpcomingMaintenance.MaintenanceStatus`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/UpcomingMaintenance.MaintenanceStatus}
    "UNDEFINED_MAINTENANCE_STATUS" "ONGOING" "PENDING" "UNKNOWN"])
@@ -57,7 +57,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nDefines the type of maintenance.\n</pre>\n\nProtobuf enum {@code google.cloud.compute.v1.UpcomingMaintenance.Type}",
+      "Defines the type of maintenance.\n\nProtobuf enum `google.cloud.compute.v1.UpcomingMaintenance.Type`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.compute.v1/UpcomingMaintenance.Type} "UNDEFINED_TYPE"
    "MULTIPLE" "SCHEDULED" "UNKNOWN_TYPE" "UNSCHEDULED"])
@@ -111,64 +111,48 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nUpcoming Maintenance notification information.\n</pre>\n\nProtobuf type {@code google.cloud.compute.v1.UpcomingMaintenance}",
+      "Upcoming Maintenance notification information.\n\nProtobuf type `google.cloud.compute.v1.UpcomingMaintenance`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.compute.v1/UpcomingMaintenance}
    [:canReschedule
     {:optional true,
-     :getter-doc
-       "<pre>\nIndicates if the maintenance can be customer triggered.\n</pre>\n\n<code>optional bool can_reschedule = 95981977;</code>\n\n@return The canReschedule.",
-     :setter-doc
-       "<pre>\nIndicates if the maintenance can be customer triggered.\n</pre>\n\n<code>optional bool can_reschedule = 95981977;</code>\n\n@param value The canReschedule to set.\n@return This builder for chaining."}
+     :doc
+       "Indicates if the maintenance can be customer triggered.\n\n`optional bool can_reschedule = 95981977;`"}
     :boolean]
    [:latestWindowStartTime
     {:optional true,
-     :getter-doc
-       "<pre>\nThe latest time for the planned maintenance window to start.\nThis timestamp value is in RFC3339 text format.\n</pre>\n\n<code>optional string latest_window_start_time = 128032129;</code>\n\n@return The latestWindowStartTime.",
-     :setter-doc
-       "<pre>\nThe latest time for the planned maintenance window to start.\nThis timestamp value is in RFC3339 text format.\n</pre>\n\n<code>optional string latest_window_start_time = 128032129;</code>\n\n@param value The latestWindowStartTime to set.\n@return This builder for chaining."}
+     :doc
+       "The latest time for the planned maintenance window to start.\nThis timestamp value is in RFC3339 text format.\n\n`optional string latest_window_start_time = 128032129;`"}
     [:string {:gen/max 1}]]
    [:maintenanceOnShutdown
     {:optional true,
-     :getter-doc
-       "<pre>\nIndicates whether the UpcomingMaintenance will be triggered on VM shutdown.\n</pre>\n\n<code>optional bool maintenance_on_shutdown = 231055754;</code>\n\n@return The maintenanceOnShutdown.",
-     :setter-doc
-       "<pre>\nIndicates whether the UpcomingMaintenance will be triggered on VM shutdown.\n</pre>\n\n<code>optional bool maintenance_on_shutdown = 231055754;</code>\n\n@param value The maintenanceOnShutdown to set.\n@return This builder for chaining."}
+     :doc
+       "Indicates whether the UpcomingMaintenance will be triggered on VM shutdown.\n\n`optional bool maintenance_on_shutdown = 231055754;`"}
     :boolean]
    [:maintenanceReasons
     {:optional true,
-     :getter-doc
-       "<pre>\nThe reasons for the maintenance. Only valid for vms.\nCheck the MaintenanceReasons enum for the list of possible values.\n</pre>\n\n<code>repeated string maintenance_reasons = 140283267;</code>\n\n@return A list containing the maintenanceReasons.",
-     :setter-doc
-       "<pre>\nThe reasons for the maintenance. Only valid for vms.\nCheck the MaintenanceReasons enum for the list of possible values.\n</pre>\n\n<code>repeated string maintenance_reasons = 140283267;</code>\n\n@param values The maintenanceReasons to add.\n@return This builder for chaining."}
+     :doc
+       "The reasons for the maintenance. Only valid for vms.\nCheck the MaintenanceReasons enum for the list of possible values.\n\n`repeated string maintenance_reasons = 140283267;`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]
    [:maintenanceStatus
     {:optional true,
-     :getter-doc
-       "<pre>\n\nCheck the MaintenanceStatus enum for the list of possible values.\n</pre>\n\n<code>optional string maintenance_status = 81645214;</code>\n\n@return The maintenanceStatus.",
-     :setter-doc
-       "<pre>\n\nCheck the MaintenanceStatus enum for the list of possible values.\n</pre>\n\n<code>optional string maintenance_status = 81645214;</code>\n\n@param value The maintenanceStatus to set.\n@return This builder for chaining."}
+     :doc
+       "Check the MaintenanceStatus enum for the list of possible values.\n\n`optional string maintenance_status = 81645214;`"}
     [:string {:gen/max 1}]]
    [:type
     {:optional true,
-     :getter-doc
-       "<pre>\nDefines the type of maintenance.\nCheck the Type enum for the list of possible values.\n</pre>\n\n<code>optional string type = 3575610;</code>\n\n@return The type.",
-     :setter-doc
-       "<pre>\nDefines the type of maintenance.\nCheck the Type enum for the list of possible values.\n</pre>\n\n<code>optional string type = 3575610;</code>\n\n@param value The type to set.\n@return This builder for chaining."}
+     :doc
+       "Defines the type of maintenance.\nCheck the Type enum for the list of possible values.\n\n`optional string type = 3575610;`"}
     [:string {:gen/max 1}]]
    [:windowEndTime
     {:optional true,
-     :getter-doc
-       "<pre>\nThe time by which the maintenance disruption will be completed.\nThis timestamp value is in RFC3339 text format.\n</pre>\n\n<code>optional string window_end_time = 271816480;</code>\n\n@return The windowEndTime.",
-     :setter-doc
-       "<pre>\nThe time by which the maintenance disruption will be completed.\nThis timestamp value is in RFC3339 text format.\n</pre>\n\n<code>optional string window_end_time = 271816480;</code>\n\n@param value The windowEndTime to set.\n@return This builder for chaining."}
+     :doc
+       "The time by which the maintenance disruption will be completed.\nThis timestamp value is in RFC3339 text format.\n\n`optional string window_end_time = 271816480;`"}
     [:string {:gen/max 1}]]
    [:windowStartTime
     {:optional true,
-     :getter-doc
-       "<pre>\nThe current start time of the maintenance window.\nThis timestamp value is in RFC3339 text format.\n</pre>\n\n<code>optional string window_start_time = 473061433;</code>\n\n@return The windowStartTime.",
-     :setter-doc
-       "<pre>\nThe current start time of the maintenance window.\nThis timestamp value is in RFC3339 text format.\n</pre>\n\n<code>optional string window_start_time = 473061433;</code>\n\n@param value The windowStartTime to set.\n@return This builder for chaining."}
+     :doc
+       "The current start time of the maintenance window.\nThis timestamp value is in RFC3339 text format.\n\n`optional string window_start_time = 473061433;`"}
     [:string {:gen/max 1}]]])
 
 (global/include-registry!

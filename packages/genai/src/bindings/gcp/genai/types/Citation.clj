@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.Citation"
    :gcp.dev/certification
-     {:base-seed 1798637230421
+     {:base-seed 1798842850860
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637230421 :standard 1798637230422 :stress 1798637230423}
+        {:smoke 1798842850860 :standard 1798842850861 :stress 1798842850862}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:10.427606480Z"}}
+      :timestamp "2027-01-01T22:34:10.868388252Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.GoogleTypeDate :as GoogleTypeDate]
             [gcp.global :as global])
@@ -71,40 +71,33 @@
     :gcp/key :gcp.genai.types/Citation}
    [:endIndex
     {:optional true,
-     :getter-doc "Output only. The end index of the citation in the content.",
-     :setter-doc
-       "Setter for endIndex.\n\n<p>endIndex: Output only. The end index of the citation in the content."}
+     :doc
+       "Setter for endIndex.\n\nendIndex: Output only. The end index of the citation in the content."}
     :i32]
    [:license
     {:optional true,
-     :getter-doc "Output only. The license of the source of the citation.",
-     :setter-doc
-       "Setter for license.\n\n<p>license: Output only. The license of the source of the citation."}
+     :doc
+       "Setter for license.\n\nlicense: Output only. The license of the source of the citation."}
     [:string {:min 1, :gen/max 1}]]
    [:publicationDate
     {:optional true,
-     :getter-doc
-       "Output only. The publication date of the source of the citation.",
-     :setter-doc
-       "Setter for publicationDate.\n\n<p>publicationDate: Output only. The publication date of the source of the citation."}
+     :doc
+       "Setter for publicationDate.\n\npublicationDate: Output only. The publication date of the source of the citation."}
     :gcp.genai.types/GoogleTypeDate]
    [:startIndex
     {:optional true,
-     :getter-doc "Output only. The start index of the citation in the content.",
-     :setter-doc
-       "Setter for startIndex.\n\n<p>startIndex: Output only. The start index of the citation in the content."}
+     :doc
+       "Setter for startIndex.\n\nstartIndex: Output only. The start index of the citation in the content."}
     :i32]
    [:title
     {:optional true,
-     :getter-doc "Output only. The title of the source of the citation.",
-     :setter-doc
-       "Setter for title.\n\n<p>title: Output only. The title of the source of the citation."}
+     :doc
+       "Setter for title.\n\ntitle: Output only. The title of the source of the citation."}
     [:string {:min 1, :gen/max 1}]]
    [:uri
     {:optional true,
-     :getter-doc "Output only. The URI of the source of the citation.",
-     :setter-doc
-       "Setter for uri.\n\n<p>uri: Output only. The URI of the source of the citation."}
+     :doc
+       "Setter for uri.\n\nuri: Output only. The URI of the source of the citation."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.Citation"

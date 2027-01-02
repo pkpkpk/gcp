@@ -5,13 +5,13 @@
    :file-git-sha "850d527dd945a040c2aa9a50f82060c53fde4d64"
    :fqcn "com.google.genai.types.GenerationConfigRoutingConfig"
    :gcp.dev/certification
-     {:base-seed 1798637225515
+     {:base-seed 1798842844786
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637225515 :standard 1798637225516 :stress 1798637225517}
+        {:smoke 1798842844786 :standard 1798842844787 :stress 1798842844788}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:05.520787686Z"}}
+      :timestamp "2027-01-01T22:34:04.792635892Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get let some? when])
   (:require [gcp.genai.types.GenerationConfigRoutingConfigAutoRoutingMode :as
              GenerationConfigRoutingConfigAutoRoutingMode]
@@ -65,16 +65,13 @@
     :gcp/key :gcp.genai.types/GenerationConfigRoutingConfig}
    [:autoMode
     {:optional true,
-     :getter-doc
-       "In this mode, the model is selected automatically based on the content of the request.",
-     :setter-doc
-       "Setter for autoMode.\n\n<p>autoMode: In this mode, the model is selected automatically based on the content of the\nrequest."}
+     :doc
+       "Setter for autoMode.\n\nautoMode: In this mode, the model is selected automatically based on the content of the\nrequest."}
     :gcp.genai.types/GenerationConfigRoutingConfigAutoRoutingMode]
    [:manualMode
     {:optional true,
-     :getter-doc "In this mode, the model is specified manually.",
-     :setter-doc
-       "Setter for manualMode.\n\n<p>manualMode: In this mode, the model is specified manually."}
+     :doc
+       "Setter for manualMode.\n\nmanualMode: In this mode, the model is specified manually."}
     :gcp.genai.types/GenerationConfigRoutingConfigManualRoutingMode]])
 
 (global/include-registry! "gcp.genai.types.GenerationConfigRoutingConfig"

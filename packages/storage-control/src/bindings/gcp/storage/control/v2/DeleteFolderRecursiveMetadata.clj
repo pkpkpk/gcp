@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.storage.control.v2.DeleteFolderRecursiveMetadata
   {:doc
-     "<pre>\nMessage returned in the metadata field of the Operation resource for\nDeleteFolderRecursive operations.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.DeleteFolderRecursiveMetadata}"
+     "Message returned in the metadata field of the Operation resource for\nDeleteFolderRecursive operations.\n\nProtobuf type `google.storage.control.v2.DeleteFolderRecursiveMetadata`"
    :file-git-sha "5c6478cfe19f0e6fed142f628f625a978a16f345"
    :fqcn "com.google.storage.control.v2.DeleteFolderRecursiveMetadata"
    :gcp.dev/certification
-     {:base-seed 1798637268838
+     {:base-seed 1798842899557
       :manifest "0ddc166a-fc33-5da3-a9b2-4ad0863e563a"
       :passed-stages
-        {:smoke 1798637268838 :standard 1798637268839 :stress 1798637268840}
+        {:smoke 1798842899557 :standard 1798842899558 :stress 1798842899559}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:48.844115493Z"}}
+      :timestamp "2027-01-01T22:34:59.565547194Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.global :as global]
@@ -56,22 +56,18 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nMessage returned in the metadata field of the Operation resource for\nDeleteFolderRecursive operations.\n</pre>\n\nProtobuf type {@code google.storage.control.v2.DeleteFolderRecursiveMetadata}",
+      "Message returned in the metadata field of the Operation resource for\nDeleteFolderRecursive operations.\n\nProtobuf type `google.storage.control.v2.DeleteFolderRecursiveMetadata`",
     :gcp/category :protobuf-message,
     :gcp/key :gcp.storage.control.v2/DeleteFolderRecursiveMetadata}
    [:commonMetadata
     {:optional true,
-     :getter-doc
-       "<pre>\nGeneric metadata for the long running operation.\n</pre>\n\n<code>.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;</code>\n\n@return The commonMetadata.",
-     :setter-doc
-       "<pre>\nGeneric metadata for the long running operation.\n</pre>\n\n<code>.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;\n</code>"}
+     :doc
+       "Generic metadata for the long running operation.\n\n`.google.storage.control.v2.CommonLongRunningOperationMetadata common_metadata = 1;`"}
     :gcp.storage.control.v2/CommonLongRunningOperationMetadata]
    [:folderId
     {:optional true,
-     :getter-doc
-       "<pre>\nThe path of the folder recursively deleted.\n</pre>\n\n<code>string folder_id = 2;</code>\n\n@return The folderId.",
-     :setter-doc
-       "<pre>\nThe path of the folder recursively deleted.\n</pre>\n\n<code>string folder_id = 2;</code>\n\n@param value The folderId to set.\n@return This builder for chaining."}
+     :doc
+       "The path of the folder recursively deleted.\n\n`string folder_id = 2;`"}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.storage.control.v2.DeleteFolderRecursiveMetadata"

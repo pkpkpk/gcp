@@ -1,17 +1,17 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.pubsub.v1.BigtableConfig
   {:doc
-     "<pre>\nConfiguration for a Bigtable subscription, which will write a Pub/Sub message\nto a Bigtable row. See the ColumnFamilyMapping documentation below for\ndetails on how the row keys and columns will be written.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.BigtableConfig}"
+     "Configuration for a Bigtable subscription, which will write a Pub/Sub message\nto a Bigtable row. See the ColumnFamilyMapping documentation below for\ndetails on how the row keys and columns will be written.\n\nProtobuf type `google.pubsub.v1.BigtableConfig`"
    :file-git-sha "75cb0a83529ce06f472f7e12eef70865422069a8"
    :fqcn "com.google.pubsub.v1.BigtableConfig"
    :gcp.dev/certification
-     {:base-seed 1798637203126
+     {:base-seed 1798842878478
       :manifest "335c97eb-c593-5906-b928-c6d4add7b16d"
       :passed-stages
-        {:smoke 1798637203126 :standard 1798637203127 :stress 1798637203128}
+        {:smoke 1798842878478 :standard 1798842878479 :stress 1798842878480}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:43.165128212Z"}}
+      :timestamp "2027-01-01T22:34:38.516082805Z"}}
   (:refer-clojure :only
                   [assoc case cond cond-> contains? declare defn get let not=
                    seq some->> some? when])
@@ -47,7 +47,7 @@
   [:enum
    {:closed true,
     :doc
-      "<pre>\nPossible states for a Bigtable subscription.\nNote: more states could be added in the future. Please code accordingly.\n</pre>\n\nProtobuf enum {@code google.pubsub.v1.BigtableConfig.State}",
+      "Possible states for a Bigtable subscription.\nNote: more states could be added in the future. Please code accordingly.\n\nProtobuf enum `google.pubsub.v1.BigtableConfig.State`",
     :gcp/category :nested/enum,
     :gcp/key :gcp.pubsub.v1/BigtableConfig.State} "STATE_UNSPECIFIED" "ACTIVE"
    "NOT_FOUND" "APP_PROFILE_MISCONFIGURED" "PERMISSION_DENIED" "SCHEMA_MISMATCH"
@@ -68,7 +68,7 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRow key definition that reads the input message fields based on the field\nnames of the table's structured row key\n({$universe.dns_names.final_documentation_domain}/bigtable/docs/manage-row-key-schemas).\nNote that if the field is nullable in the structured row key, then it\nneed not be present in the message; null will be used instead.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.RowKeySchema}",
+      "Row key definition that reads the input message fields based on the field\nnames of the table's structured row key\n({$universe.dns_names.final_documentation_domain}/bigtable/docs/manage-row-key-schemas).\nNote that if the field is nullable in the structured row key, then it\nneed not be present in the message; null will be used instead.\n\nProtobuf type `google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.RowKeySchema`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.pubsub.v1/BigtableConfig.ColumnFamilyMapping.RowKeySchema}])
 
@@ -96,27 +96,22 @@
   [:map
    {:closed true,
     :doc
-      "<pre>\nRow key definition based on fields from the message.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.DelimitedKey}",
+      "Row key definition based on fields from the message.\n\nProtobuf type `google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.DelimitedKey`",
     :gcp/category :nested/protobuf-message,
     :gcp/key :gcp.pubsub.v1/BigtableConfig.ColumnFamilyMapping.DelimitedKey}
    [:delimiter
     {:optional true,
-     :getter-doc
-       "<pre>\nOptional. Byte sequence used to delimit concatenated fields. Must be\nspecified if multiple key fields are used. The delimiter must contain\nat least 1 character and at most 50 characters.\n</pre>\n\n<code>bytes delimiter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The delimiter.",
-     :setter-doc
-       "<pre>\nOptional. Byte sequence used to delimit concatenated fields. Must be\nspecified if multiple key fields are used. The delimiter must contain\nat least 1 character and at most 50 characters.\n</pre>\n\n<code>bytes delimiter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The delimiter to set.\n@return This builder for chaining."}
+     :doc
+       "Optional. Byte sequence used to delimit concatenated fields. Must be\nspecified if multiple key fields are used. The delimiter must contain\nat least 1 character and at most 50 characters.\n\n`bytes delimiter = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
     :gcp.foreign.com.google.protobuf/ByteString]
    [:keyFields
-    {:getter-doc
-       "<pre>\nRequired. The key fields to construct from the row key. The fields must\nbe present in the message as a top-level field, i.e. JSON path\nexpressions will not traverse into nested objects.\n</pre>\n\n<code>repeated string key_fields = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@return A list containing the keyFields.",
-     :setter-doc
-       "<pre>\nRequired. The key fields to construct from the row key. The fields must\nbe present in the message as a top-level field, i.e. JSON path\nexpressions will not traverse into nested objects.\n</pre>\n\n<code>repeated string key_fields = 1 [(.google.api.field_behavior) = REQUIRED];</code>\n\n@param values The keyFields to add.\n@return This builder for chaining."}
+    {:doc
+       "Required. The key fields to construct from the row key. The fields must\nbe present in the message as a top-level field, i.e. JSON path\nexpressions will not traverse into nested objects.\n\n`repeated string key_fields = 1 [(.google.api.field_behavior) = REQUIRED];`"}
     :gcp.foreign.com.google.protobuf/ProtocolStringList]])
 
 (def ColumnFamilyMapping$KeyDefinitionCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key
       :gcp.pubsub.v1/BigtableConfig.ColumnFamilyMapping.KeyDefinitionCase}
@@ -155,23 +150,19 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nConfiguration for writing a Pub/Sub message to a Bigtable row with a\nuser-defined key and writing to column families.\n\nIf this field is set:\n\n- The subscription messages must be formatted as JSON.\n- The row key mapping is configured in the `key_definition` section.\n- The top-level fields will be written either:\n- By default, they will be written to the `data` column family with the\nfield name as the column qualifier.\n- But if the field name matches an existing column family (except for\nthe default `data` column), then that field will be written to that\ncolumn family, either as a scalar or its next level nested fields if\nit's a JSON object.\n- The cell timestamp will be the message publish timestamp.\n\nIf the field is not set, the default behavior is to write:\n\n- row key: subscription name, message ID hash, and message ID delimited by\n`#`.\n- columns: message bytes written to a single column family `data` with an\nempty-string column qualifier.\n- cell timestamp: the message publish timestamp.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.BigtableConfig.ColumnFamilyMapping}",
+      "Configuration for writing a Pub/Sub message to a Bigtable row with a\nuser-defined key and writing to column families.\n\nIf this field is set:\n\n- The subscription messages must be formatted as JSON.\n- The row key mapping is configured in the `key_definition` section.\n- The top-level fields will be written either:\n- By default, they will be written to the `data` column family with the\nfield name as the column qualifier.\n- But if the field name matches an existing column family (except for\nthe default `data` column), then that field will be written to that\ncolumn family, either as a scalar or its next level nested fields if\nit's a JSON object.\n- The cell timestamp will be the message publish timestamp.\n\nIf the field is not set, the default behavior is to write:\n\n- row key: subscription name, message ID hash, and message ID delimited by\n`#`.\n- columns: message bytes written to a single column family `data` with an\nempty-string column qualifier.\n- cell timestamp: the message publish timestamp.\n\nProtobuf type `google.pubsub.v1.BigtableConfig.ColumnFamilyMapping`",
     :gcp/category :nested/union-protobuf-oneof,
     :gcp/key :gcp.pubsub.v1/BigtableConfig.ColumnFamilyMapping}
    [:map {:closed true}
     [:delimitedKey
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. If set, the row key is constructed from the given key fields\nand delimiter. All key fields must be present in the message;\notherwise, the message remains in the subscription backlog.\n</pre>\n\n<code>\n.google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.DelimitedKey delimited_key = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The delimitedKey.",
-      :setter-doc
-        "<pre>\nOptional. If set, the row key is constructed from the given key fields\nand delimiter. All key fields must be present in the message;\notherwise, the message remains in the subscription backlog.\n</pre>\n\n<code>\n.google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.DelimitedKey delimited_key = 2 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. If set, the row key is constructed from the given key fields\nand delimiter. All key fields must be present in the message;\notherwise, the message remains in the subscription backlog.\n\n`.google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.DelimitedKey delimited_key = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:ref :gcp.pubsub.v1/BigtableConfig.ColumnFamilyMapping.DelimitedKey]]
     [:rowKeySchema
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. If set, the row key is constructed from the field names of\nthe table's structured row key\n({$universe.dns_names.final_documentation_domain}/bigtable/docs/manage-row-key-schemas).\nNote that if the field is nullable in the structured row key, then it\nneed not be present in the message; null will be used instead.\n</pre>\n\n<code>\n.google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.RowKeySchema row_key_schema = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The rowKeySchema.",
-      :setter-doc
-        "<pre>\nOptional. If set, the row key is constructed from the field names of\nthe table's structured row key\n({$universe.dns_names.final_documentation_domain}/bigtable/docs/manage-row-key-schemas).\nNote that if the field is nullable in the structured row key, then it\nneed not be present in the message; null will be used instead.\n</pre>\n\n<code>\n.google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.RowKeySchema row_key_schema = 1 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. If set, the row key is constructed from the field names of\nthe table's structured row key\n({$universe.dns_names.final_documentation_domain}/bigtable/docs/manage-row-key-schemas).\nNote that if the field is nullable in the structured row key, then it\nneed not be present in the message; null will be used instead.\n\n`.google.pubsub.v1.BigtableConfig.ColumnFamilyMapping.RowKeySchema row_key_schema = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:ref :gcp.pubsub.v1/BigtableConfig.ColumnFamilyMapping.RowKeySchema]]]
    [:fn
     {:error/message
@@ -183,7 +174,6 @@
 (def MessageMappingCase-schema
   [:enum
    {:closed true,
-    :doc nil,
     :gcp/category :nested/enum,
     :gcp/key :gcp.pubsub.v1/BigtableConfig.MessageMappingCase}
    "COLUMN_FAMILY_MAPPING" "MESSAGEMAPPING_NOT_SET"])
@@ -239,52 +229,42 @@
   [:and
    {:closed true,
     :doc
-      "<pre>\nConfiguration for a Bigtable subscription, which will write a Pub/Sub message\nto a Bigtable row. See the ColumnFamilyMapping documentation below for\ndetails on how the row keys and columns will be written.\n</pre>\n\nProtobuf type {@code google.pubsub.v1.BigtableConfig}",
+      "Configuration for a Bigtable subscription, which will write a Pub/Sub message\nto a Bigtable row. See the ColumnFamilyMapping documentation below for\ndetails on how the row keys and columns will be written.\n\nProtobuf type `google.pubsub.v1.BigtableConfig`",
     :gcp/category :union-protobuf-oneof,
     :gcp/key :gcp.pubsub.v1/BigtableConfig}
    [:map {:closed true}
     [:appProfileId
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. The app profile to use for the Bigtable writes. If not specified,\nthe \"default\" application profile will be used. The app profile must use\nsingle-cluster routing.\n</pre>\n\n<code>string app_profile_id = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The appProfileId.",
-      :setter-doc
-        "<pre>\nOptional. The app profile to use for the Bigtable writes. If not specified,\nthe \"default\" application profile will be used. The app profile must use\nsingle-cluster routing.\n</pre>\n\n<code>string app_profile_id = 2 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The appProfileId to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. The app profile to use for the Bigtable writes. If not specified,\nthe \"default\" application profile will be used. The app profile must use\nsingle-cluster routing.\n\n`string app_profile_id = 2 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:string {:min 1, :gen/max 1}]]
     [:columnFamilyMapping
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. Configuration that allows writing row keys and/or columns based\non fields in the input message. The input message format must be JSON if\nthis field is set.\n</pre>\n\n<code>\n.google.pubsub.v1.BigtableConfig.ColumnFamilyMapping column_family_mapping = 6 [(.google.api.field_behavior) = OPTIONAL];\n</code>\n\n@return The columnFamilyMapping.",
-      :setter-doc
-        "<pre>\nOptional. Configuration that allows writing row keys and/or columns based\non fields in the input message. The input message format must be JSON if\nthis field is set.\n</pre>\n\n<code>\n.google.pubsub.v1.BigtableConfig.ColumnFamilyMapping column_family_mapping = 6 [(.google.api.field_behavior) = OPTIONAL];\n</code>"}
+      :doc
+        "Optional. Configuration that allows writing row keys and/or columns based\non fields in the input message. The input message format must be JSON if\nthis field is set.\n\n`.google.pubsub.v1.BigtableConfig.ColumnFamilyMapping column_family_mapping = 6 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:ref :gcp.pubsub.v1/BigtableConfig.ColumnFamilyMapping]]
     [:serviceAccountEmail
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. The service account to use to write to Bigtable. The subscription\ncreator or updater that specifies this field must have\n`iam.serviceAccounts.actAs` permission on the service account. If not\nspecified, the Pub/Sub [service\nagent](https://cloud.google.com/iam/docs/service-agents),\nservice-{project_number}&#64;gcp-sa-pubsub.iam.gserviceaccount.com, is used.\n</pre>\n\n<code>string service_account_email = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The serviceAccountEmail.",
-      :setter-doc
-        "<pre>\nOptional. The service account to use to write to Bigtable. The subscription\ncreator or updater that specifies this field must have\n`iam.serviceAccounts.actAs` permission on the service account. If not\nspecified, the Pub/Sub [service\nagent](https://cloud.google.com/iam/docs/service-agents),\nservice-{project_number}&#64;gcp-sa-pubsub.iam.gserviceaccount.com, is used.\n</pre>\n\n<code>string service_account_email = 3 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The serviceAccountEmail to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. The service account to use to write to Bigtable. The subscription\ncreator or updater that specifies this field must have\n`iam.serviceAccounts.actAs` permission on the service account. If not\nspecified, the Pub/Sub [service\nagent](https://cloud.google.com/iam/docs/service-agents),\nservice-{project_number}&#64;gcp-sa-pubsub.iam.gserviceaccount.com, is used.\n\n`string service_account_email = 3 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:string {:min 1, :gen/max 1}]]
     [:state
      {:optional true,
       :read-only true,
-      :getter-doc
-        "<pre>\nOutput only. An output-only field that indicates whether or not the\nsubscription can receive messages.\n</pre>\n\n<code>\n.google.pubsub.v1.BigtableConfig.State state = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];\n</code>\n\n@return The state."}
+      :doc
+        "Output only. An output-only field that indicates whether or not the\nsubscription can receive messages.\n\n`.google.pubsub.v1.BigtableConfig.State state = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];`"}
      [:enum {:closed true} "STATE_UNSPECIFIED" "ACTIVE" "NOT_FOUND"
       "APP_PROFILE_MISCONFIGURED" "PERMISSION_DENIED" "SCHEMA_MISMATCH"
       "IN_TRANSIT_LOCATION_RESTRICTION" "VERTEX_AI_LOCATION_RESTRICTION"]]
     [:table
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. The unique name of the table to write messages to.\n\nValues are of the form\n`projects/&lt;project&gt;/instances/&lt;instance&gt;/tables/&lt;table&gt;`.\n</pre>\n\n<code>string table = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The table.",
-      :setter-doc
-        "<pre>\nOptional. The unique name of the table to write messages to.\n\nValues are of the form\n`projects/&lt;project&gt;/instances/&lt;instance&gt;/tables/&lt;table&gt;`.\n</pre>\n\n<code>string table = 1 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The table to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. The unique name of the table to write messages to.\n\nValues are of the form\n`projects/<project>/instances/<instance>/tables/<table>`.\n\n`string table = 1 [(.google.api.field_behavior) = OPTIONAL];`"}
      [:string {:min 1, :gen/max 1}]]
     [:writeMetadata
      {:optional true,
-      :getter-doc
-        "<pre>\nOptional. When true, write the subscription name, message_id, publish_time,\nattributes, and ordering_key to additional columns in the table under the\npubsub_metadata column family. The subscription name, message_id, and\npublish_time fields are put in their own columns while all other message\nproperties (other than data) are written to a JSON object in the attributes\ncolumn.\n</pre>\n\n<code>bool write_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@return The writeMetadata.",
-      :setter-doc
-        "<pre>\nOptional. When true, write the subscription name, message_id, publish_time,\nattributes, and ordering_key to additional columns in the table under the\npubsub_metadata column family. The subscription name, message_id, and\npublish_time fields are put in their own columns while all other message\nproperties (other than data) are written to a JSON object in the attributes\ncolumn.\n</pre>\n\n<code>bool write_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];</code>\n\n@param value The writeMetadata to set.\n@return This builder for chaining."}
+      :doc
+        "Optional. When true, write the subscription name, message_id, publish_time,\nattributes, and ordering_key to additional columns in the table under the\npubsub_metadata column family. The subscription name, message_id, and\npublish_time fields are put in their own columns while all other message\nproperties (other than data) are written to a JSON object in the attributes\ncolumn.\n\n`bool write_metadata = 5 [(.google.api.field_behavior) = OPTIONAL];`"}
      :boolean]]
    [:fn
     {:error/message

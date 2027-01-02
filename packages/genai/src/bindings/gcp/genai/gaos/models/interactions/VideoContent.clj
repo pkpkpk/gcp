@@ -1,16 +1,16 @@
 ;; THIS FILE IS GENERATED; DO NOT EDIT
 (ns gcp.genai.gaos.models.interactions.VideoContent
-  {:doc "VideoContent\n\n<p>A video content block."
+  {:doc "VideoContent\n\nA video content block."
    :file-git-sha "8d798ace318b577104435b426129cc1427c9315e"
    :fqcn "com.google.genai.gaos.models.interactions.VideoContent"
    :gcp.dev/certification
-     {:base-seed 1798637230083
+     {:base-seed 1798842850393
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637230083 :standard 1798637230084 :stress 1798637230085}
+        {:smoke 1798842850393 :standard 1798842850394 :stress 1798842850395}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:10.098775234Z"}}
+      :timestamp "2027-01-01T22:34:10.409392622Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn get let not= some->> some? when])
   (:require [gcp.genai.gaos.models.interactions.MediaResolution :as
@@ -75,37 +75,27 @@
 (def schema
   [:map
    {:closed true,
-    :doc "VideoContent\n\n<p>A video content block.",
+    :doc "VideoContent\n\nA video content block.",
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.gaos.models.interactions/VideoContent}
-   [:data
-    {:optional true,
-     :getter-doc "The video content.",
-     :setter-doc "The video content."} [:string {:min 1, :gen/max 1}]]
-   [:mimeType
-    {:optional true,
-     :getter-doc "The mime type of the video.",
-     :setter-doc "The mime type of the video."}
+   [:data {:optional true, :doc "The video content."}
+    [:string {:min 1, :gen/max 1}]]
+   [:mimeType {:optional true, :doc "The mime type of the video."}
     :gcp.genai.gaos.models.interactions/VideoContentMimeType]
    [:name
     {:optional true,
-     :getter-doc
-       "A user-defined name for this content block. Can be referenced by the model\nin the final response.",
-     :setter-doc
+     :doc
        "A user-defined name for this content block. Can be referenced by the model\nin the final response."}
     [:string {:min 1, :gen/max 1}]]
    [:processing
     {:optional true,
-     :getter-doc "How the model processes this video for understanding.",
-     :setter-doc "How the model processes this video for understanding."}
+     :doc "How the model processes this video for understanding."}
     :gcp.genai.gaos.models.interactions/Processing]
-   [:resolution {:optional true, :setter-doc nil}
+   [:resolution {:optional true}
     :gcp.genai.gaos.models.interactions/MediaResolution]
    [:type {:read-only? true} [:= "video"]]
-   [:uri
-    {:optional true,
-     :getter-doc "The URI of the video.",
-     :setter-doc "The URI of the video."} [:string {:min 1, :gen/max 1}]]])
+   [:uri {:optional true, :doc "The URI of the video."}
+    [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.gaos.models.interactions.VideoContent"
                           {:gcp.genai.gaos.models.interactions/VideoContent

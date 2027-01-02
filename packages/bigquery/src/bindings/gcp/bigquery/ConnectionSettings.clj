@@ -4,13 +4,13 @@
    :file-git-sha "a902eaf5d58fbeb11f473777c73b66106a87fd72"
    :fqcn "com.google.cloud.bigquery.ConnectionSettings"
    :gcp.dev/certification
-     {:base-seed 1798637183752
+     {:base-seed 1798842805772
       :manifest "13344fb9-8863-5834-a083-7a946f1b21e0"
       :passed-stages
-        {:smoke 1798637183752 :standard 1798637183753 :stress 1798637183754}
+        {:smoke 1798842805772 :standard 1798842805773 :stress 1798842805774}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:26:24.289027787Z"}}
+      :timestamp "2027-01-01T22:33:26.325834414Z"}}
   (:refer-clojure :only
                   [assoc cond-> declare defn fn get int let long mapv seq
                    simple-keyword? some? when])
@@ -200,127 +200,115 @@
     :gcp/key :gcp.bigquery/ConnectionSettings}
    [:allowLargeResults
     {:optional true,
-     :getter-doc
-       "Returns whether the job is enabled to create arbitrarily large results. If {@code true} the\nquery is allowed to create large results at a slight cost in performance. the query is allowed\nto create large results at a slight cost in performance.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/writing-results#large-results\">Returning\n    Large Query Results</a>",
+     :doc
+       "Returns whether the job is enabled to create arbitrarily large results. If `true` the\nquery is allowed to create large results at a slight cost in performance. the query is allowed\nto create large results at a slight cost in performance.",
      :setter-doc
-       "Sets whether the job is enabled to create arbitrarily large results. If {@code true} the\nquery is allowed to create large results at a slight cost in performance. If {@code true}\n{@link ConnectionSettings.Builder#setDestinationTable(TableId)} must be provided.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/writing-results#large-results\">Returning\n    Large Query Results</a>"}
+       "Sets whether the job is enabled to create arbitrarily large results. If `true` the\nquery is allowed to create large results at a slight cost in performance. If `true`\n`ConnectionSettings.Builder#setDestinationTable(TableId)` must be provided.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/writing-results#large-results"]}
     :boolean]
    [:clustering
     {:optional true,
-     :getter-doc
-       "Returns the clustering specification for the destination table.",
-     :setter-doc "Sets the clustering specification for the destination table."}
+     :doc "Returns the clustering specification for the destination table."}
     :gcp.bigquery/Clustering]
    [:connectionProperties
     {:optional true,
-     :getter-doc
+     :doc
        "Returns the connection properties for connection string with this query",
      :setter-doc
-       "Sets a connection-level property to customize query behavior.\n\n@param connectionProperties connectionProperties or {@code null} for none"}
+       "Sets a connection-level property to customize query behavior."}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/ConnectionProperty]]
    [:createDisposition
     {:optional true,
-     :getter-doc
-       "Returns whether the job is allowed to create new tables.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery.FIELDS.create_disposition\">\n    Create Disposition</a>",
-     :setter-doc
-       "Sets whether the job is allowed to create tables.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery.FIELDS.create_disposition\">\n    Create Disposition</a>"}
+     :doc "Returns whether the job is allowed to create new tables.",
+     :setter-doc "Sets whether the job is allowed to create tables.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery.FIELDS.create_disposition"]}
     [:enum {:closed true} "CREATE_IF_NEEDED" "CREATE_NEVER"]]
    [:createSession
     {:optional true,
-     :getter-doc
-       "Returns whether to create a new session.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/sessions#create-session\">Create\n    Sessions</a>",
-     :setter-doc
-       "Sets whether to create a new session. If {@code true} a random session id will be generated\nby BigQuery. If false, runs query with an existing session_id passed in ConnectionProperty,\notherwise runs query in non-session mode.\""}
+     :doc
+       "Sets whether to create a new session. If `true` a random session id will be generated\nby BigQuery. If false, runs query with an existing session_id passed in ConnectionProperty,\notherwise runs query in non-session mode.\"",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/sessions#create-session"]}
     :boolean]
    [:defaultDataset
     {:optional true,
-     :getter-doc "Returns the default dataset",
-     :setter-doc
+     :doc
        "Sets the default dataset. This dataset is used for all unqualified table names used in the\nquery."}
     :gcp.bigquery/DatasetId]
    [:destinationEncryptionConfiguration
     {:optional true,
-     :getter-doc
-       "Returns the custom encryption configuration (e.g., Cloud KMS keys)",
-     :setter-doc
-       "Sets the custom encryption configuration (e.g., Cloud KMS keys).\n\n@param destinationEncryptionConfiguration destinationEncryptionConfiguration or {@code null}\n    for none"}
+     :doc "Returns the custom encryption configuration (e.g., Cloud KMS keys)"}
     :gcp.bigquery/EncryptionConfiguration]
    [:destinationTable
     {:optional true,
-     :getter-doc
-       "Returns the table where to put query results. If not provided a new table is created. This\nvalue is required if {@link #getAllowLargeResults()} is {@code true}.",
+     :doc
+       "Returns the table where to put query results. If not provided a new table is created. This\nvalue is required if `#getAllowLargeResults()` is `true`.",
      :setter-doc
-       "Sets the table where to put query results. If not provided a new table is created. This value\nis required if {@link ConnectionSettings.Builder#setAllowLargeResults(Boolean)} is set to\n{@code true}."}
+       "Sets the table where to put query results. If not provided a new table is created. This value\nis required if `ConnectionSettings.Builder#setAllowLargeResults(Boolean)` is set to\n`true`."}
     :gcp.bigquery/TableId]
    [:flattenResults
     {:optional true,
-     :getter-doc
-       "Returns whether nested and repeated fields should be flattened. If set to {@code false} {@link\nConnectionSettings.Builder#setAllowLargeResults(Boolean)} must be {@code true}.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/legacy-nested-repeated#flatten\">Flatten</a>",
+     :doc
+       "Returns whether nested and repeated fields should be flattened. If set to `false` `ConnectionSettings.Builder#setAllowLargeResults(Boolean)` must be `true`.",
      :setter-doc
-       "Sets whether nested and repeated fields should be flattened. If set to {@code false} {@link\nConnectionSettings.Builder#setAllowLargeResults(Boolean)} must be {@code true}. By default\nresults are flattened.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/legacy-nested-repeated#flatten\">Flatten</a>"}
+       "Sets whether nested and repeated fields should be flattened. If set to `false` `ConnectionSettings.Builder#setAllowLargeResults(Boolean)` must be `true`. By default\nresults are flattened.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/legacy-nested-repeated#flatten"]}
     :boolean]
    [:jobTimeoutMs
     {:optional true,
-     :getter-doc "Returns the timeout associated with this job",
-     :setter-doc
-       "[Optional] Job timeout in milliseconds. If this time limit is exceeded, BigQuery may attempt\nto terminate the job.\n\n@param jobTimeoutMs jobTimeoutMs or {@code null} for none"}
+     :doc
+       "[Optional] Job timeout in milliseconds. If this time limit is exceeded, BigQuery may attempt\nto terminate the job."}
     :i64]
    [:maxResultPerPage
     {:optional true,
-     :setter-doc
-       "Sets the maximum records per page to be used for pagination. This is used as an input for the\ntabledata.list and jobs.getQueryResults RPC calls\n\n@param maxResultPerPage"}
+     :doc
+       "Sets the maximum records per page to be used for pagination. This is used as an input for the\ntabledata.list and jobs.getQueryResults RPC calls"}
     :i32]
    [:maxResults
     {:optional true,
-     :getter-doc "Returns the maximum number of rows of data",
-     :setter-doc
-       "Sets the maximum number of rows of data to return per page of results. Setting this flag to a\nsmall value such as 1000 and then paging through results might improve reliability when the\nquery result set is large. In addition to this limit, responses are also limited to 10 MB. By\ndefault, there is no maximum row count, and only the byte limit applies.\n\n@param maxResults maxResults or {@code null} for none"}
+     :doc
+       "Sets the maximum number of rows of data to return per page of results. Setting this flag to a\nsmall value such as 1000 and then paging through results might improve reliability when the\nquery result set is large. In addition to this limit, responses are also limited to 10 MB. By\ndefault, there is no maximum row count, and only the byte limit applies."}
     :i64]
    [:maximumBillingTier
     {:optional true,
-     :getter-doc "Returns the optional billing tier limit for this job.",
-     :setter-doc
-       "Limits the billing tier for this job. Queries that have resource usage beyond this tier will\nfail (without incurring a charge). If unspecified, this will be set to your project default.\n\n@param maximumBillingTier maximum billing tier for this job"}
+     :doc
+       "Limits the billing tier for this job. Queries that have resource usage beyond this tier will\nfail (without incurring a charge). If unspecified, this will be set to your project default."}
     :i32]
    [:maximumBytesBilled
     {:optional true,
-     :getter-doc "Returns the limits the bytes billed for this job",
-     :setter-doc
-       "Limits the bytes billed for this job. Queries that will have bytes billed beyond this limit\nwill fail (without incurring a charge). If unspecified, this will be set to your project\ndefault.\n\n@param maximumBytesBilled maximum bytes billed for this job"}
+     :doc
+       "Limits the bytes billed for this job. Queries that will have bytes billed beyond this limit\nwill fail (without incurring a charge). If unspecified, this will be set to your project\ndefault."}
     :i64]
    [:minResultSize
     {:optional true,
-     :setter-doc
-       "Sets the minimum result size for which the Read API will be enabled\n\n@param minResultSize minResultSize"}
+     :doc "Sets the minimum result size for which the Read API will be enabled"}
     :i32]
    [:numBufferedRows
     {:optional true,
-     :getter-doc "Returns the number of rows of data to pre-fetch",
-     :setter-doc
-       "Sets the number of rows in the buffer (a blocking queue) that query results are consumed\nfrom.\n\n@param numBufferedRows numBufferedRows or {@code null} for none"}
+     :doc
+       "Sets the number of rows in the buffer (a blocking queue) that query results are consumed\nfrom."}
     :i32]
    [:priority
     {:optional true,
-     :getter-doc "Returns the query priority.",
-     :setter-doc
-       "Sets a priority for the query. If not specified the priority is assumed to be {@link\nQueryJobConfiguration.Priority#INTERACTIVE}."}
+     :doc
+       "Sets a priority for the query. If not specified the priority is assumed to be `QueryJobConfiguration.Priority#INTERACTIVE`."}
     :gcp.bigquery/QueryJobConfiguration.Priority]
    [:rangePartitioning
     {:optional true,
-     :getter-doc "Returns the range partitioning specification for the table",
-     :setter-doc
-       "Range partitioning specification for this table. Only one of timePartitioning and\nrangePartitioning should be specified.\n\n@param rangePartitioning rangePartitioning or {@code null} for none"}
+     :doc
+       "Range partitioning specification for this table. Only one of timePartitioning and\nrangePartitioning should be specified."}
     :gcp.bigquery/RangePartitioning]
    [:requestTimeout
     {:optional true,
-     :getter-doc
-       "Returns the synchronous response timeoutMs associated with this query",
-     :setter-doc
-       "Sets how long to wait for the query to complete, in milliseconds, before the request times\nout and returns. Note that this is only a timeout for the request, not the query. If the\nquery takes longer to run than the timeout value, the call returns without any results and\nwith the 'jobComplete' flag set to false. You can call GetQueryResults() to wait for the\nquery to complete and read the results. The default value is 10000 milliseconds (10 seconds).\n\n@param timeoutMs or {@code null} for none"}
+     :doc
+       "Sets how long to wait for the query to complete, in milliseconds, before the request times\nout and returns. Note that this is only a timeout for the request, not the query. If the\nquery takes longer to run than the timeout value, the call returns without any results and\nwith the 'jobComplete' flag set to false. You can call GetQueryResults() to wait for the\nquery to complete and read the results. The default value is 10000 milliseconds (10 seconds)."}
     :i64]
    [:schemaUpdateOptions
     {:optional true,
-     :getter-doc
+     :doc
        "[Experimental] Returns options allowing the schema of the destination table to be updated as a\nside effect of the query job. Schema update options are supported in two cases: when\nwriteDisposition is WRITE_APPEND; when writeDisposition is WRITE_TRUNCATE and the destination\ntable is a partition of a table, specified by partition decorators. For normal tables,\nWRITE_TRUNCATE will always overwrite the schema.",
      :setter-doc
        "[Experimental] Sets options allowing the schema of the destination table to be updated as a\nside effect of the query job. Schema update options are supported in two cases: when\nwriteDisposition is WRITE_APPEND; when writeDisposition is WRITE_TRUNCATE and the destination\ntable is a partition of a table, specified by partition decorators. For normal tables,\nWRITE_TRUNCATE will always overwrite the schema."}
@@ -328,50 +316,44 @@
      [:enum {:closed true} "ALLOW_FIELD_ADDITION" "ALLOW_FIELD_RELAXATION"]]]
    [:tableDefinitions
     {:optional true,
-     :getter-doc
-       "Returns the external tables definitions. If querying external data sources outside of BigQuery,\nthis value describes the data format, location and other properties of the data sources. By\ndefining these properties, the data sources can be queried as if they were standard BigQuery\ntables.",
-     :setter-doc
-       "Sets the external tables definitions. If querying external data sources outside of BigQuery,\nthis value describes the data format, location and other properties of the data sources. By\ndefining these properties, the data sources can be queried as if they were standard BigQuery\ntables."}
+     :doc
+       "Returns the external tables definitions. If querying external data sources outside of BigQuery,\nthis value describes the data format, location and other properties of the data sources. By\ndefining these properties, the data sources can be queried as if they were standard BigQuery\ntables."}
     [:map-of [:or simple-keyword? [:string {:min 1}]]
      :gcp.bigquery/ExternalTableDefinition]]
    [:timePartitioning
     {:optional true,
-     :getter-doc
-       "Returns the time partitioning specification for the destination table.",
-     :setter-doc
-       "Sets the time partitioning specification for the destination table."}
+     :doc
+       "Returns the time partitioning specification for the destination table."}
     :gcp.bigquery/TimePartitioning]
    [:totalToPageRowCountRatio
     {:optional true,
-     :setter-doc
-       "Sets a ratio of the total number of records and the records returned in the current page.\nThis value is checked before calling the Read API\n\n@param totalToPageRowCountRatio totalToPageRowCountRatio"}
+     :doc
+       "Sets a ratio of the total number of records and the records returned in the current page.\nThis value is checked before calling the Read API"}
     :i32]
    [:useQueryCache
     {:optional true,
-     :getter-doc "Returns whether to look for the result in the query cache",
-     :setter-doc
-       "Sets whether to look for the result in the query cache. The query cache is a best-effort\ncache that will be flushed whenever tables in the query are modified. Moreover, the query\ncache is only available when {@link ConnectionSettings.Builder#setDestinationTable(TableId)}\nis not set.\n\n@see <a href=\"https://docs.cloud.google.com/bigquery/docs/cached-results\">Query Caching</a>"}
+     :doc
+       "Sets whether to look for the result in the query cache. The query cache is a best-effort\ncache that will be flushed whenever tables in the query are modified. Moreover, the query\ncache is only available when `ConnectionSettings.Builder#setDestinationTable(TableId)`\nis not set.",
+     :gcp/see ["https://docs.cloud.google.com/bigquery/docs/cached-results"]}
     :boolean]
    [:useReadAPI
     {:optional true,
-     :getter-doc
-       "Returns useReadAPI flag, enabled by default. Read API will be used if the underlying conditions\nare satisfied and this flag is enabled",
-     :setter-doc
-       "Sets useReadAPI flag, enabled by default. Read API will be used if the underlying conditions\nare satisfied and this flag is enabled\n\n@param useReadAPI or {@code true} for none"}
+     :doc
+       "Returns useReadAPI flag, enabled by default. Read API will be used if the underlying conditions\nare satisfied and this flag is enabled"}
     :boolean]
    [:userDefinedFunctions
     {:optional true,
-     :getter-doc
-       "Returns user defined function resources that can be used by this query. Function resources can\neither be defined inline ({@link UserDefinedFunction.Type#INLINE}) or loaded from a Google\nCloud Storage URI ({@link UserDefinedFunction.Type#FROM_URI}.",
+     :doc
+       "Returns user defined function resources that can be used by this query. Function resources can\neither be defined inline (`UserDefinedFunction.Type#INLINE`) or loaded from a Google\nCloud Storage URI (`UserDefinedFunction.Type#FROM_URI`.",
      :setter-doc
-       "Sets user defined function resources that can be used by this query. Function resources can\neither be defined inline ({@link UserDefinedFunction#inline(String)}) or loaded from a Google\nCloud Storage URI ({@link UserDefinedFunction#fromUri(String)}."}
+       "Sets user defined function resources that can be used by this query. Function resources can\neither be defined inline (`UserDefinedFunction#inline(String)`) or loaded from a Google\nCloud Storage URI (`UserDefinedFunction#fromUri(String)`."}
     [:sequential {:min 1, :gen/max 2} :gcp.bigquery/UserDefinedFunction]]
    [:writeDisposition
     {:optional true,
-     :getter-doc
-       "Returns the action that should occur if the destination table already exists.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery.FIELDS.write_disposition\">\n    Write Disposition</a>",
-     :setter-doc
-       "Sets the action that should occur if the destination table already exists.\n\n@see <a\n    href=\"https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery.FIELDS.write_disposition\">\n    Write Disposition</a>"}
+     :doc
+       "Returns the action that should occur if the destination table already exists.",
+     :gcp/see
+       ["https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job#JobConfigurationQuery.FIELDS.write_disposition"]}
     [:enum {:closed true} "WRITE_TRUNCATE" "WRITE_TRUNCATE_DATA" "WRITE_APPEND"
      "WRITE_EMPTY"]]])
 

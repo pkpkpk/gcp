@@ -4,13 +4,13 @@
    :file-git-sha "40480f4e784f076be787c0c3213918e88ffc4296"
    :fqcn "com.google.genai.types.CountTokensResponse"
    :gcp.dev/certification
-     {:base-seed 1798637240968
+     {:base-seed 1798842862648
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637240968 :standard 1798637240969 :stress 1798637240970}
+        {:smoke 1798842862648 :standard 1798842862649 :stress 1798842862650}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:20.974456954Z"}}
+      :timestamp "2027-01-01T22:34:22.655357650Z"}}
   (:refer-clojure :only [assoc cond-> declare defn get int let some? when])
   (:require [gcp.genai.types.HttpResponse :as HttpResponse]
             [gcp.global :as global])
@@ -60,22 +60,17 @@
     :gcp/key :gcp.genai.types/CountTokensResponse}
    [:cachedContentTokenCount
     {:optional true,
-     :getter-doc
-       "Number of tokens in the cached part of the prompt (the cached content).",
-     :setter-doc
-       "Setter for cachedContentTokenCount.\n\n<p>cachedContentTokenCount: Number of tokens in the cached part of the prompt (the cached\ncontent)."}
+     :doc
+       "Setter for cachedContentTokenCount.\n\ncachedContentTokenCount: Number of tokens in the cached part of the prompt (the cached\ncontent)."}
     :i32]
    [:sdkHttpResponse
     {:optional true,
-     :getter-doc "Used to retain the full HTTP response.",
-     :setter-doc
-       "Setter for sdkHttpResponse.\n\n<p>sdkHttpResponse: Used to retain the full HTTP response."}
+     :doc
+       "Setter for sdkHttpResponse.\n\nsdkHttpResponse: Used to retain the full HTTP response."}
     :gcp.genai.types/HttpResponse]
    [:totalTokens
     {:optional true,
-     :getter-doc "Total number of tokens.",
-     :setter-doc
-       "Setter for totalTokens.\n\n<p>totalTokens: Total number of tokens."}
+     :doc "Setter for totalTokens.\n\ntotalTokens: Total number of tokens."}
     :i32]])
 
 (global/include-registry! "gcp.genai.types.CountTokensResponse"

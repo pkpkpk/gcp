@@ -5,13 +5,13 @@
    :file-git-sha "f0889d2f2c4d75891d126166ba8a2faba7896a70"
    :fqcn "com.google.genai.types.FunctionResponseBlob"
    :gcp.dev/certification
-     {:base-seed 1798637221066
+     {:base-seed 1798842839223
       :manifest "13a21908-90df-5a28-a0e6-7dfdac9103c7"
       :passed-stages
-        {:smoke 1798637221066 :standard 1798637221067 :stress 1798637221068}
+        {:smoke 1798842839223 :standard 1798842839224 :stress 1798842839225}
       :protocol-hash
         "808b08943fdf58cdea3b4f26b2fc9eb84f551e1ba573af8b331fc3c9f42ed5f6"
-      :timestamp "2026-12-30T13:27:01.095267695Z"}}
+      :timestamp "2027-01-01T22:33:59.243147699Z"}}
   (:refer-clojure :only
                   [assoc byte-array cond-> declare defn get let seq some? when])
   (:require [gcp.global :as global])
@@ -56,22 +56,17 @@
     :gcp/category :accessor-with-builder,
     :gcp/key :gcp.genai.types/FunctionResponseBlob}
    [:data
-    {:optional true,
-     :getter-doc "Required. Raw bytes.",
-     :setter-doc "Setter for data.\n\n<p>data: Required. Raw bytes."}
+    {:optional true, :doc "Setter for data.\n\ndata: Required. Raw bytes."}
     [:sequential {:min 1, :gen/max 2} :byte]]
    [:displayName
     {:optional true,
-     :getter-doc
-       "Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs,\nand to reference the blob from `FunctionResponse.response` (for example, via `{\"$ref\": \"\"}`).",
-     :setter-doc
-       "Setter for displayName.\n\n<p>displayName: Optional. Display name of the blob. Used to provide a label or filename to\ndistinguish blobs, and to reference the blob from `FunctionResponse.response` (for example,\nvia `{\"$ref\": \"\"}`)."}
+     :doc
+       "Setter for displayName.\n\ndisplayName: Optional. Display name of the blob. Used to provide a label or filename to\ndistinguish blobs, and to reference the blob from `FunctionResponse.response` (for example,\nvia `{\"$ref\": \"\"}`)."}
     [:string {:min 1, :gen/max 1}]]
    [:mimeType
     {:optional true,
-     :getter-doc "Required. The IANA standard MIME type of the source data.",
-     :setter-doc
-       "Setter for mimeType.\n\n<p>mimeType: Required. The IANA standard MIME type of the source data."}
+     :doc
+       "Setter for mimeType.\n\nmimeType: Required. The IANA standard MIME type of the source data."}
     [:string {:min 1, :gen/max 1}]]])
 
 (global/include-registry! "gcp.genai.types.FunctionResponseBlob"
