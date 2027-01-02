@@ -5,6 +5,7 @@
    [clojure.math.combinatorics :as combo]
    [clojure.set :as set]
    [clojure.string :as string]
+   [gcp.dev.doc.clean :as doc-clean]
    [gcp.dev.toolchain.shared :as shared :refer [categorize-type]]
    [gcp.dev.util :as u]
    [gcp.global :as g]
@@ -23,7 +24,8 @@
 
 (defn common-opts [node]
   (into (sorted-map :gcp/category (:category node) :closed true)
-        (select-keys node [:gcp/key :doc])))
+        (merge (select-keys node [:gcp/key])
+               (doc-clean/clean-doc-meta (:doc node)))))
 
 (defn scalar-type [t]
   (case t
@@ -279,10 +281,10 @@
                                                  returnType)
                                    param (or (get-in node [:required-newBuilder-params-by-key k])
                                              (get-in setter [:parameters 0]))
-                                   opts (cond-> {:getter-doc doc}
-                                          (some? setter) (assoc :setter-doc (:doc setter))
-                                          (and (nil? setter) (:doc paired-setter)) (assoc :setter-doc (:doc paired-setter))
-                                          (and (nil? setter) (:doc adder)) (assoc :setter-doc (:doc adder)))
+                                   setter-doc (or (:doc setter)
+                                                  (:doc paired-setter)
+                                                  (:doc adder))
+                                   opts (not-empty (doc-clean/merge-field-docs doc setter-doc))
                                    field-schema (cond
                                                   paired-setter (paired-setter-field-schema deps paired-setter)
                                                   (and (nil? setter) (some? adder)) (adder-field-schema deps adder)
@@ -304,12 +306,12 @@
                                                  (get-in setter [:parameters 0 :type])
                                                  returnType)
                                    param (get-in setter [:parameters 0])
-                                   opts (cond-> {:optional true}
-                                          doc (assoc :getter-doc doc)
-                                          (some? setter) (assoc :setter-doc (:doc setter))
-                                          (and (nil? setter) (:doc paired-setter)) (assoc :setter-doc (:doc paired-setter))
-                                          (and (nil? setter) (:doc paired-opt)) (assoc :setter-doc (:doc paired-opt))
-                                          (and (nil? setter) (:doc adder)) (assoc :setter-doc (:doc adder)))
+                                   setter-doc (or (:doc setter)
+                                                  (:doc paired-setter)
+                                                  (:doc paired-opt)
+                                                  (:doc adder))
+                                   opts (merge {:optional true}
+                                               (doc-clean/merge-field-docs doc setter-doc))
                                    field-schema (cond
                                                   paired-setter (paired-setter-field-schema deps paired-setter)
                                                   (and (nil? setter) (some? adder)) (adder-field-schema deps adder)
@@ -323,11 +325,11 @@
                                    _ (assert (some? getter) (str "missing read-only :getters-by-key " k))
                                    disc-key (or (:discriminator-key node) :type)]
                                (if (and (:discriminator node) (= k disc-key))
-                                 (assoc acc k {:opts (cond-> {:read-only? true}
-                                                       doc (assoc :getter-doc doc))
+                                 (assoc acc k {:opts (merge {:read-only? true}
+                                                            (doc-clean/clean-doc-meta doc))
                                                :schema [:= (:discriminator node)]})
-                                 (assoc acc k {:opts (cond-> {:optional true :read-only? true}
-                                                       doc (assoc :getter-doc doc))
+                                 (assoc acc k {:opts (merge {:optional true :read-only? true}
+                                                            (doc-clean/clean-doc-meta doc))
                                                :schema (type-schema deps returnType)}))))
                            (sorted-map)
                            (:keys/read-only node))
@@ -352,7 +354,7 @@
 (defn static-factory-cond-schema
   [{:keys [factory-methods getters-by-key deps] :as node}]
   (let [rf (fn [acc {:keys [parameters] :as method}]
-             (let [opts (cond-> {:closed true} (:doc method) (assoc :doc (:doc method)))]
+             (let [opts (merge {:closed true} (doc-clean/clean-doc-meta (:doc method)))]
                (cond
                  (empty? parameters)
                  (conj acc [:maybe [:map opts]])
@@ -362,7 +364,7 @@
                        k         (u/property-key (:name parameter))
                        getter    (get getters-by-key k)
                        doc       (:doc getter)
-                       p-opts    (cond-> {} doc (assoc :doc doc))
+                       p-opts    (doc-clean/clean-doc-meta doc)
                        schema    (apply-parameter-constraints (type-schema deps (:type parameter)) parameter)
                        map-schema (if (seq p-opts)
                                     [:map opts [k p-opts schema]]
@@ -376,7 +378,7 @@
                                         (let [k      (u/property-key (:name parameter))
                                               getter (get getters-by-key k)
                                               doc    (:doc getter)
-                                              p-opts (cond-> {} doc (assoc :doc doc))
+                                              p-opts (doc-clean/clean-doc-meta doc)
                                               schema (apply-parameter-constraints (type-schema deps (:type parameter)) parameter)]
                                           (if (seq p-opts)
                                             [k p-opts schema]
@@ -391,7 +393,8 @@
     (into [:map opts]
           (map
             (fn [[k {:keys [required? returnType doc] :as method}]]
-              (let [opts   (not-empty (cond-> {} doc (assoc :doc doc) (not required?) (assoc :optional true)))
+              (let [opts   (not-empty (cond-> (doc-clean/clean-doc-meta doc)
+                                        (not required?) (assoc :optional true)))
                     schema (type-schema deps returnType)]
                 (if opts
                   [k opts schema]
@@ -434,9 +437,8 @@
                        schema-type (if wither
                                      (get-in wither [:parameters 0 :type])
                                      (:returnType getter))
-                       field-opts  (cond-> {:optional true}
-                                     (:doc getter) (assoc :getter-doc (:doc getter))
-                                     (:doc wither) (assoc :setter-doc (:doc wither))
+                       field-opts  (cond-> (merge {:optional true}
+                                                  (doc-clean/merge-field-docs (:doc getter) (:doc wither)))
                                      (nil? wither) (assoc :read-only? true))]
                    [k field-opts (type-schema deps schema-type)])))
           getters-by-key)))
@@ -451,8 +453,8 @@
         variant-schemas
         (map (fn [{:keys [sub-node factory-keys getters-by-key withers-by-key]}]
                (let [req-set    (set factory-keys)
-                     variant-op (cond-> {:closed true}
-                                  (:doc sub-node) (assoc :doc (:doc sub-node)))]
+                     variant-op (merge {:closed true}
+                                       (doc-clean/clean-doc-meta (:doc sub-node)))]
                  (into [:map variant-op]
                        (keep (fn [[k getter]]
                                (let [wither   (get withers-by-key k)
@@ -461,11 +463,12 @@
                                    (let [schema-type (if wither
                                                        (get-in wither [:parameters 0 :type])
                                                        (:returnType getter))
-                                         field-opts  (cond-> {}
-                                                       (not req?) (assoc :optional true)
-                                                       (:doc getter) (assoc :getter-doc (:doc getter))
-                                                       (:doc wither) (assoc :setter-doc (:doc wither)))]
-                                     [k field-opts (type-schema deps schema-type)])))))
+                                         field-opts  (not-empty
+                                                       (cond-> (doc-clean/merge-field-docs (:doc getter) (:doc wither))
+                                                         (not req?) (assoc :optional true)))]
+                                     (if field-opts
+                                       [k field-opts (type-schema deps schema-type)]
+                                       [k (type-schema deps schema-type)]))))))
                        getters-by-key)))
              subclass-variants)]
     (into [:or opts] variant-schemas)))
@@ -490,7 +493,8 @@
   (into [:map (common-opts node)]
         (map
           (fn [[k {:keys [returnType doc]}]]
-            (let [opts  (cond-> {:read-only? true :optional true} doc (assoc :doc doc))
+            (let [opts  (merge {:read-only? true :optional true}
+                               (doc-clean/clean-doc-meta doc))
                   schema (type-schema deps returnType)]
               [k opts schema])))
         (:getters-by-key node)))
@@ -514,7 +518,7 @@
         (map
           (fn [discriminator]
             (if-let [{:keys [doc] :as method} (get self-variant-mappings discriminator)]
-              (let [opts  (cond-> {:closed true} doc (assoc :doc doc))]
+              (let [opts  (merge {:closed true} (doc-clean/clean-doc-meta doc))]
                 (assert (empty? (:parameters method)))
                 [:map opts
                  [:type [:= discriminator]]])
@@ -536,9 +540,10 @@
                                   schema-type (if (and (= :client parent-category) setter)
                                                 (get-in setter [:parameters 0 :type])
                                                 returnType)
-                                  opts (cond-> {:getter-doc doc}
-                                               (some? setter) (assoc :setter-doc (:doc setter)))]
-                              [k opts (type-schema deps schema-type)]))
+                                  opts (not-empty (doc-clean/merge-field-docs doc (:doc setter)))]
+                              (if opts
+                                [k opts (type-schema deps schema-type)]
+                                [k (type-schema deps schema-type)])))
                           required)
         optional-fields (map
                           (fn [k]
@@ -557,16 +562,15 @@
                                                     (get-in setter [:parameters 0 :type])
                                                     (:returnType getter)))
                                                 (:returnType getter))
-                                  opts (cond-> {:optional true}
-                                               (get getter :doc) (assoc :getter-doc (get getter :doc))
-                                               (get setter :doc) (assoc :setter-doc (get setter :doc)))]
+                                  opts (merge {:optional true}
+                                              (doc-clean/merge-field-docs (get getter :doc) (get setter :doc)))]
                               [k opts (type-schema deps schema-type)]))
                           optional)
         read-only-fields (map
                            (fn [k]
                              (let [getter (g/coerce map? (get-in node [:getters-by-key k]))
-                                   opts (cond-> {:optional true :read-only? true}
-                                                (get getter :doc) (assoc :getter-doc (get getter :doc)))]
+                                   opts (merge {:optional true :read-only? true}
+                                               (doc-clean/clean-doc-meta (get getter :doc)))]
                                [k opts (type-schema deps (:returnType getter))]))
                            read-only)]
     (into base (sort-by first (concat required-fields optional-fields read-only-fields)))))
@@ -578,9 +582,10 @@
   (into [:map (common-opts node)]
         (map
           (fn [[k {:keys [returnType doc]}]]
-            (let [schema (type-schema deps returnType)]
-              (if doc
-                [k {:doc doc} schema]
+            (let [schema (type-schema deps returnType)
+                  p-opts (doc-clean/clean-doc-meta doc)]
+              (if (seq p-opts)
+                [k p-opts schema]
                 [k schema]))))
         getters-by-key))
 
@@ -591,7 +596,7 @@
         (->> (dissoc getters-by-key :type)
              (map
                (fn [[k {:keys [doc returnType]}]]
-                 (let [opts (cond-> {:read-only? true} doc (assoc :doc doc))
+                 (let [opts (merge {:read-only? true} (doc-clean/clean-doc-meta doc))
                        schema (type-schema deps returnType)]
                    [k opts schema]))))))
 
@@ -602,9 +607,8 @@
   (into [:map (common-opts node)]
         (map
           (fn [[k {:keys [doc returnType]}]]
-            (let [opts (cond-> {}
-                               doc (assoc :doc doc)
-                               (not (contains? required k)) (assoc :optional true))
+            (let [opts (not-empty (cond-> (doc-clean/clean-doc-meta doc)
+                                    (not (contains? required k)) (assoc :optional true)))
                   schema (type-schema deps returnType)]
               (if opts
                 [k opts schema]
@@ -619,9 +623,8 @@
              (remove (fn [[k _]] (= k :type)))
              (map
                (fn [[k {:keys [doc returnType]}]]
-                 (let [opts (cond-> {}
-                                    doc (assoc :doc doc)
-                                    (not (contains? required k)) (assoc :optional true))
+                 (let [opts (not-empty (cond-> (doc-clean/clean-doc-meta doc)
+                                         (not (contains? required k)) (assoc :optional true)))
                        schema (type-schema deps returnType)]
                    (if opts
                      [k opts schema]
@@ -640,9 +643,8 @@
                                        (get-in setter [:parameters 0 :type])
                                        returnType)
                          schema (type-schema deps schema-type)
-                         props {:getter-doc (get getter :doc)
-                                :setter-doc (get setter :doc)
-                                :optional true}]
+                         props (merge {:optional true}
+                                      (doc-clean/merge-field-docs (get getter :doc) (get setter :doc)))]
                      (conj acc [k props schema])))
                  []
                  getter-setters-by-key)]
@@ -662,7 +664,7 @@
   (let [opts (common-opts node)
         [v :as vs] (map
                      (fn [[k {:keys [doc parameters] :as factory}]]
-                       (let [opts (cond-> {:closed true} doc (assoc :doc doc))
+                       (let [opts (merge {:closed true} (doc-clean/clean-doc-meta doc))
                              ?T (get-in parameters [0 :type])]
                          [:map opts
                           [k (if ?T (type-schema deps ?T) :any)]]))
@@ -678,7 +680,7 @@
   (let [opts (common-opts node)
         fields (map
                  (fn [[k {:keys [doc parameters]}]]
-                   (let [field-opts (cond-> {:optional true} doc (assoc :doc doc))]
+                   (let [field-opts (merge {:optional true} (doc-clean/clean-doc-meta doc))]
                      (cond
                        (> (count parameters) 1)
                        [k field-opts (into [:tuple] (map #(type-schema deps (:type %)) parameters))]
@@ -712,8 +714,7 @@
                                    _ (assert (map? getter) (str "missing required :getters-by-key " k))
                                    {:as setter} (get-in node [:setters-by-key k])
                                    _ (assert (map? setter) (str "missing required :setters-by-key " k))
-                                   opts (cond-> {:getter-doc doc}
-                                                (some? setter) (assoc :setter-doc (:doc setter)))]
+                                   opts (not-empty (doc-clean/merge-field-docs doc (:doc setter)))]
                                (assoc acc k {:opts opts :schema (proto-field-schema deps has-methods-by-key k returnType)})))
                            (sorted-map)
                            (:keys/required node))
@@ -723,9 +724,8 @@
                                    _ (assert (map? getter) (str "missing required :getters-by-key " k))
                                    setter (get-in node [:setters-by-key k])
                                    ; _ (assert (map? setter) (str "missing required :setters-by-key " k))
-                                   opts (cond-> {:optional true}
-                                          (get getter :doc) (assoc :getter-doc (get getter :doc))
-                                          (get setter :doc) (assoc :setter-doc (get setter :doc)))]
+                                   opts (merge {:optional true}
+                                               (doc-clean/merge-field-docs (get getter :doc) (get setter :doc)))]
                                (assoc acc k {:opts opts :schema (proto-field-schema deps has-methods-by-key k (:returnType getter))})))
                            (sorted-map)
                            (:keys/optional node))
@@ -733,14 +733,14 @@
                            (fn [acc k]
                              (let [{:keys [doc returnType] :as getter} (get-in node [:getters-by-key k])
                                    _ (assert (map? getter) (str "missing required :getters-by-key " k))
-                                   opts (cond-> {:optional true :read-only true}
-                                                doc (assoc :getter-doc doc))]
+                                   opts (merge {:optional true :read-only true}
+                                               (doc-clean/clean-doc-meta doc))]
                                (assoc acc k {:opts opts :schema (proto-field-schema deps has-methods-by-key k returnType)})))
                            (sorted-map)
                            (:keys/read-only node))
         fields           (merge required-fields optional-fields read-only-fields)
         fields           (reduce-kv (fn [acc k {:keys [opts schema]}]
-                                      (conj acc [k opts schema])) [] fields)]
+                                      (conj acc (if opts [k opts schema] [k schema]))) [] fields)]
     (into [:map (assoc opts :closed true)] fields)))
 
 #!----------------------------------------------------------------------------------------------------------------------
@@ -754,7 +754,7 @@
                                    _ (assert (some? getter) (str "missing required :getters-by-key " k))
                                    {:as setter} (get-in node [:setters-by-key k])
                                    _ (assert (some? setter) (str "missing required :setters-by-key " k))
-                                   opts (cond-> {:getter-doc doc} (some? setter) (assoc :setter-doc (:doc setter)))]
+                                   opts (not-empty (doc-clean/merge-field-docs doc (:doc setter)))]
                                (assoc acc k {:opts opts :schema (type-schema deps returnType)})))
                            (sorted-map)
                            (:keys/required node))
@@ -762,23 +762,22 @@
                            (fn [acc k]
                              (let [getter (g/coerce map? (get-in node [:getters-by-key k]))
                                    setter (get-in node [:setters-by-key k])
-                                   opts (cond-> {:optional true}
-                                          (get getter :doc) (assoc :getter-doc (get getter :doc))
-                                          (get setter :doc) (assoc :setter-doc (get setter :doc)))]
+                                   opts (merge {:optional true}
+                                               (doc-clean/merge-field-docs (get getter :doc) (get setter :doc)))]
                                (assoc acc k {:opts opts :schema (type-schema deps (:returnType getter))})))
                            (sorted-map)
                            (:keys/optional node))
         read-only-fields (reduce
                            (fn [acc k]
                              (let [{:keys [doc returnType]} (g/coerce map? (get-in node [:getters-by-key k]))
-                                   opts (cond-> {:optional true :read-only true}
-                                                doc (assoc :getter-doc doc))]
+                                   opts (merge {:optional true :read-only true}
+                                               (doc-clean/clean-doc-meta doc))]
                                (assoc acc k {:opts opts :schema (type-schema deps returnType)})))
                            (sorted-map)
                            (:keys/read-only node))
         fields           (merge required-fields optional-fields read-only-fields)
         fields-vec       (reduce-kv (fn [acc k {:keys [opts schema]}]
-                                      (conj acc [k opts schema])) [] fields)
+                                      (conj acc (if opts [k opts schema] [k schema]))) [] fields)
         map-schema       (into [:map opts]
                                fields-vec)
         union-constraints (map
@@ -800,7 +799,7 @@
   (let [opts (common-opts node)
         methods (map
                   (fn [{:keys [name parameters doc]}]
-                    (let [m-opts (cond-> {:closed true} doc (assoc :doc doc))
+                    (let [m-opts (merge {:closed true} (doc-clean/clean-doc-meta doc))
                           k (keyword name)]
                       (if (empty? parameters)
                         [:map m-opts [k :nil]]
@@ -822,7 +821,7 @@
   (let [opts (common-opts node)
         methods (map
                   (fn [{:keys [name parameters returnType doc]}]
-                    (let [m-opts (cond-> {:closed true} doc (assoc :doc doc))
+                    (let [m-opts (merge {:closed true} (doc-clean/clean-doc-meta doc))
                           k (keyword name)
                           withers (get fluent-withers-by-return (str returnType))]
                       (if (empty? parameters)

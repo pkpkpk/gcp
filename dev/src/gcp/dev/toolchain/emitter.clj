@@ -13,6 +13,7 @@
    [clojure.math.combinatorics :as combo]
    [clojure.set :as set]
    [clojure.string :as string]
+   [gcp.dev.doc.clean :as doc-clean]
    [gcp.dev.toolchain.malli :as m]
    [gcp.dev.toolchain.shared :as shared :refer [categorize-type intersecting-methods? primitive?]]
    [gcp.dev.util :as u]
@@ -1919,7 +1920,7 @@
    (let [all-fqcns      (conj (into (set (map str (:import-types node))) (map :fqcn nested))
                               (:fqcn node))
          imports        (group-imports all-fqcns)
-         metadata       (merge (sorted-map) metadata (select-keys node [:doc :fqcn :file-git-sha]))
+         metadata       (merge (sorted-map) metadata (select-keys node [:fqcn :file-git-sha]) (doc-clean/clean-doc-meta (:doc node)))
          requires       (reduce
                           (fn [acc [t category]]
                             (case category
