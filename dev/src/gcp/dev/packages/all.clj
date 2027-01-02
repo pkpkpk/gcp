@@ -1,8 +1,10 @@
 (ns gcp.dev.packages.all
   "Loads all GCP package namespaces so every package is registered in gcp.dev.pkg.registry."
   (:require
+   [gcp.dev.packages.agentplatform]
    [gcp.dev.packages.artifact-registry]
    [gcp.dev.packages.bigquery]
+   [gcp.dev.packages.cloudbuild]
    [gcp.dev.packages.compute]
    [gcp.dev.packages.developer-knowledge]
    [gcp.dev.packages.genai]

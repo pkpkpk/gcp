@@ -26,9 +26,11 @@
          ;org.ow2.asm/asm                       {:mvn/version "9.10.1"}
          ;;-------------------------------------------------------------------------------
          gcp/global                            {:local/root "../packages/global"}
+         gcp/agentplatform                     {:local/root "../packages/agentplatform"}
          gcp/artifact-registry                 {:local/root "../packages/artifact-registry"}
          gcp/bigquery                          {:local/root "../packages/bigquery"}
          gcp/bigquery-services                 {:local/root "../packages/bigquery-services"}
+         gcp/cloudbuild                        {:local/root "../packages/cloudbuild"}
          gcp/compute                           {:local/root "../packages/compute"}
          gcp/developer-knowledge               {:local/root "../packages/developer-knowledge"}
          gcp/genai                             {:local/root "../packages/genai"}
